@@ -1,8 +1,19 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { DEFAULT_KOKORO_FILES, KokoroSynthesizer, readKokoroAssets, type KokoroRun } from './kokoro'
+import { describe, expect, it, vi } from 'vitest'
+import {
+  DEFAULT_KOKORO_FILES,
+  KokoroSynthesizer,
+  loadKokoro,
+  readKokoroAssets,
+  type KokoroRun,
+} from './kokoro'
+import { createSession } from './sessions'
+
+vi.mock('./sessions', () => ({
+  createSession: vi.fn(async () => ({ ort: {}, session: {} })),
+}))
 
 const vocab = { a: 1, b: 2, ' ': 3, ˈ: 4 }
 
@@ -79,7 +90,7 @@ describe('readKokoroAssets', () => {
       const a = readKokoroAssets({ dir, ...DEFAULT_KOKORO_FILES })
       expect(a.vocab).toEqual({ a: 1, ' ': 2 })
       expect([...a.voice]).toEqual([1, 2, 3, 4])
-      expect(a.modelPath).toBe(join(dir, 'onnx', 'model.onnx'))
+      expect(a.modelPath).toBe(join(dir, 'onnx', 'model_quantized.onnx'))
     } finally {
       rmSync(dir, { recursive: true })
     }
@@ -92,6 +103,38 @@ describe('readKokoroAssets', () => {
       expect(() => readKokoroAssets({ dir, ...DEFAULT_KOKORO_FILES })).toThrow(/af_heart/)
     } finally {
       rmSync(dir, { recursive: true })
+    }
+  })
+})
+
+describe('loadKokoro', () => {
+  const install = () => {
+    const dir = join(mkdtempSync(join(tmpdir(), 'kokoro-')), 'tts-ref', 'rev1')
+    mkdirSync(join(dir, 'voices'), { recursive: true })
+    writeFileSync(join(dir, 'tokenizer.json'), JSON.stringify({ model: { vocab: { a: 1 } } }))
+    writeFileSync(join(dir, 'voices', 'af_heart.bin'), Buffer.from(Float32Array.of(1).buffer))
+    return dir
+  }
+
+  it('runs the 8-bit voice on the CPU', async () => {
+    const dir = install()
+    try {
+      await loadKokoro({ dir, ...DEFAULT_KOKORO_FILES }, async (l) => l)
+      expect(createSession).toHaveBeenLastCalledWith(join(dir, 'onnx', 'model_quantized.onnx'), [
+        'cpu',
+      ])
+    } finally {
+      rmSync(join(dir, '..', '..'), { recursive: true })
+    }
+  })
+
+  it('keys the audio cache by the model file as well as the revision and voice', async () => {
+    const dir = install()
+    try {
+      const synth = await loadKokoro({ dir, ...DEFAULT_KOKORO_FILES }, async (l) => l)
+      expect(synth.id).toBe('tts-ref-rev1-af_heart-model_quantized')
+    } finally {
+      rmSync(join(dir, '..', '..'), { recursive: true })
     }
   })
 })

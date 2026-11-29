@@ -243,6 +243,31 @@ describe('ModelManager', () => {
     expect(await m2.status('phone')).toMatchObject({ state: 'ready', updateAvailable: false })
   })
 
+  it('flags an update when the pinned files change under the same revision, and replaces them', async () => {
+    const s1 = server({ 'config.json': B, 'onnx/model.onnx': A })
+    await make(catalog(), s1.fetch).download('phone')
+
+    const small = Buffer.alloc(1000, 's')
+    const changed = catalog()
+    changed.models[0]!.files[1] = {
+      path: 'onnx/model_quantized.onnx',
+      size: small.length,
+      sha256: sha(small),
+    }
+    const s2 = server({ 'config.json': B, 'onnx/model_quantized.onnx': small })
+    const m2 = make(changed, s2.fetch)
+    expect(await m2.status('phone')).toMatchObject({
+      state: 'not-installed',
+      installedRevision: 'r1',
+      updateAvailable: true,
+      path: null,
+    })
+
+    await m2.download('phone')
+    expect(await m2.status('phone')).toMatchObject({ state: 'ready', updateAvailable: false })
+    expect(await readdir(join(dir, 'phone', 'r1', 'onnx'))).toEqual(['model_quantized.onnx'])
+  })
+
   it('uses the live modelsDir (custom models directory)', async () => {
     const other = await mkdtemp(join(tmpdir(), 'models-custom-'))
     try {

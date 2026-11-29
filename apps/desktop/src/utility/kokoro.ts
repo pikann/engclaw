@@ -13,7 +13,7 @@ import {
   trimSilence,
   withPad,
 } from '@engclaw/pronounce'
-import { createSession, DEFAULT_PROVIDERS } from './sessions'
+import { createSession } from './sessions'
 import type { Synthesizer } from './speech'
 
 /** One model call: padded token ids + style row -> 24 kHz audio. */
@@ -24,7 +24,7 @@ export type KokoroRun = (
 ) => Promise<Float32Array>
 
 export interface KokoroOptions {
-  /** Revision/voice tag that keys the audio cache. */
+  /** Revision/voice/model tag that keys the audio cache. */
   id: string
   /** Text -> espeak IPA (stress kept, `_` between phones allowed); one line per input line. */
   ipa: (lines: string[]) => Promise<string[]>
@@ -80,9 +80,12 @@ export interface KokoroFiles {
   voice: string
 }
 
-/** Layout of `onnx-community/Kokoro-82M-v1.0-ONNX` (the pinned upstream repo, ENGC-50). */
+/**
+ * Layout of `onnx-community/Kokoro-82M-v1.0-ONNX` (the pinned upstream repo, ENGC-50). The model
+ * is the 8-bit export, an exception to the fp32-only rule (D33).
+ */
 export const DEFAULT_KOKORO_FILES = {
-  model: 'onnx/model.onnx',
+  model: 'onnx/model_quantized.onnx',
   tokenizer: 'tokenizer.json',
   voices: 'voices',
   voice: 'af_heart',
@@ -108,11 +111,14 @@ export function readKokoroAssets(files: KokoroFiles): KokoroAssets {
   return { modelPath: join(files.dir, files.model), vocab, voice }
 }
 
-/** Loads vocab + voice pack and an onnxruntime-node session (WebGPU first, CPU fallback). */
+/** The 8-bit model is faster on the CPU than on WebGPU, and was only scored there (ENGC-125). */
+const KOKORO_PROVIDERS = ['cpu']
+
+/** Loads vocab + voice pack and an onnxruntime-node session. */
 export async function loadKokoro(
   files: KokoroFiles,
   ipa: KokoroOptions['ipa'],
-  providers: string[] = DEFAULT_PROVIDERS,
+  providers: string[] = KOKORO_PROVIDERS,
 ): Promise<KokoroSynthesizer> {
   const { modelPath, vocab, voice } = readKokoroAssets(files)
   const { ort, session } = await createSession(modelPath, providers)
@@ -130,7 +136,13 @@ export async function loadKokoro(
     )
   }
   return new KokoroSynthesizer({
-    id: `${basename(dirname(files.dir))}-${basename(files.dir)}-${files.voice}`,
+    // A different voice, revision or model file produces different audio, so each is in the key.
+    id: [
+      basename(dirname(files.dir)),
+      basename(files.dir),
+      files.voice,
+      basename(files.model, '.onnx'),
+    ].join('-'),
     ipa,
     run,
     vocab,

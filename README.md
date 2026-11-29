@@ -99,9 +99,9 @@ Models are not bundled or committed. They are downloaded from Hugging Face Hub t
 | Phone recognizer, `wav2vec2-lv-60-espeak-cv-ft` | Pronunciation, game       | about 1.26 GB | Apache-2.0 |
 | Speech recognition, `wav2vec2-large-960h`       | Speaking freely, Converse | about 1.26 GB | Apache-2.0 |
 | Mandarin speech recognition, wav2vec2-large-xlsr-53-chinese-zh-cn | Mandarin Practice, Shadowing and Converse | about 1.28 GB | Apache-2.0 |
-| Reference voice, Kokoro-82M                     | Hear it, examples         | about 0.33 GB | Apache-2.0 |
+| Reference voice, Kokoro-82M                     | Hear it, examples         | about 93 MB   | Apache-2.0 |
 
-Models run at original fp32 precision; int8 was tested and rejected because it changed the phone output too much. See [docs/model-export.md](docs/model-export.md) for how the ONNX files are produced.
+The recognizers run at original fp32 precision; int8 was tested on the phone recognizer and rejected because it changed its output too much. The reference voice is the exception: it uses the 8-bit file, which passed a score comparison and a listening check, and runs on the CPU. See [docs/model-export.md](docs/model-export.md) for how the ONNX files are produced.
 
 ## YouTube
 
