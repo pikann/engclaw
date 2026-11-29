@@ -13,9 +13,11 @@ describe('bundled models.json', () => {
     for (const m of catalog.models) expect(m.revision, m.id).toMatch(/^[0-9a-f]{40}$/)
   })
 
-  it('lists no quantized variants (D19: fp32 only)', () => {
-    for (const m of catalog.models)
-      for (const f of m.files) expect(f.path, `${m.id}/${f.path}`).not.toMatch(/model_\w+\.onnx$/)
+  it('lists one quantized variant, the 8-bit reference voice (D33); the rest is fp32 (D19)', () => {
+    const quantized = catalog.models.flatMap((m) =>
+      m.files.filter((f) => /model_\w+\.onnx$/.test(f.path)).map((f) => `${m.id}/${f.path}`),
+    )
+    expect(quantized).toEqual(['tts-ref/onnx/model_quantized.onnx'])
   })
 
   it('has unique model ids and pinned download URLs', () => {

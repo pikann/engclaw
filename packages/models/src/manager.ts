@@ -27,7 +27,7 @@ export interface ModelStatus {
   /** Bytes to download for the pinned revision. */
   sizeBytes: number
   state: ModelState
-  /** Any other revision already on disk (candidate for an upgrade). */
+  /** Revision already on disk; when not `ready`, the install an update would replace. */
   installedRevision: string | null
   updateAvailable: boolean
   /** Folder of the ready model, null unless `state === 'ready'`. */
@@ -114,20 +114,34 @@ export class ModelManager {
     return join(this.deps.modelsDir(), m.id, revision)
   }
 
-  /** Offline check: manifest present and every file has its expected size. */
-  private async isInstalled(m: CatalogModel, revision: string): Promise<boolean> {
+  /**
+   * Offline check: the files listed in the manifest of an installed revision, or null unless the
+   * manifest is present and every file has its expected size.
+   */
+  private async installedFiles(m: CatalogModel, revision: string): Promise<CatalogFile[] | null> {
     const root = this.dir(m, revision)
     try {
       const manifest = JSON.parse(await readFile(join(root, MANIFEST), 'utf8')) as {
         files?: CatalogFile[]
       }
-      if (!Array.isArray(manifest.files) || manifest.files.length === 0) return false
-      for (const f of manifest.files)
-        if ((await sizeOf(join(root, f.path))) !== f.size) return false
-      return true
+      if (!Array.isArray(manifest.files) || manifest.files.length === 0) return null
+      for (const f of manifest.files) if ((await sizeOf(join(root, f.path))) !== f.size) return null
+      return manifest.files
     } catch {
-      return false
+      return null
     }
+  }
+
+  /**
+   * Whether the install has every file the catalog pins. An app update can change the files
+   * without changing the repository revision.
+   */
+  private async isCurrent(m: CatalogModel): Promise<boolean> {
+    const installed = await this.installedFiles(m, m.revision)
+    return (
+      installed !== null &&
+      m.files.every((f) => installed.some((i) => i.path === f.path && i.sha256 === f.sha256))
+    )
   }
 
   private async otherRevisions(m: CatalogModel): Promise<string[]> {
@@ -141,11 +155,11 @@ export class ModelManager {
 
   async status(id: string): Promise<ModelStatus> {
     const m = this.model(id)
-    const ready = await this.isInstalled(m, m.revision)
+    const ready = await this.isCurrent(m)
     let installedRevision: string | null = ready ? m.revision : null
     if (!ready)
-      for (const rev of await this.otherRevisions(m))
-        if (await this.isInstalled(m, rev)) installedRevision = rev
+      for (const rev of [...(await this.otherRevisions(m)), m.revision])
+        if (await this.installedFiles(m, rev)) installedRevision = rev
     return {
       id: m.id,
       name: m.name,
@@ -172,7 +186,7 @@ export class ModelManager {
     const total = totalSize(m)
     let received = 0
     try {
-      if (await this.isInstalled(m, m.revision)) {
+      if (await this.isCurrent(m)) {
         this.emit({ id, phase: 'ready', receivedBytes: total, totalBytes: total })
         return
       }
