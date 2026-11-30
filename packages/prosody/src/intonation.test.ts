@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ENERGY_MAX } from './contour'
 import {
   compareIntonation,
   extractContour,
@@ -42,14 +43,17 @@ describe('toSemitones', () => {
 
 describe('extractContour', () => {
   it('puts a pitch track and the energy on the same 32 ms frames', () => {
-    const audio = new Float32Array(16000).map((_, i) => (i < 8000 ? 0 : Math.sin(i / 10)))
-    const f0 = Float32Array.from({ length: 62 }, (_, i) => (i < 31 ? 0 : 100 + i))
+    // A sound that starts on contour frame 16 (0.512 s), and a pitch track voiced from then on.
+    const onset = 16 * 512
+    const audio = new Float32Array(16000).map((_, i) => (i < onset ? 0 : Math.sin(i / 10)))
+    const f0 = Float32Array.from({ length: 62 }, (_, i) => (i * 256 < onset ? 0 : 100 + i))
     const c = extractContour(audio, 16000, { f0, frameSec: 0.016 })
     expect(c.frameSec).toBe(0.032)
     expect(c.f0.length).toBe(32)
     expect(c.energy.length).toBe(32)
-    expect([c.f0[10], c.f0[20], c.f0[31]]).toEqual([0, 140, 161])
-    expect(c.energy[25]!).toBeGreaterThan(c.energy[5]!)
+    expect([c.f0[15], c.f0[16], c.f0[20], c.f0[31]]).toEqual([0, 132, 140, 161])
+    // Energy frames are centred, so on the onset frame the window is half full of sound.
+    expect(c.energy[16]! / ENERGY_MAX).toBeCloseTo(Math.SQRT1_2, 1)
   })
 })
 

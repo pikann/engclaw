@@ -2,19 +2,14 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { SPEECH_PITCH_RANGE } from '@engclaw/prosody'
 import { loadBundledPitch as load, ort, PITCH_MODEL } from './pitch.testing'
+import { espeakPcm } from './speech-wav'
 
 const golden = new URL('../../../../tests/golden/', import.meta.url)
 
 const SR = 16000
-/** 16 kHz mono 16-bit PCM from the golden test audio. */
-function wav(name: string): Float32Array {
-  const bytes = readFileSync(new URL(`audio/${name}.wav`, golden))
-  const data = bytes.indexOf('data') + 8
-  const pcm = new Int16Array(
-    bytes.buffer.slice(bytes.byteOffset + data, bytes.byteOffset + bytes.length),
-  )
-  return Float32Array.from(pcm, (v) => v / 32768)
-}
+/** The golden test audio, 16 kHz mono. */
+const wav = (name: string): Float32Array =>
+  espeakPcm(readFileSync(new URL(`audio/${name}.wav`, golden)))
 
 /** The pitch at `t` seconds of the synthetic voice, 0 where it is silent. */
 function spoken(t: number): number {

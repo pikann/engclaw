@@ -23,7 +23,10 @@ export const CHART_PITCH_RANGE: PitchRange = { fmin: 50, fmax: 300 }
  */
 export const SPEECH_PITCH_RANGE: PitchRange = { fmin: 75, fmax: 500 }
 
-/** The pitch at `frames` times `i * frameSec`: the nearest frame of the track. */
+/**
+ * The pitch at `frames` times `i * frameSec`: the nearest frame of the track, without averaging. On
+ * the contour's 32 ms frames, a 16 ms track gives every other frame and the ones between are dropped.
+ */
 export function pitchAt(track: PitchTrack, frames: number, frameSec: number): Float32Array {
   const out = new Float32Array(frames)
   const last = track.f0.length - 1
