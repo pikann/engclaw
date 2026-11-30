@@ -3,10 +3,12 @@ import { once } from 'node:events'
 import type { EngclawApi } from '@engclaw/ipc-contract'
 import { expect, test } from '@playwright/test'
 import { electron } from './electron'
-import { openCachedSession as openPracticeSession } from './support/shadowing'
+import { openCachedSession as openPracticeSession, stubPlayer } from './support/shadowing'
+import { launchApp } from './support/launch'
+import { stubSpeech } from './support/speech-stubs'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 
 const launch = () =>
   electron.launch({
@@ -130,7 +132,7 @@ async function openCachedSession() {
       ).run(seed.video, 'en', JSON.stringify([{ start: 10, dur: 3, text: seed.text }]), 1)
       db.prepare(
         'INSERT INTO segment_prosody (video_id, start_ms, end_ms, text, version, result) VALUES (?, ?, ?, ?, ?, ?)',
-      ).run(seed.video, 10000, 13000, seed.text, 1, JSON.stringify(seed.prosody))
+      ).run(seed.video, 10000, 13000, seed.text, 2, JSON.stringify(seed.prosody))
       db.close()
     },
     { video: VIDEO, text: SENTENCE, prosody },
@@ -180,6 +182,70 @@ test('the prosody guide setting is remembered across reloads', async () => {
   await page.getByTestId('shadowing-recent').first().click()
   await expect(page.getByTestId('shadowing-prosody-toggle')).toBeChecked()
   await expect(page.getByTestId('shadowing-pause')).toHaveCount(1)
+  await app.close()
+})
+
+test('a video without captions gets a transcript from the installed speech model', async () => {
+  const text = 'Hello, I am a developer'
+  const { app, page } = await launchApp()
+  await stubSpeech(app, {
+    transcribe: [
+      {
+        reply: {
+          ok: true,
+          value: { text, language: 'en', segments: [{ start: 1, end: 3, text }] },
+        },
+      },
+    ],
+  })
+  await stubPlayer(app, 30)
+  // Every model of the shipped catalog counts as installed: the screen must ask for the right one.
+  const catalog = JSON.parse(
+    readFileSync(resolve(__dirname, '../resources/models.json'), 'utf8'),
+  ) as { models: { id: string; name: string; license: string; revision: string }[] }
+  const installed = catalog.models.map(({ id, name, license, revision }) => ({
+    id,
+    name,
+    license,
+    revision,
+    sizeBytes: 1,
+    state: 'ready',
+    installedRevision: revision,
+    updateAvailable: false,
+    path: '/stub',
+  }))
+  await app.evaluate(
+    ({ ipcMain }, seed) => {
+      const answer = (channel: string, value: unknown) => {
+        ipcMain.removeHandler(channel)
+        ipcMain.handle(channel, () => value)
+      }
+      answer('models:list', seed.installed)
+      answer('youtube:meta', {
+        ok: true,
+        value: { videoId: seed.video, title: 'No captions', durationSec: 30, captionTracks: [] },
+      })
+      answer('youtube:audioRange', {
+        ok: true,
+        value: { bytes: Uint8Array.from(seed.wav), mime: 'audio/wav', offsetSec: 0 },
+      })
+      answer('youtube:saveGeneratedTranscript', null)
+    },
+    {
+      installed,
+      video: VIDEO,
+      wav: [
+        ...readFileSync(resolve(__dirname, '../../../tests/golden/audio/bundled-developer.wav')),
+      ],
+    },
+  )
+  await page.getByTestId('nav-shadowing').click()
+  await page.getByTestId('shadowing-url').fill(`https://www.youtube.com/watch?v=${VIDEO}`)
+  await page.getByTestId('shadowing-load').click()
+  await page.getByTestId('shadowing-generate').click()
+  await expect(page.getByTestId('shadowing-session')).toBeVisible()
+  await expect(page.getByTestId('shadowing-sentence')).toContainText(text)
+  await expect(page.getByTestId('model-download-dialog')).toHaveCount(0)
   await app.close()
 })
 

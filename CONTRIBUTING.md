@@ -19,7 +19,7 @@ bun install
 bun run dev
 ```
 
-The first time you record, the app asks to download about 2.6 GB of models from Hugging Face. They are stored in the Electron user data folder (change it in Settings → AI models).
+The first time you record, the app asks to download about 1.5 GB of models from Hugging Face. They are stored in the Electron user data folder (change it in Settings → AI models).
 
 ## Build, run and test
 

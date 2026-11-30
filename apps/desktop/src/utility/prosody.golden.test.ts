@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { forcedAlignWords, logSoftmax, parseVocab } from '@engclaw/pronounce'
+import { wordTimings, type PhoneRecognition } from '@engclaw/pronounce'
 import { analyzeSegmentProsody, type SegmentProsody } from '@engclaw/prosody'
 
 /**
- * Forced alignment + prosody on the golden reference audio. The wav2vec2-large-960h logits were dumped
- * once with tests/golden/logits.py (`--name asr-en`), so no model runs here.
+ * Word timing + prosody on the golden reference audio. The phone model's log posteriors (only the
+ * tokens of the expected phones) were dumped once (see tests/golden/README.md), so no model runs
+ * here.
  */
 const SR = 16000
 const root = new URL('../../../../tests/golden/', import.meta.url)
@@ -19,23 +20,25 @@ function wav(name: string): Float32Array {
 }
 
 function analyze(name: string): { audio: Float32Array; result: SegmentProsody } {
-  const g = JSON.parse(readFileSync(new URL(`logits/asr-en-${name}.json`, root), 'utf8')) as {
-    vocab: Record<string, number>
+  const g = JSON.parse(readFileSync(new URL(`logits/phone-timing-${name}.json`, root), 'utf8')) as {
     frames: number
-    logits: number[][]
+    vocab: string[]
+    words: { word: string; phones: string[] }[]
+    logPosteriors: number[]
   }
-  const text = (
-    JSON.parse(readFileSync(new URL(`cases/${name}.json`, root), 'utf8')) as { text: string }
-  ).text
-  const vocab = parseVocab(g.vocab)
-  const logProbs = logSoftmax(Float32Array.from(g.logits.flat()), g.frames, vocab.tokens.length)
+  const { text } = JSON.parse(readFileSync(new URL(`cases/${name}.json`, root), 'utf8')) as {
+    text: string
+  }
+  const recognition: PhoneRecognition = {
+    phones: [],
+    confidences: [],
+    spans: [],
+    logPosteriors: Float32Array.from(g.logPosteriors),
+    frames: g.frames,
+    vocab: g.vocab,
+  }
   const audio = wav(name)
-  const words = text.split(/\s+/).filter(Boolean)
-  const spans = forcedAlignWords(logProbs, g.frames, vocab, words)
-  const frameSec = audio.length / SR / g.frames
-  const timed = words.flatMap((w, i) =>
-    spans[i] ? [{ text: w, start: spans[i]!.start * frameSec, end: spans[i]!.end * frameSec }] : [],
-  )
+  const timed = wordTimings(recognition, text, g.words, audio.length / SR)!
   return { audio, result: analyzeSegmentProsody(audio, SR, timed) }
 }
 

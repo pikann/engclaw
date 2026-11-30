@@ -268,6 +268,30 @@ describe('ModelManager', () => {
     expect(await readdir(join(dir, 'phone', 'r1', 'onnx'))).toEqual(['model_quantized.onnx'])
   })
 
+  it('deletes a model the new one replaces, but only once the new one is installed', async () => {
+    const files = { 'config.json': B, 'onnx/model.onnx': A }
+    await make(catalog(), server(files).fetch).download('phone')
+
+    const replacement = catalog()
+    replacement.models[0] = { ...replacement.models[0]!, id: 'stt', replaces: ['phone'] }
+    const broken = server({ ...files, 'onnx/model.onnx': Buffer.alloc(A.length, 'x') })
+    await expect(make(replacement, broken.fetch).download('stt')).rejects.toThrow(ModelError)
+    expect(await readdir(join(dir, 'phone'))).toEqual(['r1'])
+
+    await make(replacement, server(files).fetch).download('stt')
+    expect((await readdir(dir)).sort()).toEqual(['stt'])
+  })
+
+  it('never deletes a model the catalog still lists', async () => {
+    const files = { 'config.json': B, 'onnx/model.onnx': A }
+    const both = catalog()
+    both.models.push({ ...both.models[0]!, id: 'stt', replaces: ['phone'] })
+    const m = make(both, server(files).fetch)
+    await m.download('phone')
+    await m.download('stt')
+    expect((await m.status('phone')).state).toBe('ready')
+  })
+
   it('uses the live modelsDir (custom models directory)', async () => {
     const other = await mkdtemp(join(tmpdir(), 'models-custom-'))
     try {

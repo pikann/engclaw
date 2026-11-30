@@ -55,7 +55,7 @@ export function decodeCtc(logProbs: Float32Array, frames: number, vocab: Vocab):
 }
 
 /**
- * Greedy CTC text decode for character vocabularies (wav2vec2-base/large-960h): argmax per frame,
+ * Greedy CTC text decode for character vocabularies (the Mandarin wav2vec2 recognizer): argmax per frame,
  * collapse repeats, drop blank and `<special>` tokens, `|` becomes a space. Output keeps the model's case (upper).
  */
 export function decodeCtcText(

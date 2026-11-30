@@ -2,6 +2,7 @@
 
 import { align, splitWords } from './compare'
 import { levenshtein } from './levenshtein'
+import { spellNumbers } from './numbers'
 import type { WordPhones } from './phonemizer'
 
 /** Ratio of edited phones over expected phones above which a word counts as mispronounced. */
@@ -13,9 +14,9 @@ const round = (x: number, digits: number) => {
   return Math.round(x * f) / f
 }
 
-/** Lower-case, strip and keep only letters, apostrophes and single spaces. */
+/** Lower-case, strip and keep only letters, apostrophes and single spaces; numbers in words. */
 export function cleanTranscription(text: string): string {
-  return text
+  return spellNumbers(text.replace(/’/g, "'"))
     .toLowerCase()
     .trim()
     .replace(/[^a-zA-Z' ]+/g, '')
@@ -115,8 +116,9 @@ export function compareTranscriptions(
   }
   const wordsWithErrors = [...new Set(flagged)]
 
-  const expectedWords = splitWords(textReference)
-  const transcribedWords = splitWords(transcriptionClean)
+  const asSaid = (text: string) => splitWords(spellNumbers(text.replace(/’/g, "'")))
+  const expectedWords = asSaid(textReference)
+  const transcribedWords = asSaid(transcriptionClean)
   return {
     wordDistance,
     wordErrorRate: round(

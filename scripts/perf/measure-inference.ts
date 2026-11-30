@@ -1,6 +1,6 @@
 /**
  * Manual per-OS measurement of the fixed wav2vec2 models (needs the downloaded model folders).
- * Usage: bun scripts/perf/measure-inference.ts <asr-model-dir> [phone-model-dir]
+ * Usage: bun scripts/perf/measure-inference.ts <phone-model-dir> [asr-zh-model-dir]
  * Prints load time, 5 s and 60 s clip times, and RSS after load / after unload, and compares them with
  * scripts/perf/budgets.json. Record the numbers in the Packaging doc's performance checklist.
  */

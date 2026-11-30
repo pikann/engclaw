@@ -164,7 +164,7 @@ test.describe('what the microphone hears', () => {
 test.describe('speech engine failures', () => {
   test('ASR model missing: shows the models prompt, offers the download, sends nothing', async () => {
     const { app, page } = await start('speech', {
-      transcribe: [{ reply: fail('MODEL_MISSING', 'asr missing', 'asr-en') }],
+      transcribe: [{ reply: fail('MODEL_MISSING', 'asr missing', 'stt-en') }],
     })
     await speakTurn(page)
     await expect(page.getByTestId('converse-models')).toBeVisible({ timeout: 20_000 })

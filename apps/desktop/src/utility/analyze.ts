@@ -1,16 +1,18 @@
 import type { InferenceProgress, PronunciationResult } from '@engclaw/ipc-contract'
 import {
-  acousticDistance,
   alignByPath,
   cleanTranscription,
   compareTranscriptions,
   comparePhones,
-  computePronunciationScore,
   decodeCtc,
   decodeCtcText,
   fastDtw,
   logSoftmax,
   normalizeIndexed,
+  paceScore,
+  speechFeatures,
+  speechScore,
+  wordReports,
   type PhoneRecognition,
   type Phonemizer,
 } from '@engclaw/pronounce'
@@ -41,7 +43,7 @@ export function recognizePhones(adapter: ModelAdapter, out: ModelOutputLike): Ph
 }
 type ModelOutputLike = Awaited<ReturnType<ModelAdapter['run']>>
 
-/** Word ASR (upper-case, as the model emits it). */
+/** Mandarin character recognition (wav2vec2 CTC). */
 export async function transcribeAudio(
   asr: ModelAdapter,
   audio: Float32Array,
@@ -60,13 +62,17 @@ const codepoints = (parts: readonly string[]) =>
 
 export interface AnalyzeDeps {
   phone: ModelAdapter
-  asr: ModelAdapter
+  /** What the transcription model hears; shown to the user, never part of the score. */
+  transcribe(audio: Float32Array): Promise<string>
   phonemizer: Phonemizer
   /** Reference-voice audio (16 kHz) for the sentence. */
   reference(text: string): Promise<Float32Array>
 }
 
-/** Port of OpenPronounce `compare_audio_with_text` with the phone model enabled. */
+/**
+ * OpenPronounce `compare_audio_with_text` with the phone model, scored by the trained model of
+ * `speechScore` (D34).
+ */
 export async function analyzeRecording(
   deps: AnalyzeDeps,
   audio: Float32Array,
@@ -85,31 +91,28 @@ export async function analyzeRecording(
   ctl.check()
   ctl.stage('recognizing-phones')
   const rec = recognizePhones(deps.phone, await deps.phone.run(audio))
+  ctl.check()
+  const voice = recognizePhones(deps.phone, await deps.phone.run(referenceAudio))
 
   ctl.check()
   ctl.stage('transcribing')
-  const { text: transcript, out: userOut } = await transcribeAudio(deps.asr, audio)
-  ctl.check()
-  const refOut = await deps.asr.run(referenceAudio)
-  if (!userOut.hidden || !refOut.hidden || userOut.hiddenSize !== refOut.hiddenSize)
-    throw new InferenceError('FAILED', 'the ASR model returned no hidden states')
+  const transcript = await deps.transcribe(audio)
 
   ctl.check()
   ctl.stage('scoring')
-  const dim = userOut.hiddenSize!
-  const acoustic = acousticDistance(
-    userOut.hidden.subarray(0, userOut.frames * dim),
-    refOut.hidden.subarray(0, refOut.frames * dim),
-    dim,
-  )
   const cleaned = cleanTranscription(transcript)
   const heard = cleaned ? await deps.phonemizer.getPhonemesWithWordMapping(cleaned) : []
   const tc = compareTranscriptions(transcript, text, expected, heard)
-  const pc = comparePhones(
-    rec,
-    expected.map((w) => w.word),
-    expected.map((w) => w.phones),
-  )
+  const words = expected.map((w) => w.word)
+  const groups = expected.map((w) => w.phones)
+  const pc = comparePhones(rec, words, groups)
+  const features = speechFeatures({
+    said: rec,
+    reference: voice,
+    groups,
+    comparison: pc,
+    reports: wordReports(rec, words, groups),
+  })
 
   let phonemeDistance = 0
   let expectedVector: number[] = []
@@ -124,12 +127,6 @@ export async function analyzeRecording(
     transcribedVector = aligned.b
   }
 
-  const score = computePronunciationScore({
-    acousticDistance: acoustic.distance,
-    phonemeErrorRate: pc.phoneErrorRate,
-    wordErrorRate: tc.wordErrorRate,
-  })
-
   const samplesPerFrame = rec.frames > 0 ? audio.length / rec.frames : 0
   const wordSpans = pc.wordSpans?.map((span): [number, number] | null => {
     if (!span || samplesPerFrame <= 0) return null
@@ -140,10 +137,9 @@ export async function analyzeRecording(
 
   const f0 = interpolateF0(extractF0(audio, { sampleRate: SAMPLE_RATE }))
   return {
-    score,
+    score: speechScore(features),
+    pace: round(paceScore(features.logLength), 1),
     word_audio_spans: wordSpans,
-    distance: Math.trunc(acoustic.distance * acoustic.path.length),
-    acoustic_distance: round(acoustic.distance, 3),
     differences: {
       word_distance: tc.wordDistance,
       phoneme_distance: phonemeDistance,

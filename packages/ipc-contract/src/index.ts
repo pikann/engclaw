@@ -280,8 +280,10 @@ export const PronunciationResult = z.object({
   /** Mandarin currently reports ASR character accuracy, not phone or tone assessment. */
   assessment: z.enum(['character-accuracy', 'syllable-accuracy']).optional(),
   score: z.number(),
-  distance: z.number(),
-  acoustic_distance: z.number(),
+  /** Mandarin: edits between the characters said and expected. */
+  distance: z.number().optional(),
+  /** English: speaking pace against the reference voice, 0-100 (100: as fast or faster). */
+  pace: z.number().optional(),
   /** Bounds in the analyzed 16 kHz recording, indexed by reference word and end-exclusive. */
   word_audio_spans: z
     .array(z.tuple([z.int().nonnegative(), z.int().nonnegative()]).nullable())
@@ -321,7 +323,12 @@ export const PronunciationResult = z.object({
   prosody: z.object({ f0: z.array(z.number()), energy: z.array(z.number()) }),
 })
 export type PronunciationResult = z.infer<typeof PronunciationResult>
-export const TranscribeResult = z.object({ text: z.string(), language: z.string() })
+export const TranscribeResult = z.object({
+  text: z.string(),
+  language: z.string(),
+  /** Stretches of speech with their times in seconds, when the recognizer finds them. */
+  segments: z.array(z.object({ start: z.number(), end: z.number(), text: z.string() })).optional(),
+})
 export const PhonemizeResult = z.object({
   words: z.array(z.object({ word: z.string(), phones: z.array(z.string()) })),
   language: z.string(),

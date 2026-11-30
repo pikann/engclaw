@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path'
 const wav = resolve(__dirname, '../../../tests/golden/audio/bundled-developer.wav')
 const sha = (b: Buffer): string => createHash('sha256').update(b).digest('hex')
 
-const ids = ['phone', 'asr-en', 'tts-ref'] as const
+const ids = ['phone', 'stt-en', 'tts-ref'] as const
 const files = new Map<string, Buffer>()
 for (const id of ids) {
   files.set(`/stub/${id}/resolve/rev1/config.json`, Buffer.from(`{"id":"${id}"}`))
@@ -47,10 +47,10 @@ test.beforeAll(async () => {
   server = createServer((req, res) => {
     const body = files.get(req.url ?? '')
     if (!body) return void res.writeHead(404).end()
-    if (failing && req.url?.startsWith('/stub/asr-en/') && req.url.endsWith('model.bin')) {
+    if (failing && req.url?.startsWith('/stub/stt-en/') && req.url.endsWith('model.bin')) {
       return void res.writeHead(500).end()
     }
-    if (slow && req.url?.startsWith('/stub/asr-en/') && req.url.endsWith('model.bin')) {
+    if (slow && req.url?.startsWith('/stub/stt-en/') && req.url.endsWith('model.bin')) {
       return void setTimeout(() => res.writeHead(200).end(body), 2_000)
     }
     const range = /^bytes=(\d+)-$/.exec(req.headers['range'] ?? '')
@@ -184,8 +184,8 @@ test('a download started from Settings shows progress state without leaving the 
   await page.getByTestId('settings-tab-models').click()
   await page.getByRole('button', { name: 'Download' }).nth(1).click()
   await page.getByTestId('model-consent').getByRole('button').last().click()
-  await expect(page.getByTestId('model-state-asr-en')).toContainText(/Downloading|Đang tải/)
-  await expect(page.getByTestId('model-state-asr-en')).toContainText(/Ready|Sẵn sàng/, {
+  await expect(page.getByTestId('model-state-stt-en')).toContainText(/Downloading|Đang tải/)
+  await expect(page.getByTestId('model-state-stt-en')).toContainText(/Ready|Sẵn sàng/, {
     timeout: 30_000,
   })
   slow = false

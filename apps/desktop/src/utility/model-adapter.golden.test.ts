@@ -6,7 +6,7 @@ import { ortBackend } from './model-adapter'
 /**
  * Adapter vs the Python reference on the golden audio. Needs the real ONNX models and the
  * reference dump (tests/golden/logits.py), so it only runs when both are present:
- *   ENGCLAW_MODEL_PHONE=<phone model folder> ENGCLAW_MODEL_ASR=<asr-en model folder> vitest run model-adapter.golden
+ *   ENGCLAW_MODEL_PHONE=<phone model folder> vitest run model-adapter.golden
  */
 const golden = new URL('../../../../tests/golden/', import.meta.url)
 const CASE = 'bundled-developer'
@@ -19,10 +19,7 @@ function wavSamples(path: URL): Float32Array {
   return Float32Array.from(pcm, (v) => v / 32768)
 }
 
-for (const [name, env] of [
-  ['phone', 'ENGCLAW_MODEL_PHONE'],
-  ['asr-en', 'ENGCLAW_MODEL_ASR'],
-] as const) {
+for (const [name, env] of [['phone', 'ENGCLAW_MODEL_PHONE']] as const) {
   const dir = process.env[env]
   const ref = new URL(`logits/${name}-${CASE}.json`, golden)
   describe.skipIf(!dir || !existsSync(ref))(`model adapter vs Python reference (${name})`, () => {

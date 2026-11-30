@@ -104,20 +104,34 @@ describe('result view model', () => {
   })
 })
 
+describe('recognizeWords with numbers', () => {
+  it('matches digits with the same number in words, either way round', () => {
+    expect(recognizeWords(['i', 'have', 'three', 'dogs'], 'I have 3 dogs.')[2]!.matched).toBe(true)
+    expect(recognizeWords(['take', '25', 'steps'], 'Take twenty five steps')).toEqual([
+      { matched: true, heard: 'take' },
+      { matched: true, heard: 'twenty five' },
+      { matched: true, heard: 'steps' },
+    ])
+    expect(recognizeWords(['take', '25'], 'take twenty')[1]!.matched).toBe(false)
+  })
+})
+
 describe('subScores', () => {
-  it('maps error rates and acoustic distance to 0-100 tiles', () => {
-    const r = {
-      acoustic_distance: 7,
-      differences: { phoneme_error_rate: 0.12, word_error_rate: 0.4 },
-    } as unknown as PronunciationResult
-    expect(subScores(r)).toEqual({ accuracy: 88, fluency: 60, prosody: 100 })
+  const rates = (phoneme_error_rate: number, word_error_rate: number, pace?: number) =>
+    ({
+      pace,
+      differences: { phoneme_error_rate, word_error_rate },
+    }) as unknown as PronunciationResult
+
+  it('shows sounds right, words recognised and the speaking pace', () => {
+    expect(subScores(rates(0.12, 0.4, 83.4))).toEqual({ accuracy: 88, words: 60, pace: 83 })
   })
 
   it('clamps to the 0-100 range', () => {
-    const r = {
-      acoustic_distance: 30,
-      differences: { phoneme_error_rate: 1.5, word_error_rate: 0 },
-    } as unknown as PronunciationResult
-    expect(subScores(r)).toEqual({ accuracy: 0, fluency: 100, prosody: 0 })
+    expect(subScores(rates(1.5, 0, 140))).toEqual({ accuracy: 0, words: 100, pace: 100 })
+  })
+
+  it('has no pace where none was measured', () => {
+    expect(subScores(rates(0, 0)).pace).toBeNull()
   })
 })

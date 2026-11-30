@@ -30,31 +30,52 @@
       ]
     },
     {
-      "id": "asr-en",
-      "name": "English speech recognizer (wav2vec2-large-960h)",
-      "license": "Apache-2.0",
-      "repo": "pikann/wav2vec2-large-960h-hidden-states-ONNX",
-      "revision": "b6c34557a9f94b662d3f1ea3007023176a58bef7",
+      "id": "stt-en",
+      "name": "Speech recognition (Moonshine v2 Small, English)",
+      "license": "MIT",
+      "repo": "moonshine-ai/moonshine-voice-assets",
+      "revision": "e318117203f245fda2ca0142db6b8c057d86671c",
+      "replaces": ["asr-en"],
       "files": [
         {
-          "path": "config.json",
-          "size": 2028,
-          "sha256": "9b91b2c0d0a91a15c798d23223cc1fe478e8a7e61ebd889c8d2afe95f3769dd5"
+          "path": "model/small-streaming-en/quantized_26_11_07/adapter.ort",
+          "size": 2870320,
+          "sha256": "100d4806a3ba19b739fa9ae5c952e4d5267983090eea4a085e08d3e0bfd6875b"
         },
         {
-          "path": "preprocessor_config.json",
-          "size": 214,
-          "sha256": "00e7b2e3566eb9a0d30a31461f879e196b32ea10183793a2da14113590645c7b"
+          "path": "model/small-streaming-en/quantized_26_11_07/cross_kv.ort",
+          "size": 5356496,
+          "sha256": "aa0ed033b7065ef744c36dce00228c708b43f2f2410e8ec782a960105c8595f7"
         },
         {
-          "path": "vocab.json",
-          "size": 291,
-          "sha256": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+          "path": "model/small-streaming-en/quantized_26_11_07/decoder_kv.ort",
+          "size": 82043616,
+          "sha256": "e4fae3869851b861177b5e1619c77ec9262365b2747ec322298d11753e88b38d"
         },
         {
-          "path": "onnx/model.onnx",
-          "size": 1262258633,
-          "sha256": "5d8a8b502e570a398dcf11738b20ec6c914b7b0c3f1a3aa8751a9a46ed8bcb0d"
+          "path": "model/small-streaming-en/quantized_26_11_07/encoder.ort",
+          "size": 44144096,
+          "sha256": "3d8f4b778135111f5c7653a7cc258e5809ef9fa9124bc85c03598c251460d012"
+        },
+        {
+          "path": "model/small-streaming-en/quantized_26_11_07/frontend.model.ort",
+          "size": 26992,
+          "sha256": "4a8d5ef7e99a5e3011dbf09ffac4176056587f2aec20f885d606b9f55fbed408"
+        },
+        {
+          "path": "model/small-streaming-en/quantized_26_11_07/frontend.weights.ort",
+          "size": 7769416,
+          "sha256": "5379f3dfebe849c6cbacf84f0aa7441956f9572efe1720d44aa267e7dff93056"
+        },
+        {
+          "path": "model/small-streaming-en/quantized_26_11_07/streaming_config.json",
+          "size": 512,
+          "sha256": "26f02b6afb22d60871a5efd85c3d38e569cc0ddb6c5eb6e93d3260152ae8a47a"
+        },
+        {
+          "path": "model/small-streaming-en/quantized_26_11_07/tokenizer.bin",
+          "size": 249974,
+          "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
         }
       ]
     },

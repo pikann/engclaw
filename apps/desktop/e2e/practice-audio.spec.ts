@@ -272,7 +272,7 @@ test.describe('Speak freely', () => {
 
   test('ASR model missing opens the download prompt', async () => {
     const { app, page } = await start('speech', {
-      transcribe: [{ reply: fail('MODEL_MISSING', 'asr', 'asr-en') }],
+      transcribe: [{ reply: fail('MODEL_MISSING', 'asr', 'stt-en') }],
     })
     await page.getByTestId('practice-mode-free').click()
     await record(page, 1500)

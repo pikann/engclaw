@@ -94,8 +94,8 @@ export function ResultSummary({
       <ScoreRing score={result.score} />
       <div className="grid min-w-0 grid-cols-3 gap-2">
         <Tile label={t('screens.practice.accuracy')} value={scores.accuracy} />
-        <Tile label={t('screens.practice.fluency')} value={scores.fluency} />
-        <Tile label={t('screens.practice.prosody')} value={scores.prosody} />
+        <Tile label={t('screens.practice.words')} value={scores.words} />
+        {scores.pace !== null && <Tile label={t('screens.practice.pace')} value={scores.pace} />}
       </div>
     </div>
   )

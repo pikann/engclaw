@@ -72,7 +72,6 @@ export function mandarinResult(text: string, transcript: string): PronunciationR
     assessment: bySyllable ? 'syllable-accuracy' : 'character-accuracy',
     score: Math.round(100 * Math.max(0, 1 - distance / expected.length)),
     distance,
-    acoustic_distance: 0,
     transcribe: transcript,
     feedback,
     prosody: { f0: [], energy: [] },

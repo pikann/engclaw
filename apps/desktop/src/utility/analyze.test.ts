@@ -21,26 +21,16 @@ const backend: PhonemizeBackend = {
 
 const tokens = ['<pad>', 'h', 'i']
 /** A CTC "recording" that says the given token ids, 3 frames each, with high posteriors. */
-function speaking(ids: number[], hidden?: { size: number; value: number }): ModelOutput {
+function speaking(ids: number[]): ModelOutput {
   const frames = ids.length * 3
   const logits = new Float32Array(frames * tokens.length).fill(-8)
   ids.forEach((id, i) => {
     for (let f = 0; f < 3; f++) logits[(i * 3 + f) * tokens.length + id] = 8
   })
-  return {
-    logits,
-    frames,
-    vocabSize: tokens.length,
-    ...(hidden
-      ? {
-          hidden: new Float32Array(frames * hidden.size).fill(hidden.value),
-          hiddenSize: hidden.size,
-        }
-      : {}),
-  }
+  return { logits, frames, vocabSize: tokens.length }
 }
-const adapter = (run: (s: Float32Array) => ModelOutput, vocabTokens = tokens): ModelAdapter => ({
-  vocab: { tokens: vocabTokens, blankId: 0 },
+const adapter = (run: (s: Float32Array) => ModelOutput): ModelAdapter => ({
+  vocab: { tokens, blankId: 0 },
   sampleRate: 16000,
   frameSeconds: 0.02,
   run: async (s) => run(s),
@@ -49,71 +39,46 @@ const adapter = (run: (s: Float32Array) => ModelOutput, vocabTokens = tokens): M
 
 const audio = new Float32Array(16000).map((_, i) => Math.sin(i / 20))
 
+/** A recording and a different reference voice, told apart by identity. */
+const voice = new Float32Array(16000)
+const deps = (said: number[], heard: string) => ({
+  phone: adapter((s) => speaking(s === voice ? [1, 2] : said)),
+  transcribe: async () => heard,
+  phonemizer: new CachedPhonemizer(backend),
+  reference: async () => voice,
+})
+
 describe('analyzeRecording', () => {
-  it('produces an OpenPronounce-shaped result for a correct reading', async () => {
-    const asrTokens = ['<pad>', 'H', 'I', '|']
-    const asrOut = (): ModelOutput => {
-      const ids = [1, 2]
-      const logits = new Float32Array(ids.length * 3 * 4).fill(-8)
-      ids.forEach((id, i) => {
-        for (let f = 0; f < 3; f++) logits[(i * 3 + f) * 4 + id] = 8
-      })
-      return {
-        logits,
-        frames: 6,
-        vocabSize: 4,
-        hidden: new Float32Array(6 * 2).fill(1),
-        hiddenSize: 2,
-      }
-    }
-    const result = await analyzeRecording(
-      {
-        phone: adapter(() => speaking([1, 2])),
-        asr: adapter(asrOut, asrTokens),
-        phonemizer: new CachedPhonemizer(backend),
-        reference: async () => audio,
-      },
-      audio,
-      'hi',
-      'en',
-      ctl,
-    )
+  it('scores a correct reading high and reports it in the OpenPronounce shape', async () => {
+    const result = await analyzeRecording(deps([1, 2], 'Hi.'), audio, 'hi', 'en', ctl)
     expect(() => PronunciationResult.parse(result)).not.toThrow()
     expect(result.differences.expected_phones).toEqual([['h', 'i']])
     expect(result.differences.heard_phones).toEqual(['h', 'i'])
     expect(result.differences.phoneme_error_rate).toBe(0)
+    expect(result.differences.word_error_rate).toBe(0)
     expect(result.differences.words_with_errors).toEqual([])
-    expect(result.transcribe).toBe('HI')
-    expect(result.acoustic_distance).toBe(0)
-    expect(result.score).toBe(100)
+    expect(result.transcribe).toBe('Hi.')
+    expect(result.score).toBeGreaterThan(90)
+    expect(result.pace).toBe(100)
+    expect(result).not.toHaveProperty('acoustic_distance')
     expect(result.prosody.f0.length).toBeGreaterThan(0)
     expect(result.prosody.f0.length).toBe(result.prosody.energy.length)
   })
 
-  it('flags a mispronounced word', async () => {
-    const asrTokens = ['<pad>', 'H', 'A', '|']
-    const asr = adapter(() => {
-      const logits = new Float32Array(6 * 4).fill(-8)
-      for (let f = 0; f < 3; f++) logits[f * 4 + 1] = 8
-      for (let f = 3; f < 6; f++) logits[f * 4 + 2] = 8
-      return { logits, frames: 6, vocabSize: 4, hidden: new Float32Array(12), hiddenSize: 2 }
-    }, asrTokens)
-    const result = await analyzeRecording(
-      {
-        phone: adapter(() => speaking([2, 1])),
-        asr,
-        phonemizer: new CachedPhonemizer(backend),
-        reference: async () => audio,
-      },
-      audio,
-      'hi',
-      'en',
-      ctl,
-    )
-    expect(result.differences.words_with_errors).toEqual(['hi'])
-    expect(result.feedback).toEqual({ code: 'NEEDS_WORK', words: ['hi'] })
-    expect(result.differences.errors[0]).toMatchObject({ word: 'hi', expected: 'hi' })
-    expect(result.score).toBeLessThan(100)
+  it('flags a mispronounced word and scores it lower', async () => {
+    const right = await analyzeRecording(deps([1, 2], 'Hi.'), audio, 'hi', 'en', ctl)
+    const wrong = await analyzeRecording(deps([2, 1], 'Ha.'), audio, 'hi', 'en', ctl)
+    expect(wrong.differences.words_with_errors).toEqual(['hi'])
+    expect(wrong.feedback).toEqual({ code: 'NEEDS_WORK', words: ['hi'] })
+    expect(wrong.differences.errors[0]).toMatchObject({ word: 'hi', expected: 'hi' })
+    expect(wrong.score).toBeLessThan(right.score - 20)
+  })
+
+  it('gives the same score whatever the transcription model heard', async () => {
+    const heard = await analyzeRecording(deps([1, 2], 'Hi.'), audio, 'hi', 'en', ctl)
+    const misheard = await analyzeRecording(deps([1, 2], 'Something else.'), audio, 'hi', 'en', ctl)
+    expect(misheard.score).toBe(heard.score)
+    expect(misheard.differences.word_error_rate).toBeGreaterThan(0)
   })
 
   it('stops between stages once cancelled', async () => {
@@ -124,17 +89,12 @@ describe('analyzeRecording', () => {
         if (stages.includes('synthesizing')) throw new InferenceError('CANCELLED', 'cancelled')
       },
     }
-    const never = adapter(() => {
+    const never = () => {
       throw new Error('model must not run after cancel')
-    })
+    }
     await expect(
       analyzeRecording(
-        {
-          phone: never,
-          asr: never,
-          phonemizer: new CachedPhonemizer(backend),
-          reference: async () => audio,
-        },
+        { ...deps([], ''), phone: adapter(never), transcribe: async () => never() },
         audio,
         'hi',
         'en',
@@ -144,20 +104,9 @@ describe('analyzeRecording', () => {
   })
 
   it('rejects text with no speakable words', async () => {
-    await expect(
-      analyzeRecording(
-        {
-          phone: adapter(() => speaking([])),
-          asr: adapter(() => speaking([])),
-          phonemizer: new CachedPhonemizer(backend),
-          reference: async () => audio,
-        },
-        audio,
-        '!!!',
-        'en',
-        ctl,
-      ),
-    ).rejects.toMatchObject({ code: 'INVALID_INPUT' })
+    await expect(analyzeRecording(deps([], ''), audio, '!!!', 'en', ctl)).rejects.toMatchObject({
+      code: 'INVALID_INPUT',
+    })
   })
 })
 

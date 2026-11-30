@@ -8,6 +8,7 @@ export interface LanguageConfig {
   espeakVoice: string
   /** Catalog ids of the fixed models this language needs. */
   phoneModelId: string
+  /** Transcription model: Moonshine for English, wav2vec2 for Mandarin. */
   asrModelId: string
 }
 
@@ -27,7 +28,7 @@ export const LANGUAGES: Readonly<Record<string, LanguageConfig>> = {
     experimental: false,
     espeakVoice: 'en-us',
     phoneModelId: 'phone',
-    asrModelId: 'asr-en',
+    asrModelId: 'stt-en',
   },
 }
 

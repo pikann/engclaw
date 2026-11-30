@@ -7,6 +7,11 @@ const lexicon: Record<string, string[]> = {
   world: ['w', 'ɚ', 'l', 'd'],
   word: ['w', 'ɚ', 'd'],
   bird: ['b', 'ɚ', 'd'],
+  i: ['aɪ'],
+  have: ['h', 'æ', 'v'],
+  three: ['θ', 'ɹ', 'i'],
+  '3': ['θ', 'ɹ', 'i'],
+  dogs: ['d', 'ɑ', 'ɡ', 'z'],
 }
 const phonemize = (text: string): WordPhones[] =>
   text
@@ -18,10 +23,19 @@ const compare = (heard: string, reference: string) =>
 
 describe('cleanTranscription', () => {
   it('lower-cases and keeps letters, apostrophes and single spaces', () => {
-    expect(cleanTranscription("  HELLO,   World! It's 42 ")).toBe("hello world it's")
+    expect(cleanTranscription('  HELLO,   World! It’s @ # ')).toBe("hello world it's")
+  })
+  it('keeps numbers, written as they are said', () => {
+    expect(cleanTranscription('It is 42.')).toBe('it is forty two')
   })
   it('returns empty for nothing speakable', () => {
-    expect(cleanTranscription(' 123 !? ')).toBe('')
+    expect(cleanTranscription(' !? … ')).toBe('')
+  })
+})
+
+describe('compareTranscriptions with numbers', () => {
+  it('counts digits as the same words as the reference spells out', () => {
+    expect(compare('I have 3 dogs.', 'I have three dogs').wordErrorRate).toBe(0)
   })
 })
 

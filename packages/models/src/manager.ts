@@ -212,6 +212,17 @@ export class ModelManager {
     }
   }
 
+  /** Frees the space of the models this one replaces, unless the catalog still uses them. */
+  private async removeReplaced(m: CatalogModel): Promise<void> {
+    const listed = new Set(this.deps.catalog.models.map((x) => x.id))
+    for (const id of m.replaces ?? [])
+      if (!listed.has(id))
+        // The new model is installed either way; a folder that cannot be removed is left.
+        await rm(join(this.deps.modelsDir(), id), { recursive: true, force: true }).catch(
+          () => undefined,
+        )
+  }
+
   /** Aborts a running download; partial files are kept so the next download resumes. */
   cancel(id: string): void {
     this.active.get(id)?.abort()
@@ -280,6 +291,7 @@ export class ModelManager {
     await rename(stage, final)
     for (const rev of await this.otherRevisions(m))
       await rm(this.dir(m, rev), { recursive: true, force: true })
+    await this.removeReplaced(m)
     return total
   }
 
