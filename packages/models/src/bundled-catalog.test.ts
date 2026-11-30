@@ -13,11 +13,29 @@ describe('bundled models.json', () => {
     for (const m of catalog.models) expect(m.revision, m.id).toMatch(/^[0-9a-f]{40}$/)
   })
 
-  it('lists one quantized variant, the 8-bit reference voice (D33); the rest is fp32 (D19)', () => {
-    const quantized = catalog.models.flatMap((m) =>
-      m.files.filter((f) => /model_\w+\.onnx$/.test(f.path)).map((f) => `${m.id}/${f.path}`),
+  // D19: models are fp32, except the 8-bit transcription model (D27) and reference voice (D33).
+  it('ships 8-bit weights only for transcription and the reference voice', () => {
+    const weights = (m: (typeof catalog.models)[number]) =>
+      m.files.map((f) => f.path).filter((path) => /\.(onnx|ort)$/.test(path))
+    const fp32 = catalog.models.filter((m) => !['stt-en', 'tts-ref'].includes(m.id))
+    // The exported fp32 models are one file with the plain name; anything else is a new variant.
+    for (const m of fp32) expect(weights(m), m.id).toEqual(['onnx/model.onnx'])
+
+    const eightBit = Object.fromEntries(
+      catalog.models.filter((m) => !fp32.includes(m)).map((m) => [m.id, weights(m)]),
     )
-    expect(quantized).toEqual(['tts-ref/onnx/model_quantized.onnx'])
+    const moonshine = 'model/small-streaming-en/quantized_26_11_07'
+    expect(eightBit).toEqual({
+      'stt-en': [
+        'adapter',
+        'cross_kv',
+        'decoder_kv',
+        'encoder',
+        'frontend.model',
+        'frontend.weights',
+      ].map((name) => `${moonshine}/${name}.ort`),
+      'tts-ref': ['onnx/model_quantized.onnx'],
+    })
   })
 
   it('has unique model ids and pinned download URLs', () => {

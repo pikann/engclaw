@@ -24,11 +24,19 @@ export interface PhoneAlignment {
   span: [number, number] | null
 }
 
-/** Throws nothing: audio too short for the text gets the floor score over the whole clip. */
+/**
+ * Throws nothing: audio too short for the text gets the floor score over the whole clip.
+ *
+ * The backpointers of a long recording would not fit in memory (frames times states: gigabytes at
+ * 15 minutes), so they are kept for `blockFrames` frames at a time. A first pass saves the path
+ * scores at the start of each block, and the traceback recomputes one block after another. The
+ * default, the square root of the frame count, needs the least memory.
+ */
 export function alignPhones(
   rec: PhoneRecognition,
   groups: readonly (readonly string[])[],
   lang = 'en',
+  blockFrames = Math.ceil(Math.sqrt(rec.frames)),
 ): PhoneAlignment {
   const size = rec.vocab.length
   const blank = rec.vocab.indexOf('<pad>')
@@ -86,13 +94,12 @@ export function alignPhones(
   const states = 2 * n + 1
   const emit = (t: number, s: number) =>
     s % 2 === 0 ? rec.logPosteriors[t * size + blank]! : at(t, known[(s - 1) >> 1]!.tokens)
-  /** How many states each state was entered from: 0 stay, 1 step, 2 skip a blank. */
-  const back = new Uint8Array(frames * states)
-  let previous = new Float64Array(states).fill(-Infinity)
-  let current = new Float64Array(states)
-  previous[0] = emit(0, 0)
-  previous[1] = emit(0, 1)
-  for (let t = 1; t < frames; t++) {
+  const block = Math.max(1, Math.floor(blockFrames))
+  /**
+   * The best path score of every state in frame `t`, from those of the frame before. `back` receives
+   * how many states each one was entered from: 0 stay, 1 step, 2 skip a blank.
+   */
+  const advance = (t: number, previous: Float64Array, current: Float64Array, back?: Uint8Array) => {
     for (let s = 0; s < states; s++) {
       let best = previous[s]!
       let from = 0
@@ -108,23 +115,50 @@ export function alignPhones(
         from = 2
       }
       current[s] = best + emit(t, s)
-      back[t * states + s] = from
+      if (back) back[s] = from
     }
+  }
+
+  let previous = new Float64Array(states).fill(-Infinity)
+  let current = new Float64Array(states)
+  previous[0] = emit(0, 0)
+  previous[1] = emit(0, 1)
+  /** Path scores at frames 0, `block`, 2 * `block`... */
+  const checkpoints = [previous.slice()]
+  for (let t = 1; t < frames; t++) {
+    advance(t, previous, current)
     ;[previous, current] = [current, previous]
+    if (t % block === 0) checkpoints.push(previous.slice())
   }
 
   let s = previous[states - 2]! > previous[states - 1]! ? states - 2 : states - 1
   if (previous[s] === -Infinity) return unaligned()
   const first = new Int32Array(n)
   const last = new Int32Array(n).fill(-1)
-  for (let t = frames - 1; t >= 0; t--) {
-    if (s % 2 === 1) {
-      const i = (s - 1) >> 1
-      if (last[i]! < 0) last[i] = t
-      first[i] = t
-    }
-    s -= back[t * states + s]!
+  /** Notes that the path is in state `s` at frame `t`; called from the last frame to the first. */
+  const visit = (t: number) => {
+    if (s % 2 === 0) return
+    const i = (s - 1) >> 1
+    if (last[i]! < 0) last[i] = t
+    first[i] = t
   }
+  const back = new Uint8Array(Math.min(block, frames) * states)
+  const row = (offset: number) => back.subarray(offset * states, (offset + 1) * states)
+  for (let k = checkpoints.length - 1; k >= 0; k--) {
+    // This block's backpointers lead into frames `start + 1` to `end`.
+    const start = k * block
+    const end = Math.min(start + block, frames - 1)
+    previous.set(checkpoints[k]!)
+    for (let t = start + 1; t <= end; t++) {
+      advance(t, previous, current, row(t - start - 1))
+      ;[previous, current] = [current, previous]
+    }
+    for (let t = end; t > start; t--) {
+      visit(t)
+      s -= row(t - start - 1)[s]!
+    }
+  }
+  visit(0)
 
   const scores = known.map((p, i) => {
     // From just after the previous phone to just before the next one.

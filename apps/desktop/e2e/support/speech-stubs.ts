@@ -37,7 +37,11 @@ export interface TtsStep {
 }
 
 export interface SpeechScript {
-  transcribe?: Step<{ text: string; language: string }>[]
+  transcribe?: Step<{
+    text: string
+    language: string
+    segments?: { start: number; end: number; text: string }[]
+  }>[]
   analyze?: Step<unknown>[]
   intonation?: Step<unknown>[]
   tts?: TtsStep[]

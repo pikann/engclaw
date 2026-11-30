@@ -51,4 +51,21 @@ describe('alignPhones', () => {
     expect(alignPhones(rec, [['k'], ['ʒ']]).words[1]).toBeNull()
     expect(alignPhones(rec, [['ʒ']])).toEqual({ words: [null], span: null })
   })
+
+  it('aligns the same however few backpointers it keeps at once', () => {
+    // Noisy posteriors and repeated phones, so many paths compete.
+    let seed = 11
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647
+    const frames = 211
+    const logPosteriors = Float32Array.from({ length: frames * vocab.length }, () =>
+      Math.log(random()),
+    )
+    const rec = { phones: [], confidences: [], spans: [], logPosteriors, frames, vocab }
+    const groups = Array.from({ length: 20 }, (_, i) => (i % 3 ? ['k', 'æ', 't'] : ['t', 't', 'ɑ']))
+    const whole = alignPhones(rec, groups, 'en', frames)
+    expect(whole.span).not.toBeNull()
+    for (const blockFrames of [1, 2, 15, 105, 210])
+      expect(alignPhones(rec, groups, 'en', blockFrames), `${blockFrames}`).toEqual(whole)
+    expect(alignPhones(rec, groups)).toEqual(whole)
+  })
 })

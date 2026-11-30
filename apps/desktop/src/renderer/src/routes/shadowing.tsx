@@ -8,6 +8,7 @@ import { useModelDownload } from '@/components/download-models'
 import { Button } from '@/components/ui/button'
 import { decodeSegmentAudio } from '@/lib/audio/decode'
 import { generateTranscript, TranscriptGenerationError } from '@/lib/generate-transcript'
+import { LANGUAGES } from '@engclaw/pronounce/src/languages'
 import {
   mapYouTubeError,
   parseVideoUrl,
@@ -80,7 +81,8 @@ export function ShadowingPage() {
     try {
       const models = await window.engclaw.models.list()
       if (!current()) return
-      if (!models.some((model) => model.id === `asr-${language}` && model.state === 'ready')) {
+      const speechModel = LANGUAGES[language]?.asrModelId
+      if (!models.some((model) => model.id === speechModel && model.state === 'ready')) {
         setError('noTranscript')
         setLoading(false)
         download.open()
