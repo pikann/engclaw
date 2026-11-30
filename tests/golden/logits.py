@@ -1,7 +1,6 @@
 """Dump Python reference logits for the model-adapter golden test.
 
   python tests/golden/logits.py --model facebook/wav2vec2-lv-60-espeak-cv-ft --name phone --case bundled-developer
-  python tests/golden/logits.py --model facebook/wav2vec2-large-960h --name asr-en --case bundled-developer
 
 Writes tests/golden/logits/<name>-<case>.json with the vocab, blank id, frame count and the logits
 (the Hugging Face processor normalizes the waveform, exactly what the TS adapter must reproduce).

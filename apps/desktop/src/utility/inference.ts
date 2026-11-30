@@ -1,17 +1,23 @@
 import { mandarinReadings, mandarinResult } from './mandarin'
 import { freemem } from 'node:os'
 import type { InferenceProgress, PhonemizeResult } from '@engclaw/ipc-contract'
-import { forcedAlignWords, getLanguage, logSoftmax, type Phonemizer } from '@engclaw/pronounce'
+import { getLanguage, wordTimings, type Phonemizer } from '@engclaw/pronounce'
 import { analyzeSegmentProsody, type SegmentProsody } from '@engclaw/prosody'
-import { analyzeRecording, transcribeAudio, type Control } from './analyze'
+import { analyzeRecording, recognizePhones, transcribeAudio, type Control } from './analyze'
 import { InferenceError } from './errors'
 import type { ModelAdapter } from './model-adapter'
+import type { Transcriber } from './moonshine'
+import type { SileroVad } from './vad'
 
 export type Kind = 'phone' | 'asr'
 
 export interface ServiceDeps {
-  /** Loads the model folder as an adapter (onnxruntime-backed in production). */
+  /** Loads a wav2vec2 model folder as an adapter (onnxruntime-backed in production). */
   loadAdapter(dir: string): Promise<ModelAdapter>
+  /** Loads the English transcription model folder. */
+  loadTranscriber(dir: string): Promise<Transcriber>
+  /** The speech detector shipped with the app, which splits audio for transcription. */
+  speechDetector(path: string): Promise<Pick<SileroVad, 'probabilities'>>
   phonemizer: Phonemizer
   /** Reference-voice audio (16 kHz mono) for a sentence, from the Kokoro speech service. */
   speak(text: string): Promise<Float32Array>
@@ -26,7 +32,10 @@ const LOW_MEMORY_BYTES = 2 ** 30
 
 export interface ModelDirs {
   phone?: string
+  /** The language's transcription model. */
   asr?: string
+  /** Speech detector model file (used with the English transcription model). */
+  vad?: string
 }
 
 export interface CallOptions {
@@ -34,9 +43,11 @@ export interface CallOptions {
   onStage(stage: InferenceProgress['stage']): void
 }
 
+type Model = ModelAdapter | Transcriber
+
 interface Slot {
   dir: string
-  adapter: Promise<ModelAdapter>
+  model: Promise<Model>
 }
 
 /** Longest recording `analyze` / `transcribe` accept (seconds of 16 kHz audio). */
@@ -55,7 +66,7 @@ const STAGE_FOR: Record<Kind, InferenceProgress['stage']> = {
 /**
  * Orchestrates the fixed models behind `analyze / transcribe / phonemize`. Models load lazily on
  * first use, are shared between requests, and are released after an idle period. Requests run one
- * at a time so two fp32 wav2vec2 models are never executing (or loading) concurrently.
+ * at a time so two large models are never executing (or loading) concurrently.
  */
 export class InferenceService {
   private readonly slots = new Map<Kind, Slot>()
@@ -82,12 +93,17 @@ export class InferenceService {
         ctl.stage('scoring')
         return mandarinResult(text, transcript.text)
       }
-      const [phone, asr] = [
-        await this.adapter('phone', dirs.phone, lang.phoneModelId, ctl, ['phone', 'asr']),
-        await this.adapter('asr', dirs.asr, lang.asrModelId, ctl, ['phone', 'asr']),
-      ]
+      const needed = ['phone', 'asr'] as const
+      const phone = await this.adapter('phone', dirs.phone, lang.phoneModelId, ctl, needed)
+      const transcriber = await this.transcriber(dirs, lang.asrModelId, ctl, needed)
+      const detector = await this.detector(dirs)
       return analyzeRecording(
-        { phone, asr, phonemizer: this.deps.phonemizer, reference: this.deps.speak },
+        {
+          phone,
+          transcribe: async (a) => (await transcriber.transcribe(a, detector, ctl.check)).text,
+          phonemizer: this.deps.phonemizer,
+          reference: this.deps.speak,
+        },
         audio,
         text,
         lang.code,
@@ -105,13 +121,20 @@ export class InferenceService {
     return this.exclusive(opts, async (ctl) => {
       assertClipLength(audio)
       const lang = this.language(languageCode)
-      const asr = await this.adapter('asr', dirs.asr, lang.asrModelId, ctl, ['asr'])
+      if (lang.code === 'zh') {
+        const asr = await this.adapter('asr', dirs.asr, lang.asrModelId, ctl, ['asr'])
+        ctl.stage('transcribing')
+        return { text: (await transcribeAudio(asr, audio)).text, language: lang.code }
+      }
+      const transcriber = await this.transcriber(dirs, lang.asrModelId, ctl, ['asr'])
+      const detector = await this.detector(dirs)
       ctl.stage('transcribing')
-      return { text: (await transcribeAudio(asr, audio)).text, language: lang.code }
+      const transcript = await transcriber.transcribe(audio, detector, ctl.check)
+      return { ...transcript, language: lang.code }
     })
   }
 
-  /** Word timings from forced CTC alignment of `text` to `audio`, then pause/stress/pitch analysis. */
+  /** Word timings from the phone model's forced alignment, then pause/stress/pitch analysis. */
   prosody(
     audio: Float32Array,
     text: string,
@@ -121,23 +144,16 @@ export class InferenceService {
   ): Promise<SegmentProsody> {
     return this.exclusive(opts, async (ctl) => {
       const lang = this.language(languageCode)
-      const asr = await this.adapter('asr', dirs.asr, lang.asrModelId, ctl, ['asr'])
-      ctl.stage('transcribing')
-      const out = await asr.run(audio)
-      const logProbs = logSoftmax(out.logits, out.frames, out.vocabSize)
-      const words = text.split(/\s+/).filter(Boolean)
-      let spans
-      try {
-        spans = forcedAlignWords(logProbs, out.frames, asr.vocab, words)
-      } catch (e) {
-        throw new InferenceError('INVALID_INPUT', e instanceof Error ? e.message : String(e))
-      }
-      const frameSec = audio.length / 16000 / out.frames
-      const timed = words.flatMap((w, i) =>
-        spans[i]
-          ? [{ text: w, start: spans[i]!.start * frameSec, end: spans[i]!.end * frameSec }]
-          : [],
-      )
+      // The phone model and its alignment are English only.
+      if (lang.code !== 'en')
+        throw new InferenceError('UNSUPPORTED_LANGUAGE', `no word timing for ${lang.code}`)
+      const phone = await this.adapter('phone', dirs.phone, lang.phoneModelId, ctl, ['phone'])
+      ctl.stage('recognizing-phones')
+      const recognition = recognizePhones(phone, await phone.run(audio))
+      const phonemes = await this.deps.phonemizer.getPhonemesWithWordMapping(text)
+      const timed = wordTimings(recognition, text, phonemes, audio.length / 16000)
+      if (!timed)
+        throw new InferenceError('INVALID_INPUT', 'the audio is too short for the transcript')
       return analyzeSegmentProsody(audio, 16000, timed)
     })
   }
@@ -158,7 +174,7 @@ export class InferenceService {
     clearTimeout(this.idleTimer)
     const slots = [...this.slots.values()]
     this.slots.clear()
-    await Promise.allSettled(slots.map((s) => s.adapter.then((a) => a.dispose())))
+    await Promise.allSettled(slots.map((s) => s.model.then((m) => m.dispose())))
   }
 
   private language(code: string | undefined) {
@@ -167,36 +183,63 @@ export class InferenceService {
     return lang
   }
 
-  private async adapter(
+  private adapter(
     kind: Kind,
     dir: string | undefined,
     modelId: string,
     ctl: Control,
     needed: readonly Kind[],
   ): Promise<ModelAdapter> {
+    return this.model(kind, dir, modelId, ctl, needed, (d) => this.deps.loadAdapter(d))
+  }
+
+  private transcriber(
+    dirs: ModelDirs,
+    modelId: string,
+    ctl: Control,
+    needed: readonly Kind[],
+  ): Promise<Transcriber> {
+    return this.model('asr', dirs.asr, modelId, ctl, needed, (d) => this.deps.loadTranscriber(d))
+  }
+
+  private detector(dirs: ModelDirs) {
+    if (!dirs.vad) throw new InferenceError('FAILED', 'the speech detector model is missing')
+    return this.deps.speechDetector(dirs.vad)
+  }
+
+  /** The model in `kind`'s slot, loading it from `dir` when the slot holds none or another one. */
+  private async model<T extends Model>(
+    kind: Kind,
+    dir: string | undefined,
+    modelId: string,
+    ctl: Control,
+    needed: readonly Kind[],
+    load: (dir: string) => Promise<T>,
+  ): Promise<T> {
     if (!dir) throw new InferenceError('MODEL_MISSING', `model not installed: ${modelId}`, modelId)
     await this.relieveMemoryPressure(needed)
     let slot = this.slots.get(kind)
     if (slot && slot.dir !== dir) {
-      // A new revision was installed: drop the old one before loading the next.
+      // Another language or a new revision: drop the old model before loading the next.
       this.slots.delete(kind)
-      await slot.adapter.then(
-        (a) => a.dispose(),
+      await slot.model.then(
+        (m) => m.dispose(),
         () => undefined,
       )
       slot = undefined
     }
     if (!slot) {
       ctl.stage(STAGE_FOR[kind])
-      const created: Slot = { dir, adapter: this.deps.loadAdapter(dir) }
+      const created: Slot = { dir, model: load(dir) }
       // A failed load must not poison the slot: the next request retries.
-      created.adapter.catch(() => this.slots.get(kind) === created && this.slots.delete(kind))
+      created.model.catch(() => this.slots.get(kind) === created && this.slots.delete(kind))
       this.slots.set(kind, created)
       slot = created
     }
-    const adapter = await slot.adapter
+    // A folder belongs to one catalog model, so it always holds the same kind of model.
+    const model = (await slot.model) as T
     ctl.check()
-    return adapter
+    return model
   }
 
   private async relieveMemoryPressure(needed: readonly Kind[]): Promise<void> {
@@ -204,8 +247,8 @@ export class InferenceService {
     for (const [kind, slot] of [...this.slots]) {
       if (needed.includes(kind)) continue
       this.slots.delete(kind)
-      await slot.adapter.then(
-        (a) => a.dispose(),
+      await slot.model.then(
+        (m) => m.dispose(),
         () => undefined,
       )
     }

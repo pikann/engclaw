@@ -16,7 +16,7 @@ import { kokoroLocation, KOKORO_MODEL_ID } from './tts'
 import { RpcFailure, type UtilityClient } from './utility-client'
 
 /** Bump when the prosody heuristics change so stale cache rows are ignored. */
-const PROSODY_VERSION = 1
+const PROSODY_VERSION = 2
 const MIN_SAMPLES = Math.round(TARGET_SAMPLE_RATE * 0.2)
 
 const fail = (code: InferenceErrorCode, message: string, modelId?: string) =>
@@ -68,36 +68,45 @@ export function registerInferenceHandlers(
     }
   }
 
-  /** Model folders the language needs, or the first missing model as a MODEL_MISSING result. */
-  async function needs(language: string | undefined, withVoice: boolean, withPhone: boolean) {
+  /** Model folders a request needs, or the first missing model as a MODEL_MISSING result. */
+  async function needs(
+    language: string | undefined,
+    use: { voice?: boolean; phone?: boolean; speech?: boolean },
+  ) {
     const lang = getLanguage(language ?? learningLanguage())
     if (!lang) return { error: fail('UNSUPPORTED_LANGUAGE', `unsupported language: ${language}`) }
-    withPhone = withPhone && lang.code !== 'zh'
-    withVoice = withVoice && lang.code !== 'zh'
+    // Mandarin is scored from its transcript alone.
+    const withPhone = !!use.phone && lang.code !== 'zh'
+    const withVoice = !!use.voice && lang.code !== 'zh'
+    const withSpeech = !!use.speech || lang.code === 'zh'
     const phone = withPhone ? await installed(models, lang.phoneModelId) : null
-    const asr = await installed(models, lang.asrModelId)
+    const asr = withSpeech ? await installed(models, lang.asrModelId) : null
     const kokoro = withVoice ? await kokoroLocation(models) : null
     const missing = [
       withPhone && !phone && lang.phoneModelId,
-      !asr && lang.asrModelId,
+      withSpeech && !asr && lang.asrModelId,
       withVoice && !kokoro && KOKORO_MODEL_ID,
     ].find(Boolean)
     if (missing) return { error: fail('MODEL_MISSING', `model not installed: ${missing}`, missing) }
     return {
       lang,
-      params: { models: { phone: phone ?? undefined, asr }, kokoro, language: lang.code },
+      params: {
+        models: { phone: phone ?? undefined, asr: asr ?? undefined, vad: vadModel },
+        kokoro,
+        language: lang.code,
+      },
     }
   }
 
   handle(IPC.inferenceAnalyze, async ({ requestId, audio, text, language }, event) => {
     if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the recording is too short')
-    const n = await needs(language, true, true)
+    const n = await needs(language, { voice: true, phone: true, speech: true })
     if (n.error) return n.error
     return run(event, requestId, 'analyze', { ...n.params, audio, text })
   })
   handle(IPC.inferenceTranscribe, async ({ requestId, audio, language }, event) => {
     if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the recording is too short')
-    const n = await needs(language, false, false)
+    const n = await needs(language, { speech: true })
     if (n.error) return n.error
     return run(event, requestId, 'transcribe', { ...n.params, audio })
   })
@@ -132,7 +141,7 @@ export function registerInferenceHandlers(
       if (cached) return { ok: true, value: cached } as const
       if (cachedOnly || !audio) return { ok: true, value: null } as const
       if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the segment audio is too short')
-      const n = await needs(language, false, false)
+      const n = await needs(language, { phone: true })
       if (n.error) return n.error
       const out = await run<SegmentProsody>(event, null, 'prosody', { ...n.params, audio, text })
       if (out.ok) videos.putProsody(videoId, start, end, text, PROSODY_VERSION, out.value)

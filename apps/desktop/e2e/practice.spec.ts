@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path'
 /**
  * Both practice modes on the real app with Chromium's fake audio capture playing a golden WAV
  * (tests/golden/audio). Without installed models the flow must stop at the model gate; with
- * ENGCLAW_E2E_USER_DATA pointing at a userData folder holding the installed models (phone, asr-en,
+ * ENGCLAW_E2E_USER_DATA pointing at a userData folder holding the installed models (phone, stt-en,
  * kokoro) the full analysis runs.
  */
 const wav = resolve(__dirname, '../../../tests/golden/audio/bundled-developer.wav')

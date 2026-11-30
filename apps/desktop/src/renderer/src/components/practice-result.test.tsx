@@ -12,10 +12,11 @@ import {
   useResultView,
   WordsDetail,
 } from './practice-result'
+import { subScores } from '@/lib/result'
 
 const result = {
   score: 84,
-  acoustic_distance: 7,
+  pace: 80,
   feedback: { code: 'NEEDS_WORK', words: ['thought'] },
   transcribe: 'the sought went',
   prosody: { f0: [100, 120, 110], energy: [0.1, 0.4, 0.2] },
@@ -71,6 +72,23 @@ describe('practice result', () => {
         </MemoryRouter>
       </I18nextProvider>,
     )
+
+  it('leaves the pace tile out where no pace was measured', () => {
+    const saved = { ...result, pace: undefined }
+    const out = html((view) => (
+      <ResultSummary
+        result={saved}
+        view={{ ...view, scores: subScores(saved) }}
+        selected={1}
+        saved={false}
+        onSelect={() => undefined}
+        onTryAgain={() => undefined}
+        onReplay={() => undefined}
+      />
+    ))
+    expect(out.match(/data-testid="result-tile"/g)).toHaveLength(2)
+    expect(out).not.toContain('Pace')
+  })
 
   it('renders the score, sub-scores, marked words and actions', () => {
     const out = html((view) => (

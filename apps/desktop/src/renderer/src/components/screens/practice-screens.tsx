@@ -341,8 +341,8 @@ function ResultSummary({ phase, saved }: { phase: PracticePhase; saved?: boolean
           <ScoreRing score={84} />
           <div className="flex gap-2">
             <Tile label={t('screens.practice.accuracy')} value={88} />
-            <Tile label={t('screens.practice.fluency')} value={79} />
-            <Tile label={t('screens.practice.prosody')} value={80} />
+            <Tile label={t('screens.practice.words')} value={79} />
+            <Tile label={t('screens.practice.pace')} value={80} />
           </div>
         </div>
         <p className="text-muted-foreground text-sm">

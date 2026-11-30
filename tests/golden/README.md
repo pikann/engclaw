@@ -20,16 +20,20 @@ pip install -e /tmp/OpenPronounce pyarrow huggingface_hub
 python tests/golden/generate.py --openpronounce /tmp/OpenPronounce
 ```
 
-## Logits (forced-alignment / prosody golden test)
+## Logits (model adapter and word timing golden tests)
 
-`logits/asr-en-<case>.json` holds wav2vec2-large-960h logits (Hugging Face, fp32) for `bundled-harvard` and
-`bundled-developer`, used by `apps/desktop/src/utility/prosody.golden.test.ts`. Regenerate with
-`python tests/golden/logits.py --model facebook/wav2vec2-large-960h --name asr-en --case <case>`
+`model-adapter.golden.test.ts` compares the app's phone model output with
+`logits/phone-bundled-developer.json` (not committed). Make it with
+`python tests/golden/logits.py --model facebook/wav2vec2-lv-60-espeak-cv-ft --name phone --case bundled-developer`
 (needs `torch`, `transformers`, `soundfile`).
+
+`logits/phone-timing-<case>.json` holds the app's phone model log posteriors for `bundled-harvard` and
+`bundled-developer`, used by `prosody.golden.test.ts`: only the blank and the tokens of the case's
+expected phones, rounded to 2 decimals, with those phones per word (`words`). To regenerate, run the
+`phone` model on the case's audio and keep those columns.
 
 ## Caveats
 
-- Upstream's reference voice is gTTS (network, can change over time), while Engclaw uses Kokoro. `score` and
-  `acoustic_distance` are therefore **not** directly comparable; compare phones, errors, PER, transcript and
-  prosody strictly, and the score only through the TS pipeline run on the stored reference audio.
+- Engclaw has its own score and English transcription model, so upstream's `score`, `acoustic_distance` and
+  `transcribe` are **not** comparable; compare phones, errors, PER and prosody.
 - Generated with upstream commit `74bc17ea406e6f057f15eea0e70951e1931af868` (v0.3.0) on CPU. Record the new commit here if you regenerate against another one.

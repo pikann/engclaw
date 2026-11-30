@@ -130,7 +130,7 @@ async function openCachedSession() {
       ).run(seed.video, 'en', JSON.stringify([{ start: 10, dur: 3, text: seed.text }]), 1)
       db.prepare(
         'INSERT INTO segment_prosody (video_id, start_ms, end_ms, text, version, result) VALUES (?, ?, ?, ?, ?, ?)',
-      ).run(seed.video, 10000, 13000, seed.text, 1, JSON.stringify(seed.prosody))
+      ).run(seed.video, 10000, 13000, seed.text, 2, JSON.stringify(seed.prosody))
       db.close()
     },
     { video: VIDEO, text: SENTENCE, prosody },

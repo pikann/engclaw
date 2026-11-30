@@ -544,7 +544,7 @@ test('Mandarin practice asks for only the Mandarin model before downloading', as
     await page.getByTestId('practice-analyze').click()
     await expect(page.getByTestId('model-download-dialog')).toBeVisible()
     await expect(page.getByTestId('model-download-row-asr-zh')).toBeVisible()
-    await expect(page.getByTestId('model-download-row-asr-en')).toHaveCount(0)
+    await expect(page.getByTestId('model-download-row-stt-en')).toHaveCount(0)
     await expect(page.getByTestId('model-download-row-phone')).toHaveCount(0)
     await expect(page.getByTestId('model-download-row-tts-ref')).toHaveCount(0)
   } finally {

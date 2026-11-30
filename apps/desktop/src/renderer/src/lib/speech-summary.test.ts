@@ -37,7 +37,6 @@ function golden(errors: PronunciationResult['differences']['errors']): Pronuncia
   return {
     score: 72.5,
     distance: 10,
-    acoustic_distance: 8,
     differences: {
       word_distance: 2,
       phoneme_distance: 3,

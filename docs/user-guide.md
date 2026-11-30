@@ -6,9 +6,10 @@ Engclaw helps you practise English pronunciation. Everything runs on your comput
 
 The first time you use a scoring feature, Engclaw asks to download its speech models. The dialog shows each model's name, size and license and the free space on your disk.
 
-- Total download is about 2.6 GB. You can pause and resume; an interrupted download continues where it stopped, and every file is checked against a checksum.
+- Total download is about 1.5 GB. You can pause and resume; an interrupted download continues where it stopped, and every file is checked against a checksum.
 - Models are stored in the app data folder. To put them on another drive, open **Settings → AI models → Change folder** (or "Advanced: download location" in the dialog). Models already downloaded are not moved.
 - Once installed, practice and the game work offline.
+- After an update that replaces a model, the app asks to download the new one and then deletes the old files.
 
 | Model              | Needed for                   |
 | ------------------ | ---------------------------- |
@@ -23,7 +24,7 @@ Open **Practice** and choose a mode:
 - **Read aloud**: type or paste a sentence, press the record button, read it, and stop (or let it stop after silence).
 - **Speak freely**: say anything; Engclaw transcribes it and scores your sounds against what you said.
 
-The result shows an overall score out of 100 and tabs for **Result**, **Phonemes**, **Pitch** and **Words**:
+The result shows an overall score out of 100 and, beside it, **Accuracy** (sounds said as expected), **Words** (words the app recognised; not part of the score) and **Pace** (your speed against the reference voice; 100 is as fast or faster). Tabs show **Result**, **Phonemes**, **Pitch** and **Words**:
 
 - **Phonemes** compares the sounds you made with the expected sounds, and marks the differences.
 - **Pitch** and energy charts compare your intonation with a reference.
@@ -79,15 +80,15 @@ Converse is a speaking-practice chat with an AI agent. It needs a provider you s
 
 Use **Learning language** in the top bar to select **English** or **Chinese (China)**. This is separate from the interface language in Settings. The choice is saved across restarts. Switching starts a new practice session, stops playback and clears the previous dictionary selection and shadowing session.
 
-| Feature | English | Chinese (China / Mandarin) |
-| --- | --- | --- |
-| Dictionary | English definitions, IPA, roots and families | Offline CC-CEDICT; search simplified/traditional characters, pinyin with or without tones, or English definitions; display simplified Chinese, pinyin and English meanings |
-| Practice | Existing phone-level scoring | Record or import audio; recognize Mandarin and compare characters against your sentence; free speaking uses Mandarin transcription |
-| Hear reference | Kokoro | Bundled espeak-ng Mandarin voice (basic synthetic speech) |
-| Shadowing | English captions, IPA | Mandarin captions (`zh`, `zh-CN`, `zh-Hans`, `cmn`), pinyin, Chinese word lookup, dictation and recording |
-| Converse | English speaking partner | Mandarin speaking partner with simplified Chinese replies, Mandarin transcription and speech; requires your AI provider |
-| History | English attempts | Mandarin attempts, stored separately by language |
-| Game, roots and flashcards | Existing English corpus | Not yet available; English content is not shown as Mandarin material |
+| Feature                    | English                                      | Chinese (China / Mandarin)                                                                                                                                                 |
+| -------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dictionary                 | English definitions, IPA, roots and families | Offline CC-CEDICT; search simplified/traditional characters, pinyin with or without tones, or English definitions; display simplified Chinese, pinyin and English meanings |
+| Practice                   | Existing phone-level scoring                 | Record or import audio; recognize Mandarin and compare characters against your sentence; free speaking uses Mandarin transcription                                         |
+| Hear reference             | Kokoro                                       | Bundled espeak-ng Mandarin voice (basic synthetic speech)                                                                                                                  |
+| Shadowing                  | English captions, IPA                        | Mandarin captions (`zh`, `zh-CN`, `zh-Hans`, `cmn`), pinyin, Chinese word lookup, dictation and recording                                                                  |
+| Converse                   | English speaking partner                     | Mandarin speaking partner with simplified Chinese replies, Mandarin transcription and speech; requires your AI provider                                                    |
+| History                    | English attempts                             | Mandarin attempts, stored separately by language                                                                                                                           |
+| Game, roots and flashcards | Existing English corpus                      | Not yet available; English content is not shown as Mandarin material                                                                                                       |
 
 The Mandarin model (`asr-zh`, about 1.28 GB) is downloaded with the usual consent prompt when first needed. Dictionary lookup, pinyin and synthesized Mandarin speech do not require that download. From source, build the bundled speech executable with `bun run --cwd apps/desktop espeak` (requires CMake and a C/C++ compiler). Packaged apps include it.
 

@@ -24,6 +24,8 @@ export const CatalogModel = z.object({
   /** Git SHA the files are pinned to; also the install folder name. */
   revision: z.string().regex(/^[\w.-]+$/),
   files: z.array(CatalogFile).min(1),
+  /** Ids of retired models: their folders are deleted once this model is installed. */
+  replaces: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]*$/)).optional(),
 })
 
 /** Shape of the `models.json` shipped with the app. */

@@ -10,6 +10,7 @@ import { InferenceError, toInferenceError } from './errors'
 import { InferenceService, type ModelDirs } from './inference'
 import { analyzeIntonation } from './intonation'
 import { loadModelAdapter } from './model-adapter'
+import { loadMoonshine, MOONSHINE_FILES } from './moonshine'
 import type { RpcCancel, RpcRequest, RpcResult } from './rpc'
 import { runSmoke } from './smoke'
 import { SpeechService } from './speech'
@@ -49,6 +50,8 @@ let kokoroDirs: { modelDir: string; cacheDir: string } | null = null
 
 const inference = new InferenceService({
   loadAdapter: loadModelAdapter,
+  loadTranscriber: (dir) => loadMoonshine(join(dir, MOONSHINE_FILES)),
+  speechDetector: vadFor,
   phonemizer,
   speak: async (text) => {
     if (!kokoroDirs)

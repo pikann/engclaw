@@ -1,7 +1,7 @@
 import type { PronunciationResult } from '@engclaw/ipc-contract'
 import { opcodes } from '@engclaw/pronounce/src/levenshtein'
 import { splitWords } from '@engclaw/pronounce/src/compare'
-import { scoreParts } from '@engclaw/pronounce/src/score'
+import { spellNumbers } from '@engclaw/pronounce/src/numbers'
 
 /** Pure view-model helpers for the result card (OpenPronounce result UI parity). */
 
@@ -43,16 +43,31 @@ export interface WordRecognition {
 
 /** Align recognized words by position so repeated words are each checked once. */
 export function recognizeWords(expected: readonly string[], transcript: string): WordRecognition[] {
-  const heard = splitWords(transcript.replace(/’/gu, "'"))
-  const normalized = expected.map((word) => word.toLowerCase().replace(/’/gu, "'"))
-  const result: WordRecognition[] = normalized.map(() => ({ matched: false }))
-  for (const [tag, i1, i2, j1, j2] of opcodes(normalized, heard)) {
+  // Numbers are compared as the words they are said as: `25` is "twenty five" on both sides.
+  const words = (text: string) => splitWords(spellNumbers(text.replace(/’/gu, "'")))
+  const heard = words(transcript)
+  const parts = expected.flatMap((word, owner) => {
+    const own = words(word)
+    return (own.length ? own : [word.toLowerCase()]).map((part) => ({ part, owner }))
+  })
+  const matched: WordRecognition[] = parts.map(() => ({ matched: false }))
+  for (const [tag, i1, i2, j1, j2] of opcodes(
+    parts.map((p) => p.part),
+    heard,
+  )) {
     if (tag === 'equal' || (tag === 'replace' && i2 - i1 === j2 - j1)) {
       for (let i = i1; i < i2; i++)
-        result[i] = { matched: tag === 'equal', heard: heard[j1 + i - i1] }
+        matched[i] = { matched: tag === 'equal', heard: heard[j1 + i - i1] }
     }
   }
-  return result
+  return expected.map((_, owner) => {
+    const mine = matched.filter((_, i) => parts[i]!.owner === owner)
+    const said = mine.flatMap((m) => (m.heard ? [m.heard] : []))
+    return {
+      matched: mine.every((m) => m.matched),
+      ...(said.length ? { heard: said.join(' ') } : {}),
+    }
+  })
 }
 
 /** Position of the first flagged word, or null when every word is fine. */
@@ -99,21 +114,21 @@ export const scoreTone = (score: number): ScoreTone =>
 export const heardText = (result: PronunciationResult): string => result.transcribe.trim()
 
 export interface SubScores {
+  /** Share of sounds said as expected. */
   accuracy: number
-  fluency: number
-  prosody: number
+  /** Share of words the transcription recognised; not part of the score. */
+  words: number
+  /** Speaking pace against the reference voice; null where it is not measured (Mandarin). */
+  pace: number | null
 }
 
-/** The tiles beside the ring: the same three components the overall score blends. */
+const percent = (x: number) => Math.round(Math.min(100, Math.max(0, x)))
+
+/** The tiles beside the ring. */
 export function subScores(result: PronunciationResult): SubScores {
-  const p = scoreParts({
-    acousticDistance: result.acoustic_distance,
-    phonemeErrorRate: result.differences.phoneme_error_rate,
-    wordErrorRate: result.differences.word_error_rate,
-  })
   return {
-    accuracy: Math.round(p.phoneme),
-    fluency: Math.round(p.word),
-    prosody: Math.round(p.acoustic),
+    accuracy: percent(100 * (1 - result.differences.phoneme_error_rate)),
+    words: percent(100 * (1 - result.differences.word_error_rate)),
+    pace: result.pace === undefined ? null : percent(result.pace),
   }
 }

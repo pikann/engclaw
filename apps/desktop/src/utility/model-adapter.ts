@@ -20,7 +20,7 @@ export interface ModelOutput {
   logits: Float32Array
   frames: number
   vocabSize: number
-  /** Last-layer hidden states, flat `(frames, hiddenSize)`; only for exports that have them (asr-en). */
+  /** Last-layer hidden states, flat `(frames, hiddenSize)`; only for exports that have them. */
   hidden?: Float32Array
   hiddenSize?: number
 }
