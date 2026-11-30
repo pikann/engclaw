@@ -1,9 +1,8 @@
-import { ENERGY_MAX, extractEnergy, extractF0 } from './contour'
+import { ENERGY_MAX, extractEnergy } from './contour'
+import { pitchAt, type PitchTrack } from './pitch'
 
+/** Samples per contour frame, the energy contour's hop. */
 const HOP = 512
-/** Wider than the pronunciation chart's 50-300 Hz: higher voices and noisy video audio need the headroom. */
-const F0_MIN = 75
-const F0_MAX = 500
 
 export interface Contour {
   /** Hz per frame, 0 where unvoiced. */
@@ -43,12 +42,15 @@ const SILENCE = ENERGY_MAX * 0.1
 const MIN_PAUSE_SEC = 0.15
 const ENERGY_WEIGHT = 4 / ENERGY_MAX
 
-export function extractContour(audio: Float32Array, sampleRate: number): Contour {
-  return {
-    f0: extractF0(audio, { sampleRate, fmin: F0_MIN, fmax: F0_MAX }),
-    energy: extractEnergy(audio),
-    frameSec: HOP / sampleRate,
-  }
+/** The pitch and energy of `audio` on the same frames. `pitch` is the audio's pitch track. */
+export function extractContour(
+  audio: Float32Array,
+  sampleRate: number,
+  pitch: PitchTrack,
+): Contour {
+  const energy = extractEnergy(audio, 2048, HOP)
+  const frameSec = HOP / sampleRate
+  return { f0: pitchAt(pitch, energy.length, frameSec), energy, frameSec }
 }
 
 /** True when the contour has enough voiced frames to compare pitch. */

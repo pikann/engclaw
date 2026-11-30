@@ -17,11 +17,7 @@ y[m] += rng.normal(0, 0.05, m.sum())
 y = y.astype(np.float32)
 q = np.round(y * 32767).astype(np.int16)
 y = q.astype(np.float32) / 32767  # what TS will decode
-f0, vf, vp = librosa.pyin(y, fmin=50, fmax=300, sr=sr)
 r = librosa.feature.rms(y=y)[0]
-z = np.nan_to_num(f0)
-idx = np.arange(len(z)); vm = z > 0
-f0i = np.interp(idx, idx[vm], z[vm])
 en = (r - r.min()) / (r.max() - r.min()) * 250
-json.dump(dict(sampleRate=sr, f0Interp=f0i.tolist(), energy=en.tolist(), pcm16=__import__('base64').b64encode(q.tobytes()).decode(),
-               f0=[None if np.isnan(v) else float(v) for v in f0], rms=r.tolist()), open(sys.argv[1], 'w'))
+json.dump(dict(sampleRate=sr, energy=en.tolist(), pcm16=__import__('base64').b64encode(q.tobytes()).decode(),
+               rms=r.tolist()), open(sys.argv[1], 'w'))

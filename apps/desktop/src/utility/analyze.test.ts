@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PronunciationResult } from '@engclaw/ipc-contract'
 import { CachedPhonemizer, type PhonemizeBackend } from '@engclaw/pronounce'
+import { CHART_PITCH_RANGE, type PitchRange } from '@engclaw/prosody'
 import { analyzeRecording, type Control } from './analyze'
 import { InferenceError } from './errors'
 import type { ModelAdapter, ModelOutput } from './model-adapter'
@@ -39,6 +40,18 @@ const adapter = (run: (s: Float32Array) => ModelOutput): ModelAdapter => ({
 
 const audio = new Float32Array(16000).map((_, i) => Math.sin(i / 20))
 
+/** A pitch tracker that hears nothing for half a second, then 200 Hz, and notes what it was asked. */
+const asked: PitchRange[] = []
+const pitch = {
+  track: async (a: Float32Array, range: PitchRange) => {
+    asked.push(range)
+    const f0 = Float32Array.from({ length: Math.floor(a.length / 256) }, (_, i) =>
+      i < 31 ? 0 : 200,
+    )
+    return { f0, frameSec: 0.016 }
+  },
+}
+
 /** A recording and a different reference voice, told apart by identity. */
 const voice = new Float32Array(16000)
 const deps = (said: number[], heard: string) => ({
@@ -46,6 +59,7 @@ const deps = (said: number[], heard: string) => ({
   transcribe: async () => heard,
   phonemizer: new CachedPhonemizer(backend),
   reference: async () => voice,
+  pitch,
 })
 
 describe('analyzeRecording', () => {
@@ -63,6 +77,13 @@ describe('analyzeRecording', () => {
     expect(result).not.toHaveProperty('acoustic_distance')
     expect(result.prosody.f0.length).toBeGreaterThan(0)
     expect(result.prosody.f0.length).toBe(result.prosody.energy.length)
+  })
+
+  it('charts the tracked pitch on the energy frames, filling unvoiced gaps', async () => {
+    asked.length = 0
+    const result = await analyzeRecording(deps([1, 2], 'Hi.'), audio, 'hi', 'en', ctl)
+    expect(asked).toEqual([CHART_PITCH_RANGE])
+    expect(result.prosody.f0).toEqual(new Array(result.prosody.energy.length).fill(200))
   })
 
   it('flags a mispronounced word and scores it lower', async () => {

@@ -11,10 +11,11 @@ import { InferenceService, type ModelDirs } from './inference'
 import { analyzeIntonation } from './intonation'
 import { loadModelAdapter } from './model-adapter'
 import { loadMoonshine, MOONSHINE_FILES } from './moonshine'
+import { loadSwiftF0 } from './pitch'
 import type { RpcCancel, RpcRequest, RpcResult } from './rpc'
 import { runSmoke } from './smoke'
 import { SpeechService } from './speech'
-import { loadSileroVad, type SileroVad } from './vad'
+import { loadSileroVad } from './vad'
 
 const espeak = new EspeakProcess(resolveEspeak())
 const phonemizer = new CachedPhonemizer(espeak)
@@ -34,16 +35,22 @@ function speechFor(modelDir: string, cacheDir: string): Promise<SpeechService> {
 }
 process.on('exit', () => phonemizer.dispose())
 
-// The speech detector loads on the first recording and stays. It answers outside the inference
-// queue, so a running analysis does not hold its requests back in line.
-let vad: Promise<SileroVad> | null = null
-function vadFor(modelPath: string): Promise<SileroVad> {
-  if (!vad) {
-    vad = loadSileroVad(modelPath)
-    vad.catch(() => (vad = null))
+/** Loads once, on first use, and keeps the result; a failed load is tried again next time. */
+function once<T>(load: (path: string) => Promise<T>): (path: string) => Promise<T> {
+  let loaded: Promise<T> | null = null
+  return (path) => {
+    if (!loaded) {
+      loaded = load(path)
+      loaded.catch(() => (loaded = null))
+    }
+    return loaded
   }
-  return vad
 }
+
+// The two models shipped with the app load on first use and stay. The speech detector and
+// intonation answer outside the inference queue, so a running analysis does not hold them back.
+const vadFor = once((path) => loadSileroVad(path))
+const pitchFor = once((path) => loadSwiftF0(path))
 
 // Set by each request that carries it: where the reference-voice model and its audio cache live.
 let kokoroDirs: { modelDir: string; cacheDir: string } | null = null
@@ -52,6 +59,7 @@ const inference = new InferenceService({
   loadAdapter: loadModelAdapter,
   loadTranscriber: (dir) => loadMoonshine(join(dir, MOONSHINE_FILES)),
   speechDetector: vadFor,
+  pitchTracker: pitchFor,
   phonemizer,
   speak: async (text) => {
     if (!kokoroDirs)
@@ -92,7 +100,7 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
     case 'transcribe':
       return inference.transcribe(p.audio!, p.language, p.models ?? {}, opts)
     case 'intonation':
-      return analyzeIntonation(p.audio!, p.reference!)
+      return analyzeIntonation(p.audio!, p.reference!, await pitchFor(p.modelPath!))
     case 'prosody':
       return inference.prosody(p.audio!, p.text!, p.language, p.models ?? {}, opts)
     case 'phonemize':

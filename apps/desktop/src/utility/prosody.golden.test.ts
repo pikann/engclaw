@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wordTimings, type PhoneRecognition } from '@engclaw/pronounce'
-import { analyzeSegmentProsody, type SegmentProsody } from '@engclaw/prosody'
+import { analyzeSegmentProsody, SPEECH_PITCH_RANGE, type SegmentProsody } from '@engclaw/prosody'
+import { loadBundledPitch } from './pitch.testing'
 
 /**
  * Word timing + prosody on the golden reference audio. The phone model's log posteriors (only the
- * tokens of the expected phones) were dumped once (see tests/golden/README.md), so no model runs
- * here.
+ * tokens of the expected phones) were dumped once (see tests/golden/README.md), so only the
+ * bundled pitch model runs here.
  */
 const SR = 16000
 const root = new URL('../../../../tests/golden/', import.meta.url)
@@ -19,7 +20,9 @@ function wav(name: string): Float32Array {
   return Float32Array.from(pcm, (v) => v / 32768)
 }
 
-function analyze(name: string): { audio: Float32Array; result: SegmentProsody } {
+const tracker = await loadBundledPitch()
+
+async function analyze(name: string): Promise<{ audio: Float32Array; result: SegmentProsody }> {
   const g = JSON.parse(readFileSync(new URL(`logits/phone-timing-${name}.json`, root), 'utf8')) as {
     frames: number
     vocab: string[]
@@ -39,7 +42,8 @@ function analyze(name: string): { audio: Float32Array; result: SegmentProsody } 
   }
   const audio = wav(name)
   const timed = wordTimings(recognition, text, g.words, audio.length / SR)!
-  return { audio, result: analyzeSegmentProsody(audio, SR, timed) }
+  const pitch = await tracker.track(audio, SPEECH_PITCH_RANGE)
+  return { audio, result: analyzeSegmentProsody(audio, SR, timed, pitch) }
 }
 
 /** First and last 10 ms frame louder than 5% of the loudest frame: where the speech really is. */
@@ -58,8 +62,11 @@ function speechBounds(audio: Float32Array): { onset: number; offset: number } {
   }
 }
 
+const harvard = await analyze('bundled-harvard')
+const developer = await analyze('bundled-developer')
+
 describe('golden prosody (bundled-harvard, six sentences read with gaps)', () => {
-  const { audio, result } = analyze('bundled-harvard')
+  const { audio, result } = harvard
   // Last word of each sentence: lingers, odour, zest, ham, favorite.
   const sentenceEnds = [6, 14, 21, 28, 34]
 
@@ -105,7 +112,7 @@ describe('golden prosody (bundled-harvard, six sentences read with gaps)', () =>
 })
 
 describe('golden prosody (bundled-developer, one short sentence)', () => {
-  const { result } = analyze('bundled-developer')
+  const { result } = developer
 
   it('has no pause and keeps the word order', () => {
     expect(result.pauses).toEqual([])

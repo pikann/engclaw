@@ -8,6 +8,7 @@ import { EspeakProcess } from './espeak'
 import { DEFAULT_KOKORO_FILES, loadKokoro } from './kokoro'
 import { loadModelAdapter, ortBackend } from './model-adapter'
 import { loadMoonshine, MOONSHINE_FILES } from './moonshine'
+import { loadBundledPitch } from './pitch.testing'
 import { loadSileroVad } from './vad'
 
 /**
@@ -15,7 +16,7 @@ import { loadSileroVad } from './vad'
  * Needs the real models and espeak-ng, so it only runs when they are present:
  *   ENGCLAW_MODEL_PHONE=<phone folder> ENGCLAW_MODEL_STT=<stt-en folder> \
  *   ENGCLAW_MODEL_KOKORO=<kokoro folder> [ESPEAK_NG=<binary>] vitest run pipeline.golden
- * (the speech detector comes from `bun run vad`).
+ * (the speech detector and pitch models come from `bun run vad` and `bun run pitch`).
  *
  * Strict: expected phones, heard phones, word error flags. Tolerant: PER, prosody length, share of
  * cases transcribed at all. The transcript and the score are not compared: upstream uses another
@@ -68,6 +69,7 @@ describe.skipIf(!ready || !existsSync(new URL('cases/', golden)))(
       const vad = await loadSileroVad(
         fileURLToPath(new URL('../../resources/vad/silero_vad_16k_op15.onnx', import.meta.url)),
       )
+      const pitch = await loadBundledPitch()
       const kokoro = await loadKokoro({ dir: dirs.kokoro!, ...DEFAULT_KOKORO_FILES }, (l) =>
         espeak.phonemize(l),
       )
@@ -87,6 +89,7 @@ describe.skipIf(!ready || !existsSync(new URL('cases/', golden)))(
               transcribe: async (a) => (await stt.transcribe(a, vad, () => undefined)).text,
               phonemizer,
               reference: (t) => kokoro.synthesize(t),
+              pitch,
             },
             audio,
             c.text,
@@ -123,6 +126,7 @@ describe.skipIf(!ready || !existsSync(new URL('cases/', golden)))(
         await phone.dispose()
         await stt.dispose()
         await vad.dispose()
+        await pitch.dispose()
         espeak.dispose()
       }
     }, 900_000)

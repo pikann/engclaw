@@ -10,6 +10,7 @@ on:
       - 'apps/desktop/src/utility/**'
       - 'scripts/espeak/**'
       - 'scripts/vad/**'
+      - 'scripts/pitch/**'
       - 'scripts/perf/**'
       - '.github/workflows/packaging.yml'
 
@@ -34,6 +35,9 @@ jobs:
       - name: Fetch the speech detector model
         working-directory: .
         run: bun run vad
+      - name: Fetch the pitch model
+        working-directory: .
+        run: bun run pitch
       - name: Build bundled espeak-ng
         working-directory: .
         run: ./scripts/espeak/build.sh

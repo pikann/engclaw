@@ -134,6 +134,9 @@ export const MIGRATIONS: readonly string[] = [
    CREATE INDEX agent_message_conv ON agent_message (conversation_id, id);`,
   // Explanation cards shown with an assistant reply, stored as validated JSON.
   `ALTER TABLE agent_message ADD COLUMN cards TEXT NOT NULL DEFAULT '[]';`,
+  // Reference contours from the previous pitch tracker (pYIN) must not be compared with SwiftF0
+  // ones; they are re-extracted on demand.
+  `DELETE FROM contours;`,
 ]
 
 export class FutureSchemaError extends Error {

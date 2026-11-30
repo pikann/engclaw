@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { compareIntonation, toSemitones, trimSilence, type Contour } from './intonation'
+import {
+  compareIntonation,
+  extractContour,
+  toSemitones,
+  trimSilence,
+  type Contour,
+} from './intonation'
 
 const FRAME = 0.032
 
@@ -31,6 +37,19 @@ describe('toSemitones', () => {
     expect(st[0]).toBeCloseTo(0)
     expect(st[1]).toBeNaN()
     expect(st[2]).toBeCloseTo(12)
+  })
+})
+
+describe('extractContour', () => {
+  it('puts a pitch track and the energy on the same 32 ms frames', () => {
+    const audio = new Float32Array(16000).map((_, i) => (i < 8000 ? 0 : Math.sin(i / 10)))
+    const f0 = Float32Array.from({ length: 62 }, (_, i) => (i < 31 ? 0 : 100 + i))
+    const c = extractContour(audio, 16000, { f0, frameSec: 0.016 })
+    expect(c.frameSec).toBe(0.032)
+    expect(c.f0.length).toBe(32)
+    expect(c.energy.length).toBe(32)
+    expect([c.f0[10], c.f0[20], c.f0[31]]).toEqual([0, 140, 161])
+    expect(c.energy[25]!).toBeGreaterThan(c.energy[5]!)
   })
 })
 

@@ -219,6 +219,7 @@ void app.whenReady().then(async () => {
   createWindow()
   if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())
   const inference = new UtilityClient(startUtility)
+  const resources = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
   registerTtsHandlers(
     inference,
     models,
@@ -230,11 +231,10 @@ void app.whenReady().then(async () => {
     models,
     store.videos,
     () => store.settings.get().learningLanguage,
-    join(
-      app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources'),
-      'vad',
-      'silero_vad_16k_op15.onnx',
-    ),
+    {
+      vad: join(resources, 'vad', 'silero_vad_16k_op15.onnx'),
+      pitch: join(resources, 'pitch', 'swiftf0.onnx'),
+    },
   )
   if (!process.env['ENGCLAW_SMOKE']) startAutoUpdate(() => store.settings.get().checkForUpdates)
 })

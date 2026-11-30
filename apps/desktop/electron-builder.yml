@@ -13,6 +13,9 @@ extraResources:
   # Silero VAD (MIT): finds speech before any model is downloaded.
   - from: resources/vad
     to: vad
+  # SwiftF0 (MIT): pitch for the charts, intonation and word stress.
+  - from: resources/pitch
+    to: pitch
   - from: resources/data/cedict.txt.gz
     to: cedict.txt.gz
   - from: resources/data/dictionary.sqlite

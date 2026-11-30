@@ -46,24 +46,42 @@ describe('release workflow', () => {
   })
 })
 
-describe('speech detector in installers', () => {
-  const { assertSpeechDetector } = createRequire(import.meta.url)(
+describe('bundled models in installers', () => {
+  const { assertBundledModels } = createRequire(import.meta.url)(
     '../apps/desktop/build/after-pack.cjs',
-  ) as { assertSpeechDetector(resourcesDir: string): void }
+  ) as { assertBundledModels(resourcesDir: string): void }
 
   // These workflows call electron-builder directly, so the package.json `pre*` hooks never run.
-  it.each(['release.yml', 'packaging.yml'])('%s fetches the model before packaging', (name) => {
+  it.each(['release.yml', 'packaging.yml'])('%s fetches the models before packaging', (name) => {
     const text = read('.github/workflows', name)
-    const fetched = text.indexOf('run: bun run vad')
-    expect(fetched).toBeGreaterThan(-1)
-    expect(fetched).toBeLessThan(text.indexOf('bunx electron-builder'))
+    for (const step of ['run: bun run vad', 'run: bun run pitch']) {
+      expect(text.indexOf(step), step).toBeGreaterThan(-1)
+      expect(text.indexOf(step), step).toBeLessThan(text.indexOf('bunx electron-builder'))
+    }
   })
 
-  it('fails a build whose packaged resources lack the model', () => {
+  // The unit tests use the real files, and the e2e app runs from the source tree.
+  it.each(['ci.yml', 'e2e.yml'])('%s fetches the models', (name) => {
+    const text = read('.github/workflows', name)
+    expect(text).toContain('run: bun run vad')
+    expect(text).toContain('run: bun run pitch')
+  })
+
+  it('packages both model folders', () => {
+    expect(builder).toMatch(/from: resources\/vad\n\s+to: vad/)
+    expect(builder).toMatch(/from: resources\/pitch\n\s+to: pitch/)
+  })
+
+  it('fails a build whose packaged resources lack a model', () => {
     const resources = mkdtempSync(join(tmpdir(), 'engclaw-resources-'))
-    expect(() => assertSpeechDetector(resources)).toThrow('bun run vad')
-    mkdirSync(join(resources, 'vad'))
-    writeFileSync(join(resources, 'vad', 'silero_vad_16k_op15.onnx'), 'model')
-    expect(() => assertSpeechDetector(resources)).not.toThrow()
+    const add = (dir: string, file: string) => {
+      mkdirSync(join(resources, dir))
+      writeFileSync(join(resources, dir, file), 'model')
+    }
+    expect(() => assertBundledModels(resources)).toThrow('bun run vad')
+    add('vad', 'silero_vad_16k_op15.onnx')
+    expect(() => assertBundledModels(resources)).toThrow('bun run pitch')
+    add('pitch', 'swiftf0.onnx')
+    expect(() => assertBundledModels(resources)).not.toThrow()
   })
 })

@@ -16,9 +16,10 @@ import {
   type PhoneRecognition,
   type Phonemizer,
 } from '@engclaw/pronounce'
-import { extractEnergy, extractF0, interpolateF0 } from '@engclaw/prosody'
+import { CHART_PITCH_RANGE, extractContour, interpolateF0 } from '@engclaw/prosody'
 import { InferenceError } from './errors'
 import type { ModelAdapter } from './model-adapter'
+import type { PitchTracker } from './pitch'
 
 export interface Control {
   stage(stage: InferenceProgress['stage']): void
@@ -67,6 +68,8 @@ export interface AnalyzeDeps {
   phonemizer: Phonemizer
   /** Reference-voice audio (16 kHz) for the sentence. */
   reference(text: string): Promise<Float32Array>
+  /** The pitch charted with the result. */
+  pitch: Pick<PitchTracker, 'track'>
 }
 
 /**
@@ -135,7 +138,7 @@ export async function analyzeRecording(
     return end > start ? [start, end] : null
   })
 
-  const f0 = interpolateF0(extractF0(audio, { sampleRate: SAMPLE_RATE }))
+  const chart = extractContour(audio, SAMPLE_RATE, await deps.pitch.track(audio, CHART_PITCH_RANGE))
   return {
     score: speechScore(features),
     pace: round(paceScore(features.logLength), 1),
@@ -176,8 +179,8 @@ export async function analyzeRecording(
     transcribe: transcript,
     language,
     prosody: {
-      f0: Array.from(f0, (v) => round(v, 3)),
-      energy: Array.from(extractEnergy(audio), (v) => round(v, 3)),
+      f0: Array.from(interpolateF0(chart.f0), (v) => round(v, 3)),
+      energy: Array.from(chart.energy, (v) => round(v, 3)),
     },
   }
 }

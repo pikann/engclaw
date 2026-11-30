@@ -92,7 +92,7 @@ Use the download buttons at the top of this page (or pick a file from [GitHub Re
 
 ## Models
 
-Models are not bundled or committed. They are downloaded from Hugging Face Hub the first time a feature needs them, verified by SHA-256 checksum, and stored in the app data directory (you can change the folder in Settings → AI models). The app uses a fixed set of models, pinned by revision in [`apps/desktop/resources/models.json`](apps/desktop/resources/models.json); licenses are listed in [MODEL_LICENSES.md](MODEL_LICENSES.md). The selected learning language determines which models are needed. Mandarin uses its own ASR model and the bundled espeak-ng Mandarin voice, and does not require the English transcription or Kokoro models.
+Models are never committed. Two small ones, for speech detection and pitch, ship in the installer. The rest are downloaded from Hugging Face Hub the first time a feature needs them, verified by SHA-256 checksum, and stored in the app data directory (you can change the folder in Settings → AI models). The app uses a fixed set of models, pinned by revision in [`apps/desktop/resources/models.json`](apps/desktop/resources/models.json); licenses are listed in [MODEL_LICENSES.md](MODEL_LICENSES.md). The selected learning language determines which models are needed. Mandarin uses its own ASR model and the bundled espeak-ng Mandarin voice, and does not require the English transcription or Kokoro models.
 
 | Model                                           | Used for                  | Download size | License    |
 | ----------------------------------------------- | ------------------------- | ------------- | ---------- |

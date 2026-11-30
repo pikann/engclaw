@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Phonemizer } from '@engclaw/pronounce'
+import { SPEECH_PITCH_RANGE } from '@engclaw/prosody'
 import { InferenceService, type CallOptions } from './inference'
 import type { ModelAdapter } from './model-adapter'
 import type { Transcriber } from './moonshine'
@@ -39,10 +40,13 @@ function setup(idleMs = 1000, freeMemoryBytes = () => 8 * 2 ** 30) {
     }
   })
   const speechDetector = vi.fn(async () => ({ probabilities: async () => [] }))
+  const track = vi.fn(async () => ({ f0: new Float32Array(62), frameSec: 0.016 }))
+  const pitchTracker = vi.fn(async () => ({ track }))
   const service = new InferenceService({
     loadAdapter,
     loadTranscriber,
     speechDetector,
+    pitchTracker,
     phonemizer,
     speak: async () => new Float32Array(10),
     idleMs,
@@ -53,7 +57,18 @@ function setup(idleMs = 1000, freeMemoryBytes = () => 8 * 2 ** 30) {
     signal,
     onStage: (s) => stages.push(s),
   })
-  return { service, loads, disposed, loadAdapter, loadTranscriber, speechDetector, stages, opts }
+  return {
+    service,
+    loads,
+    disposed,
+    loadAdapter,
+    loadTranscriber,
+    speechDetector,
+    pitchTracker,
+    track,
+    stages,
+    opts,
+  }
 }
 const audio = new Float32Array(16000)
 
@@ -193,7 +208,13 @@ describe('InferenceService', () => {
       code: 'CLIP_TOO_LONG',
     })
     await expect(
-      s.service.analyze(long, 'hi', 'en', { phone: '/p', asr: '/m', vad: '/vad' }, s.opts()),
+      s.service.analyze(
+        long,
+        'hi',
+        'en',
+        { phone: '/p', asr: '/m', vad: '/vad', pitch: '/pitch' },
+        s.opts(),
+      ),
     ).rejects.toMatchObject({ code: 'CLIP_TOO_LONG' })
     expect(s.loads).toEqual([])
     await expect(
@@ -208,7 +229,7 @@ describe('InferenceService', () => {
 
   describe('memory pressure', () => {
     const GB = 2 ** 30
-    const dirs = { phone: '/m/phone', asr: '/m/asr', vad: '/vad' }
+    const dirs = { phone: '/m/phone', asr: '/m/asr', vad: '/vad', pitch: '/pitch' }
 
     it('keeps models the last request used warm while memory is plentiful', async () => {
       const s = setup(1000, () => 8 * GB)
@@ -248,13 +269,26 @@ describe('InferenceService', () => {
       }),
       dispose: async () => undefined,
     })
-    const timed = await s.service.prosody(audio, 'a', 'en', { phone: '/m/phone' }, s.opts())
+    const dirs = { phone: '/m/phone', pitch: '/pitch.onnx' }
+    const timed = await s.service.prosody(audio, 'a', 'en', dirs, s.opts())
     expect(timed.words.map((w) => w.text)).toEqual(['a'])
+    expect(s.pitchTracker).toHaveBeenCalledWith('/pitch.onnx')
+    expect(s.track).toHaveBeenCalledWith(audio, SPEECH_PITCH_RANGE)
     expect(s.loads).toEqual([])
     expect(s.stages).toEqual(['loading-phone-model', 'recognizing-phones'])
     await expect(
       s.service.prosody(audio, '你好', 'zh', { phone: '/m/phone' }, s.opts()),
     ).rejects.toMatchObject({ code: 'UNSUPPORTED_LANGUAGE' })
+  })
+
+  it('needs the pitch model for word prosody and English analysis', async () => {
+    const s = setup()
+    await expect(
+      s.service.prosody(audio, 'a', 'en', { phone: '/m/phone' }, s.opts()),
+    ).rejects.toThrow(/pitch model/)
+    await expect(
+      s.service.analyze(audio, 'hi', 'en', { phone: '/p', asr: '/m', vad: '/vad' }, s.opts()),
+    ).rejects.toThrow(/pitch model/)
   })
 
   it('needs the speech detector to transcribe English', async () => {
