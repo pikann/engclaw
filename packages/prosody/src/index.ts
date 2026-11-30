@@ -1,7 +1,13 @@
 /** Pure TS — no Electron/DOM imports. Shared by Pronounce and Shadowing. */
-export { pyin, type PyinOptions, type PyinResult } from './pyin'
 export { rms } from './energy'
-export { ENERGY_MAX, extractEnergy, extractF0, interpolateF0, type ContourOptions } from './contour'
+export {
+  CHART_PITCH_RANGE,
+  SPEECH_PITCH_RANGE,
+  pitchAt,
+  type PitchRange,
+  type PitchTrack,
+} from './pitch'
+export { ENERGY_MAX, extractEnergy, interpolateF0 } from './contour'
 export {
   compareIntonation,
   hasPitch,

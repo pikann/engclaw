@@ -18,6 +18,8 @@ jobs:
       - run: bun run typecheck
       - name: Fetch the speech detector model
         run: bun run vad
+      - name: Fetch the pitch model
+        run: bun run pitch
       - run: bun run test
       - name: Build bundled espeak-ng
         run: ./scripts/espeak/build.sh

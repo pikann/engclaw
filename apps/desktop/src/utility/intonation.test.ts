@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { analyzeIntonation } from './intonation'
+import type { PitchTracker } from './pitch'
+import { loadBundledPitch } from './pitch.testing'
 
 /** A voiced tone whose pitch glides between two frequencies. */
 function glide(seconds: number, from: number, to: number, sr = 16000): Float32Array {
@@ -14,31 +16,41 @@ function glide(seconds: number, from: number, to: number, sr = 16000): Float32Ar
 }
 
 describe('analyzeIntonation', () => {
-  it('scores a matching glide high and the opposite glide low', () => {
+  let pitch: PitchTracker
+  beforeAll(async () => {
+    pitch = await loadBundledPitch()
+  })
+  afterAll(() => pitch.dispose())
+
+  it('scores a matching glide high and the opposite glide low', async () => {
     const ref = glide(1.5, 110, 200)
-    const same = analyzeIntonation(glide(1.5, 110, 200), { audio: ref })
-    const opposite = analyzeIntonation(glide(1.5, 200, 110), { audio: ref })
+    const same = await analyzeIntonation(glide(1.5, 110, 200), { audio: ref }, pitch)
+    const opposite = await analyzeIntonation(glide(1.5, 200, 110), { audio: ref }, pitch)
     expect(same.result.score).toBeGreaterThan(85)
     expect(opposite.result.score).toBeLessThan(same.result.score - 25)
   })
 
-  it('reuses a cached reference contour and returns the same score', () => {
+  it('reuses a cached reference contour and returns the same score', async () => {
     const ref = glide(1.5, 110, 200)
-    const first = analyzeIntonation(glide(1.5, 120, 190), { audio: ref })
-    const cached = analyzeIntonation(glide(1.5, 120, 190), { contour: first.referenceContour })
+    const first = await analyzeIntonation(glide(1.5, 120, 190), { audio: ref }, pitch)
+    const cached = await analyzeIntonation(
+      glide(1.5, 120, 190),
+      { contour: first.referenceContour },
+      pitch,
+    )
     expect(cached.result.score).toBeCloseTo(first.result.score, 0)
   })
 
-  it('rejects a reference that is too short', () => {
-    expect(() => analyzeIntonation(glide(1, 100, 150), { audio: new Float32Array(100) })).toThrow(
-      /too short/,
-    )
+  it('rejects a reference that is too short', async () => {
+    await expect(
+      analyzeIntonation(glide(1, 100, 150), { audio: new Float32Array(100) }, pitch),
+    ).rejects.toThrow(/too short/)
   })
 
-  it('rejects a recording or reference without any pitch instead of scoring 0', () => {
+  it('rejects a recording or reference without any pitch instead of scoring 0', async () => {
     const ref = glide(1.5, 110, 200)
     const silence = new Float32Array(24000)
-    expect(() => analyzeIntonation(silence, { audio: ref })).toThrow(/recording/)
-    expect(() => analyzeIntonation(ref, { audio: silence })).toThrow(/reference/)
+    await expect(analyzeIntonation(silence, { audio: ref }, pitch)).rejects.toThrow(/recording/)
+    await expect(analyzeIntonation(ref, { audio: silence }, pitch)).rejects.toThrow(/reference/)
   })
 })

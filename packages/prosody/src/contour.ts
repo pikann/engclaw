@@ -1,19 +1,7 @@
 import { rms } from './energy'
-import { pyin, type PyinOptions } from './pyin'
 
 /** Upper bound of the scaled energy contour (OpenPronounce charts energy on 0-250). */
 export const ENERGY_MAX = 250
-
-export interface ContourOptions extends Partial<Omit<PyinOptions, 'sampleRate'>> {
-  sampleRate: number
-}
-
-/** pYIN F0 in Hz per frame, 0 where unvoiced (OpenPronounce: `nan_to_num(f0)`), fmin 50 / fmax 300. */
-export function extractF0(y: Float32Array, opts: ContourOptions): Float32Array {
-  const { f0 } = pyin(y, opts)
-  for (let i = 0; i < f0.length; i++) if (Number.isNaN(f0[i]!)) f0[i] = 0
-  return f0
-}
 
 /**
  * Linearly interpolate over unvoiced (<= 0 or NaN) frames, like `np.interp` over the voiced frames:

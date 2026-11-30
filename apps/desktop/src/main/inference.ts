@@ -15,8 +15,8 @@ import { transcriptIpa } from './transcript-ipa'
 import { kokoroLocation, KOKORO_MODEL_ID } from './tts'
 import { RpcFailure, type UtilityClient } from './utility-client'
 
-/** Bump when the prosody heuristics change so stale cache rows are ignored. */
-const PROSODY_VERSION = 2
+/** Bump when the prosody heuristics or the pitch tracker change so stale cache rows are ignored. */
+const PROSODY_VERSION = 3
 const MIN_SAMPLES = Math.round(TARGET_SAMPLE_RATE * 0.2)
 
 const fail = (code: InferenceErrorCode, message: string, modelId?: string) =>
@@ -28,6 +28,14 @@ async function installed(models: ModelManager, id: string): Promise<string | nul
   return m?.state === 'ready' && m.path ? m.path : null
 }
 
+/** Model files shipped with the app, not downloaded. */
+export interface BundledModels {
+  /** The speech detector. */
+  vad: string
+  /** The pitch tracker. */
+  pitch: string
+}
+
 /**
  * The OpenPronounce endpoints (`/pronunciation`, `/speech2text`, `/phonemes`, `/languages`) as
  * contract channels, forwarded to the inference service in the utility process.
@@ -37,8 +45,7 @@ export function registerInferenceHandlers(
   models: ModelManager,
   videos: VideoStore,
   learningLanguage: () => string = () => DEFAULT_LANGUAGE,
-  /** The speech detector shipped with the app. */
-  vadModel = '',
+  bundled: BundledModels = { vad: '', pitch: '' },
 ): void {
   const active = new Map<string, number>()
 
@@ -91,7 +98,7 @@ export function registerInferenceHandlers(
     return {
       lang,
       params: {
-        models: { phone: phone ?? undefined, asr: asr ?? undefined, vad: vadModel },
+        models: { phone: phone ?? undefined, asr: asr ?? undefined, ...bundled },
         kokoro,
         language: lang.code,
       },
@@ -123,7 +130,7 @@ export function registerInferenceHandlers(
       event,
       requestId,
       'intonation',
-      { audio, reference: ref },
+      { audio, reference: ref, modelPath: bundled.pitch },
     )
     if (!out.ok) return out
     if ('audio' in ref && cacheKey)
@@ -171,7 +178,7 @@ export function registerInferenceHandlers(
     Object.values(LANGUAGES).map(({ code, name, experimental }) => ({ code, name, experimental })),
   )
   handle(IPC.inferenceVad, ({ frames, state }, event) =>
-    run(event, null, 'vad', { frames, state, modelPath: vadModel }),
+    run(event, null, 'vad', { frames, state, modelPath: bundled.vad }),
   )
   handle(IPC.inferenceCancel, ({ requestId }) => {
     const id = active.get(requestId)

@@ -1,6 +1,13 @@
 import type { ContourData, IntonationResult } from '@engclaw/ipc-contract'
-import { compareIntonation, extractContour, hasPitch, type Contour } from '@engclaw/prosody'
+import {
+  compareIntonation,
+  extractContour,
+  hasPitch,
+  SPEECH_PITCH_RANGE,
+  type Contour,
+} from '@engclaw/prosody'
 import { InferenceError } from './errors'
+import type { PitchTracker } from './pitch'
 
 const SAMPLE_RATE = 16000
 const round = (x: number, digits: number) => Math.round(x * 10 ** digits) / 10 ** digits
@@ -19,19 +26,20 @@ const toData = (c: Contour): ContourData => ({
 })
 
 /** Extracts the attempt's (and, unless cached, the reference's) contour and compares them. */
-export function analyzeIntonation(
+export async function analyzeIntonation(
   audio: Float32Array,
   reference: { audio: Float32Array } | { contour: ContourData },
-): IntonationOutput {
+  pitch: Pick<PitchTracker, 'track'>,
+): Promise<IntonationOutput> {
   if ('audio' in reference && reference.audio.length < MIN_SAMPLES)
     throw new InferenceError('INVALID_INPUT', 'the reference audio is too short')
+  const contourOf = async (a: Float32Array) =>
+    extractContour(a, SAMPLE_RATE, await pitch.track(a, SPEECH_PITCH_RANGE))
   const referenceContour =
-    'contour' in reference
-      ? reference.contour
-      : toData(extractContour(reference.audio, SAMPLE_RATE))
+    'contour' in reference ? reference.contour : toData(await contourOf(reference.audio))
   if (!hasPitch(referenceContour))
     throw new InferenceError('INVALID_INPUT', 'no pitch could be found in the reference audio')
-  const attempt = extractContour(audio, SAMPLE_RATE)
+  const attempt = await contourOf(audio)
   if (!hasPitch(attempt))
     throw new InferenceError('INVALID_INPUT', 'no pitch could be found in the recording')
   const r = compareIntonation(referenceContour, attempt)

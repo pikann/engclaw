@@ -22,6 +22,8 @@ jobs:
         run: node -e "console.log(require('electron'))"
       - name: Fetch the speech detector model
         run: bun run vad
+      - name: Fetch the pitch model
+        run: bun run pitch
       - name: Build (with the dev-only design-system route for e2e)
         run: bun run build
         env:

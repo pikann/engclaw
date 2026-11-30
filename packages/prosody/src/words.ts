@@ -1,6 +1,7 @@
-import { extractF0, interpolateF0 } from './contour'
+import { interpolateF0 } from './contour'
 import { rms } from './energy'
 import { toSemitones } from './intonation'
+import type { PitchTrack } from './pitch'
 
 /**
  * Per-word prosody of one speech segment from word timings that were aligned elsewhere
@@ -25,10 +26,6 @@ export const MAX_STRESSED_SHARE = 0.35
 export const DIRECTION_SEMITONES = 1
 export const CONTOUR_POINTS = 5
 
-const F0_MIN = 75
-const F0_MAX = 500
-/** 16 ms pitch frames: at 32 ms most short words had under two voiced frames and got no contour. */
-const F0_HOP = 256
 /** 25 ms frames every 10 ms for loudness and silence. */
 const FRAME = 400
 const HOP = 160
@@ -124,10 +121,15 @@ function longestSilence(
   return best
 }
 
+/**
+ * `pitch` is the audio's pitch track. Keep its frames short (SwiftF0: 16 ms): at 32 ms most short
+ * words had under two voiced frames and got no contour.
+ */
 export function analyzeSegmentProsody(
   audio: Float32Array,
   sampleRate: number,
   words: readonly TimedWord[],
+  pitch: PitchTrack,
 ): SegmentProsody {
   if (!words.length) return { words: [], pauses: [] }
   const hopSec = HOP / sampleRate
@@ -139,8 +141,7 @@ export function analyzeSegmentProsody(
   const silent = Array.from(frameRms, (v) => v < loud * SILENCE_RATIO)
 
   // Pitch in semitones from this speaker's median, unvoiced frames held by interpolation.
-  const f0 = extractF0(audio, { sampleRate, fmin: F0_MIN, fmax: F0_MAX, hopLength: F0_HOP })
-  const frameSec = F0_HOP / sampleRate
+  const { f0, frameSec } = pitch
   const st = toSemitones(f0)
   const filled = new Float32Array(st.length)
   const interpolated = interpolateF0(f0)

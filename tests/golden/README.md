@@ -32,6 +32,13 @@ python tests/golden/generate.py --openpronounce /tmp/OpenPronounce
 expected phones, rounded to 2 decimals, with those phones per word (`words`). To regenerate, run the
 `phone` model on the case's audio and keep those columns.
 
+## Pitch
+
+`pitch/bundled-developer.json` is the pitch (Hz per 16 ms frame, 0 unvoiced, range 75 to 500 Hz) of that
+case's audio from SwiftF0 0.3.0, used by `pitch.test.ts` to catch changes in the model or the wrapper. It
+is a snapshot, not an outside reference; regenerate it only when the pinned model changes on purpose.
+Upstream's `prosody.f0` came from librosa's pYIN, so only its length is compared.
+
 ## Caveats
 
 - Engclaw has its own score and English transcription model, so upstream's `score`, `acoustic_distance` and

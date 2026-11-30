@@ -1,4 +1,4 @@
-// electron-builder afterPack hook: checks that the speech detector was packaged, then flips Electron
+// electron-builder afterPack hook: checks that the bundled models were packaged, then flips Electron
 // fuses on the packaged binary (Architecture §6).
 const { existsSync } = require('node:fs')
 const path = require('node:path')
@@ -17,20 +17,27 @@ exports.fuses = {
   [FuseV1Options.GrantFileProtocolExtraPrivileges]: false,
 }
 
-/**
- * The model is fetched before packaging, not committed. Without it the app would silently fall back to
- * loudness-only auto-stop, so a build that lacks it fails.
- */
-function assertSpeechDetector(resourcesDir) {
-  const model = path.join(resourcesDir, 'vad', 'silero_vad_16k_op15.onnx')
-  if (!existsSync(model))
-    throw new Error(`speech detector missing from the app (${model}): run \`bun run vad\` first`)
+/** Models that ship in the installer, with the script that fetches each. */
+const BUNDLED_MODELS = [
+  // Without it the app would silently fall back to loudness-only auto-stop.
+  { file: ['vad', 'silero_vad_16k_op15.onnx'], name: 'speech detector', script: 'vad' },
+  // Without it pitch charts, intonation scores and word stress fail.
+  { file: ['pitch', 'swiftf0.onnx'], name: 'pitch model', script: 'pitch' },
+]
+
+/** The models are fetched before packaging, not committed, so a build that lacks one fails. */
+function assertBundledModels(resourcesDir) {
+  for (const { file, name, script } of BUNDLED_MODELS) {
+    const model = path.join(resourcesDir, ...file)
+    if (!existsSync(model))
+      throw new Error(`${name} missing from the app (${model}): run \`bun run ${script}\` first`)
+  }
 }
-exports.assertSpeechDetector = assertSpeechDetector
+exports.assertBundledModels = assertBundledModels
 
 exports.default = async function afterPack(context) {
   const { appOutDir, packager, electronPlatformName } = context
-  assertSpeechDetector(packager.getResourcesDir(appOutDir))
+  assertBundledModels(packager.getResourcesDir(appOutDir))
   const name = packager.appInfo.productFilename
   const binary =
     electronPlatformName === 'darwin'

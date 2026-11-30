@@ -2,11 +2,12 @@ import { mandarinReadings, mandarinResult } from './mandarin'
 import { freemem } from 'node:os'
 import type { InferenceProgress, PhonemizeResult } from '@engclaw/ipc-contract'
 import { getLanguage, wordTimings, type Phonemizer } from '@engclaw/pronounce'
-import { analyzeSegmentProsody, type SegmentProsody } from '@engclaw/prosody'
+import { analyzeSegmentProsody, SPEECH_PITCH_RANGE, type SegmentProsody } from '@engclaw/prosody'
 import { analyzeRecording, recognizePhones, transcribeAudio, type Control } from './analyze'
 import { InferenceError } from './errors'
 import type { ModelAdapter } from './model-adapter'
 import type { Transcriber } from './moonshine'
+import type { PitchTracker } from './pitch'
 import type { SileroVad } from './vad'
 
 export type Kind = 'phone' | 'asr'
@@ -18,6 +19,8 @@ export interface ServiceDeps {
   loadTranscriber(dir: string): Promise<Transcriber>
   /** The speech detector shipped with the app, which splits audio for transcription. */
   speechDetector(path: string): Promise<Pick<SileroVad, 'probabilities'>>
+  /** The pitch model shipped with the app. */
+  pitchTracker(path: string): Promise<Pick<PitchTracker, 'track'>>
   phonemizer: Phonemizer
   /** Reference-voice audio (16 kHz mono) for a sentence, from the Kokoro speech service. */
   speak(text: string): Promise<Float32Array>
@@ -36,6 +39,8 @@ export interface ModelDirs {
   asr?: string
   /** Speech detector model file (used with the English transcription model). */
   vad?: string
+  /** Pitch model file. */
+  pitch?: string
 }
 
 export interface CallOptions {
@@ -97,12 +102,14 @@ export class InferenceService {
       const phone = await this.adapter('phone', dirs.phone, lang.phoneModelId, ctl, needed)
       const transcriber = await this.transcriber(dirs, lang.asrModelId, ctl, needed)
       const detector = await this.detector(dirs)
+      const pitch = await this.pitch(dirs)
       return analyzeRecording(
         {
           phone,
           transcribe: async (a) => (await transcriber.transcribe(a, detector, ctl.check)).text,
           phonemizer: this.deps.phonemizer,
           reference: this.deps.speak,
+          pitch,
         },
         audio,
         text,
@@ -147,6 +154,7 @@ export class InferenceService {
       // The phone model and its alignment are English only.
       if (lang.code !== 'en')
         throw new InferenceError('UNSUPPORTED_LANGUAGE', `no word timing for ${lang.code}`)
+      const pitch = await this.pitch(dirs)
       const phone = await this.adapter('phone', dirs.phone, lang.phoneModelId, ctl, ['phone'])
       ctl.stage('recognizing-phones')
       const recognition = recognizePhones(phone, await phone.run(audio))
@@ -154,7 +162,12 @@ export class InferenceService {
       const timed = wordTimings(recognition, text, phonemes, audio.length / 16000)
       if (!timed)
         throw new InferenceError('INVALID_INPUT', 'the audio is too short for the transcript')
-      return analyzeSegmentProsody(audio, 16000, timed)
+      return analyzeSegmentProsody(
+        audio,
+        16000,
+        timed,
+        await pitch.track(audio, SPEECH_PITCH_RANGE),
+      )
     })
   }
 
@@ -205,6 +218,11 @@ export class InferenceService {
   private detector(dirs: ModelDirs) {
     if (!dirs.vad) throw new InferenceError('FAILED', 'the speech detector model is missing')
     return this.deps.speechDetector(dirs.vad)
+  }
+
+  private pitch(dirs: ModelDirs) {
+    if (!dirs.pitch) throw new InferenceError('FAILED', 'the pitch model is missing')
+    return this.deps.pitchTracker(dirs.pitch)
   }
 
   /** The model in `kind`'s slot, loading it from `dir` when the slot holds none or another one. */

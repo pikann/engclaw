@@ -90,9 +90,9 @@ The scoring port is tested against outputs from the Python [OpenPronounce](https
 
 The dictionary and game content databases in `apps/desktop/resources/data` are built by the scripts in `scripts/data` (for example `bun scripts/data/build-dictionary.ts`). Crawlers cache under the git-ignored `.cache/`; never commit raw crawled pages. Read the `*_SOURCES.md` files next to the databases for licensing rules first.
 
-## Speech detector model
+## Bundled models
 
-`bun run vad` downloads the pinned Silero VAD model into `apps/desktop/resources/vad/` and checks its SHA-256. `bun run test`, `dev`, `package` and `dist` run it for you; run it once before `test:e2e` on a fresh clone. The file is git-ignored.
+Two small models ship in the installer. `bun run vad` downloads the pinned Silero VAD model (speech detection) into `apps/desktop/resources/vad/`, and `bun run pitch` takes the pinned SwiftF0 model (pitch) out of its published Python package into `apps/desktop/resources/pitch/`. Both check SHA-256. `bun run test`, `dev`, `package` and `dist` run them for you; run both once before `test:e2e` on a fresh clone. The model files are git-ignored.
 
 ## Export or update models
 

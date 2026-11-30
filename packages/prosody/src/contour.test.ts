@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import golden from '../test-data/golden.json'
-import { ENERGY_MAX, extractEnergy, extractF0, interpolateF0 } from './index'
+import { ENERGY_MAX, extractEnergy, interpolateF0 } from './index'
 
 function corr(a: ArrayLike<number>, b: ArrayLike<number>): number {
   const n = a.length
@@ -53,15 +53,7 @@ describe('golden audio vs librosa 0.11', () => {
   const pcm = Buffer.from(golden.pcm16, 'base64')
   const int16 = new Int16Array(pcm.buffer, pcm.byteOffset, pcm.byteLength / 2)
   const y = Float32Array.from(int16, (v) => v / 32767)
-  const sampleRate = golden.sampleRate
-  const refF0 = golden.f0.map((v) => v ?? 0)
 
-  it('F0 contour correlates >= 0.95 (raw and interpolated)', () => {
-    const f0 = extractF0(y, { sampleRate })
-    expect(f0.length).toBe(refF0.length)
-    expect(corr(f0, refF0)).toBeGreaterThanOrEqual(0.95)
-    expect(corr(interpolateF0(f0), golden.f0Interp)).toBeGreaterThanOrEqual(0.95)
-  })
   it('energy contour correlates >= 0.95', () => {
     const e = extractEnergy(y)
     expect(e.length).toBe(golden.energy.length)

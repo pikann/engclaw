@@ -293,7 +293,8 @@ describe('game progress', () => {
 describe('migrations', () => {
   it('adds game_progress when upgrading a database from before the game', () => {
     const db = new Database(':memory:')
-    migrate(db, MIGRATIONS.slice(0, MIGRATIONS.length - 3))
+    const before = MIGRATIONS.findIndex((m) => m.includes('CREATE TABLE game_progress'))
+    migrate(db, MIGRATIONS.slice(0, before))
     db.prepare("INSERT INTO settings VALUES ('k', '1')").run()
     expect(
       db.prepare("SELECT name FROM sqlite_master WHERE name='game_progress'").get(),
@@ -301,6 +302,15 @@ describe('migrations', () => {
     migrate(db)
     expect(db.prepare('SELECT COUNT(*) AS n FROM game_progress').get()).toEqual({ n: 0 })
     expect(db.prepare('SELECT value FROM settings').get()).toEqual({ value: '1' })
+  })
+
+  it('drops reference contours extracted by the previous pitch tracker', () => {
+    const db = new Database(':memory:')
+    // The 14 migrations released with the pYIN pitch tracker.
+    migrate(db, MIGRATIONS.slice(0, 14))
+    db.prepare("INSERT INTO contours VALUES ('v', 0, 1000, '[120]', '[1]', 0.032)").run()
+    migrate(db)
+    expect(db.prepare('SELECT COUNT(*) AS n FROM contours').get()).toEqual({ n: 0 })
   })
 
   it('stores cards with a message and drops stored cards that fail validation on read', () => {

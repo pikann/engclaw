@@ -52,6 +52,9 @@ jobs:
       - name: Fetch the speech detector model
         working-directory: .
         run: bun run vad
+      - name: Fetch the pitch model
+        working-directory: .
+        run: bun run pitch
       - name: Set up MSYS2 (Windows espeak-ng build)
         if: matrix.name == 'windows-x64'
         uses: msys2/setup-msys2@v2
