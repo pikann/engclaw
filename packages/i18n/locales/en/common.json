@@ -1105,6 +1105,126 @@
       "prevBest": "Previous best",
       "loadingChapter": "Loading chapter…",
       "chapterNotFound": "That chapter does not exist."
+    },
+    "launcher": {
+      "title": "What would you like to practise?",
+      "update": "Update ({{size}})",
+      "line": {
+        "practice": "Read aloud or speak freely, and see which sounds to fix.",
+        "practiceZh": "Read aloud and check what was recognised.",
+        "shadowing": "Repeat sentences from a YouTube video.",
+        "converse": "Talk with an AI partner.",
+        "game": "Pass pronunciation chapters and collect stars.",
+        "sounds": "Learn the sounds of English one by one.",
+        "dictionary": "Look up words and review your flashcards.",
+        "dictionaryZh": "Look up Chinese words and pinyin."
+      },
+      "notice": {
+        "offline": "You are offline. YouTube videos and the AI agent need a connection.",
+        "missing": "Speech models are needed before you can record.",
+        "update": "Newer speech models are ready. Updating frees 1.59 GB.",
+        "downloading": "Downloading speech models…"
+      },
+      "badge": {
+        "needsInternet": "Needs internet",
+        "needsProvider": "Needs an AI provider"
+      }
+    },
+    "onboarding": {
+      "steps": "Setup steps",
+      "step": {
+        "languages": "Languages",
+        "models": "Speech models",
+        "dictionary": "Dictionaries"
+      },
+      "back": "Back",
+      "skip": "Skip for now",
+      "notNow": "Not now",
+      "continue": "Continue",
+      "retry": "Try again",
+      "languages": {
+        "title": "Choose your languages",
+        "body": "You can change both later.",
+        "app": "App language",
+        "search": "Search languages",
+        "noResults": "No language matches your search.",
+        "machine": "machine translated",
+        "learn": "I want to learn",
+        "hint": {
+          "en": "Every feature is available.",
+          "zh": "Mandarin. The game and IPA learning are English only for now."
+        },
+        "follow": "Pronunciation guidance and translations use your app language where available."
+      },
+      "models": {
+        "title": "Download the speech models",
+        "body": "They run on this device and your audio never leaves it. By downloading you accept each model's license.",
+        "updateTitle": "Update your speech models",
+        "updateBody": "Newer models are available. Your history and progress are kept.",
+        "checking": "Checking the models on this device…",
+        "status": "Status",
+        "row": {
+          "new": "Not downloaded",
+          "installed": "Installed",
+          "update": "Update",
+          "replace": "Replaces old model",
+          "downloading": "Downloading"
+        },
+        "frees": "Downloads {{download}} and frees {{freed}}.",
+        "lowDiskUpdate": "There is not enough room for the old and new models together. You can remove the old ones first; features that use them will not work until the download finishes.",
+        "removeFirst": "Remove old models and update",
+        "background": "You can continue. Downloads carry on in the background.",
+        "ready": "Speech models are ready on this device."
+      },
+      "dictionary": {
+        "title": "Set up your dictionaries",
+        "body": "Turn on the ones you want. The default opens first when you look up a word, and you can switch to the others there.",
+        "loading": "Looking for dictionaries…",
+        "pair": "{{from}} – {{to}}",
+        "packLine": "Definitions in {{language}}.",
+        "builtInEn": "English definitions with pronunciation and word roots.",
+        "builtInZh": "English definitions (CC-CEDICT).",
+        "recommended": "Recommended",
+        "included": "Built in",
+        "downloaded": "Downloaded",
+        "imported": "Imported",
+        "importTitle": "Import your own dictionary",
+        "importFormats": "StarDict, MDict (.mdx) or Kindle (.mobi) without DRM. The file stays on this computer.",
+        "chooseFile": "Choose file…",
+        "importProgress": "Import progress",
+        "importingFile": "Importing {{file}}…",
+        "protected": "{{file}} is protected (DRM) and cannot be imported.",
+        "noPack": "There is no ready-made {{pair}} dictionary yet. Use the built-in one or import your own.",
+        "download": "Download and continue ({{size}})",
+        "offline": "You are offline. Use the built-in dictionary now and download others later.",
+        "ready": "Your dictionaries are ready.",
+        "forWords": "For {{language}} words",
+        "default": "Default",
+        "setDefault": "Set as default",
+        "setDefaultFor": "Set as default: {{name}}",
+        "more": "More languages",
+        "moreSearch": "Search dictionaries"
+      },
+      "done": {
+        "title": "You are all set",
+        "body": "You can change any of this in Settings.",
+        "home": "Go to Home",
+        "row": {
+          "app": "App language",
+          "learn": "Learning",
+          "models": "Speech models",
+          "dictionary": "Dictionaries"
+        },
+        "models": {
+          "done": "Ready on this device",
+          "downloading": "Downloading in the background",
+          "skipped": "Not downloaded. You will be asked when you first record."
+        },
+        "dictionaries": {
+          "one": "{{name}} (default)",
+          "more": "{{name}} (default), plus {{n}} more"
+        }
+      }
     }
   },
   "dict": {

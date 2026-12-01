@@ -103,6 +103,10 @@ const router = createHashRouter([
             Component: (await import('@/routes/screens-dictionary')).ScreensDictionary,
           }),
         },
+        {
+          path: '/screens/setup',
+          lazy: async () => ({ Component: (await import('@/routes/screens-setup')).ScreensSetup }),
+        },
       ]
     : []),
 ])
