@@ -310,7 +310,7 @@ const HISS: Entry[] = [
       ['leisure', 'ledger'],
     ],
     words: ['measure', 'vision', 'usual', 'treasure', 'beige'],
-    sentence: 'It is a pleasure to watch television as usual.',
+    sentence: 'Watching television is usually a casual pleasure.',
   },
   {
     id: 'ch',

@@ -46,8 +46,7 @@ describe.skipIf(!available)('IPA learning content (real espeak-ng)', () => {
     for (const s of SOUNDS) {
       const phones = await phonesOf(s.sentence)
       const n = count(phones, s.phone)
-      if (n < 3 || Math.ceil(n * SENTENCE_HIT_RATIO) < 1)
-        thin.push(`${s.id}: ${n} ${phones.join(' ')}`)
+      if (n - Math.ceil(n * SENTENCE_HIT_RATIO) < 1) thin.push(`${s.id}: ${n} ${phones.join(' ')}`)
     }
     expect(thin).toEqual([])
   }, 60_000)

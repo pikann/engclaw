@@ -179,7 +179,7 @@ export function soundRunReducer(run: SoundRun, event: SoundRunEvent): SoundRun {
       return { ...run, queue, misses: 0, stage: queue.length ? 'say' : 'boss' }
     }
     case 'later': {
-      if (run.stage !== 'say' || lineDone(run) || !canSkip(run)) return run
+      if (!canSkip(run)) return run
       const [first, ...rest] = run.queue
       return { ...run, queue: [...rest, first!], misses: 0 }
     }
@@ -187,7 +187,7 @@ export function soundRunReducer(run: SoundRun, event: SoundRunEvent): SoundRun {
 }
 
 export const canSkip = (run: SoundRun): boolean =>
-  run.stage === 'say' && run.queue.length > 1 && run.misses >= SKIP_AFTER_MISSES
+  run.stage === 'say' && !lineDone(run) && run.queue.length > 1 && run.misses >= SKIP_AFTER_MISSES
 
 export const listenScore = (run: SoundRun): number => run.answers.filter(Boolean).length
 

@@ -104,7 +104,9 @@ test('a sound chapter is played from the map to three stars and stays passed', a
 test('a stubborn word can wait, and leaving a chapter asks first', async () => {
   const { page, app } = await launchApp({ audio: 'speech' })
   try {
-    await stubSpeech(app, { analyze: [take('b')] })
+    await stubSpeech(app, {
+      analyze: [take('b'), take('b'), take('b'), take('b'), take()],
+    })
     await page.getByTestId('nav-sounds').click()
     await page.getByTestId('sound-preview-play').click()
     await page.getByTestId('sound-start').click()
@@ -114,6 +116,14 @@ test('a stubborn word can wait, and leaving a chapter asks first', async () => {
     await record(page)
     await page.getByTestId('sound-later').click()
     await expect(page.getByTestId('sound-line')).toContainText(sound.words[1]!)
+
+    // A word that passes after two misses offers only the way on.
+    await record(page)
+    await record(page)
+    await expect(page.getByTestId('sound-later')).toBeVisible()
+    await record(page)
+    await expect(page.getByTestId('sound-next')).toBeVisible()
+    await expect(page.getByTestId('sound-later')).toHaveCount(0)
 
     await page.getByTestId('sound-leave').click()
     await page.getByTestId('sound-leave-stay').click()

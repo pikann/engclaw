@@ -171,6 +171,16 @@ describe('a chapter run', () => {
     expect(later.misses).toBe(0)
   })
 
+  it('offers no skip once the stubborn word has passed', () => {
+    const done = apply(speaking(), missed, missed, {
+      type: 'attempt',
+      verdict: 'passed',
+      score: 70,
+    })
+    expect(canSkip(done)).toBe(false)
+    expect(apply(done, { type: 'later' })).toEqual(done)
+  })
+
   it('does not let the last word be skipped', () => {
     let run = speaking()
     for (let i = 0; i < 4; i++) run = apply(run, ...passed)
