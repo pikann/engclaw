@@ -107,6 +107,10 @@ const api: EngclawApi = {
     world: (req) => invoke(IPC.gameWorld, req),
     record: (req) => invoke(IPC.gameRecord, req),
   },
+  sounds: {
+    progress: () => invoke(IPC.soundsProgress),
+    record: (req) => invoke(IPC.soundsRecord, req),
+  },
   dictionary: {
     search: (req) => invoke(IPC.dictionarySearch, req),
     word: (req) => invoke(IPC.dictionaryWord, req),

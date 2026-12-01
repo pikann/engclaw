@@ -8,18 +8,9 @@
     "hearWordSound": "Nghe {{word}} /{{sound}}/",
     "vowelContrast": {
       "stress": "Nghe độ nhấn. /ʌ/ là nguyên âm được nhấn trong cup. /ə/ ở đầu about đọc nhẹ và ngắn. Hai âm có thể nghe khá giống nhau, nhất là trong giọng Mỹ.",
-      "accent": "Nghe cùng từ bird ở hai giọng. Mẫu Anh kéo dài /ɜ/. Mẫu Mỹ dùng /ɝ/, giữ lưỡi ở tư thế âm r suốt nguyên âm.",
       "rhoticStress": "Cả hai âm đều có âm sắc r kiểu Mỹ. /ɝ/ được nhấn trong bird, còn /ɚ/ đọc nhẹ và ngắn ở cuối teacher."
     },
     "hearSound": "Nghe âm /{{sound}}/",
-    "hearSequence": "Nghe chuỗi từ",
-    "sequenceExercise": "Nghe mẫu rồi đọc theo thứ tự trong một lượt ghi âm: {{word}}.",
-    "ipaChart": "Bảng IPA tiếng Anh",
-    "consonants": "Phụ âm",
-    "vowels": "Nguyên âm đơn",
-    "diphthongs": "Nguyên âm đôi",
-    "selectSound": "Chọn một âm để xem cách đọc và làm bài tập.",
-    "accentNote": "Bảng có các ký hiệu thường gặp trong giọng Anh và Mỹ. Một số nguyên âm có thể khác với giọng mẫu của app.",
     "soundExercise": "Nghe từ “{{word}}”, rồi ghi âm bạn đọc cả từ.",
     "dzhTip": "Nâng phần trước của lưỡi ngay sau gờ lợi trên, chặn hơi trong chốc lát rồi nhả qua một khe hẹp. Âm nghe gần như “ch” có rung giọng. Đặt tay lên cổ để cảm nhận độ rung.",
     "dzhExample": "Nghe âm /dʒ/ ở đầu và cuối từ “{{word}}”. Khi ghi âm, hãy đọc cả từ này.",
@@ -586,6 +577,7 @@
       "shadowing": "Nhại giọng",
       "converse": "Hội thoại",
       "game": "Trò chơi",
+      "sounds": "Học IPA",
       "dictionary": "Từ điển",
       "history": "Lịch sử",
       "models": "Mô hình",
@@ -1361,5 +1353,101 @@
     "generateFailed": "Không tạo được lời thoại từ âm thanh. Hãy kiểm tra mô hình, kết nối mạng rồi thử lại.",
     "generatedNote": "Lời thoại được nhận dạng tự động: có thể sai từ và thời gian chỉ là ước lượng.",
     "audioBlocked": "YouTube từ chối tải âm thanh (403). Chưa lưu được lời thoại hoàn chỉnh. Hãy thử lại sau hoặc chọn video khác."
+  },
+  "ipaLearning": {
+    "loading": "Đang tải phần Học IPA…",
+    "loadFailed": "Không tải được tiến độ Học IPA.",
+    "notFound": "Âm này không tồn tại.",
+    "continue": "Tiếp tục /{{sound}}/",
+    "passFirst": "Hãy qua /{{sound}}/ trước.",
+    "land": {
+      "pop": {
+        "name": "Âm bật",
+        "about": "Chặn luồng hơi rồi bật nó ra."
+      },
+      "hum": {
+        "name": "Âm lướt",
+        "about": "Âm mũi, hơi thở và âm lướt: luồng hơi đi liên tục."
+      },
+      "hiss": {
+        "name": "Âm xát",
+        "about": "Ép luồng hơi cho đến khi xì hoặc rung."
+      },
+      "vowel": {
+        "name": "Nguyên âm",
+        "about": "Miệng mở. Lưỡi và môi tạo hình cho từng âm."
+      },
+      "glide": {
+        "name": "Nguyên âm đôi",
+        "about": "Hai nguyên âm nối liền trong một chuyển động."
+      }
+    },
+    "leaveBody": "Tiến độ trong màn này sẽ bị mất.",
+    "stages": "Các chặng của màn",
+    "stage": {
+      "meet": "Làm quen",
+      "listen": "Nghe",
+      "say": "Nói",
+      "boss": "Thử thách"
+    },
+    "asIn": "như trong",
+    "howTo": "Cách tạo âm",
+    "variant": {
+      "british": "Tiếng Anh Anh cũng ghi âm này là /{{sound}}/, như trong “{{word}}”.",
+      "american": "Màn này gồm cả /{{sound}}/, như trong “{{word}}”."
+    },
+    "startListening": "Bắt đầu nghe",
+    "listenTitle": "Bạn nghe thấy từ nào?",
+    "round": "Từ {{n}}/{{total}}",
+    "playWord": "Phát từ",
+    "listenHint": "Nghe rồi chọn từ. Bạn có thể phát lại.",
+    "listenRight": "Đúng, đó là “{{word}}”.",
+    "listenWrong": "Đó là “{{word}}”.",
+    "rightAnswer": "đáp án đúng",
+    "yourAnswer": "bạn đã chọn",
+    "listenTotal_one": "Bạn nghe đúng {{count}}/{{total}}.",
+    "listenTotal_other": "Bạn nghe đúng {{count}}/{{total}}.",
+    "next": "Tiếp",
+    "startSpeaking": "Bắt đầu nói",
+    "sayTitle": "Đọc từ này",
+    "bossTitle": "Thử thách cuối: đọc cả câu",
+    "words": "Từ luyện tập",
+    "sayHint": "Ghi âm từ này. Bạn qua khi âm /{{sound}}/ rõ ràng.",
+    "bossHint": "Đọc cả câu. Phần lớn các âm /{{sound}}/ cần rõ ràng.",
+    "said": "Âm /{{sound}}/ của bạn đã rõ.",
+    "unclear": "Có âm /{{sound}}/, nhưng phần còn lại khó nghe. Hãy thử lại.",
+    "soundedLike": "Âm /{{sound}}/ của bạn nghe giống /{{heard}}/.",
+    "notHeard": "Không nghe thấy âm /{{sound}}/.",
+    "sentenceMiss": "{{hits}}/{{total}} âm /{{sound}}/ đã rõ. Hãy luyện các từ được tô đậm.",
+    "later": "Để từ này sau",
+    "finish": "Hoàn thành màn",
+    "passedTitle": "Bạn đã qua /{{sound}}/",
+    "stat": {
+      "listening": "Nghe đúng",
+      "recordings": "Lượt ghi âm"
+    },
+    "ofTotal": "{{n}}/{{total}}",
+    "threeStars": "Để đạt ba sao, nghe đúng ít nhất 4 từ và qua cả {{lines}} lượt đọc với không quá 2 lần ghi thêm.",
+    "saveFailed": "Không lưu được tiến độ.",
+    "nextSound": "Âm tiếp theo /{{sound}}/",
+    "mapLabel": "Bản đồ âm. Dùng phím mũi tên để chuyển giữa các âm.",
+    "node": {
+      "locked": "/{{sound}}/ như trong {{word}}: đang khóa",
+      "current": "/{{sound}}/ như trong {{word}}: hiện tại",
+      "passed": "/{{sound}}/ như trong {{word}}: đã qua, {{count}}/{{max}} sao"
+    },
+    "chapterTitle": "Âm /{{sound}}/",
+    "plan": "Trong màn này",
+    "planListen": "Chọn từ bạn nghe được, năm lần.",
+    "planSay": "Đọc năm từ:",
+    "planBoss": "Câu thử thách:",
+    "answers": "Câu trả lời của bạn",
+    "missed": "Sai",
+    "slot": {
+      "empty": "Từ {{index}}: chưa làm",
+      "current": "Từ {{index}}: đang làm",
+      "correct": "Từ {{index}}: đúng",
+      "wrong": "Từ {{index}}: sai"
+    }
   }
 }

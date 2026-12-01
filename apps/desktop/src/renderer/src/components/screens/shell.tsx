@@ -9,6 +9,7 @@ import {
   Mic,
   Play,
   Settings,
+  Speech,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -32,7 +33,15 @@ import {
 import { cn } from '@/lib/utils'
 
 export type NavKey =
-  'home' | 'practice' | 'shadowing' | 'converse' | 'game' | 'dictionary' | 'history' | 'settings'
+  | 'home'
+  | 'practice'
+  | 'shadowing'
+  | 'converse'
+  | 'game'
+  | 'sounds'
+  | 'dictionary'
+  | 'history'
+  | 'settings'
 
 const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'home', icon: Home },
@@ -40,6 +49,7 @@ const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'shadowing', icon: Play },
   { key: 'converse', icon: MessageCircle },
   { key: 'game', icon: Gamepad2 },
+  { key: 'sounds', icon: Speech },
   { key: 'dictionary', icon: BookOpen },
   { key: 'history', icon: History },
 ]
@@ -50,6 +60,7 @@ const ROUTES: Record<Exclude<NavKey, 'settings'>, string> = {
   shadowing: '/shadowing',
   converse: '/converse',
   game: '/game',
+  sounds: '/sounds',
   dictionary: '/dictionary',
   history: '/history',
 }
@@ -210,6 +221,7 @@ export function AppShell({
   linked,
   mic = 'ready',
   provider = null,
+  hidden = [],
   children,
 }: {
   layout: Layout
@@ -219,6 +231,8 @@ export function AppShell({
   /** Model name of the configured AI provider, or null when none is set up. */
   provider?: string | null
   active: NavKey
+  /** Sidebar entries the current learning language does not offer. */
+  hidden?: readonly NavKey[]
   title: React.ReactNode
   actions?: React.ReactNode
   /** Sidebar Models badge: download progress, or null when nothing is downloading. */
@@ -252,7 +266,7 @@ export function AppShell({
         <SidebarContent>
           <SidebarGroup>
             <SidebarMenu>
-              {NAV.map(({ key, icon }) => (
+              {NAV.filter(({ key }) => !hidden.includes(key)).map(({ key, icon }) => (
                 <NavItem
                   key={key}
                   icon={icon}

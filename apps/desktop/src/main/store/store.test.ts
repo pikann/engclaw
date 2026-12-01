@@ -290,6 +290,62 @@ describe('game progress', () => {
   })
 })
 
+describe('IPA learning progress', () => {
+  let dir: string
+  let store: Store
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'engclaw-sounds-'))
+    store = openStore(join(dir, 'engclaw.db'))
+  })
+  afterEach(() => {
+    store.db.close()
+    rmSync(dir, { recursive: true, force: true })
+  })
+  const run = (over = {}) => ({
+    stars: 2 as const,
+    avgScore: 70,
+    bestScore: 80,
+    attempts: 8,
+    ...over,
+  })
+
+  it('keeps the best result across replays and restarts', () => {
+    expect(store.sounds.record('p', run({ stars: 3, avgScore: 90 })).previous).toBeNull()
+    const worse = store.sounds.record('p', run({ stars: 1, avgScore: 55 }))
+    expect(worse.improved).toBe(false)
+    store.db.close()
+    store = openStore(join(dir, 'engclaw.db'))
+    expect(store.sounds.get('p')).toMatchObject({ stars: 3, avgScore: 90, attempts: 16 })
+  })
+
+  it('unlocks the next sound of the same island only', () => {
+    expect(store.sounds.isUnlocked('b')).toBe(false)
+    store.sounds.record('p', run())
+    expect(store.sounds.isUnlocked('b')).toBe(true)
+    expect(store.sounds.isUnlocked('t')).toBe(false)
+    expect(store.sounds.isUnlocked('f')).toBe(true)
+  })
+
+  it('travels with history export and import, merging best of both', () => {
+    store.sounds.record('p', run({ stars: 3, avgScore: 90 }))
+    const json = JSON.parse(JSON.stringify(store.exportData()))
+    expect(json.soundProgress).toHaveLength(1)
+    const other = openStore(join(dir, 'other', 'engclaw.db'))
+    other.sounds.record('p', run({ stars: 1, avgScore: 95 }))
+    other.importData(json)
+    expect(other.sounds.get('p')).toMatchObject({ stars: 3, avgScore: 95 })
+    delete json.soundProgress
+    expect(() => other.importData(json)).not.toThrow()
+    other.db.close()
+  })
+
+  it('is wiped by deleteAll', () => {
+    store.sounds.record('p', run())
+    store.deleteAll()
+    expect(store.sounds.list()).toEqual([])
+  })
+})
+
 describe('migrations', () => {
   it('adds game_progress when upgrading a database from before the game', () => {
     const db = new Database(':memory:')

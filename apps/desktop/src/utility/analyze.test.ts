@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PronunciationResult } from '@engclaw/ipc-contract'
-import { CachedPhonemizer, type PhonemizeBackend } from '@engclaw/pronounce'
+import { CachedPhonemizer, type PhonemizeBackend, type WordReport } from '@engclaw/pronounce'
 import { CHART_PITCH_RANGE, type PitchRange } from '@engclaw/prosody'
-import { analyzeRecording, type Control } from './analyze'
+import { analyzeRecording, soundReports, type Control } from './analyze'
 import { InferenceError } from './errors'
 import type { ModelAdapter, ModelOutput } from './model-adapter'
 
@@ -159,5 +159,40 @@ describe('golden vectors', () => {
       expect(aligned.b).toEqual(d.transcribed_vector)
       if (name.endsWith('-good')) expect(aligned.a).toEqual(d.expected_vector)
     }
+  })
+})
+
+describe('soundReports', () => {
+  const word = (heard: [string, string][], actual: string[]): WordReport => ({
+    position: 0,
+    word: 'sit',
+    expected: heard.map(([expected]) => expected),
+    actual,
+    distance: 1,
+    weightedEdits: 1,
+    phones: heard.map(([expected, h]) => ({ expected, heard: h, confidence: 0.5 })),
+  })
+  const said = (r: ReturnType<typeof soundReports>) => r.map((p) => p.said)
+  const learner = word(
+    [
+      ['s', 's'],
+      ['ɪ', 'ɛ'],
+      ['t', 't'],
+    ],
+    ['s', 'ɛ', 't'],
+  )
+
+  it('accepts what the recognizer also hears in the reference voice', () => {
+    expect(said(soundReports(learner, undefined))).toEqual([true, false, true])
+    expect(said(soundReports(learner, learner))).toEqual([true, true, true])
+  })
+
+  it('never accepts a dropped sound that way', () => {
+    const dropped = word([['t', '']], [])
+    expect(said(soundReports(dropped, dropped))).toEqual([false])
+  })
+
+  it('has nothing to report for a word said exactly', () => {
+    expect(soundReports({ ...learner, phones: [] }, learner)).toEqual([])
   })
 })

@@ -1,9 +1,5 @@
 import { englishSound } from '@/lib/english-sound'
-import {
-  EnglishIpaChart,
-  EnglishPronunciation,
-  EnglishSoundGuide,
-} from '@/components/english-pronunciation'
+import { EnglishPronunciation, EnglishSoundGuide } from '@/components/english-pronunciation'
 import { MandarinSoundGuide } from '@/components/mandarin-sound-guide'
 import { mandarinFinal } from '@/lib/mandarin-final'
 import { mandarinInitial } from '@/lib/mandarin-initial'
@@ -261,9 +257,7 @@ export function PracticeScreen() {
   const [fileError, setFileError] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
   const [downloadOpen, setDownloadOpen] = useState(false)
-  const [showIpa, setShowIpa] = useState(false)
-  const ipaOpen = language === 'en' && showIpa
-  const [confirmTo, setConfirmTo] = useState<PracticeMode | 'ipa' | null>(null)
+  const [confirmTo, setConfirmTo] = useState<PracticeMode | null>(null)
   const [history, setHistory] = useState<HistoryAttempt[]>([])
   const [saved, setSaved] = useState<PronunciationResult | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
@@ -484,14 +478,13 @@ export function PracticeScreen() {
     })
   }
 
-  const requestSwitch = (m: PracticeMode | 'ipa'): void => {
-    if (m === mode && !ipaOpen) return
+  const requestSwitch = (m: PracticeMode): void => {
+    if (m === mode) return
     if (s.phase === 'recording') return setConfirmTo(m)
     setMic(null)
     setFileError(null)
     playing.current?.stop()
-    setShowIpa(m === 'ipa')
-    if (m !== 'ipa') dispatch({ type: 'switch', mode: m })
+    dispatch({ type: 'switch', mode: m })
   }
 
   const discardAndSwitch = (): void => {
@@ -500,8 +493,7 @@ export function PracticeScreen() {
     if (cur) void cur.rec.stop()
     send(mode, { type: 'record-failed' })
     setMic(null)
-    setShowIpa(confirmTo === 'ipa')
-    if (confirmTo && confirmTo !== 'ipa') dispatch({ type: 'switch', mode: confirmTo })
+    if (confirmTo) dispatch({ type: 'switch', mode: confirmTo })
     setConfirmTo(null)
   }
 
@@ -959,15 +951,15 @@ export function PracticeScreen() {
         e.preventDefault()
         setDragging(false)
         const f = e.dataTransfer.files[0]
-        if (f && !ipaOpen && !busy && stage === 'record') void loadFile(f)
+        if (f && !busy && stage === 'record') void loadFile(f)
       }}
     >
       {language === 'zh' && (
         <p className="px-6 pt-3 text-sm text-muted-foreground">{t('learning.assessmentNote')}</p>
       )}
       <Tabs
-        value={ipaOpen ? 'ipa' : mode}
-        onValueChange={(v) => requestSwitch(v as PracticeMode | 'ipa')}
+        value={mode}
+        onValueChange={(v) => requestSwitch(v as PracticeMode)}
         className="min-h-0 flex-1 gap-0"
       >
         <div className="mx-auto flex w-full max-w-xl shrink-0 flex-col items-center gap-2 px-6 pt-5">
@@ -984,11 +976,6 @@ export function PracticeScreen() {
                   )}
                 </TabsTrigger>
               ))}
-              {language === 'en' && (
-                <TabsTrigger value="ipa" data-testid="practice-mode-ipa">
-                  {modeName('ipa')}
-                </TabsTrigger>
-              )}
             </TabsList>
           </div>
           {hasDraft(state.tabs[otherMode]) && (
@@ -997,13 +984,6 @@ export function PracticeScreen() {
             </span>
           )}
         </div>
-        {language === 'en' && (
-          <TabsContent value="ipa" className="min-h-0 flex-1 overflow-auto">
-            <div className="mx-auto w-full max-w-5xl p-6">
-              <EnglishIpaChart />
-            </div>
-          </TabsContent>
-        )}
         <TabsContent value={mode} className="min-h-0 flex-1 overflow-auto">
           <div
             className={cn(

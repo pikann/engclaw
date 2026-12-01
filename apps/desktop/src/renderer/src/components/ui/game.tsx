@@ -55,6 +55,13 @@ export function StarRating({
   )
 }
 
+/** Fill and border of a round map node, by state. */
+export const MAP_NODE_CLASS: Record<NodeState, string> = {
+  passed: 'border-success bg-success-soft text-success-soft-foreground',
+  current: 'border-primary bg-card text-primary shadow-md',
+  locked: 'border-node-locked bg-muted text-muted-foreground border-dashed',
+}
+
 const NODE_ICON = { locked: Lock, current: Play, passed: Check } as const
 
 /** Chapter node on the level map. Locked nodes are disabled; state is icon + text alternative. */

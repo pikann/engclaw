@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { afterAll, describe, expect, it } from 'vitest'
 import { CachedPhonemizer } from '@engclaw/pronounce'
 import { SpeakRequest } from '@engclaw/ipc-contract'
-import { englishSoundGroups } from '../renderer/src/lib/english-sound'
+import { SOUNDS } from '@engclaw/game'
 import { englishIpaArgs, EspeakProcess, speakEnglishIpa } from './espeak'
 import { resolveEspeak } from './espeak-binary'
 
@@ -46,7 +46,7 @@ const chartVoiceAvailable =
   spawnSync(chartVoice.binary, ['--version'], { timeout: 2000 }).status === 0
 
 it.skipIf(!chartVoiceAvailable)(
-  'reads the expected IPA for every chart sound and example',
+  'reads the expected IPA for every IPA learning sound and example',
   async () => {
     const phonemes = (ipa: string, example?: string) => {
       const run = spawnSync(
@@ -58,7 +58,8 @@ it.skipIf(!chartVoiceAvailable)(
       return run.stdout.replace(/[ˈˌː\s]/gu, '')
     }
 
-    for (const { ipa, example } of englishSoundGroups.flatMap((group) => group.sounds)) {
+    const spoken = [...SOUNDS.flatMap((s) => [s, ...s.variants]), { ipa: 'ɝ', example: 'bird' }]
+    for (const { ipa, example } of spoken) {
       expect(SpeakRequest.safeParse({ text: ipa, language: 'en', ipa: true }).success, ipa).toBe(
         true,
       )

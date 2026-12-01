@@ -8,18 +8,9 @@
     "hearWordSound": "Hear {{word}} /{{sound}}/",
     "vowelContrast": {
       "stress": "Listen for stress. /ʌ/ is the main vowel in cup. /ə/ is the short, weak first vowel in about. Their vowel quality can be close, especially in American English.",
-      "accent": "Compare the same word, bird. The British /ɜ/ is a sustained vowel. American /ɝ/ adds the tongue shape for R throughout the vowel.",
       "rhoticStress": "Both vowels have the American R sound. In bird, /ɝ/ is stressed. In teacher, /ɚ/ is short and unstressed at the end."
     },
     "hearSound": "Hear /{{sound}}/",
-    "hearSequence": "Hear the word list",
-    "sequenceExercise": "Listen, then say the words in order in one recording: {{word}}.",
-    "ipaChart": "English IPA",
-    "consonants": "Consonants",
-    "vowels": "Vowels",
-    "diphthongs": "Diphthongs",
-    "selectSound": "Select a sound to see how to say it and try an exercise.",
-    "accentNote": "The chart includes common British and American symbols. The example voice may use a different pronunciation for some vowels.",
     "soundExercise": "Listen to “{{word}}”, then record yourself saying the whole word.",
     "dzhTip": "Place the front of your tongue just behind the ridge behind your upper teeth. Close briefly, then let the air out through a narrow gap. Keep your voice on, like a voiced /tʃ/.",
     "dzhExample": "Listen to /dʒ/ at the start and end of “{{word}}”. Say the whole word when you record.",
@@ -586,6 +577,7 @@
       "shadowing": "Shadowing",
       "converse": "Converse",
       "game": "Game",
+      "sounds": "IPA learning",
       "dictionary": "Dictionary",
       "history": "History",
       "models": "Models",
@@ -1361,5 +1353,101 @@
     "generateFailed": "Could not create a transcript from the audio. Check the model and network connection, then try again.",
     "generatedNote": "Automatically recognized transcript: words may be incorrect and timestamps are approximate.",
     "audioBlocked": "YouTube refused the audio download (403). No complete transcript was saved. Try again later or choose another video."
+  },
+  "ipaLearning": {
+    "loading": "Loading IPA learning…",
+    "loadFailed": "Couldn't load your IPA learning progress.",
+    "notFound": "That sound does not exist.",
+    "continue": "Continue /{{sound}}/",
+    "passFirst": "Pass /{{sound}}/ first.",
+    "land": {
+      "pop": {
+        "name": "Pop sounds",
+        "about": "Stop the air, then let it pop out."
+      },
+      "hum": {
+        "name": "Flowing sounds",
+        "about": "Hums, breaths and glides: the air keeps flowing."
+      },
+      "hiss": {
+        "name": "Hissing sounds",
+        "about": "Squeeze the air until it hisses or buzzes."
+      },
+      "vowel": {
+        "name": "Vowels",
+        "about": "An open mouth. Your tongue and lips shape each sound."
+      },
+      "glide": {
+        "name": "Gliding vowels",
+        "about": "Two vowels joined in one smooth move."
+      }
+    },
+    "leaveBody": "Your progress in this chapter will be lost.",
+    "stages": "Chapter stages",
+    "stage": {
+      "meet": "Meet",
+      "listen": "Listen",
+      "say": "Say",
+      "boss": "Challenge"
+    },
+    "asIn": "as in",
+    "howTo": "How to make it",
+    "variant": {
+      "british": "British English also writes this sound as /{{sound}}/, as in “{{word}}”.",
+      "american": "This chapter also covers /{{sound}}/, as in “{{word}}”."
+    },
+    "startListening": "Start listening",
+    "listenTitle": "Which word do you hear?",
+    "round": "Word {{n}} of {{total}}",
+    "playWord": "Play the word",
+    "listenHint": "Listen, then pick the word. You can play it again.",
+    "listenRight": "Yes, that was “{{word}}”.",
+    "listenWrong": "That was “{{word}}”.",
+    "rightAnswer": "correct answer",
+    "yourAnswer": "your answer",
+    "listenTotal_one": "You got {{count}} of {{total}} by ear.",
+    "listenTotal_other": "You got {{count}} of {{total}} by ear.",
+    "next": "Next",
+    "startSpeaking": "Start speaking",
+    "sayTitle": "Say the word",
+    "bossTitle": "Final challenge: say the sentence",
+    "words": "Practice words",
+    "sayHint": "Record the word. It passes when your /{{sound}}/ is clear.",
+    "bossHint": "Say the whole sentence. Most of its /{{sound}}/ sounds need to be clear.",
+    "said": "Your /{{sound}}/ was clear.",
+    "unclear": "Your /{{sound}}/ was there, but the rest was hard to make out. Try again.",
+    "soundedLike": "Your /{{sound}}/ came out like /{{heard}}/.",
+    "notHeard": "I couldn't hear your /{{sound}}/.",
+    "sentenceMiss": "{{hits}} of {{total}} /{{sound}}/ sounds were clear. Work on the highlighted words.",
+    "later": "Do this one later",
+    "finish": "Finish chapter",
+    "passedTitle": "You passed /{{sound}}/",
+    "stat": {
+      "listening": "By ear",
+      "recordings": "Recordings"
+    },
+    "ofTotal": "{{n}} of {{total}}",
+    "threeStars": "For three stars, get at least 4 by ear and pass all {{lines}} lines with no more than 2 extra recordings.",
+    "saveFailed": "Couldn't save your progress.",
+    "nextSound": "Next sound /{{sound}}/",
+    "mapLabel": "Sound map. Use the arrow keys to move between sounds.",
+    "node": {
+      "locked": "/{{sound}}/ as in {{word}}: locked",
+      "current": "/{{sound}}/ as in {{word}}: current",
+      "passed": "/{{sound}}/ as in {{word}}: passed, {{count}} of {{max}} stars"
+    },
+    "chapterTitle": "Sound /{{sound}}/",
+    "plan": "In this chapter",
+    "planListen": "Pick the word you hear, five times.",
+    "planSay": "Say five words:",
+    "planBoss": "Challenge sentence:",
+    "answers": "Your answers",
+    "missed": "Missed",
+    "slot": {
+      "empty": "Word {{index}}: not yet",
+      "current": "Word {{index}}: in progress",
+      "correct": "Word {{index}}: correct",
+      "wrong": "Word {{index}}: missed"
+    }
   }
 }

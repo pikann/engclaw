@@ -137,6 +137,16 @@ export const MIGRATIONS: readonly string[] = [
   // Reference contours from the previous pitch tracker (pYIN) must not be compared with SwiftF0
   // ones; they are re-extracted on demand.
   `DELETE FROM contours;`,
+  // IPA learning: one row per passed sound chapter. Stars and scores only improve.
+  `CREATE TABLE sound_progress (
+     sound_id         TEXT PRIMARY KEY,
+     stars            INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 3),
+     avg_score        REAL NOT NULL,
+     best_score       REAL NOT NULL,
+     attempts         INTEGER NOT NULL,
+     first_passed_at  INTEGER NOT NULL,
+     last_passed_at   INTEGER NOT NULL
+   );`,
 ]
 
 export class FutureSchemaError extends Error {

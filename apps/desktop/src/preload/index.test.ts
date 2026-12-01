@@ -48,6 +48,7 @@ describe('preload bridge', () => {
       'ping',
       'player',
       'settings',
+      'sounds',
       'transcript',
       'tts',
       'youtube',
