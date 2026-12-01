@@ -16,6 +16,7 @@ import { registerTtsHandlers } from './tts'
 import { registerDeckHandlers } from './deck'
 import { registerDictionaryHandlers } from './dictionary'
 import { registerGameHandlers } from './game'
+import { registerSoundHandlers } from './sounds'
 import { registerLlmHandlers } from './llm/register'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
@@ -215,6 +216,7 @@ void app.whenReady().then(async () => {
   })
   registerPlayerHandlers()
   registerGameHandlers(store.game)
+  registerSoundHandlers(store.sounds)
   registerDeckHandlers(store, openDictionary)
   createWindow()
   if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())

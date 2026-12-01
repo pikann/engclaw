@@ -29,6 +29,7 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 - **Practice**: read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.
 - **Shadowing**: repeat sentences from a YouTube video with a transcript, or test yourself with dictation.
 - **Pronunciation game**: pass chapters one word at a time and collect stars.
+- **IPA learning**: learn English sounds one by one, by ear and by voice.
 - **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards.
 - **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure.
 

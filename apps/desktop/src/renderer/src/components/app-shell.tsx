@@ -19,6 +19,7 @@ const TITLES: Record<string, NavKey> = {
   '/shadowing': 'shadowing',
   '/converse': 'converse',
   '/game': 'game',
+  '/sounds': 'sounds',
   '/dictionary': 'dictionary',
   '/history': 'history',
   '/settings': 'settings',
@@ -89,13 +90,15 @@ function LearningAppLayout() {
   const models = useModelsStatus()
   const mic = useMic()
   const provider = useProvider(pathname)
-  const section = pathname.startsWith('/game/') ? '/game' : pathname
+  // Nested routes (a chapter) belong to the sidebar entry above them.
+  const section = pathname.replace(/^(\/(?:game|sounds))\/.*$/, '$1')
   const active = TITLES[section] ?? 'home'
   const onPractice = pathname === '/practice'
   const fullBleed =
     pathname === '/shadowing' ||
     pathname === '/converse' ||
     pathname === '/dictionary' ||
+    section === '/sounds' ||
     pathname.startsWith('/game/chapter/')
   const known = section in TITLES
   return (
@@ -116,6 +119,7 @@ function LearningAppLayout() {
           actions={<LearningLanguageSelect />}
           layout={layout}
           active={active}
+          hidden={learningLanguage === 'en' ? [] : ['sounds']}
           mic={mic}
           provider={provider}
           modelsPercent={models.percent}

@@ -8,6 +8,7 @@ import { GameProgressStore } from './game-progress'
 import { HistoryStore } from './history'
 import { migrate } from './migrations'
 import { SettingsStore } from './settings-store'
+import { SoundProgressStore } from './sound-progress'
 import { VideoStore } from './videos'
 import { WordImageStore } from './word-images'
 
@@ -15,16 +16,17 @@ export interface Store {
   db: Database.Database
   history: HistoryStore
   game: GameProgressStore
+  sounds: SoundProgressStore
   deck: DeckStore
   settings: SettingsStore
   videos: VideoStore
   wordImages: WordImageStore
   agent: AgentStore
-  /** History plus game progress, as written to the export file. */
+  /** History plus game and sound progress, as written to the export file. */
   exportData(): HistoryExportFile
-  /** Validates the whole file first, then imports attempts and merges game progress (best of both). */
+  /** Validates the whole file first, then imports attempts and merges progress (best of both). */
   importData(raw: unknown): { imported: number; skipped: number }
-  /** Wipes attempts, game progress, recordings, flashcards, cached videos and preferences (not downloaded models). */
+  /** Wipes attempts, game and sound progress, recordings, flashcards, cached videos and preferences (not downloaded models). */
   deleteAll(): void
 }
 
@@ -36,6 +38,7 @@ export function openStore(dbPath: string): Store {
   const audioDir = join(dirname(dbPath), 'audio')
   const history = new HistoryStore(db, audioDir)
   const game = new GameProgressStore(db)
+  const sounds = new SoundProgressStore(db)
   const settings = new SettingsStore(db)
   const deck = new DeckStore(db)
   const videos = new VideoStore(db)
@@ -45,23 +48,30 @@ export function openStore(dbPath: string): Store {
     db,
     history,
     game,
+    sounds,
     deck,
     settings,
     videos,
     wordImages,
     agent,
-    exportData: () => ({ ...history.export(), gameProgress: game.list() }),
+    exportData: () => ({
+      ...history.export(),
+      gameProgress: game.list(),
+      soundProgress: sounds.list(),
+    }),
     importData: (raw) => {
       const file = HistoryExport.parse(raw)
       return db.transaction(() => {
         const res = history.import(file)
         game.merge(file.gameProgress ?? [])
+        sounds.merge(file.soundProgress ?? [])
         return res
       })()
     },
     deleteAll: () => {
       history.clear()
       game.clear()
+      sounds.clear()
       deck.clear()
       settings.clear()
       videos.clear()

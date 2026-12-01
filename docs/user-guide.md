@@ -51,6 +51,17 @@ Recent videos are listed so you can come back to them. Shadowing needs an intern
 
 The **Game** is a map of chapters, each focused on a word, phrase or idiom. Say it correctly five times to pass a chapter. Stars (up to three per chapter) are kept as your best result, and later chapters unlock as you pass earlier ones. Use the arrow keys to move around the map, or switch to the list view.
 
+## IPA learning
+
+**IPA learning** (in the sidebar, English only) teaches the sounds of American English as a game. Its map has five worlds, one per family of sounds. Select a sound to preview it, then play its chapter:
+
+1. **Meet** the sound: hear it, see the mouth and tongue, and read how to make it.
+2. **Listen**: hear one of two nearly identical words and pick it, five times.
+3. **Say** five words. A word passes when the chapter's sound is clear; after two misses you can leave it for later.
+4. **Challenge**: say a sentence full of the sound.
+
+Every world is open from the start, and sounds open in order within each world. Stars (up to three) reward a good ear and few recordings. Your best result is kept and is part of history export and import. Sounds that the scorer cannot tell apart share a chapter: /ɔ/ with /ɑ/, and /ɝ/ with /ɚ/.
+
 ## Dictionary
 
 Search a word to see its definitions, IPA and audio, examples, synonyms and antonyms (per meaning, with a summary on top; select one to open it), and a picture for concrete words (from Wikimedia Commons; this can be switched off in **Settings → General**). The **Roots & family** tab shows word origins and related words. Words can be added to flashcards; the number of new cards and reviews per day is set in Settings. Select any word in a result or transcript to look it up.

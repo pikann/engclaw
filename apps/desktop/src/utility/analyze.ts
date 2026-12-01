@@ -1,5 +1,6 @@
 import type { InferenceProgress, PronunciationResult } from '@engclaw/ipc-contract'
 import {
+  align,
   alignByPath,
   cleanTranscription,
   compareTranscriptions,
@@ -15,6 +16,7 @@ import {
   wordReports,
   type PhoneRecognition,
   type Phonemizer,
+  type WordReport,
 } from '@engclaw/pronounce'
 import { CHART_PITCH_RANGE, extractContour, interpolateF0 } from '@engclaw/prosody'
 import { InferenceError } from './errors'
@@ -60,6 +62,29 @@ export async function transcribeAudio(
 
 const codepoints = (parts: readonly string[]) =>
   Float32Array.from([...parts.join(' ')].map((c) => c.codePointAt(0)!))
+
+/**
+ * Per-sound reports of one word. `said` also holds when an extra sound came out next to it, and
+ * when the recognizer heard the same thing in the reference voice: that is its mistake, not the
+ * learner's.
+ */
+export function soundReports(report: WordReport | undefined, reference: WordReport | undefined) {
+  if (!report?.phones.length) return []
+  const aligned = align(
+    report.phones.map((p) => p.expected),
+    report.actual,
+  )
+  return report.phones.map((p, k) => {
+    const model = reference?.phones[k]
+    return {
+      ...p,
+      confidence: round(p.confidence, 3),
+      said:
+        [...aligned[k]!].some((j) => report.actual[j] === p.expected) ||
+        (!!p.heard && model?.expected === p.expected && model.heard === p.heard),
+    }
+  })
+}
 
 export interface AnalyzeDeps {
   phone: ModelAdapter
@@ -109,12 +134,14 @@ export async function analyzeRecording(
   const words = expected.map((w) => w.word)
   const groups = expected.map((w) => w.phones)
   const pc = comparePhones(rec, words, groups)
+  const reports = wordReports(rec, words, groups)
+  const referenceReports = wordReports(voice, words, groups)
   const features = speechFeatures({
     said: rec,
     reference: voice,
     groups,
     comparison: pc,
-    reports: wordReports(rec, words, groups),
+    reports,
   })
 
   let phonemeDistance = 0
@@ -171,6 +198,13 @@ export async function analyzeRecording(
       expected_phones: pc.expectedPhones,
       heard_phones: pc.heardPhones,
       heard_phones_confidence: pc.heardPhonesConfidence,
+      // Also covers words too close to flag, so one sound can be judged on its own (IPA learning).
+      phone_reports: words.map((_, position) =>
+        soundReports(
+          reports.find((r) => r.position === position),
+          referenceReports.find((r) => r.position === position),
+        ),
+      ),
     },
     feedback: {
       code: pc.wordsWithErrors.length ? 'NEEDS_WORK' : 'EXCELLENT',

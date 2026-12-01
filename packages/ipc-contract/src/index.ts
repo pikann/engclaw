@@ -316,6 +316,8 @@ export const PronunciationResult = z.object({
     expected_phones: z.array(z.array(z.string())),
     heard_phones: z.array(z.string()),
     heard_phones_confidence: z.array(z.number()),
+    /** English: how each word's sounds were heard; empty for a word said exactly. */
+    phone_reports: z.array(z.array(PhoneReport.extend({ said: z.boolean() }))).optional(),
   }),
   feedback: z.object({ code: z.enum(['EXCELLENT', 'NEEDS_WORK']), words: z.array(z.string()) }),
   transcribe: z.string(),
@@ -481,6 +483,11 @@ export const GameProgressEntry = z.object({
   lastPassedAt: z.number().int().nonnegative(),
 })
 export type GameProgressEntry = z.infer<typeof GameProgressEntry>
+/** IPA learning progress for one passed sound. */
+export const SoundProgressEntry = GameProgressEntry.omit({ order: true }).extend({
+  sound: z.string().min(1).max(24),
+})
+export type SoundProgressEntry = z.infer<typeof SoundProgressEntry>
 /** The on-disk export format. `audio` is a base64 16 kHz mono WAV, or null. */
 export const HistoryExport = z.object({
   format: z.literal('engclaw-history'),
@@ -491,6 +498,8 @@ export const HistoryExport = z.object({
   ),
   /** Pronunciation game progress; absent in files exported before the game existed. */
   gameProgress: z.array(GameProgressEntry).optional(),
+  /** IPA learning progress; absent in files exported before it existed. */
+  soundProgress: z.array(SoundProgressEntry).optional(),
 })
 export type HistoryExportFile = z.infer<typeof HistoryExport>
 export const HistoryFileResult = z.discriminatedUnion('status', [
@@ -569,6 +578,20 @@ export const GameRecordRequest = z
     attempts: z.number().int().min(1),
   })
   .strict()
+export const SoundProgressList = z.object({ progress: z.array(SoundProgressEntry) })
+export const SoundRecordRequest = SoundProgressEntry.pick({
+  sound: true,
+  stars: true,
+  avgScore: true,
+  bestScore: true,
+  attempts: true,
+}).strict()
+export const SoundRecordResult = z.object({
+  progress: SoundProgressEntry,
+  /** The stored best before this run, or null on the first pass. */
+  previous: SoundProgressEntry.nullable(),
+  improved: z.boolean(),
+})
 /** Request headers are token-named and single-line; names that would override transport or auth are rejected. */
 export const LlmHeader = z
   .object({
@@ -1151,6 +1174,8 @@ export const IPC = {
   gameMap: 'game:map',
   gameWorld: 'game:world',
   gameRecord: 'game:record',
+  soundsProgress: 'sounds:progress',
+  soundsRecord: 'sounds:record',
   llmTranslateSentence: 'llm:translateSentence',
   llmStatus: 'llm:status',
   llmSave: 'llm:save',
@@ -1278,6 +1303,10 @@ export const invokeChannels = {
   [IPC.gameWorld]: { request: GameWorldRequest, response: GameWorld },
   /** Stores a passed run; stars and scores only improve. */
   [IPC.gameRecord]: { request: GameRecordRequest, response: GameRecordResult },
+  /** Every passed IPA learning sound. */
+  [IPC.soundsProgress]: { request: noArgs, response: SoundProgressList },
+  /** Stores a passed sound chapter; stars and scores only improve. */
+  [IPC.soundsRecord]: { request: SoundRecordRequest, response: SoundRecordResult },
   [IPC.llmTranslateSentence]: {
     request: SentenceTranslationRequest,
     response: SentenceTranslationResult,
@@ -1453,6 +1482,10 @@ export interface EngclawApi {
     map(): Promise<GameMap>
     world(req: z.infer<typeof GameWorldRequest>): Promise<GameWorld>
     record(req: z.infer<typeof GameRecordRequest>): Promise<z.infer<typeof GameRecordResult>>
+  }
+  sounds: {
+    progress(): Promise<z.infer<typeof SoundProgressList>>
+    record(req: z.infer<typeof SoundRecordRequest>): Promise<z.infer<typeof SoundRecordResult>>
   }
   deck: {
     add(req: z.infer<typeof DeckAddRequest>): Promise<z.infer<typeof DeckAddResult>>

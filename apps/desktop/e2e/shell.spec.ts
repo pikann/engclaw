@@ -53,7 +53,7 @@ test('no horizontal clipping at the 960x600 minimum (vi)', async () => {
   await page.getByTestId('nav-settings').click()
   await page.getByTestId('language-switcher').click()
   await page.getByTestId('language-vi').click()
-  for (const k of ['home', 'practice', 'history', 'settings']) {
+  for (const k of ['home', 'practice', 'sounds', 'history', 'settings']) {
     await page.getByTestId(`nav-${k}`).click()
     const clipped = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -69,7 +69,7 @@ for (const theme of ['light', 'dark']) {
     const page = await app.firstWindow()
     await page.getByTestId('nav-settings').click()
     await page.getByTestId(`theme-${theme}`).click()
-    for (const k of ['home', 'practice', 'history', 'settings']) {
+    for (const k of ['home', 'practice', 'sounds', 'history', 'settings']) {
       await page.getByTestId(`nav-${k}`).click()
       await page.waitForTimeout(300)
       await page.evaluate(axe.source)

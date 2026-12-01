@@ -7,7 +7,7 @@ import { ChapterAsk } from '@/components/chapter-ask'
 import { ExamplesPanel, TargetAudioActions } from '@/components/game-learning-aids'
 import { Button } from '@/components/ui/button'
 import { ClickableText } from '@/components/ui/clickable-text'
-import { ProgressSummary, StarRating } from '@/components/ui/game'
+import { MAP_NODE_CLASS, ProgressSummary, StarRating } from '@/components/ui/game'
 import {
   Select,
   SelectContent,
@@ -43,12 +43,6 @@ type View = 'map' | 'list'
 
 const perRowFor = (width: number): number =>
   Math.max(3, Math.min(7, Math.floor((width - 144) / 110) + 1))
-
-const STATE_CLASS: Record<NodeState, string> = {
-  passed: 'border-success bg-success-soft text-success-soft-foreground',
-  current: 'border-primary bg-card text-primary shadow-md',
-  locked: 'border-node-locked bg-muted text-muted-foreground border-dashed',
-}
 
 /** One plain button per chapter: the whole map stays cheap because nodes carry no nested components. */
 const MapNode = memo(function MapNode({
@@ -94,7 +88,7 @@ const MapNode = memo(function MapNode({
         onKeyDown={(e) => onKey(e, chapter.order)}
         className={cn(
           'focus-visible:ring-ring flex shrink-0 items-center justify-center rounded-full border-4 text-base font-semibold tabular-nums focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-          STATE_CLASS[state],
+          MAP_NODE_CLASS[state],
           selected && 'ring-ring ring-2 ring-offset-2',
         )}
         style={{ width: NODE, height: NODE }}

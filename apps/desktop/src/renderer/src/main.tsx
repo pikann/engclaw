@@ -10,6 +10,8 @@ import { GameChapterPage } from '@/routes/game-chapter'
 import { GameMapPage } from '@/routes/game-map'
 import { HistoryPage } from '@/routes/history'
 import { ShadowingPage } from '@/routes/shadowing'
+import { SoundChapterPage } from '@/routes/sound-chapter'
+import { IpaLearningPage } from '@/routes/sounds'
 import { SettingsPage } from '@/routes/settings'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/toaster'
@@ -45,6 +47,22 @@ const router = createHashRouter([
         element: (
           <EnglishContentOnly>
             <GameChapterPage />
+          </EnglishContentOnly>
+        ),
+      },
+      {
+        path: 'sounds',
+        element: (
+          <EnglishContentOnly>
+            <IpaLearningPage />
+          </EnglishContentOnly>
+        ),
+      },
+      {
+        path: 'sounds/:id',
+        element: (
+          <EnglishContentOnly>
+            <SoundChapterPage />
           </EnglishContentOnly>
         ),
       },
