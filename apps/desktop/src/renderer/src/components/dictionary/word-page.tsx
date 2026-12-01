@@ -1,7 +1,7 @@
 import { ChineseWord } from './chinese-word'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ExternalLink, Mic, Sparkles } from 'lucide-react'
+import { ExternalLink, Mic, Sparkles, Volume2 } from 'lucide-react'
 import type { DictionaryWord } from '@engclaw/ipc-contract'
 import { DeckToggle } from '@/components/dictionary/deck-controls'
 import { WordArticulation } from '@/components/dictionary/word-articulation'
@@ -12,6 +12,7 @@ import { ipaPhones } from '@/lib/articulation'
 import { ASK_KINDS, type AskKind } from '@/lib/ask-agent'
 import { formatIpa, groupSenses, mergeRelated, type RelatedItem } from '@/lib/dictionary'
 import { useDictionaryRoot, useWordImage, type Loadable } from '@/lib/use-dictionary'
+import { useWordArticulation } from '@/lib/use-word-articulation'
 import { cn } from '@/lib/utils'
 
 const RELATED_LIMIT = 12
@@ -307,22 +308,17 @@ export function AskAgent({ available, onAsk, onSetup }: AskAgentProps) {
   )
 }
 
-/** Word page: IPA + audio, definitions, morpheme chips, origin and related words. */
-export function WordPage({
-  state,
-  activeRootId,
-  onOpenWord,
-  onOpenRoot,
-  onPractice,
-  ask,
-}: {
+type WordPageProps = {
   state: Loadable<DictionaryWord | null> | null
   activeRootId: number | null
   onOpenWord: (word: { id: number; word: string }) => void
   onOpenRoot: (rootId: number) => void
   onPractice: (word: string) => void
   ask?: AskAgentProps
-}) {
+}
+
+/** Word page: IPA + audio, definitions, morpheme chips, origin and related words. */
+export function WordPage({ state, ...props }: WordPageProps) {
   const { t } = useTranslation()
   if (!state)
     return (
@@ -348,12 +344,24 @@ export function WordPage({
       </p>
     )
   const word = state.value
-  if (word.language === 'zh') return <ChineseWord word={word} onPractice={onPractice} />
-  // The sounds section has its own Hear it (with the animation); the plain one is the fallback.
-  const hasSounds = ipaPhones(word.pronunciations[0] ?? '').length > 0
+  if (word.language === 'zh') return <ChineseWord word={word} onPractice={props.onPractice} />
+  return <EnglishWord key={word.id} word={word} {...props} />
+}
+
+function EnglishWord({
+  word,
+  activeRootId,
+  onOpenWord,
+  onOpenRoot,
+  onPractice,
+  ask,
+}: Omit<WordPageProps, 'state'> & { word: DictionaryWord }) {
+  const { t } = useTranslation()
+  const ipa = word.pronunciations[0]
+  const sounds = useMemo(() => ipaPhones(ipa ?? ''), [ipa])
+  const art = useWordArticulation(word.word, sounds)
   return (
     <article
-      key={word.id}
       className="space-y-5"
       data-testid="word-page"
       aria-labelledby="dict-word-title"
@@ -374,7 +382,20 @@ export function WordPage({
               {formatIpa(ipa)}
             </span>
           ))}
-          {!hasSounds && <HearReference text={word.word} variant="ghost" />}
+          {sounds.length > 0 ? (
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="word-hear"
+              disabled={art.loading}
+              onClick={() => void art.hear()}
+            >
+              <Volume2 />
+              {art.loading ? t('reference.loading') : t('result.hearIt')}
+            </Button>
+          ) : (
+            <HearReference text={word.word} variant="ghost" />
+          )}
           <Button
             variant="outline"
             size="sm"
@@ -388,7 +409,7 @@ export function WordPage({
         </div>
       </header>
 
-      <WordArticulation word={word.word} ipa={word.pronunciations[0]} />
+      <WordArticulation sounds={sounds} art={art} />
 
       <WordIllustration word={word} />
 
