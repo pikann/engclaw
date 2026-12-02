@@ -97,7 +97,11 @@
       "frees": "Cập nhật sẽ giải phóng {{size}}."
     },
     "unused": "Tệp mô hình cũ không còn dùng đang chiếm {{size}}.",
-    "unusedDelete": "Xóa tệp cũ"
+    "unusedDelete": "Xóa tệp cũ",
+    "offer": {
+      "missing": "Máy này chưa có mô hình giọng nói cho {{language}}.",
+      "update": "Có bản cập nhật mô hình giọng nói cho {{language}}."
+    }
   },
   "audio": {
     "mic": {
@@ -662,12 +666,14 @@
       "name": {
         "phone": "Mô hình âm vị",
         "asr": "Nhận dạng giọng nói",
-        "voice": "Giọng đọc (Kokoro)"
+        "voice": "Giọng đọc (Kokoro)",
+        "asrZh": "Nhận dạng tiếng Quan Thoại"
       },
       "for": {
         "phone": "Phát âm, Trò chơi",
         "asr": "Nói tự do, Hội thoại",
-        "voice": "Nghe mẫu, ví dụ"
+        "voice": "Nghe mẫu, ví dụ",
+        "asrZh": "Nói tự do, Đọc to"
       },
       "offline": "Bạn đang ngoại tuyến. Hãy kết nối mạng rồi thử lại; việc tải sẽ tiếp tục từ chỗ đã dừng.",
       "lockedTitle": "Cần tải mô hình giọng nói"

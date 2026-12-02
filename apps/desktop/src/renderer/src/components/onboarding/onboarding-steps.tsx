@@ -1,12 +1,11 @@
 import { CheckCircle2, Download } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isLocale, SUPPORTED_LOCALES } from '@engclaw/i18n'
 import type { OnboardingStepId } from '@engclaw/ipc-contract'
-import { useModelDownload } from '@/components/download-models'
 import { OnboardingFrame } from '@/components/onboarding/onboarding-frame'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
+import { Progress } from '@/components/ui/progress'
 import {
   Select,
   SelectContent,
@@ -16,6 +15,8 @@ import {
 } from '@/components/ui/select'
 import { formatBytes } from '@/lib/format'
 import { LearningLanguageSelect, useLearningLanguage } from '@/lib/learning-language'
+import { aggregateProgress } from '@/lib/model-download'
+import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
 
 /** What the shell gives every step. */
@@ -97,73 +98,6 @@ export function LanguagesStep(props: StepProps) {
   )
 }
 
-function Status({ done, children }: { done: boolean; children: ReactNode }) {
-  const Icon = done ? CheckCircle2 : Download
-  return (
-    <p
-      role="status"
-      className={
-        done
-          ? 'bg-success-soft text-success-soft-foreground flex items-start gap-2 rounded-md p-3 text-sm'
-          : 'bg-card flex items-start gap-2 rounded-xl border p-3 text-sm'
-      }
-    >
-      <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-      <span>{children}</span>
-    </p>
-  )
-}
-
-/** Interim content around the existing download prompt; ENGC-204 builds the designed step. */
-export function ModelsStep(props: StepProps) {
-  const { t } = useTranslation()
-  const { models, refresh } = useModels()
-  const download = useModelDownload(() => void refresh())
-  const missing = models?.filter((m) => m.state !== 'ready') ?? []
-  const update = missing.some((m) => m.updateAvailable)
-  const size = formatBytes(missing.reduce((n, m) => n + m.sizeBytes, 0))
-  const ready = models !== null && missing.length === 0
-  return (
-    <OnboardingFrame
-      live
-      steps={props.steps}
-      at="models"
-      back={Boolean(props.onBack)}
-      onBack={props.onBack}
-      title={t(`screens.onboarding.models.${update ? 'updateTitle' : 'title'}`)}
-      body={t(`screens.onboarding.models.${update ? 'updateBody' : 'body'}`)}
-      actions={
-        ready ? (
-          <ContinueButton onNext={props.onNext} />
-        ) : (
-          <>
-            <SkipButton {...props} />
-            <Button
-              disabled={models === null}
-              data-testid="onboarding-download"
-              onClick={download.open}
-            >
-              <Download />
-              {t(update ? 'screens.launcher.update' : 'models.dl.start', { size })}
-            </Button>
-          </>
-        )
-      }
-    >
-      {models === null ? (
-        <p role="status" className="text-muted-foreground text-sm">
-          {t('screens.onboarding.models.checking')}
-        </p>
-      ) : ready ? (
-        <Status done>{t('screens.onboarding.models.ready')}</Status>
-      ) : (
-        <Status done={false}>{t('models.dl.total', { size })}</Status>
-      )}
-      {download.dialog}
-    </OnboardingFrame>
-  )
-}
-
 /** The summary after the last step of a new profile. */
 export function DoneScreen({
   steps,
@@ -175,11 +109,13 @@ export function DoneScreen({
   const { t, i18n } = useTranslation()
   const learning = useLearningLanguage()
   const { models } = useModels()
+  const queue = useModelQueue()
   const state = models?.every((m) => m.state === 'ready')
     ? 'done'
-    : models?.some((m) => m.state === 'downloading')
+    : queue.run === 'downloading' || models?.some((m) => m.state === 'downloading')
       ? 'downloading'
       : 'skipped'
+  const progress = aggregateProgress(queue.queue, queue.progress)
   const rows = [
     { key: 'app', value: t(`language.${i18n.resolvedLanguage}`), ok: true },
     { key: 'learn', value: t(`learning.${learning}`), ok: true },
@@ -223,6 +159,20 @@ export function DoneScreen({
           </div>
         ))}
       </dl>
+      {state === 'downloading' && queue.queue.length > 0 && (
+        <div className="space-y-1.5" data-testid="onboarding-summary-progress">
+          <Progress value={progress.percent} aria-label={t('models.dl.progressLabel')} />
+          <p className="text-muted-foreground flex justify-between gap-2 text-xs tabular-nums">
+            <span>
+              {t('models.progress', {
+                received: formatBytes(progress.receivedBytes),
+                total: formatBytes(progress.totalBytes),
+              })}
+            </span>
+            <span>{progress.percent}%</span>
+          </p>
+        </div>
+      )}
     </OnboardingFrame>
   )
 }

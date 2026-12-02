@@ -80,10 +80,10 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await expect(heading(page)).toHaveText('Choose your languages')
   await page.getByTestId('onboarding-continue').click()
 
-  // The existing download prompt, which the user has to agree to.
-  await page.getByTestId('onboarding-download').click()
-  await expect(page.getByTestId('model-download-dialog')).toBeVisible()
-  await page.keyboard.press('Escape')
+  // The models are listed and wait for the user to agree (downloads: model-download.spec.ts).
+  await expect(page.getByTestId('onboarding-model-phone')).toContainText('Apache-2.0')
+  await expect(page.getByTestId('onboarding-download')).toBeEnabled()
+  await expect(page.getByTestId('onboarding-progress')).toHaveCount(0)
   await page.getByTestId('onboarding-skip').click()
 
   await expect(heading(page)).toHaveText('You are all set')

@@ -6,6 +6,7 @@ import {
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router'
+import { LanguageModelsOffer } from '@/components/language-models-offer'
 import { PracticeScreen } from '@/components/practice-screen'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
 import { AppShell, useLayout, type NavKey } from '@/components/screens/shell'
@@ -84,6 +85,10 @@ export function AppLayout() {
 
 function LearningAppLayout() {
   const learningLanguage = useLearningLanguage()
+  // Kept here, above the part that is remounted for each language.
+  const [atStart] = useState(learningLanguage)
+  const [switched, setSwitched] = useState(false)
+  if (!switched && learningLanguage !== atStart) setSwitched(true)
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const layout = useLayout()
@@ -126,15 +131,18 @@ function LearningAppLayout() {
           modelsMissing={models.missing}
           title={known ? t(`screens.shell.${active}`) : t('screens.shell.comingSoon')}
         >
-          <main id="main-content" tabIndex={-1} className="h-full outline-none">
-            <div hidden={!onPractice} className="h-full">
-              <PracticeScreen />
-            </div>
-            {!onPractice && (
-              <div className={fullBleed ? 'h-full' : 'h-full overflow-auto p-6'}>
-                <Outlet />
+          <main id="main-content" tabIndex={-1} className="flex h-full flex-col outline-none">
+            <LanguageModelsOffer switched={switched} />
+            <div className="min-h-0 flex-1">
+              <div hidden={!onPractice} className="h-full">
+                <PracticeScreen />
               </div>
-            )}
+              {!onPractice && (
+                <div className={fullBleed ? 'h-full' : 'h-full overflow-auto p-6'}>
+                  <Outlet />
+                </div>
+              )}
+            </div>
           </main>
         </AppShell>
       </div>

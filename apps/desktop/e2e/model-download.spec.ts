@@ -51,11 +51,13 @@ let server: Server
 let base = ''
 let failing = false
 let slow = false
+let requests = 0
 
 test.beforeAll(async () => {
   server = createServer((req, res) => {
     const body = files.get(req.url ?? '')
     if (!body) return void res.writeHead(404).end()
+    requests++
     if (failing && req.url?.startsWith('/stub/stt-en/') && req.url.endsWith('model.bin')) {
       return void res.writeHead(500).end()
     }
@@ -72,7 +74,11 @@ test.beforeAll(async () => {
 })
 test.afterAll(() => server.close())
 
-async function launch(userData: string, catalogFile: string): Promise<ElectronApplication> {
+async function launch(
+  userData: string,
+  catalogFile: string,
+  setupFlow = false,
+): Promise<ElectronApplication> {
   return electron.launch({
     args: [
       join(__dirname, '..'),
@@ -87,6 +93,7 @@ async function launch(userData: string, catalogFile: string): Promise<ElectronAp
       ENGCLAW_E2E_CATALOG: catalogFile,
       // Requests for https://huggingface.co/<repo>/... go to <base>/<repo>/...
       ENGCLAW_E2E_MODELS_URL: base,
+      ...(setupFlow ? { ENGCLAW_E2E_SKIP_ONBOARDING: '' } : {}),
     },
   })
 }
@@ -268,4 +275,111 @@ test('without room for old and new files, the old ones go only when the user ask
   await expect(page.getByTestId('model-download-error')).toContainText('disk space')
   expect(existsSync(retired)).toBe(false)
   await app.close()
+})
+
+/** First-run setup, opened on the speech model step. */
+async function openModelStep(userData: string, catalogFile: string) {
+  const app = await launch(userData, catalogFile, true)
+  const page = await app.firstWindow()
+  await page.getByTestId('onboarding-continue').click()
+  await expect(page.getByTestId('onboarding-model-phone')).toBeVisible()
+  return { app, page }
+}
+
+const installed = (userData: string, id: string) =>
+  existsSync(join(userData, 'models', id, 'rev1', 'model.bin'))
+
+test('setup downloads only when asked, pauses, resumes and carries on in the background', async () => {
+  const { userData, catalogFile } = setup()
+  requests = 0
+  slow = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    for (const id of ids)
+      await expect(page.getByTestId(`onboarding-model-${id}`)).toContainText('Not downloaded')
+    await expect(page.getByTestId('onboarding-models-dir')).toContainText('models')
+    await page.waitForTimeout(500)
+    expect(requests).toBe(0)
+
+    await page.getByTestId('onboarding-download').click()
+    // The second model is slow, so the run is still going.
+    await expect(page.getByTestId('onboarding-model-phone')).toContainText('Installed')
+    await page.getByTestId('onboarding-pause').click()
+    await expect(page.getByTestId('onboarding-resume')).toBeVisible()
+    await page.getByTestId('onboarding-resume').click()
+    await expect(page.getByTestId('onboarding-pause')).toBeVisible()
+
+    await page.getByTestId('onboarding-continue').click()
+    await expect(page.getByTestId('onboarding-summary-models')).toContainText('background')
+    await expect(page.getByTestId('onboarding-summary-progress')).toBeVisible()
+    await page.getByTestId('onboarding-home').click()
+    await expect(page.getByTestId('home')).toBeVisible()
+    await expect.poll(() => installed(userData, 'tts-ref'), { timeout: 30_000 }).toBe(true)
+    expect(installed(userData, 'stt-en')).toBe(true)
+  } finally {
+    slow = false
+    await app.close()
+  }
+})
+
+test('setup retries a failed download', async () => {
+  const { userData, catalogFile } = setup()
+  failing = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    await page.getByTestId('onboarding-download').click()
+    await expect(page.getByTestId('onboarding-error')).toBeVisible({ timeout: 30_000 })
+    failing = false
+    await page.getByTestId('onboarding-retry').click()
+    await expect(page.getByText('Speech models are ready on this device.')).toBeVisible({
+      timeout: 30_000,
+    })
+    for (const id of ids) expect(installed(userData, id)).toBe(true)
+  } finally {
+    failing = false
+    await app.close()
+  }
+})
+
+test('cancel in setup removes the partial files and offers the download again', async () => {
+  const { userData, catalogFile } = setup()
+  slow = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    await page.getByTestId('onboarding-download').click()
+    await expect(page.getByTestId('onboarding-model-phone')).toContainText('Installed')
+    await page.getByTestId('onboarding-cancel').click()
+    await expect(page.getByTestId('onboarding-download')).toBeVisible()
+    expect(existsSync(join(userData, 'models', 'stt-en', 'rev1.partial'))).toBe(false)
+    expect(installed(userData, 'phone')).toBe(true)
+  } finally {
+    slow = false
+    await app.close()
+  }
+})
+
+test('switching the learning language offers its models without downloading them', async () => {
+  const { userData, catalogFile } = setup()
+  const mandarin = { ...catalog.models[0]!, id: 'asr-zh', name: 'Stub Mandarin model' }
+  writeFileSync(catalogFile, JSON.stringify({ models: [...catalog.models, mandarin] }))
+  requests = 0
+  const app = await launch(userData, catalogFile)
+  const page = await app.firstWindow()
+  try {
+    await expect(page.getByTestId('home')).toBeVisible()
+    await expect(page.getByTestId('language-models-offer')).toHaveCount(0)
+    await page.getByTestId('learning-language').click()
+    await page.getByRole('option', { name: 'Chinese (China)', exact: true }).click()
+    const offer = page.getByTestId('language-models-offer')
+    await expect(offer).toContainText('Chinese (China)')
+    await page.getByTestId('language-models-offer-download').click()
+    await expect(page.getByTestId('model-download-row-asr-zh')).toBeVisible()
+    await expect(page.getByTestId('model-download-row-phone')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await offer.getByRole('button', { name: 'Not now' }).click()
+    await expect(offer).toHaveCount(0)
+    expect(requests).toBe(0)
+  } finally {
+    await app.close()
+  }
 })

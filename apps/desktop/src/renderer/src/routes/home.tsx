@@ -11,6 +11,7 @@ import {
 import { formatBytes } from '@/lib/format'
 import { modelCard } from '@/lib/model-download'
 import { useModels } from '@/lib/use-models'
+import { useOnline } from '@/lib/use-online'
 
 const RECENT_COUNT = 5
 
@@ -21,21 +22,6 @@ const toRow = (a: HistoryAttempt): RecentRow => ({
   score: Math.round(a.score),
   at: a.createdAt,
 })
-
-function useOnline(): boolean {
-  const [online, setOnline] = useState(navigator.onLine)
-  useEffect(() => {
-    const up = () => setOnline(true)
-    const down = () => setOnline(false)
-    window.addEventListener('online', up)
-    window.addEventListener('offline', down)
-    return () => {
-      window.removeEventListener('online', up)
-      window.removeEventListener('offline', down)
-    }
-  }, [])
-  return online
-}
 
 export function Home() {
   const language = useLearningLanguage()

@@ -4,9 +4,6 @@ import {
   CheckCircle2,
   Download,
   FileUp,
-  HardDrive,
-  Pause,
-  Play,
   Search,
   WifiOff,
   X,
@@ -17,20 +14,16 @@ import type { OnboardingStepId } from '@engclaw/ipc-contract'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import {
+  ModelsStepView,
+  type ModelRowStatus,
+  type ModelsView,
+} from '@/components/onboarding/models-step-view'
 import { OnboardingFrame as Frame } from '@/components/onboarding/onboarding-frame'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
 
@@ -241,31 +234,55 @@ export function LanguagesStep({ state, dir }: { state: LanguagesState; dir: 'ltr
   )
 }
 
-type RowStatus = 'new' | 'installed' | 'update' | 'replace' | 'downloading'
+/** Sizes are those of the current model catalog; the old files are those of v0.4.1. */
+const SAMPLE_MODELS = [
+  { id: 'phone', license: 'Apache-2.0', sizeBytes: 1_264_017_218 },
+  { id: 'stt-en', license: 'MIT', sizeBytes: 142_461_422 },
+  { id: 'tts-ref', license: 'Apache-2.0', sizeBytes: 92_886_853 },
+]
 
-/** Sizes are those of the current model catalog (and the v0.4.1 files they replace). */
-const MODEL_ROWS = {
-  en: [
-    { key: 'phone', size: '1.26 GB', license: 'Apache-2.0' },
-    { key: 'asr', size: '142 MB', license: 'MIT' },
-    { key: 'voice', size: '93 MB', license: 'Apache-2.0' },
-  ],
-} as const
-
-function modelStatus(state: ModelsState, key: 'phone' | 'asr' | 'voice'): RowStatus {
+function sampleStatus(state: ModelsState, id: string): ModelRowStatus {
   if (state === 'ready') return 'installed'
   if (state === 'outdated' || state === 'lowDiskUpdate')
-    return key === 'phone' ? 'installed' : key === 'asr' ? 'replace' : 'update'
-  if ((state === 'downloading' || state === 'paused') && key === 'phone') return 'downloading'
+    return id === 'phone' ? 'installed' : id === 'stt-en' ? 'replace' : 'update'
+  if ((state === 'downloading' || state === 'paused') && id === 'phone') return 'downloading'
   return 'new'
 }
 
-const STATUS_TONE: Record<RowStatus, string> = {
-  new: '',
-  downloading: '',
-  installed: 'bg-success-soft text-success-soft-foreground',
-  update: 'border-warning bg-warning-soft text-warning-soft-foreground',
-  replace: 'border-warning bg-warning-soft text-warning-soft-foreground',
+function sampleView(state: ModelsState): ModelsView {
+  const update = state === 'outdated' || state === 'lowDiskUpdate'
+  const downloadBytes = update ? 235_348_275 : 1_499_365_493
+  const freeBytes = state === 'lowDisk' ? 8e8 : state === 'lowDiskUpdate' ? 1.2e8 : 8.4e10
+  const phase =
+    state === 'downloading' || state === 'paused' || state === 'ready'
+      ? state
+      : state === 'failed' || state === 'offline'
+        ? 'failed'
+        : 'idle'
+  return {
+    rows:
+      state === 'loading'
+        ? null
+        : SAMPLE_MODELS.map((m) => ({ ...m, name: m.id, status: sampleStatus(state, m.id) })),
+    phase,
+    update,
+    downloadBytes,
+    freedBytes: update ? 1_588_319_135 : 0,
+    disk: { dir: '~/Engclaw/models', freeBytes },
+    progress: { receivedBytes: 930_000_000, totalBytes: downloadBytes, percent: 62 },
+    problem:
+      state === 'lowDisk'
+        ? { kind: 'lowDisk', neededBytes: downloadBytes, freeBytes }
+        : state === 'lowDiskUpdate'
+          ? { kind: 'lowDiskUpdate' }
+          : state === 'unwritable'
+            ? { kind: 'unwritable', dir: '/Volumes/Backup/models' }
+            : state === 'offline'
+              ? { kind: 'offline' }
+              : state === 'failed'
+                ? { kind: 'error', code: 'CHECKSUM' }
+                : null,
+  }
 }
 
 export function ModelsStep({
@@ -278,169 +295,14 @@ export function ModelsStep({
   upgrade?: boolean
   dir: 'ltr' | 'rtl'
 }) {
-  const { t } = useTranslation()
-  const update = state === 'outdated' || state === 'lowDiskUpdate'
-  const busy = state === 'downloading' || state === 'paused'
-  const blocked = state === 'lowDisk' || state === 'unwritable' || state === 'loading'
-  const size = update ? '235 MB' : '1.50 GB'
-  const free =
-    state === 'lowDisk' ? '0.8 GB' : state === 'lowDiskUpdate' ? '120 MB' : ('84 GB' as const)
-  const skip = (
-    <Button variant="outline">
-      {t(upgrade ? 'screens.onboarding.notNow' : 'screens.onboarding.skip')}
-    </Button>
-  )
-  const actions =
-    state === 'ready' ? (
-      <Button>{t('screens.onboarding.continue')}</Button>
-    ) : busy ? (
-      <>
-        <Button variant="outline">
-          {state === 'paused' ? <Play /> : <Pause />}
-          {t(state === 'paused' ? 'models.dl.resume' : 'models.dl.pause')}
-        </Button>
-        <Button>{t('screens.onboarding.continue')}</Button>
-      </>
-    ) : (
-      <>
-        {skip}
-        <Button disabled={blocked}>
-          {state === 'failed' || state === 'offline' ? (
-            t('screens.onboarding.retry')
-          ) : (
-            <>
-              <Download />
-              {state === 'lowDiskUpdate'
-                ? t('models.dl.removeFirst')
-                : update
-                  ? t('screens.launcher.update', { size })
-                  : t('models.dl.start', { size })}
-            </>
-          )}
-        </Button>
-      </>
-    )
   return (
-    <Frame
-      at="models"
-      dir={dir}
+    <ModelsStepView
+      view={sampleView(state)}
       steps={upgrade ? ['models', 'dictionary'] : ALL_STEPS}
-      back={!upgrade}
-      title={t(
-        update ? 'screens.onboarding.models.updateTitle' : 'screens.onboarding.models.title',
-      )}
-      body={t(update ? 'screens.onboarding.models.updateBody' : 'screens.onboarding.models.body')}
-      actions={actions}
-    >
-      {state === 'loading' ? (
-        <div className="space-y-2" aria-busy="true">
-          <p role="status" className="sr-only">
-            {t('screens.onboarding.models.checking')}
-          </p>
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-12 rounded-lg" />
-          ))}
-        </div>
-      ) : (
-        <>
-          <div className="bg-card rounded-xl border px-4 py-1 shadow-xs">
-            <Table className="w-full text-sm">
-              <TableCaption className="sr-only">{t('screens.models.tableCaption')}</TableCaption>
-              <TableHeader>
-                <TableRow className="text-muted-foreground text-xs">
-                  {(['colModel', 'colFor', 'colSize'] as const).map((c) => (
-                    <TableHead key={c} scope="col" className="h-auto px-0 py-2 pe-3 text-start">
-                      {t(`screens.models.${c}`)}
-                    </TableHead>
-                  ))}
-                  <TableHead scope="col" className="h-auto px-0 py-2 text-end">
-                    {t('screens.onboarding.models.status')}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {MODEL_ROWS.en.map((m) => {
-                  const status = modelStatus(state, m.key)
-                  return (
-                    <TableRow key={m.key}>
-                      <TableCell className="px-0 py-2 pe-3 whitespace-normal">
-                        <span className="block">{t(`screens.models.name.${m.key}`)}</span>
-                        <span className="text-muted-foreground block text-xs">{m.license}</span>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground px-0 py-2 pe-3 whitespace-normal">
-                        {t(`screens.models.for.${m.key}`)}
-                      </TableCell>
-                      <TableCell className="px-0 py-2 pe-3 tabular-nums">{m.size}</TableCell>
-                      <TableCell className="px-0 py-2 text-end whitespace-normal">
-                        <Badge
-                          variant="outline"
-                          className={cn('whitespace-normal', STATUS_TONE[status])}
-                        >
-                          {t(`screens.onboarding.models.row.${status}`)}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
-          </div>
-          {update && (
-            <p className="text-sm">
-              {t('screens.onboarding.models.frees', { download: size, freed: '1.59 GB' })}
-            </p>
-          )}
-          <p className="text-muted-foreground flex flex-wrap items-center gap-x-3 text-sm">
-            <HardDrive className="size-4" aria-hidden="true" />
-            <span className="font-mono">~/Engclaw/models</span>
-            <span>{t('models.dl.free', { size: free })}</span>
-            <Button variant="link" size="xs" className="px-0" disabled={busy}>
-              {t('models.changeFolder')}
-            </Button>
-          </p>
-        </>
-      )}
-      {state === 'lowDisk' && (
-        <Tone tone="warning">
-          <p>{t('models.dl.folderNoSpace', { free, needed: size })}</p>
-        </Tone>
-      )}
-      {state === 'lowDiskUpdate' && (
-        <Tone tone="warning">
-          <p>{t('models.dl.lowDiskUpdate')}</p>
-        </Tone>
-      )}
-      {state === 'unwritable' && (
-        <Tone tone="error">
-          <p>{t('models.dl.folderNotWritable', { dir: '/Volumes/Backup/models' })}</p>
-        </Tone>
-      )}
-      {state === 'offline' && (
-        <Tone tone="error" icon={WifiOff}>
-          <p>{t('screens.models.offline')}</p>
-        </Tone>
-      )}
-      {state === 'failed' && (
-        <Tone tone="error">
-          <p>{t('models.error.CHECKSUM')}</p>
-        </Tone>
-      )}
-      {(busy || state === 'offline' || state === 'failed') && (
-        <Transfer
-          label={t('models.dl.progressLabel')}
-          percent={62}
-          detail={
-            state === 'paused'
-              ? t('models.dl.paused')
-              : t('models.progress', { received: '930 MB', total: '1.50 GB' })
-          }
-        />
-      )}
-      {busy && (
-        <p className="text-muted-foreground text-xs">{t('screens.onboarding.models.background')}</p>
-      )}
-      {state === 'ready' && <Ready text={t('screens.onboarding.models.ready')} />}
-    </Frame>
+      upgrade={upgrade}
+      dir={dir}
+      onBack={upgrade ? undefined : () => undefined}
+    />
   )
 }
 

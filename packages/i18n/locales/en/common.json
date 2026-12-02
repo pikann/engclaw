@@ -97,7 +97,11 @@
       "frees": "Updating frees {{size}}."
     },
     "unused": "Old model files that nothing uses take {{size}}.",
-    "unusedDelete": "Delete old files"
+    "unusedDelete": "Delete old files",
+    "offer": {
+      "missing": "The speech models for {{language}} are not on this computer yet.",
+      "update": "There are speech model updates for {{language}}."
+    }
   },
   "audio": {
     "mic": {
@@ -662,12 +666,14 @@
       "name": {
         "phone": "Phone model",
         "asr": "Speech recognition",
-        "voice": "Voice (Kokoro)"
+        "voice": "Voice (Kokoro)",
+        "asrZh": "Mandarin recognition"
       },
       "for": {
         "phone": "Pronunciation, Game",
         "asr": "Speak freely, Converse",
-        "voice": "Hear it, examples"
+        "voice": "Hear it, examples",
+        "asrZh": "Speak freely, Read aloud"
       },
       "offline": "You are offline. Connect to the internet and retry; the download resumes where it stopped.",
       "lockedTitle": "Speech models are needed"

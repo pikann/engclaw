@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useState, type ComponentType } from 'react'
 import { useNavigate } from 'react-router'
 import type { OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
-import {
-  DoneScreen,
-  LanguagesStep,
-  ModelsStep,
-  type StepProps,
-} from '@/components/onboarding/onboarding-steps'
+import { ModelsStep } from '@/components/onboarding/models-step'
+import { DoneScreen, LanguagesStep, type StepProps } from '@/components/onboarding/onboarding-steps'
 import { LearningLanguageProvider } from '@/lib/learning-language'
 import {
   modelsFor,
