@@ -218,6 +218,7 @@ export function AppShell({
   actions,
   modelsPercent,
   modelsMissing = false,
+  modelsOutdated = false,
   linked,
   mic = 'ready',
   provider = null,
@@ -239,12 +240,17 @@ export function AppShell({
   modelsPercent?: number | null
   /** Footer: some model is not installed (and none is downloading). */
   modelsMissing?: boolean
+  /** Footer: installed models have updates, and nothing else is missing. */
+  modelsOutdated?: boolean
   children: React.ReactNode
 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useSidebarOpen(layout)
   const [feedbackFailed, setFeedbackFailed] = useState(false)
   const closeToast = useCallback(() => setFeedbackFailed(false), [])
+  const modelsWarning = modelsMissing
+    ? 'screens.shell.modelsMissing'
+    : 'screens.shell.modelsOutdated'
   return (
     <SidebarProvider
       open={open}
@@ -319,15 +325,15 @@ export function AppShell({
             />
             {t(mic === 'ready' ? 'screens.shell.micReady' : 'screens.shell.micMissing')}
           </span>
-          {modelsPercent == null && modelsMissing ? (
+          {modelsPercent == null && (modelsMissing || modelsOutdated) ? (
             <span className="flex items-center gap-1.5" data-testid="footer-models">
               <span aria-hidden="true" className="bg-warning size-2 rounded-full" />
               {linked ? (
                 <Link to="/settings?tab=models" className="underline-offset-2 hover:underline">
-                  {t('screens.shell.modelsMissing')}
+                  {t(modelsWarning)}
                 </Link>
               ) : (
-                t('screens.shell.modelsMissing')
+                t(modelsWarning)
               )}
             </span>
           ) : (

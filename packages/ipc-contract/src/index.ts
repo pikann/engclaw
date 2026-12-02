@@ -403,8 +403,12 @@ export const ModelStatus = z.object({
   state: z.enum(['not-installed', 'downloading', 'ready']),
   installedRevision: z.string().nullable(),
   updateAvailable: z.boolean(),
+  replacesInstalled: z.boolean(),
+  freedBytes: z.number(),
   path: z.string().nullable(),
 })
+export const ModelRefs = z.object({ ids: z.array(ModelRef.shape.id).min(1).max(20) }).strict()
+export const ModelsUnused = z.object({ bytes: z.number() })
 export const ModelProgress = z.object({
   id: z.string(),
   phase: z.enum(['downloading', 'verifying', 'ready', 'error', 'cancelled']),
@@ -1069,7 +1073,21 @@ export type StarPromptState = z.infer<typeof StarPromptState>
 export const PronunciationGuideLanguage = z.enum(['auto', 'en', 'vi'])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
+export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary'])
+export type OnboardingStepId = z.infer<typeof OnboardingStepId>
+
+/** First-run setup. A new profile sees every step; an upgraded one only what needs action. */
+export const OnboardingState = z.strictObject({
+  flow: z.enum(['new', 'upgrade']),
+  done: z.boolean(),
+  /** Where to resume; null means the first step. */
+  step: OnboardingStepId.nullable(),
+})
+export type OnboardingState = z.infer<typeof OnboardingState>
+
 export const AppSettings = z.object({
+  /** Null until the main process has looked at the profile (and after "delete all data"). */
+  onboarding: OnboardingState.nullable().default(null),
   /** Target language for learning, separate from the interface locale. */
   learningLanguage: LearningLanguage.default('en'),
   pronunciationGuideLanguage: PronunciationGuideLanguage.default('auto'),
@@ -1145,6 +1163,10 @@ export const IPC = {
   modelsDownload: 'models:download',
   modelsCancel: 'models:cancel',
   modelsRemove: 'models:remove',
+  modelsDiscard: 'models:discard',
+  modelsRemoveOld: 'models:removeOld',
+  modelsUnused: 'models:unused',
+  modelsRemoveUnused: 'models:removeUnused',
   modelsGetDir: 'models:getDir',
   modelsChooseDir: 'models:chooseDir',
   modelsDiskInfo: 'models:diskInfo',
@@ -1250,6 +1272,10 @@ export const invokeChannels = {
   [IPC.modelsDownload]: { request: ModelRef, response: ModelOpResult },
   [IPC.modelsCancel]: { request: ModelRef, response: z.null() },
   [IPC.modelsRemove]: { request: ModelRef, response: ModelOpResult },
+  [IPC.modelsDiscard]: { request: ModelRef, response: ModelOpResult },
+  [IPC.modelsRemoveOld]: { request: ModelRefs, response: ModelOpResult },
+  [IPC.modelsUnused]: { request: noArgs, response: ModelsUnused },
+  [IPC.modelsRemoveUnused]: { request: noArgs, response: ModelOpResult },
   [IPC.modelsGetDir]: { request: noArgs, response: z.string() },
   /** Opens a folder picker and saves the folder if it is writable with enough room. */
   [IPC.modelsChooseDir]: { request: noArgs, response: ModelsDirChoice },
@@ -1420,6 +1446,11 @@ export interface EngclawApi {
     download(req: z.infer<typeof ModelRef>): Promise<ModelOpResult>
     cancel(req: z.infer<typeof ModelRef>): Promise<null>
     remove(req: z.infer<typeof ModelRef>): Promise<ModelOpResult>
+    /** Deletes the partial download only; an installed older version stays. */
+    discard(req: z.infer<typeof ModelRef>): Promise<ModelOpResult>
+    removeOld(req: z.infer<typeof ModelRefs>): Promise<ModelOpResult>
+    unused(): Promise<z.infer<typeof ModelsUnused>>
+    removeUnused(): Promise<ModelOpResult>
     getDir(): Promise<string>
     chooseDir(): Promise<ModelsDirChoice>
     diskInfo(): Promise<ModelsDiskInfo>

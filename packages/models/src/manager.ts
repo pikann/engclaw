@@ -1,6 +1,17 @@
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
-import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import {
+  lstat,
+  mkdir,
+  open,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  rmdir,
+  stat,
+  writeFile,
+} from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { freeSpaceOf } from './dir'
 import { fileUrl, totalSize, type Catalog, type CatalogFile, type CatalogModel } from './catalog'
@@ -29,7 +40,12 @@ export interface ModelStatus {
   state: ModelState
   /** Revision already on disk; when not `ready`, the install an update would replace. */
   installedRevision: string | null
+  /** Installing this model replaces something installed: an older version or a retired model. */
   updateAvailable: boolean
+  /** A retired model that this one replaces is installed. */
+  replacesInstalled: boolean
+  /** Disk space the old files take, freed by installing this model; 0 when it is ready. */
+  freedBytes: number
   /** Folder of the ready model, null unless `state === 'ready'`. */
   path: string | null
 }
@@ -77,6 +93,44 @@ const sizeOf = async (path: string): Promise<number> => {
   } catch {
     return 0
   }
+}
+
+/** Folders only, never through a symbolic link. A missing folder has none. */
+const subfolders = async (path: string): Promise<string[]> => {
+  try {
+    const entries = await readdir(path, { withFileTypes: true })
+    return entries.filter((e) => e.isDirectory()).map((e) => e.name)
+  } catch {
+    return []
+  }
+}
+
+/** Apparent size of everything below `path`; links count as themselves. */
+const bytesBelow = async (path: string): Promise<number> => {
+  try {
+    const info = await lstat(path)
+    if (!info.isDirectory()) return info.size
+    const sizes = await Promise.all((await readdir(path)).map((n) => bytesBelow(join(path, n))))
+    return sizes.reduce((a, b) => a + b, 0)
+  } catch {
+    return 0
+  }
+}
+
+/** The model id an install folder says it belongs to, or null when it is not an install. */
+const manifestId = async (path: string): Promise<string | null> => {
+  try {
+    const manifest = JSON.parse(await readFile(join(path, MANIFEST), 'utf8')) as { id?: unknown }
+    return typeof manifest.id === 'string' ? manifest.id : null
+  } catch {
+    return null
+  }
+}
+
+/** A folder this app wrote: an install or a partial download. */
+interface OwnedFolder {
+  path: string
+  installed: boolean
 }
 
 const sha256File = (path: string): Promise<string> =>
@@ -145,11 +199,66 @@ export class ModelManager {
   }
 
   private async otherRevisions(m: CatalogModel): Promise<string[]> {
-    try {
-      const names = await readdir(join(this.deps.modelsDir(), m.id))
-      return names.filter((n) => n !== m.revision && !n.endsWith(PARTIAL_SUFFIX))
-    } catch {
-      return []
+    const names = await subfolders(join(this.deps.modelsDir(), m.id))
+    return names.filter((n) => n !== m.revision && !n.endsWith(PARTIAL_SUFFIX))
+  }
+
+  /**
+   * The folders under `<modelsDir>/<id>` that this app wrote. The models folder can be one the
+   * user chose, so nothing else in it is ever counted or deleted.
+   */
+  private async owned(id: string): Promise<OwnedFolder[]> {
+    const root = join(this.deps.modelsDir(), id)
+    const found = await Promise.all(
+      (await subfolders(root)).map(async (name) => {
+        const path = join(root, name)
+        const installed = !name.endsWith(PARTIAL_SUFFIX) && (await manifestId(path)) === id
+        // A partial download has no manifest yet; only trust the name for a model we know of.
+        const partial = name.endsWith(PARTIAL_SUFFIX) && this.knows(id)
+        return installed || partial ? { path, installed } : null
+      }),
+    )
+    return found.filter((f) => f !== null)
+  }
+
+  /** The id is in the catalog, or named there as replaced. */
+  private knows(id: string): boolean {
+    return this.deps.catalog.models.some((m) => m.id === id || m.replaces?.includes(id))
+  }
+
+  /** Retired ids that `m` replaces; an id the catalog still lists is not retired. */
+  private replacedBy(m: CatalogModel): string[] {
+    return (m.replaces ?? []).filter((id) => !this.deps.catalog.models.some((x) => x.id === id))
+  }
+
+  /** Old versions of `m` itself: everything but the current install and its partial download. */
+  private async oldVersions(m: CatalogModel, current: boolean): Promise<OwnedFolder[]> {
+    const keep = [this.dir(m) + PARTIAL_SUFFIX, ...(current ? [this.dir(m)] : [])]
+    return (await this.owned(m.id)).filter((f) => !keep.includes(f.path))
+  }
+
+  /**
+   * Deletes the folders, then their model folder if that leaves nothing in it. A model folder
+   * that held none of them is left alone: it may be an empty folder the user made.
+   */
+  private async delete(folders: OwnedFolder[]): Promise<void> {
+    const cleared = new Set<string>()
+    for (const f of folders) {
+      if (
+        !(await lstat(f.path).then(
+          () => true,
+          () => false,
+        ))
+      )
+        continue
+      await rm(f.path, { recursive: true, force: true })
+      cleared.add(dirname(f.path))
+    }
+    for (const parent of cleared) {
+      const left = await readdir(parent).catch(() => null)
+      if (!left || left.some((n) => n !== '.DS_Store')) continue
+      await rm(join(parent, '.DS_Store'), { force: true })
+      await rmdir(parent).catch(() => undefined)
     }
   }
 
@@ -160,6 +269,12 @@ export class ModelManager {
     if (!ready)
       for (const rev of [...(await this.otherRevisions(m)), m.revision])
         if (await this.installedFiles(m, rev)) installedRevision = rev
+    const replaced = ready
+      ? []
+      : (await Promise.all(this.replacedBy(m).map((r) => this.owned(r)))).flat()
+    const replacesInstalled = replaced.some((f) => f.installed)
+    const old = ready ? [] : [...(await this.oldVersions(m, false)), ...replaced]
+    const freed = await Promise.all(old.map((f) => bytesBelow(f.path)))
     return {
       id: m.id,
       name: m.name,
@@ -168,7 +283,9 @@ export class ModelManager {
       sizeBytes: totalSize(m),
       state: this.active.has(id) ? 'downloading' : ready ? 'ready' : 'not-installed',
       installedRevision,
-      updateAvailable: !ready && installedRevision !== null,
+      updateAvailable: !ready && (installedRevision !== null || replacesInstalled),
+      replacesInstalled,
+      freedBytes: freed.reduce((a, b) => a + b, 0),
       path: ready ? this.dir(m) : null,
     }
   }
@@ -214,18 +331,72 @@ export class ModelManager {
 
   /** Frees the space of the models this one replaces, unless the catalog still uses them. */
   private async removeReplaced(m: CatalogModel): Promise<void> {
-    const listed = new Set(this.deps.catalog.models.map((x) => x.id))
-    for (const id of m.replaces ?? [])
-      if (!listed.has(id))
-        // The new model is installed either way; a folder that cannot be removed is left.
-        await rm(join(this.deps.modelsDir(), id), { recursive: true, force: true }).catch(
-          () => undefined,
+    for (const id of this.replacedBy(m))
+      // The new model is installed either way; a folder that cannot be removed is left.
+      await this.delete(await this.owned(id)).catch(() => undefined)
+  }
+
+  /**
+   * Deletes the old files of these models before their new version is downloaded, for a disk too
+   * small to hold both. The user has to ask for it: the features using them stop working until the
+   * download finishes. Partial downloads of the new version are kept.
+   */
+  async removeOld(ids: readonly string[]): Promise<void> {
+    const models = ids.map((id) => this.model(id))
+    const busy = models.find((m) => this.active.has(m.id))
+    if (busy) throw new ModelError('BUSY', `${busy.id} is downloading`)
+    for (const m of models) {
+      if (await this.isCurrent(m)) continue
+      await this.delete(await this.oldVersions(m, false))
+      for (const id of this.replacedBy(m)) await this.delete(await this.owned(id))
+    }
+  }
+
+  /**
+   * Installs that no model needs and no pending update will remove: retired models that nothing
+   * replaces, and old files left behind after an update.
+   */
+  private async unusedFolders(): Promise<OwnedFolder[]> {
+    // An empty catalog is one that failed to load. Against it every install would look retired.
+    if (this.deps.catalog.models.length === 0) return []
+    const current = new Map(
+      await Promise.all(
+        this.deps.catalog.models.map(async (m) => [m.id, await this.isCurrent(m)] as const),
+      ),
+    )
+    const found = await Promise.all(
+      (await subfolders(this.deps.modelsDir())).map(async (id) => {
+        const listed = this.deps.catalog.models.find((m) => m.id === id)
+        if (listed) return current.get(id) ? this.oldVersions(listed, true) : []
+        const pending = this.deps.catalog.models.some(
+          (m) => m.replaces?.includes(id) && !current.get(m.id),
         )
+        return pending ? [] : this.owned(id)
+      }),
+    )
+    return found.flat()
+  }
+
+  /** Disk space taken by files of retired models and old versions that nothing uses. */
+  async unusedBytes(): Promise<number> {
+    const sizes = await Promise.all((await this.unusedFolders()).map((f) => bytesBelow(f.path)))
+    return sizes.reduce((a, b) => a + b, 0)
+  }
+
+  async removeUnused(): Promise<void> {
+    await this.delete(await this.unusedFolders())
   }
 
   /** Aborts a running download; partial files are kept so the next download resumes. */
   cancel(id: string): void {
     this.active.get(id)?.abort()
+  }
+
+  /** Deletes the partial download of the pinned revision; installed versions stay. */
+  async discard(id: string): Promise<void> {
+    const m = this.model(id)
+    if (this.active.has(id)) throw new ModelError('BUSY', `${id} is downloading`)
+    await this.delete([{ path: this.dir(m) + PARTIAL_SUFFIX, installed: false }])
   }
 
   /** Deletes every revision and any partial data of the model. */
@@ -289,8 +460,7 @@ export class ModelManager {
     const final = this.dir(m)
     await rm(final, { recursive: true, force: true })
     await rename(stage, final)
-    for (const rev of await this.otherRevisions(m))
-      await rm(this.dir(m, rev), { recursive: true, force: true })
+    await this.delete(await this.oldVersions(m, true))
     await this.removeReplaced(m)
     return total
   }

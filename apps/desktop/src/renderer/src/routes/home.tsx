@@ -1,83 +1,41 @@
-import { useLearningLanguage } from '@/lib/learning-language'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { HistoryAttempt } from '@engclaw/ipc-contract'
-import { ModelDownloadDialog } from '@/components/model-download-dialog'
-import {
-  HomeDashboard,
-  type ModelCardData,
-  type RecentRow,
-} from '@/components/screens/home-screens'
-import { formatBytes } from '@/lib/format'
-import { modelCard } from '@/lib/model-download'
+import { useModelDownload } from '@/components/download-models'
+import { HomeLauncher } from '@/components/home/home-launcher'
+import { useLearningLanguage } from '@/lib/learning-language'
+import { homeNotice } from '@/lib/model-download'
+import { useLlmStatus } from '@/lib/use-llm-status'
+import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
-
-const RECENT_COUNT = 5
-
-const toRow = (a: HistoryAttempt): RecentRow => ({
-  id: a.id,
-  text: a.text,
-  mode: a.mode === 'sentence' ? 'read' : 'free',
-  score: Math.round(a.score),
-  at: a.createdAt,
-})
-
-function useOnline(): boolean {
-  const [online, setOnline] = useState(navigator.onLine)
-  useEffect(() => {
-    const up = () => setOnline(true)
-    const down = () => setOnline(false)
-    window.addEventListener('online', up)
-    window.addEventListener('offline', down)
-    return () => {
-      window.removeEventListener('online', up)
-      window.removeEventListener('offline', down)
-    }
-  }, [])
-  return online
-}
+import { useOnline } from '@/lib/use-online'
 
 export function Home() {
-  const language = useLearningLanguage()
+  const learning = useLearningLanguage()
   const { models, progress, refresh } = useModels()
-  const [recent, setRecent] = useState<RecentRow[] | null>(null)
-  const [downloadOpen, setDownloadOpen] = useState(false)
+  const queue = useModelQueue()
   const online = useOnline()
+  const provider = useLlmStatus()
+  const download = useModelDownload(() => void refresh())
 
+  // A run that started or ended elsewhere changes what is installed.
+  const { run, finished } = queue
   useEffect(() => {
-    void window.engclaw.history
-      .list({ limit: RECENT_COUNT, language })
-      .then((r) => setRecent(r.attempts.map(toRow)))
-  }, [language])
+    void refresh()
+  }, [run, finished, refresh])
 
-  const card = modelCard(models ?? [], progress)
-  const model: ModelCardData = {
-    status: card.status,
-    percent: card.aggregate.percent,
-    received: formatBytes(card.aggregate.receivedBytes),
-    total: formatBytes(card.aggregate.totalBytes),
-  }
   return (
     <>
-      <HomeDashboard
+      <HomeLauncher
         data={{
-          loading: models === null || recent === null,
+          learning,
           offline: !online,
-          noProvider: true,
-          recent: recent ?? [],
-          items: [],
-          model,
-          onDownload: () => setDownloadOpen(true),
+          // Unknown yet is not "none": no label flashes while the status is read.
+          noProvider: provider?.kind === 'none',
+          notice: homeNotice(models, progress, queue, online),
         }}
+        onDownload={download.open}
       />
-      <ModelDownloadDialog
-        open={downloadOpen}
-        onOpenChange={setDownloadOpen}
-        onReady={() => {
-          setDownloadOpen(false)
-          void refresh()
-        }}
-      />
+      {download.dialog}
     </>
   )
 }

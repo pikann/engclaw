@@ -3,6 +3,7 @@ import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createHashRouter, RouterProvider } from 'react-router'
 import { AppLayout } from '@/components/app-shell'
+import { OnboardingGate } from '@/components/onboarding/onboarding-gate'
 import { ComingSoon, Home } from '@/routes/home'
 import { ConversePage } from '@/routes/converse'
 import { DictionaryPage } from '@/routes/dictionary'
@@ -13,6 +14,7 @@ import { ShadowingPage } from '@/routes/shadowing'
 import { SoundChapterPage } from '@/routes/sound-chapter'
 import { IpaLearningPage } from '@/routes/sounds'
 import { SettingsPage } from '@/routes/settings'
+import { SetupPage } from '@/routes/setup'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/toaster'
 import { StarPrompt } from '@/components/star-prompt'
@@ -27,7 +29,11 @@ const showDesignSystem = import.meta.env.DEV || import.meta.env.VITE_DESIGN_SYST
 const router = createHashRouter([
   {
     path: '/',
-    element: <AppLayout />,
+    element: (
+      <OnboardingGate>
+        <AppLayout />
+      </OnboardingGate>
+    ),
     children: [
       { index: true, element: <Home /> },
       { path: 'practice', element: null },
@@ -71,6 +77,7 @@ const router = createHashRouter([
       { path: '*', element: <ComingSoon /> },
     ],
   },
+  { path: '/setup', element: <SetupPage /> },
   ...(showDesignSystem
     ? [
         {
@@ -86,10 +93,6 @@ const router = createHashRouter([
           lazy: async () => ({ Component: (await import('@/routes/screens-core')).ScreensCore }),
         },
         {
-          path: '/screens/home',
-          lazy: async () => ({ Component: (await import('@/routes/screens-home')).ScreensHome }),
-        },
-        {
           path: '/screens/agent',
           lazy: async () => ({ Component: (await import('@/routes/screens-agent')).ScreensAgent }),
         },
@@ -102,6 +105,10 @@ const router = createHashRouter([
           lazy: async () => ({
             Component: (await import('@/routes/screens-dictionary')).ScreensDictionary,
           }),
+        },
+        {
+          path: '/screens/setup',
+          lazy: async () => ({ Component: (await import('@/routes/screens-setup')).ScreensSetup }),
         },
       ]
     : []),

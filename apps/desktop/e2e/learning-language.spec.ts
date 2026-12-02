@@ -530,6 +530,8 @@ test('a video without CC can generate and reopen a cached Mandarin transcript', 
             state: 'ready',
             installedRevision: 'test',
             updateAvailable: false,
+            replacesInstalled: false,
+            freedBytes: 0,
             path: '/test',
           },
         ])

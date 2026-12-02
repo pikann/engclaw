@@ -1,4 +1,5 @@
 import { app, BrowserWindow, dialog, shell } from 'electron'
+import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import { join } from 'node:path'
@@ -7,6 +8,7 @@ import { t } from './i18n'
 import { handle } from './ipc'
 import { isAllowedExternalUrl } from './security-policy'
 import { DEFAULT_PROVIDERS } from '../utility/sessions'
+import { startOnboarding } from './onboarding'
 import { openStore, type Store } from './store'
 
 const MIC_SETTINGS_URL: Partial<Record<NodeJS.Platform, string>> = {
@@ -18,7 +20,15 @@ const filters = (): Electron.FileFilter[] => [{ name: 'JSON', extensions: ['json
 
 /** Opens the SQLite store in `userData` and registers history + app-settings channels. */
 export function registerStoreHandlers(onDeleteAll: () => void = () => {}): Store {
-  const store = openStore(join(app.getPath('userData'), 'engclaw.db'))
+  const dbPath = join(app.getPath('userData'), 'engclaw.db')
+  // The database is created on every launch, so finding one means the app has run before.
+  const existing = existsSync(dbPath)
+  const store = openStore(dbPath)
+  startOnboarding(store.settings, {
+    existing,
+    // Unpackaged builds only: E2E tests start on Home.
+    skip: !app.isPackaged && process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] === '1',
+  })
   const parent = (e: Electron.IpcMainInvokeEvent) => BrowserWindow.fromWebContents(e.sender)
 
   handle(IPC.historySave, (req) => store.history.save(req))

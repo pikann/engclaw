@@ -6,11 +6,13 @@ import {
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router'
+import { LanguageModelsOffer } from '@/components/language-models-offer'
 import { PracticeScreen } from '@/components/practice-screen'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
 import { AppShell, useLayout, type NavKey } from '@/components/screens/shell'
-import { footerModelsStatus, modelCard } from '@/lib/model-download'
-import { LLM_CHANGED_EVENT } from '@/lib/llm-events'
+import { footerModelsStatus, modelsSummary } from '@/lib/model-download'
+import { useLlmStatus } from '@/lib/use-llm-status'
+import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
 
 const TITLES: Record<string, NavKey> = {
@@ -26,12 +28,14 @@ const TITLES: Record<string, NavKey> = {
 }
 
 /** Download percent while any model is downloading, otherwise null. */
-function useModelsStatus(): { percent: number | null; missing: boolean } {
+function useModelsStatus(): { percent: number | null; missing: boolean; outdated: boolean } {
   const { models, progress } = useModels()
-  const card = modelCard(models ?? [], progress)
+  const summary = modelsSummary(models ?? [], progress, useModelQueue())
+  const status = footerModelsStatus(models)
   return {
-    percent: card.status === 'downloading' ? card.aggregate.percent : null,
-    missing: footerModelsStatus(models) === 'missing',
+    percent: summary.status === 'downloading' ? summary.aggregate.percent : null,
+    missing: status === 'missing',
+    outdated: status === 'update',
   }
 }
 
@@ -50,26 +54,6 @@ function useMic(): 'ready' | 'missing' {
   return mic
 }
 
-/** Model of the configured AI provider (null if none); re-read on navigation and after settings change it. */
-function useProvider(refreshKey: string): string | null {
-  const [provider, setProvider] = useState<string | null>(null)
-  useEffect(() => {
-    let live = true
-    const load = () =>
-      void window.engclaw.llm
-        .status()
-        .then((s) => live && setProvider(s.kind === 'none' ? null : (s.model ?? s.baseUrl)))
-        .catch(() => undefined)
-    load()
-    window.addEventListener(LLM_CHANGED_EVENT, load)
-    return () => {
-      live = false
-      window.removeEventListener(LLM_CHANGED_EVENT, load)
-    }
-  }, [refreshKey])
-  return provider
-}
-
 /**
  * The real app chrome. Practice is rendered here rather than as a route element so it stays
  * mounted (and an in-flight recording or analysis survives) while the user visits other pages.
@@ -84,12 +68,18 @@ export function AppLayout() {
 
 function LearningAppLayout() {
   const learningLanguage = useLearningLanguage()
+  // Kept here, above the part that is remounted for each language.
+  const [atStart] = useState(learningLanguage)
+  const [switched, setSwitched] = useState(false)
+  if (!switched && learningLanguage !== atStart) setSwitched(true)
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const layout = useLayout()
   const models = useModelsStatus()
   const mic = useMic()
-  const provider = useProvider(pathname)
+  // Re-read on navigation, and after Settings changes it.
+  const llm = useLlmStatus(pathname)
+  const provider = !llm || llm.kind === 'none' ? null : (llm.model ?? llm.baseUrl)
   // Nested routes (a chapter) belong to the sidebar entry above them.
   const section = pathname.replace(/^(\/(?:game|sounds))\/.*$/, '$1')
   const active = TITLES[section] ?? 'home'
@@ -124,17 +114,22 @@ function LearningAppLayout() {
           provider={provider}
           modelsPercent={models.percent}
           modelsMissing={models.missing}
+          modelsOutdated={models.outdated}
           title={known ? t(`screens.shell.${active}`) : t('screens.shell.comingSoon')}
         >
-          <main id="main-content" tabIndex={-1} className="h-full outline-none">
-            <div hidden={!onPractice} className="h-full">
-              <PracticeScreen />
-            </div>
-            {!onPractice && (
-              <div className={fullBleed ? 'h-full' : 'h-full overflow-auto p-6'}>
-                <Outlet />
+          <main id="main-content" tabIndex={-1} className="flex h-full flex-col outline-none">
+            {/* Home has its own notice about models. */}
+            <LanguageModelsOffer switched={switched && pathname !== '/'} />
+            <div className="min-h-0 flex-1">
+              <div hidden={!onPractice} className="h-full">
+                <PracticeScreen />
               </div>
-            )}
+              {!onPractice && (
+                <div className={fullBleed ? 'h-full' : 'h-full overflow-auto p-6'}>
+                  <Outlet />
+                </div>
+              )}
+            </div>
           </main>
         </AppShell>
       </div>

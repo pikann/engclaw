@@ -91,7 +91,16 @@
       "location": "Models are saved in this folder:",
       "folderNotWritable": "Engclaw cannot write to {{dir}}. Choose another folder.",
       "folderNoSpace": "This folder has {{free}} free but {{needed}} (plus some headroom) is needed. Choose another folder.",
-      "notMoved": "Models already downloaded stay in the previous folder; they are not moved. Download them again here, or copy the folders over yourself."
+      "notMoved": "Models already downloaded stay in the previous folder; they are not moved. Download them again here, or copy the folders over yourself.",
+      "lowDiskUpdate": "There is not enough room for the old and new models together. You can remove the old ones first; features that use them will not work until the download finishes.",
+      "removeFirst": "Remove old models and update",
+      "frees": "Updating frees {{size}}."
+    },
+    "unused": "Old model files that nothing uses take {{size}}.",
+    "unusedDelete": "Delete old files",
+    "offer": {
+      "missing": "The speech models for {{language}} are not on this computer yet.",
+      "update": "There are speech model updates for {{language}}."
     }
   },
   "audio": {
@@ -488,7 +497,10 @@
       "intro": "Engclaw is free software licensed under GPL-3.0-or-later. It is built on the open-source packages below.",
       "source": "Source code and full license text",
       "list": "Third-party packages"
-    }
+    },
+    "setup": "Setup",
+    "setupHint": "Choose languages and speech models again.",
+    "setupRun": "Run setup again"
   },
   "ds": {
     "scoreRing": "Score {{score}} out of 100",
@@ -597,53 +609,8 @@
       "providerName": "AI: {{name}}",
       "comingSoon": "Coming soon",
       "comingSoonBody": "This part of Engclaw is not available yet.",
-      "dev": "Developer tools"
-    },
-    "home": {
-      "welcome": "Welcome to Engclaw",
-      "welcomeBody": "Practice speaking with feedback processed on your device. Choose your learning language and where to start.",
-      "card": {
-        "practice": {
-          "title": "Practice pronunciation",
-          "body": "Read a sentence or speak freely and see which sounds to fix.",
-          "cta": "Start practising"
-        },
-        "shadowing": {
-          "title": "Shadow a video",
-          "body": "Repeat YouTube sentences with a transcript, or test yourself with dictation.",
-          "cta": "Open Shadowing"
-        },
-        "game": {
-          "title": "Pronunciation game",
-          "body": "Pass chapters one word at a time and collect stars.",
-          "cta": "Play"
-        }
-      },
-      "modelsNotice": "Speech models are not downloaded yet. They are needed the first time you record.",
-      "noRecent": "Your recent attempts will appear here.",
-      "backTitle": "Welcome back",
-      "backBody": "Pick up where you left off, or start something new.",
-      "quickLabel": "Quick actions",
-      "continueTitle": "Continue",
-      "continueCta": "Continue",
-      "continueMissing": "Nothing to continue yet",
-      "chapterMeta": "Chapter {{n}} · {{stars}} of 3 stars",
-      "videoMeta": "Sentence {{n}} of {{total}}",
-      "convMeta": "Last message {{when}}",
-      "needsInternet": "Needs an internet connection",
-      "noProviderTitle": "Converse needs an AI provider",
-      "noProviderBody": "Connect ChatGPT or an OpenAI-compatible API to talk with the agent.",
-      "noProviderCta": "Set up a provider",
-      "recentTitle": "Recent attempts",
-      "viewAll": "View all",
-      "scoreOf": "{{score}}/100",
-      "modelTitle": "Speech models",
-      "modelReady": "Speech models are ready on this device.",
-      "modelManage": "Manage models",
-      "modelSize": "{{size}} on disk",
-      "offlineTitle": "You are offline",
-      "offlineBody": "Practice and the game keep working. YouTube videos, word images and the AI agent need a connection.",
-      "loading": "Loading your dashboard…"
+      "dev": "Developer tools",
+      "modelsOutdated": "Model updates available"
     },
     "models": {
       "intro": "Pronunciation needs about {{size}} of models, stored on this device. Your audio never leaves your computer.",
@@ -654,12 +621,14 @@
       "name": {
         "phone": "Phone model",
         "asr": "Speech recognition",
-        "voice": "Voice (Kokoro)"
+        "voice": "Voice (Kokoro)",
+        "asrZh": "Mandarin recognition"
       },
       "for": {
         "phone": "Pronunciation, Game",
         "asr": "Speak freely, Converse",
-        "voice": "Hear it, examples"
+        "voice": "Hear it, examples",
+        "asrZh": "Speak freely, Read aloud"
       },
       "offline": "You are offline. Connect to the internet and retry; the download resumes where it stopped.",
       "lockedTitle": "Speech models are needed"
@@ -1105,6 +1074,125 @@
       "prevBest": "Previous best",
       "loadingChapter": "Loading chapter…",
       "chapterNotFound": "That chapter does not exist."
+    },
+    "launcher": {
+      "title": "What would you like to practise?",
+      "update": "Update ({{size}})",
+      "line": {
+        "practice": "Read aloud or speak freely, and see which sounds to fix.",
+        "practiceZh": "Read aloud and check what was recognised.",
+        "shadowing": "Repeat sentences from a YouTube video.",
+        "converse": "Talk with an AI partner.",
+        "game": "Pass pronunciation chapters and collect stars.",
+        "sounds": "Learn the sounds of English one by one.",
+        "dictionary": "Look up words and review your flashcards.",
+        "dictionaryZh": "Look up Chinese words and pinyin."
+      },
+      "notice": {
+        "offline": "You are offline. YouTube videos and the AI agent need a connection.",
+        "missing": "Speech models are needed before you can record.",
+        "update": "Newer speech models are ready.",
+        "downloading": "Downloading speech models…",
+        "updateFrees": "Newer speech models are ready. Updating frees {{size}}."
+      },
+      "badge": {
+        "needsInternet": "Needs internet",
+        "needsProvider": "Needs an AI provider"
+      }
+    },
+    "onboarding": {
+      "steps": "Setup steps",
+      "step": {
+        "languages": "Languages",
+        "models": "Speech models",
+        "dictionary": "Dictionaries"
+      },
+      "back": "Back",
+      "skip": "Skip for now",
+      "notNow": "Not now",
+      "continue": "Continue",
+      "retry": "Try again",
+      "languages": {
+        "title": "Choose your languages",
+        "body": "You can change both later.",
+        "app": "App language",
+        "search": "Search languages",
+        "noResults": "No language matches your search.",
+        "machine": "machine translated",
+        "learn": "I want to learn",
+        "hint": {
+          "en": "Every feature is available.",
+          "zh": "Mandarin. The game and IPA learning are English only for now."
+        },
+        "follow": "Pronunciation guidance and translations use your app language where available."
+      },
+      "models": {
+        "title": "Download the speech models",
+        "body": "They run on this device and your audio never leaves it. By downloading you accept each model's license.",
+        "updateTitle": "Update your speech models",
+        "updateBody": "Newer models are available. Your history and progress are kept.",
+        "checking": "Checking the models on this device…",
+        "status": "Status",
+        "row": {
+          "new": "Not downloaded",
+          "installed": "Installed",
+          "update": "Update",
+          "replace": "Replaces old model",
+          "downloading": "Downloading"
+        },
+        "frees": "Downloads {{download}} and frees {{freed}}.",
+        "background": "You can continue. Downloads carry on in the background.",
+        "ready": "Speech models are ready on this device."
+      },
+      "dictionary": {
+        "title": "Set up your dictionaries",
+        "body": "Turn on the ones you want. The default opens first when you look up a word, and you can switch to the others there.",
+        "loading": "Looking for dictionaries…",
+        "pair": "{{from}} – {{to}}",
+        "packLine": "Definitions in {{language}}.",
+        "builtInEn": "English definitions with pronunciation and word roots.",
+        "builtInZh": "English definitions (CC-CEDICT).",
+        "recommended": "Recommended",
+        "included": "Built in",
+        "downloaded": "Downloaded",
+        "imported": "Imported",
+        "importTitle": "Import your own dictionary",
+        "importFormats": "StarDict, MDict (.mdx) or Kindle (.mobi) without DRM. The file stays on this computer.",
+        "chooseFile": "Choose file…",
+        "importProgress": "Import progress",
+        "importingFile": "Importing {{file}}…",
+        "protected": "{{file}} is protected (DRM) and cannot be imported.",
+        "noPack": "There is no ready-made {{pair}} dictionary yet. Use the built-in one or import your own.",
+        "download": "Download and continue ({{size}})",
+        "offline": "You are offline. Use the built-in dictionary now and download others later.",
+        "ready": "Your dictionaries are ready.",
+        "forWords": "For {{language}} words",
+        "default": "Default",
+        "setDefault": "Set as default",
+        "setDefaultFor": "Set as default: {{name}}",
+        "more": "More languages",
+        "moreSearch": "Search dictionaries"
+      },
+      "done": {
+        "title": "You are all set",
+        "body": "You can change any of this in Settings.",
+        "home": "Go to Home",
+        "row": {
+          "app": "App language",
+          "learn": "Learning",
+          "models": "Speech models",
+          "dictionary": "Dictionaries"
+        },
+        "models": {
+          "done": "Ready on this device",
+          "downloading": "Downloading in the background",
+          "skipped": "Not downloaded. You will be asked when you first record."
+        },
+        "dictionaries": {
+          "one": "{{name}} (default)",
+          "more": "{{name}} (default), plus {{n}} more"
+        }
+      }
     }
   },
   "dict": {

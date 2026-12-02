@@ -1,7 +1,17 @@
 import { expect, test, type ElectronApplication } from '@playwright/test'
+import type { EngclawApi } from '@engclaw/ipc-contract'
 import { electron } from './electron'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
+import {
+  closeSync,
+  existsSync,
+  ftruncateSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  statfsSync,
+  writeFileSync,
+} from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -42,11 +52,13 @@ let server: Server
 let base = ''
 let failing = false
 let slow = false
+let requests = 0
 
 test.beforeAll(async () => {
   server = createServer((req, res) => {
     const body = files.get(req.url ?? '')
     if (!body) return void res.writeHead(404).end()
+    requests++
     if (failing && req.url?.startsWith('/stub/stt-en/') && req.url.endsWith('model.bin')) {
       return void res.writeHead(500).end()
     }
@@ -63,7 +75,11 @@ test.beforeAll(async () => {
 })
 test.afterAll(() => server.close())
 
-async function launch(userData: string, catalogFile: string): Promise<ElectronApplication> {
+async function launch(
+  userData: string,
+  catalogFile: string,
+  setupFlow = false,
+): Promise<ElectronApplication> {
   return electron.launch({
     args: [
       join(__dirname, '..'),
@@ -78,6 +94,7 @@ async function launch(userData: string, catalogFile: string): Promise<ElectronAp
       ENGCLAW_E2E_CATALOG: catalogFile,
       // Requests for https://huggingface.co/<repo>/... go to <base>/<repo>/...
       ENGCLAW_E2E_MODELS_URL: base,
+      ...(setupFlow ? { ENGCLAW_E2E_SKIP_ONBOARDING: '' } : {}),
     },
   })
 }
@@ -190,4 +207,232 @@ test('a download started from Settings shows progress state without leaving the 
   })
   slow = false
   await app.close()
+})
+
+/** A retired model left on disk, as an earlier release installed it. */
+function installRetired(userData: string, id: string, size: number): string {
+  const folder = join(userData, 'models', id, 'old')
+  mkdirSync(folder, { recursive: true })
+  const file = openSync(join(folder, 'model.bin'), 'w')
+  ftruncateSync(file, size) // sparse: it takes no real space
+  closeSync(file)
+  writeFileSync(
+    join(folder, '.engclaw-model.json'),
+    JSON.stringify({ id, files: [{ path: 'model.bin', size, sha256: '0'.repeat(64) }] }),
+  )
+  return join(userData, 'models', id)
+}
+
+/** The stub catalog's speech recognizer, now replacing a retired one. */
+function replacingCatalog(userData: string, size?: number): string {
+  const stt = catalog.models.find((m) => m.id === 'stt-en')!
+  const files = stt.files.map((f, i) => (size && i === 0 ? { ...f, size } : f))
+  const file = join(userData, 'catalog.json')
+  writeFileSync(file, JSON.stringify({ models: [{ ...stt, files, replaces: ['asr-en'] }] }))
+  return file
+}
+
+test('Settings replaces a retired model and deletes unused files on request', async () => {
+  const { userData } = setup()
+  const retired = installRetired(userData, 'asr-en', 5_000_000)
+  const orphan = installRetired(userData, 'forgotten', 3_000_000)
+  // The catalog knows nothing of "forgotten": only its own manifest says it is a model.
+  const app = await launch(userData, replacingCatalog(userData))
+  const page = await app.firstWindow()
+  await page.getByTestId('nav-settings').click()
+  await page.getByTestId('settings-tab-models').click()
+  await expect(page.getByTestId('model-state-stt-en')).toHaveText('Update available')
+  await expect(page.getByTestId('model-frees-stt-en')).toContainText('5')
+
+  await page.getByTestId('models-unused-delete').click()
+  await expect(page.getByTestId('models-unused')).toHaveCount(0)
+  expect(existsSync(orphan)).toBe(false)
+  expect(existsSync(retired)).toBe(true)
+
+  await page.getByRole('button', { name: 'Update', exact: true }).click()
+  await page.getByTestId('model-consent').getByRole('button', { name: 'Download' }).click()
+  await expect(page.getByTestId('model-state-stt-en')).toContainText('Ready', { timeout: 30_000 })
+  expect(existsSync(retired)).toBe(false)
+  await app.close()
+})
+
+test('without room for old and new files, the old ones go only when the user asks', async () => {
+  test.skip(process.platform === 'win32', 'needs a sparse file to stand in for a large model')
+  const { userData } = setup()
+  const { bavail, bsize } = statfsSync(userData)
+  const free = bavail * bsize
+  // Too big for the disk as it is, but not once the (sparse) old model is counted as freed.
+  const retired = installRetired(userData, 'asr-en', free)
+  const app = await launch(userData, replacingCatalog(userData, free + 2_000_000_000))
+  const page = await app.firstWindow()
+  await page.getByTestId('launcher-download').click()
+  await expect(page.getByTestId('model-download-low-disk-update')).toBeVisible()
+  await expect(page.getByTestId('model-download-start')).toHaveCount(0)
+  await page.waitForTimeout(500)
+  expect(existsSync(retired)).toBe(true)
+
+  await page.getByTestId('model-download-remove-old').click()
+  // The sparse file freed nothing real, so the download that follows still has no room.
+  await expect(page.getByTestId('model-download-error')).toContainText('disk space')
+  expect(existsSync(retired)).toBe(false)
+  await app.close()
+})
+
+/** First-run setup, opened on the speech model step. */
+async function openModelStep(userData: string, catalogFile: string) {
+  const app = await launch(userData, catalogFile, true)
+  const page = await app.firstWindow()
+  await page.getByTestId('onboarding-continue').click()
+  await expect(page.getByTestId('onboarding-model-phone')).toBeVisible()
+  return { app, page }
+}
+
+const installed = (userData: string, id: string) =>
+  existsSync(join(userData, 'models', id, 'rev1', 'model.bin'))
+
+test('setup downloads only when asked, pauses, resumes and carries on in the background', async () => {
+  const { userData, catalogFile } = setup()
+  requests = 0
+  slow = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    for (const id of ids)
+      await expect(page.getByTestId(`onboarding-model-${id}`)).toContainText('Not downloaded')
+    await expect(page.getByTestId('onboarding-models-dir')).toContainText('models')
+    await page.waitForTimeout(500)
+    expect(requests).toBe(0)
+
+    await page.getByTestId('onboarding-download').click()
+    // The second model is slow, so the run is still going.
+    await expect(page.getByTestId('onboarding-model-phone')).toContainText('Installed')
+    await page.getByTestId('onboarding-pause').click()
+    await expect(page.getByTestId('onboarding-resume')).toBeVisible()
+    await page.getByTestId('onboarding-resume').click()
+    await expect(page.getByTestId('onboarding-pause')).toBeVisible()
+
+    await page.getByTestId('onboarding-continue').click()
+    await expect(page.getByTestId('onboarding-summary-models')).toContainText('background')
+    await expect(page.getByTestId('onboarding-summary-progress')).toBeVisible()
+    await page.getByTestId('onboarding-home').click()
+    await expect(page.getByTestId('home')).toBeVisible()
+    await expect.poll(() => installed(userData, 'tts-ref'), { timeout: 30_000 }).toBe(true)
+    expect(installed(userData, 'stt-en')).toBe(true)
+  } finally {
+    slow = false
+    await app.close()
+  }
+})
+
+test('setup retries a failed download', async () => {
+  const { userData, catalogFile } = setup()
+  failing = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    await page.getByTestId('onboarding-download').click()
+    await expect(page.getByTestId('onboarding-error')).toBeVisible({ timeout: 30_000 })
+    failing = false
+    await page.getByTestId('onboarding-retry').click()
+    await expect(page.getByText('Speech models are ready on this device.')).toBeVisible({
+      timeout: 30_000,
+    })
+    for (const id of ids) expect(installed(userData, id)).toBe(true)
+  } finally {
+    failing = false
+    await app.close()
+  }
+})
+
+test('cancel in setup removes the partial files and offers the download again', async () => {
+  const { userData, catalogFile } = setup()
+  slow = true
+  const { app, page } = await openModelStep(userData, catalogFile)
+  try {
+    await page.getByTestId('onboarding-download').click()
+    await expect(page.getByTestId('onboarding-model-phone')).toContainText('Installed')
+    await page.getByTestId('onboarding-cancel').click()
+    await expect(page.getByTestId('onboarding-download')).toBeVisible()
+    expect(existsSync(join(userData, 'models', 'stt-en', 'rev1.partial'))).toBe(false)
+    expect(installed(userData, 'phone')).toBe(true)
+  } finally {
+    slow = false
+    await app.close()
+  }
+})
+
+test('switching the learning language offers its models without downloading them', async () => {
+  const { userData, catalogFile } = setup()
+  const mandarin = { ...catalog.models[0]!, id: 'asr-zh', name: 'Stub Mandarin model' }
+  writeFileSync(catalogFile, JSON.stringify({ models: [...catalog.models, mandarin] }))
+  requests = 0
+  const app = await launch(userData, catalogFile)
+  const page = await app.firstWindow()
+  try {
+    await expect(page.getByTestId('home')).toBeVisible()
+    // Home has its own notice; the banner is for the other pages.
+    await page.getByTestId('nav-practice').click()
+    await expect(page.getByTestId('language-models-offer')).toHaveCount(0)
+    await page.getByTestId('learning-language').click()
+    await page.getByRole('option', { name: 'Chinese (China)', exact: true }).click()
+    const offer = page.getByTestId('language-models-offer')
+    await expect(offer).toContainText('Chinese (China)')
+    await page.getByTestId('language-models-offer-download').click()
+    await expect(page.getByTestId('model-download-row-asr-zh')).toBeVisible()
+    await expect(page.getByTestId('model-download-row-phone')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await offer.getByRole('button', { name: 'Not now' }).click()
+    await expect(offer).toHaveCount(0)
+    expect(requests).toBe(0)
+  } finally {
+    await app.close()
+  }
+})
+
+test('in Settings, an update that still has no room after the old files went says so', async () => {
+  test.skip(process.platform === 'win32', 'needs a sparse file to stand in for a large model')
+  const { userData } = setup()
+  const { bavail, bsize } = statfsSync(userData)
+  const free = bavail * bsize
+  const retired = installRetired(userData, 'asr-en', free)
+  const app = await launch(userData, replacingCatalog(userData, free + 2_000_000_000))
+  const page = await app.firstWindow()
+  try {
+    await page.getByTestId('nav-settings').click()
+    await page.getByTestId('settings-tab-models').click()
+    await page.getByRole('button', { name: 'Update', exact: true }).click()
+    await page.getByTestId('model-consent').getByRole('button', { name: 'Download' }).click()
+    const offer = page.getByTestId('model-low-disk-update-stt-en')
+    await expect(offer).toBeVisible()
+    expect(existsSync(retired)).toBe(true)
+
+    await offer.getByRole('button', { name: 'Remove old models and update' }).click()
+    // The sparse file freed nothing real: the answer is the error, not the same offer again.
+    await expect(page.getByTestId('model-state-stt-en')).toHaveText('Not downloaded')
+    await expect(page.getByText('Not enough free disk space')).toBeVisible()
+    await expect(offer).toHaveCount(0)
+    expect(existsSync(retired)).toBe(false)
+  } finally {
+    await app.close()
+  }
+})
+
+test('the download prompt follows a download that Settings finishes while it is open', async () => {
+  const { userData, catalogFile } = setup()
+  slow = true
+  const app = await launch(userData, catalogFile)
+  const page = await app.firstWindow()
+  try {
+    await page.getByTestId('launcher-download').click()
+    await expect(page.getByTestId('model-download-start')).toBeEnabled()
+    // What Settings does: download the models without going through the prompt.
+    await page.evaluate(() => {
+      const api = (window as unknown as { engclaw: EngclawApi }).engclaw
+      return Promise.all(['phone', 'stt-en', 'tts-ref'].map((id) => api.models.download({ id })))
+    })
+    // Everything is installed, so the prompt has nothing left to ask and closes itself.
+    await expect(page.getByTestId('model-download-dialog')).toHaveCount(0, { timeout: 30_000 })
+    await expect(page.getByTestId('launcher-notice-missing')).toHaveCount(0)
+  } finally {
+    slow = false
+    await app.close()
+  }
 })

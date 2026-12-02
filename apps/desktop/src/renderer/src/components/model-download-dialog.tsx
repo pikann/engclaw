@@ -1,7 +1,7 @@
 import { useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ModelProgress, ModelsDiskInfo, ModelStatus } from '@engclaw/ipc-contract'
+import type { ModelsDiskInfo, ModelStatus } from '@engclaw/ipc-contract'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -13,15 +13,20 @@ import {
 } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
 import { formatBytes } from '@/lib/format'
-import { aggregateProgress, spaceProblem } from '@/lib/model-download'
-
-type Run = 'idle' | 'downloading' | 'paused' | 'failed'
-type Stop = 'pause' | 'discard' | null
+import {
+  aggregateProgress,
+  freedBytes,
+  removingOldMakesRoom,
+  spaceProblem,
+} from '@/lib/model-download'
+import { modelsFor } from '@/lib/onboarding'
+import { useModelQueue } from '@/lib/use-model-queue'
+import { useModelsFolder } from '@/lib/use-models-folder'
 
 interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Every model is installed after a download that ran in this dialog. */
+  /** Every model is installed after a download that ran while this dialog was open. */
   onReady: () => void
 }
 
@@ -29,120 +34,118 @@ interface Props {
  * First-run prompt for the models an action needs: sizes, licenses, free disk space, an advanced
  * download-folder picker, and aggregated progress with pause/resume, cancel and retry.
  * Pausing keeps the partial files, so resuming (or retrying after a failure) continues from them.
+ * The download itself belongs to the shared queue, which setup uses too.
  */
 export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
   const language = useLearningLanguage()
   const { t } = useTranslation()
   const [models, setModels] = useState<ModelStatus[]>([])
   const [disk, setDisk] = useState<ModelsDiskInfo | null>(null)
-  const [queue, setQueue] = useState<ModelStatus[]>([])
-  const [progress, setProgress] = useState<Record<string, ModelProgress>>({})
-  const [run, setRun] = useState<Run>('idle')
-  const [error, setError] = useState<string | null>(null)
   const [advanced, setAdvanced] = useState(false)
-  const [folderError, setFolderError] = useState<string | null>(null)
-  const [folderChanged, setFolderChanged] = useState(false)
-  const stop = useRef<Stop>(null)
-  const current = useRef<string | null>(null)
+  /** This dialog started the run, so it stays open until the run is stopped. */
+  const [owner, setOwner] = useState(false)
+  const download = useModelQueue()
+  const { run, queue, error, removing, finished, reset } = download
 
   const refresh = useCallback(async () => {
     const [list, info] = await Promise.all([
       window.engclaw.models.list(),
       window.engclaw.models.diskInfo(),
     ])
-    setModels(
-      list.filter((model) => (language === 'zh' ? model.id === 'asr-zh' : model.id !== 'asr-zh')),
-    )
+    setModels(modelsFor(language, list))
     setDisk(info)
+    return modelsFor(language, list)
   }, [language])
+  const folder = useModelsFolder(async () => {
+    reset()
+    await refresh()
+  })
 
+  // Read when the dialog opens, without making a later run reopen it.
+  const seen = useRef(finished)
+  const ready = useRef(onReady)
+  ready.current = onReady
+  /** Said once per opening, whichever download finishes the models: ours or Settings'. */
+  const notified = useRef(false)
+  const announce = useCallback((list: ModelStatus[]) => {
+    if (notified.current || !list.every((m) => m.state === 'ready')) return
+    notified.current = true
+    ready.current()
+  }, [])
   useEffect(() => {
     if (!open) return
-    setRun('idle')
-    setError(null)
-    setQueue([])
-    setProgress({})
-    setFolderError(null)
+    setOwner(false)
+    notified.current = false
+    // A stopped or failed run is forgotten; a running one is shown.
+    reset()
     void refresh()
-    return window.engclaw.models.onProgress((e) => setProgress((p) => ({ ...p, [e.id]: e })))
-  }, [open, refresh])
+  }, [open, refresh, reset])
+
+  useEffect(() => {
+    const before = seen.current
+    seen.current = finished
+    if (!open || finished === before) return
+    void refresh().then(announce)
+  }, [finished, open, refresh, announce])
+
+  // A download started or finished from Settings while this is open changes the list too.
+  useEffect(() => {
+    if (!open) return
+    return window.engclaw.models.onProgress((e) => {
+      if (e.phase === 'ready' || e.phase === 'cancelled' || e.phase === 'error')
+        void refresh().then(announce)
+      else
+        setModels((list) =>
+          list.some((m) => m.id === e.id && m.state !== 'downloading')
+            ? list.map((m) => (m.id === e.id ? { ...m, state: 'downloading' } : m))
+            : list,
+        )
+    })
+  }, [open, refresh, announce])
+
+  // A run that stopped or failed changed what is on disk.
+  useEffect(() => {
+    if (open && (run === 'failed' || run === 'idle')) void refresh()
+  }, [run, open, refresh])
 
   const missing = models.filter((m) => m.state !== 'ready')
   const rows = queue.length > 0 ? queue : missing
   const totalBytes = rows.reduce((n, m) => n + m.sizeBytes, 0)
-  const agg = aggregateProgress(rows, progress)
+  const agg = aggregateProgress(rows, download.progress)
   const problem = run === 'idle' ? spaceProblem(totalBytes, disk) : null
   const downloading = run === 'downloading'
+  const freed = freedBytes(missing)
+  // Old and new files do not fit together: deleting the old ones is offered, never assumed.
+  const offerRemoval =
+    (run === 'idle' || (run === 'failed' && error === 'DISK_SPACE')) &&
+    removingOldMakesRoom(missing, disk)
 
-  const start = async (): Promise<void> => {
-    const todo = rows
-    setQueue(todo)
-    setRun('downloading')
-    setError(null)
-    stop.current = null
-    for (const m of todo) {
-      current.current = m.id
-      const res = await window.engclaw.models.download({ id: m.id })
-      if (res.ok) continue
-      if (res.code !== 'CANCELLED') {
-        setError(t(`models.error.${res.code}`))
-        setRun('failed')
-        void refresh()
-        return
-      }
-      if (stop.current === 'discard') {
-        // Drop what this run left behind, but never an installed model.
-        const now = await window.engclaw.models.list()
-        for (const q of todo)
-          if (now.find((n) => n.id === q.id)?.state !== 'ready')
-            await window.engclaw.models.remove({ id: q.id })
-        onOpenChange(false)
-      } else setRun('paused')
-      return
-    }
-    setRun('idle')
-    onReady()
+  // Every model left is being downloaded from Settings: starting it here would only collide.
+  const elsewhere = missing.length > 0 && missing.every((m) => m.state === 'downloading')
+  const start = (): void => {
+    setOwner(true)
+    void download.start(rows)
   }
-
-  const interrupt = (how: Exclude<Stop, null>): void => {
-    stop.current = how
-    if (current.current) void window.engclaw.models.cancel({ id: current.current })
+  const removeOldAndStart = (): void => {
+    setOwner(true)
+    void download.removeOldAndStart(missing)
   }
-
   const discard = async (): Promise<void> => {
-    if (downloading) return interrupt('discard')
-    // Paused or failed: nothing is running, so just clear the partial files.
-    for (const q of queue) await window.engclaw.models.remove({ id: q.id })
+    await download.cancel()
     onOpenChange(false)
   }
 
-  const chooseFolder = async (): Promise<void> => {
-    setFolderError(null)
-    const res = await window.engclaw.models.chooseDir()
-    if (res.status === 'rejected')
-      setFolderError(
-        res.reason === 'NOT_WRITABLE'
-          ? t('models.dl.folderNotWritable', { dir: res.info.dir })
-          : t('models.dl.folderNoSpace', {
-              needed: formatBytes(res.neededBytes),
-              free: formatBytes(res.info.freeBytes),
-            }),
-      )
-    if (res.status === 'chosen') {
-      setFolderChanged(true)
-      setQueue([])
-      setProgress({})
-      setRun('idle')
-      setError(null)
-      await refresh()
-    }
-  }
+  const removeButton = (
+    <Button disabled={removing} data-testid="model-download-remove-old" onClick={removeOldAndStart}>
+      {t('models.dl.removeFirst')}
+    </Button>
+  )
 
   // The tick of 10 % keeps the live region from announcing every chunk.
   const announced = Math.floor(agg.percent / 10) * 10
 
   return (
-    <Dialog open={open} onOpenChange={(o) => (o || !downloading) && onOpenChange(o)}>
+    <Dialog open={open} onOpenChange={(o) => (o || !downloading || !owner) && onOpenChange(o)}>
       <DialogContent data-testid="model-download-dialog">
         <DialogTitle>{t('models.dl.title')}</DialogTitle>
         {rows.length === 0 && run === 'idle' ? (
@@ -160,6 +163,7 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
               <div className="text-muted-foreground text-xs">
                 {t('models.size', { size: formatBytes(m.sizeBytes) })} ·{' '}
                 {t('models.license', { license: m.license })}
+                {m.updateAvailable && ` · ${t('models.updateAvailable')}`}
               </div>
             </li>
           ))}
@@ -169,6 +173,11 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
           <p className="text-sm" data-testid="model-download-summary">
             {t('models.dl.total', { size: formatBytes(totalBytes) })}
             {disk && ` · ${t('models.dl.free', { size: formatBytes(disk.freeBytes) })}`}
+          </p>
+        )}
+        {freed > 0 && (
+          <p className="text-sm" data-testid="model-download-frees">
+            {t('models.dl.frees', { size: formatBytes(freed) })}
           </p>
         )}
 
@@ -193,7 +202,15 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
           </div>
         )}
 
-        {problem && (
+        {offerRemoval && (
+          <Alert
+            className="border-warning bg-warning-soft text-warning-soft-foreground"
+            data-testid="model-download-low-disk-update"
+          >
+            {t('models.dl.lowDiskUpdate')}
+          </Alert>
+        )}
+        {problem && !offerRemoval && (
           <Alert
             variant="error"
             className="border-destructive"
@@ -204,9 +221,9 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
               : t('models.error.DISK_SPACE')}
           </Alert>
         )}
-        {error && (
+        {error && !offerRemoval && (
           <Alert variant="error" className="border-destructive" data-testid="model-download-error">
-            {error}
+            {t(`models.error.${error}`)}
           </Alert>
         )}
 
@@ -232,20 +249,20 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
                 size="sm"
                 disabled={downloading}
                 data-testid="model-download-choose-folder"
-                onClick={() => void chooseFolder()}
+                onClick={() => void folder.choose()}
               >
                 {t('models.changeFolder')}
               </Button>
-              {folderError && (
+              {folder.error && (
                 <Alert
                   variant="error"
                   className="border-destructive"
                   data-testid="model-download-folder-error"
                 >
-                  {folderError}
+                  {folder.error}
                 </Alert>
               )}
-              {folderChanged && !folderError && (
+              {folder.moved && (
                 <p className="text-muted-foreground text-xs" data-testid="model-download-moved">
                   {t('models.dl.notMoved')}
                 </p>
@@ -260,13 +277,17 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 {t('models.dl.notNow')}
               </Button>
-              <Button
-                disabled={problem !== null}
-                data-testid="model-download-start"
-                onClick={() => void start()}
-              >
-                {t('models.dl.start', { size: formatBytes(totalBytes) })}
-              </Button>
+              {offerRemoval ? (
+                removeButton
+              ) : (
+                <Button
+                  disabled={problem !== null || elsewhere}
+                  data-testid="model-download-start"
+                  onClick={start}
+                >
+                  {t('models.dl.start', { size: formatBytes(totalBytes) })}
+                </Button>
+              )}
             </>
           )}
           {run === 'idle' && rows.length === 0 && (
@@ -274,11 +295,12 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
           )}
           {downloading && (
             <>
-              <Button
-                variant="outline"
-                data-testid="model-download-pause"
-                onClick={() => interrupt('pause')}
-              >
+              {!owner && (
+                <Button variant="outline" onClick={() => onOpenChange(false)}>
+                  {t('models.dl.close')}
+                </Button>
+              )}
+              <Button variant="outline" data-testid="model-download-pause" onClick={download.pause}>
                 {t('models.dl.pause')}
               </Button>
               <Button
@@ -299,7 +321,7 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
               >
                 {t('models.cancel')}
               </Button>
-              <Button data-testid="model-download-resume" onClick={() => void start()}>
+              <Button data-testid="model-download-resume" onClick={() => void download.resume()}>
                 {t('models.dl.resume')}
               </Button>
             </>
@@ -309,9 +331,13 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 {t('models.dl.close')}
               </Button>
-              <Button data-testid="model-download-retry" onClick={() => void start()}>
-                {t('practice.retry')}
-              </Button>
+              {offerRemoval ? (
+                removeButton
+              ) : (
+                <Button data-testid="model-download-retry" onClick={() => void download.resume()}>
+                  {t('practice.retry')}
+                </Button>
+              )}
             </>
           )}
         </DialogFooter>

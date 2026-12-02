@@ -64,6 +64,10 @@ export function registerModelHandlers(): ModelManager {
     return null
   })
   handle(IPC.modelsRemove, ({ id }) => op(() => manager.remove(id)))
+  handle(IPC.modelsDiscard, ({ id }) => op(() => manager.discard(id)))
+  handle(IPC.modelsRemoveOld, ({ ids }) => op(() => manager.removeOld(ids)))
+  handle(IPC.modelsUnused, async () => ({ bytes: await manager.unusedBytes() }))
+  handle(IPC.modelsRemoveUnused, () => op(() => manager.removeUnused()))
   handle(IPC.modelsGetDir, () => modelsDir)
   handle(IPC.modelsChooseDir, async (_req, event) => {
     const win = BrowserWindow.fromWebContents(event.sender)

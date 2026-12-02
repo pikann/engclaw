@@ -122,6 +122,7 @@ describe('store', () => {
 
   it('settings default, persist and patch', () => {
     expect(store.settings.get()).toEqual({
+      onboarding: null,
       learningLanguage: 'en',
       pronunciationGuideLanguage: 'auto',
       silenceAutoStop: true,
@@ -141,6 +142,7 @@ describe('store', () => {
     store.db.close()
     store = openStore(dbPath())
     expect(store.settings.get()).toEqual({
+      onboarding: null,
       learningLanguage: 'en',
       pronunciationGuideLanguage: 'vi',
       silenceAutoStop: false,

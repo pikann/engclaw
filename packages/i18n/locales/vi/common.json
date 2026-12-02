@@ -91,7 +91,16 @@
       "location": "Các mô hình được lưu trong thư mục này:",
       "folderNotWritable": "Engclaw không thể ghi vào {{dir}}. Hãy chọn thư mục khác.",
       "folderNoSpace": "Thư mục này còn trống {{free}} nhưng cần {{needed}} (cộng thêm một ít dư). Hãy chọn thư mục khác.",
-      "notMoved": "Các mô hình đã tải vẫn nằm ở thư mục cũ và không được chuyển đi. Hãy tải lại tại đây, hoặc tự sao chép các thư mục sang."
+      "notMoved": "Các mô hình đã tải vẫn nằm ở thư mục cũ và không được chuyển đi. Hãy tải lại tại đây, hoặc tự sao chép các thư mục sang.",
+      "lowDiskUpdate": "Không đủ chỗ cho cả mô hình cũ và mới. Bạn có thể xóa mô hình cũ trước; các tính năng dùng chúng sẽ không hoạt động cho đến khi tải xong.",
+      "removeFirst": "Xóa mô hình cũ và cập nhật",
+      "frees": "Cập nhật sẽ giải phóng {{size}}."
+    },
+    "unused": "Tệp mô hình cũ không còn dùng đang chiếm {{size}}.",
+    "unusedDelete": "Xóa tệp cũ",
+    "offer": {
+      "missing": "Máy này chưa có mô hình giọng nói cho {{language}}.",
+      "update": "Có bản cập nhật mô hình giọng nói cho {{language}}."
     }
   },
   "audio": {
@@ -488,7 +497,10 @@
       "intro": "Engclaw là phần mềm tự do theo giấy phép GPL-3.0-or-later, xây dựng trên các gói mã nguồn mở bên dưới.",
       "source": "Mã nguồn và toàn văn giấy phép",
       "list": "Gói của bên thứ ba"
-    }
+    },
+    "setup": "Thiết lập ban đầu",
+    "setupHint": "Chọn lại ngôn ngữ và mô hình giọng nói.",
+    "setupRun": "Chạy lại thiết lập"
   },
   "ds": {
     "scoreRing": "Điểm {{score}} trên 100",
@@ -597,53 +609,8 @@
       "providerName": "AI: {{name}}",
       "comingSoon": "Sắp ra mắt",
       "comingSoonBody": "Phần này của Engclaw chưa sẵn sàng.",
-      "dev": "Công cụ phát triển"
-    },
-    "home": {
-      "welcome": "Chào mừng đến với Engclaw",
-      "welcomeBody": "Luyện nói với phản hồi được xử lý trên máy. Chọn ngôn ngữ học và nơi bắt đầu.",
-      "card": {
-        "practice": {
-          "title": "Luyện phát âm",
-          "body": "Đọc một câu hoặc nói tự do để biết âm nào cần sửa.",
-          "cta": "Bắt đầu luyện tập"
-        },
-        "shadowing": {
-          "title": "Nhại giọng theo video",
-          "body": "Lặp lại các câu trong video YouTube có phụ đề, hoặc tự kiểm tra bằng nghe chép.",
-          "cta": "Mở Nhại giọng"
-        },
-        "game": {
-          "title": "Trò chơi phát âm",
-          "body": "Vượt từng chương, từng từ và thu thập sao.",
-          "cta": "Chơi"
-        }
-      },
-      "modelsNotice": "Các mô hình giọng nói chưa được tải. Bạn cần chúng ở lần ghi âm đầu tiên.",
-      "noRecent": "Các lần luyện tập gần đây sẽ hiện ở đây.",
-      "backTitle": "Chào mừng bạn quay lại",
-      "backBody": "Tiếp tục từ chỗ bạn dừng, hoặc bắt đầu một bài mới.",
-      "quickLabel": "Thao tác nhanh",
-      "continueTitle": "Tiếp tục",
-      "continueCta": "Tiếp tục",
-      "continueMissing": "Chưa có gì để tiếp tục",
-      "chapterMeta": "Chương {{n}} · {{stars}}/3 sao",
-      "videoMeta": "Câu {{n}} / {{total}}",
-      "convMeta": "Tin nhắn cuối {{when}}",
-      "needsInternet": "Cần kết nối Internet",
-      "noProviderTitle": "Converse cần nhà cung cấp AI",
-      "noProviderBody": "Kết nối ChatGPT hoặc API tương thích OpenAI để trò chuyện với trợ lý.",
-      "noProviderCta": "Thiết lập nhà cung cấp",
-      "recentTitle": "Lần luyện tập gần đây",
-      "viewAll": "Xem tất cả",
-      "scoreOf": "{{score}}/100",
-      "modelTitle": "Mô hình giọng nói",
-      "modelReady": "Mô hình giọng nói đã sẵn sàng trên thiết bị này.",
-      "modelManage": "Quản lý mô hình",
-      "modelSize": "{{size}} trên ổ đĩa",
-      "offlineTitle": "Bạn đang ngoại tuyến",
-      "offlineBody": "Luyện phát âm và trò chơi vẫn dùng được. Video YouTube, hình ảnh của từ và trợ lý AI cần có kết nối.",
-      "loading": "Đang tải trang chủ…"
+      "dev": "Công cụ phát triển",
+      "modelsOutdated": "Có bản cập nhật mô hình"
     },
     "models": {
       "intro": "Phần phát âm cần khoảng {{size}} mô hình, lưu trên thiết bị này. Âm thanh của bạn không rời khỏi máy.",
@@ -654,12 +621,14 @@
       "name": {
         "phone": "Mô hình âm vị",
         "asr": "Nhận dạng giọng nói",
-        "voice": "Giọng đọc (Kokoro)"
+        "voice": "Giọng đọc (Kokoro)",
+        "asrZh": "Nhận dạng tiếng Quan Thoại"
       },
       "for": {
         "phone": "Phát âm, Trò chơi",
         "asr": "Nói tự do, Hội thoại",
-        "voice": "Nghe mẫu, ví dụ"
+        "voice": "Nghe mẫu, ví dụ",
+        "asrZh": "Nói tự do, Đọc to"
       },
       "offline": "Bạn đang ngoại tuyến. Hãy kết nối mạng rồi thử lại; việc tải sẽ tiếp tục từ chỗ đã dừng.",
       "lockedTitle": "Cần tải mô hình giọng nói"
@@ -1105,6 +1074,125 @@
       "prevBest": "Tốt nhất trước đó",
       "loadingChapter": "Đang tải chương…",
       "chapterNotFound": "Chương này không tồn tại."
+    },
+    "launcher": {
+      "title": "Bạn muốn luyện gì?",
+      "update": "Cập nhật ({{size}})",
+      "line": {
+        "practice": "Đọc to hoặc nói tự do và xem âm nào cần sửa.",
+        "practiceZh": "Đọc to và kiểm tra nội dung được nhận dạng.",
+        "shadowing": "Nhắc lại từng câu trong video YouTube.",
+        "converse": "Trò chuyện với bạn luyện nói AI.",
+        "game": "Vượt các chương phát âm và thu thập sao.",
+        "sounds": "Học lần lượt từng âm trong tiếng Anh.",
+        "dictionary": "Tra từ và ôn thẻ ghi nhớ.",
+        "dictionaryZh": "Tra từ tiếng Trung và bính âm."
+      },
+      "notice": {
+        "offline": "Bạn đang ngoại tuyến. Video YouTube và trợ lý AI cần kết nối mạng.",
+        "missing": "Cần tải mô hình giọng nói trước khi ghi âm.",
+        "update": "Đã có mô hình giọng nói mới.",
+        "downloading": "Đang tải mô hình giọng nói…",
+        "updateFrees": "Đã có mô hình giọng nói mới. Cập nhật sẽ giải phóng {{size}}."
+      },
+      "badge": {
+        "needsInternet": "Cần mạng",
+        "needsProvider": "Cần nhà cung cấp AI"
+      }
+    },
+    "onboarding": {
+      "steps": "Các bước thiết lập",
+      "step": {
+        "languages": "Ngôn ngữ",
+        "models": "Mô hình giọng nói",
+        "dictionary": "Từ điển"
+      },
+      "back": "Quay lại",
+      "skip": "Bỏ qua lúc này",
+      "notNow": "Để sau",
+      "continue": "Tiếp tục",
+      "retry": "Thử lại",
+      "languages": {
+        "title": "Chọn ngôn ngữ",
+        "body": "Bạn có thể đổi cả hai sau này.",
+        "app": "Ngôn ngữ ứng dụng",
+        "search": "Tìm ngôn ngữ",
+        "noResults": "Không có ngôn ngữ nào khớp với tìm kiếm.",
+        "machine": "dịch máy",
+        "learn": "Tôi muốn học",
+        "hint": {
+          "en": "Dùng được mọi tính năng.",
+          "zh": "Tiếng Quan Thoại. Trò chơi và học IPA hiện chỉ có cho tiếng Anh."
+        },
+        "follow": "Hướng dẫn phát âm và bản dịch dùng ngôn ngữ ứng dụng của bạn khi có."
+      },
+      "models": {
+        "title": "Tải mô hình giọng nói",
+        "body": "Mô hình chạy trên máy này và âm thanh của bạn không rời khỏi máy. Khi tải về, bạn đồng ý với giấy phép của từng mô hình.",
+        "updateTitle": "Cập nhật mô hình giọng nói",
+        "updateBody": "Đã có mô hình mới. Lịch sử và tiến độ của bạn được giữ nguyên.",
+        "checking": "Đang kiểm tra mô hình trên máy này…",
+        "status": "Trạng thái",
+        "row": {
+          "new": "Chưa tải",
+          "installed": "Đã cài",
+          "update": "Cập nhật",
+          "replace": "Thay mô hình cũ",
+          "downloading": "Đang tải"
+        },
+        "frees": "Tải {{download}} và giải phóng {{freed}}.",
+        "background": "Bạn có thể tiếp tục. Việc tải vẫn chạy ngầm.",
+        "ready": "Mô hình giọng nói đã sẵn sàng trên máy này."
+      },
+      "dictionary": {
+        "title": "Thiết lập từ điển",
+        "body": "Bật những từ điển bạn muốn dùng. Từ điển mặc định hiện trước khi tra từ, và bạn có thể chuyển sang từ điển khác ngay tại đó.",
+        "loading": "Đang tìm từ điển…",
+        "pair": "{{from}} – {{to}}",
+        "packLine": "Định nghĩa bằng {{language}}.",
+        "builtInEn": "Định nghĩa tiếng Anh kèm phát âm và gốc từ.",
+        "builtInZh": "Định nghĩa tiếng Anh (CC-CEDICT).",
+        "recommended": "Đề xuất",
+        "included": "Có sẵn",
+        "downloaded": "Đã tải",
+        "imported": "Đã nhập",
+        "importTitle": "Nhập từ điển của bạn",
+        "importFormats": "StarDict, MDict (.mdx) hoặc Kindle (.mobi) không có DRM. Tệp được giữ trên máy này.",
+        "chooseFile": "Chọn tệp…",
+        "importProgress": "Tiến độ nhập",
+        "importingFile": "Đang nhập {{file}}…",
+        "protected": "{{file}} được bảo vệ bằng DRM nên không thể nhập.",
+        "noPack": "Chưa có sẵn từ điển {{pair}}. Hãy dùng từ điển có sẵn hoặc nhập từ điển của bạn.",
+        "download": "Tải và tiếp tục ({{size}})",
+        "offline": "Bạn đang ngoại tuyến. Hãy dùng từ điển có sẵn và tải thêm sau.",
+        "ready": "Từ điển của bạn đã sẵn sàng.",
+        "forWords": "Cho từ {{language}}",
+        "default": "Mặc định",
+        "setDefault": "Đặt làm mặc định",
+        "setDefaultFor": "Đặt làm mặc định: {{name}}",
+        "more": "Ngôn ngữ khác",
+        "moreSearch": "Tìm từ điển"
+      },
+      "done": {
+        "title": "Đã thiết lập xong",
+        "body": "Bạn có thể đổi mọi lựa chọn trong Cài đặt.",
+        "home": "Về Trang chủ",
+        "row": {
+          "app": "Ngôn ngữ ứng dụng",
+          "learn": "Đang học",
+          "models": "Mô hình giọng nói",
+          "dictionary": "Từ điển"
+        },
+        "models": {
+          "done": "Đã sẵn sàng trên máy này",
+          "downloading": "Đang tải ngầm",
+          "skipped": "Chưa tải. Ứng dụng sẽ hỏi khi bạn ghi âm lần đầu."
+        },
+        "dictionaries": {
+          "one": "{{name}} (mặc định)",
+          "more": "{{name}} (mặc định) và {{n}} từ điển khác"
+        }
+      }
     }
   },
   "dict": {

@@ -46,6 +46,7 @@ test('stays hidden until enough good results; weak scores do not count', async (
 
 test('"Maybe later" hides the card and it does not come straight back', async () => {
   const { app, page } = await launchApp()
+  await expect(page.getByTestId('home')).toBeVisible()
   await moments(page, 10)
   await expect(card(page)).toBeVisible()
   await expect(card(page)).toHaveAccessibleName('Enjoying Engclaw?')
@@ -60,6 +61,7 @@ test('"Maybe later" hides the card and it does not come straight back', async ()
 test('"Star on GitHub" opens the repo and the choice survives a relaunch', async () => {
   const first = await launchApp()
   const opened = await captureExternal(first.app)
+  await expect(first.page.getByTestId('home')).toBeVisible()
   await moments(first.page, 10)
   await first.page.getByTestId('star-prompt-star').click()
   await expect(card(first.page)).toBeHidden()
@@ -68,6 +70,7 @@ test('"Star on GitHub" opens the repo and the choice survives a relaunch', async
   await first.app.close()
 
   const again = await launchApp({ userData: first.userData })
+  await expect(again.page.getByTestId('home')).toBeVisible()
   await moments(again.page, 12)
   await expect(card(again.page)).toBeHidden()
   await again.app.close()
@@ -75,6 +78,7 @@ test('"Star on GitHub" opens the repo and the choice survives a relaunch', async
 
 test('"Don\'t ask again" stops the reminders for good', async () => {
   const { app, page } = await launchApp()
+  await expect(page.getByTestId('home')).toBeVisible()
   await moments(page, 10)
   await card(page).getByRole('button', { name: "Don't ask again" }).click()
   await expect(card(page)).toBeHidden()
