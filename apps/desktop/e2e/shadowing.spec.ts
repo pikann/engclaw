@@ -212,6 +212,8 @@ test('a video without captions gets a transcript from the installed speech model
     state: 'ready',
     installedRevision: revision,
     updateAvailable: false,
+    replacesInstalled: false,
+    freedBytes: 0,
     path: '/stub',
   }))
   await app.evaluate(

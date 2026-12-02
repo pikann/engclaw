@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
 import { formatBytes } from '@/lib/format'
+import { removingOldMakesRoom } from '@/lib/model-download'
 
 /**
  * Lists the catalogued models: consent-gated download with aggregated progress, cancel,
@@ -26,14 +27,19 @@ export function ModelsPanel() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [folderError, setFolderError] = useState<string | null>(null)
   const [consent, setConsent] = useState<ModelStatus | null>(null)
+  /** Models whose update only fits once their old files are deleted. */
+  const [cramped, setCramped] = useState<readonly string[]>([])
+  const [unused, setUnused] = useState(0)
 
   const refresh = useCallback(async () => {
-    const [list, d] = await Promise.all([
+    const [list, d, old] = await Promise.all([
       window.engclaw.models.list(),
       window.engclaw.models.getDir(),
+      window.engclaw.models.unused(),
     ])
     setModels(list)
     setDir(d)
+    setUnused(old.bytes)
   }, [])
 
   useEffect(() => {
@@ -48,10 +54,22 @@ export function ModelsPanel() {
   const start = async (m: ModelStatus) => {
     setConsent(null)
     setErrors((e) => Object.fromEntries(Object.entries(e).filter(([k]) => k !== m.id)))
+    setCramped((ids) => ids.filter((id) => id !== m.id))
     setModels((l) => l.map((x) => (x.id === m.id ? { ...x, state: 'downloading' } : x)))
     const res = await window.engclaw.models.download({ id: m.id })
-    if (!res.ok && res.code !== 'CANCELLED')
+    if (!res.ok && res.code === 'DISK_SPACE') {
+      const disk = await window.engclaw.models.diskInfo()
+      if (removingOldMakesRoom([m], disk)) setCramped((ids) => [...ids, m.id])
+      else setErrors((e) => ({ ...e, [m.id]: t(`models.error.${res.code}`) }))
+    } else if (!res.ok && res.code !== 'CANCELLED')
       setErrors((e) => ({ ...e, [m.id]: t(`models.error.${res.code}`) }))
+    void refresh()
+  }
+
+  const removeOldAndStart = async (m: ModelStatus) => {
+    const res = await window.engclaw.models.removeOld({ ids: [m.id] })
+    if (res.ok) return start(m)
+    setErrors((e) => ({ ...e, [m.id]: t(`models.error.${res.code}`) }))
     void refresh()
   }
 
@@ -98,7 +116,23 @@ export function ModelsPanel() {
                 </div>
               </div>
             )}
+            {m.state !== 'ready' && m.freedBytes > 0 && (
+              <p className="text-muted-foreground text-xs" data-testid={`model-frees-${m.id}`}>
+                {t('models.dl.frees', { size: formatBytes(m.freedBytes) })}
+              </p>
+            )}
             {errors[m.id] && <Alert variant="error">{errors[m.id]}</Alert>}
+            {cramped.includes(m.id) && !busy && m.freedBytes > 0 && (
+              <Alert
+                className="border-warning bg-warning-soft text-warning-soft-foreground space-y-2"
+                data-testid={`model-low-disk-update-${m.id}`}
+              >
+                <p>{t('models.dl.lowDiskUpdate')}</p>
+                <Button size="sm" onClick={() => void removeOldAndStart(m)}>
+                  {t('models.dl.removeFirst')}
+                </Button>
+              </Alert>
+            )}
             <div className="flex gap-2">
               {busy ? (
                 <Button
@@ -128,6 +162,25 @@ export function ModelsPanel() {
           </div>
         )
       })}
+      {unused > 0 && (
+        <div
+          className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs"
+          data-testid="models-unused"
+        >
+          <span>{t('models.unused', { size: formatBytes(unused) })}</span>
+          <Button
+            variant="outline"
+            size="sm"
+            data-testid="models-unused-delete"
+            onClick={async () => {
+              await window.engclaw.models.removeUnused()
+              void refresh()
+            }}
+          >
+            {t('models.unusedDelete')}
+          </Button>
+        </div>
+      )}
       <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
         <span className="min-w-0 break-all">{t('models.folder', { dir })}</span>
         <Button

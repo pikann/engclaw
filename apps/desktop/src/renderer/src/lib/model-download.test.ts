@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { aggregateProgress, footerModelsStatus, modelCard, spaceProblem } from './model-download'
+import {
+  aggregateProgress,
+  footerModelsStatus,
+  modelCard,
+  removingOldMakesRoom,
+  spaceProblem,
+} from './model-download'
 
 const models = [
   { id: 'a', sizeBytes: 600 },
@@ -76,5 +82,19 @@ describe('footerModelsStatus', () => {
   })
   it('reads as ready until the list has loaded', () => {
     expect(footerModelsStatus(null)).toBe('ready')
+  })
+})
+
+describe('removingOldMakesRoom', () => {
+  const models = [{ sizeBytes: 200, freedBytes: 1000 }]
+  const disk = (freeBytes: number) => ({ writable: true, freeBytes })
+
+  it('is offered only when the download fits after the old files are deleted', () => {
+    expect(removingOldMakesRoom(models, disk(100), 0)).toBe(true)
+    expect(removingOldMakesRoom(models, disk(500), 0)).toBe(false)
+    expect(removingOldMakesRoom([{ sizeBytes: 2000, freedBytes: 1000 }], disk(100), 0)).toBe(false)
+    expect(removingOldMakesRoom([{ sizeBytes: 200, freedBytes: 0 }], disk(100), 0)).toBe(false)
+    expect(removingOldMakesRoom(models, { writable: false, freeBytes: 100 }, 0)).toBe(false)
+    expect(removingOldMakesRoom(models, null, 0)).toBe(false)
   })
 })

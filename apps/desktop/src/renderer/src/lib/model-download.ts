@@ -36,6 +36,22 @@ export function spaceProblem(
   return disk.freeBytes < needBytes + marginBytes ? 'DISK_SPACE' : null
 }
 
+/** Disk space the old files of these models take; installing them frees it. */
+export const freedBytes = (models: Pick<ModelStatus, 'freedBytes'>[]): number =>
+  models.reduce((n, m) => n + m.freedBytes, 0)
+
+/** The download does not fit now, but would once the old files were deleted. */
+export function removingOldMakesRoom(
+  models: Pick<ModelStatus, 'sizeBytes' | 'freedBytes'>[],
+  disk: { writable: boolean; freeBytes: number } | null,
+  marginBytes?: number,
+): boolean {
+  const need = models.reduce((n, m) => n + m.sizeBytes, 0)
+  if (!disk || spaceProblem(need, disk, marginBytes) !== 'DISK_SPACE') return false
+  const after = { ...disk, freeBytes: disk.freeBytes + freedBytes(models) }
+  return spaceProblem(need, after, marginBytes) === null
+}
+
 export interface ModelCard {
   status: 'ready' | 'downloading' | 'missing'
   aggregate: Aggregate

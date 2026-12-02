@@ -311,7 +311,7 @@ export function ModelsStep({
             <>
               <Download />
               {state === 'lowDiskUpdate'
-                ? t('screens.onboarding.models.removeFirst')
+                ? t('models.dl.removeFirst')
                 : update
                   ? t('screens.launcher.update', { size })
                   : t('models.dl.start', { size })}
@@ -407,7 +407,7 @@ export function ModelsStep({
       )}
       {state === 'lowDiskUpdate' && (
         <Tone tone="warning">
-          <p>{t('screens.onboarding.models.lowDiskUpdate')}</p>
+          <p>{t('models.dl.lowDiskUpdate')}</p>
         </Tone>
       )}
       {state === 'unwritable' && (

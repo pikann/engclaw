@@ -91,8 +91,13 @@
       "location": "Models are saved in this folder:",
       "folderNotWritable": "Engclaw cannot write to {{dir}}. Choose another folder.",
       "folderNoSpace": "This folder has {{free}} free but {{needed}} (plus some headroom) is needed. Choose another folder.",
-      "notMoved": "Models already downloaded stay in the previous folder; they are not moved. Download them again here, or copy the folders over yourself."
-    }
+      "notMoved": "Models already downloaded stay in the previous folder; they are not moved. Download them again here, or copy the folders over yourself.",
+      "lowDiskUpdate": "There is not enough room for the old and new models together. You can remove the old ones first; features that use them will not work until the download finishes.",
+      "removeFirst": "Remove old models and update",
+      "frees": "Updating frees {{size}}."
+    },
+    "unused": "Old model files that nothing uses take {{size}}.",
+    "unusedDelete": "Delete old files"
   },
   "audio": {
     "mic": {
@@ -1174,8 +1179,6 @@
           "downloading": "Downloading"
         },
         "frees": "Downloads {{download}} and frees {{freed}}.",
-        "lowDiskUpdate": "There is not enough room for the old and new models together. You can remove the old ones first; features that use them will not work until the download finishes.",
-        "removeFirst": "Remove old models and update",
         "background": "You can continue. Downloads carry on in the background.",
         "ready": "Speech models are ready on this device."
       },

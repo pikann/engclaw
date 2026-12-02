@@ -91,8 +91,13 @@
       "location": "Các mô hình được lưu trong thư mục này:",
       "folderNotWritable": "Engclaw không thể ghi vào {{dir}}. Hãy chọn thư mục khác.",
       "folderNoSpace": "Thư mục này còn trống {{free}} nhưng cần {{needed}} (cộng thêm một ít dư). Hãy chọn thư mục khác.",
-      "notMoved": "Các mô hình đã tải vẫn nằm ở thư mục cũ và không được chuyển đi. Hãy tải lại tại đây, hoặc tự sao chép các thư mục sang."
-    }
+      "notMoved": "Các mô hình đã tải vẫn nằm ở thư mục cũ và không được chuyển đi. Hãy tải lại tại đây, hoặc tự sao chép các thư mục sang.",
+      "lowDiskUpdate": "Không đủ chỗ cho cả mô hình cũ và mới. Bạn có thể xóa mô hình cũ trước; các tính năng dùng chúng sẽ không hoạt động cho đến khi tải xong.",
+      "removeFirst": "Xóa mô hình cũ và cập nhật",
+      "frees": "Cập nhật sẽ giải phóng {{size}}."
+    },
+    "unused": "Tệp mô hình cũ không còn dùng đang chiếm {{size}}.",
+    "unusedDelete": "Xóa tệp cũ"
   },
   "audio": {
     "mic": {
@@ -1174,8 +1179,6 @@
           "downloading": "Đang tải"
         },
         "frees": "Tải {{download}} và giải phóng {{freed}}.",
-        "lowDiskUpdate": "Không đủ chỗ cho cả mô hình cũ và mới. Bạn có thể xóa mô hình cũ trước; các tính năng dùng chúng sẽ không hoạt động cho đến khi tải xong.",
-        "removeFirst": "Xóa mô hình cũ và cập nhật",
         "background": "Bạn có thể tiếp tục. Việc tải vẫn chạy ngầm.",
         "ready": "Mô hình giọng nói đã sẵn sàng trên máy này."
       },

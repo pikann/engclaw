@@ -41,7 +41,7 @@ export const modelsFor = <M extends Pick<ModelStatus, 'id'>>(
   models: readonly M[],
 ): M[] => models.filter((m) => (language === 'zh') === (m.id === 'asr-zh'))
 
-/** An installed model has a newer version. ENGC-203 adds retired models. */
+/** Something installed is outdated: an older version of a model, or a retired one. */
 export const modelsNeedAction = (
   models: readonly Pick<ModelStatus, 'updateAvailable'>[],
 ): boolean => models.some((m) => m.updateAvailable)

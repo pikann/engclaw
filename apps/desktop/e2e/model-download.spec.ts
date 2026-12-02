@@ -1,7 +1,16 @@
 import { expect, test, type ElectronApplication } from '@playwright/test'
 import { electron } from './electron'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
+import {
+  closeSync,
+  existsSync,
+  ftruncateSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  statfsSync,
+  writeFileSync,
+} from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -189,5 +198,74 @@ test('a download started from Settings shows progress state without leaving the 
     timeout: 30_000,
   })
   slow = false
+  await app.close()
+})
+
+/** A retired model left on disk, as an earlier release installed it. */
+function installRetired(userData: string, id: string, size: number): string {
+  const folder = join(userData, 'models', id, 'old')
+  mkdirSync(folder, { recursive: true })
+  const file = openSync(join(folder, 'model.bin'), 'w')
+  ftruncateSync(file, size) // sparse: it takes no real space
+  closeSync(file)
+  writeFileSync(
+    join(folder, '.engclaw-model.json'),
+    JSON.stringify({ id, files: [{ path: 'model.bin', size, sha256: '0'.repeat(64) }] }),
+  )
+  return join(userData, 'models', id)
+}
+
+/** The stub catalog's speech recognizer, now replacing a retired one. */
+function replacingCatalog(userData: string, size?: number): string {
+  const stt = catalog.models.find((m) => m.id === 'stt-en')!
+  const files = stt.files.map((f, i) => (size && i === 0 ? { ...f, size } : f))
+  const file = join(userData, 'catalog.json')
+  writeFileSync(file, JSON.stringify({ models: [{ ...stt, files, replaces: ['asr-en'] }] }))
+  return file
+}
+
+test('Settings replaces a retired model and deletes unused files on request', async () => {
+  const { userData } = setup()
+  const retired = installRetired(userData, 'asr-en', 5_000_000)
+  const orphan = installRetired(userData, 'forgotten', 3_000_000)
+  // The catalog knows nothing of "forgotten": only its own manifest says it is a model.
+  const app = await launch(userData, replacingCatalog(userData))
+  const page = await app.firstWindow()
+  await page.getByTestId('nav-settings').click()
+  await page.getByTestId('settings-tab-models').click()
+  await expect(page.getByTestId('model-state-stt-en')).toHaveText('Update available')
+  await expect(page.getByTestId('model-frees-stt-en')).toContainText('5')
+
+  await page.getByTestId('models-unused-delete').click()
+  await expect(page.getByTestId('models-unused')).toHaveCount(0)
+  expect(existsSync(orphan)).toBe(false)
+  expect(existsSync(retired)).toBe(true)
+
+  await page.getByRole('button', { name: 'Update', exact: true }).click()
+  await page.getByTestId('model-consent').getByRole('button', { name: 'Download' }).click()
+  await expect(page.getByTestId('model-state-stt-en')).toContainText('Ready', { timeout: 30_000 })
+  expect(existsSync(retired)).toBe(false)
+  await app.close()
+})
+
+test('without room for old and new files, the old ones go only when the user asks', async () => {
+  test.skip(process.platform === 'win32', 'needs a sparse file to stand in for a large model')
+  const { userData } = setup()
+  const { bavail, bsize } = statfsSync(userData)
+  const free = bavail * bsize
+  // Too big for the disk as it is, but not once the (sparse) old model is counted as freed.
+  const retired = installRetired(userData, 'asr-en', free)
+  const app = await launch(userData, replacingCatalog(userData, free + 2_000_000_000))
+  const page = await app.firstWindow()
+  await page.getByTestId('home-models-download').click()
+  await expect(page.getByTestId('model-download-low-disk-update')).toBeVisible()
+  await expect(page.getByTestId('model-download-start')).toHaveCount(0)
+  await page.waitForTimeout(500)
+  expect(existsSync(retired)).toBe(true)
+
+  await page.getByTestId('model-download-remove-old').click()
+  // The sparse file freed nothing real, so the download that follows still has no room.
+  await expect(page.getByTestId('model-download-error')).toContainText('disk space')
+  expect(existsSync(retired)).toBe(false)
   await app.close()
 })
