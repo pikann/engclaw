@@ -237,10 +237,24 @@ export class ModelManager {
     return (await this.owned(m.id)).filter((f) => !keep.includes(f.path))
   }
 
-  /** Deletes the folders, then their model folder if that leaves nothing in it. */
+  /**
+   * Deletes the folders, then their model folder if that leaves nothing in it. A model folder
+   * that held none of them is left alone: it may be an empty folder the user made.
+   */
   private async delete(folders: OwnedFolder[]): Promise<void> {
-    for (const f of folders) await rm(f.path, { recursive: true, force: true })
-    for (const parent of new Set(folders.map((f) => dirname(f.path)))) {
+    const cleared = new Set<string>()
+    for (const f of folders) {
+      if (
+        !(await lstat(f.path).then(
+          () => true,
+          () => false,
+        ))
+      )
+        continue
+      await rm(f.path, { recursive: true, force: true })
+      cleared.add(dirname(f.path))
+    }
+    for (const parent of cleared) {
       const left = await readdir(parent).catch(() => null)
       if (!left || left.some((n) => n !== '.DS_Store')) continue
       await rm(join(parent, '.DS_Store'), { force: true })
@@ -343,6 +357,8 @@ export class ModelManager {
    * replaces, and old files left behind after an update.
    */
   private async unusedFolders(): Promise<OwnedFolder[]> {
+    // An empty catalog is one that failed to load. Against it every install would look retired.
+    if (this.deps.catalog.models.length === 0) return []
     const current = new Map(
       await Promise.all(
         this.deps.catalog.models.map(async (m) => [m.id, await this.isCurrent(m)] as const),

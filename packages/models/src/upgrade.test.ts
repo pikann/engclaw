@@ -211,4 +211,26 @@ describe('upgrade from v0.4.1', () => {
     expect((await readdir(dir)).sort()).toEqual(['phone'])
     expect(await m.unusedBytes()).toBe(0)
   })
+
+  it('never offers to delete installs when the catalog is empty, as after a failed load', async () => {
+    await install('phone')
+    await install('asr-en')
+    const m = manager({ catalog: Catalog.parse({ models: [] }) })
+    expect(await m.unusedBytes()).toBe(0)
+    await m.removeUnused()
+    expect((await readdir(dir)).sort()).toEqual(['asr-en', 'phone'])
+  })
+
+  it('leaves an empty folder it did not fill when discarding a partial download that was never made', async () => {
+    await mkdir(join(dir, 'tts-ref'))
+    await manager().discard('tts-ref')
+    expect(existsSync(join(dir, 'tts-ref'))).toBe(true)
+  })
+
+  it('still removes the model folder it emptied', async () => {
+    const revision = model(after.catalog, 'tts-ref').revision
+    await mkdir(join(dir, 'tts-ref', `${revision}.partial`), { recursive: true })
+    await manager().discard('tts-ref')
+    expect(existsSync(join(dir, 'tts-ref'))).toBe(false)
+  })
 })

@@ -99,6 +99,8 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
     (run === 'idle' || (run === 'failed' && error === 'DISK_SPACE')) &&
     removingOldMakesRoom(missing, disk)
 
+  // Every model left is being downloaded from Settings: starting it here would only collide.
+  const elsewhere = missing.length > 0 && missing.every((m) => m.state === 'downloading')
   const start = (): void => {
     setOwner(true)
     void download.start(rows)
@@ -258,7 +260,7 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
                 removeButton
               ) : (
                 <Button
-                  disabled={problem !== null}
+                  disabled={problem !== null || elsewhere}
                   data-testid="model-download-start"
                   onClick={start}
                 >

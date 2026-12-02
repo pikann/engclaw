@@ -58,8 +58,13 @@ export function ModelsPanel() {
     setModels((l) => l.map((x) => (x.id === m.id ? { ...x, state: 'downloading' } : x)))
     const res = await window.engclaw.models.download({ id: m.id })
     if (!res.ok && res.code === 'DISK_SPACE') {
-      const disk = await window.engclaw.models.diskInfo()
-      if (removingOldMakesRoom([m], disk)) setCramped((ids) => [...ids, m.id])
+      // What is on disk now: after old files were removed, deleting more cannot help.
+      const [disk, list] = await Promise.all([
+        window.engclaw.models.diskInfo(),
+        window.engclaw.models.list(),
+      ])
+      const now = list.find((x) => x.id === m.id) ?? m
+      if (removingOldMakesRoom([now], disk)) setCramped((ids) => [...ids, m.id])
       else setErrors((e) => ({ ...e, [m.id]: t(`models.error.${res.code}`) }))
     } else if (!res.ok && res.code !== 'CANCELLED')
       setErrors((e) => ({ ...e, [m.id]: t(`models.error.${res.code}`) }))

@@ -56,6 +56,7 @@ export function createModelQueue(api: Api) {
   }
 
   const work = async (): Promise<void> => {
+    let skipped = false
     // The queue can grow while this runs, so the length is read on every turn.
     for (let i = 0; i < state.queue.length; i++) {
       const { id } = state.queue[i]!
@@ -66,13 +67,16 @@ export function createModelQueue(api: Api) {
         current = null
         if (!res.ok) code = res.code
       }
-      // Someone else (Settings) is downloading this one: leave it to them.
-      if (code === 'BUSY') continue
+      // Someone else (Settings) is downloading this one: leave it to them, and do not count it.
+      if (code === 'BUSY') {
+        skipped = true
+        continue
+      }
       if (code && code !== 'CANCELLED') return set({ run: 'failed', error: code })
       if (stop === 'discard') return discard()
       if (stop || code === 'CANCELLED') return set({ run: 'paused' })
     }
-    set({ run: 'idle', finished: state.finished + 1 })
+    set({ run: 'idle', ...(skipped ? {} : { finished: state.finished + 1 }) })
   }
 
   /** Downloads the models, or adds them to the run in progress. */
@@ -95,6 +99,8 @@ export function createModelQueue(api: Api) {
   }
 
   const interrupt = (how: 'pause' | 'discard'): void => {
+    // A cancel in progress stays a cancel: pausing it would keep files the user wanted deleted.
+    if (stop === 'discard') return
     stop = how
     if (current) void api.cancel({ id: current })
   }

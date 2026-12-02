@@ -146,4 +146,22 @@ describe('model queue', () => {
     await tick()
     expect(f.calls).toEqual(['removeOld a', 'download a'])
   })
+
+  it('does not count a run as finished when another screen was downloading a model', async () => {
+    const f = fake()
+    void f.queue.start([a, b])
+    await f.finish('a')
+    await f.finish('b', { ok: false, code: 'BUSY', message: 'x' })
+    expect(f.queue.getState()).toMatchObject({ run: 'idle', finished: 0 })
+  })
+
+  it('stays a cancel when paused while the cancel is still settling', async () => {
+    const f = fake()
+    void f.queue.start([a])
+    const cancelled = f.queue.cancel()
+    f.queue.pause()
+    await cancelled
+    expect(f.calls).toContain('discard a')
+    expect(f.queue.getState().run).toBe('idle')
+  })
 })

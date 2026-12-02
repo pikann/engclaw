@@ -385,3 +385,31 @@ test('switching the learning language offers its models without downloading them
     await app.close()
   }
 })
+
+test('in Settings, an update that still has no room after the old files went says so', async () => {
+  test.skip(process.platform === 'win32', 'needs a sparse file to stand in for a large model')
+  const { userData } = setup()
+  const { bavail, bsize } = statfsSync(userData)
+  const free = bavail * bsize
+  const retired = installRetired(userData, 'asr-en', free)
+  const app = await launch(userData, replacingCatalog(userData, free + 2_000_000_000))
+  const page = await app.firstWindow()
+  try {
+    await page.getByTestId('nav-settings').click()
+    await page.getByTestId('settings-tab-models').click()
+    await page.getByRole('button', { name: 'Update', exact: true }).click()
+    await page.getByTestId('model-consent').getByRole('button', { name: 'Download' }).click()
+    const offer = page.getByTestId('model-low-disk-update-stt-en')
+    await expect(offer).toBeVisible()
+    expect(existsSync(retired)).toBe(true)
+
+    await offer.getByRole('button', { name: 'Remove old models and update' }).click()
+    // The sparse file freed nothing real: the answer is the error, not the same offer again.
+    await expect(page.getByTestId('model-state-stt-en')).toHaveText('Not downloaded')
+    await expect(page.getByText('Not enough free disk space')).toBeVisible()
+    await expect(offer).toHaveCount(0)
+    expect(existsSync(retired)).toBe(false)
+  } finally {
+    await app.close()
+  }
+})
