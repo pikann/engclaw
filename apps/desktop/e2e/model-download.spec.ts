@@ -264,7 +264,7 @@ test('without room for old and new files, the old ones go only when the user ask
   const retired = installRetired(userData, 'asr-en', free)
   const app = await launch(userData, replacingCatalog(userData, free + 2_000_000_000))
   const page = await app.firstWindow()
-  await page.getByTestId('home-models-download').click()
+  await page.getByTestId('launcher-download').click()
   await expect(page.getByTestId('model-download-low-disk-update')).toBeVisible()
   await expect(page.getByTestId('model-download-start')).toHaveCount(0)
   await page.waitForTimeout(500)
@@ -367,6 +367,8 @@ test('switching the learning language offers its models without downloading them
   const page = await app.firstWindow()
   try {
     await expect(page.getByTestId('home')).toBeVisible()
+    // Home has its own notice; the banner is for the other pages.
+    await page.getByTestId('nav-practice').click()
     await expect(page.getByTestId('language-models-offer')).toHaveCount(0)
     await page.getByTestId('learning-language').click()
     await page.getByRole('option', { name: 'Chinese (China)', exact: true }).click()

@@ -1,4 +1,5 @@
 import type { ModelProgress, ModelStatus } from '@engclaw/ipc-contract'
+import type { LauncherNotice } from '@/components/home/home-launcher'
 
 export interface Aggregate {
   receivedBytes: number
@@ -52,27 +53,68 @@ export function removingOldMakesRoom(
   return spaceProblem(need, after, marginBytes) === null
 }
 
-export interface ModelCard {
-  status: 'ready' | 'downloading' | 'missing'
+export interface ModelsSummary {
+  /** `update`: everything left to download replaces something already installed. */
+  status: 'ready' | 'downloading' | 'missing' | 'update'
+  /** Of the run while downloading, otherwise of what is left. */
   aggregate: Aggregate
+  freedBytes: number
 }
 
-/** What the Home model card shows: downloading wins over missing, which wins over ready. */
-export function modelCard(
-  models: Pick<ModelStatus, 'id' | 'sizeBytes' | 'state'>[],
+type Summarised = Pick<ModelStatus, 'id' | 'sizeBytes' | 'state' | 'updateAvailable' | 'freedBytes'>
+
+/** The shared download queue, as far as the summary needs it. */
+interface Run {
+  run: 'idle' | 'downloading' | 'paused' | 'failed'
+  queue: Pick<ModelStatus, 'id' | 'sizeBytes'>[]
+  progress: Record<string, ModelProgress | undefined>
+}
+
+/** The state of the learning language's models: downloading wins over missing, then update. */
+export function modelsSummary(
+  models: Summarised[],
   progress: Record<string, ModelProgress | undefined>,
-): ModelCard {
-  const downloading = models.filter((m) => m.state === 'downloading')
-  if (downloading.length > 0)
-    return { status: 'downloading', aggregate: aggregateProgress(downloading, progress) }
-  const missing = models.filter((m) => m.state === 'not-installed')
-  if (missing.length > 0) return { status: 'missing', aggregate: aggregateProgress(missing, {}) }
-  return { status: 'ready', aggregate: aggregateProgress(models, {}) }
+  run?: Run,
+): ModelsSummary {
+  const missing = models.filter((m) => m.state !== 'ready')
+  const freed = freedBytes(missing)
+  const result = (status: ModelsSummary['status'], aggregate: Aggregate): ModelsSummary => ({
+    status,
+    aggregate,
+    freedBytes: freed,
+  })
+  // The queue knows the whole run; between two of its models none is downloading.
+  if (run?.run === 'downloading' && run.queue.some((q) => missing.some((m) => m.id === q.id)))
+    return result('downloading', aggregateProgress(run.queue, run.progress))
+  const downloading = missing.filter((m) => m.state === 'downloading')
+  if (downloading.length > 0) return result('downloading', aggregateProgress(downloading, progress))
+  if (missing.length === 0) return result('ready', aggregateProgress(models, {}))
+  const status = missing.every((m) => m.updateAvailable) ? 'update' : 'missing'
+  return result(status, aggregateProgress(missing, {}))
+}
+
+/**
+ * The one notice Home shows, or null when there is nothing to do or the models are not known yet.
+ * Offline wins: nothing can be downloaded then.
+ */
+export function homeNotice(
+  models: Summarised[] | null,
+  progress: Record<string, ModelProgress | undefined>,
+  run: Run,
+  online: boolean,
+): LauncherNotice | null {
+  if (!online) return { kind: 'offline' }
+  if (!models) return null
+  const { status, aggregate, freedBytes } = modelsSummary(models, progress, run)
+  if (status === 'ready') return null
+  if (status === 'downloading') return { kind: 'downloading', percent: aggregate.percent }
+  const downloadBytes = aggregate.totalBytes
+  return status === 'missing'
+    ? { kind: 'missing', downloadBytes }
+    : { kind: 'update', downloadBytes, freedBytes }
 }
 
 /** The app footer's model status. Unknown (list not loaded yet) reads as ready to avoid a flash of "missing". */
-export function footerModelsStatus(
-  models: Pick<ModelStatus, 'id' | 'sizeBytes' | 'state'>[] | null,
-): ModelCard['status'] {
-  return models ? modelCard(models, {}).status : 'ready'
+export function footerModelsStatus(models: Summarised[] | null): ModelsSummary['status'] {
+  return models ? modelsSummary(models, {}).status : 'ready'
 }

@@ -609,53 +609,8 @@
       "providerName": "AI: {{name}}",
       "comingSoon": "Sắp ra mắt",
       "comingSoonBody": "Phần này của Engclaw chưa sẵn sàng.",
-      "dev": "Công cụ phát triển"
-    },
-    "home": {
-      "welcome": "Chào mừng đến với Engclaw",
-      "welcomeBody": "Luyện nói với phản hồi được xử lý trên máy. Chọn ngôn ngữ học và nơi bắt đầu.",
-      "card": {
-        "practice": {
-          "title": "Luyện phát âm",
-          "body": "Đọc một câu hoặc nói tự do để biết âm nào cần sửa.",
-          "cta": "Bắt đầu luyện tập"
-        },
-        "shadowing": {
-          "title": "Nhại giọng theo video",
-          "body": "Lặp lại các câu trong video YouTube có phụ đề, hoặc tự kiểm tra bằng nghe chép.",
-          "cta": "Mở Nhại giọng"
-        },
-        "game": {
-          "title": "Trò chơi phát âm",
-          "body": "Vượt từng chương, từng từ và thu thập sao.",
-          "cta": "Chơi"
-        }
-      },
-      "modelsNotice": "Các mô hình giọng nói chưa được tải. Bạn cần chúng ở lần ghi âm đầu tiên.",
-      "noRecent": "Các lần luyện tập gần đây sẽ hiện ở đây.",
-      "backTitle": "Chào mừng bạn quay lại",
-      "backBody": "Tiếp tục từ chỗ bạn dừng, hoặc bắt đầu một bài mới.",
-      "quickLabel": "Thao tác nhanh",
-      "continueTitle": "Tiếp tục",
-      "continueCta": "Tiếp tục",
-      "continueMissing": "Chưa có gì để tiếp tục",
-      "chapterMeta": "Chương {{n}} · {{stars}}/3 sao",
-      "videoMeta": "Câu {{n}} / {{total}}",
-      "convMeta": "Tin nhắn cuối {{when}}",
-      "needsInternet": "Cần kết nối Internet",
-      "noProviderTitle": "Converse cần nhà cung cấp AI",
-      "noProviderBody": "Kết nối ChatGPT hoặc API tương thích OpenAI để trò chuyện với trợ lý.",
-      "noProviderCta": "Thiết lập nhà cung cấp",
-      "recentTitle": "Lần luyện tập gần đây",
-      "viewAll": "Xem tất cả",
-      "scoreOf": "{{score}}/100",
-      "modelTitle": "Mô hình giọng nói",
-      "modelReady": "Mô hình giọng nói đã sẵn sàng trên thiết bị này.",
-      "modelManage": "Quản lý mô hình",
-      "modelSize": "{{size}} trên ổ đĩa",
-      "offlineTitle": "Bạn đang ngoại tuyến",
-      "offlineBody": "Luyện phát âm và trò chơi vẫn dùng được. Video YouTube, hình ảnh của từ và trợ lý AI cần có kết nối.",
-      "loading": "Đang tải trang chủ…"
+      "dev": "Công cụ phát triển",
+      "modelsOutdated": "Có bản cập nhật mô hình"
     },
     "models": {
       "intro": "Phần phát âm cần khoảng {{size}} mô hình, lưu trên thiết bị này. Âm thanh của bạn không rời khỏi máy.",
@@ -1136,8 +1091,9 @@
       "notice": {
         "offline": "Bạn đang ngoại tuyến. Video YouTube và trợ lý AI cần kết nối mạng.",
         "missing": "Cần tải mô hình giọng nói trước khi ghi âm.",
-        "update": "Đã có mô hình giọng nói mới. Cập nhật sẽ giải phóng 1.59 GB.",
-        "downloading": "Đang tải mô hình giọng nói…"
+        "update": "Đã có mô hình giọng nói mới.",
+        "downloading": "Đang tải mô hình giọng nói…",
+        "updateFrees": "Đã có mô hình giọng nói mới. Cập nhật sẽ giải phóng {{size}}."
       },
       "badge": {
         "needsInternet": "Cần mạng",

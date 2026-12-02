@@ -609,53 +609,8 @@
       "providerName": "AI: {{name}}",
       "comingSoon": "Coming soon",
       "comingSoonBody": "This part of Engclaw is not available yet.",
-      "dev": "Developer tools"
-    },
-    "home": {
-      "welcome": "Welcome to Engclaw",
-      "welcomeBody": "Practice speaking with feedback processed on your device. Choose your learning language and where to start.",
-      "card": {
-        "practice": {
-          "title": "Practice pronunciation",
-          "body": "Read a sentence or speak freely and see which sounds to fix.",
-          "cta": "Start practising"
-        },
-        "shadowing": {
-          "title": "Shadow a video",
-          "body": "Repeat YouTube sentences with a transcript, or test yourself with dictation.",
-          "cta": "Open Shadowing"
-        },
-        "game": {
-          "title": "Pronunciation game",
-          "body": "Pass chapters one word at a time and collect stars.",
-          "cta": "Play"
-        }
-      },
-      "modelsNotice": "Speech models are not downloaded yet. They are needed the first time you record.",
-      "noRecent": "Your recent attempts will appear here.",
-      "backTitle": "Welcome back",
-      "backBody": "Pick up where you left off, or start something new.",
-      "quickLabel": "Quick actions",
-      "continueTitle": "Continue",
-      "continueCta": "Continue",
-      "continueMissing": "Nothing to continue yet",
-      "chapterMeta": "Chapter {{n}} · {{stars}} of 3 stars",
-      "videoMeta": "Sentence {{n}} of {{total}}",
-      "convMeta": "Last message {{when}}",
-      "needsInternet": "Needs an internet connection",
-      "noProviderTitle": "Converse needs an AI provider",
-      "noProviderBody": "Connect ChatGPT or an OpenAI-compatible API to talk with the agent.",
-      "noProviderCta": "Set up a provider",
-      "recentTitle": "Recent attempts",
-      "viewAll": "View all",
-      "scoreOf": "{{score}}/100",
-      "modelTitle": "Speech models",
-      "modelReady": "Speech models are ready on this device.",
-      "modelManage": "Manage models",
-      "modelSize": "{{size}} on disk",
-      "offlineTitle": "You are offline",
-      "offlineBody": "Practice and the game keep working. YouTube videos, word images and the AI agent need a connection.",
-      "loading": "Loading your dashboard…"
+      "dev": "Developer tools",
+      "modelsOutdated": "Model updates available"
     },
     "models": {
       "intro": "Pronunciation needs about {{size}} of models, stored on this device. Your audio never leaves your computer.",
@@ -1136,8 +1091,9 @@
       "notice": {
         "offline": "You are offline. YouTube videos and the AI agent need a connection.",
         "missing": "Speech models are needed before you can record.",
-        "update": "Newer speech models are ready. Updating frees 1.59 GB.",
-        "downloading": "Downloading speech models…"
+        "update": "Newer speech models are ready.",
+        "downloading": "Downloading speech models…",
+        "updateFrees": "Newer speech models are ready. Updating frees {{size}}."
       },
       "badge": {
         "needsInternet": "Needs internet",

@@ -98,7 +98,7 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await expect(run.page.getByTestId('home')).toBeVisible()
   await expect(run.page.getByTestId('onboarding')).toHaveCount(0)
   // A feature still asks for its models.
-  await run.page.getByTestId('home-models-download').click()
+  await run.page.getByTestId('launcher-download').click()
   await expect(run.page.getByTestId('model-download-dialog')).toBeVisible()
   await run.app.close()
 })

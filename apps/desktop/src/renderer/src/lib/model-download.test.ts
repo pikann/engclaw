@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   aggregateProgress,
   footerModelsStatus,
-  modelCard,
+  homeNotice,
+  modelsSummary,
   removingOldMakesRoom,
   spaceProblem,
 } from './model-download'
@@ -42,46 +43,101 @@ describe('spaceProblem', () => {
   })
 })
 
-describe('modelCard', () => {
-  const m = (a: string, b: string) => [
-    { id: 'a', sizeBytes: 600, state: a as 'ready' },
-    { id: 'b', sizeBytes: 400, state: b as 'ready' },
-  ]
+const model = (
+  id: string,
+  state: 'ready' | 'not-installed' | 'downloading',
+  over: { updateAvailable?: boolean; freedBytes?: number } = {},
+) => ({
+  id,
+  sizeBytes: id === 'a' ? 600 : 400,
+  state,
+  updateAvailable: false,
+  freedBytes: 0,
+  ...over,
+})
+const idle = { run: 'idle' as const, queue: [], progress: {} }
 
+describe('modelsSummary', () => {
   it('is ready when every model is installed', () => {
-    expect(modelCard(m('ready', 'ready'), {}).status).toBe('ready')
+    expect(modelsSummary([model('a', 'ready')], {}).status).toBe('ready')
   })
 
   it('is missing when a model is not installed, with the size still to fetch', () => {
-    const c = modelCard(m('ready', 'not-installed'), {})
-    expect(c.status).toBe('missing')
-    expect(c.aggregate.totalBytes).toBe(400)
+    const s = modelsSummary([model('a', 'ready'), model('b', 'not-installed')], {})
+    expect(s.status).toBe('missing')
+    expect(s.aggregate.totalBytes).toBe(400)
+  })
+
+  it('is an update only when nothing left is new', () => {
+    const old = { updateAvailable: true, freedBytes: 900 }
+    expect(modelsSummary([model('a', 'not-installed', old)], {})).toMatchObject({
+      status: 'update',
+      freedBytes: 900,
+    })
+    expect(
+      modelsSummary([model('a', 'not-installed', old), model('b', 'not-installed')], {}).status,
+    ).toBe('missing')
   })
 
   it('is downloading with live percent over the downloading models', () => {
-    const c = modelCard(m('downloading', 'not-installed'), {
+    const s = modelsSummary([model('a', 'downloading'), model('b', 'not-installed')], {
       a: { id: 'a', phase: 'downloading', receivedBytes: 300, totalBytes: 600 },
     })
-    expect(c.status).toBe('downloading')
-    expect(c.aggregate.percent).toBe(50)
+    expect(s.status).toBe('downloading')
+    expect(s.aggregate.percent).toBe(50)
+  })
+
+  it('follows the whole run of the queue, also between two models', () => {
+    const models = [model('a', 'ready'), model('b', 'not-installed')]
+    const run = {
+      run: 'downloading' as const,
+      queue: models,
+      progress: { a: { id: 'a', phase: 'ready' as const, receivedBytes: 600, totalBytes: 600 } },
+    }
+    expect(modelsSummary(models, {}, run)).toMatchObject({
+      status: 'downloading',
+      aggregate: { percent: 60 },
+    })
+  })
+})
+
+describe('homeNotice', () => {
+  it('says nothing while the models are unknown or when all is well', () => {
+    expect(homeNotice(null, {}, idle, true)).toBeNull()
+    expect(homeNotice([model('a', 'ready')], {}, idle, true)).toBeNull()
+  })
+
+  it('puts being offline before anything about models', () => {
+    expect(homeNotice([model('a', 'not-installed')], {}, idle, false)).toEqual({ kind: 'offline' })
+  })
+
+  it('asks for a download or an update with its size', () => {
+    expect(homeNotice([model('a', 'not-installed')], {}, idle, true)).toEqual({
+      kind: 'missing',
+      downloadBytes: 600,
+    })
+    const old = model('b', 'not-installed', { updateAvailable: true, freedBytes: 50 })
+    expect(homeNotice([old], {}, idle, true)).toEqual({
+      kind: 'update',
+      downloadBytes: 400,
+      freedBytes: 50,
+    })
   })
 })
 
 describe('footerModelsStatus', () => {
-  const m = (state: 'ready' | 'not-installed' | 'downloading') => ({
-    id: state,
-    sizeBytes: 1,
-    state,
-  })
-  it('is ready only when every model is installed', () => {
-    expect(footerModelsStatus([m('ready')])).toBe('ready')
-    expect(footerModelsStatus([m('ready'), m('not-installed')])).toBe('missing')
+  it('is ready only when every model is installed, and tells updates from missing', () => {
+    expect(footerModelsStatus(null)).toBe('ready')
+    expect(footerModelsStatus([model('a', 'ready')])).toBe('ready')
+    expect(footerModelsStatus([model('a', 'ready'), model('b', 'not-installed')])).toBe('missing')
+    expect(footerModelsStatus([model('a', 'not-installed', { updateAvailable: true })])).toBe(
+      'update',
+    )
   })
   it('shows downloading while any model downloads', () => {
-    expect(footerModelsStatus([m('not-installed'), m('downloading')])).toBe('downloading')
-  })
-  it('reads as ready until the list has loaded', () => {
-    expect(footerModelsStatus(null)).toBe('ready')
+    expect(footerModelsStatus([model('a', 'not-installed'), model('b', 'downloading')])).toBe(
+      'downloading',
+    )
   })
 })
 

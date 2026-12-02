@@ -5,7 +5,7 @@ import {
   LockedFeatureScreen,
   type DownloadState,
 } from '@/components/screens/model-screens'
-import { HomeScreen } from '@/components/screens/home-screens'
+import { HomeLauncherScreen } from '@/components/screens/home-launcher-screens'
 import {
   PracticeScreen,
   type PracticeExtras,
@@ -216,7 +216,7 @@ export function ScreensCore() {
 
         <Group id="first-run" title="First run and model download">
           <Frame id="home" title="First-run Home" size={size}>
-            <HomeScreen width={w} state="first-run" />
+            <HomeLauncherScreen width={w} state="missing" dir="ltr" />
           </Frame>
           {DOWNLOAD.map((s) => (
             <Frame key={s} id={`dl-${s}`} title={`Download prompt: ${s}`} size={size}>
