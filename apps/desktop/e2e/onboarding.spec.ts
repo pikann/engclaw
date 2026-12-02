@@ -1,0 +1,194 @@
+import { expect, test, type Page } from '@playwright/test'
+import axe from 'axe-core'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import type { EngclawApi } from '@engclaw/ipc-contract'
+import { electron } from './electron'
+
+const profile = () => mkdtempSync(join(tmpdir(), 'engclaw-e2e-'))
+
+/** Starts the app with first-run setup on, unlike every other spec. */
+async function launch(userData: string, skip = false, extra: Record<string, string> = {}) {
+  const app = await electron.launch({
+    args: [
+      join(__dirname, '..'),
+      `--user-data-dir=${userData}`,
+      ...(process.env['CI'] ? ['--no-sandbox'] : []),
+    ],
+    env: {
+      ...(process.env as Record<string, string>),
+      ENGCLAW_E2E_SKIP_ONBOARDING: skip ? '1' : '',
+      ...extra,
+    },
+  })
+  const page = await app.firstWindow()
+  return { app, page }
+}
+
+const saved = (page: Page) =>
+  page.evaluate(
+    async () =>
+      (await (window as unknown as { engclaw: EngclawApi }).engclaw.app.getSettings()).onboarding,
+  )
+
+async function serious(page: Page) {
+  // A hidden window freezes colour transitions half-way (see the screens specs).
+  await page.evaluate(() => {
+    const style = document.createElement('style')
+    style.textContent = '*, *::before, *::after { transition: none !important }'
+    document.head.append(style)
+  })
+  await page.evaluate(axe.source)
+  return page.evaluate(async () => {
+    const r = await (window as unknown as { axe: typeof axe }).axe.run(document, {
+      runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+    })
+    return r.violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)
+  })
+}
+
+const heading = (page: Page) => page.getByRole('heading', { level: 1 })
+
+test('a fresh install opens setup, resumes at the same step and does not return', async () => {
+  const userData = profile()
+  let run = await launch(userData)
+  let { page } = run
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await expect(heading(page)).toBeFocused()
+  await expect(page.getByTestId('onboarding-step-languages')).toHaveAttribute(
+    'aria-current',
+    'step',
+  )
+  await expect(page.getByTestId('onboarding-back')).toHaveCount(0)
+  expect(await serious(page)).toEqual([])
+
+  // By keyboard: skip to the next step, whose heading takes the focus.
+  await page.getByTestId('onboarding-skip').press('Enter')
+  await expect(heading(page)).toHaveText('Download the speech models')
+  await expect(heading(page)).toBeFocused()
+  expect(await serious(page)).toEqual([])
+  await expect.poll(() => saved(page)).toEqual({ flow: 'new', done: false, step: 'models' })
+  await run.app.close()
+
+  run = await launch(userData)
+  page = run.page
+  await expect(heading(page)).toHaveText('Download the speech models')
+  await page.getByTestId('onboarding-back').click()
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await page.getByTestId('onboarding-continue').click()
+
+  // The existing download prompt, which the user has to agree to.
+  await page.getByTestId('onboarding-download').click()
+  await expect(page.getByTestId('model-download-dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByTestId('onboarding-skip').click()
+
+  await expect(heading(page)).toHaveText('You are all set')
+  await expect(heading(page)).toBeFocused()
+  await expect(page.getByTestId('onboarding-summary-models')).toContainText('Not downloaded')
+  expect(await serious(page)).toEqual([])
+  await page.getByTestId('onboarding-home').click()
+  await expect(page.getByTestId('home')).toBeVisible()
+  await run.app.close()
+
+  run = await launch(userData)
+  await expect(run.page.getByTestId('home')).toBeVisible()
+  await expect(run.page.getByTestId('onboarding')).toHaveCount(0)
+  // A feature still asks for its models.
+  await run.page.getByTestId('home-models-download').click()
+  await expect(run.page.getByTestId('model-download-dialog')).toBeVisible()
+  await run.app.close()
+})
+
+test('the languages chosen in setup apply at once', async () => {
+  const run = await launch(profile())
+  const { page } = run
+  await page.getByTestId('onboarding-app-language').click()
+  await page.getByRole('option', { name: /Tiếng Việt|Vietnamese/ }).click()
+  await expect(heading(page)).toHaveText('Chọn ngôn ngữ')
+  await page.getByTestId('learning-language').click()
+  await page.getByRole('option', { name: 'Tiếng Trung (Trung Quốc)' }).click()
+  await page.getByTestId('onboarding-continue').click()
+  await page.getByTestId('onboarding-skip').click()
+  await expect(page.getByTestId('onboarding-summary-learn')).toContainText('Tiếng Trung')
+  await run.app.close()
+})
+
+/** A profile that has been used: the database exists, but has no setup state. */
+async function usedProfile() {
+  const userData = profile()
+  const first = await launch(userData, true)
+  await expect(first.page.getByTestId('home')).toBeVisible()
+  await first.page.evaluate(() =>
+    (window as unknown as { engclaw: EngclawApi }).engclaw.app.deleteAllData(),
+  )
+  await first.app.close()
+  return userData
+}
+
+test('someone upgrading with nothing to do goes straight to Home', async () => {
+  const run = await launch(await usedProfile())
+  await expect(run.page.getByTestId('home')).toBeVisible()
+  await expect.poll(() => saved(run.page)).toEqual({ flow: 'upgrade', done: true, step: null })
+  await run.app.close()
+})
+
+test('someone upgrading with an outdated model sees only that step, and can dismiss it', async () => {
+  const userData = await usedProfile()
+  const file = { path: 'model.onnx', size: 4 }
+  const sha256 = '0'.repeat(64)
+  const catalog = join(userData, 'catalog.json')
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      models: [
+        {
+          id: 'tts-ref',
+          name: 'Reference voice',
+          license: 'Apache-2.0',
+          repo: 'engclaw/stub',
+          revision: 'new',
+          files: [{ ...file, sha256 }],
+        },
+      ],
+    }),
+  )
+  const old = join(userData, 'models', 'tts-ref', 'old')
+  mkdirSync(old, { recursive: true })
+  writeFileSync(join(old, file.path), 'stub')
+  writeFileSync(join(old, '.engclaw-model.json'), JSON.stringify({ files: [{ ...file, sha256 }] }))
+  const env = { ENGCLAW_E2E_CATALOG: catalog }
+
+  const run = await launch(userData, false, env)
+  const { page } = run
+  await expect(heading(page)).toHaveText('Update your speech models')
+  await expect(page.locator('[data-testid^="onboarding-step-"]')).toHaveCount(1)
+  await expect(page.getByTestId('onboarding-download')).toContainText('Update')
+  await expect(page.getByTestId('onboarding-back')).toHaveCount(0)
+  expect(await serious(page)).toEqual([])
+  await expect(page.getByTestId('onboarding-skip')).toHaveText('Not now')
+  await page.getByTestId('onboarding-skip').click()
+  await expect(page.getByTestId('home')).toBeVisible()
+  await run.app.close()
+
+  const again = await launch(userData, false, env)
+  await expect(again.page.getByTestId('home')).toBeVisible()
+  await expect(again.page.getByTestId('onboarding')).toHaveCount(0)
+  await again.app.close()
+})
+
+test('Settings runs setup again', async () => {
+  const run = await launch(profile(), true)
+  const { page } = run
+  await page.getByTestId('nav-settings').click()
+  await page.getByTestId('setting-run-setup').click()
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await page.getByTestId('onboarding-skip').click()
+  await page.getByTestId('onboarding-skip').click()
+  await page.getByTestId('onboarding-home').click()
+  await expect(page.getByTestId('home')).toBeVisible()
+  await run.app.close()
+})

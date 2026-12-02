@@ -488,7 +488,10 @@
       "intro": "Engclaw là phần mềm tự do theo giấy phép GPL-3.0-or-later, xây dựng trên các gói mã nguồn mở bên dưới.",
       "source": "Mã nguồn và toàn văn giấy phép",
       "list": "Gói của bên thứ ba"
-    }
+    },
+    "setup": "Thiết lập ban đầu",
+    "setupHint": "Chọn lại ngôn ngữ và mô hình giọng nói.",
+    "setupRun": "Chạy lại thiết lập"
   },
   "ds": {
     "scoreRing": "Điểm {{score}} trên 100",

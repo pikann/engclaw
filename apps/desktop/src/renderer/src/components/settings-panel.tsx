@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
   Bot,
@@ -100,6 +100,14 @@ export function SettingsPanel() {
   const tab = SECTIONS.find((s) => s.id === requested)?.id ?? SECTIONS[0].id
   const setTab = (next: string) => setParams({ tab: next }, { replace: true })
   const theme = useThemePreference()
+  const navigate = useNavigate()
+
+  const runSetup = async (): Promise<void> => {
+    await window.engclaw.app.updateSettings({
+      onboarding: { flow: 'new', done: false, step: null },
+    })
+    await navigate('/setup')
+  }
 
   useEffect(() => {
     void window.engclaw.app.getSettings().then(setSettings)
@@ -164,6 +172,16 @@ export function SettingsPanel() {
                 labelId={guideLanguageId}
               >
                 <PronunciationGuideLanguageSelect id={guideLanguageId} />
+              </SettingRow>
+              <SettingRow label={t('settings.setup')} hint={t('settings.setupHint')}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  data-testid="setting-run-setup"
+                  onClick={() => void runSetup()}
+                >
+                  {t('settings.setupRun')}
+                </Button>
               </SettingRow>
               <SettingRow label={t('settings.theme')} hint={t('settings.themeHint')}>
                 <ToggleGroup

@@ -488,7 +488,10 @@
       "intro": "Engclaw is free software licensed under GPL-3.0-or-later. It is built on the open-source packages below.",
       "source": "Source code and full license text",
       "list": "Third-party packages"
-    }
+    },
+    "setup": "Setup",
+    "setupHint": "Choose languages and speech models again.",
+    "setupRun": "Run setup again"
   },
   "ds": {
     "scoreRing": "Score {{score}} out of 100",

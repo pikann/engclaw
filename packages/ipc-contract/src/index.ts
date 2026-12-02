@@ -1069,7 +1069,21 @@ export type StarPromptState = z.infer<typeof StarPromptState>
 export const PronunciationGuideLanguage = z.enum(['auto', 'en', 'vi'])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
+export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary'])
+export type OnboardingStepId = z.infer<typeof OnboardingStepId>
+
+/** First-run setup. A new profile sees every step; an upgraded one only what needs action. */
+export const OnboardingState = z.strictObject({
+  flow: z.enum(['new', 'upgrade']),
+  done: z.boolean(),
+  /** Where to resume; null means the first step. */
+  step: OnboardingStepId.nullable(),
+})
+export type OnboardingState = z.infer<typeof OnboardingState>
+
 export const AppSettings = z.object({
+  /** Null until the main process has looked at the profile (and after "delete all data"). */
+  onboarding: OnboardingState.nullable().default(null),
   /** Target language for learning, separate from the interface locale. */
   learningLanguage: LearningLanguage.default('en'),
   pronunciationGuideLanguage: PronunciationGuideLanguage.default('auto'),

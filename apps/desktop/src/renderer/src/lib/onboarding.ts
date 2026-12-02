@@ -1,0 +1,47 @@
+import type { ModelStatus, OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
+
+/** The steps the app has a screen for, in order. ENGC-205 adds `dictionary`. */
+export const ONBOARDING_STEPS: readonly OnboardingStepId[] = ['languages', 'models']
+
+/**
+ * What to show: everything for a new profile. Someone upgrading sees only the steps with
+ * something to do, and never the language step.
+ */
+export function plannedSteps(
+  flow: OnboardingState['flow'],
+  needAction: readonly OnboardingStepId[],
+): OnboardingStepId[] {
+  return ONBOARDING_STEPS.filter(
+    (step) => flow === 'new' || (step !== 'languages' && needAction.includes(step)),
+  )
+}
+
+/** The saved step if it is still shown, otherwise the first one; null when there is nothing. */
+export function resumeStep(
+  steps: readonly OnboardingStepId[],
+  saved: OnboardingStepId | null,
+): OnboardingStepId | null {
+  return (saved && steps.includes(saved) ? saved : steps[0]) ?? null
+}
+
+/** The step after `current`, or null when `current` is the last. */
+export const nextStep = (
+  steps: readonly OnboardingStepId[],
+  current: OnboardingStepId,
+): OnboardingStepId | null => steps[steps.indexOf(current) + 1] ?? null
+
+export const previousStep = (
+  steps: readonly OnboardingStepId[],
+  current: OnboardingStepId,
+): OnboardingStepId | null => steps[steps.indexOf(current) - 1] ?? null
+
+/** The models the learning language uses (the same split as `useModels`). */
+export const modelsFor = <M extends Pick<ModelStatus, 'id'>>(
+  language: string,
+  models: readonly M[],
+): M[] => models.filter((m) => (language === 'zh') === (m.id === 'asr-zh'))
+
+/** An installed model has a newer version. ENGC-203 adds retired models. */
+export const modelsNeedAction = (
+  models: readonly Pick<ModelStatus, 'updateAvailable'>[],
+): boolean => models.some((m) => m.updateAvailable)
