@@ -65,9 +65,17 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
   const seen = useRef(finished)
   const ready = useRef(onReady)
   ready.current = onReady
+  /** Said once per opening, whichever download finishes the models: ours or Settings'. */
+  const notified = useRef(false)
+  const announce = useCallback((list: ModelStatus[]) => {
+    if (notified.current || !list.every((m) => m.state === 'ready')) return
+    notified.current = true
+    ready.current()
+  }, [])
   useEffect(() => {
     if (!open) return
     setOwner(false)
+    notified.current = false
     // A stopped or failed run is forgotten; a running one is shown.
     reset()
     void refresh()
@@ -77,10 +85,23 @@ export function ModelDownloadDialog({ open, onOpenChange, onReady }: Props) {
     const before = seen.current
     seen.current = finished
     if (!open || finished === before) return
-    void refresh().then((list) => {
-      if (list.every((m) => m.state === 'ready')) ready.current()
+    void refresh().then(announce)
+  }, [finished, open, refresh, announce])
+
+  // A download started or finished from Settings while this is open changes the list too.
+  useEffect(() => {
+    if (!open) return
+    return window.engclaw.models.onProgress((e) => {
+      if (e.phase === 'ready' || e.phase === 'cancelled' || e.phase === 'error')
+        void refresh().then(announce)
+      else
+        setModels((list) =>
+          list.some((m) => m.id === e.id && m.state !== 'downloading')
+            ? list.map((m) => (m.id === e.id ? { ...m, state: 'downloading' } : m))
+            : list,
+        )
     })
-  }, [finished, open, refresh])
+  }, [open, refresh, announce])
 
   // A run that stopped or failed changed what is on disk.
   useEffect(() => {

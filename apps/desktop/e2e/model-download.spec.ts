@@ -1,4 +1,5 @@
 import { expect, test, type ElectronApplication } from '@playwright/test'
+import type { EngclawApi } from '@engclaw/ipc-contract'
 import { electron } from './electron'
 import { createHash } from 'node:crypto'
 import {
@@ -410,6 +411,28 @@ test('in Settings, an update that still has no room after the old files went say
     await expect(offer).toHaveCount(0)
     expect(existsSync(retired)).toBe(false)
   } finally {
+    await app.close()
+  }
+})
+
+test('the download prompt follows a download that Settings finishes while it is open', async () => {
+  const { userData, catalogFile } = setup()
+  slow = true
+  const app = await launch(userData, catalogFile)
+  const page = await app.firstWindow()
+  try {
+    await page.getByTestId('launcher-download').click()
+    await expect(page.getByTestId('model-download-start')).toBeEnabled()
+    // What Settings does: download the models without going through the prompt.
+    await page.evaluate(() => {
+      const api = (window as unknown as { engclaw: EngclawApi }).engclaw
+      return Promise.all(['phone', 'stt-en', 'tts-ref'].map((id) => api.models.download({ id })))
+    })
+    // Everything is installed, so the prompt has nothing left to ask and closes itself.
+    await expect(page.getByTestId('model-download-dialog')).toHaveCount(0, { timeout: 30_000 })
+    await expect(page.getByTestId('launcher-notice-missing')).toHaveCount(0)
+  } finally {
+    slow = false
     await app.close()
   }
 })
