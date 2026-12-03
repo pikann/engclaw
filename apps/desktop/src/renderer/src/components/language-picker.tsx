@@ -174,7 +174,7 @@ export function LanguagePickerButton({
   id,
   size = 'sm',
   disabled,
-  ariaDescribedBy,
+  labelledBy,
   leading,
 }: {
   value: string
@@ -188,21 +188,24 @@ export function LanguagePickerButton({
   id?: string
   size?: 'sm' | 'default'
   disabled?: boolean
-  ariaDescribedBy?: string
+  /** Id of a visible label elsewhere; the button is then named by it and its current value. */
+  labelledBy?: string
   leading?: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
+  const ownId = useId()
+  const buttonId = id ?? ownId
   return (
     <>
       <Button
-        id={id}
+        id={buttonId}
         type="button"
         variant="outline"
         size={size}
         disabled={disabled}
         data-testid={testId}
         aria-haspopup="dialog"
-        aria-describedby={ariaDescribedBy}
+        aria-labelledby={labelledBy ? `${labelledBy} ${buttonId}` : undefined}
         onClick={() => setOpen(true)}
       >
         {leading} {label}

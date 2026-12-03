@@ -41,7 +41,7 @@ export function PronunciationGuideLanguageSelect({ id }: { id: string }) {
   return (
     <div>
       <LanguagePickerButton
-        ariaDescribedBy={id}
+        labelledBy={id}
         testId="pronunciation-guide-language"
         value={preference}
         label={preference === 'auto' ? auto : localeName(preference)}

@@ -1,3 +1,5 @@
+import i18next from 'i18next'
+
 /** Formats a number for the interface language, e.g. `1,26` in Vietnamese and `1.26` in English. */
 export function formatNumber(
   n: number,
@@ -18,7 +20,7 @@ export function isolateLtr(text: string): string {
 }
 
 /** Human-readable byte size in the interface language, e.g. `1.26 GB`. */
-export function formatBytes(n: number, locale?: string): string {
+export function formatBytes(n: number, locale: string | undefined = i18next.language): string {
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
   let i = 0
   let v = n

@@ -41,7 +41,8 @@ function Transcript({ messages }: { messages: ConverseMessage[] }) {
         .map((m) => (
           <div key={m.id} className="space-y-1">
             <MessageBubble role={m.role === 'user' ? 'user' : 'agent'} streaming={m.streaming}>
-              {m.text}
+              {/* Usually the learning language: isolated so a right-to-left screen cannot reorder it. */}
+              <bdi>{m.text}</bdi>
             </MessageBubble>
             {m.cards && <AgentCardList cards={m.cards} />}
             {m.interrupted && (

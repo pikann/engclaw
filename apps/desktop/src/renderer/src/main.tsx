@@ -21,6 +21,7 @@ import { SetupPage } from '@/routes/setup'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/toaster'
 import { StarPrompt } from '@/components/star-prompt'
+import { MenuLanguagePicker } from '@/components/language-switcher'
 import { initI18n } from '@/lib/i18n'
 import { setThemePreference, useTheme, useThemePreference } from '@/lib/theme'
 import './index.css'
@@ -144,6 +145,7 @@ void initI18n().then(() =>
           </ErrorBoundary>
           <Toaster />
           <StarPrompt />
+          <MenuLanguagePicker />
         </ThemeRoot>
       </DirectionRoot>
     </StrictMode>,

@@ -113,6 +113,8 @@ test('hiding captions removes the transcript, showing restores it, and the choic
   await page.keyboard.press('Alt+KeyC')
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByTestId('converse-transcript')).toContainText(REPLY)
+  // Message text is isolated, so a right-to-left screen cannot reorder it.
+  await expect(page.getByTestId('converse-transcript').locator('bdi').last()).toContainText(REPLY)
   await expect(page.locator('[data-role]')).toHaveCount(2)
 
   await page.keyboard.press('Alt+KeyC')

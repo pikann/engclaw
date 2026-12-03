@@ -106,7 +106,10 @@ export function HistoryPanel() {
             >
               <span className="w-16 text-lg font-semibold tabular-nums">{Math.round(a.score)}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm">{a.text}</p>
+                {/* Learning-language text takes its own direction inside a right-to-left screen. */}
+                <p dir="auto" className="truncate text-sm">
+                  {a.text}
+                </p>
                 <p className="text-muted-foreground text-xs">
                   {formatDateTime(a.createdAt, i18n.language)} · {t(`history.mode_${a.mode}`)} ·{' '}
                   {a.errors.length > 0
