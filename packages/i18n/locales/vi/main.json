@@ -32,7 +32,9 @@
     "importHistory": "Nhập lịch sử luyện tập",
     "exportLearning": "Xuất thẻ ghi nhớ và tiến độ",
     "exportTranscript": "Lưu bản ghi lời thoại",
-    "importLearning": "Nhập thẻ ghi nhớ và tiến độ"
+    "importLearning": "Nhập thẻ ghi nhớ và tiến độ",
+    "importDictionary": "Nhập từ điển",
+    "dictionaryFiles": "Tệp từ điển"
   },
   "permission": {
     "microphone": "Engclaw ghi âm giọng nói của bạn để kiểm tra phát âm."

@@ -32,6 +32,8 @@
     "importHistory": "Oefengeschiedenis importeren",
     "exportLearning": "Kaarten en voortgang exporteren",
     "exportTranscript": "Transcript opslaan",
-    "importLearning": "Kaarten en voortgang importeren"
+    "importLearning": "Kaarten en voortgang importeren",
+    "importDictionary": "Woordenboek importeren",
+    "dictionaryFiles": "Woordenboekbestanden"
   }
 }

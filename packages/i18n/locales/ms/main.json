@@ -32,6 +32,8 @@
     "importHistory": "Import sejarah latihan",
     "exportLearning": "Eksport kad dan kemajuan",
     "exportTranscript": "Simpan transkrip",
-    "importLearning": "Import kad dan kemajuan"
+    "importLearning": "Import kad dan kemajuan",
+    "importDictionary": "Import kamus",
+    "dictionaryFiles": "Fail kamus"
   }
 }

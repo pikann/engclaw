@@ -32,6 +32,8 @@
     "importHistory": "অনুশীলনের ইতিহাস আমদানি করুন",
     "exportLearning": "কার্ড ও অগ্রগতি রপ্তানি করুন",
     "exportTranscript": "প্রতিলিপি সংরক্ষণ করুন",
-    "importLearning": "কার্ড ও অগ্রগতি আমদানি করুন"
+    "importLearning": "কার্ড ও অগ্রগতি আমদানি করুন",
+    "importDictionary": "অভিধান আমদানি করুন",
+    "dictionaryFiles": "অভিধান ফাইল"
   }
 }

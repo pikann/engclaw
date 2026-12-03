@@ -32,6 +32,8 @@
     "importHistory": "Importa l'historial de pràctica",
     "exportLearning": "Exporta les targetes i el progrés",
     "exportTranscript": "Desa la transcripció",
-    "importLearning": "Importa les targetes i el progrés"
+    "importLearning": "Importa les targetes i el progrés",
+    "importDictionary": "Importa un diccionari",
+    "dictionaryFiles": "Fitxers de diccionari"
   }
 }

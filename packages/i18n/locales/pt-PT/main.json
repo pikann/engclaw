@@ -32,6 +32,8 @@
     "importHistory": "Importar histórico de prática",
     "exportLearning": "Exportar cartões e progresso",
     "exportTranscript": "Guardar transcrição",
-    "importLearning": "Importar cartões e progresso"
+    "importLearning": "Importar cartões e progresso",
+    "importDictionary": "Importar um dicionário",
+    "dictionaryFiles": "Ficheiros de dicionário"
   }
 }

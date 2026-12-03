@@ -285,7 +285,7 @@
       "leavesTitle": "O que pode sair do seu dispositivo",
       "leavesHint": "Somente estas conexões são feitas, e apenas pelo motivo indicado.",
       "hf": "Hugging Face",
-      "hfBody": "Baixa os modelos de fala quando você escolhe instalá-los. Nenhum dado pessoal é enviado.",
+      "hfBody": "Baixa modelos de fala e dicionários quando você decide instalá-los. Nenhum dado pessoal é enviado.",
       "youtube": "YouTube",
       "youtubeBody": "Carrega o vídeo que você abre para shadowing e suas legendas. O YouTube pode aplicar seu próprio rastreamento dentro do player.",
       "github": "GitHub",
@@ -1148,5 +1148,37 @@
       "correct": "Palavra {{index}}: correta",
       "wrong": "Palavra {{index}}: errada"
     }
+  },
+  "dictionaries": {
+    "hint": "Os dicionários em que você consulta palavras. O padrão responde primeiro; na consulta você pode trocar para os outros.",
+    "empty": "Por enquanto há só o dicionário integrado. Baixe um pronto abaixo ou importe o seu acima.",
+    "entries_one": "{{formatted}} verbete",
+    "entries_many": "{{formatted}} verbetes",
+    "entries_other": "{{formatted}} verbetes",
+    "moveUp": "Mover {{name}} para cima",
+    "moveDown": "Mover {{name}} para baixo",
+    "deleteImported": "O dicionário é removido do Engclaw. Seus arquivos originais não são alterados; você pode importá-los de novo.",
+    "deletePack": "O dicionário é removido deste computador. Você pode baixá-lo de novo.",
+    "listFailed": "Não foi possível listar os dicionários.",
+    "import": {
+      "reading": "Lendo os arquivos…",
+      "done": "{{name}} foi importado e agora é o padrão."
+    },
+    "confirm": {
+      "title": "Importar este dicionário?",
+      "name": "Nome",
+      "from": "Idioma das palavras",
+      "to": "Idioma das definições"
+    },
+    "importError": {
+      "unsupported": "Este dicionário não é compatível. Escolha um único dicionário StarDict, MDict ou Kindle com todos os arquivos.",
+      "protected": "Este arquivo está criptografado ou protegido por DRM e não pode ser importado.",
+      "not-dictionary": "Este arquivo não é um dicionário.",
+      "invalid": "O arquivo está danificado ou incompleto.",
+      "too-large": "Este dicionário é grande demais para importar.",
+      "failed": "A importação falhou. Verifique se há espaço livre suficiente em disco e tente de novo."
+    },
+    "fallback": "“{{missing}}” não tem verbete para esta palavra. Mostrando {{from}}.",
+    "noSpace": "Não há espaço livre em disco suficiente para este dicionário."
   }
 }

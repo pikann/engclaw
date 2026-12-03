@@ -281,7 +281,7 @@
       "leavesTitle": "Mikä voi poistua laitteeltasi",
       "leavesHint": "Vain nämä yhteydet muodostetaan, ja vain mainitusta syystä.",
       "hf": "Hugging Face",
-      "hfBody": "Lataa puhemalleja, kun päätät asentaa ne. Henkilötietoja ei lähetetä.",
+      "hfBody": "Lataa puhemalleja ja sanakirjoja, kun päätät asentaa niitä. Henkilötietoja ei lähetetä.",
       "youtube": "YouTube",
       "youtubeBody": "Hakee shadowingia varten avaamasi videon ja sen tekstitykset. YouTube voi käyttää omaa seurantaansa soittimessaan.",
       "github": "GitHub",
@@ -1136,5 +1136,36 @@
       "correct": "Sana {{index}}: oikein",
       "wrong": "Sana {{index}}: väärin"
     }
+  },
+  "dictionaries": {
+    "hint": "Sanakirjat, joista haet sanoja. Oletussanakirja vastaa ensin; haun aikana voit vaihtaa muihin.",
+    "empty": "Toistaiseksi on vain sisäänrakennettu sanakirja. Lataa alta valmis sanakirja tai tuo ylhäältä omasi.",
+    "entries_one": "{{formatted}} hakusana",
+    "entries_other": "{{formatted}} hakusanaa",
+    "moveUp": "Siirrä {{name}} ylös",
+    "moveDown": "Siirrä {{name}} alas",
+    "deleteImported": "Sanakirja poistetaan Engclawista. Alkuperäisiin tiedostoihisi ei kosketa, ja voit tuoda ne uudelleen.",
+    "deletePack": "Sanakirja poistetaan tältä tietokoneelta. Voit ladata sen uudelleen.",
+    "listFailed": "Sanakirjoja ei voitu luetteloida.",
+    "import": {
+      "reading": "Luetaan tiedostoja…",
+      "done": "{{name}} tuotiin ja on nyt oletus."
+    },
+    "confirm": {
+      "title": "Tuodaanko tämä sanakirja?",
+      "name": "Nimi",
+      "from": "Sanojen kieli",
+      "to": "Selitysten kieli"
+    },
+    "importError": {
+      "unsupported": "Tätä sanakirjaa ei tueta. Valitse yksi StarDict-, MDict- tai Kindle-sanakirja kaikkine tiedostoineen.",
+      "protected": "Tiedosto on salattu tai DRM-suojattu, joten sitä ei voi tuoda.",
+      "not-dictionary": "Tämä tiedosto ei ole sanakirja.",
+      "invalid": "Tiedosto on vioittunut tai puutteellinen.",
+      "too-large": "Sanakirja on liian suuri tuotavaksi.",
+      "failed": "Tuonti epäonnistui. Varmista, että levyllä on tarpeeksi vapaata tilaa, ja yritä uudelleen."
+    },
+    "fallback": "Sanakirjassa ”{{missing}}” ei ole tätä sanaa. Näytetään {{from}}.",
+    "noSpace": "Levyllä ei ole tarpeeksi vapaata tilaa tälle sanakirjalle."
   }
 }

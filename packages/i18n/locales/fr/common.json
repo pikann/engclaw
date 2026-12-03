@@ -285,7 +285,7 @@
       "leavesTitle": "Ce qui peut quitter votre appareil",
       "leavesHint": "Seules ces connexions sont établies, et uniquement pour la raison indiquée.",
       "hf": "Hugging Face",
-      "hfBody": "Télécharge les modèles vocaux lorsque vous choisissez de les installer. Aucune donnée personnelle n’est envoyée.",
+      "hfBody": "Télécharge les modèles vocaux et les dictionnaires quand vous choisissez de les installer. Aucune donnée personnelle n’est envoyée.",
       "youtube": "YouTube",
       "youtubeBody": "Charge la vidéo que vous ouvrez pour le shadowing, ainsi que ses sous-titres. YouTube peut appliquer son propre suivi dans son lecteur.",
       "github": "GitHub",
@@ -1148,5 +1148,37 @@
       "correct": "Mot {{index}} : correct",
       "wrong": "Mot {{index}} : manqué"
     }
+  },
+  "dictionaries": {
+    "hint": "Les dictionnaires dans lesquels vous cherchez des mots. Celui par défaut répond en premier ; vous pouvez passer aux autres lors de la recherche.",
+    "empty": "Seul le dictionnaire intégré est là pour l’instant. Téléchargez-en un tout prêt ci-dessous ou importez le vôtre ci-dessus.",
+    "entries_one": "{{formatted}} entrée",
+    "entries_many": "{{formatted}} entrées",
+    "entries_other": "{{formatted}} entrées",
+    "moveUp": "Monter {{name}}",
+    "moveDown": "Descendre {{name}}",
+    "deleteImported": "Le dictionnaire est retiré d’Engclaw. Vos fichiers d’origine ne sont pas modifiés ; vous pouvez les réimporter.",
+    "deletePack": "Le dictionnaire est supprimé de cet ordinateur. Vous pouvez le télécharger à nouveau.",
+    "listFailed": "Impossible d’afficher la liste des dictionnaires.",
+    "import": {
+      "reading": "Lecture des fichiers…",
+      "done": "{{name}} est importé et devient le dictionnaire par défaut."
+    },
+    "confirm": {
+      "title": "Importer ce dictionnaire ?",
+      "name": "Nom",
+      "from": "Langue des mots",
+      "to": "Langue des définitions"
+    },
+    "importError": {
+      "unsupported": "Ce dictionnaire n’est pas pris en charge. Choisissez un seul dictionnaire StarDict, MDict ou Kindle avec tous ses fichiers.",
+      "protected": "Ce fichier est chiffré ou protégé par DRM et ne peut pas être importé.",
+      "not-dictionary": "Ce fichier n’est pas un dictionnaire.",
+      "invalid": "Le fichier est endommagé ou incomplet.",
+      "too-large": "Ce dictionnaire est trop volumineux pour être importé.",
+      "failed": "L’importation a échoué. Vérifiez qu’il reste assez d’espace disque et réessayez."
+    },
+    "fallback": "« {{missing}} » n’a pas d’entrée pour ce mot. {{from}} est affiché.",
+    "noSpace": "Espace disque insuffisant pour ce dictionnaire."
   }
 }

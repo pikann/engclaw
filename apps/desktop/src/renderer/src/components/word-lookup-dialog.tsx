@@ -2,7 +2,8 @@ import { useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { primaryRootId, WordPage } from '@/components/dictionary/word-page'
+import { primaryRootId } from '@/components/dictionary/word-page'
+import { WordView } from '@/components/dictionary/word-view'
 import { Button } from '@/components/ui/button'
 import { DictionaryDialog } from '@/components/ui/dictionary'
 import { useAskAgent } from '@/lib/use-ask-agent'
@@ -67,9 +68,14 @@ export function WordLookupProvider({ children }: { children: ReactNode }) {
     close,
   )
 
+  // The word as asked for, so that an installed dictionary's own inflections are found.
+  const text = override?.word ?? (searching ? null : word)
+  const outside = !override && !searching && word !== null && id === null
+  const askOutside = useAskAgent(outside ? word : null, context, close)
+
   const openInDictionary = () => {
-    if (id === null) return
-    const q = new URLSearchParams({ word: String(id) })
+    if (word === null) return
+    const q = new URLSearchParams(id === null ? { q: word } : { word: String(id) })
     if (root !== null) q.set('root', String(root))
     setWord(null)
     navigate(`/dictionary?${q}`)
@@ -83,7 +89,8 @@ export function WordLookupProvider({ children }: { children: ReactNode }) {
         onOpenChange={(open) => !open && setWord(null)}
         word={title || ''}
         footer={
-          id !== null && (
+          !searching &&
+          word !== null && (
             <Button
               variant="outline"
               size="sm"
@@ -96,11 +103,14 @@ export function WordLookupProvider({ children }: { children: ReactNode }) {
           )
         }
       >
-        <WordPage
+        <WordView
+          text={text}
+          outsideBuiltin={outside}
+          onFollow={(target) => lookup(target)}
           state={state}
           activeRootId={root}
           onOpenWord={setOverride}
-          ask={ask}
+          ask={outside ? askOutside : ask}
           onOpenRoot={(rootId) => {
             setWord(null)
             navigate(

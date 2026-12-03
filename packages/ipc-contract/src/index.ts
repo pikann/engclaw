@@ -115,6 +115,11 @@ const youtubeResult = <T extends z.ZodTypeAny>(value: T) =>
 
 export const LearningLanguage = z.enum(['en', 'zh'])
 export type LearningLanguage = z.infer<typeof LearningLanguage>
+/** A BCP 47 language tag such as `vi`, `pt-BR` or `zh-Hant`; the app checks it against its locale registry. */
+export const LocaleTag = z
+  .string()
+  .max(35)
+  .regex(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/)
 export const SpeakRequest = z
   .object({
     text: z.string().min(1).max(3000),
@@ -526,6 +531,8 @@ export const DictionarySearchRequest = z
     language: LearningLanguage.optional(),
     query: z.string().max(100),
     limit: z.number().int().min(1).max(50).optional(),
+    /** Also look through the installed dictionaries in use. */
+    installed: z.boolean().optional(),
   })
   .strict()
 export const GameChapterRequest = z.object({ order: z.number().int().min(1) }).strict()
@@ -871,6 +878,8 @@ export const DictionaryRootsRequest = z
   .object({ origin: z.string().max(40).optional(), query: z.string().max(100).optional() })
   .strict()
 export const DictionarySearchResult = z.object({
+  /** For a word only an installed dictionary has (`id` is then -1): that dictionary's name. */
+  from: z.string().optional(),
   /** Exact traditional alias for Mandarin lookup; English results omit it. */
   traditional: z.string().optional(),
   id: z.number().int(),
@@ -938,6 +947,185 @@ export type DictionarySearchResult = z.infer<typeof DictionarySearchResult>
 export type DictionaryWord = z.infer<typeof DictionaryWord>
 export type DictionaryRoot = z.infer<typeof DictionaryRoot>
 export type DictionaryRootList = z.infer<typeof DictionaryRootList>
+
+/** Built-in ids, or the file name of an installed pack or imported dictionary. */
+export const DictionaryId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/)
+export const InstalledDictionary = z.object({
+  id: DictionaryId,
+  name: z.string(),
+  origin: z.enum(['builtin', 'pack', 'imported']),
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  source: z.string(),
+  license: z.string(),
+  attribution: z.string(),
+  url: z.string(),
+  version: z.string(),
+  bytes: z.number().int().min(0),
+  entries: z.number().int().min(0),
+  enabled: z.boolean(),
+  isDefault: z.boolean(),
+})
+export type InstalledDictionary = z.infer<typeof InstalledDictionary>
+export const DictionaryListRequest = z.object({ language: LearningLanguage.optional() }).strict()
+export const DictionaryConfigureRequest = z.discriminatedUnion('action', [
+  z
+    .object({
+      language: LearningLanguage,
+      action: z.enum(['enable', 'disable', 'default']),
+      id: DictionaryId,
+    })
+    .strict(),
+  z
+    .object({
+      language: LearningLanguage,
+      action: z.literal('order'),
+      ids: z.array(DictionaryId).max(200),
+    })
+    .strict(),
+])
+export type DictionaryConfigureRequest = z.infer<typeof DictionaryConfigureRequest>
+export const DictionaryRemoveRequest = z
+  .object({ language: LearningLanguage, id: DictionaryId })
+  .strict()
+export const DictionaryLookupRequest = z
+  .object({ language: LearningLanguage.optional(), word: z.string().min(1).max(100) })
+  .strict()
+export const DictionaryEntry = z.object({
+  word: z.string(),
+  /** How the query reached this entry; `base` is a guessed dictionary form of an inflection. */
+  match: z.enum(['headword', 'form', 'reading', 'base']),
+  readings: z.array(z.string()),
+  content: z.discriminatedUnion('format', [
+    z.object({
+      format: z.literal('senses'),
+      senses: z.array(
+        z.object({ pos: z.string(), definition: z.string(), example: z.string().nullable() }),
+      ),
+    }),
+    z.object({ format: z.literal('text'), body: z.string() }),
+    z.object({ format: z.literal('html'), body: z.string() }),
+  ]),
+  /** Set for a built-in entry: the id `dictionary.word` opens with roots and etymology. */
+  wordId: z.number().int().optional(),
+})
+export type DictionaryEntry = z.infer<typeof DictionaryEntry>
+export const DictionaryLookupResult = z.object({
+  defaultDictionary: z.object({ id: DictionaryId, name: z.string() }),
+  /** Dictionaries in use that answered, in the user's order with the default first. */
+  results: z.array(
+    z.object({
+      dictionaryId: DictionaryId,
+      name: z.string(),
+      targetLanguage: LocaleTag,
+      isDefault: z.boolean(),
+      entries: z.array(DictionaryEntry),
+    }),
+  ),
+})
+export type DictionaryLookupResult = z.infer<typeof DictionaryLookupResult>
+
+export const DictionaryResourceRequest = z
+  .object({ id: DictionaryId, name: z.string().min(1).max(500) })
+  .strict()
+export const DictionaryResource = z.object({
+  mime: z.string(),
+  data: z.custom<Uint8Array>((v) => v instanceof Uint8Array),
+})
+export type DictionaryResource = z.infer<typeof DictionaryResource>
+
+/** A ready-made dictionary the app can download. */
+export const DictionaryPack = z.object({
+  id: DictionaryId,
+  name: z.string(),
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  license: z.string(),
+  sizeBytes: z.number().int().min(0),
+  entries: z.number().int().min(0),
+  installed: z.boolean(),
+  /** Installed, and this version of the app lists a newer one. */
+  updateAvailable: z.boolean(),
+  downloading: z.boolean(),
+})
+export type DictionaryPack = z.infer<typeof DictionaryPack>
+export const DictionaryPackRequest = z.object({ id: DictionaryId }).strict()
+export const DictionaryPackDownloadRequest = z
+  .object({
+    id: DictionaryId,
+    /** Make the pack the default once it has arrived. */
+    makeDefault: z.boolean().optional(),
+    /** Dictionaries to switch off once the pack is there to take their place. */
+    switchOff: z.array(DictionaryId).max(200).optional(),
+  })
+  .strict()
+export type DictionaryPackDownloadRequest = z.infer<typeof DictionaryPackDownloadRequest>
+
+export const DictionaryImportFormat = z.enum(['stardict', 'mdict', 'mobi'])
+export type DictionaryImportFormat = z.infer<typeof DictionaryImportFormat>
+export const DictionaryImportError = z.enum([
+  'unsupported',
+  /** Encrypted or DRM-protected: refused, never unlocked. */
+  'protected',
+  'not-dictionary',
+  'invalid',
+  'too-large',
+  'cancelled',
+  'failed',
+])
+export type DictionaryImportError = z.infer<typeof DictionaryImportError>
+export const DictionaryImportPhase = z.enum(['unpacking', 'importing'])
+export type DictionaryImportPhase = z.infer<typeof DictionaryImportPhase>
+/** Chosen by the page, so it can follow and cancel an import from its first moment. */
+const ImportToken = z.string().regex(/^[A-Za-z0-9-]{8,64}$/)
+export const DictionaryImportPickRequest = z.object({ token: ImportToken }).strict()
+/** `paths` are filled in by the preload from dropped files; the page cannot name a path. */
+export const DictionaryImportDropRequest = z
+  .object({ token: ImportToken, paths: z.array(z.string().min(1).max(4096)).min(1).max(40) })
+  .strict()
+export const DictionaryImportStartRequest = z
+  .object({
+    token: ImportToken,
+    name: z.string().trim().min(1).max(120),
+    learningLanguage: LearningLanguage,
+    targetLanguage: LocaleTag,
+  })
+  .strict()
+export type DictionaryImportStartRequest = z.infer<typeof DictionaryImportStartRequest>
+export const DictionaryImportCancelRequest = z.object({ token: ImportToken }).strict()
+export const DictionaryImportPreview = z.object({
+  format: DictionaryImportFormat,
+  name: z.string(),
+  entries: z.number().int().min(0),
+  /** Guessed from the file; the user confirms or changes both. */
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  samples: z.array(z.string()),
+})
+export type DictionaryImportPreview = z.infer<typeof DictionaryImportPreview>
+const ImportFailure = z.object({
+  ok: z.literal(false),
+  code: DictionaryImportError,
+  message: z.string(),
+})
+export const DictionaryImportInspectResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), token: ImportToken, preview: DictionaryImportPreview }),
+  ImportFailure,
+])
+export type DictionaryImportInspectResult = z.infer<typeof DictionaryImportInspectResult>
+export const DictionaryImportResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), dictionary: InstalledDictionary }),
+  ImportFailure,
+])
+export type DictionaryImportResult = z.infer<typeof DictionaryImportResult>
+export const DictionaryImportProgress = z.object({
+  token: ImportToken,
+  phase: DictionaryImportPhase,
+  done: z.number().min(0),
+  /** 0 while the amount of work is not known. */
+  total: z.number().min(0),
+})
+export type DictionaryImportProgress = z.infer<typeof DictionaryImportProgress>
 
 export const DeckGrade = z.enum(['again', 'hard', 'good', 'easy'])
 export type DeckGrade = z.infer<typeof DeckGrade>
@@ -1070,11 +1258,6 @@ export const StarPromptState = z.object({
 })
 export type StarPromptState = z.infer<typeof StarPromptState>
 
-/** A BCP 47 language tag such as `vi`, `pt-BR` or `zh-Hant`; the app checks it against its locale registry. */
-export const LocaleTag = z
-  .string()
-  .max(35)
-  .regex(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/)
 export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
@@ -1199,6 +1382,20 @@ export const IPC = {
   dictionaryRoot: 'dictionary:root',
   dictionaryRoots: 'dictionary:roots',
   dictionaryImage: 'dictionary:image',
+  dictionaryList: 'dictionary:list',
+  dictionaryConfigure: 'dictionary:configure',
+  dictionaryRemove: 'dictionary:remove',
+  dictionaryLookup: 'dictionary:lookup',
+  dictionaryResource: 'dictionary:resource',
+  dictionaryPacks: 'dictionary:packs',
+  dictionaryPackDownload: 'dictionary:packDownload',
+  dictionaryPackCancel: 'dictionary:packCancel',
+  dictionaryPackProgress: 'dictionary:packProgress',
+  dictionaryImportPick: 'dictionary:importPick',
+  dictionaryImportDrop: 'dictionary:importDrop',
+  dictionaryImportStart: 'dictionary:importStart',
+  dictionaryImportCancel: 'dictionary:importCancel',
+  dictionaryImportProgress: 'dictionary:importProgress',
   gameChapter: 'game:chapter',
   gameMap: 'game:map',
   gameWorld: 'game:world',
@@ -1328,6 +1525,45 @@ export const invokeChannels = {
   [IPC.dictionaryRoot]: { request: DictionaryIdRequest, response: DictionaryRoot.nullable() },
   /** Illustration for a word, or null when there is none, images are off, or the network failed. */
   [IPC.dictionaryImage]: { request: DictionaryIdRequest, response: WordImage.nullable() },
+  [IPC.dictionaryList]: {
+    request: DictionaryListRequest.optional(),
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryConfigure]: {
+    request: DictionaryConfigureRequest,
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryRemove]: {
+    request: DictionaryRemoveRequest,
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryLookup]: { request: DictionaryLookupRequest, response: DictionaryLookupResult },
+  [IPC.dictionaryResource]: {
+    request: DictionaryResourceRequest,
+    response: DictionaryResource.nullable(),
+  },
+  [IPC.dictionaryPacks]: {
+    request: DictionaryListRequest.optional(),
+    response: z.array(DictionaryPack),
+  },
+  [IPC.dictionaryPackDownload]: {
+    request: DictionaryPackDownloadRequest,
+    response: ModelOpResult,
+  },
+  [IPC.dictionaryPackCancel]: { request: DictionaryPackRequest, response: z.null() },
+  [IPC.dictionaryImportPick]: {
+    request: DictionaryImportPickRequest,
+    response: DictionaryImportInspectResult,
+  },
+  [IPC.dictionaryImportDrop]: {
+    request: DictionaryImportDropRequest,
+    response: DictionaryImportInspectResult,
+  },
+  [IPC.dictionaryImportStart]: {
+    request: DictionaryImportStartRequest,
+    response: DictionaryImportResult,
+  },
+  [IPC.dictionaryImportCancel]: { request: DictionaryImportCancelRequest, response: z.null() },
   /** A chapter by its 1-based global order (null when out of range), plus the catalog size. */
   [IPC.gameChapter]: { request: GameChapterRequest, response: GameChapter },
   /** World list, catalog size and every passed chapter: the level map's first paint. */
@@ -1400,6 +1636,8 @@ export const invokeChannels = {
 
 /** Main -> renderer push channels and their payload schemas. */
 export const eventChannels = {
+  [IPC.dictionaryPackProgress]: ModelProgress,
+  [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
   [IPC.settingsOpenLanguagePicker]: z.null(),
   [IPC.modelsProgress]: ModelProgress,
@@ -1503,6 +1741,24 @@ export interface EngclawApi {
     root(req: z.infer<typeof DictionaryIdRequest>): Promise<DictionaryRoot | null>
     roots(req?: z.infer<typeof DictionaryRootsRequest>): Promise<DictionaryRootList>
     image(req: z.infer<typeof DictionaryIdRequest>): Promise<WordImage | null>
+    list(req?: z.infer<typeof DictionaryListRequest>): Promise<InstalledDictionary[]>
+    configure(req: DictionaryConfigureRequest): Promise<InstalledDictionary[]>
+    remove(req: z.infer<typeof DictionaryRemoveRequest>): Promise<InstalledDictionary[]>
+    lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
+    /** A picture, sound or style sheet an installed dictionary carries. */
+    resource(req: z.infer<typeof DictionaryResourceRequest>): Promise<DictionaryResource | null>
+    /** The ready-made dictionaries on offer for a learning language. */
+    packs(req?: z.infer<typeof DictionaryListRequest>): Promise<DictionaryPack[]>
+    /** Downloads or updates a pack. Nothing is fetched except through this. */
+    downloadPack(req: DictionaryPackDownloadRequest): Promise<ModelOpResult>
+    cancelPack(req: { id: string }): Promise<null>
+    onPackProgress(cb: (progress: ModelProgress) => void): () => void
+    /** Opens the file dialog, then reads what was chosen. */
+    importPick(req: { token: string }): Promise<DictionaryImportInspectResult>
+    importFiles(req: { token: string }, files: File[]): Promise<DictionaryImportInspectResult>
+    importStart(req: DictionaryImportStartRequest): Promise<DictionaryImportResult>
+    importCancel(req: { token: string }): Promise<null>
+    onImportProgress(cb: (progress: DictionaryImportProgress) => void): () => void
   }
   llm: {
     translateSentence(req: SentenceTranslationRequest): Promise<SentenceTranslationResult>

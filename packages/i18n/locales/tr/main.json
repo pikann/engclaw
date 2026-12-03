@@ -32,7 +32,9 @@
     "importHistory": "Çalışma geçmişini içe aktar",
     "exportLearning": "Kartları ve ilerlemeyi dışa aktar",
     "exportTranscript": "Dökümü kaydet",
-    "importLearning": "Kartları ve ilerlemeyi içe aktar"
+    "importLearning": "Kartları ve ilerlemeyi içe aktar",
+    "importDictionary": "Sözlük içe aktar",
+    "dictionaryFiles": "Sözlük dosyaları"
   },
   "permission": {
     "microphone": "Engclaw, telaffuzunuzu kontrol etmek için sesinizi kaydeder."

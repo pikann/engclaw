@@ -32,6 +32,8 @@
     "importHistory": "Importuoti pratybų istoriją",
     "exportLearning": "Eksportuoti korteles ir pažangą",
     "exportTranscript": "Išsaugoti nuorašą",
-    "importLearning": "Importuoti korteles ir pažangą"
+    "importLearning": "Importuoti korteles ir pažangą",
+    "importDictionary": "Importuoti žodyną",
+    "dictionaryFiles": "Žodynų failai"
   }
 }

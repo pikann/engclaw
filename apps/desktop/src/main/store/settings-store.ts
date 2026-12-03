@@ -1,5 +1,6 @@
 import type Database from 'better-sqlite3'
-import { AppSettings } from '@engclaw/ipc-contract'
+import { EMPTY_REGISTRY, type RegistryState } from '@engclaw/dictionary'
+import { AppSettings, type LearningLanguage } from '@engclaw/ipc-contract'
 
 /** Key/value app preferences in SQLite; unknown or invalid stored values fall back to defaults. */
 export class SettingsStore {
@@ -30,6 +31,33 @@ export class SettingsStore {
       for (const [k, v] of Object.entries(patch)) if (v !== undefined) put.run(k, JSON.stringify(v))
     })()
     return this.get()
+  }
+
+  /** The dictionaries in use for a learning language; kept beside the preferences. */
+  dictionaries(language: LearningLanguage): RegistryState {
+    const row = this.db
+      .prepare('SELECT value FROM settings WHERE key = ?')
+      .get(`dictionaries.${language}`) as { value: string } | undefined
+    try {
+      const value = JSON.parse(row?.value ?? 'null') as Partial<RegistryState> | null
+      const ids = (list: unknown) =>
+        Array.isArray(list) ? list.filter((id): id is string => typeof id === 'string') : []
+      return {
+        order: ids(value?.order),
+        disabled: ids(value?.disabled),
+        defaultId: typeof value?.defaultId === 'string' ? value.defaultId : null,
+      }
+    } catch {
+      return EMPTY_REGISTRY
+    }
+  }
+
+  setDictionaries(language: LearningLanguage, state: RegistryState): void {
+    this.db
+      .prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      )
+      .run(`dictionaries.${language}`, JSON.stringify(state))
   }
 
   clear(): void {

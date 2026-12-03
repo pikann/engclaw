@@ -32,6 +32,8 @@
     "importHistory": "นำเข้าประวัติการฝึก",
     "exportLearning": "ส่งออกการ์ดและความคืบหน้า",
     "exportTranscript": "บันทึกคำถอดเสียง",
-    "importLearning": "นำเข้าการ์ดและความคืบหน้า"
+    "importLearning": "นำเข้าการ์ดและความคืบหน้า",
+    "importDictionary": "นำเข้าพจนานุกรม",
+    "dictionaryFiles": "ไฟล์พจนานุกรม"
   }
 }

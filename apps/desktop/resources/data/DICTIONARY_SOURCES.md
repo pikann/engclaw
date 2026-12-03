@@ -34,3 +34,49 @@ Copyright 2011 by Princeton University and used under the WordNet License.
 Pinyin for arbitrary Mandarin sentences is generated with [pinyin-pro](https://github.com/zh-lx/pinyin-pro), licensed under MIT. It is a reading aid, not phoneme or tone assessment.
 
 Mandarin scoring normalizes traditional and simplified orthography with [opencc-js](https://github.com/nk2028/opencc-js). Its JavaScript implementation is MIT-licensed, and its bundled OpenCC dictionary data is Apache-2.0-licensed. Conversion runs locally; it does not translate regional vocabulary or send learner text to a service.
+
+## Sources of the built-in dictionaries and the downloadable packs
+
+Engclaw's licences screen lists the lines below.
+
+- [Open English WordNet](https://en-word.net/) - CC BY 4.0
+- [CMUdict](https://github.com/cmusphinx/cmudict) - BSD-2-Clause
+- [learnthat.org roots](https://www.learnthat.org/pages/view/roots.html) - Facts only, with attribution
+- [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) - CC BY-SA 4.0
+- [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) - CC BY-SA 3.0
+- [HanDeDict](https://handedict.zydeo.net/) - CC BY-SA 3.0
+- [Wiktextract data from kaikki.org](https://kaikki.org/dictionary/rawdata.html) - CC BY-SA 4.0
+- [en.wiktionary](https://en.wiktionary.org/) - CC BY-SA 4.0
+- [cs.wiktionary](https://cs.wiktionary.org/) - CC BY-SA 4.0
+- [de.wiktionary](https://de.wiktionary.org/) - CC BY-SA 4.0
+- [el.wiktionary](https://el.wiktionary.org/) - CC BY-SA 4.0
+- [es.wiktionary](https://es.wiktionary.org/) - CC BY-SA 4.0
+- [fr.wiktionary](https://fr.wiktionary.org/) - CC BY-SA 4.0
+- [it.wiktionary](https://it.wiktionary.org/) - CC BY-SA 4.0
+- [ja.wiktionary](https://ja.wiktionary.org/) - CC BY-SA 4.0
+- [ko.wiktionary](https://ko.wiktionary.org/) - CC BY-SA 4.0
+- [nl.wiktionary](https://nl.wiktionary.org/) - CC BY-SA 4.0
+- [pl.wiktionary](https://pl.wiktionary.org/) - CC BY-SA 4.0
+- [pt.wiktionary](https://pt.wiktionary.org/) - CC BY-SA 4.0
+- [ru.wiktionary](https://ru.wiktionary.org/) - CC BY-SA 4.0
+- [th.wiktionary](https://th.wiktionary.org/) - CC BY-SA 4.0
+- [tr.wiktionary](https://tr.wiktionary.org/) - CC BY-SA 4.0
+- [vi.wiktionary](https://vi.wiktionary.org/) - CC BY-SA 4.0
+- [zh.wiktionary](https://zh.wiktionary.org/) - CC BY-SA 4.0
+
+## Downloadable packs
+
+The packs are not part of the app. Each is a separate file under its own licence, built by
+`scripts/data/build-dictionary-packs.ts` and downloaded only on request; the licence and attribution
+are stored inside the file and listed on the pack's card.
+
+| Pack                                                      | Source                                                        | Licence      |
+| --------------------------------------------------------- | ------------------------------------------------------------- | ------------ |
+| English → ar bg ca da fi hu nb ro sv uk                   | English Wiktionary translation tables                         | CC BY-SA 4.0 |
+| English → cs de el es fr it ja ko nl pl pt ru th tr vi zh | That language's Wiktionary and the English translation tables | CC BY-SA 4.0 |
+| Mandarin → ja ko zh                                       | That language's Wiktionary                                    | CC BY-SA 4.0 |
+| Mandarin → fr                                             | CFDICT                                                        | CC BY-SA 3.0 |
+| Mandarin → de                                             | HanDeDict                                                     | CC BY-SA 3.0 |
+
+A pack is offered only when it covers at least 70% of the 5,000 most common English words, or 60% of
+the 5,000 most common Mandarin words.

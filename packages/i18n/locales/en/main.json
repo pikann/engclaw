@@ -32,7 +32,9 @@
     "importHistory": "Import practice history",
     "exportLearning": "Export flashcards and progress",
     "exportTranscript": "Save transcript",
-    "importLearning": "Import flashcards and progress"
+    "importLearning": "Import flashcards and progress",
+    "importDictionary": "Import a dictionary",
+    "dictionaryFiles": "Dictionary files"
   },
   "permission": {
     "microphone": "Engclaw records your voice to check your pronunciation."

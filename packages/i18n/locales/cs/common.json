@@ -289,7 +289,7 @@
       "leavesTitle": "Co může zařízení opustit",
       "leavesHint": "Vytvářejí se pouze tato spojení, a to jen z uvedeného důvodu.",
       "hf": "Hugging Face",
-      "hfBody": "Stahuje řečové modely, když se rozhodnete je nainstalovat. Neodesílají se žádné osobní údaje.",
+      "hfBody": "Stahuje hlasové modely a slovníky, když se je rozhodnete nainstalovat. Žádné osobní údaje se neodesílají.",
       "youtube": "YouTube",
       "youtubeBody": "Načítá video, které otevřete pro shadowing, a jeho titulky. YouTube může ve svém přehrávači používat vlastní sledování.",
       "github": "GitHub",
@@ -1160,5 +1160,38 @@
       "correct": "Slovo {{index}}: správně",
       "wrong": "Slovo {{index}}: špatně"
     }
+  },
+  "dictionaries": {
+    "hint": "Slovníky, ve kterých vyhledáváte slova. Výchozí odpovídá jako první; při vyhledávání můžete přepnout na ostatní.",
+    "empty": "Zatím je tu jen vestavěný slovník. Stáhněte si níže hotový, nebo výše importujte vlastní.",
+    "entries_one": "{{formatted}} heslo",
+    "entries_few": "{{formatted}} hesla",
+    "entries_many": "{{formatted}} hesla",
+    "entries_other": "{{formatted}} hesel",
+    "moveUp": "Posunout {{name}} nahoru",
+    "moveDown": "Posunout {{name}} dolů",
+    "deleteImported": "Slovník bude odebrán z Engclaw. Vaše původní soubory zůstanou beze změny a můžete je importovat znovu.",
+    "deletePack": "Slovník bude odebrán z tohoto počítače. Můžete ho stáhnout znovu.",
+    "listFailed": "Slovníky se nepodařilo vypsat.",
+    "import": {
+      "reading": "Čtou se soubory…",
+      "done": "{{name}} byl importován a je nyní výchozí."
+    },
+    "confirm": {
+      "title": "Importovat tento slovník?",
+      "name": "Název",
+      "from": "Jazyk slov",
+      "to": "Jazyk definic"
+    },
+    "importError": {
+      "unsupported": "Tento slovník není podporován. Vyberte jeden slovník StarDict, MDict nebo Kindle se všemi jeho soubory.",
+      "protected": "Soubor je šifrovaný nebo chráněný DRM, proto ho nelze importovat.",
+      "not-dictionary": "Tento soubor není slovník.",
+      "invalid": "Soubor je poškozený nebo neúplný.",
+      "too-large": "Tento slovník je pro import příliš velký.",
+      "failed": "Import se nezdařil. Zkontrolujte, zda je na disku dost volného místa, a zkuste to znovu."
+    },
+    "fallback": "„{{missing}}“ pro toto slovo nemá heslo. Zobrazuje se {{from}}.",
+    "noSpace": "Na disku není pro tento slovník dost volného místa."
   }
 }

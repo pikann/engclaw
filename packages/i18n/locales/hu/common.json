@@ -281,7 +281,7 @@
       "leavesTitle": "Mi hagyhatja el az eszközt",
       "leavesHint": "Csak ezek a kapcsolatok jönnek létre, és csak a megadott okból.",
       "hf": "Hugging Face",
-      "hfBody": "Beszédmodelleket tölt le, amikor Ön telepíteni kívánja őket. Személyes adatot nem küld.",
+      "hfBody": "Beszédmodelleket és szótárakat tölt le, amikor a telepítésüket választja. Személyes adat nem kerül elküldésre.",
       "youtube": "YouTube",
       "youtubeBody": "Lekéri a shadowinghoz megnyitott videót és feliratait. A YouTube saját követést alkalmazhat a lejátszójában.",
       "github": "GitHub",
@@ -1136,5 +1136,36 @@
       "correct": "{{index}}. szó: helyes",
       "wrong": "{{index}}. szó: helytelen"
     }
+  },
+  "dictionaries": {
+    "hint": "A szótárak, amelyekben szavakat keres. Az alapértelmezett válaszol először; kereséskor átválthat a többire.",
+    "empty": "Egyelőre csak a beépített szótár van. Töltsön le lent egy készet, vagy fent importálja a sajátját.",
+    "entries_one": "{{formatted}} szócikk",
+    "entries_other": "{{formatted}} szócikk",
+    "moveUp": "{{name}} feljebb helyezése",
+    "moveDown": "{{name}} lejjebb helyezése",
+    "deleteImported": "A szótár törlődik az Engclawból. Az eredeti fájljaihoz nem nyúlunk; újra importálhatja őket.",
+    "deletePack": "A szótár törlődik erről a számítógépről. Újra letöltheti.",
+    "listFailed": "A szótárakat nem sikerült felsorolni.",
+    "import": {
+      "reading": "Fájlok olvasása…",
+      "done": "{{name}} importálva, és mostantól ez az alapértelmezett."
+    },
+    "confirm": {
+      "title": "Importálja ezt a szótárat?",
+      "name": "Név",
+      "from": "A szavak nyelve",
+      "to": "A meghatározások nyelve"
+    },
+    "importError": {
+      "unsupported": "Ez a szótár nem támogatott. Válasszon egyetlen StarDict-, MDict- vagy Kindle-szótárat az összes fájljával együtt.",
+      "protected": "A fájl titkosított vagy DRM-védett, ezért nem importálható.",
+      "not-dictionary": "Ez a fájl nem szótár.",
+      "invalid": "A fájl sérült vagy hiányos.",
+      "too-large": "Ez a szótár túl nagy az importáláshoz.",
+      "failed": "Az importálás nem sikerült. Ellenőrizze, van-e elég szabad hely a lemezen, és próbálja újra."
+    },
+    "fallback": "A(z) „{{missing}}” nem tartalmazza ezt a szót. Megjelenítve: {{from}}.",
+    "noSpace": "Nincs elég szabad hely a lemezen ehhez a szótárhoz."
   }
 }

@@ -32,6 +32,8 @@
     "importHistory": "Gyakorlási előzmények importálása",
     "exportLearning": "Kártyák és haladás exportálása",
     "exportTranscript": "Átirat mentése",
-    "importLearning": "Kártyák és haladás importálása"
+    "importLearning": "Kártyák és haladás importálása",
+    "importDictionary": "Szótár importálása",
+    "dictionaryFiles": "Szótárfájlok"
   }
 }

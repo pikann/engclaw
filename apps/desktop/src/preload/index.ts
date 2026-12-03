@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
+import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
 import {
   eventChannels,
   IPC,
@@ -122,6 +122,24 @@ const api: EngclawApi = {
     root: (req) => invoke(IPC.dictionaryRoot, req),
     roots: (req) => invoke(IPC.dictionaryRoots, req),
     image: (req) => invoke(IPC.dictionaryImage, req),
+    list: (req) => invoke(IPC.dictionaryList, req),
+    configure: (req) => invoke(IPC.dictionaryConfigure, req),
+    remove: (req) => invoke(IPC.dictionaryRemove, req),
+    lookup: (req) => invoke(IPC.dictionaryLookup, req),
+    resource: (req) => invoke(IPC.dictionaryResource, req),
+    packs: (req) => invoke(IPC.dictionaryPacks, req),
+    downloadPack: (req) => invoke(IPC.dictionaryPackDownload, req),
+    cancelPack: (req) => invoke(IPC.dictionaryPackCancel, req),
+    onPackProgress: (cb) => subscribe(IPC.dictionaryPackProgress, cb),
+    importPick: (req) => invoke(IPC.dictionaryImportPick, req),
+    importFiles: (req, files) =>
+      invoke(IPC.dictionaryImportDrop, {
+        ...req,
+        paths: files.map((file) => webUtils.getPathForFile(file)).filter(Boolean),
+      }),
+    importStart: (req) => invoke(IPC.dictionaryImportStart, req),
+    importCancel: (req) => invoke(IPC.dictionaryImportCancel, req),
+    onImportProgress: (cb) => subscribe(IPC.dictionaryImportProgress, cb),
   },
   deck: {
     add: (req) => invoke(IPC.deckAdd, req),

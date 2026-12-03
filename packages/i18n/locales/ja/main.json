@@ -32,7 +32,9 @@
     "importHistory": "練習履歴を読み込む",
     "exportLearning": "カードと進捗を書き出す",
     "exportTranscript": "トランスクリプトを保存",
-    "importLearning": "カードと進捗を読み込む"
+    "importLearning": "カードと進捗を読み込む",
+    "importDictionary": "辞書を取り込む",
+    "dictionaryFiles": "辞書ファイル"
   },
   "permission": {
     "microphone": "Engclawは発音を確認するためにあなたの声を録音します。"

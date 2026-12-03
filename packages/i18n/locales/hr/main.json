@@ -32,6 +32,8 @@
     "importHistory": "Uvezi povijest vježbanja",
     "exportLearning": "Izvezi kartice i napredak",
     "exportTranscript": "Spremi prijepis",
-    "importLearning": "Uvezi kartice i napredak"
+    "importLearning": "Uvezi kartice i napredak",
+    "importDictionary": "Uvezi rječnik",
+    "dictionaryFiles": "Datoteke rječnika"
   }
 }

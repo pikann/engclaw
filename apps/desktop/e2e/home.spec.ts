@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import axe from 'axe-core'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { electron } from './electron'
@@ -96,6 +98,44 @@ test('an outdated model reads as an update, on Home and in the status bar', asyn
   await expect(page.getByTestId('launcher-download')).toContainText('Update')
   await expect(page.getByTestId('footer-models')).toHaveText('Model updates available')
   await app.close()
+})
+
+test('a download in progress shows on Home', async () => {
+  const body = Buffer.alloc(1_000_000, 1)
+  // Half the file, then silence: the download stays in progress for as long as we look.
+  const server = createServer((_req, res) => {
+    res.writeHead(200, { 'content-length': body.length })
+    res.write(body.subarray(0, body.length / 2))
+  })
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const userData = profile()
+  const catalog = join(userData, 'catalog.json')
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      models: [
+        {
+          id: 'tts-ref',
+          name: 'Reference voice',
+          license: 'Apache-2.0',
+          repo: 'engclaw/stub',
+          revision: 'current',
+          files: [{ path: 'model.bin', size: body.length, sha256: '0'.repeat(64) }],
+        },
+      ],
+    }),
+  )
+  const { app, page } = await launch(userData, {
+    ENGCLAW_E2E_CATALOG: catalog,
+    ENGCLAW_E2E_MODELS_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+  })
+  await page.getByTestId('launcher-download').click()
+  await page.getByTestId('model-download-start').click()
+  await expect(page.getByTestId('launcher-notice-downloading')).toBeAttached()
+  await expect(notices(page)).toHaveCount(1)
+  await app.close()
+  server.closeAllConnections()
+  server.close()
 })
 
 test('a Mandarin learner sees only what works', async () => {

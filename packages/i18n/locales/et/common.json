@@ -281,7 +281,7 @@
       "leavesTitle": "Mis võib seadmest lahkuda",
       "leavesHint": "Luuakse ainult need ühendused ja ainult nimetatud põhjusel.",
       "hf": "Hugging Face",
-      "hfBody": "Laadib alla kõnemudelid, kui otsustate need installida. Isikuandmeid ei saadeta.",
+      "hfBody": "Laadib kõnemudeleid ja sõnastikke alla, kui otsustate need paigaldada. Isikuandmeid ei saadeta.",
       "youtube": "YouTube",
       "youtubeBody": "Toob shadowingu jaoks avatud video ja selle subtiitrid. YouTube võib oma mängijas kasutada oma jälgimist.",
       "github": "GitHub",
@@ -1136,5 +1136,36 @@
       "correct": "Sõna {{index}}: õige",
       "wrong": "Sõna {{index}}: vale"
     }
+  },
+  "dictionaries": {
+    "hint": "Sõnastikud, millest sõnu otsite. Vaikesõnastik vastab esimesena; otsingul saate teistele lülituda.",
+    "empty": "Seni on ainult sisseehitatud sõnastik. Laadige allpool alla valmis sõnastik või importige ülal enda oma.",
+    "entries_one": "{{formatted}} märksõna",
+    "entries_other": "{{formatted}} märksõna",
+    "moveUp": "Liiguta {{name}} üles",
+    "moveDown": "Liiguta {{name}} alla",
+    "deleteImported": "Sõnastik eemaldatakse Engclawist. Teie algfaile ei muudeta; saate need uuesti importida.",
+    "deletePack": "Sõnastik eemaldatakse sellest arvutist. Saate selle uuesti alla laadida.",
+    "listFailed": "Sõnastikke ei õnnestunud loetleda.",
+    "import": {
+      "reading": "Failide lugemine…",
+      "done": "{{name}} on imporditud ja nüüd vaikesõnastik."
+    },
+    "confirm": {
+      "title": "Kas importida see sõnastik?",
+      "name": "Nimi",
+      "from": "Sõnade keel",
+      "to": "Seletuste keel"
+    },
+    "importError": {
+      "unsupported": "Seda sõnastikku ei toetata. Valige üks StarDicti, MDicti või Kindle'i sõnastik koos kõigi failidega.",
+      "protected": "Fail on krüptitud või DRM-iga kaitstud, seega ei saa seda importida.",
+      "not-dictionary": "See fail ei ole sõnastik.",
+      "invalid": "Fail on rikutud või puudulik.",
+      "too-large": "See sõnastik on importimiseks liiga suur.",
+      "failed": "Importimine ebaõnnestus. Kontrollige, et kettal oleks piisavalt vaba ruumi, ja proovige uuesti."
+    },
+    "fallback": "Sõnastikus „{{missing}}“ pole selle sõna kohta märksõna. Näidatakse: {{from}}.",
+    "noSpace": "Kettal pole selle sõnastiku jaoks piisavalt vaba ruumi."
   }
 }

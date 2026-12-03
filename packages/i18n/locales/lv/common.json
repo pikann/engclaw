@@ -285,7 +285,7 @@
       "leavesTitle": "Kas var atstāt jūsu ierīci",
       "leavesHint": "Tiek izveidoti tikai šie savienojumi, un tikai norādītajā nolūkā.",
       "hf": "Hugging Face",
-      "hfBody": "Lejupielādē runas modeļus, kad izvēlaties tos instalēt. Personas dati netiek sūtīti.",
+      "hfBody": "Lejupielādē runas modeļus un vārdnīcas, kad izvēlaties tos instalēt. Personas dati netiek sūtīti.",
       "youtube": "YouTube",
       "youtubeBody": "Ielādē shadowing atvērto videoklipu un tā subtitrus. YouTube savā atskaņotājā var izmantot savu izsekošanu.",
       "github": "GitHub",
@@ -1148,5 +1148,37 @@
       "correct": "{{index}}. vārds: pareizi",
       "wrong": "{{index}}. vārds: nepareizi"
     }
+  },
+  "dictionaries": {
+    "hint": "Vārdnīcas, kurās meklējat vārdus. Noklusējuma vārdnīca atbild pirmā; meklējot varat pārslēgties uz citām.",
+    "empty": "Pagaidām ir tikai iebūvētā vārdnīca. Lejupielādējiet gatavu zemāk vai augšā importējiet savu.",
+    "entries_zero": "{{formatted}} šķirkļu",
+    "entries_one": "{{formatted}} šķirklis",
+    "entries_other": "{{formatted}} šķirkļi",
+    "moveUp": "Pārvietot {{name}} augšup",
+    "moveDown": "Pārvietot {{name}} lejup",
+    "deleteImported": "Vārdnīca tiek noņemta no Engclaw. Jūsu sākotnējie faili netiek aiztikti; tos var importēt vēlreiz.",
+    "deletePack": "Vārdnīca tiek noņemta no šī datora. To var lejupielādēt vēlreiz.",
+    "listFailed": "Neizdevās parādīt vārdnīcu sarakstu.",
+    "import": {
+      "reading": "Lasa failus…",
+      "done": "{{name}} ir importēta un tagad ir noklusējuma."
+    },
+    "confirm": {
+      "title": "Importēt šo vārdnīcu?",
+      "name": "Nosaukums",
+      "from": "Vārdu valoda",
+      "to": "Skaidrojumu valoda"
+    },
+    "importError": {
+      "unsupported": "Šī vārdnīca netiek atbalstīta. Izvēlieties vienu StarDict, MDict vai Kindle vārdnīcu ar visiem tās failiem.",
+      "protected": "Fails ir šifrēts vai aizsargāts ar DRM, tāpēc to nevar importēt.",
+      "not-dictionary": "Šis fails nav vārdnīca.",
+      "invalid": "Fails ir bojāts vai nepilnīgs.",
+      "too-large": "Šī vārdnīca ir pārāk liela importēšanai.",
+      "failed": "Importēšana neizdevās. Pārbaudiet, vai diskā ir pietiekami daudz brīvas vietas, un mēģiniet vēlreiz."
+    },
+    "fallback": "Vārdnīcā “{{missing}}” šī vārda nav. Tiek rādīta {{from}}.",
+    "noSpace": "Diskā nepietiek brīvas vietas šai vārdnīcai."
   }
 }

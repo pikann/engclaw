@@ -32,6 +32,8 @@
     "importHistory": "I-import ang kasaysayan ng pagsasanay",
     "exportLearning": "I-export ang mga card at progreso",
     "exportTranscript": "I-save ang transcript",
-    "importLearning": "I-import ang mga card at progreso"
+    "importLearning": "I-import ang mga card at progreso",
+    "importDictionary": "Mag-import ng diksyunaryo",
+    "dictionaryFiles": "Mga file ng diksyunaryo"
   }
 }

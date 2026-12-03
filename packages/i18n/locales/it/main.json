@@ -32,7 +32,9 @@
     "importHistory": "Importa la cronologia degli esercizi",
     "exportLearning": "Esporta schede e progressi",
     "exportTranscript": "Salva la trascrizione",
-    "importLearning": "Importa schede e progressi"
+    "importLearning": "Importa schede e progressi",
+    "importDictionary": "Importa un dizionario",
+    "dictionaryFiles": "File di dizionario"
   },
   "permission": {
     "microphone": "Engclaw registra la tua voce per controllare la pronuncia."

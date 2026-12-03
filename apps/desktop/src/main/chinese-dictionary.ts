@@ -150,6 +150,33 @@ export class ChineseDictionary {
         match: 'prefix',
       }))
   }
+  size(): number {
+    return this.all().length
+  }
+  private index: { hanzi: Map<string, number[]>; reading: Map<string, number[]> } | undefined
+  /** Entries written exactly as the word, else read exactly as the typed pinyin. */
+  exact(query: string, limit = 8): { entry: DictionaryWord; match: 'headword' | 'reading' }[] {
+    if (!this.index) {
+      this.index = { hanzi: new Map(), reading: new Map() }
+      const add = (map: Map<string, number[]>, key: string, i: number) => {
+        const list = map.get(key)
+        if (!list) map.set(key, [i])
+        else if (list.at(-1) !== i) list.push(i)
+      }
+      this.all().forEach((entry, i) => {
+        add(this.index!.hanzi, entry.simplified, i)
+        add(this.index!.hanzi, entry.traditional, i)
+        add(this.index!.reading, normalize(entry.pinyin), i)
+      })
+    }
+    const q = query.trim().toLowerCase()
+    const written = this.index.hanzi.get(q)
+    const found = written ?? this.index.reading.get(normalize(q)) ?? []
+    return found.slice(0, limit).map((i) => ({
+      entry: this.word(CHINESE_ID_BASE + i)!,
+      match: written ? 'headword' : 'reading',
+    }))
+  }
   word(id: number): DictionaryWord | null {
     const entry = this.all()[id - CHINESE_ID_BASE]
     if (!entry) return null

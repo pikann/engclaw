@@ -32,6 +32,8 @@
     "importHistory": "ייבוא היסטוריית תרגול",
     "exportLearning": "ייצוא כרטיסים והתקדמות",
     "exportTranscript": "שמירת התמליל",
-    "importLearning": "ייבוא כרטיסים והתקדמות"
+    "importLearning": "ייבוא כרטיסים והתקדמות",
+    "importDictionary": "ייבוא מילון",
+    "dictionaryFiles": "קובצי מילון"
   }
 }

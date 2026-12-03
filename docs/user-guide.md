@@ -2,6 +2,24 @@
 
 Engclaw helps you practise English pronunciation. Everything runs on your computer: there is no account, and your audio is never uploaded.
 
+## First-run setup
+
+A new installation opens a short setup in the full window. Every step can be skipped, closing the app resumes at the same step, and **Settings → General** runs it again.
+
+![The dictionary step of first-run setup](media/setup.png)
+
+1. **Languages**: the app's language (preselected from your system) and the language to learn.
+2. **Speech models**: download or update them. A download carries on while you move to the next step.
+3. **Dictionaries**: turn on the dictionaries you want and pick the default. See [Your dictionaries](#your-dictionaries).
+
+Nothing is downloaded unless you press the button that says how much. If you upgrade from an earlier version, you see only the steps that have something to do, such as an updated model or a dictionary in your language.
+
+## Home
+
+![Home with one card per feature](media/home.png)
+
+Home has one card per feature: Practice, Shadowing, Converse, Game, IPA learning and Dictionary (Mandarin learners see the four that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse card says it needs one.
+
 ## First run: download the models
 
 The first time you use a scoring feature, Engclaw asks to download its speech models. The dialog shows each model's name, size and license and the free space on your disk.
@@ -66,14 +84,40 @@ Every world is open from the start, and sounds open in order within each world. 
 
 Search a word to see its definitions, IPA and audio, examples, synonyms and antonyms (per meaning, with a summary on top; select one to open it), and a picture for concrete words (from Wikimedia Commons; this can be switched off in **Settings → General**). The **Roots & family** tab shows word origins and related words. Words can be added to flashcards; the number of new cards and reviews per day is set in Settings. Select any word in a result or transcript to look it up.
 
+### Your dictionaries
+
+As on an e-reader, several dictionaries can be in use for each learning language. One is the **default** and answers first; at lookup you can switch to the others. If the default has no entry for a word, the next one answers and is named. The built-in dictionary keeps providing pronunciation, roots, synonyms, flashcards and **Ask the agent**.
+
+Manage them in **Settings → Dictionaries**: switch each on or off, set the default, reorder, update and delete (built-in ones cannot be deleted).
+
+**Download a ready-made dictionary.** Packs are built from Wiktionary, CFDICT and HanDeDict and work offline once downloaded. A pack is offered only where the open data covers enough common words (70% for English, 60% for Chinese); entry quality varies and is not reviewed by hand.
+
+| Learning | Ready-made packs in                                                                                                                                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| English  | Arabic, Bulgarian, Catalan, Chinese, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese |
+| Chinese  | French, German, Japanese, Korean, and Chinese definitions (English is built in)                                                                                                                                                           |
+
+There is no ready-made English pack yet for Bengali, Croatian, Estonian, Filipino, Hebrew, Hindi, Indonesian, Latvian, Lithuanian, Malay, Marathi, Persian, Serbian, Slovak, Slovenian, Swahili, Tamil, Telugu or Urdu, and none from Chinese into languages outside the table. For these, import a dictionary of your own.
+
+**Import your own.** Choose or drop the files, then confirm the language pair. An imported dictionary is turned on and becomes the default. It stays on your computer, and its text is never sent to an AI provider.
+
+| Format   | Files                                                             | Notes                                                                                     |
+| -------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| StarDict | `.ifo`, `.idx`, `.dict` or `.dict.dz`, optional `.syn` and `res/` | Pick the `.ifo`, or a zip or tar archive (`.tar.gz`, `.tar.bz2`, `.tar.xz`)               |
+| MDict    | `.mdx`, with a matching `.mdd` for pictures, sounds and styles    | Files marked encrypted are refused, including those that only scramble their index        |
+| Kindle   | `.mobi`, `.prc` or `.azw` dictionaries                            | DRM-protected books and books that are not dictionaries are refused; DRM is never removed |
+
+Speex (`.spx`) sounds are kept but cannot be played.
+
 ## Converse (optional)
 
 Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text and short pronunciation summaries to that provider. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
 
 ## Settings
 
-- **General**: language (English or Vietnamese), theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits.
+- **General**: interface language, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
 - **AI models**: model status, sizes, folder.
+- **Dictionaries**: your dictionaries, downloads and import.
 - **AI provider**: provider setup for Converse and Shadowing translation.
 - **Privacy**: what stays on your device and the only connections the app makes.
 - **Licenses**: third-party notices.

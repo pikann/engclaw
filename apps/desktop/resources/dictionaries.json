@@ -1,0 +1,655 @@
+{
+  "models": [
+    {
+      "id": "pack-en-ar",
+      "name": "English – Arabic (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ar.dict.sqlite",
+          "size": 4317184,
+          "sha256": "187904985cd7285654710a6b7d80793bec4c1414225b70e079a392fcde247161"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ar",
+        "version": "2026.12.03",
+        "entries": 23171
+      }
+    },
+    {
+      "id": "pack-en-bg",
+      "name": "English – Bulgarian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-bg.dict.sqlite",
+          "size": 7790592,
+          "sha256": "3dc35dea42975b7cb00febea7b40ba276f555c02f73230224e6ade298773f738"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "bg",
+        "version": "2026.12.03",
+        "entries": 34260
+      }
+    },
+    {
+      "id": "pack-en-ca",
+      "name": "English – Catalan (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ca.dict.sqlite",
+          "size": 6135808,
+          "sha256": "bc2fe12d6592bcc3b1b8365a32be4bc3cba686c89c508c7e5704f2b4bdd20dc4"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ca",
+        "version": "2026.12.03",
+        "entries": 35227
+      }
+    },
+    {
+      "id": "pack-en-cs",
+      "name": "English – Czech (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-cs.dict.sqlite",
+          "size": 7335936,
+          "sha256": "9794ab5c9bdf5575fb10c541d5003dd6d787d01196ce38ae2c21a02e3537bf6e"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "cs",
+        "version": "2026.12.03",
+        "entries": 36826
+      }
+    },
+    {
+      "id": "pack-en-da",
+      "name": "English – Danish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-da.dict.sqlite",
+          "size": 4415488,
+          "sha256": "be343856b23b7599ea7e7d705b56eeba393bc033c6a675ea108ce68ee8f316b3"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "da",
+        "version": "2026.12.03",
+        "entries": 25211
+      }
+    },
+    {
+      "id": "pack-en-de",
+      "name": "English – German (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-de.dict.sqlite",
+          "size": 14819328,
+          "sha256": "5d0fcfda9d3d4ce1079f210ddffc995867752f34a2767a6237486b187572c921"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "de",
+        "version": "2026.12.03",
+        "entries": 71669
+      }
+    },
+    {
+      "id": "pack-en-el",
+      "name": "English – Greek (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-el.dict.sqlite",
+          "size": 16302080,
+          "sha256": "24c9f171685033cca06b04f437e7de5633375c1e6de844c64acef7b75f57cba1"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "el",
+        "version": "2026.12.03",
+        "entries": 76601
+      }
+    },
+    {
+      "id": "pack-en-es",
+      "name": "English – Spanish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-es.dict.sqlite",
+          "size": 13856768,
+          "sha256": "0115d1284b2d9aa34170588f6f0cf89430075b594579112381c657825c2f2454"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "es",
+        "version": "2026.12.03",
+        "entries": 68124
+      }
+    },
+    {
+      "id": "pack-en-fi",
+      "name": "English – Finnish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-fi.dict.sqlite",
+          "size": 14954496,
+          "sha256": "0cb9b4adc3b15184594c746578d598bbf69f08dec5c4402585e3150cdc7474b9"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "fi",
+        "version": "2026.12.03",
+        "entries": 71765
+      }
+    },
+    {
+      "id": "pack-en-fr",
+      "name": "English – French (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-fr.dict.sqlite",
+          "size": 24174592,
+          "sha256": "4efad5077417f80b553b8eac54af048ac09f92d263e5bf9ea92f9e74902be060"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "fr",
+        "version": "2026.12.03",
+        "entries": 131483
+      }
+    },
+    {
+      "id": "pack-en-hu",
+      "name": "English – Hungarian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-hu.dict.sqlite",
+          "size": 6979584,
+          "sha256": "b2582ee3fdd2031c8dd082ef4edfd61edc800eec2e73fb6521216fc9a9805731"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "hu",
+        "version": "2026.12.03",
+        "entries": 35852
+      }
+    },
+    {
+      "id": "pack-en-it",
+      "name": "English – Italian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-it.dict.sqlite",
+          "size": 11702272,
+          "sha256": "18d7efbf8dac0ceea4c2d6eee3043247a41e526949407b4925dece950362bbd4"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "it",
+        "version": "2026.12.03",
+        "entries": 60839
+      }
+    },
+    {
+      "id": "pack-en-ja",
+      "name": "English – Japanese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ja.dict.sqlite",
+          "size": 15134720,
+          "sha256": "d04b77072ad19c435f872679aeae7bd2f517a33d94549cfe47d31321590195e0"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ja",
+        "version": "2026.12.03",
+        "entries": 80317
+      }
+    },
+    {
+      "id": "pack-en-ko",
+      "name": "English – Korean (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ko.dict.sqlite",
+          "size": 6295552,
+          "sha256": "83fb1b38de3ebf4a75b954ed57eddc57e4f3d33f614f11b1874b541ca7afda47"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ko",
+        "version": "2026.12.03",
+        "entries": 33529
+      }
+    },
+    {
+      "id": "pack-en-nb",
+      "name": "English – Norwegian Bokmål (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-nb.dict.sqlite",
+          "size": 4190208,
+          "sha256": "ecc5358e6aa47ff38affd87b072873930af1eace1fbbe83afdc8484575aa0cd5"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "nb",
+        "version": "2026.12.03",
+        "entries": 23871
+      }
+    },
+    {
+      "id": "pack-en-nl",
+      "name": "English – Dutch (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-nl.dict.sqlite",
+          "size": 8884224,
+          "sha256": "c118631766116a8b5e61e3b66e8bbf6d02100cc79b98458fab467be3f4d821fd"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "nl",
+        "version": "2026.12.03",
+        "entries": 44103
+      }
+    },
+    {
+      "id": "pack-en-pl",
+      "name": "English – Polish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-pl.dict.sqlite",
+          "size": 21561344,
+          "sha256": "ad97082d4cdeba0b2e316e7817bb1789e83865d1696526c6be77e086ea39f874"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "pl",
+        "version": "2026.12.03",
+        "entries": 110538
+      }
+    },
+    {
+      "id": "pack-en-pt",
+      "name": "English – Portuguese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-pt.dict.sqlite",
+          "size": 11292672,
+          "sha256": "db01e16351ee68458b9574a95e9b72862fa0c6196e6255100dd0a45b5f487fe0"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "pt",
+        "version": "2026.12.03",
+        "entries": 57637
+      }
+    },
+    {
+      "id": "pack-en-ro",
+      "name": "English – Romanian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ro.dict.sqlite",
+          "size": 4820992,
+          "sha256": "098fd91afc1a0adc7b80a700b5794eb05b5d6159dee2736342b3dde00e1f2ce4"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ro",
+        "version": "2026.12.03",
+        "entries": 27123
+      }
+    },
+    {
+      "id": "pack-en-ru",
+      "name": "English – Russian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-ru.dict.sqlite",
+          "size": 22814720,
+          "sha256": "1c43365905aee7895cf3dc4e5b99e9de4a45a6d104f1750102628f23aabd005e"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "ru",
+        "version": "2026.12.03",
+        "entries": 94231
+      }
+    },
+    {
+      "id": "pack-en-sv",
+      "name": "English – Swedish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-sv.dict.sqlite",
+          "size": 7528448,
+          "sha256": "5a62427016c10b150d8a2514f9072547436c407710158f1a9fda46337354d479"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "sv",
+        "version": "2026.12.03",
+        "entries": 41923
+      }
+    },
+    {
+      "id": "pack-en-th",
+      "name": "English – Thai (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-th.dict.sqlite",
+          "size": 4419584,
+          "sha256": "1da98a7344454e3e415d71def67e946f50f4c9f7bf1c39070a13ca83289cf0d4"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "th",
+        "version": "2026.12.03",
+        "entries": 17553
+      }
+    },
+    {
+      "id": "pack-en-tr",
+      "name": "English – Turkish (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-tr.dict.sqlite",
+          "size": 14942208,
+          "sha256": "59a881a25f19c5c349f54deb4b600bfc0b8d2d3495196682d442d7b2d7f1423d"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "tr",
+        "version": "2026.12.03",
+        "entries": 121408
+      }
+    },
+    {
+      "id": "pack-en-uk",
+      "name": "English – Ukrainian (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-uk.dict.sqlite",
+          "size": 5185536,
+          "sha256": "a50653d8fbecd0e5bf8f482ff19fe27a2597515bc4dc18d44b94049df38a6af6"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "uk",
+        "version": "2026.12.03",
+        "entries": 25846
+      }
+    },
+    {
+      "id": "pack-en-vi",
+      "name": "English – Vietnamese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-vi.dict.sqlite",
+          "size": 21151744,
+          "sha256": "a5c1658a7a55bc92a6ee679069220b8d0ba55be805b972a3f57ca2b68f678bab"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "vi",
+        "version": "2026.12.03",
+        "entries": 114840
+      }
+    },
+    {
+      "id": "pack-en-zh",
+      "name": "English – Chinese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-en-zh.dict.sqlite",
+          "size": 17821696,
+          "sha256": "b8b26a9e0f0bc9077394a91cba94f5d6bb1b6fdb5ecc128b657c3be081397786"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "en",
+        "targetLanguage": "zh",
+        "version": "2026.12.03",
+        "entries": 107800
+      }
+    },
+    {
+      "id": "pack-zh-fr",
+      "name": "Chinese – French (CFDICT)",
+      "license": "CC BY-SA 3.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-zh-fr.dict.sqlite",
+          "size": 8855552,
+          "sha256": "987679419d4c7cb3e673a6dbd55374b8407b723755cbd602bece4374483915a6"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "zh",
+        "targetLanguage": "fr",
+        "version": "2026.12.03",
+        "entries": 55303
+      }
+    },
+    {
+      "id": "pack-zh-de",
+      "name": "Chinese – German (HanDeDict)",
+      "license": "CC BY-SA 3.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-zh-de.dict.sqlite",
+          "size": 27451392,
+          "sha256": "a47934f9c50874940332fb1b37d5cfd2a96ff0a611c0e8520e5278545357e168"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "zh",
+        "targetLanguage": "de",
+        "version": "2026.12.03",
+        "entries": 159570
+      }
+    },
+    {
+      "id": "pack-zh-ja",
+      "name": "Chinese – Japanese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-zh-ja.dict.sqlite",
+          "size": 4644864,
+          "sha256": "6f9a0ac7a9e80d25b815a61580622f041b89979d5ae13ddacd2658f54b83ef42"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "zh",
+        "targetLanguage": "ja",
+        "version": "2026.12.03",
+        "entries": 31423
+      }
+    },
+    {
+      "id": "pack-zh-ko",
+      "name": "Chinese – Korean (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-zh-ko.dict.sqlite",
+          "size": 1835008,
+          "sha256": "107bd91789c26a2dd51199d701a5bc1831e69b4fef0b198093e65a42c16960c8"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "zh",
+        "targetLanguage": "ko",
+        "version": "2026.12.03",
+        "entries": 13083
+      }
+    },
+    {
+      "id": "pack-zh-zh",
+      "name": "Chinese – Chinese (Wiktionary)",
+      "license": "CC BY-SA 4.0",
+      "repo": "pikann/engclaw-dictionaries",
+      "revision": "3201ac44f957b0c902a6d38f2798d44ed59b90ba",
+      "files": [
+        {
+          "path": "packs/pack-zh-zh.dict.sqlite",
+          "size": 11358208,
+          "sha256": "923a67647fa0275eaba9693ffbffa6b5be8a8f344bf7e8ffc6e7c7dbcb62bfd4"
+        }
+      ],
+      "type": "dataset",
+      "dictionary": {
+        "learningLanguage": "zh",
+        "targetLanguage": "zh",
+        "version": "2026.12.03",
+        "entries": 70994
+      }
+    }
+  ]
+}

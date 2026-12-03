@@ -32,7 +32,9 @@
     "importHistory": "Übungsverlauf importieren",
     "exportLearning": "Karteikarten und Fortschritt exportieren",
     "exportTranscript": "Transkript speichern",
-    "importLearning": "Karteikarten und Fortschritt importieren"
+    "importLearning": "Karteikarten und Fortschritt importieren",
+    "importDictionary": "Wörterbuch importieren",
+    "dictionaryFiles": "Wörterbuchdateien"
   },
   "permission": {
     "microphone": "Engclaw nimmt deine Stimme auf, um deine Aussprache zu prüfen."

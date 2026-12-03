@@ -256,6 +256,48 @@ test('Settings replaces a retired model and deletes unused files on request', as
   await app.close()
 })
 
+test('someone upgrading replaces a retired model in setup and keeps their data', async () => {
+  const { userData } = setup()
+  const catalogFile = replacingCatalog(userData)
+  const first = await launch(userData, catalogFile)
+  const page = await first.firstWindow()
+  // A used profile that has never seen setup, as an earlier release leaves it.
+  await page.evaluate(async () => {
+    const api = (window as unknown as { engclaw: EngclawApi }).engclaw
+    await api.history.save({
+      mode: 'sentence',
+      text: 'Kept across the upgrade',
+      language: 'en',
+      score: 80,
+      errors: [],
+    })
+    await api.deck.add({ words: ['water'] })
+    await api.app.updateSettings({ onboarding: { flow: 'upgrade', done: false, step: null } })
+  })
+  await first.close()
+  const retired = installRetired(userData, 'asr-en', 5_000_000)
+
+  const app = await launch(userData, catalogFile, true)
+  const setupPage = await app.firstWindow()
+  await expect(setupPage.locator('[data-testid^="onboarding-step-"]')).toHaveCount(1)
+  await expect(setupPage.getByTestId('onboarding-download')).toContainText('Update')
+  expect(existsSync(retired)).toBe(true)
+  await setupPage.getByTestId('onboarding-download').click()
+  await expect(setupPage.getByText('Speech models are ready on this device.')).toBeVisible({
+    timeout: 30_000,
+  })
+  expect(existsSync(retired)).toBe(false)
+  const kept = await setupPage.evaluate(async () => {
+    const api = (window as unknown as { engclaw: EngclawApi }).engclaw
+    return {
+      history: (await api.history.list({})).attempts.map((a) => a.text),
+      deck: await api.deck.has({ words: ['water'] }),
+    }
+  })
+  expect(kept).toEqual({ history: ['Kept across the upgrade'], deck: ['water'] })
+  await app.close()
+})
+
 test('without room for old and new files, the old ones go only when the user asks', async () => {
   test.skip(process.platform === 'win32', 'needs a sparse file to stand in for a large model')
   const { userData } = setup()
@@ -311,6 +353,7 @@ test('setup downloads only when asked, pauses, resumes and carries on in the bac
     await expect(page.getByTestId('onboarding-pause')).toBeVisible()
 
     await page.getByTestId('onboarding-continue').click()
+    await page.getByTestId('onboarding-skip').click()
     await expect(page.getByTestId('onboarding-summary-models')).toContainText('background')
     await expect(page.getByTestId('onboarding-summary-progress')).toBeVisible()
     await page.getByTestId('onboarding-home').click()

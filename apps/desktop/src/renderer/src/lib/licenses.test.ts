@@ -21,3 +21,17 @@ describe('parseLicenses', () => {
     expect(parseLicenses('# heading\n\n- [a@1](http://x.test) - MIT\ntext')).toEqual([])
   })
 })
+
+describe('dictionary sources', () => {
+  it('lists every source a pack is built from', async () => {
+    const { readFileSync } = await import('node:fs')
+    const markdown = readFileSync(
+      new URL('../../../../resources/data/DICTIONARY_SOURCES.md', import.meta.url),
+      'utf8',
+    )
+    const names = parseLicenses(markdown).map((e) => e.name)
+    for (const language of 'en cs de el es fr it ja ko nl pl pt ru th tr vi zh'.split(' '))
+      expect(names).toContain(`${language}.wiktionary`)
+    expect(names).toEqual(expect.arrayContaining(['CFDICT', 'HanDeDict', 'CC-CEDICT']))
+  })
+})

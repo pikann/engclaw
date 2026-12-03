@@ -52,6 +52,19 @@ function useDictionaryIpa(word: string, skip: boolean): string | undefined {
   return found?.word === word ? found.ipa : undefined
 }
 
+function Vocabulary({ card }: { card: Extract<AgentCard, { type: 'vocabulary' }> }) {
+  const lookup = useWordLookup()
+  return (
+    <VocabularyCard
+      word={card.word}
+      ipa={card.ipa}
+      meaning={card.meaning}
+      example={card.example}
+      onLookup={lookup ? () => lookup(card.word) : undefined}
+    />
+  )
+}
+
 function Pronunciation({ card }: { card: Extract<AgentCard, { type: 'pronunciation' }> }) {
   const onHear = useHear(card.word)
   const lookup = useWordLookup()
@@ -71,14 +84,7 @@ function Pronunciation({ card }: { card: Extract<AgentCard, { type: 'pronunciati
 export function AgentCardView({ card }: { card: AgentCard }) {
   switch (card.type) {
     case 'vocabulary':
-      return (
-        <VocabularyCard
-          word={card.word}
-          ipa={card.ipa}
-          meaning={card.meaning}
-          example={card.example}
-        />
-      )
+      return <Vocabulary card={card} />
     case 'pronunciation':
       return <Pronunciation card={card} />
     case 'grammar':

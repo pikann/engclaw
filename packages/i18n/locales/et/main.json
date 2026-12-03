@@ -32,6 +32,8 @@
     "importHistory": "Impordi harjutuste ajalugu",
     "exportLearning": "Ekspordi kaardid ja edenemine",
     "exportTranscript": "Salvesta ärakiri",
-    "importLearning": "Impordi kaardid ja edenemine"
+    "importLearning": "Impordi kaardid ja edenemine",
+    "importDictionary": "Impordi sõnastik",
+    "dictionaryFiles": "Sõnastikufailid"
   }
 }

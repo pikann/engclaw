@@ -277,7 +277,7 @@
       "leavesTitle": "哪些内容可能离开您的设备",
       "leavesHint": "只会建立以下连接，且仅出于所述原因。",
       "hf": "Hugging Face",
-      "hfBody": "在您选择安装时下载语音模型。不发送任何个人数据。",
+      "hfBody": "当您选择安装时下载语音模型和词典。不会发送任何个人数据。",
       "youtube": "YouTube",
       "youtubeBody": "加载您为跟读打开的视频及其字幕。YouTube 可能在其播放器内应用自己的跟踪。",
       "github": "GitHub",
@@ -1124,5 +1124,35 @@
       "correct": "第 {{index}} 个词：正确",
       "wrong": "第 {{index}} 个词：答错"
     }
+  },
+  "dictionaries": {
+    "hint": "您查词所用的词典。默认词典最先给出结果，查词时可以切换到其他词典。",
+    "empty": "目前只有内置词典。可在下方下载现成的词典，或在上方导入您自己的词典。",
+    "entries_other": "{{formatted}} 个词条",
+    "moveUp": "上移 {{name}}",
+    "moveDown": "下移 {{name}}",
+    "deleteImported": "该词典将从 Engclaw 中移除。您的原始文件不会改动，可以再次导入。",
+    "deletePack": "该词典将从这台电脑中删除。您可以重新下载。",
+    "listFailed": "无法列出词典。",
+    "import": {
+      "reading": "正在读取文件…",
+      "done": "已导入 {{name}}，并设为默认。"
+    },
+    "confirm": {
+      "title": "导入此词典？",
+      "name": "名称",
+      "from": "词条语言",
+      "to": "释义语言"
+    },
+    "importError": {
+      "unsupported": "不支持该词典。请选择一部 StarDict、MDict 或 Kindle 词典及其全部文件。",
+      "protected": "该文件已加密或受 DRM 保护，无法导入。",
+      "not-dictionary": "该文件不是词典。",
+      "invalid": "文件已损坏或不完整。",
+      "too-large": "该词典过大，无法导入。",
+      "failed": "导入失败。请确认磁盘有足够的可用空间后重试。"
+    },
+    "fallback": "“{{missing}}”中没有这个词，现显示 {{from}}。",
+    "noSpace": "磁盘可用空间不足，无法容纳该词典。"
   }
 }

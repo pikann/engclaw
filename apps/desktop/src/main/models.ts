@@ -26,7 +26,7 @@ function loadCatalog(): Catalog {
   }
 }
 
-async function op(fn: () => Promise<void>): Promise<ModelOpResult> {
+export async function op(fn: () => Promise<void>): Promise<ModelOpResult> {
   try {
     await fn()
     return { ok: true }
@@ -39,7 +39,7 @@ async function op(fn: () => Promise<void>): Promise<ModelOpResult> {
 const HF = 'https://huggingface.co/'
 
 /** Download requests; unpackaged E2E runs can redirect Hugging Face to a local stub server. */
-function modelFetch(url: string, init: RequestInit): Promise<Response> {
+export function modelFetch(url: string, init: RequestInit): Promise<Response> {
   const stub = app.isPackaged ? undefined : process.env['ENGCLAW_E2E_MODELS_URL']
   return net.fetch(
     stub && url.startsWith(HF) ? stub.replace(/\/?$/, '/') + url.slice(HF.length) : url,

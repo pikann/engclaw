@@ -285,7 +285,7 @@
       "leavesTitle": "Què pot sortir del dispositiu",
       "leavesHint": "Només s'estableixen aquestes connexions, i només pel motiu indicat.",
       "hf": "Hugging Face",
-      "hfBody": "Baixa models de veu quan decidiu instal·lar-los. No s'envia cap dada personal.",
+      "hfBody": "Baixa els models de veu i els diccionaris quan decideixes instal·lar-los. No s'envien dades personals.",
       "youtube": "YouTube",
       "youtubeBody": "Obté el vídeo que obriu per a shadowing i els seus subtítols. YouTube pot fer servir el seu propi seguiment al reproductor.",
       "github": "GitHub",
@@ -1148,5 +1148,37 @@
       "correct": "Paraula {{index}}: correcta",
       "wrong": "Paraula {{index}}: incorrecta"
     }
+  },
+  "dictionaries": {
+    "hint": "Els diccionaris on cerques paraules. El predeterminat respon primer; en cercar pots canviar als altres.",
+    "empty": "De moment només hi ha el diccionari integrat. Baixa'n un de preparat a sota o importa'n un de teu a dalt.",
+    "entries_one": "{{formatted}} entrada",
+    "entries_many": "{{formatted}} entrades",
+    "entries_other": "{{formatted}} entrades",
+    "moveUp": "Mou {{name}} amunt",
+    "moveDown": "Mou {{name}} avall",
+    "deleteImported": "El diccionari s'elimina d'Engclaw. Els fitxers originals no es toquen; els pots tornar a importar.",
+    "deletePack": "El diccionari s'elimina d'aquest ordinador. El pots tornar a baixar.",
+    "listFailed": "No s'han pogut llistar els diccionaris.",
+    "import": {
+      "reading": "S'estan llegint els fitxers…",
+      "done": "{{name}} s'ha importat i ara és el predeterminat."
+    },
+    "confirm": {
+      "title": "Vols importar aquest diccionari?",
+      "name": "Nom",
+      "from": "Llengua de les paraules",
+      "to": "Llengua de les definicions"
+    },
+    "importError": {
+      "unsupported": "Aquest diccionari no és compatible. Tria un sol diccionari StarDict, MDict o Kindle amb tots els seus fitxers.",
+      "protected": "Aquest fitxer està xifrat o protegit amb DRM i no es pot importar.",
+      "not-dictionary": "Aquest fitxer no és un diccionari.",
+      "invalid": "El fitxer està malmès o incomplet.",
+      "too-large": "Aquest diccionari és massa gran per importar-lo.",
+      "failed": "La importació ha fallat. Comprova que hi hagi prou espai lliure al disc i torna-ho a provar."
+    },
+    "fallback": "«{{missing}}» no té cap entrada per a aquesta paraula. Es mostra {{from}}.",
+    "noSpace": "No hi ha prou espai lliure al disc per a aquest diccionari."
   }
 }

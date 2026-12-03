@@ -32,7 +32,9 @@
     "importHistory": "Імпорт історії тренувань",
     "exportLearning": "Експорт карток і прогресу",
     "exportTranscript": "Зберегти транскрипцію",
-    "importLearning": "Імпорт карток і прогресу"
+    "importLearning": "Імпорт карток і прогресу",
+    "importDictionary": "Імпортувати словник",
+    "dictionaryFiles": "Файли словників"
   },
   "permission": {
     "microphone": "Engclaw записує ваш голос, щоб перевірити вимову."

@@ -289,7 +289,7 @@
       "leavesTitle": "Co może opuścić Twoje urządzenie",
       "leavesHint": "Nawiązywane są tylko te połączenia i tylko z podanego powodu.",
       "hf": "Hugging Face",
-      "hfBody": "Pobiera modele mowy, gdy zdecydujesz się je zainstalować. Nie są wysyłane żadne dane osobowe.",
+      "hfBody": "Pobiera modele mowy i słowniki, gdy zdecydujesz się je zainstalować. Żadne dane osobowe nie są wysyłane.",
       "youtube": "YouTube",
       "youtubeBody": "Wczytuje film otwierany do shadowingu i jego napisy. YouTube może stosować własne śledzenie w swoim odtwarzaczu.",
       "github": "GitHub",
@@ -1160,5 +1160,38 @@
       "correct": "Słowo {{index}}: poprawne",
       "wrong": "Słowo {{index}}: pominięte"
     }
+  },
+  "dictionaries": {
+    "hint": "Słowniki, w których sprawdzasz słowa. Domyślny odpowiada pierwszy; podczas wyszukiwania możesz przełączać się na inne.",
+    "empty": "Na razie jest tylko słownik wbudowany. Pobierz gotowy poniżej albo zaimportuj własny powyżej.",
+    "entries_one": "{{formatted}} hasło",
+    "entries_few": "{{formatted}} hasła",
+    "entries_many": "{{formatted}} haseł",
+    "entries_other": "{{formatted}} hasła",
+    "moveUp": "Przesuń {{name}} w górę",
+    "moveDown": "Przesuń {{name}} w dół",
+    "deleteImported": "Słownik zostanie usunięty z Engclaw. Oryginalne pliki pozostaną nietknięte; możesz je zaimportować ponownie.",
+    "deletePack": "Słownik zostanie usunięty z tego komputera. Możesz pobrać go ponownie.",
+    "listFailed": "Nie udało się wyświetlić listy słowników.",
+    "import": {
+      "reading": "Odczytywanie plików…",
+      "done": "Zaimportowano {{name}}; jest teraz domyślny."
+    },
+    "confirm": {
+      "title": "Zaimportować ten słownik?",
+      "name": "Nazwa",
+      "from": "Język słów",
+      "to": "Język definicji"
+    },
+    "importError": {
+      "unsupported": "Ten słownik nie jest obsługiwany. Wybierz jeden słownik StarDict, MDict lub Kindle ze wszystkimi plikami.",
+      "protected": "Plik jest zaszyfrowany lub chroniony DRM, więc nie można go zaimportować.",
+      "not-dictionary": "Ten plik nie jest słownikiem.",
+      "invalid": "Plik jest uszkodzony lub niekompletny.",
+      "too-large": "Ten słownik jest zbyt duży, aby go zaimportować.",
+      "failed": "Import się nie powiódł. Sprawdź, czy na dysku jest dość wolnego miejsca, i spróbuj ponownie."
+    },
+    "fallback": "„{{missing}}” nie ma hasła dla tego słowa. Wyświetlany jest {{from}}.",
+    "noSpace": "Na dysku brakuje wolnego miejsca na ten słownik."
   }
 }

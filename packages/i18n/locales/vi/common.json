@@ -279,7 +279,7 @@
       "leavesTitle": "Dữ liệu có thể rời khỏi thiết bị",
       "leavesHint": "Chỉ những kết nối dưới đây được thực hiện, và chỉ vì lý do nêu ra.",
       "hf": "Hugging Face",
-      "hfBody": "Tải mô hình giọng nói khi bạn chọn cài đặt. Không gửi dữ liệu cá nhân.",
+      "hfBody": "Tải mô hình giọng nói và từ điển khi bạn chọn cài đặt. Không gửi dữ liệu cá nhân.",
       "youtube": "YouTube",
       "youtubeBody": "Tải video bạn mở để luyện nhại giọng cùng phụ đề. YouTube có thể áp dụng theo dõi riêng trong trình phát của họ.",
       "github": "GitHub",
@@ -1129,5 +1129,35 @@
       "correct": "Từ {{index}}: đúng",
       "wrong": "Từ {{index}}: sai"
     }
+  },
+  "dictionaries": {
+    "hint": "Các từ điển bạn dùng để tra từ. Từ điển mặc định trả lời trước; khi tra bạn có thể chuyển sang từ điển khác.",
+    "empty": "Hiện chỉ có từ điển tích hợp sẵn. Hãy tải một từ điển có sẵn ở dưới, hoặc nhập từ điển của bạn ở trên.",
+    "entries_other": "{{formatted}} mục từ",
+    "moveUp": "Đưa {{name}} lên",
+    "moveDown": "Đưa {{name}} xuống",
+    "deleteImported": "Từ điển sẽ bị gỡ khỏi Engclaw. Tệp gốc của bạn không bị động đến; bạn có thể nhập lại.",
+    "deletePack": "Từ điển sẽ bị gỡ khỏi máy này. Bạn có thể tải lại.",
+    "listFailed": "Không liệt kê được từ điển.",
+    "import": {
+      "reading": "Đang đọc tệp…",
+      "done": "Đã nhập {{name}} và đặt làm mặc định."
+    },
+    "confirm": {
+      "title": "Nhập từ điển này?",
+      "name": "Tên",
+      "from": "Ngôn ngữ của từ",
+      "to": "Ngôn ngữ của định nghĩa"
+    },
+    "importError": {
+      "unsupported": "Đây không phải từ điển được hỗ trợ. Hãy chọn một từ điển StarDict, MDict hoặc Kindle cùng đầy đủ các tệp.",
+      "protected": "Tệp này được mã hóa hoặc có DRM nên không thể nhập.",
+      "not-dictionary": "Tệp này không phải từ điển.",
+      "invalid": "Tệp bị hỏng hoặc thiếu phần.",
+      "too-large": "Từ điển này quá lớn để nhập.",
+      "failed": "Nhập không thành công. Hãy kiểm tra dung lượng đĩa còn trống rồi thử lại."
+    },
+    "fallback": "“{{missing}}” không có từ này. Đang hiện {{from}}.",
+    "noSpace": "Không đủ dung lượng đĩa trống cho từ điển này."
   }
 }

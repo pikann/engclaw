@@ -281,7 +281,7 @@
       "leavesTitle": "Vad som kan lämna din enhet",
       "leavesHint": "Bara de här anslutningarna görs, och bara av den angivna anledningen.",
       "hf": "Hugging Face",
-      "hfBody": "Laddar ned talmodeller när du väljer att installera dem. Inga personuppgifter skickas.",
+      "hfBody": "Hämtar talmodeller och ordböcker när du väljer att installera dem. Inga personuppgifter skickas.",
       "youtube": "YouTube",
       "youtubeBody": "Läser in videon du öppnar för shadowing och dess undertexter. YouTube kan tillämpa egen spårning i sin spelare.",
       "github": "GitHub",
@@ -1136,5 +1136,36 @@
       "correct": "Ord {{index}}: rätt",
       "wrong": "Ord {{index}}: missat"
     }
+  },
+  "dictionaries": {
+    "hint": "Ordböckerna du slår upp ord i. Standardordboken svarar först; vid uppslagningen kan du byta till de andra.",
+    "empty": "Än så länge finns bara den inbyggda ordboken. Ladda ner en färdig nedan eller importera din egen ovan.",
+    "entries_one": "{{formatted}} uppslagsord",
+    "entries_other": "{{formatted}} uppslagsord",
+    "moveUp": "Flytta upp {{name}}",
+    "moveDown": "Flytta ner {{name}}",
+    "deleteImported": "Ordboken tas bort från Engclaw. Dina originalfiler rörs inte och du kan importera dem igen.",
+    "deletePack": "Ordboken tas bort från den här datorn. Du kan ladda ner den igen.",
+    "listFailed": "Det gick inte att lista ordböckerna.",
+    "import": {
+      "reading": "Läser filerna…",
+      "done": "{{name}} har importerats och är nu standard."
+    },
+    "confirm": {
+      "title": "Importera den här ordboken?",
+      "name": "Namn",
+      "from": "Ordens språk",
+      "to": "Definitionernas språk"
+    },
+    "importError": {
+      "unsupported": "Ordboken stöds inte. Välj en StarDict-, MDict- eller Kindle-ordbok med alla dess filer.",
+      "protected": "Filen är krypterad eller DRM-skyddad och kan därför inte importeras.",
+      "not-dictionary": "Filen är inte en ordbok.",
+      "invalid": "Filen är skadad eller ofullständig.",
+      "too-large": "Ordboken är för stor för att importeras.",
+      "failed": "Importen misslyckades. Kontrollera att det finns tillräckligt med ledigt diskutrymme och försök igen."
+    },
+    "fallback": "”{{missing}}” saknar det här ordet. Visar {{from}}.",
+    "noSpace": "Det finns inte tillräckligt med ledigt diskutrymme för ordboken."
   }
 }
