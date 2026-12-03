@@ -289,7 +289,7 @@
       "leavesTitle": "Co może opuścić Twoje urządzenie",
       "leavesHint": "Nawiązywane są tylko te połączenia i tylko z podanego powodu.",
       "hf": "Hugging Face",
-      "hfBody": "Pobiera modele mowy, gdy zdecydujesz się je zainstalować. Nie są wysyłane żadne dane osobowe.",
+      "hfBody": "Pobiera modele mowy i słowniki, gdy zdecydujesz się je zainstalować. Żadne dane osobowe nie są wysyłane.",
       "youtube": "YouTube",
       "youtubeBody": "Wczytuje film otwierany do shadowingu i jego napisy. YouTube może stosować własne śledzenie w swoim odtwarzaczu.",
       "github": "GitHub",

@@ -89,8 +89,11 @@ function Switcher({
       data-testid="dictionary-switcher"
     >
       {choices.map((c) => (
-        <ToggleGroupItem key={c.id} value={c.id} dir="auto" className="max-w-56 truncate">
-          {c.name}
+        <ToggleGroupItem key={c.id} value={c.id} title={c.name} className="max-w-72">
+          {/* The text is cut at its end: the button itself centres what is inside it. */}
+          <span className="min-w-0 truncate" dir="auto">
+            {c.name}
+          </span>
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

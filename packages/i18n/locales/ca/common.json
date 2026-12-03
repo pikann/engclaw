@@ -285,7 +285,7 @@
       "leavesTitle": "Què pot sortir del dispositiu",
       "leavesHint": "Només s'estableixen aquestes connexions, i només pel motiu indicat.",
       "hf": "Hugging Face",
-      "hfBody": "Baixa models de veu quan decidiu instal·lar-los. No s'envia cap dada personal.",
+      "hfBody": "Baixa els models de veu i els diccionaris quan decideixes instal·lar-los. No s'envien dades personals.",
       "youtube": "YouTube",
       "youtubeBody": "Obté el vídeo que obriu per a shadowing i els seus subtítols. YouTube pot fer servir el seu propi seguiment al reproductor.",
       "github": "GitHub",

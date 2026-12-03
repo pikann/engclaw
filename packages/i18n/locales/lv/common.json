@@ -285,7 +285,7 @@
       "leavesTitle": "Kas var atstāt jūsu ierīci",
       "leavesHint": "Tiek izveidoti tikai šie savienojumi, un tikai norādītajā nolūkā.",
       "hf": "Hugging Face",
-      "hfBody": "Lejupielādē runas modeļus, kad izvēlaties tos instalēt. Personas dati netiek sūtīti.",
+      "hfBody": "Lejupielādē runas modeļus un vārdnīcas, kad izvēlaties tos instalēt. Personas dati netiek sūtīti.",
       "youtube": "YouTube",
       "youtubeBody": "Ielādē shadowing atvērto videoklipu un tā subtitrus. YouTube savā atskaņotājā var izmantot savu izsekošanu.",
       "github": "GitHub",

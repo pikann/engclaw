@@ -283,7 +283,7 @@
       "leavesTitle": "What can leave your device",
       "leavesHint": "Only these connections are ever made, and only for the reason given.",
       "hf": "Hugging Face",
-      "hfBody": "Downloads speech models when you choose to install them. No personal data is sent.",
+      "hfBody": "Downloads speech models and dictionaries when you choose to install them. No personal data is sent.",
       "youtube": "YouTube",
       "youtubeBody": "Loads the video you open for shadowing, and its captions. YouTube may apply its own tracking inside its player.",
       "github": "GitHub",

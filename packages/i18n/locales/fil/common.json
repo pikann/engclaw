@@ -281,7 +281,7 @@
       "leavesTitle": "Ano ang maaaring umalis sa iyong device",
       "leavesHint": "Ang mga koneksyong ito lang ang ginagawa, at para lang sa nakasaad na dahilan.",
       "hf": "Hugging Face",
-      "hfBody": "Nagda-download ng mga modelo ng pagsasalita kapag pinili mong i-install ang mga ito. Walang ipinapadalang personal na data.",
+      "hfBody": "Nagda-download ng mga speech model at diksyunaryo kapag pinili mong i-install. Walang personal na datos na ipinapadala.",
       "youtube": "YouTube",
       "youtubeBody": "Kinukuha ang video na binubuksan mo para sa shadowing at ang mga caption nito. Maaaring gumamit ang YouTube ng sarili nitong pagsubaybay sa player nito.",
       "github": "GitHub",

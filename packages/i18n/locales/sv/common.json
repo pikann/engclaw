@@ -281,7 +281,7 @@
       "leavesTitle": "Vad som kan lämna din enhet",
       "leavesHint": "Bara de här anslutningarna görs, och bara av den angivna anledningen.",
       "hf": "Hugging Face",
-      "hfBody": "Laddar ned talmodeller när du väljer att installera dem. Inga personuppgifter skickas.",
+      "hfBody": "Hämtar talmodeller och ordböcker när du väljer att installera dem. Inga personuppgifter skickas.",
       "youtube": "YouTube",
       "youtubeBody": "Läser in videon du öppnar för shadowing och dess undertexter. YouTube kan tillämpa egen spårning i sin spelare.",
       "github": "GitHub",

@@ -281,7 +281,7 @@
       "leavesTitle": "Mikä voi poistua laitteeltasi",
       "leavesHint": "Vain nämä yhteydet muodostetaan, ja vain mainitusta syystä.",
       "hf": "Hugging Face",
-      "hfBody": "Lataa puhemalleja, kun päätät asentaa ne. Henkilötietoja ei lähetetä.",
+      "hfBody": "Lataa puhemalleja ja sanakirjoja, kun päätät asentaa niitä. Henkilötietoja ei lähetetä.",
       "youtube": "YouTube",
       "youtubeBody": "Hakee shadowingia varten avaamasi videon ja sen tekstitykset. YouTube voi käyttää omaa seurantaansa soittimessaan.",
       "github": "GitHub",

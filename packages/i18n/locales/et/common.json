@@ -281,7 +281,7 @@
       "leavesTitle": "Mis võib seadmest lahkuda",
       "leavesHint": "Luuakse ainult need ühendused ja ainult nimetatud põhjusel.",
       "hf": "Hugging Face",
-      "hfBody": "Laadib alla kõnemudelid, kui otsustate need installida. Isikuandmeid ei saadeta.",
+      "hfBody": "Laadib kõnemudeleid ja sõnastikke alla, kui otsustate need paigaldada. Isikuandmeid ei saadeta.",
       "youtube": "YouTube",
       "youtubeBody": "Toob shadowingu jaoks avatud video ja selle subtiitrid. YouTube võib oma mängijas kasutada oma jälgimist.",
       "github": "GitHub",

@@ -285,7 +285,7 @@
       "leavesTitle": "Ce poate părăsi dispozitivul",
       "leavesHint": "Doar aceste conexiuni sunt făcute, și numai din motivul indicat.",
       "hf": "Hugging Face",
-      "hfBody": "Descarcă modele vocale când alegeți să le instalați. Nu se trimit date personale.",
+      "hfBody": "Descarcă modele de vorbire și dicționare când alegi să le instalezi. Nu se trimit date personale.",
       "youtube": "YouTube",
       "youtubeBody": "Preia videoclipul deschis pentru shadowing și subtitrările lui. YouTube poate folosi propria urmărire în player.",
       "github": "GitHub",

@@ -289,7 +289,7 @@
       "leavesTitle": "Čo môže zariadenie opustiť",
       "leavesHint": "Vytvárajú sa iba tieto spojenia, a to len z uvedeného dôvodu.",
       "hf": "Hugging Face",
-      "hfBody": "Sťahuje rečové modely, keď sa rozhodnete ich nainštalovať. Neodosielajú sa žiadne osobné údaje.",
+      "hfBody": "Sťahuje rečové modely a slovníky, keď sa ich rozhodnete nainštalovať. Neodosielajú sa žiadne osobné údaje.",
       "youtube": "YouTube",
       "youtubeBody": "Načíta video, ktoré otvoríte na shadowing, a jeho titulky. YouTube môže vo svojom prehrávači používať vlastné sledovanie.",
       "github": "GitHub",

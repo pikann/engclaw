@@ -277,7 +277,7 @@
       "leavesTitle": "Apa yang dapat keluar dari perangkat Anda",
       "leavesHint": "Hanya koneksi ini yang dibuat, dan hanya untuk alasan yang disebutkan.",
       "hf": "Hugging Face",
-      "hfBody": "Mengunduh model ucapan saat Anda memilih memasangnya. Tidak ada data pribadi yang dikirim.",
+      "hfBody": "Mengunduh model suara dan kamus saat Anda memilih memasangnya. Tidak ada data pribadi yang dikirim.",
       "youtube": "YouTube",
       "youtubeBody": "Memuat video yang Anda buka untuk shadowing beserta subjudulnya. YouTube dapat menerapkan pelacakan sendiri di dalam pemutarnya.",
       "github": "GitHub",

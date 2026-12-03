@@ -277,7 +277,7 @@
       "leavesTitle": "哪些内容可能离开您的设备",
       "leavesHint": "只会建立以下连接，且仅出于所述原因。",
       "hf": "Hugging Face",
-      "hfBody": "在您选择安装时下载语音模型。不发送任何个人数据。",
+      "hfBody": "当您选择安装时下载语音模型和词典。不会发送任何个人数据。",
       "youtube": "YouTube",
       "youtubeBody": "加载您为跟读打开的视频及其字幕。YouTube 可能在其播放器内应用自己的跟踪。",
       "github": "GitHub",

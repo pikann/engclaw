@@ -281,7 +281,7 @@
       "leavesTitle": "Hva som kan forlate enheten din",
       "leavesHint": "Bare disse tilkoblingene opprettes, og bare av den oppgitte grunnen.",
       "hf": "Hugging Face",
-      "hfBody": "Laster ned talemodeller når du velger å installere dem. Ingen personopplysninger sendes.",
+      "hfBody": "Laster ned talemodeller og ordbøker når du velger å installere dem. Ingen personopplysninger sendes.",
       "youtube": "YouTube",
       "youtubeBody": "Laster videoen du åpner for shadowing, og undertekstene. YouTube kan bruke egen sporing i spilleren sin.",
       "github": "GitHub",

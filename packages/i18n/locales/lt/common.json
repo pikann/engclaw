@@ -289,7 +289,7 @@
       "leavesTitle": "Kas gali palikti jūsų įrenginį",
       "leavesHint": "Užmezgami tik šie ryšiai, ir tik nurodytu tikslu.",
       "hf": "Hugging Face",
-      "hfBody": "Atsisiunčia kalbos modelius, kai nusprendžiate juos įdiegti. Asmens duomenys nesiunčiami.",
+      "hfBody": "Atsisiunčia kalbos modelius ir žodynus, kai nusprendžiate juos įdiegti. Asmens duomenys nesiunčiami.",
       "youtube": "YouTube",
       "youtubeBody": "Įkelia shadowing skirtą atidarytą vaizdo įrašą ir jo subtitrus. „YouTube“ savo grotuve gali naudoti savo sekimą.",
       "github": "GitHub",

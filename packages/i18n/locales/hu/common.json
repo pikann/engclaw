@@ -281,7 +281,7 @@
       "leavesTitle": "Mi hagyhatja el az eszközt",
       "leavesHint": "Csak ezek a kapcsolatok jönnek létre, és csak a megadott okból.",
       "hf": "Hugging Face",
-      "hfBody": "Beszédmodelleket tölt le, amikor Ön telepíteni kívánja őket. Személyes adatot nem küld.",
+      "hfBody": "Beszédmodelleket és szótárakat tölt le, amikor a telepítésüket választja. Személyes adat nem kerül elküldésre.",
       "youtube": "YouTube",
       "youtubeBody": "Lekéri a shadowinghoz megnyitott videót és feliratait. A YouTube saját követést alkalmazhat a lejátszójában.",
       "github": "GitHub",

@@ -277,7 +277,7 @@
       "leavesTitle": "Apa yang boleh meninggalkan peranti anda",
       "leavesHint": "Hanya sambungan ini dibuat, dan hanya atas sebab yang dinyatakan.",
       "hf": "Hugging Face",
-      "hfBody": "Memuat turun model pertuturan apabila anda memilih untuk memasangnya. Tiada data peribadi dihantar.",
+      "hfBody": "Memuat turun model pertuturan dan kamus apabila anda memilih untuk memasangnya. Tiada data peribadi dihantar.",
       "youtube": "YouTube",
       "youtubeBody": "Mengambil video yang anda buka untuk shadowing dan sari katanya. YouTube mungkin menggunakan penjejakannya sendiri dalam pemainnya.",
       "github": "GitHub",

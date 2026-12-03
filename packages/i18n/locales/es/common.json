@@ -285,7 +285,7 @@
       "leavesTitle": "Qué puede salir de tu dispositivo",
       "leavesHint": "Solo se hacen estas conexiones, y solo por el motivo indicado.",
       "hf": "Hugging Face",
-      "hfBody": "Descarga los modelos de voz cuando eliges instalarlos. No se envían datos personales.",
+      "hfBody": "Descarga modelos de voz y diccionarios cuando decides instalarlos. No se envían datos personales.",
       "youtube": "YouTube",
       "youtubeBody": "Carga el vídeo que abres para shadowing y sus subtítulos. YouTube puede aplicar su propio seguimiento dentro de su reproductor.",
       "github": "GitHub",

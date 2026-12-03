@@ -281,7 +281,7 @@
       "leavesTitle": "Wat je apparaat kan verlaten",
       "leavesHint": "Alleen deze verbindingen worden gemaakt, en alleen om de genoemde reden.",
       "hf": "Hugging Face",
-      "hfBody": "Downloadt spraakmodellen wanneer je ervoor kiest ze te installeren. Er worden geen persoonsgegevens verzonden.",
+      "hfBody": "Downloadt spraakmodellen en woordenboeken wanneer je ze wilt installeren. Er worden geen persoonsgegevens verzonden.",
       "youtube": "YouTube",
       "youtubeBody": "Laadt de video die je opent voor shadowing en de bijbehorende ondertitels. YouTube kan binnen zijn speler eigen tracking toepassen.",
       "github": "GitHub",

@@ -281,7 +281,7 @@
       "leavesTitle": "Was dein Gerät verlassen kann",
       "leavesHint": "Es werden nur diese Verbindungen aufgebaut, und nur aus dem genannten Grund.",
       "hf": "Hugging Face",
-      "hfBody": "Lädt Sprachmodelle herunter, wenn du dich für die Installation entscheidest. Es werden keine personenbezogenen Daten gesendet.",
+      "hfBody": "Lädt Sprachmodelle und Wörterbücher herunter, wenn du sie installieren möchtest. Es werden keine persönlichen Daten gesendet.",
       "youtube": "YouTube",
       "youtubeBody": "Lädt das Video, das du für Shadowing öffnest, und seine Untertitel. YouTube kann in seinem Player eigenes Tracking einsetzen.",
       "github": "GitHub",

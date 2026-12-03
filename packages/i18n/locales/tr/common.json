@@ -281,7 +281,7 @@
       "leavesTitle": "Cihazınızdan neler çıkabilir",
       "leavesHint": "Yalnızca bu bağlantılar kurulur ve yalnızca belirtilen nedenle.",
       "hf": "Hugging Face",
-      "hfBody": "Yüklemeyi seçtiğinizde konuşma modellerini indirir. Kişisel veri gönderilmez.",
+      "hfBody": "Kurmayı seçtiğinizde konuşma modellerini ve sözlükleri indirir. Kişisel veri gönderilmez.",
       "youtube": "YouTube",
       "youtubeBody": "Shadowing için açtığınız videoyu ve altyazılarını yükler. YouTube, oynatıcısı içinde kendi izlemesini uygulayabilir.",
       "github": "GitHub",

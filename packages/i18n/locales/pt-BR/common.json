@@ -285,7 +285,7 @@
       "leavesTitle": "O que pode sair do seu dispositivo",
       "leavesHint": "Somente estas conexões são feitas, e apenas pelo motivo indicado.",
       "hf": "Hugging Face",
-      "hfBody": "Baixa os modelos de fala quando você escolhe instalá-los. Nenhum dado pessoal é enviado.",
+      "hfBody": "Baixa modelos de fala e dicionários quando você decide instalá-los. Nenhum dado pessoal é enviado.",
       "youtube": "YouTube",
       "youtubeBody": "Carrega o vídeo que você abre para shadowing e suas legendas. O YouTube pode aplicar seu próprio rastreamento dentro do player.",
       "github": "GitHub",

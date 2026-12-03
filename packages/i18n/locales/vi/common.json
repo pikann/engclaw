@@ -279,7 +279,7 @@
       "leavesTitle": "Dữ liệu có thể rời khỏi thiết bị",
       "leavesHint": "Chỉ những kết nối dưới đây được thực hiện, và chỉ vì lý do nêu ra.",
       "hf": "Hugging Face",
-      "hfBody": "Tải mô hình giọng nói khi bạn chọn cài đặt. Không gửi dữ liệu cá nhân.",
+      "hfBody": "Tải mô hình giọng nói và từ điển khi bạn chọn cài đặt. Không gửi dữ liệu cá nhân.",
       "youtube": "YouTube",
       "youtubeBody": "Tải video bạn mở để luyện nhại giọng cùng phụ đề. YouTube có thể áp dụng theo dõi riêng trong trình phát của họ.",
       "github": "GitHub",

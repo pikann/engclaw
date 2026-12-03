@@ -46,3 +46,27 @@ describe('bundled models.json', () => {
     )
   })
 })
+
+describe('bundled dictionaries.json', () => {
+  const packs = Catalog.parse(
+    JSON.parse(
+      readFileSync(
+        new URL('../../../apps/desktop/resources/dictionaries.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  ).models
+
+  it('pins every pack to one file of a dataset at a full git SHA', () => {
+    expect(packs).toHaveLength(31)
+    for (const m of packs) {
+      expect(m.revision, m.id).toMatch(/^[0-9a-f]{40}$/)
+      expect(m.revision, m.id).not.toMatch(/^0+$/)
+      expect(m.type, m.id).toBe('dataset')
+      expect(m.dictionary, m.id).toBeDefined()
+      expect(m.files, m.id).toHaveLength(1)
+      expect(m.id).toBe(`pack-${m.dictionary!.learningLanguage}-${m.dictionary!.targetLanguage}`)
+    }
+    expect(new Set(packs.map((m) => m.id)).size).toBe(packs.length)
+  })
+})

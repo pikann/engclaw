@@ -289,7 +289,7 @@
       "leavesTitle": "Kaj lahko zapusti vašo napravo",
       "leavesHint": "Vzpostavijo se samo te povezave, in to le iz navedenega razloga.",
       "hf": "Hugging Face",
-      "hfBody": "Prenese govorne modele, ko se jih odločite namestiti. Osebni podatki se ne pošiljajo.",
+      "hfBody": "Prenaša govorne modele in slovarje, ko se odločite za namestitev. Osebni podatki se ne pošiljajo.",
       "youtube": "YouTube",
       "youtubeBody": "Pridobi videoposnetek, ki ga odprete za shadowing, in njegove podnapise. YouTube lahko v svojem predvajalniku uporablja lastno sledenje.",
       "github": "GitHub",

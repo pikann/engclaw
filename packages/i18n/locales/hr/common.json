@@ -285,7 +285,7 @@
       "leavesTitle": "Što može napustiti uređaj",
       "leavesHint": "Ostvaruju se samo ove veze, i to samo iz navedenog razloga.",
       "hf": "Hugging Face",
-      "hfBody": "Preuzima govorne modele kad ih odlučite instalirati. Ne šalju se osobni podaci.",
+      "hfBody": "Preuzima govorne modele i rječnike kada ih odlučite instalirati. Osobni podaci se ne šalju.",
       "youtube": "YouTube",
       "youtubeBody": "Dohvaća videozapis koji otvorite za shadowing i njegove titlove. YouTube u svom playeru može koristiti vlastito praćenje.",
       "github": "GitHub",
