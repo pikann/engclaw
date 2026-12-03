@@ -1160,5 +1160,38 @@
       "correct": "Beseda {{index}}: pravilno",
       "wrong": "Beseda {{index}}: napačno"
     }
+  },
+  "dictionaries": {
+    "hint": "Slovarji, v katerih iščete besede. Privzeti odgovori prvi; med iskanjem lahko preklopite na druge.",
+    "empty": "Za zdaj je na voljo le vgrajeni slovar. Spodaj prenesite pripravljenega ali zgoraj uvozite svojega.",
+    "entries_one": "{{formatted}} geslo",
+    "entries_two": "{{formatted}} gesli",
+    "entries_few": "{{formatted}} gesla",
+    "entries_other": "{{formatted}} gesel",
+    "moveUp": "Premakni {{name}} gor",
+    "moveDown": "Premakni {{name}} dol",
+    "deleteImported": "Slovar se odstrani iz Engclaw. Vaše izvirne datoteke ostanejo nedotaknjene in jih lahko znova uvozite.",
+    "deletePack": "Slovar se odstrani s tega računalnika. Lahko ga znova prenesete.",
+    "listFailed": "Slovarjev ni bilo mogoče navesti.",
+    "import": {
+      "reading": "Branje datotek…",
+      "done": "{{name}} je uvožen in je zdaj privzeti."
+    },
+    "confirm": {
+      "title": "Uvozim ta slovar?",
+      "name": "Ime",
+      "from": "Jezik besed",
+      "to": "Jezik razlag"
+    },
+    "importError": {
+      "unsupported": "Ta slovar ni podprt. Izberite en slovar StarDict, MDict ali Kindle z vsemi datotekami.",
+      "protected": "Datoteka je šifrirana ali zaščitena z DRM, zato je ni mogoče uvoziti.",
+      "not-dictionary": "Ta datoteka ni slovar.",
+      "invalid": "Datoteka je poškodovana ali nepopolna.",
+      "too-large": "Ta slovar je prevelik za uvoz.",
+      "failed": "Uvoz ni uspel. Preverite, ali je na disku dovolj prostora, in poskusite znova."
+    },
+    "fallback": "»{{missing}}« nima gesla za to besedo. Prikazan je {{from}}.",
+    "noSpace": "Na disku ni dovolj prostora za ta slovar."
   }
 }

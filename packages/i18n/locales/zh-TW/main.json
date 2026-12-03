@@ -32,7 +32,9 @@
     "importHistory": "匯入練習紀錄",
     "exportLearning": "匯出卡片和進度",
     "exportTranscript": "儲存逐字稿",
-    "importLearning": "匯入卡片和進度"
+    "importLearning": "匯入卡片和進度",
+    "importDictionary": "匯入字典",
+    "dictionaryFiles": "字典檔案"
   },
   "permission": {
     "microphone": "Engclaw 會錄下你的聲音，用於檢查你的發音。"

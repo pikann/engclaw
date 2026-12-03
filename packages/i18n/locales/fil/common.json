@@ -1136,5 +1136,36 @@
       "correct": "Salita {{index}}: tama",
       "wrong": "Salita {{index}}: mali"
     }
+  },
+  "dictionaries": {
+    "hint": "Ang mga diksyunaryong pinaghahanapan mo ng salita. Ang default ang unang sumasagot; puwede kang lumipat sa iba habang naghahanap.",
+    "empty": "Ang kasamang diksyunaryo pa lang ang mayroon. Mag-download ng handa sa ibaba, o mag-import ng sarili mo sa itaas.",
+    "entries_one": "{{formatted}} entry",
+    "entries_other": "{{formatted}} na entry",
+    "moveUp": "Itaas ang {{name}}",
+    "moveDown": "Ibaba ang {{name}}",
+    "deleteImported": "Aalisin ang diksyunaryo sa Engclaw. Hindi gagalawin ang orihinal mong mga file; puwede mong i-import ulit.",
+    "deletePack": "Aalisin ang diksyunaryo sa computer na ito. Puwede mong i-download ulit.",
+    "listFailed": "Hindi mailista ang mga diksyunaryo.",
+    "import": {
+      "reading": "Binabasa ang mga file…",
+      "done": "Na-import ang {{name}} at ito na ang default."
+    },
+    "confirm": {
+      "title": "I-import ang diksyunaryong ito?",
+      "name": "Pangalan",
+      "from": "Wika ng mga salita",
+      "to": "Wika ng mga kahulugan"
+    },
+    "importError": {
+      "unsupported": "Hindi suportado ang diksyunaryong ito. Pumili ng isang diksyunaryong StarDict, MDict o Kindle kasama ang lahat ng file nito.",
+      "protected": "Naka-encrypt o protektado ng DRM ang file na ito, kaya hindi ma-import.",
+      "not-dictionary": "Hindi diksyunaryo ang file na ito.",
+      "invalid": "Sira o kulang ang file.",
+      "too-large": "Masyadong malaki ang diksyunaryong ito para i-import.",
+      "failed": "Nabigo ang pag-import. Tingnan kung sapat ang libreng espasyo sa disk at subukan ulit."
+    },
+    "fallback": "Walang entry ang “{{missing}}” para sa salitang ito. Ipinapakita ang {{from}}.",
+    "noSpace": "Kulang ang libreng espasyo sa disk para sa diksyunaryong ito."
   }
 }

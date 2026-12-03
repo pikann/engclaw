@@ -32,6 +32,8 @@
     "importHistory": "Importovať históriu cvičenia",
     "exportLearning": "Exportovať karty a postup",
     "exportTranscript": "Uložiť prepis",
-    "importLearning": "Importovať karty a postup"
+    "importLearning": "Importovať karty a postup",
+    "importDictionary": "Importovať slovník",
+    "dictionaryFiles": "Súbory slovníkov"
   }
 }

@@ -32,6 +32,8 @@
     "importHistory": "Importer øvingshistorikk",
     "exportLearning": "Eksporter kort og fremdrift",
     "exportTranscript": "Lagre utskrift",
-    "importLearning": "Importer kort og fremdrift"
+    "importLearning": "Importer kort og fremdrift",
+    "importDictionary": "Importer en ordbok",
+    "dictionaryFiles": "Ordbokfiler"
   }
 }

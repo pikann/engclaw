@@ -32,7 +32,9 @@
     "importHistory": "Importar histórico de prática",
     "exportLearning": "Exportar cartões e progresso",
     "exportTranscript": "Salvar transcrição",
-    "importLearning": "Importar cartões e progresso"
+    "importLearning": "Importar cartões e progresso",
+    "importDictionary": "Importar um dicionário",
+    "dictionaryFiles": "Arquivos de dicionário"
   },
   "permission": {
     "microphone": "O Engclaw grava sua voz para verificar sua pronúncia."

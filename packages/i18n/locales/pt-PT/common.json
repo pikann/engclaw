@@ -1148,5 +1148,37 @@
       "correct": "Palavra {{index}}: correta",
       "wrong": "Palavra {{index}}: errada"
     }
+  },
+  "dictionaries": {
+    "hint": "Os dicionários onde consulta palavras. O predefinido responde primeiro; na consulta pode mudar para os outros.",
+    "empty": "Para já há apenas o dicionário integrado. Transfira um já preparado abaixo ou importe o seu acima.",
+    "entries_one": "{{formatted}} entrada",
+    "entries_many": "{{formatted}} entradas",
+    "entries_other": "{{formatted}} entradas",
+    "moveUp": "Mover {{name}} para cima",
+    "moveDown": "Mover {{name}} para baixo",
+    "deleteImported": "O dicionário é removido do Engclaw. Os ficheiros originais não são alterados; pode importá-los novamente.",
+    "deletePack": "O dicionário é removido deste computador. Pode transferi-lo novamente.",
+    "listFailed": "Não foi possível listar os dicionários.",
+    "import": {
+      "reading": "A ler os ficheiros…",
+      "done": "{{name}} foi importado e é agora o predefinido."
+    },
+    "confirm": {
+      "title": "Importar este dicionário?",
+      "name": "Nome",
+      "from": "Língua das palavras",
+      "to": "Língua das definições"
+    },
+    "importError": {
+      "unsupported": "Este dicionário não é suportado. Escolha um único dicionário StarDict, MDict ou Kindle com todos os ficheiros.",
+      "protected": "Este ficheiro está encriptado ou protegido por DRM e não pode ser importado.",
+      "not-dictionary": "Este ficheiro não é um dicionário.",
+      "invalid": "O ficheiro está danificado ou incompleto.",
+      "too-large": "Este dicionário é demasiado grande para importar.",
+      "failed": "A importação falhou. Verifique se há espaço livre suficiente no disco e tente novamente."
+    },
+    "fallback": "“{{missing}}” não tem entrada para esta palavra. A mostrar {{from}}.",
+    "noSpace": "Não há espaço livre suficiente no disco para este dicionário."
   }
 }

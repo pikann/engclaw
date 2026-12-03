@@ -1136,5 +1136,36 @@
       "correct": "Neno {{index}}: sahihi",
       "wrong": "Neno {{index}}: si sahihi"
     }
+  },
+  "dictionaries": {
+    "hint": "Kamusi unazotafutia maneno. Ile chaguomsingi hujibu kwanza; wakati wa kutafuta unaweza kubadili kwenda nyingine.",
+    "empty": "Kwa sasa kuna kamusi iliyojengwa ndani tu. Pakua iliyo tayari hapa chini, au ingiza yako hapo juu.",
+    "entries_one": "ingizo {{formatted}}",
+    "entries_other": "maingizo {{formatted}}",
+    "moveUp": "Sogeza {{name}} juu",
+    "moveDown": "Sogeza {{name}} chini",
+    "deleteImported": "Kamusi inaondolewa kwenye Engclaw. Faili zako asili haziguswi; unaweza kuziingiza tena.",
+    "deletePack": "Kamusi inaondolewa kwenye kompyuta hii. Unaweza kuipakua tena.",
+    "listFailed": "Imeshindikana kuorodhesha kamusi.",
+    "import": {
+      "reading": "Inasoma faili…",
+      "done": "{{name}} imeingizwa na sasa ndiyo chaguomsingi."
+    },
+    "confirm": {
+      "title": "Uingize kamusi hii?",
+      "name": "Jina",
+      "from": "Lugha ya maneno",
+      "to": "Lugha ya maelezo"
+    },
+    "importError": {
+      "unsupported": "Kamusi hii haitumiki. Chagua kamusi moja ya StarDict, MDict au Kindle pamoja na faili zake zote.",
+      "protected": "Faili hii imesimbwa au inalindwa na DRM, kwa hiyo haiwezi kuingizwa.",
+      "not-dictionary": "Faili hii si kamusi.",
+      "invalid": "Faili imeharibika au haijakamilika.",
+      "too-large": "Kamusi hii ni kubwa mno kuingizwa.",
+      "failed": "Uingizaji umeshindikana. Hakikisha kuna nafasi ya kutosha kwenye diski kisha ujaribu tena."
+    },
+    "fallback": "“{{missing}}” haina neno hili. Inaonyesha {{from}}.",
+    "noSpace": "Hakuna nafasi ya kutosha kwenye diski kwa kamusi hii."
   }
 }

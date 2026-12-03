@@ -32,6 +32,8 @@
     "importHistory": "Importēt vingrināšanās vēsturi",
     "exportLearning": "Eksportēt kartītes un progresu",
     "exportTranscript": "Saglabāt atšifrējumu",
-    "importLearning": "Importēt kartītes un progresu"
+    "importLearning": "Importēt kartītes un progresu",
+    "importDictionary": "Importēt vārdnīcu",
+    "dictionaryFiles": "Vārdnīcu faili"
   }
 }

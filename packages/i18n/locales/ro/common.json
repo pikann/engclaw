@@ -1148,5 +1148,37 @@
       "correct": "Cuvântul {{index}}: corect",
       "wrong": "Cuvântul {{index}}: greșit"
     }
+  },
+  "dictionaries": {
+    "hint": "Dicționarele în care cauți cuvinte. Cel implicit răspunde primul; la căutare poți trece la celelalte.",
+    "empty": "Deocamdată există doar dicționarul integrat. Descarcă mai jos unul gata făcut sau importă-l pe al tău mai sus.",
+    "entries_one": "{{formatted}} intrare",
+    "entries_few": "{{formatted}} intrări",
+    "entries_other": "{{formatted}} de intrări",
+    "moveUp": "Mută {{name}} în sus",
+    "moveDown": "Mută {{name}} în jos",
+    "deleteImported": "Dicționarul este eliminat din Engclaw. Fișierele originale nu sunt atinse; le poți importa din nou.",
+    "deletePack": "Dicționarul este eliminat de pe acest computer. Îl poți descărca din nou.",
+    "listFailed": "Dicționarele nu au putut fi listate.",
+    "import": {
+      "reading": "Se citesc fișierele…",
+      "done": "{{name}} a fost importat și este acum cel implicit."
+    },
+    "confirm": {
+      "title": "Imporți acest dicționar?",
+      "name": "Nume",
+      "from": "Limba cuvintelor",
+      "to": "Limba definițiilor"
+    },
+    "importError": {
+      "unsupported": "Acest dicționar nu este acceptat. Alege un singur dicționar StarDict, MDict sau Kindle cu toate fișierele lui.",
+      "protected": "Fișierul este criptat sau protejat prin DRM, deci nu poate fi importat.",
+      "not-dictionary": "Acest fișier nu este un dicționar.",
+      "invalid": "Fișierul este deteriorat sau incomplet.",
+      "too-large": "Acest dicționar este prea mare pentru import.",
+      "failed": "Importul a eșuat. Verifică dacă există destul spațiu liber pe disc și încearcă din nou."
+    },
+    "fallback": "„{{missing}}” nu are intrare pentru acest cuvânt. Se afișează {{from}}.",
+    "noSpace": "Nu există destul spațiu liber pe disc pentru acest dicționar."
   }
 }

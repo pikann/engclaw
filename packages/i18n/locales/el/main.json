@@ -32,6 +32,8 @@
     "importHistory": "Εισαγωγή ιστορικού εξάσκησης",
     "exportLearning": "Εξαγωγή καρτών και προόδου",
     "exportTranscript": "Αποθήκευση απομαγνητοφώνησης",
-    "importLearning": "Εισαγωγή καρτών και προόδου"
+    "importLearning": "Εισαγωγή καρτών και προόδου",
+    "importDictionary": "Εισαγωγή λεξικού",
+    "dictionaryFiles": "Αρχεία λεξικών"
   }
 }

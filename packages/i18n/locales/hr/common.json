@@ -1148,5 +1148,37 @@
       "correct": "Riječ {{index}}: točno",
       "wrong": "Riječ {{index}}: netočno"
     }
+  },
+  "dictionaries": {
+    "hint": "Rječnici u kojima tražite riječi. Zadani odgovara prvi; pri traženju možete prijeći na ostale.",
+    "empty": "Zasad postoji samo ugrađeni rječnik. Preuzmite gotov rječnik u nastavku ili iznad uvezite svoj.",
+    "entries_one": "{{formatted}} natuknica",
+    "entries_few": "{{formatted}} natuknice",
+    "entries_other": "{{formatted}} natuknica",
+    "moveUp": "Pomakni {{name}} gore",
+    "moveDown": "Pomakni {{name}} dolje",
+    "deleteImported": "Rječnik se uklanja iz Engclawa. Vaše izvorne datoteke ostaju netaknute i možete ih ponovno uvesti.",
+    "deletePack": "Rječnik se uklanja s ovog računala. Možete ga ponovno preuzeti.",
+    "listFailed": "Popis rječnika nije moguće prikazati.",
+    "import": {
+      "reading": "Čitanje datoteka…",
+      "done": "{{name}} je uvezen i sada je zadani."
+    },
+    "confirm": {
+      "title": "Uvesti ovaj rječnik?",
+      "name": "Naziv",
+      "from": "Jezik riječi",
+      "to": "Jezik definicija"
+    },
+    "importError": {
+      "unsupported": "Ovaj rječnik nije podržan. Odaberite jedan StarDict, MDict ili Kindle rječnik sa svim njegovim datotekama.",
+      "protected": "Datoteka je šifrirana ili zaštićena DRM-om pa se ne može uvesti.",
+      "not-dictionary": "Ova datoteka nije rječnik.",
+      "invalid": "Datoteka je oštećena ili nepotpuna.",
+      "too-large": "Ovaj je rječnik prevelik za uvoz.",
+      "failed": "Uvoz nije uspio. Provjerite ima li dovoljno slobodnog prostora na disku i pokušajte ponovno."
+    },
+    "fallback": "„{{missing}}” nema natuknicu za ovu riječ. Prikazuje se {{from}}.",
+    "noSpace": "Nema dovoljno slobodnog prostora na disku za ovaj rječnik."
   }
 }

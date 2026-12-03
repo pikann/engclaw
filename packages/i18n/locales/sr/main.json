@@ -32,6 +32,8 @@
     "importHistory": "Увези историју вежбања",
     "exportLearning": "Извези картице и напредак",
     "exportTranscript": "Сачувај препис",
-    "importLearning": "Увези картице и напредак"
+    "importLearning": "Увези картице и напредак",
+    "importDictionary": "Увези речник",
+    "dictionaryFiles": "Датотеке речника"
   }
 }

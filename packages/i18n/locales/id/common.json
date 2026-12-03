@@ -1124,5 +1124,35 @@
       "correct": "Kata {{index}}: benar",
       "wrong": "Kata {{index}}: terlewat"
     }
+  },
+  "dictionaries": {
+    "hint": "Kamus tempat Anda mencari kata. Kamus bawaan pilihan menjawab lebih dulu; saat mencari Anda bisa beralih ke yang lain.",
+    "empty": "Baru ada kamus bawaan. Unduh kamus siap pakai di bawah, atau impor milik Anda di atas.",
+    "entries_other": "{{formatted}} entri",
+    "moveUp": "Naikkan {{name}}",
+    "moveDown": "Turunkan {{name}}",
+    "deleteImported": "Kamus dihapus dari Engclaw. Berkas asli Anda tidak diubah; Anda bisa mengimpornya lagi.",
+    "deletePack": "Kamus dihapus dari komputer ini. Anda bisa mengunduhnya lagi.",
+    "listFailed": "Daftar kamus tidak dapat ditampilkan.",
+    "import": {
+      "reading": "Membaca berkas…",
+      "done": "{{name}} telah diimpor dan kini menjadi default."
+    },
+    "confirm": {
+      "title": "Impor kamus ini?",
+      "name": "Nama",
+      "from": "Bahasa kata",
+      "to": "Bahasa definisi"
+    },
+    "importError": {
+      "unsupported": "Kamus ini tidak didukung. Pilih satu kamus StarDict, MDict, atau Kindle beserta semua berkasnya.",
+      "protected": "Berkas ini dienkripsi atau dilindungi DRM, sehingga tidak bisa diimpor.",
+      "not-dictionary": "Berkas ini bukan kamus.",
+      "invalid": "Berkas rusak atau tidak lengkap.",
+      "too-large": "Kamus ini terlalu besar untuk diimpor.",
+      "failed": "Impor gagal. Pastikan ruang disk kosong cukup lalu coba lagi."
+    },
+    "fallback": "“{{missing}}” tidak memiliki entri untuk kata ini. Menampilkan {{from}}.",
+    "noSpace": "Ruang disk kosong tidak cukup untuk kamus ini."
   }
 }

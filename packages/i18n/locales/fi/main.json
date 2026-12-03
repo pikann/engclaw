@@ -32,6 +32,8 @@
     "importHistory": "Tuo harjoitushistoria",
     "exportLearning": "Vie kortit ja edistyminen",
     "exportTranscript": "Tallenna litteraatti",
-    "importLearning": "Tuo kortit ja edistyminen"
+    "importLearning": "Tuo kortit ja edistyminen",
+    "importDictionary": "Tuo sanakirja",
+    "dictionaryFiles": "Sanakirjatiedostot"
   }
 }

@@ -32,7 +32,9 @@
     "importHistory": "Importuj historię ćwiczeń",
     "exportLearning": "Eksportuj fiszki i postępy",
     "exportTranscript": "Zapisz transkrypcję",
-    "importLearning": "Importuj fiszki i postępy"
+    "importLearning": "Importuj fiszki i postępy",
+    "importDictionary": "Importuj słownik",
+    "dictionaryFiles": "Pliki słowników"
   },
   "permission": {
     "microphone": "Engclaw nagrywa Twój głos, aby sprawdzić wymowę."

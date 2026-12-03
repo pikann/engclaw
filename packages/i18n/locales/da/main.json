@@ -32,6 +32,8 @@
     "importHistory": "Importér øvehistorik",
     "exportLearning": "Eksportér kort og fremskridt",
     "exportTranscript": "Gem udskrift",
-    "importLearning": "Importér kort og fremskridt"
+    "importLearning": "Importér kort og fremskridt",
+    "importDictionary": "Importér en ordbog",
+    "dictionaryFiles": "Ordbogsfiler"
   }
 }

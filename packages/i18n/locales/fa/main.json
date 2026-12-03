@@ -32,6 +32,8 @@
     "importHistory": "درون‌ریزی تاریخچهٔ تمرین",
     "exportLearning": "برون‌بری کارت‌ها و پیشرفت",
     "exportTranscript": "ذخیرهٔ متن پیاده‌شده",
-    "importLearning": "درون‌ریزی کارت‌ها و پیشرفت"
+    "importLearning": "درون‌ریزی کارت‌ها و پیشرفت",
+    "importDictionary": "وارد کردن واژه‌نامه",
+    "dictionaryFiles": "پرونده‌های واژه‌نامه"
   }
 }

@@ -1136,5 +1136,36 @@
       "correct": "Kelime {{index}}: doğru",
       "wrong": "Kelime {{index}}: kaçırıldı"
     }
+  },
+  "dictionaries": {
+    "hint": "Kelime baktığınız sözlükler. Varsayılan sözlük önce yanıt verir; bakarken diğerlerine geçebilirsiniz.",
+    "empty": "Şimdilik yalnızca yerleşik sözlük var. Aşağıdan hazır bir sözlük indirin veya yukarıdan kendinizinkini içe aktarın.",
+    "entries_one": "{{formatted}} madde",
+    "entries_other": "{{formatted}} madde",
+    "moveUp": "{{name}} yukarı taşı",
+    "moveDown": "{{name}} aşağı taşı",
+    "deleteImported": "Sözlük Engclaw'dan kaldırılır. Özgün dosyalarınıza dokunulmaz; yeniden içe aktarabilirsiniz.",
+    "deletePack": "Sözlük bu bilgisayardan kaldırılır. Yeniden indirebilirsiniz.",
+    "listFailed": "Sözlükler listelenemedi.",
+    "import": {
+      "reading": "Dosyalar okunuyor…",
+      "done": "{{name}} içe aktarıldı ve artık varsayılan."
+    },
+    "confirm": {
+      "title": "Bu sözlük içe aktarılsın mı?",
+      "name": "Ad",
+      "from": "Kelimelerin dili",
+      "to": "Tanımların dili"
+    },
+    "importError": {
+      "unsupported": "Bu sözlük desteklenmiyor. Tüm dosyalarıyla birlikte tek bir StarDict, MDict veya Kindle sözlüğü seçin.",
+      "protected": "Bu dosya şifreli veya DRM korumalı olduğu için içe aktarılamaz.",
+      "not-dictionary": "Bu dosya bir sözlük değil.",
+      "invalid": "Dosya bozuk veya eksik.",
+      "too-large": "Bu sözlük içe aktarılamayacak kadar büyük.",
+      "failed": "İçe aktarma başarısız oldu. Diskte yeterli boş alan olduğunu kontrol edip yeniden deneyin."
+    },
+    "fallback": "“{{missing}}” sözlüğünde bu kelime yok. {{from}} gösteriliyor.",
+    "noSpace": "Bu sözlük için diskte yeterli boş alan yok."
   }
 }

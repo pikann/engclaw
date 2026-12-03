@@ -1136,5 +1136,36 @@
       "correct": "Wort {{index}}: richtig",
       "wrong": "Wort {{index}}: verfehlt"
     }
+  },
+  "dictionaries": {
+    "hint": "Die Wörterbücher, in denen du nachschlägst. Das Standardwörterbuch antwortet zuerst; beim Nachschlagen kannst du zu den anderen wechseln.",
+    "empty": "Bisher gibt es nur das integrierte Wörterbuch. Lade unten ein fertiges herunter oder importiere oben dein eigenes.",
+    "entries_one": "{{formatted}} Eintrag",
+    "entries_other": "{{formatted}} Einträge",
+    "moveUp": "{{name}} nach oben verschieben",
+    "moveDown": "{{name}} nach unten verschieben",
+    "deleteImported": "Das Wörterbuch wird aus Engclaw entfernt. Deine Originaldateien bleiben unberührt; du kannst sie erneut importieren.",
+    "deletePack": "Das Wörterbuch wird von diesem Computer entfernt. Du kannst es erneut herunterladen.",
+    "listFailed": "Die Wörterbücher konnten nicht aufgelistet werden.",
+    "import": {
+      "reading": "Dateien werden gelesen …",
+      "done": "{{name}} wurde importiert und ist jetzt der Standard."
+    },
+    "confirm": {
+      "title": "Dieses Wörterbuch importieren?",
+      "name": "Name",
+      "from": "Sprache der Wörter",
+      "to": "Sprache der Definitionen"
+    },
+    "importError": {
+      "unsupported": "Dieses Wörterbuch wird nicht unterstützt. Wähle genau ein StarDict-, MDict- oder Kindle-Wörterbuch mit allen seinen Dateien.",
+      "protected": "Diese Datei ist verschlüsselt oder durch DRM geschützt und kann nicht importiert werden.",
+      "not-dictionary": "Diese Datei ist kein Wörterbuch.",
+      "invalid": "Die Datei ist beschädigt oder unvollständig.",
+      "too-large": "Dieses Wörterbuch ist zu groß für den Import.",
+      "failed": "Der Import ist fehlgeschlagen. Prüfe, ob genug freier Speicherplatz vorhanden ist, und versuche es erneut."
+    },
+    "fallback": "„{{missing}}“ hat keinen Eintrag für dieses Wort. Angezeigt wird {{from}}.",
+    "noSpace": "Nicht genug freier Speicherplatz für dieses Wörterbuch."
   }
 }

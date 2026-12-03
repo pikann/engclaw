@@ -32,6 +32,8 @@
     "importHistory": "Ingiza historia ya mazoezi",
     "exportLearning": "Hamisha kadi na maendeleo nje",
     "exportTranscript": "Hifadhi nakala",
-    "importLearning": "Ingiza kadi na maendeleo"
+    "importLearning": "Ingiza kadi na maendeleo",
+    "importDictionary": "Ingiza kamusi",
+    "dictionaryFiles": "Faili za kamusi"
   }
 }

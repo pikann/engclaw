@@ -32,6 +32,8 @@
     "importHistory": "अभ्यास इतिहास आयात करें",
     "exportLearning": "कार्ड और प्रगति निर्यात करें",
     "exportTranscript": "प्रतिलेख सहेजें",
-    "importLearning": "कार्ड और प्रगति आयात करें"
+    "importLearning": "कार्ड और प्रगति आयात करें",
+    "importDictionary": "शब्दकोश आयात करें",
+    "dictionaryFiles": "शब्दकोश फ़ाइलें"
   }
 }

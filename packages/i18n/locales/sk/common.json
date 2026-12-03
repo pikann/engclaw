@@ -1160,5 +1160,38 @@
       "correct": "Slovo {{index}}: správne",
       "wrong": "Slovo {{index}}: nesprávne"
     }
+  },
+  "dictionaries": {
+    "hint": "Slovníky, v ktorých vyhľadávate slová. Predvolený odpovedá prvý; pri vyhľadávaní môžete prepnúť na ostatné.",
+    "empty": "Zatiaľ je tu len vstavaný slovník. Stiahnite si nižšie hotový alebo vyššie importujte vlastný.",
+    "entries_one": "{{formatted}} heslo",
+    "entries_few": "{{formatted}} heslá",
+    "entries_many": "{{formatted}} hesla",
+    "entries_other": "{{formatted}} hesiel",
+    "moveUp": "Posunúť {{name}} hore",
+    "moveDown": "Posunúť {{name}} dole",
+    "deleteImported": "Slovník sa odstráni z Engclaw. Pôvodné súbory ostanú nedotknuté a môžete ich importovať znova.",
+    "deletePack": "Slovník sa odstráni z tohto počítača. Môžete ho stiahnuť znova.",
+    "listFailed": "Slovníky sa nepodarilo vypísať.",
+    "import": {
+      "reading": "Čítajú sa súbory…",
+      "done": "{{name}} bol importovaný a je teraz predvolený."
+    },
+    "confirm": {
+      "title": "Importovať tento slovník?",
+      "name": "Názov",
+      "from": "Jazyk slov",
+      "to": "Jazyk definícií"
+    },
+    "importError": {
+      "unsupported": "Tento slovník nie je podporovaný. Vyberte jeden slovník StarDict, MDict alebo Kindle so všetkými súbormi.",
+      "protected": "Súbor je šifrovaný alebo chránený DRM, preto ho nemožno importovať.",
+      "not-dictionary": "Tento súbor nie je slovník.",
+      "invalid": "Súbor je poškodený alebo neúplný.",
+      "too-large": "Tento slovník je na import príliš veľký.",
+      "failed": "Import zlyhal. Skontrolujte, či je na disku dosť voľného miesta, a skúste to znova."
+    },
+    "fallback": "„{{missing}}“ nemá heslo pre toto slovo. Zobrazuje sa {{from}}.",
+    "noSpace": "Na disku nie je dosť voľného miesta pre tento slovník."
   }
 }

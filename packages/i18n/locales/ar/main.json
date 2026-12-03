@@ -32,6 +32,8 @@
     "importHistory": "استيراد سجل التدريب",
     "exportLearning": "تصدير البطاقات والتقدم",
     "exportTranscript": "حفظ النص المفرَّغ",
-    "importLearning": "استيراد البطاقات والتقدم"
+    "importLearning": "استيراد البطاقات والتقدم",
+    "importDictionary": "استيراد قاموس",
+    "dictionaryFiles": "ملفات القواميس"
   }
 }

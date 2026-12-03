@@ -32,6 +32,8 @@
     "importHistory": "Импортиране на историята на упражненията",
     "exportLearning": "Експортиране на карти и напредък",
     "exportTranscript": "Запазване на препис",
-    "importLearning": "Импортиране на карти и напредък"
+    "importLearning": "Импортиране на карти и напредък",
+    "importDictionary": "Импортиране на речник",
+    "dictionaryFiles": "Файлове на речници"
   }
 }

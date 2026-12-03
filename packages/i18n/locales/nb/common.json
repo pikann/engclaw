@@ -1136,5 +1136,36 @@
       "correct": "Ord {{index}}: riktig",
       "wrong": "Ord {{index}}: feil"
     }
+  },
+  "dictionaries": {
+    "hint": "Ordbøkene du slår opp ord i. Standardordboken svarer først; ved oppslaget kan du bytte til de andre.",
+    "empty": "Foreløpig finnes bare den innebygde ordboken. Last ned en ferdig nedenfor, eller importer din egen ovenfor.",
+    "entries_one": "{{formatted}} oppslag",
+    "entries_other": "{{formatted}} oppslag",
+    "moveUp": "Flytt {{name}} opp",
+    "moveDown": "Flytt {{name}} ned",
+    "deleteImported": "Ordboken fjernes fra Engclaw. Originalfilene dine røres ikke, og du kan importere dem igjen.",
+    "deletePack": "Ordboken fjernes fra denne datamaskinen. Du kan laste den ned igjen.",
+    "listFailed": "Ordbøkene kunne ikke listes opp.",
+    "import": {
+      "reading": "Leser filene…",
+      "done": "{{name}} er importert og er nå standard."
+    },
+    "confirm": {
+      "title": "Importere denne ordboken?",
+      "name": "Navn",
+      "from": "Språket til ordene",
+      "to": "Språket til definisjonene"
+    },
+    "importError": {
+      "unsupported": "Denne ordboken støttes ikke. Velg én StarDict-, MDict- eller Kindle-ordbok med alle filene.",
+      "protected": "Filen er kryptert eller DRM-beskyttet og kan derfor ikke importeres.",
+      "not-dictionary": "Denne filen er ikke en ordbok.",
+      "invalid": "Filen er skadet eller ufullstendig.",
+      "too-large": "Ordboken er for stor til å importeres.",
+      "failed": "Importen mislyktes. Kontroller at det er nok ledig diskplass, og prøv igjen."
+    },
+    "fallback": "«{{missing}}» har ikke dette ordet. Viser {{from}}.",
+    "noSpace": "Det er ikke nok ledig diskplass til denne ordboken."
   }
 }

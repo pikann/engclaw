@@ -1160,5 +1160,38 @@
       "correct": "{{index}} žodis: teisingai",
       "wrong": "{{index}} žodis: neteisingai"
     }
+  },
+  "dictionaries": {
+    "hint": "Žodynai, kuriuose ieškote žodžių. Numatytasis atsako pirmas; ieškodami galite persijungti į kitus.",
+    "empty": "Kol kas yra tik įtaisytasis žodynas. Atsisiųskite paruoštą žemiau arba viršuje importuokite savą.",
+    "entries_one": "{{formatted}} straipsnis",
+    "entries_few": "{{formatted}} straipsniai",
+    "entries_many": "{{formatted}} straipsnio",
+    "entries_other": "{{formatted}} straipsnių",
+    "moveUp": "Perkelti {{name}} aukštyn",
+    "moveDown": "Perkelti {{name}} žemyn",
+    "deleteImported": "Žodynas pašalinamas iš Engclaw. Pradiniai failai neliečiami; galite juos importuoti iš naujo.",
+    "deletePack": "Žodynas pašalinamas iš šio kompiuterio. Galite jį atsisiųsti iš naujo.",
+    "listFailed": "Nepavyko pateikti žodynų sąrašo.",
+    "import": {
+      "reading": "Skaitomi failai…",
+      "done": "{{name}} importuotas ir dabar yra numatytasis."
+    },
+    "confirm": {
+      "title": "Importuoti šį žodyną?",
+      "name": "Pavadinimas",
+      "from": "Žodžių kalba",
+      "to": "Apibrėžčių kalba"
+    },
+    "importError": {
+      "unsupported": "Šis žodynas nepalaikomas. Pasirinkite vieną StarDict, MDict arba Kindle žodyną su visais jo failais.",
+      "protected": "Failas užšifruotas arba apsaugotas DRM, todėl jo importuoti negalima.",
+      "not-dictionary": "Šis failas nėra žodynas.",
+      "invalid": "Failas sugadintas arba neišsamus.",
+      "too-large": "Šis žodynas per didelis importuoti.",
+      "failed": "Importuoti nepavyko. Patikrinkite, ar diske pakanka laisvos vietos, ir bandykite dar kartą."
+    },
+    "fallback": "Žodyne „{{missing}}“ šio žodžio nėra. Rodomas {{from}}.",
+    "noSpace": "Diske nepakanka laisvos vietos šiam žodynui."
   }
 }

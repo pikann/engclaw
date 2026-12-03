@@ -1124,5 +1124,35 @@
       "correct": "Perkataan {{index}}: betul",
       "wrong": "Perkataan {{index}}: salah"
     }
+  },
+  "dictionaries": {
+    "hint": "Kamus tempat anda mencari perkataan. Kamus lalai menjawab dahulu; semasa mencari anda boleh bertukar ke yang lain.",
+    "empty": "Setakat ini hanya ada kamus terbina dalam. Muat turun kamus sedia ada di bawah, atau import kamus anda di atas.",
+    "entries_other": "{{formatted}} entri",
+    "moveUp": "Alih {{name}} ke atas",
+    "moveDown": "Alih {{name}} ke bawah",
+    "deleteImported": "Kamus dialih keluar daripada Engclaw. Fail asal anda tidak disentuh; anda boleh mengimportnya semula.",
+    "deletePack": "Kamus dialih keluar daripada komputer ini. Anda boleh memuat turunnya semula.",
+    "listFailed": "Senarai kamus tidak dapat dipaparkan.",
+    "import": {
+      "reading": "Membaca fail…",
+      "done": "{{name}} telah diimport dan kini menjadi lalai."
+    },
+    "confirm": {
+      "title": "Import kamus ini?",
+      "name": "Nama",
+      "from": "Bahasa perkataan",
+      "to": "Bahasa takrifan"
+    },
+    "importError": {
+      "unsupported": "Kamus ini tidak disokong. Pilih satu kamus StarDict, MDict atau Kindle bersama semua failnya.",
+      "protected": "Fail ini disulitkan atau dilindungi DRM, jadi tidak boleh diimport.",
+      "not-dictionary": "Fail ini bukan kamus.",
+      "invalid": "Fail rosak atau tidak lengkap.",
+      "too-large": "Kamus ini terlalu besar untuk diimport.",
+      "failed": "Import gagal. Pastikan ruang cakera kosong mencukupi dan cuba lagi."
+    },
+    "fallback": "“{{missing}}” tiada entri untuk perkataan ini. Memaparkan {{from}}.",
+    "noSpace": "Ruang cakera kosong tidak mencukupi untuk kamus ini."
   }
 }

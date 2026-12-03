@@ -32,7 +32,9 @@
     "importHistory": "Impor riwayat latihan",
     "exportLearning": "Ekspor kartu dan kemajuan",
     "exportTranscript": "Simpan transkrip",
-    "importLearning": "Impor kartu dan kemajuan"
+    "importLearning": "Impor kartu dan kemajuan",
+    "importDictionary": "Impor kamus",
+    "dictionaryFiles": "Berkas kamus"
   },
   "permission": {
     "microphone": "Engclaw merekam suara Anda untuk memeriksa pelafalan."

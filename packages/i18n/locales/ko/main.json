@@ -32,7 +32,9 @@
     "importHistory": "연습 기록 가져오기",
     "exportLearning": "카드와 진행 상황 내보내기",
     "exportTranscript": "스크립트 저장",
-    "importLearning": "카드와 진행 상황 가져오기"
+    "importLearning": "카드와 진행 상황 가져오기",
+    "importDictionary": "사전 가져오기",
+    "dictionaryFiles": "사전 파일"
   },
   "permission": {
     "microphone": "Engclaw는 발음을 확인하기 위해 음성을 녹음합니다."

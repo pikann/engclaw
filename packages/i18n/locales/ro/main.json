@@ -32,6 +32,8 @@
     "importHistory": "Importă istoricul exersării",
     "exportLearning": "Exportă cardurile și progresul",
     "exportTranscript": "Salvează transcrierea",
-    "importLearning": "Importă cardurile și progresul"
+    "importLearning": "Importă cardurile și progresul",
+    "importDictionary": "Importă un dicționar",
+    "dictionaryFiles": "Fișiere de dicționar"
   }
 }
