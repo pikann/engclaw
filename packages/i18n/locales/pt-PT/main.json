@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Ficheiro",
+    "edit": "Editar",
+    "view": "Ver",
+    "window": "Janela",
+    "help": "Ajuda",
+    "language": "Idioma",
+    "about": "Sobre o {{name}}",
+    "quit": "Sair do {{name}}",
+    "undo": "Anular",
+    "redo": "Refazer",
+    "cut": "Cortar",
+    "copy": "Copiar",
+    "paste": "Colar",
+    "selectAll": "Selecionar tudo",
+    "reload": "Recarregar",
+    "toggleDevTools": "Alternar ferramentas de programador",
+    "toggleFullScreen": "Alternar ecrã inteiro",
+    "minimize": "Minimizar",
+    "zoom": "Zoom",
+    "close": "Fechar janela",
+    "chooseLanguage": "Idioma: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "A atualização está pronta",
+    "updateReadyMessage": "A versão {{version}} foi transferida. Reiniciar para a instalar?",
+    "restart": "Reiniciar",
+    "later": "Mais tarde",
+    "chooseModelsDir": "Escolha a pasta de modelos",
+    "exportHistory": "Exportar histórico de prática",
+    "importHistory": "Importar histórico de prática",
+    "exportLearning": "Exportar cartões e progresso",
+    "exportTranscript": "Guardar transcrição",
+    "importLearning": "Importar cartões e progresso"
+  }
+}

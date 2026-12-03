@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "文件",
+    "edit": "编辑",
+    "view": "视图",
+    "window": "窗口",
+    "help": "帮助",
+    "language": "语言",
+    "about": "关于 {{name}}",
+    "quit": "退出 {{name}}",
+    "undo": "撤销",
+    "redo": "重做",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "selectAll": "全选",
+    "reload": "重新加载",
+    "toggleDevTools": "切换开发者工具",
+    "toggleFullScreen": "切换全屏",
+    "minimize": "最小化",
+    "zoom": "缩放",
+    "close": "关闭窗口",
+    "chooseLanguage": "语言：{{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "更新已就绪",
+    "updateReadyMessage": "版本 {{version}} 已下载。是否重启以安装？",
+    "restart": "重启",
+    "later": "稍后",
+    "chooseModelsDir": "选择模型文件夹",
+    "exportHistory": "导出练习历史",
+    "importHistory": "导入练习历史",
+    "exportLearning": "导出卡片和进度",
+    "exportTranscript": "保存文字稿",
+    "importLearning": "导入卡片和进度"
+  },
+  "permission": {
+    "microphone": "Engclaw 会录下你的声音，用于检查你的发音。"
+  }
+}

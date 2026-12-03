@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Archivo",
+    "edit": "Edición",
+    "view": "Visualización",
+    "window": "Ventana",
+    "help": "Ayuda",
+    "language": "Idioma",
+    "about": "Acerca de {{name}}",
+    "quit": "Salir de {{name}}",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "cut": "Cortar",
+    "copy": "Copiar",
+    "paste": "Pegar",
+    "selectAll": "Seleccionar todo",
+    "reload": "Recargar",
+    "toggleDevTools": "Mostrar u ocultar las herramientas de desarrollo",
+    "toggleFullScreen": "Pantalla completa",
+    "minimize": "Minimizar",
+    "zoom": "Zoom",
+    "close": "Cerrar ventana",
+    "chooseLanguage": "Idioma: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Actualización lista",
+    "updateReadyMessage": "Se descargó la versión {{version}}. ¿Reiniciar para instalarla?",
+    "restart": "Reiniciar",
+    "later": "Más tarde",
+    "chooseModelsDir": "Elegir carpeta de modelos",
+    "exportHistory": "Exportar historial de práctica",
+    "importHistory": "Importar historial de práctica",
+    "exportLearning": "Exportar tarjetas y progreso",
+    "exportTranscript": "Guardar transcripción",
+    "importLearning": "Importar tarjetas y progreso"
+  },
+  "permission": {
+    "microphone": "Engclaw graba tu voz para comprobar tu pronunciación."
+  }
+}

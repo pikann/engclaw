@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fitxer",
+    "edit": "Edita",
+    "view": "Visualitza",
+    "window": "Finestra",
+    "help": "Ajuda",
+    "language": "Llengua",
+    "about": "Quant a {{name}}",
+    "quit": "Surt de {{name}}",
+    "undo": "Desfés",
+    "redo": "Refés",
+    "cut": "Retalla",
+    "copy": "Copia",
+    "paste": "Enganxa",
+    "selectAll": "Selecciona-ho tot",
+    "reload": "Torna a carregar",
+    "toggleDevTools": "Commuta les eines per a desenvolupadors",
+    "toggleFullScreen": "Commuta la pantalla completa",
+    "minimize": "Minimitza",
+    "zoom": "Zoom",
+    "close": "Tanca la finestra",
+    "chooseLanguage": "Llengua: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "L'actualització està a punt",
+    "updateReadyMessage": "S'ha baixat la versió {{version}}. Voleu reiniciar per instal·lar-la?",
+    "restart": "Reinicia",
+    "later": "Més tard",
+    "chooseModelsDir": "Trieu la carpeta de models",
+    "exportHistory": "Exporta l'historial de pràctica",
+    "importHistory": "Importa l'historial de pràctica",
+    "exportLearning": "Exporta les targetes i el progrés",
+    "exportTranscript": "Desa la transcripció",
+    "importLearning": "Importa les targetes i el progrés"
+  }
+}

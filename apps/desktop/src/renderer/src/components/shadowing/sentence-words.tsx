@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { formatNumber } from '@/lib/format'
 import type { SegmentProsody } from '@engclaw/ipc-contract'
 import { ClickableText } from '@/components/ui/clickable-text'
 import type { IpaToken } from '@/lib/ipa'
@@ -22,21 +23,26 @@ function PitchMark({
       aria-label={t(`screens.shadowing.prosody.pitch.${direction}`)}
       data-testid="shadowing-word-pitch"
       data-direction={direction}
-      className="text-muted-foreground ml-[0.1em] inline size-[0.5em] align-baseline"
+      className="text-muted-foreground ms-[0.1em] inline size-[0.5em] align-baseline"
     />
   )
 }
 
 function PauseMark({ seconds }: { seconds: number }) {
-  const { t } = useTranslation()
-  const label = t('screens.shadowing.prosody.pause', { seconds: seconds.toFixed(2) })
+  const { t, i18n } = useTranslation()
+  const label = t('screens.shadowing.prosody.pause', {
+    seconds: formatNumber(seconds, i18n.language, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }),
+  })
   return (
     <span
       role="img"
       aria-label={label}
       title={label}
       data-testid="shadowing-pause"
-      className="text-muted-foreground ml-[0.3em] text-[0.7em] font-bold"
+      className="text-muted-foreground ms-[0.3em] text-[0.7em] font-bold"
     >
       ‖
     </span>

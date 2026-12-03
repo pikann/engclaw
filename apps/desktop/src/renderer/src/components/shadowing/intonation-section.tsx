@@ -15,7 +15,7 @@ export function IntonationChart({ chart }: { chart: IntonationResult['chart'] })
   const domain = domainOf(nums(chart.reference), nums(chart.user))
   const title = t('screens.shadowing.attempt.chartTitle')
   return (
-    <figure className="space-y-1" data-testid="shadowing-intonation-chart">
+    <figure dir="ltr" className="space-y-1" data-testid="shadowing-intonation-chart">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"

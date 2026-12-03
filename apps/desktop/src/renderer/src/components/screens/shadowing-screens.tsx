@@ -158,7 +158,7 @@ function Sentence({ state, size }: { state: SessionState; size: string }) {
         {SENTENCE.map((w, i) => {
           const isBad = scored && bad.has(w)
           return (
-            <span key={i} className="mr-2 inline-block">
+            <span key={i} className="me-2 inline-block">
               <ClickableWord
                 disabled={state === 'hidden'}
                 className={cn(
@@ -172,12 +172,12 @@ function Sentence({ state, size }: { state: SessionState; size: string }) {
               {scored &&
                 (isBad ? (
                   <AlertTriangle
-                    className="text-destructive ml-0.5 inline size-4"
+                    className="text-destructive ms-0.5 inline size-4"
                     aria-label={t('screens.practice.needsWork')}
                   />
                 ) : (
                   <Check
-                    className="text-success ml-0.5 inline size-4"
+                    className="text-success ms-0.5 inline size-4"
                     aria-label={t('result.chipOk')}
                   />
                 ))}
@@ -202,7 +202,7 @@ function Sentence({ state, size }: { state: SessionState; size: string }) {
 function TranscriptRail() {
   const { t } = useTranslation()
   return (
-    <Pane title={t('screens.shadowing.transcript')} className="border-l">
+    <Pane title={t('screens.shadowing.transcript')} className="border-s">
       <ol className="space-y-1 text-sm">
         {Array.from({ length: 8 }, (_, i) => (
           <li
@@ -210,7 +210,7 @@ function TranscriptRail() {
             aria-current={i === 1 ? 'true' : undefined}
             className={cn('rounded-md px-2 py-1.5', i === 1 && 'bg-primary-soft font-medium')}
           >
-            <span className="text-muted-foreground mr-2 tabular-nums">{i + 1}</span>
+            <span className="text-muted-foreground me-2 tabular-nums">{i + 1}</span>
             {t('screens.shadowing.sampleLine', { n: i + 1 })}
           </li>
         ))}
@@ -371,8 +371,8 @@ function BlankInput({ n, value, status }: { n: number; value: string; status: Bl
       {status !== 'empty' && (
         <span className="text-sm">
           {t(`screens.dictation.status.${status}`)}
-          {status === 'wrong' && <strong className="ml-1">{n === 3 ? 'languages' : 'talk'}</strong>}
-          {status === 'near' && <strong className="ml-1">roots</strong>}
+          {status === 'wrong' && <strong className="ms-1">{n === 3 ? 'languages' : 'talk'}</strong>}
+          {status === 'near' && <strong className="ms-1">roots</strong>}
         </span>
       )}
     </div>

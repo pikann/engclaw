@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "फाइल",
+    "edit": "संपादन",
+    "view": "दृश्य",
+    "window": "विंडो",
+    "help": "मदत",
+    "language": "भाषा",
+    "about": "{{name}} विषयी",
+    "quit": "{{name}} मधून बाहेर पडा",
+    "undo": "पूर्ववत करा",
+    "redo": "पुन्हा करा",
+    "cut": "कट करा",
+    "copy": "कॉपी करा",
+    "paste": "पेस्ट करा",
+    "selectAll": "सर्व निवडा",
+    "reload": "पुन्हा लोड करा",
+    "toggleDevTools": "डेव्हलपर साधने टॉगल करा",
+    "toggleFullScreen": "पूर्ण स्क्रीन टॉगल करा",
+    "minimize": "लहान करा",
+    "zoom": "झूम",
+    "close": "विंडो बंद करा",
+    "chooseLanguage": "भाषा: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "अपडेट तयार आहे",
+    "updateReadyMessage": "आवृत्ती {{version}} डाउनलोड झाली आहे. इन्स्टॉल करण्यासाठी पुन्हा सुरू करायचे?",
+    "restart": "पुन्हा सुरू करा",
+    "later": "नंतर",
+    "chooseModelsDir": "मॉडेल फोल्डर निवडा",
+    "exportHistory": "सरावाचा इतिहास निर्यात करा",
+    "importHistory": "सरावाचा इतिहास आयात करा",
+    "exportLearning": "कार्ड आणि प्रगती निर्यात करा",
+    "exportTranscript": "प्रतिलेख जतन करा",
+    "importLearning": "कार्ड आणि प्रगती आयात करा"
+  }
+}

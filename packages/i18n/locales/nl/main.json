@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Bestand",
+    "edit": "Bewerken",
+    "view": "Weergave",
+    "window": "Venster",
+    "help": "Help",
+    "language": "Taal",
+    "about": "Over {{name}}",
+    "quit": "{{name}} afsluiten",
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw",
+    "cut": "Knippen",
+    "copy": "Kopiëren",
+    "paste": "Plakken",
+    "selectAll": "Alles selecteren",
+    "reload": "Opnieuw laden",
+    "toggleDevTools": "Ontwikkelaarstools in-/uitschakelen",
+    "toggleFullScreen": "Volledig scherm in-/uitschakelen",
+    "minimize": "Minimaliseren",
+    "zoom": "Zoomen",
+    "close": "Venster sluiten",
+    "chooseLanguage": "Taal: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Update gereed",
+    "updateReadyMessage": "Versie {{version}} is gedownload. Opnieuw starten om te installeren?",
+    "restart": "Opnieuw starten",
+    "later": "Later",
+    "chooseModelsDir": "Modelmap kiezen",
+    "exportHistory": "Oefengeschiedenis exporteren",
+    "importHistory": "Oefengeschiedenis importeren",
+    "exportLearning": "Kaarten en voortgang exporteren",
+    "exportTranscript": "Transcript opslaan",
+    "importLearning": "Kaarten en voortgang importeren"
+  }
+}

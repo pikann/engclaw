@@ -1,6 +1,7 @@
 import { useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatDateTime } from '@/lib/format'
 import { Download, Play, Trash2, Upload } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import type { HistoryAttempt, HistoryFileResult } from '@engclaw/ipc-contract'
@@ -12,7 +13,7 @@ const PAGE = 20
 /** Past attempts: replay the recording, delete, export / import as JSON. */
 export function HistoryPanel() {
   const language = useLearningLanguage()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [items, setItems] = useState<HistoryAttempt[]>([])
   const [total, setTotal] = useState(0)
   const [notice, setNotice] = useState<string | null>(null)
@@ -105,9 +106,12 @@ export function HistoryPanel() {
             >
               <span className="w-16 text-lg font-semibold tabular-nums">{Math.round(a.score)}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm">{a.text}</p>
+                {/* Learning-language text takes its own direction inside a right-to-left screen. */}
+                <p dir="auto" className="truncate text-sm">
+                  {a.text}
+                </p>
                 <p className="text-muted-foreground text-xs">
-                  {new Date(a.createdAt).toLocaleString()} · {t(`history.mode_${a.mode}`)} ·{' '}
+                  {formatDateTime(a.createdAt, i18n.language)} · {t(`history.mode_${a.mode}`)} ·{' '}
                   {a.errors.length > 0
                     ? t('history.errors', { count: a.errors.length })
                     : t('history.clean')}

@@ -78,7 +78,7 @@ export function ChapterAsk({
               disabled={!question.trim()}
               aria-label={t('screens.converse.send')}
             >
-              <Send />
+              <Send className="rtl:-scale-x-100" />
             </Button>
           </form>
         </DialogContent>

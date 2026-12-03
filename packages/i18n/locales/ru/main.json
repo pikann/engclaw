@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Файл",
+    "edit": "Правка",
+    "view": "Вид",
+    "window": "Окно",
+    "help": "Справка",
+    "language": "Язык",
+    "about": "О программе {{name}}",
+    "quit": "Выйти из {{name}}",
+    "undo": "Отменить",
+    "redo": "Повторить",
+    "cut": "Вырезать",
+    "copy": "Копировать",
+    "paste": "Вставить",
+    "selectAll": "Выбрать всё",
+    "reload": "Перезагрузить",
+    "toggleDevTools": "Инструменты разработчика",
+    "toggleFullScreen": "Полноэкранный режим",
+    "minimize": "Свернуть",
+    "zoom": "Масштаб",
+    "close": "Закрыть окно",
+    "chooseLanguage": "Язык: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Обновление готово",
+    "updateReadyMessage": "Версия {{version}} загружена. Перезапустить для установки?",
+    "restart": "Перезапустить",
+    "later": "Позже",
+    "chooseModelsDir": "Выберите папку моделей",
+    "exportHistory": "Экспорт истории тренировок",
+    "importHistory": "Импорт истории тренировок",
+    "exportLearning": "Экспорт карточек и прогресса",
+    "exportTranscript": "Сохранить транскрипцию",
+    "importLearning": "Импорт карточек и прогресса"
+  },
+  "permission": {
+    "microphone": "Engclaw записывает ваш голос, чтобы проверить произношение."
+  }
+}

@@ -137,7 +137,7 @@ export function ResultSummary({
                 })
               : t('result.chipOk')
           return (
-            <span key={c.position} className="mr-2 inline-block">
+            <span key={c.position} className="me-2 inline-block">
               <ClickableWord
                 data-testid="word-chip"
                 data-flagged={flagged}
@@ -154,11 +154,11 @@ export function ResultSummary({
               </ClickableWord>
               {flagged ? (
                 <X
-                  className="text-destructive ml-0.5 inline size-4"
+                  className="text-destructive ms-0.5 inline size-4"
                   aria-label={clarity ? label : t('screens.practice.needsWork')}
                 />
               ) : (
-                <Check className="text-success ml-0.5 inline size-4" aria-label={label} />
+                <Check className="text-success ms-0.5 inline size-4" aria-label={label} />
               )}
             </span>
           )
@@ -429,7 +429,7 @@ export function PhonemesDetail({
         </h4>
         <p className="font-mono text-xl" lang="en-fonipa" data-testid="result-expected-sounds">
           {view.chips.map((c) => (
-            <span key={c.position} className="mr-3 inline-block">
+            <span key={c.position} className="me-3 inline-block">
               {c.error?.phones.length
                 ? c.error.phones.map((p, i) => (
                     <span
@@ -562,7 +562,7 @@ export function WordsDetail({
                 aria-pressed={c.position === selected}
                 onClick={() => onSelect(c.position)}
                 className={cn(
-                  'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 flex w-full items-center justify-between rounded-md border px-3 py-1.5 text-left focus-visible:ring-[3px] focus-visible:outline-none',
+                  'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 flex w-full items-center justify-between rounded-md border px-3 py-1.5 text-start focus-visible:ring-[3px] focus-visible:outline-none',
                   c.position === selected && 'bg-primary-soft',
                 )}
               >

@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "ไฟล์",
+    "edit": "แก้ไข",
+    "view": "มุมมอง",
+    "window": "หน้าต่าง",
+    "help": "ช่วยเหลือ",
+    "language": "ภาษา",
+    "about": "เกี่ยวกับ {{name}}",
+    "quit": "ออกจาก {{name}}",
+    "undo": "เลิกทำ",
+    "redo": "ทำซ้ำ",
+    "cut": "ตัด",
+    "copy": "คัดลอก",
+    "paste": "วาง",
+    "selectAll": "เลือกทั้งหมด",
+    "reload": "โหลดใหม่",
+    "toggleDevTools": "สลับเครื่องมือนักพัฒนา",
+    "toggleFullScreen": "สลับเต็มหน้าจอ",
+    "minimize": "ย่อ",
+    "zoom": "ซูม",
+    "close": "ปิดหน้าต่าง",
+    "chooseLanguage": "ภาษา: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "อัปเดตพร้อมแล้ว",
+    "updateReadyMessage": "ดาวน์โหลดเวอร์ชัน {{version}} แล้ว รีสตาร์ตเพื่อติดตั้งหรือไม่",
+    "restart": "รีสตาร์ต",
+    "later": "ภายหลัง",
+    "chooseModelsDir": "เลือกโฟลเดอร์โมเดล",
+    "exportHistory": "ส่งออกประวัติการฝึก",
+    "importHistory": "นำเข้าประวัติการฝึก",
+    "exportLearning": "ส่งออกการ์ดและความคืบหน้า",
+    "exportTranscript": "บันทึกคำถอดเสียง",
+    "importLearning": "นำเข้าการ์ดและความคืบหน้า"
+  }
+}

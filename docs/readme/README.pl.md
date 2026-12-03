@@ -1,0 +1,62 @@
+<!-- Summary of ../../README.md. Corrections by native speakers are welcome. -->
+
+<p align="center">
+  <img src="../../apps/desktop/build/icon.svg" alt="Engclaw" width="128" height="128">
+</p>
+
+<h1 align="center">Engclaw</h1>
+
+[English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · Polski · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+> To streszczenie po polsku. Pełna i aktualna wersja to [README po angielsku](../../README.md).
+
+_Nie stać mnie było na kurs angielskiego, więc zbudowałem własny. Darmowy, otwartoźródłowy i nigdy nie wzdycha nad twoim „th”. Uwaga: ocenia surowo._
+
+[macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Inne pliki i sumy kontrolne](https://github.com/pikann/engclaw/releases/latest)
+
+![Engclaw](../media/practice.gif)
+
+Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do ćwiczenia wymowy angielskiej. Ocenia głoska po głosce, jak mówisz zdanie w porównaniu ze wzorcem, i pozwala na shadowing z filmami z YouTube. Możesz uczyć się angielskiego lub chińskiego (Chiny).
+
+- **Ćwiczenie**: czytaj na głos lub mów swobodnie i sprawdź, które głoski, słowa i intonację poprawić.
+- **Shadowing**: powtarzaj zdania z filmu na YouTube z transkrypcją lub sprawdź się w dyktandzie.
+- **Gra wymowy**: zaliczaj rozdziały słowo po słowie i zbieraj gwiazdki.
+- **Nauka IPA**: poznawaj angielskie dźwięki po kolei, słuchem i głosem.
+- **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i ucz się z fiszek.
+- **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę.
+
+## Jak działa ocena
+
+Wszystko działa na twoim komputerze: model rozpoznaje głoski z nagrania, espeak-ng tworzy oczekiwane, obie sekwencje są porównywane, a każda różnica oznaczana. Wynik w skali do 100 to pomoc, nie egzamin.
+
+## Prywatność
+
+- Bez serwera, bez konta, bez telemetrii.
+- Nagrania, historia i ustawienia zostają na twoim komputerze.
+- Sieć jest używana tylko w razie potrzeby: modele z Hugging Face, wybrany film z YouTube, sprawdzanie aktualizacji na GitHub (można wyłączyć), ilustracje z Wikimedia (można wyłączyć) i twój dostawca AI, jeśli go ustawisz.
+
+## Wymagania
+
+|                      |                                            |
+| -------------------- | ------------------------------------------ |
+| **macOS**            | Tylko Apple Silicon (arm64)                |
+| **Windows / Linux**  | x64                                        |
+| **Miejsce na dysku** | Około 1,5 GB na modele mowy plus aplikacja |
+| **Pamięć**           | Zalecane co najmniej 8 GB RAM              |
+
+## Instalacja
+
+Pobierz plik dla swojego systemu z linków powyżej. Przy pierwszej ocenie Engclaw pokazuje nazwę, rozmiar i licencję modeli i pyta przed pobraniem.
+
+## YouTube
+
+Pobieranie napisów i dźwięku poza oficjalnym odtwarzaczem może naruszać Warunki korzystania z YouTube. Funkcja służy wyłącznie do użytku osobistego i edukacyjnego, a za sposób użycia odpowiadasz ty. Engclaw nie jest powiązany z YouTube ani Google.
+
+## Dokumentacja
+
+- [Podręcznik użytkownika](../user-guide.md) (English)
+- [Współtworzenie](../../CONTRIBUTING.md) (English)
+
+## Licencja
+
+[`GPL-3.0-or-later`](../../LICENSE): GNU GPL v3.0 lub nowsza. [MODEL_LICENSES.md](../../MODEL_LICENSES.md) · [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md)

@@ -9,7 +9,7 @@ export function Toaster() {
     <div
       role="status"
       data-testid="app-toast"
-      className="bg-card fixed right-4 bottom-10 z-[100] flex max-w-sm items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg"
+      className="bg-card fixed end-4 bottom-10 z-[100] flex max-w-sm items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg"
     >
       <span className="flex-1">{toast.message}</span>
       <button

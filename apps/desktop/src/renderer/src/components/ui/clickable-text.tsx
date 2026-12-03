@@ -42,10 +42,12 @@ export function ClickableText({
       return part
     })
   }, [text])
-  if (!lookup || disabled) return <>{text}</>
+  // The words belong to the learning language (English or Chinese), which reads left to right even
+  // inside a right-to-left screen; <bdi> isolates them so punctuation and word order stay put.
+  if (!lookup || disabled) return <bdi dir="ltr">{text}</bdi>
   if (light)
     return (
-      <>
+      <bdi dir="ltr">
         {parts.map((p, i) =>
           p.word === null ? (
             p.text
@@ -60,10 +62,10 @@ export function ClickableText({
             </span>
           ),
         )}
-      </>
+      </bdi>
     )
   return (
-    <>
+    <bdi dir="ltr">
       {parts.map((p, i) =>
         p.word === null ? (
           p.text
@@ -83,6 +85,6 @@ export function ClickableText({
           </ClickableWord>
         ),
       )}
-    </>
+    </bdi>
   )
 }

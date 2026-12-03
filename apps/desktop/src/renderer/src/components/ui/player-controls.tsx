@@ -32,6 +32,7 @@ export function PlayerControls({
   return (
     <div
       role="toolbar"
+      dir="ltr"
       aria-label={t('ds.player.label')}
       className={cn('flex items-center gap-2', className)}
     >

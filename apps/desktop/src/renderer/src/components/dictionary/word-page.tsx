@@ -51,7 +51,7 @@ function MorphemeChips({
               aria-pressed={m.root.id === activeRootId}
               onClick={() => onOpenRoot(m.root.id)}
               className={cn(
-                'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 flex flex-col items-start rounded-lg border px-3 py-1.5 text-left',
+                'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 flex flex-col items-start rounded-lg border px-3 py-1.5 text-start',
                 'hover:bg-primary-soft focus-visible:ring-[3px] focus-visible:outline-none',
                 'aria-pressed:bg-primary-soft aria-pressed:border-primary',
                 m.kind === 'root' && 'border-2',
@@ -361,11 +361,7 @@ function EnglishWord({
   const sounds = useMemo(() => ipaPhones(ipa ?? ''), [ipa])
   const art = useWordArticulation(word.word, sounds)
   return (
-    <article
-      className="space-y-5"
-      data-testid="word-page"
-      aria-labelledby="dict-word-title"
-    >
+    <article className="space-y-5" data-testid="word-page" aria-labelledby="dict-word-title">
       <header className="space-y-2">
         <h2 id="dict-word-title" lang="en" className="text-2xl font-semibold break-words">
           {word.word}
@@ -424,7 +420,7 @@ function EnglishWord({
             <p className="text-muted-foreground text-xs font-medium">
               {t(`dict.pos.${g.pos}`, { defaultValue: g.pos })}
             </p>
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm">
+            <ol className="list-decimal space-y-1.5 ps-5 text-sm">
               {g.senses.map((s, i) => (
                 <li key={i}>
                   {s.definition}

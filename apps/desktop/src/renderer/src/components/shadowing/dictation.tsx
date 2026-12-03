@@ -108,7 +108,7 @@ export function DictationSheet({
               {grade && grade !== 'correct' && (
                 <span
                   data-testid={`dictation-reveal-${blank}`}
-                  className="text-muted-foreground absolute top-[calc(100%-0.35em)] left-0 w-full text-center text-[0.6em] leading-tight whitespace-nowrap"
+                  className="text-muted-foreground absolute top-[calc(100%-0.35em)] start-0 w-full text-center text-[0.6em] leading-tight whitespace-nowrap"
                 >
                   {t(`screens.dictation.status.${GRADE_STATUS[grade]}`)} {tok.word}
                 </span>
@@ -209,7 +209,7 @@ export function DictationRail({
   return (
     <Pane
       title={t('screens.dictation.segments')}
-      className="border-l"
+      className="border-s"
       actions={
         <Badge variant="secondary" className="tabular-nums" data-testid="dictation-score">
           {t('screens.dictation.score', { n: Math.round(score.ratio * 100) })}
@@ -237,7 +237,7 @@ export function DictationRail({
                 data-status={status}
                 onClick={() => onSelect(i)}
                 className={cn(
-                  'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left outline-none focus-visible:ring-[3px]',
+                  'h-auto justify-start whitespace-normal font-normal focus-visible:ring-ring/50 hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start outline-none focus-visible:ring-[3px]',
                   i === index && 'bg-primary-soft font-medium',
                 )}
               >

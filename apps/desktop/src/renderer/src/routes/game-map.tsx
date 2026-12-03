@@ -170,17 +170,30 @@ function RoadMap({
     return () => ro.disconnect()
   }, [])
 
+  // Scroll position the map itself just set. The scroll event that follows is an echo of that, not
+  // the reader moving, so it must not overwrite the remembered position with a transient row (the
+  // layout may still be short while chapters load).
+  const programmatic = useRef<number | null>(null)
+  const scrollTo = (b: HTMLElement, top: number): void => {
+    b.scrollTop = top
+    programmatic.current = b.scrollTop
+  }
+
   const measured = size !== null
   useLayoutEffect(() => {
     const b = box.current
     if (!b || !measured) return
     const l = layoutRef.current
     const index = Math.max(0, Math.min(l.count - 1, anchorOrder - first))
-    b.scrollTop =
+    scrollTo(
+      b,
       initialRow === null
         ? scrollTopFor(l, index, b.clientHeight, 0.66)
-        : scrollTopForCenterRow(l, initialRow, b.clientHeight)
-    centerRow.current = centerRowAt(l, b.scrollTop, b.clientHeight)
+        : scrollTopForCenterRow(l, initialRow, b.clientHeight),
+    )
+    // A remembered row stays the target while the road is still being laid out: a short, early
+    // layout clamps the scroll position, and reading the row back from it would lose the original.
+    centerRow.current = initialRow ?? centerRowAt(l, b.scrollTop, b.clientHeight)
     syncRange(b.scrollTop)
     // Re-anchor only when the world, the requested chapter or the first measurement changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -188,13 +201,23 @@ function RoadMap({
   useLayoutEffect(() => {
     const b = box.current
     if (!b || !measured) return
-    b.scrollTop = scrollTopForCenterRow(layout, centerRow.current, b.clientHeight)
+    scrollTo(b, scrollTopForCenterRow(layout, centerRow.current, b.clientHeight))
     syncRange(b.scrollTop)
   }, [layout, size?.height, measured, syncRange])
 
   const frame = useRef(0)
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const onScroll = (): void => {
+    const at = box.current?.scrollTop
+    if (
+      at !== undefined &&
+      programmatic.current !== null &&
+      Math.abs(at - programmatic.current) < 1
+    ) {
+      programmatic.current = null
+      return
+    }
+    programmatic.current = null
     cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(() => {
       const b = box.current
@@ -203,7 +226,13 @@ function RoadMap({
       syncRange(b.scrollTop)
     })
     clearTimeout(saveTimer.current)
-    saveTimer.current = setTimeout(() => onScrolled(centerRow.current), 200)
+    saveTimer.current = setTimeout(() => {
+      // Read the position now instead of the animation-frame copy, which is stale when frames are
+      // throttled (a busy or background window) and would save the previous row.
+      const b = box.current
+      if (b) centerRow.current = centerRowAt(layoutRef.current, b.scrollTop, b.clientHeight)
+      onScrolled(centerRow.current)
+    }, 200)
   }
   useEffect(
     () => () => {
@@ -405,7 +434,7 @@ function ListView({
                 aria-current={selected === c.order || undefined}
                 onClick={() => onSelect(c.order)}
                 className={cn(
-                  'hover:bg-accent focus-visible:ring-ring flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm focus-visible:ring-2 focus-visible:outline-none',
+                  'hover:bg-accent focus-visible:ring-ring flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-start text-sm focus-visible:ring-2 focus-visible:outline-none',
                   selected === c.order && 'bg-primary-soft',
                   state === 'locked' && 'text-muted-foreground',
                 )}
@@ -713,7 +742,7 @@ export function GameMapPage() {
           <div className="shrink-0 space-y-1 px-6 pt-4">
             <p className="text-sm font-semibold" data-testid="world-title">
               {t('screens.game.worldN', { n: world })}
-              <span className="text-muted-foreground ml-2 font-normal">
+              <span className="text-muted-foreground ms-2 font-normal">
                 {t('screens.game.worldPassed', {
                   passed: worldTally(worldInfo, progress).passed,
                   total: worldInfo.count,

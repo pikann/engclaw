@@ -44,7 +44,7 @@ export function MandarinSoundGuide({
           )}
         </p>
         {!final && item.initial === 'j' && (
-          <ol className="list-decimal space-y-1 pl-5">
+          <ol className="list-decimal space-y-1 ps-5">
             {[0, 1, 2].map((step) => (
               <li key={step}>{guideT(`pronunciation.jSteps.${step}`)}</li>
             ))}

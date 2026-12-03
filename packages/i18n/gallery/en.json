@@ -1,0 +1,245 @@
+{
+  "ping": {
+    "button": "Ping main"
+  },
+  "practice": {
+    "review": "Play your recording ({{time}})"
+  },
+  "result": {
+    "details": "Details"
+  },
+  "ds": {
+    "resize": "Resize panes",
+    "recorder": {
+      "processing": "Analysing…"
+    },
+    "player": {
+      "loop": "Loop sentence"
+    }
+  },
+  "screens": {
+    "practice": {
+      "helper": {
+        "read": "Type or paste a text, then read it aloud."
+      },
+      "input": "Input",
+      "result": "Result",
+      "detail": "Detail",
+      "analyzing": "Analyzing your pronunciation…",
+      "emptyResult": "Record something to see your score",
+      "emptyDetail": "Phonemes, pitch and words appear here after you record.",
+      "tip": "Tip: for “th”, put your tongue between your teeth and blow air gently.",
+      "hearBoth": "Hear both",
+      "tabResult": "Result",
+      "pitchSummary": "Pitch contour: your voice follows the reference closely, with a lower rise on the last word.",
+      "save": "Save",
+      "saved": "Saved",
+      "viewIpa": "IPA",
+      "viewText": "Text",
+      "viewLabel": "Phoneme view",
+      "asIn": "{{sound}} as in “{{word}}”",
+      "playingBoth": "Playing…",
+      "stopBoth": "Stop",
+      "pitchLowTitle": "Low confidence",
+      "pitchLowBody": "Background noise made the pitch unreliable. Treat this chart as a rough guide and try again somewhere quieter."
+    },
+    "shadowing": {
+      "sampleVideo": "Everyday English {{n}}",
+      "progress": "{{done}} of {{total}} sentences",
+      "videoTitle": "Everyday English 2",
+      "focus": "Focus mode",
+      "fluency": "Fluency {{n}}",
+      "accuracy": "Accuracy {{n}}%",
+      "toFix_one": "{{count}} word to fix",
+      "toFix_other": "{{count}} words to fix",
+      "sentenceHidden": "Sentence hidden. Hover or press H to reveal.",
+      "stopped": "Playback stopped.",
+      "sampleLine": "Sample sentence number {{n}} of the video."
+    },
+    "dictation": {
+      "listen": "Listen",
+      "playCount": "Play {{n}} of {{total}}",
+      "answersKept": "Your answers are kept.",
+      "summary": "Summary",
+      "summaryBody": "You got {{right}} of {{total}} sentences right.",
+      "practiseWords": "Practise these words"
+    },
+    "provider": {
+      "title": "Set up your AI partner",
+      "intro": "Converse sends your words and a short analysis to the provider you choose. Audio never leaves your device.",
+      "recommended": "Recommended",
+      "chatgptHint": "Uses your ChatGPT account. No API key needed.",
+      "signingInHint": "Finish signing in in your browser, then come back here.",
+      "signedInAs": "Signed in as {{account}}",
+      "signOut": "Sign out",
+      "signInAgain": "Sign in again",
+      "remove": "Remove",
+      "expiredBody": "Your session expired. Sign in again to keep talking.",
+      "errorBody": "Sign-in did not finish. Check your connection and try again.",
+      "advancedTitle": "Advanced: OpenAI-compatible API",
+      "baseUrl": "Base URL",
+      "apiKey": "API key",
+      "showKey": "Show API key",
+      "model": "Model",
+      "test": "Test connection",
+      "keyRejected": "The provider rejected this key.",
+      "save": "Save",
+      "status": {
+        "signed-out": "Signed out",
+        "signing-in": "Signing in…",
+        "signed-in": "Signed in",
+        "expired": "Session expired",
+        "error": "Error",
+        "api": "API connected"
+      },
+      "successTitle": "You're signed in",
+      "closing": "Closing and starting your conversation…"
+    },
+    "settings": {
+      "nav": "Settings sections",
+      "general": "General",
+      "models": "Models",
+      "provider": "AI provider",
+      "privacy": "Privacy",
+      "about": "About",
+      "active": "Active provider",
+      "providerName": "Provider",
+      "sentTitle": "What is sent",
+      "sent": "Your transcribed words and, for spoken turns, a short text summary of your pronunciation and pace: score, word and sound error rates, up to 5 mispronounced words with expected and heard sounds, words per minute, pause count, and pitch ending and range. Your conversation history is sent with each message.",
+      "notSent": "Your audio, recordings and pitch or energy curves are never sent."
+    },
+    "converse": {
+      "viewLabel": "View",
+      "viewTranscript": "Transcript & cards",
+      "viewCards": "Cards only",
+      "new": "New",
+      "conversations": "Conversations",
+      "search": "Search conversations",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "emptyList": "Say hello to start your first conversation",
+      "feed": "Feed",
+      "cards": "Cards",
+      "sayHello": "Say hello to start",
+      "emptyCards": "No cards yet — they appear as you talk. Switch to the transcript to read along.",
+      "opening": "What did you do yesterday?",
+      "chip": "Pronunciation {{score}}",
+      "chipFix_one": "{{count}} word to fix",
+      "chipFix_other": "{{count}} words to fix",
+      "turn": "Turn {{n}}",
+      "showText": "Show text",
+      "interrupted": "Interrupted — the rest of the reply was not spoken.",
+      "correctionWhy": "Use the past tense for something that already happened.",
+      "pronTip": "Stress the first syllable: MAR-ket.",
+      "marketMeaning": "A place where people buy and sell goods.",
+      "marketExample": "I buy fresh fruit at the market.",
+      "tipTitle": "Past simple",
+      "tipBody": "Add -ed to regular verbs; learn the irregular ones, such as go → went.",
+      "cardError": "This card couldn't be shown. Here is the text instead.",
+      "toolRunning": "Looking up “{{word}}”…",
+      "toolDone": "Looked up “{{word}}”",
+      "toolFailed": "Couldn't look up “{{word}}”",
+      "idle": "Press Space or the mic to start",
+      "phase": "Analysing your pronunciation…",
+      "captionsOff": "Captions are hidden. Audio is unchanged.",
+      "mute": "Mute",
+      "end": "End",
+      "cancelTurn": "Cancel turn",
+      "provider": "Provider: {{name}}",
+      "otherProvider": "Use another provider",
+      "micDisabled": "Microphone off until a provider is set up",
+      "kept": "Your conversation is kept.",
+      "typeInstead": "You can type instead.",
+      "signedInToast": "Signed in to {{provider}}. You can start talking."
+    },
+    "dictionary": {
+      "imageAlt": "Illustration for {{word}}",
+      "imageLoading": "Loading image…",
+      "noImage": "No image available",
+      "imageOffline": "Image unavailable offline",
+      "attribution": "© Jane Doe · CC BY-SA 4.0 · Wikimedia Commons",
+      "verb": "verb",
+      "def1": "Look at something closely to check it.",
+      "def2": "Officially examine a person or place.",
+      "root": "Latin “look”",
+      "example": "She inspected the engine before the trip.",
+      "open": "Open in Dictionary",
+      "setupProvider": "Set up an AI provider",
+      "prompt": {
+        "explain": "Explain “{{word}}” simply",
+        "examples": "Give me 3 examples",
+        "differ": "How is it different from “look at”?",
+        "inContext": "What does it mean here?",
+        "pronounce": "Help me pronounce it"
+      },
+      "search": "Search words",
+      "results": "Search results",
+      "recent": "Recent words",
+      "recentHint": "Type to search, or pick a recent word.",
+      "noResults": "No words match “{{query}}”.",
+      "pickWord": "Pick a word to see its page.",
+      "tryAnother": "Try another spelling, or search by a root such as “spect”.",
+      "sections": "Dictionary sections",
+      "section": {
+        "search": "Search",
+        "roots": "Roots",
+        "flashcards": "Flashcards"
+      },
+      "tabWord": "Word",
+      "tabRoots": "Roots & family",
+      "rootsTitle": "Roots & family",
+      "rootMeaning": "“look” · Latin",
+      "family": "Family",
+      "quiz": "Quiz this root",
+      "pronounce": "Pronounce",
+      "sendPractice": "Send to Practice",
+      "liveHint": "Click a word to open the dictionary. Press Esc to close; focus returns to the word."
+    },
+    "game": {
+      "youAreHere": "You are here",
+      "coach": "Say each word correctly 5 times to pass a chapter.",
+      "gotIt": "Got it",
+      "examplesCount_one": "{{count}} example",
+      "examplesCount_other": "{{count}} examples",
+      "col": {
+        "num": "#",
+        "target": "Target",
+        "kind": "Type",
+        "world": "World",
+        "status": "Status"
+      },
+      "target": "Target",
+      "practice": "Practice",
+      "offlineAudio": "Audio is unavailable offline. Download the voice model or reconnect to hear examples.",
+      "soundFix": "The “{{sound}}” sound came out like “{{heard}}”.",
+      "micExclusive": "Recording is off while you talk to the agent.",
+      "askContext_one": "Context: {{type}} · pronunciation · {{count}} example",
+      "askContext_other": "Context: {{type}} · pronunciation · {{count}} examples",
+      "askReply": "“{{target}}” — here is what it means and how to use it.",
+      "askMic": "Speak to the agent",
+      "closeAsk": "Close",
+      "openConverse": "Open in Converse",
+      "prompt": {
+        "explain": "Explain it simply",
+        "examples": "Give me 3 examples",
+        "sound": "How do I say it?",
+        "when": "When do I use it?",
+        "formal": "Is it formal?",
+        "otherWays": "Other ways to say it",
+        "meaning": "Literal vs real meaning",
+        "origin": "Where does it come from?",
+        "useIt": "Use it in a chat"
+      },
+      "finishedAll": "You finished every chapter!",
+      "bestBeforeN": "Best run: {{n}}",
+      "correctLabel": "Correct",
+      "map": "Map",
+      "wordsToFix": "Words to fix"
+    },
+    "onboarding": {
+      "dictionary": {
+        "pair": "{{from}} – {{to}}"
+      }
+    }
+  }
+}

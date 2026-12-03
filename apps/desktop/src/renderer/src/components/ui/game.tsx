@@ -121,7 +121,7 @@ export function PathConnector({ done }: { done: boolean }) {
       data-done={done || undefined}
       className={cn(
         'block h-6 w-0.5 self-center',
-        done ? 'bg-success' : 'border-node-locked border-l-2 border-dashed',
+        done ? 'bg-success' : 'border-node-locked border-s-2 border-dashed',
       )}
     />
   )

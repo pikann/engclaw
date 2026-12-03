@@ -172,10 +172,13 @@ function HistoryList({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-1 rounded-md px-1 py-1 text-left text-sm font-medium focus-visible:ring-[3px] focus-visible:outline-none"
+        className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-1 rounded-md px-1 py-1 text-start text-sm font-medium focus-visible:ring-[3px] focus-visible:outline-none"
       >
         <ChevronRight
-          className={cn('size-4 shrink-0 transition-transform', open && 'rotate-90')}
+          className={cn(
+            'size-4 shrink-0 transition-transform',
+            open ? 'rotate-90' : 'rtl:-scale-x-100',
+          )}
           aria-hidden="true"
         />
         {t('screens.practice.historyTitle')}
@@ -192,7 +195,7 @@ function HistoryList({
                   type="button"
                   data-testid="practice-history-item"
                   onClick={() => onPick(a.text)}
-                  className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-2 px-3 py-2 text-left focus-visible:ring-[3px] focus-visible:outline-none"
+                  className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-2 px-3 py-2 text-start focus-visible:ring-[3px] focus-visible:outline-none"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm">{a.text}</span>
@@ -578,6 +581,7 @@ export function PracticeScreen() {
       </Label>
       <Textarea
         id="practice-text"
+        dir="auto"
         ref={textRef}
         data-testid="practice-text"
         rows={4}
@@ -688,12 +692,12 @@ export function PracticeScreen() {
           </p>
           {!missing && <p className="text-muted-foreground">{t('screens.practice.keptAudio')}</p>}
           {engineStopped && s.error.message && (
-            <p
-              data-testid="practice-error-detail"
-              className="text-muted-foreground text-sm break-words"
-            >
-              {s.error.message}
-            </p>
+            <details className="text-muted-foreground text-sm">
+              <summary className="cursor-pointer">{t('practice.error.technicalDetails')}</summary>
+              <p data-testid="practice-error-detail" className="break-words">
+                {s.error.message}
+              </p>
+            </details>
           )}
           {missing ? (
             <Button
@@ -736,6 +740,7 @@ export function PracticeScreen() {
                 ).map((ex) => (
                   <Button
                     key={ex}
+                    lang={language === 'zh' ? 'zh-CN' : 'en'}
                     variant="secondary"
                     size="xs"
                     data-testid="practice-example"

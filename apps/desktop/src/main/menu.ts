@@ -1,6 +1,10 @@
 import { app, BrowserWindow, Menu, dialog, type MenuItemConstructorOptions } from 'electron'
-import { SUPPORTED_LOCALES, type Locale } from '@engclaw/i18n'
+import { pickerLocales, localeName, type Locale } from '@engclaw/i18n'
+import { IPC } from '@engclaw/ipc-contract'
 import { t } from './i18n'
+
+/** Up to this many languages the menu lists them all; beyond it one item opens the searchable picker. */
+const MENU_LIST_LIMIT = 8
 
 export function buildMenu(current: Locale, onLanguage: (l: Locale) => void): void {
   const isMac = process.platform === 'darwin'
@@ -20,39 +24,60 @@ export function buildMenu(current: Locale, onLanguage: (l: Locale) => void): voi
       : []),
     {
       label: t('menu.file'),
-      submenu: [isMac ? { role: 'close' } : { role: 'quit', label: t('menu.quit', { name }) }],
+      submenu: [
+        isMac
+          ? { role: 'close', label: t('menu.close') }
+          : { role: 'quit', label: t('menu.quit', { name }) },
+      ],
     },
     {
       label: t('menu.edit'),
       submenu: [
-        { role: 'undo' },
-        { role: 'redo' },
+        { role: 'undo', label: t('menu.undo') },
+        { role: 'redo', label: t('menu.redo') },
         { type: 'separator' },
-        { role: 'cut' },
-        { role: 'copy' },
-        { role: 'paste' },
-        { role: 'selectAll' },
+        { role: 'cut', label: t('menu.cut') },
+        { role: 'copy', label: t('menu.copy') },
+        { role: 'paste', label: t('menu.paste') },
+        { role: 'selectAll', label: t('menu.selectAll') },
       ],
     },
     {
       label: t('menu.view'),
       submenu: [
-        { role: 'reload' },
-        { role: 'toggleDevTools' },
+        { role: 'reload', label: t('menu.reload') },
+        { role: 'toggleDevTools', label: t('menu.toggleDevTools') },
         { type: 'separator' },
-        { role: 'togglefullscreen' },
+        { role: 'togglefullscreen', label: t('menu.toggleFullScreen') },
       ],
     },
     {
       label: t('menu.language'),
-      submenu: SUPPORTED_LOCALES.map((l) => ({
-        label: t(`language.${l}`, { ns: 'common' }),
-        type: 'radio' as const,
-        checked: l === current,
-        click: () => onLanguage(l),
-      })),
+      submenu:
+        pickerLocales().length <= MENU_LIST_LIMIT
+          ? pickerLocales().map((l) => ({
+              label: localeName(l),
+              type: 'radio' as const,
+              checked: l === current,
+              click: () => onLanguage(l),
+            }))
+          : [
+              {
+                label: t('menu.chooseLanguage', { language: localeName(current) }),
+                click: () => {
+                  const win = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
+                  win?.webContents.send(IPC.settingsOpenLanguagePicker, null)
+                },
+              },
+            ],
     },
-    { label: t('menu.window'), submenu: [{ role: 'minimize' }, { role: 'zoom' }] },
+    {
+      label: t('menu.window'),
+      submenu: [
+        { role: 'minimize', label: t('menu.minimize') },
+        { role: 'zoom', label: t('menu.zoom') },
+      ],
+    },
   ]
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }

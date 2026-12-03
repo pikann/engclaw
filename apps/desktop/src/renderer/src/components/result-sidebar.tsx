@@ -40,7 +40,7 @@ export function ResultSidebar({
     <aside
       aria-label={label}
       data-testid={testId}
-      className={cn('flex min-h-0 min-w-0 flex-col border-l', className)}
+      className={cn('flex min-h-0 min-w-0 flex-col border-s', className)}
     >
       {header}
       {children}

@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fail",
+    "edit": "Redigeeri",
+    "view": "Vaade",
+    "window": "Aken",
+    "help": "Abi",
+    "language": "Keel",
+    "about": "Teave: {{name}}",
+    "quit": "Välju: {{name}}",
+    "undo": "Võta tagasi",
+    "redo": "Tee uuesti",
+    "cut": "Lõika",
+    "copy": "Kopeeri",
+    "paste": "Kleebi",
+    "selectAll": "Vali kõik",
+    "reload": "Laadi uuesti",
+    "toggleDevTools": "Lülita arendaja tööriistad",
+    "toggleFullScreen": "Lülita täisekraan",
+    "minimize": "Minimeeri",
+    "zoom": "Suumi",
+    "close": "Sulge aken",
+    "chooseLanguage": "Keel: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Värskendus on valmis",
+    "updateReadyMessage": "Versioon {{version}} on alla laaditud. Kas taaskäivitada installimiseks?",
+    "restart": "Taaskäivita",
+    "later": "Hiljem",
+    "chooseModelsDir": "Valige mudelite kaust",
+    "exportHistory": "Ekspordi harjutuste ajalugu",
+    "importHistory": "Impordi harjutuste ajalugu",
+    "exportLearning": "Ekspordi kaardid ja edenemine",
+    "exportTranscript": "Salvesta ärakiri",
+    "importLearning": "Impordi kaardid ja edenemine"
+  }
+}

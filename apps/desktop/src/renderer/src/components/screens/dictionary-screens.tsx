@@ -108,7 +108,7 @@ export function EntryBody({
             </Button>
             <Badge variant="secondary">{t('screens.dictionary.verb')}</Badge>
           </p>
-          <ol className="list-decimal space-y-1 pl-5 text-sm">
+          <ol className="list-decimal space-y-1 ps-5 text-sm">
             <li>{t('screens.dictionary.def1')}</li>
             <li>{t('screens.dictionary.def2')}</li>
           </ol>
@@ -223,13 +223,13 @@ function ResultsList({ state }: { state: PageState }) {
       <div className="relative">
         <Search
           aria-hidden="true"
-          className="text-muted-foreground absolute top-2.5 left-2.5 size-4"
+          className="text-muted-foreground absolute top-2.5 start-2.5 size-4"
         />
         <Input
           aria-label={t('screens.dictionary.search')}
           placeholder={t('screens.dictionary.search')}
           defaultValue={query}
-          className="pl-8"
+          className="ps-8"
           readOnly
         />
       </div>
@@ -413,7 +413,7 @@ export function LiveDictionaryDemo({ image, ask }: { image: ImageState; ask: Ask
     <div className="space-y-3" data-testid="live-dictionary">
       <p className="text-2xl leading-loose">
         {['They', 'will', 'inspect', 'the', 'market', 'tomorrow'].map((w) => (
-          <span key={w} className="mr-2 inline-block">
+          <span key={w} className="me-2 inline-block">
             <ClickableWord aria-expanded={word === w} onClick={() => setWord(w)}>
               {w}
             </ClickableWord>

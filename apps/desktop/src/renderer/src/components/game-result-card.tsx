@@ -63,11 +63,11 @@ export function ChapterResultCard({
       {previous && (
         <>
           <Table className="w-full caption-top text-sm" data-testid="game-compare">
-            <TableCaption className="text-muted-foreground mt-0 mb-1 caption-top text-left text-xs font-medium">
+            <TableCaption className="text-muted-foreground mt-0 mb-1 caption-top text-start text-xs font-medium">
               {t('screens.game.compare')}
             </TableCaption>
             <TableHeader>
-              <TableRow className="text-muted-foreground text-left text-xs">
+              <TableRow className="text-muted-foreground text-start text-xs">
                 <TableHead scope="col" className="h-auto px-0 pb-1 font-medium">
                   <span className="sr-only">{t('screens.game.col.stars')}</span>
                 </TableHead>
@@ -81,7 +81,7 @@ export function ChapterResultCard({
             </TableHeader>
             <TableBody>
               <TableRow>
-                <TableHead scope="row" className="h-auto px-0 py-1.5 text-left font-normal">
+                <TableHead scope="row" className="h-auto px-0 py-1.5 text-start font-normal">
                   {t('screens.game.col.stars')}
                 </TableHead>
                 <TableCell className="px-0">
@@ -92,7 +92,7 @@ export function ChapterResultCard({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableHead scope="row" className="h-auto px-0 py-1.5 text-left font-normal">
+                <TableHead scope="row" className="h-auto px-0 py-1.5 text-start font-normal">
                   {t('screens.game.avgScore')}
                 </TableHead>
                 <TableCell className="px-0 tabular-nums" data-testid="game-compare-this">

@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "ফাইল",
+    "edit": "সম্পাদনা",
+    "view": "দেখুন",
+    "window": "উইন্ডো",
+    "help": "সহায়তা",
+    "language": "ভাষা",
+    "about": "{{name}} সম্পর্কে",
+    "quit": "{{name}} থেকে বেরিয়ে যান",
+    "undo": "পূর্বাবস্থায়",
+    "redo": "আবার করুন",
+    "cut": "কাটুন",
+    "copy": "কপি",
+    "paste": "পেস্ট",
+    "selectAll": "সব নির্বাচন",
+    "reload": "পুনরায় লোড",
+    "toggleDevTools": "ডেভেলপার টুল টগল",
+    "toggleFullScreen": "পূর্ণ পর্দা টগল",
+    "minimize": "ছোট করুন",
+    "zoom": "জুম",
+    "close": "উইন্ডো বন্ধ করুন",
+    "chooseLanguage": "ভাষা: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "আপডেট প্রস্তুত",
+    "updateReadyMessage": "সংস্করণ {{version}} ডাউনলোড হয়েছে। ইনস্টল করতে পুনরায় চালু করবেন?",
+    "restart": "পুনরায় চালু করুন",
+    "later": "পরে",
+    "chooseModelsDir": "মডেল ফোল্ডার বাছুন",
+    "exportHistory": "অনুশীলনের ইতিহাস রপ্তানি করুন",
+    "importHistory": "অনুশীলনের ইতিহাস আমদানি করুন",
+    "exportLearning": "কার্ড ও অগ্রগতি রপ্তানি করুন",
+    "exportTranscript": "প্রতিলিপি সংরক্ষণ করুন",
+    "importLearning": "কার্ড ও অগ্রগতি আমদানি করুন"
+  }
+}

@@ -15,6 +15,9 @@ import { Button } from '@/components/ui/button'
 import type { ConnectionStatus } from '@/components/ui/provider-form'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { setThemePreference, useThemePreference } from '@/lib/theme'
+import { addGalleryStrings } from '@/lib/gallery-strings'
+
+addGalleryStrings()
 
 const SIZES = [
   { w: 960, h: 600 },

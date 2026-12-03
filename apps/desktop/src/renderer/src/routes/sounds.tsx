@@ -68,7 +68,7 @@ function WorldRoad({
         <h3 id={`world-${land}`} className="text-sm font-semibold">
           {worldName(land)}
           <span
-            className="text-muted-foreground ml-2 font-normal"
+            className="text-muted-foreground ms-2 font-normal"
             data-testid={`sound-land-${land}-count`}
           >
             {t('screens.game.worldPassed', { passed: done, total: sounds.length })}

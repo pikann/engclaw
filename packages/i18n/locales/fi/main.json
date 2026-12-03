@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Arkisto",
+    "edit": "Muokkaa",
+    "view": "Näytä",
+    "window": "Ikkuna",
+    "help": "Ohje",
+    "language": "Kieli",
+    "about": "Tietoja: {{name}}",
+    "quit": "Lopeta {{name}}",
+    "undo": "Kumoa",
+    "redo": "Tee uudelleen",
+    "cut": "Leikkaa",
+    "copy": "Kopioi",
+    "paste": "Liitä",
+    "selectAll": "Valitse kaikki",
+    "reload": "Lataa uudelleen",
+    "toggleDevTools": "Kehittäjätyökalut päälle/pois",
+    "toggleFullScreen": "Koko näyttö päälle/pois",
+    "minimize": "Pienennä",
+    "zoom": "Zoomaa",
+    "close": "Sulje ikkuna",
+    "chooseLanguage": "Kieli: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Päivitys on valmis",
+    "updateReadyMessage": "Versio {{version}} on ladattu. Käynnistetäänkö uudelleen sen asentamiseksi?",
+    "restart": "Käynnistä uudelleen",
+    "later": "Myöhemmin",
+    "chooseModelsDir": "Valitse mallikansio",
+    "exportHistory": "Vie harjoitushistoria",
+    "importHistory": "Tuo harjoitushistoria",
+    "exportLearning": "Vie kortit ja edistyminen",
+    "exportTranscript": "Tallenna litteraatti",
+    "importLearning": "Tuo kortit ja edistyminen"
+  }
+}

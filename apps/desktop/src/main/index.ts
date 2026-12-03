@@ -3,7 +3,7 @@ import { app, BrowserWindow, net, protocol, systemPreferences, utilityProcess } 
 import { join, normalize } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { IPC, type YouTubeResult } from '@engclaw/ipc-contract'
-import { isLocale, type Locale } from '@engclaw/i18n'
+import { isLocale, registerPseudoLocale, type Locale } from '@engclaw/i18n'
 import { changeMainLanguage, initMainI18n } from './i18n'
 import { handle } from './ipc'
 import { buildMenu } from './menu'
@@ -167,6 +167,9 @@ async function setLanguage(next: Locale): Promise<void> {
   for (const w of BrowserWindow.getAllWindows())
     w.webContents.send(IPC.settingsLanguageChanged, next)
 }
+
+// The pseudo-locale (en-XA) is for development builds and the gallery/E2E build only.
+if (import.meta.env.DEV || import.meta.env['VITE_DESIGN_SYSTEM'] === '1') registerPseudoLocale()
 
 void app.whenReady().then(async () => {
   language = loadLanguage()

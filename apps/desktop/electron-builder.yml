@@ -44,6 +44,7 @@ mac:
   entitlementsInherit: build/entitlements.mac.plist
   hardenedRuntime: true
   extendInfo:
+    # English default; translations come from main.json through build/mac-localizations.cjs.
     NSMicrophoneUsageDescription: Engclaw records your voice to check your pronunciation.
 win:
   files:
@@ -51,6 +52,38 @@ win:
     - '!**/node_modules/better-sqlite3/prebuilds/{linux*,darwin*,win32-arm64*}'
     - '!**/node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
   target: nsis
+# The Windows installer follows the system language and falls back to English (the first entry). It
+# covers the app's wave 1 languages and Vietnamese (checked by tests/surfaces-i18n.test.ts), plus the
+# other app languages NSIS ships.
+nsis:
+  installerLanguages:
+    - en_US
+    - vi_VN
+    - es_ES
+    - pt_BR
+    - fr_FR
+    - de_DE
+    - it_IT
+    - pl_PL
+    - ru_RU
+    - uk_UA
+    - tr_TR
+    - id_ID
+    - zh_CN
+    - zh_TW
+    - ja_JP
+    - ko_KR
+    - nl_NL
+    - da_DK
+    - sv_SE
+    - nb_NO
+    - fi_FI
+    - pt_PT
+    - cs_CZ
+    - sk_SK
+    - hu_HU
+    - ar_SA
+    - th_TH
 linux:
   files:
     - '!**/node_modules/onnxruntime-node/bin/napi-v6/{win32,darwin}/**'

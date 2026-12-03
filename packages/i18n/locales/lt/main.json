@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Failas",
+    "edit": "Redaguoti",
+    "view": "Rodinys",
+    "window": "Langas",
+    "help": "Žinynas",
+    "language": "Kalba",
+    "about": "Apie {{name}}",
+    "quit": "Išeiti iš {{name}}",
+    "undo": "Atšaukti",
+    "redo": "Pakartoti",
+    "cut": "Iškirpti",
+    "copy": "Kopijuoti",
+    "paste": "Įklijuoti",
+    "selectAll": "Pažymėti viską",
+    "reload": "Įkelti iš naujo",
+    "toggleDevTools": "Perjungti kūrėjo įrankius",
+    "toggleFullScreen": "Perjungti viso ekrano režimą",
+    "minimize": "Sumažinti",
+    "zoom": "Keisti mastelį",
+    "close": "Uždaryti langą",
+    "chooseLanguage": "Kalba: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Naujinys paruoštas",
+    "updateReadyMessage": "Versija {{version}} atsisiųsta. Paleisti iš naujo, kad įdiegtumėte?",
+    "restart": "Paleisti iš naujo",
+    "later": "Vėliau",
+    "chooseModelsDir": "Pasirinkite modelių aplanką",
+    "exportHistory": "Eksportuoti pratybų istoriją",
+    "importHistory": "Importuoti pratybų istoriją",
+    "exportLearning": "Eksportuoti korteles ir pažangą",
+    "exportTranscript": "Išsaugoti nuorašą",
+    "importLearning": "Importuoti korteles ir pažangą"
+  }
+}

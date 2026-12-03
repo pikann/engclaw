@@ -344,7 +344,7 @@ function Stage({
             readOnly
           />
           <Button size="icon" aria-label={t('screens.converse.send')}>
-            <Send />
+            <Send className="rtl:-scale-x-100" />
           </Button>
         </div>
       )}
@@ -383,12 +383,12 @@ function ConversationList({ empty }: { empty: boolean }) {
       <div className="relative">
         <Search
           aria-hidden="true"
-          className="text-muted-foreground absolute top-2.5 left-2.5 size-4"
+          className="text-muted-foreground absolute top-2.5 start-2.5 size-4"
         />
         <Input
           aria-label={t('screens.converse.search')}
           placeholder={t('screens.converse.search')}
-          className="pl-8"
+          className="ps-8"
           readOnly
         />
       </div>
@@ -549,8 +549,8 @@ export function ConverseScreen({
         <div
           className={cn(
             'bg-card absolute top-12 bottom-7 z-10 w-72',
-            compact ? 'left-16' : 'left-60',
-            'space-y-2 overflow-auto border-r p-3 shadow-lg',
+            compact ? 'start-16' : 'start-60',
+            'space-y-2 overflow-auto border-e p-3 shadow-lg',
           )}
           data-testid="list-drawer"
         >
@@ -564,7 +564,7 @@ export function ConverseScreen({
         <p
           role="status"
           data-testid="signed-in-toast"
-          className="bg-card absolute right-4 bottom-10 z-10 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg"
+          className="bg-card absolute end-4 bottom-10 z-10 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg"
         >
           <CheckCircle2 aria-hidden="true" className="text-success size-4" />
           {t('screens.converse.signedInToast', { provider: 'ChatGPT' })}

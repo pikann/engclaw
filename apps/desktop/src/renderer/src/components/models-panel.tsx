@@ -20,7 +20,7 @@ import { removingOldMakesRoom } from '@/lib/model-download'
  * delete / re-download, offline-ready state, and the models-folder shortcuts.
  */
 export function ModelsPanel() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [models, setModels] = useState<ModelStatus[]>([])
   const [dir, setDir] = useState('')
   const [progress, setProgress] = useState<Record<string, ModelProgress>>({})
@@ -94,7 +94,7 @@ export function ModelsPanel() {
               <div>
                 <div className="font-medium">{m.name}</div>
                 <div className="text-muted-foreground text-xs">
-                  {t('models.size', { size: formatBytes(m.sizeBytes) })} ·{' '}
+                  {t('models.size', { size: formatBytes(m.sizeBytes, i18n.language) })} ·{' '}
                   {t('models.license', { license: m.license })}
                 </div>
               </div>
@@ -115,15 +115,15 @@ export function ModelsPanel() {
                 <Progress value={pct} />
                 <div className="text-muted-foreground text-xs">
                   {t('models.progress', {
-                    received: formatBytes(p?.receivedBytes ?? 0),
-                    total: formatBytes(p?.totalBytes ?? m.sizeBytes),
+                    received: formatBytes(p?.receivedBytes ?? 0, i18n.language),
+                    total: formatBytes(p?.totalBytes ?? m.sizeBytes, i18n.language),
                   })}
                 </div>
               </div>
             )}
             {m.state !== 'ready' && m.freedBytes > 0 && (
               <p className="text-muted-foreground text-xs" data-testid={`model-frees-${m.id}`}>
-                {t('models.dl.frees', { size: formatBytes(m.freedBytes) })}
+                {t('models.dl.frees', { size: formatBytes(m.freedBytes, i18n.language) })}
               </p>
             )}
             {errors[m.id] && <Alert variant="error">{errors[m.id]}</Alert>}

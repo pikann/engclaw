@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fișier",
+    "edit": "Editare",
+    "view": "Vizualizare",
+    "window": "Fereastră",
+    "help": "Ajutor",
+    "language": "Limbă",
+    "about": "Despre {{name}}",
+    "quit": "Ieșire din {{name}}",
+    "undo": "Anulează",
+    "redo": "Refă",
+    "cut": "Taie",
+    "copy": "Copiază",
+    "paste": "Lipește",
+    "selectAll": "Selectează tot",
+    "reload": "Reîncarcă",
+    "toggleDevTools": "Comută instrumentele de dezvoltare",
+    "toggleFullScreen": "Comută ecranul complet",
+    "minimize": "Minimizează",
+    "zoom": "Mărire",
+    "close": "Închide fereastra",
+    "chooseLanguage": "Limbă: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Actualizarea este pregătită",
+    "updateReadyMessage": "Versiunea {{version}} a fost descărcată. Reporniți pentru a o instala?",
+    "restart": "Repornește",
+    "later": "Mai târziu",
+    "chooseModelsDir": "Alegeți dosarul de modele",
+    "exportHistory": "Exportă istoricul exersării",
+    "importHistory": "Importă istoricul exersării",
+    "exportLearning": "Exportă cardurile și progresul",
+    "exportTranscript": "Salvează transcrierea",
+    "importLearning": "Importă cardurile și progresul"
+  }
+}

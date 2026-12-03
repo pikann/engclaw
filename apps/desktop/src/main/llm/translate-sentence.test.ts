@@ -174,3 +174,57 @@ describe('subtitle translation', () => {
     ).resolves.toEqual({ ok: false, code: 'FAILED' })
   })
 })
+
+describe('translating into languages that are not written in Latin script', () => {
+  const instructionsOf = (fetch: ReturnType<typeof vi.fn<FetchLike>>): string =>
+    String(fetch.mock.calls[0]![1].body)
+
+  it.each(['zh', 'zh-CN', 'zh-Hans'])(
+    'does not ask the provider to translate Mandarin into %s, which it already is',
+    async (target) => {
+      const fetch = vi.fn<FetchLike>()
+      await expect(
+        translateSentence({ text: '早上好。', source: 'zh', target }, config, fetch),
+      ).resolves.toEqual({ ok: true, text: '早上好。' })
+      expect(fetch).not.toHaveBeenCalled()
+    },
+  )
+
+  it('still converts Mandarin subtitles for a Traditional Chinese reader', async () => {
+    const fetch = vi.fn<FetchLike>().mockResolvedValue(completion('早安，歡迎。'))
+    await expect(
+      translateSentence({ text: '早上好，欢迎。', source: 'zh', target: 'zh-TW' }, config, fetch),
+    ).resolves.toEqual({ ok: true, text: '早安，歡迎。' })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['zh-CN', '早上好。'],
+    ['zh-TW', '早安。'],
+    ['ja', '早く起きてください。'],
+  ])('accepts Chinese characters in a %s translation', async (target, answer) => {
+    const fetch = vi.fn<FetchLike>().mockResolvedValue(completion(answer))
+    await expect(translateSentence({ ...subtitle, target }, config, fetch)).resolves.toEqual({
+      ok: true,
+      text: answer,
+    })
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(instructionsOf(fetch)).not.toContain('Latin script')
+  })
+
+  it.each(['ru', 'ar', 'hi', 'ko', 'sr'])(
+    'asks for the standard script, not Latin letters, in %s',
+    async (target) => {
+      const fetch = vi.fn<FetchLike>().mockResolvedValue(completion('ok'))
+      await translateSentence({ ...subtitle, target }, config, fetch)
+      expect(instructionsOf(fetch)).not.toContain('Latin script')
+      expect(instructionsOf(fetch)).toContain('standard writing system')
+    },
+  )
+
+  it('still asks for Latin script in Latin-script languages', async () => {
+    const fetch = vi.fn<FetchLike>().mockResolvedValue(completion('Buenos días.'))
+    await translateSentence({ ...subtitle, target: 'es' }, config, fetch)
+    expect(instructionsOf(fetch)).toContain('Latin script')
+  })
+})

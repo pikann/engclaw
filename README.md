@@ -4,6 +4,8 @@
 
 <h1 align="center">Engclaw</h1>
 
+**Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
+
 <p align="center">
   <em>Couldn't afford an English course, so I built one. Free, open source, and it never sighs at my "th".<br>
   Fair warning: it's a tough grader.</em>
@@ -24,7 +26,7 @@
   <img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the score appears with the mispronounced word 'hello' marked, then Hear it plays the word while the mouth and tongue animate for each sound" width="760">
 </p>
 
-Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the UI remains available in English and Vietnamese. Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
+Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
 
 - **Practice**: read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.
 - **Shadowing**: repeat sentences from a YouTube video with a transcript, or test yourself with dictation.
@@ -75,17 +77,17 @@ The full list is also shown in the app under Settings → Privacy.
 
 Please read this before installing; these are the honest limits of the current release.
 
-|                      |                                                                                                                                                                                                                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                        |
-| **Windows**          | x64.                                                                                                                                                                                                                                                                                                   |
-| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                             |
-| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB). |
-| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU. |
+|                      |                                                                                                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                 |
+| **Windows**          | x64.                                                                                                                                                                                                                                                                            |
+| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                      |
+| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                            |
+| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.        |
 | **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower. |
-| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                  |
-| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. Mandarin dictionary definitions are in English. Game and flashcards currently have English content only. The interface is English and Vietnamese.                                                                                                                                                                                                                        |
-| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                       |
+| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                           |
+| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. Mandarin dictionary definitions are in English. Game and flashcards currently have English content only. The interface is available in 48 languages.                |
+| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                |
 
 ## Install
 
@@ -95,12 +97,12 @@ Use the download buttons at the top of this page (or pick a file from [GitHub Re
 
 Models are never committed. Two small ones, for speech detection and pitch, ship in the installer. The rest are downloaded from Hugging Face Hub the first time a feature needs them, verified by SHA-256 checksum, and stored in the app data directory (you can change the folder in Settings → AI models). The app uses a fixed set of models, pinned by revision in [`apps/desktop/resources/models.json`](apps/desktop/resources/models.json); licenses are listed in [MODEL_LICENSES.md](MODEL_LICENSES.md). The selected learning language determines which models are needed. Mandarin uses its own ASR model and the bundled espeak-ng Mandarin voice, and does not require the English transcription or Kokoro models.
 
-| Model                                           | Used for                  | Download size | License    |
-| ----------------------------------------------- | ------------------------- | ------------- | ---------- |
-| Phone recognizer, `wav2vec2-lv-60-espeak-cv-ft` | Pronunciation, game       | about 1.26 GB | Apache-2.0 |
-| Speech recognition, Moonshine v2 Small (English) | Practice, Converse, generated transcripts | about 142 MB | MIT        |
+| Model                                                             | Used for                                  | Download size | License    |
+| ----------------------------------------------------------------- | ----------------------------------------- | ------------- | ---------- |
+| Phone recognizer, `wav2vec2-lv-60-espeak-cv-ft`                   | Pronunciation, game                       | about 1.26 GB | Apache-2.0 |
+| Speech recognition, Moonshine v2 Small (English)                  | Practice, Converse, generated transcripts | about 142 MB  | MIT        |
 | Mandarin speech recognition, wav2vec2-large-xlsr-53-chinese-zh-cn | Mandarin Practice, Shadowing and Converse | about 1.28 GB | Apache-2.0 |
-| Reference voice, Kokoro-82M                     | Hear it, examples         | about 93 MB   | Apache-2.0 |
+| Reference voice, Kokoro-82M                                       | Hear it, examples                         | about 93 MB   | Apache-2.0 |
 
 The phone and Mandarin recognizers run at original fp32 precision; int8 was tested on the phone recognizer and rejected because it changed its output too much. English transcription uses Moonshine's official 8-bit files, and the reference voice its 8-bit file; both run on the CPU. See [docs/model-export.md](docs/model-export.md) for how the ONNX files are produced.
 

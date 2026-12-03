@@ -99,7 +99,7 @@ function LearningAppLayout() {
           e.preventDefault()
           document.getElementById('main-content')?.focus()
         }}
-        className="bg-background text-foreground focus-visible:ring-ring/50 sr-only z-50 rounded-md px-3 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus-visible:ring-[3px]"
+        className="bg-background text-foreground focus-visible:ring-ring/50 sr-only z-50 rounded-md px-3 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus-visible:ring-[3px]"
       >
         {t('skipToContent')}
       </a>

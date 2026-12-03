@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "ملف",
+    "edit": "تحرير",
+    "view": "عرض",
+    "window": "نافذة",
+    "help": "مساعدة",
+    "language": "اللغة",
+    "about": "حول {{name}}",
+    "quit": "إنهاء {{name}}",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "selectAll": "تحديد الكل",
+    "reload": "إعادة التحميل",
+    "toggleDevTools": "تبديل أدوات المطوّر",
+    "toggleFullScreen": "تبديل ملء الشاشة",
+    "minimize": "تصغير",
+    "zoom": "تكبير",
+    "close": "إغلاق النافذة",
+    "chooseLanguage": "اللغة: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "التحديث جاهز",
+    "updateReadyMessage": "تم تنزيل الإصدار {{version}}. هل تريد إعادة التشغيل للتثبيت؟",
+    "restart": "إعادة التشغيل",
+    "later": "لاحقًا",
+    "chooseModelsDir": "اختر مجلد النماذج",
+    "exportHistory": "تصدير سجل التدريب",
+    "importHistory": "استيراد سجل التدريب",
+    "exportLearning": "تصدير البطاقات والتقدم",
+    "exportTranscript": "حفظ النص المفرَّغ",
+    "importLearning": "استيراد البطاقات والتقدم"
+  }
+}

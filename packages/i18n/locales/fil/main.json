@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "File",
+    "edit": "I-edit",
+    "view": "Tingnan",
+    "window": "Window",
+    "help": "Tulong",
+    "language": "Wika",
+    "about": "Tungkol sa {{name}}",
+    "quit": "Umalis sa {{name}}",
+    "undo": "I-undo",
+    "redo": "I-redo",
+    "cut": "I-cut",
+    "copy": "Kopyahin",
+    "paste": "I-paste",
+    "selectAll": "Piliin lahat",
+    "reload": "I-reload",
+    "toggleDevTools": "I-toggle ang mga tool ng developer",
+    "toggleFullScreen": "I-toggle ang full screen",
+    "minimize": "I-minimize",
+    "zoom": "I-zoom",
+    "close": "Isara ang window",
+    "chooseLanguage": "Wika: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Handa na ang update",
+    "updateReadyMessage": "Na-download na ang bersyon {{version}}. I-restart para i-install?",
+    "restart": "I-restart",
+    "later": "Mamaya",
+    "chooseModelsDir": "Piliin ang folder ng mga modelo",
+    "exportHistory": "I-export ang kasaysayan ng pagsasanay",
+    "importHistory": "I-import ang kasaysayan ng pagsasanay",
+    "exportLearning": "I-export ang mga card at progreso",
+    "exportTranscript": "I-save ang transcript",
+    "importLearning": "I-import ang mga card at progreso"
+  }
+}

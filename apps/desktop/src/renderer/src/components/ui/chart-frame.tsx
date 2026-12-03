@@ -22,7 +22,7 @@ export function ChartFrame({
       className={cn('bg-card text-card-foreground space-y-2 rounded-lg border p-4', className)}
     >
       <figcaption className="text-sm font-medium">{title}</figcaption>
-      <div role="img" aria-label={`${title}. ${summary}`}>
+      <div role="img" dir="ltr" aria-label={`${title}. ${summary}`}>
         {children}
       </div>
       <p className="text-muted-foreground text-xs">{summary}</p>

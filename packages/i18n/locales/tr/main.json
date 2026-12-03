@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Dosya",
+    "edit": "Düzen",
+    "view": "Görünüm",
+    "window": "Pencere",
+    "help": "Yardım",
+    "language": "Dil",
+    "about": "{{name}} hakkında",
+    "quit": "{{name}} uygulamasından çık",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "cut": "Kes",
+    "copy": "Kopyala",
+    "paste": "Yapıştır",
+    "selectAll": "Tümünü seç",
+    "reload": "Yeniden yükle",
+    "toggleDevTools": "Geliştirici araçlarını aç/kapat",
+    "toggleFullScreen": "Tam ekranı aç/kapat",
+    "minimize": "Küçült",
+    "zoom": "Yakınlaştır",
+    "close": "Pencereyi kapat",
+    "chooseLanguage": "Dil: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Güncelleme hazır",
+    "updateReadyMessage": "{{version}} sürümü indirildi. Yüklemek için yeniden başlatılsın mı?",
+    "restart": "Yeniden başlat",
+    "later": "Sonra",
+    "chooseModelsDir": "Model klasörünü seçin",
+    "exportHistory": "Çalışma geçmişini dışa aktar",
+    "importHistory": "Çalışma geçmişini içe aktar",
+    "exportLearning": "Kartları ve ilerlemeyi dışa aktar",
+    "exportTranscript": "Dökümü kaydet",
+    "importLearning": "Kartları ve ilerlemeyi içe aktar"
+  },
+  "permission": {
+    "microphone": "Engclaw, telaffuzunuzu kontrol etmek için sesinizi kaydeder."
+  }
+}

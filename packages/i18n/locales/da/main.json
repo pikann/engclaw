@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Arkiv",
+    "edit": "Rediger",
+    "view": "Vis",
+    "window": "Vindue",
+    "help": "Hjælp",
+    "language": "Sprog",
+    "about": "Om {{name}}",
+    "quit": "Afslut {{name}}",
+    "undo": "Fortryd",
+    "redo": "Gentag",
+    "cut": "Klip",
+    "copy": "Kopiér",
+    "paste": "Indsæt",
+    "selectAll": "Vælg alt",
+    "reload": "Genindlæs",
+    "toggleDevTools": "Slå udviklerværktøjer til/fra",
+    "toggleFullScreen": "Slå fuld skærm til/fra",
+    "minimize": "Minimér",
+    "zoom": "Zoom",
+    "close": "Luk vindue",
+    "chooseLanguage": "Sprog: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Opdateringen er klar",
+    "updateReadyMessage": "Version {{version}} er downloadet. Genstart for at installere den?",
+    "restart": "Genstart",
+    "later": "Senere",
+    "chooseModelsDir": "Vælg modelmappe",
+    "exportHistory": "Eksportér øvehistorik",
+    "importHistory": "Importér øvehistorik",
+    "exportLearning": "Eksportér kort og fremskridt",
+    "exportTranscript": "Gem udskrift",
+    "importLearning": "Importér kort og fremskridt"
+  }
+}

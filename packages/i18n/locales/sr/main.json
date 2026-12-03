@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Датотека",
+    "edit": "Уреди",
+    "view": "Приказ",
+    "window": "Прозор",
+    "help": "Помоћ",
+    "language": "Језик",
+    "about": "О апликацији {{name}}",
+    "quit": "Затвори {{name}}",
+    "undo": "Опозови",
+    "redo": "Понови",
+    "cut": "Исеци",
+    "copy": "Копирај",
+    "paste": "Налепи",
+    "selectAll": "Изабери све",
+    "reload": "Поново учитај",
+    "toggleDevTools": "Укључи/искључи алате за програмере",
+    "toggleFullScreen": "Укључи/искључи цео екран",
+    "minimize": "Умањи",
+    "zoom": "Увећај",
+    "close": "Затвори прозор",
+    "chooseLanguage": "Језик: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Ажурирање је спремно",
+    "updateReadyMessage": "Верзија {{version}} је преузета. Поново покренути ради инсталације?",
+    "restart": "Поново покрени",
+    "later": "Касније",
+    "chooseModelsDir": "Изаберите фасциклу модела",
+    "exportHistory": "Извези историју вежбања",
+    "importHistory": "Увези историју вежбања",
+    "exportLearning": "Извези картице и напредак",
+    "exportTranscript": "Сачувај препис",
+    "importLearning": "Увези картице и напредак"
+  }
+}

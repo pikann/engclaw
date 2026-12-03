@@ -26,7 +26,7 @@ function read(): Settings {
 
 /** Persisted language if valid, else derived from the OS locale, else `en`. */
 export function loadLanguage(): Locale {
-  return read().language ?? resolveLocale(app.getLocale())
+  return read().language ?? resolveLocale(app.getPreferredSystemLanguages())
 }
 
 export function saveLanguage(language: Locale): void {

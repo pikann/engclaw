@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Datoteka",
+    "edit": "Urejanje",
+    "view": "Pogled",
+    "window": "Okno",
+    "help": "Pomoč",
+    "language": "Jezik",
+    "about": "O aplikaciji {{name}}",
+    "quit": "Končaj {{name}}",
+    "undo": "Razveljavi",
+    "redo": "Uveljavi",
+    "cut": "Izreži",
+    "copy": "Kopiraj",
+    "paste": "Prilepi",
+    "selectAll": "Izberi vse",
+    "reload": "Znova naloži",
+    "toggleDevTools": "Preklopi orodja za razvijalce",
+    "toggleFullScreen": "Preklopi celozaslonski način",
+    "minimize": "Minimiraj",
+    "zoom": "Povečava",
+    "close": "Zapri okno",
+    "chooseLanguage": "Jezik: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Posodobitev je pripravljena",
+    "updateReadyMessage": "Različica {{version}} je prenesena. Znova zaženem za namestitev?",
+    "restart": "Znova zaženi",
+    "later": "Pozneje",
+    "chooseModelsDir": "Izberite mapo modelov",
+    "exportHistory": "Izvozi zgodovino vadbe",
+    "importHistory": "Uvozi zgodovino vadbe",
+    "exportLearning": "Izvozi kartice in napredek",
+    "exportTranscript": "Shrani prepis",
+    "importLearning": "Uvozi kartice in napredek"
+  }
+}

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
+import { addGalleryStrings } from '@/lib/gallery-strings'
+
+addGalleryStrings()
 
 /** IPC round-trip probe for the smoke test; only routed in dev/test builds. */
 export function DevPing() {

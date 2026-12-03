@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Súbor",
+    "edit": "Upraviť",
+    "view": "Zobrazenie",
+    "window": "Okno",
+    "help": "Pomocník",
+    "language": "Jazyk",
+    "about": "O aplikácii {{name}}",
+    "quit": "Ukončiť {{name}}",
+    "undo": "Späť",
+    "redo": "Znova",
+    "cut": "Vystrihnúť",
+    "copy": "Kopírovať",
+    "paste": "Prilepiť",
+    "selectAll": "Vybrať všetko",
+    "reload": "Načítať znova",
+    "toggleDevTools": "Prepnúť nástroje pre vývojárov",
+    "toggleFullScreen": "Prepnúť celú obrazovku",
+    "minimize": "Minimalizovať",
+    "zoom": "Lupa",
+    "close": "Zavrieť okno",
+    "chooseLanguage": "Jazyk: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Aktualizácia je pripravená",
+    "updateReadyMessage": "Verzia {{version}} bola stiahnutá. Reštartovať a nainštalovať ju?",
+    "restart": "Reštartovať",
+    "later": "Neskôr",
+    "chooseModelsDir": "Vyberte priečinok modelov",
+    "exportHistory": "Exportovať históriu cvičenia",
+    "importHistory": "Importovať históriu cvičenia",
+    "exportLearning": "Exportovať karty a postup",
+    "exportTranscript": "Uložiť prepis",
+    "importLearning": "Importovať karty a postup"
+  }
+}

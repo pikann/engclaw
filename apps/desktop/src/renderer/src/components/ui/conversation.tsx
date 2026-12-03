@@ -32,8 +32,8 @@ export function MessageBubble({
         className={cn(
           'max-w-[72ch] rounded-2xl px-4 py-2 text-sm',
           user
-            ? 'bg-primary text-primary-foreground rounded-br-sm'
-            : 'bg-secondary text-secondary-foreground rounded-bl-sm',
+            ? 'bg-primary text-primary-foreground rounded-ee-sm'
+            : 'bg-secondary text-secondary-foreground rounded-es-sm',
           className,
         )}
       >
@@ -42,7 +42,7 @@ export function MessageBubble({
         {streaming && (
           <span
             aria-hidden="true"
-            className="animate-caret ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-current"
+            className="animate-caret ms-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-current"
           />
         )}
       </div>

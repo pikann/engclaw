@@ -53,6 +53,9 @@ import { Switch } from '@/components/ui/switch'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { nodeStates, progressOf } from '@/lib/game'
 import { setThemePreference, useThemePreference } from '@/lib/theme'
+import { addGalleryStrings } from '@/lib/gallery-strings'
+
+addGalleryStrings()
 
 const CHAPTER_STARS = [3, 1, null, null]
 
