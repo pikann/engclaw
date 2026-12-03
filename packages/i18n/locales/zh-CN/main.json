@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclaw 会录下你的声音，用于检查你的发音。"
+  },
+  "tray": {
+    "quick": "快速翻译",
+    "open": "打开 Engclaw",
+    "floating": "悬浮按钮",
+    "settings": "设置…",
+    "quit": "退出 Engclaw",
+    "hideFloating": "隐藏悬浮按钮",
+    "floatingSettings": "快速访问设置",
+    "closedTitle": "Engclaw 仍在运行",
+    "closedBody": "可通过菜单栏或托盘图标打开或退出。",
+    "ok": "知道了"
   }
 }

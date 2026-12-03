@@ -352,6 +352,12 @@ body {
   min-width: 960px;
   min-height: 600px;
 }
+/* The quick translate window and the floating button are far smaller than the app window. */
+html.small-window body {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
 
 /*
  * Scrollbars (every scroll area in the app, including the game map): thin, always visible but

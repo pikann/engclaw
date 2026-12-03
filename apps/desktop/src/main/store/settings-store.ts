@@ -1,6 +1,6 @@
 import type Database from 'better-sqlite3'
 import { EMPTY_REGISTRY, type RegistryState } from '@engclaw/dictionary'
-import { AppSettings, type LearningLanguage } from '@engclaw/ipc-contract'
+import { AppSettings, QuickAccessSettings, type LearningLanguage } from '@engclaw/ipc-contract'
 
 /** Key/value app preferences in SQLite; unknown or invalid stored values fall back to defaults. */
 export class SettingsStore {
@@ -58,6 +58,43 @@ export class SettingsStore {
         'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
       )
       .run(`dictionaries.${language}`, JSON.stringify(state))
+  }
+
+  private read(key: string): unknown {
+    const row = this.db.prepare('SELECT value FROM settings WHERE key = ?').get(key) as
+      { value: string } | undefined
+    try {
+      return JSON.parse(row?.value ?? 'null') as unknown
+    } catch {
+      return null
+    }
+  }
+
+  private write(key: string, value: unknown): void {
+    this.db
+      .prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      )
+      .run(key, JSON.stringify(value))
+  }
+
+  /** Kept apart from the preferences: changing it has effects only the main process can make. */
+  quickAccess(): QuickAccessSettings {
+    const parsed = QuickAccessSettings.safeParse(this.read('quickAccess') ?? {})
+    return parsed.success ? parsed.data : QuickAccessSettings.parse({})
+  }
+
+  setQuickAccess(value: QuickAccessSettings): void {
+    this.write('quickAccess', value)
+  }
+
+  /** Where the quick window and the floating button were left. */
+  placement<T>(key: 'quickWindow' | 'floating'): T | null {
+    return this.read(`placement.${key}`) as T | null
+  }
+
+  setPlacement(key: 'quickWindow' | 'floating', value: unknown): void {
+    this.write(`placement.${key}`, value)
   }
 
   clear(): void {

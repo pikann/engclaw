@@ -1293,6 +1293,8 @@ export const AppSettings = z.object({
   wordImages: z.boolean().default(true),
   /** Converse: show the live transcript of the conversation while it is spoken. */
   captionsVisible: z.boolean().default(true),
+  /** Translate: keep recent translations and corrections on this computer. */
+  saveTranslations: z.boolean().default(true),
   /** Friendly "star us on GitHub" reminder: how often it was shown and whether it is finished. */
   starPrompt: StarPromptState.default({ done: false, moments: 0, shown: 0, lastShownAt: 0 }),
 })
@@ -1329,6 +1331,164 @@ export const SentenceTranslationResult = z.discriminatedUnion('ok', [
   }),
 ])
 export type SentenceTranslationResult = z.infer<typeof SentenceTranslationResult>
+
+/** Longest text the translator accepts. */
+export const TRANSLATE_MAX_CHARS = 5000
+/** Longest context, such as "A GitHub PR comment". */
+export const TRANSLATE_CONTEXT_MAX_CHARS = 500
+export const TranslateRequest = z
+  .object({
+    /** Chosen by the caller, so that it can cancel. */
+    requestId: RequestId,
+    text: z.string().trim().min(1).max(TRANSLATE_MAX_CHARS),
+    /** What kind of writing it is or where it will be used, to suggest better wording. */
+    context: z.string().trim().max(TRANSLATE_CONTEXT_MAX_CHARS).optional(),
+    source: z.union([z.literal('auto'), TranslationLanguage]),
+    target: TranslationLanguage,
+  })
+  .strict()
+export type TranslateRequest = z.infer<typeof TranslateRequest>
+export const TranslateCancelRequest = z.object({ requestId: RequestId }).strict()
+export const TranslateOption = z.object({
+  /** Short name and note in the app language; both empty for the plain fallback. */
+  label: z.string(),
+  text: z.string().min(1),
+  note: z.string(),
+})
+export type TranslateOption = z.infer<typeof TranslateOption>
+export const TranslateMeaning = z.object({
+  text: z.string().min(1),
+  partOfSpeech: z.string(),
+  example: z.string(),
+})
+export type TranslateMeaning = z.infer<typeof TranslateMeaning>
+export const TranslateOutput = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('options'),
+    /** The first option is the recommended one. */
+    options: z.array(TranslateOption).min(1).max(3),
+    /** The reply could not be split into options, so this is a single plain translation. */
+    fallback: z.boolean(),
+  }),
+  z.object({ kind: z.literal('meanings'), meanings: z.array(TranslateMeaning).min(1).max(5) }),
+  /** The writer's own text, corrected. Highlights are computed by the app from the two texts. */
+  z.object({
+    kind: z.literal('correction'),
+    corrected: z.string().min(1),
+    alreadyCorrect: z.boolean(),
+    /** One short reason per change, in the app language. */
+    reasons: z.array(z.object({ before: z.string(), after: z.string(), reason: z.string() })),
+    rewrites: z.array(TranslateOption).max(2),
+    /** Only the corrected text is available: the reply could not be read. */
+    fallback: z.boolean(),
+  }),
+  /** A single word checked for spelling. */
+  z.object({
+    kind: z.literal('spelling'),
+    correct: z.boolean(),
+    suggestions: z.array(z.string().min(1)).max(5),
+  }),
+])
+export type TranslateOutput = z.infer<typeof TranslateOutput>
+export const TranslateErrorCode = z.enum([
+  'NO_PROVIDER',
+  'UNAUTHORIZED',
+  'RATE_LIMIT',
+  'QUOTA',
+  'TIMEOUT',
+  'CANCELLED',
+  'FAILED',
+])
+export type TranslateErrorCode = z.infer<typeof TranslateErrorCode>
+export const TranslateResult = z.discriminatedUnion('ok', [
+  z.object({
+    ok: z.literal(true),
+    /** The chosen or detected source language; null when it could not be told. */
+    sourceLanguage: TranslationLanguage.nullable(),
+    /** The text is already in the target language, so it was corrected rather than translated. */
+    sameLanguage: z.boolean(),
+    result: TranslateOutput,
+  }),
+  z.object({ ok: z.literal(false), code: TranslateErrorCode }),
+])
+export type TranslateResult = z.infer<typeof TranslateResult>
+
+/** A successful translation or correction, as kept in history. */
+export const TranslationHistoryEntry = z.object({
+  text: z.string().min(1).max(TRANSLATE_MAX_CHARS),
+  context: z.string().max(TRANSLATE_CONTEXT_MAX_CHARS),
+  source: z.union([z.literal('auto'), TranslationLanguage]),
+  target: TranslationLanguage,
+  result: z.object({
+    ok: z.literal(true),
+    sourceLanguage: TranslationLanguage.nullable(),
+    sameLanguage: z.boolean(),
+    result: TranslateOutput,
+  }),
+})
+export type TranslationHistoryEntry = z.infer<typeof TranslationHistoryEntry>
+export const TranslationHistoryItem = TranslationHistoryEntry.extend({
+  id: z.string(),
+  createdAt: z.number(),
+})
+export type TranslationHistoryItem = z.infer<typeof TranslationHistoryItem>
+export const TranslationHistoryDeleteRequest = z.object({ id: z.string().max(64) }).strict()
+
+/** Quick access: staying in the tray, the global shortcut, the quick window and the floating button. */
+export const QuickAccessSettings = z.object({
+  enabled: z.boolean().default(false),
+  /** The one-time question has been answered. */
+  asked: z.boolean().default(false),
+  /** Empty when the shortcut is turned off. */
+  shortcut: z.string().max(60).default('Alt+Shift+T'),
+  floating: z.boolean().default(false),
+  startAtLogin: z.boolean().default(false),
+  /** The first close of the main window was explained. */
+  toldStillRunning: z.boolean().default(false),
+})
+export type QuickAccessSettings = z.infer<typeof QuickAccessSettings>
+export const QuickAccessPatch = z.strictObject({
+  enabled: z.boolean().optional(),
+  asked: z.boolean().optional(),
+  shortcut: z.string().max(60).optional(),
+  floating: z.boolean().optional(),
+  startAtLogin: z.boolean().optional(),
+})
+export type QuickAccessPatch = z.infer<typeof QuickAccessPatch>
+export const QuickAccessState = z.object({
+  settings: QuickAccessSettings,
+  platform: z.string(),
+  /** False where the desktop shows no tray icons; quick access then cannot be turned on. */
+  tray: z.boolean(),
+  floating: z.enum(['available', 'wayland']),
+  /** The screen edge the floating button hangs on. */
+  floatingSide: z.enum(['left', 'right']),
+  /** `inactive` while quick access is off. */
+  shortcut: z.enum(['inactive', 'off', 'registered', 'taken']),
+  /** The quick window stays open when focus moves away. */
+  pinned: z.boolean(),
+})
+export type QuickAccessState = z.infer<typeof QuickAccessState>
+export const ShortcutError = z.enum(['invalid', 'reserved', 'taken'])
+export type ShortcutError = z.infer<typeof ShortcutError>
+export const QuickAccessUpdateResult = z.object({
+  state: QuickAccessState,
+  /** Why a new shortcut was not taken over; the previous one stays. */
+  rejected: ShortcutError.nullable(),
+})
+export type QuickAccessUpdateResult = z.infer<typeof QuickAccessUpdateResult>
+export const QuickWindowOpenMainRequest = z
+  .object({
+    route: z
+      .string()
+      .max(500)
+      .regex(/^\/(translate|dictionary|settings)(\?[^#]*)?$/),
+  })
+  .strict()
+export const FloatingActionRequest = z
+  .object({ action: z.enum(['over', 'out', 'drag', 'drop', 'open', 'menu']) })
+  .strict()
+export const AppNavigateEvent = z.object({ route: z.string() })
 
 export const IPC = {
   ping: 'app:ping',
@@ -1403,6 +1563,20 @@ export const IPC = {
   soundsProgress: 'sounds:progress',
   soundsRecord: 'sounds:record',
   llmTranslateSentence: 'llm:translateSentence',
+  translateRun: 'translate:run',
+  translateCancel: 'translate:cancel',
+  translateHistory: 'translate:history',
+  translateHistoryDelete: 'translate:historyDelete',
+  translateHistoryClear: 'translate:historyClear',
+  quickAccessGet: 'quick:get',
+  quickAccessUpdate: 'quick:update',
+  quickAccessChanged: 'quick:changed',
+  quickWindowOpen: 'quick:open',
+  quickWindowHide: 'quick:hide',
+  quickWindowPin: 'quick:pin',
+  quickWindowOpenMain: 'quick:openMain',
+  floatingAction: 'quick:floating',
+  appNavigate: 'app:navigate',
   llmStatus: 'llm:status',
   llmSave: 'llm:save',
   llmTest: 'llm:test',
@@ -1580,6 +1754,20 @@ export const invokeChannels = {
     request: SentenceTranslationRequest,
     response: SentenceTranslationResult,
   },
+  /** Translates with the AI provider, offering several options or meanings. */
+  [IPC.translateRun]: { request: TranslateRequest, response: TranslateResult },
+  [IPC.translateCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.translateHistory]: { request: noArgs, response: z.array(TranslationHistoryItem) },
+  [IPC.translateHistoryDelete]: { request: TranslationHistoryDeleteRequest, response: z.null() },
+  [IPC.translateHistoryClear]: { request: noArgs, response: z.null() },
+  [IPC.quickAccessGet]: { request: noArgs, response: QuickAccessState },
+  [IPC.quickAccessUpdate]: { request: QuickAccessPatch, response: QuickAccessUpdateResult },
+  [IPC.quickWindowOpen]: { request: noArgs, response: z.null() },
+  [IPC.quickWindowHide]: { request: noArgs, response: z.null() },
+  [IPC.quickWindowPin]: { request: z.object({ pinned: z.boolean() }).strict(), response: z.null() },
+  /** Shows the main window at a page. */
+  [IPC.quickWindowOpenMain]: { request: QuickWindowOpenMainRequest, response: z.null() },
+  [IPC.floatingAction]: { request: FloatingActionRequest, response: z.null() },
   [IPC.llmStatus]: { request: noArgs, response: LlmProviderStatus },
   [IPC.llmSave]: { request: LlmProviderSaveRequest, response: LlmSaveResult },
   /** Lists `/models` on the draft settings; secrets stay in main. */
@@ -1637,6 +1825,8 @@ export const invokeChannels = {
 /** Main -> renderer push channels and their payload schemas. */
 export const eventChannels = {
   [IPC.dictionaryPackProgress]: ModelProgress,
+  [IPC.quickAccessChanged]: QuickAccessState,
+  [IPC.appNavigate]: AppNavigateEvent,
   [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
   [IPC.settingsOpenLanguagePicker]: z.null(),
@@ -1759,6 +1949,25 @@ export interface EngclawApi {
     importStart(req: DictionaryImportStartRequest): Promise<DictionaryImportResult>
     importCancel(req: { token: string }): Promise<null>
     onImportProgress(cb: (progress: DictionaryImportProgress) => void): () => void
+  }
+  translate: {
+    run(req: TranslateRequest): Promise<TranslateResult>
+    cancel(requestId: string): Promise<null>
+    /** Saved translations and corrections, newest first. */
+    history(): Promise<TranslationHistoryItem[]>
+    deleteHistory(id: string): Promise<null>
+    clearHistory(): Promise<null>
+  }
+  quick: {
+    state(): Promise<QuickAccessState>
+    update(patch: QuickAccessPatch): Promise<QuickAccessUpdateResult>
+    onChanged(cb: (state: QuickAccessState) => void): () => void
+    open(): Promise<null>
+    hide(): Promise<null>
+    pin(pinned: boolean): Promise<null>
+    openMain(route: string): Promise<null>
+    floating(action: z.infer<typeof FloatingActionRequest>['action']): Promise<null>
+    onNavigate(cb: (e: { route: string }) => void): () => void
   }
   llm: {
     translateSentence(req: SentenceTranslationRequest): Promise<SentenceTranslationResult>

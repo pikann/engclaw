@@ -35,5 +35,17 @@
     "importLearning": "นำเข้าการ์ดและความคืบหน้า",
     "importDictionary": "นำเข้าพจนานุกรม",
     "dictionaryFiles": "ไฟล์พจนานุกรม"
+  },
+  "tray": {
+    "quick": "แปลด่วน",
+    "open": "เปิด Engclaw",
+    "floating": "ปุ่มลอย",
+    "settings": "การตั้งค่า…",
+    "quit": "ออกจาก Engclaw",
+    "hideFloating": "ซ่อนปุ่มลอย",
+    "floatingSettings": "การตั้งค่าการเข้าถึงด่วน",
+    "closedTitle": "Engclaw ยังทำงานอยู่",
+    "closedBody": "เปิดหรือออกได้จากไอคอนบนแถบเมนูหรือถาดระบบ",
+    "ok": "เข้าใจแล้ว"
   }
 }

@@ -1,0 +1,193 @@
+import { LOCALE_META, localeName, PSEUDO_LOCALE, SUPPORTED_LOCALES } from '@engclaw/i18n'
+import {
+  TRANSLATE_CONTEXT_MAX_CHARS,
+  TRANSLATE_MAX_CHARS,
+  type LearningLanguage,
+  type TranslateErrorCode,
+  type TranslateRequest,
+  type TranslateResult,
+  type TranslationHistoryItem,
+} from '@engclaw/ipc-contract'
+
+/** The languages offered in the pickers: independent of the interface and learning languages. */
+export const translateLanguages = (): string[] =>
+  SUPPORTED_LOCALES.filter((l) => l !== PSEUDO_LOCALE)
+
+/** A language's own name; a detected language outside the list is named in the interface language. */
+export function languageLabel(tag: string, uiLanguage: string): string {
+  if (LOCALE_META[tag]) return localeName(tag)
+  return new Intl.DisplayNames([uiLanguage, 'en'], { type: 'language' }).of(tag) ?? tag
+}
+
+/** The dictionary that can explain words of this language; only English and Chinese are clickable. */
+export function dictionaryLanguage(tag: string | null): LearningLanguage | null {
+  const language = tag?.split('-')[0]
+  return language === 'en' || language === 'zh' ? language : null
+}
+
+const RTL_LANGUAGES = ['ar', 'dv', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi']
+const RTL_FIRST = /^\P{L}*[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thaana}]/u
+
+/**
+ * Which way a block of text reads. `dir="auto"` cannot decide this here: it skips the isolated
+ * runs that the words are rendered in.
+ */
+export function textDirection(language: string | null, text: string): 'ltr' | 'rtl' {
+  if (language) return RTL_LANGUAGES.includes(language.split('-')[0]!) ? 'rtl' : 'ltr'
+  return RTL_FIRST.test(text) ? 'rtl' : 'ltr'
+}
+
+export type Success = Extract<TranslateResult, { ok: true }>
+
+export interface Ran {
+  text: string
+  context: string
+  source: string
+  target: string
+}
+
+export interface TranslateState {
+  text: string
+  context: string
+  /** `auto` until the user picks a language. */
+  source: string
+  target: string
+  phase: 'idle' | 'running' | 'done' | 'error'
+  /** The text box is shown; otherwise the source is shown as clickable words. */
+  editing: boolean
+  /** What produced the result on screen. */
+  ran: Ran | null
+  result: Success | null
+  error: TranslateErrorCode | null
+}
+
+interface Api {
+  run(request: TranslateRequest): Promise<TranslateResult>
+  cancel(requestId: string): Promise<unknown>
+}
+
+const PAIR_KEY = 'engclaw.translate.pair'
+type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem'>
+
+function loadPair(storage: Storage, fallbackTarget: string): { source: string; target: string } {
+  const fallback = { source: 'auto', target: fallbackTarget }
+  try {
+    const saved = JSON.parse(storage.getItem(PAIR_KEY) ?? 'null') as Partial<typeof fallback> | null
+    return typeof saved?.source === 'string' && typeof saved.target === 'string'
+      ? { source: saved.source, target: saved.target }
+      : fallback
+  } catch {
+    return fallback
+  }
+}
+
+export const runnable = ({ text }: { text: string }): boolean =>
+  text.trim().length > 0 && text.trim().length <= TRANSLATE_MAX_CHARS
+
+/**
+ * What the Translate screen and the quick window are doing. Kept outside React so that typed text
+ * and a running request survive a visit to another page.
+ */
+export function createTranslateSession(api: Api, storage: Storage, appLanguage: string) {
+  let state: TranslateState = {
+    text: '',
+    context: '',
+    ...loadPair(storage, appLanguage),
+    phase: 'idle',
+    editing: true,
+    ran: null,
+    result: null,
+    error: null,
+  }
+  let current: string | null = null
+  const listeners = new Set<() => void>()
+  const set = (patch: Partial<TranslateState>): void => {
+    state = { ...state, ...patch }
+    listeners.forEach((l) => l())
+  }
+  const savePair = (): void =>
+    storage.setItem(PAIR_KEY, JSON.stringify({ source: state.source, target: state.target }))
+
+  const stop = (): void => {
+    if (current) void api.cancel(current)
+    current = null
+  }
+
+  const submit = async (): Promise<void> => {
+    if (!runnable(state) || state.phase === 'running') return
+    const ran: Ran = {
+      text: state.text.trim(),
+      context: state.context.trim().slice(0, TRANSLATE_CONTEXT_MAX_CHARS),
+      source: state.source,
+      target: state.target,
+    }
+    const requestId = crypto.randomUUID()
+    current = requestId
+    set({ phase: 'running', error: null, result: null, ran, editing: true })
+    const reply = await api
+      .run({ requestId, ...ran })
+      .catch((): TranslateResult => ({ ok: false, code: 'FAILED' }))
+    if (current !== requestId) return
+    current = null
+    if (reply.ok) set({ phase: 'done', result: reply, editing: false })
+    else if (reply.code === 'CANCELLED') set({ phase: 'idle' })
+    else set({ phase: 'error', error: reply.code })
+  }
+
+  /** The language the source is known to be in, chosen or detected. */
+  const knownSource = (): string | null =>
+    state.source !== 'auto' ? state.source : (state.result?.sourceLanguage ?? null)
+
+  return {
+    get: () => state,
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
+    },
+    setText: (text: string) => set({ text }),
+    setContext: (context: string) => set({ context }),
+    /** Overriding the language of a result runs it again. */
+    async setSource(source: string) {
+      if (source === state.source) return
+      const rerun = state.phase === 'done' && !state.editing
+      set({ source })
+      savePair()
+      if (rerun) await submit()
+    },
+    setTarget(target: string) {
+      if (target === state.target) return
+      set({ target, editing: true })
+      savePair()
+    },
+    canSwap: () => knownSource() !== null,
+    swap() {
+      const source = knownSource()
+      if (!source) return
+      set({ source: state.target, target: source, editing: true })
+      savePair()
+    },
+    submit,
+    cancel() {
+      stop()
+      set({ phase: 'idle' })
+    },
+    edit: () => set({ editing: true }),
+    /** A saved result is shown as it was; nothing is sent. */
+    show({ text, context, source, target, result }: TranslationHistoryItem) {
+      stop()
+      set({
+        text,
+        context,
+        source,
+        target,
+        phase: 'done',
+        editing: false,
+        ran: { text, context, source, target },
+        result,
+        error: null,
+      })
+    },
+  }
+}
+
+export type TranslateSession = ReturnType<typeof createTranslateSession>

@@ -35,5 +35,17 @@
     "importLearning": "Impordi kaardid ja edenemine",
     "importDictionary": "Impordi sõnastik",
     "dictionaryFiles": "Sõnastikufailid"
+  },
+  "tray": {
+    "quick": "Kiirtõlge",
+    "open": "Ava Engclaw",
+    "floating": "Hõljuv nupp",
+    "settings": "Seaded…",
+    "quit": "Välju Engclawist",
+    "hideFloating": "Peida hõljuv nupp",
+    "floatingSettings": "Kiirjuurdepääsu seaded",
+    "closedTitle": "Engclaw töötab edasi",
+    "closedBody": "Ava või sulge see menüüriba või salve ikoonilt.",
+    "ok": "Selge"
   }
 }

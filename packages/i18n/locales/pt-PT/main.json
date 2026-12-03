@@ -35,5 +35,17 @@
     "importLearning": "Importar cartões e progresso",
     "importDictionary": "Importar um dicionário",
     "dictionaryFiles": "Ficheiros de dicionário"
+  },
+  "tray": {
+    "quick": "Tradução rápida",
+    "open": "Abrir o Engclaw",
+    "floating": "Botão flutuante",
+    "settings": "Definições…",
+    "quit": "Sair do Engclaw",
+    "hideFloating": "Ocultar botão flutuante",
+    "floatingSettings": "Definições de acesso rápido",
+    "closedTitle": "O Engclaw continua a funcionar",
+    "closedBody": "Abra ou termine-o através do ícone na barra de menus ou no tabuleiro.",
+    "ok": "Percebido"
   }
 }

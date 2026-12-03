@@ -147,6 +147,15 @@ export const MIGRATIONS: readonly string[] = [
      first_passed_at  INTEGER NOT NULL,
      last_passed_at   INTEGER NOT NULL
    );`,
+  `CREATE TABLE translation (
+     id          TEXT PRIMARY KEY,
+     created_at  INTEGER NOT NULL,
+     text        TEXT NOT NULL,
+     context     TEXT NOT NULL,
+     source      TEXT NOT NULL,
+     target      TEXT NOT NULL,
+     result      TEXT NOT NULL
+   );`,
 ]
 
 export class FutureSchemaError extends Error {

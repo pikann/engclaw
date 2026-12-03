@@ -35,5 +35,17 @@
     "importLearning": "Kaarten en voortgang importeren",
     "importDictionary": "Woordenboek importeren",
     "dictionaryFiles": "Woordenboekbestanden"
+  },
+  "tray": {
+    "quick": "Snel vertalen",
+    "open": "Engclaw openen",
+    "floating": "Zwevende knop",
+    "settings": "Instellingen…",
+    "quit": "Engclaw stoppen",
+    "hideFloating": "Zwevende knop verbergen",
+    "floatingSettings": "Instellingen voor snelle toegang",
+    "closedTitle": "Engclaw draait nog",
+    "closedBody": "Open of stop het via het pictogram in de menubalk of het systeemvak.",
+    "ok": "Begrepen"
   }
 }

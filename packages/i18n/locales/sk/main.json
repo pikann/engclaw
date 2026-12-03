@@ -35,5 +35,17 @@
     "importLearning": "Importovať karty a postup",
     "importDictionary": "Importovať slovník",
     "dictionaryFiles": "Súbory slovníkov"
+  },
+  "tray": {
+    "quick": "Rýchly preklad",
+    "open": "Otvoriť Engclaw",
+    "floating": "Plávajúce tlačidlo",
+    "settings": "Nastavenia…",
+    "quit": "Ukončiť Engclaw",
+    "hideFloating": "Skryť plávajúce tlačidlo",
+    "floatingSettings": "Nastavenia rýchleho prístupu",
+    "closedTitle": "Engclaw stále beží",
+    "closedBody": "Otvorte alebo ukončite ho z ikony v paneli ponúk alebo v oblasti oznámení.",
+    "ok": "Rozumiem"
   }
 }

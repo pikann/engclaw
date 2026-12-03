@@ -23,14 +23,15 @@ export function isTrustedUrl(raw: string, devUrl?: string): boolean {
   }
 }
 
-/** Only the microphone, and only for our own origin. */
+/** Only the microphone and writing text to the clipboard (Copy buttons), and only for our origin. */
 export function isPermissionAllowed(
   permission: string,
   requestingUrl: string,
   devUrl?: string,
 ): boolean {
   return (
-    (permission === 'media' || permission === 'audioCapture') && isTrustedUrl(requestingUrl, devUrl)
+    ['media', 'audioCapture', 'clipboard-sanitized-write'].includes(permission) &&
+    isTrustedUrl(requestingUrl, devUrl)
   )
 }
 

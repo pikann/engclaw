@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclaw merekam suara Anda untuk memeriksa pelafalan."
+  },
+  "tray": {
+    "quick": "Terjemahan cepat",
+    "open": "Buka Engclaw",
+    "floating": "Tombol melayang",
+    "settings": "Pengaturan…",
+    "quit": "Keluar dari Engclaw",
+    "hideFloating": "Sembunyikan tombol melayang",
+    "floatingSettings": "Pengaturan akses cepat",
+    "closedTitle": "Engclaw masih berjalan",
+    "closedBody": "Buka atau keluar lewat ikon di bilah menu atau baki.",
+    "ok": "Mengerti"
   }
 }

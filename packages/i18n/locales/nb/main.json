@@ -35,5 +35,17 @@
     "importLearning": "Importer kort og fremdrift",
     "importDictionary": "Importer en ordbok",
     "dictionaryFiles": "Ordbokfiler"
+  },
+  "tray": {
+    "quick": "Hurtigoversettelse",
+    "open": "Åpne Engclaw",
+    "floating": "Flytende knapp",
+    "settings": "Innstillinger…",
+    "quit": "Avslutt Engclaw",
+    "hideFloating": "Skjul flytende knapp",
+    "floatingSettings": "Innstillinger for hurtigtilgang",
+    "closedTitle": "Engclaw kjører fortsatt",
+    "closedBody": "Åpne eller avslutt fra ikonet i menylinjen eller statusfeltet.",
+    "ok": "Skjønner"
   }
 }

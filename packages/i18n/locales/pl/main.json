@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclaw nagrywa Twój głos, aby sprawdzić wymowę."
+  },
+  "tray": {
+    "quick": "Szybkie tłumaczenie",
+    "open": "Otwórz Engclaw",
+    "floating": "Pływający przycisk",
+    "settings": "Ustawienia…",
+    "quit": "Zakończ Engclaw",
+    "hideFloating": "Ukryj pływający przycisk",
+    "floatingSettings": "Ustawienia szybkiego dostępu",
+    "closedTitle": "Engclaw nadal działa",
+    "closedBody": "Otwórz go lub zakończ z ikony na pasku menu lub w zasobniku.",
+    "ok": "Rozumiem"
   }
 }

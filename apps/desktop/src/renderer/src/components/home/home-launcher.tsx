@@ -3,6 +3,7 @@ import {
   BookOpen,
   Download,
   Gamepad2,
+  Languages,
   type LucideIcon,
   MessageCircle,
   Mic,
@@ -21,7 +22,7 @@ import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export type LauncherFeature =
-  'practice' | 'shadowing' | 'converse' | 'game' | 'sounds' | 'dictionary'
+  'practice' | 'shadowing' | 'converse' | 'game' | 'sounds' | 'translate' | 'dictionary'
 
 /** The one thing that needs the user's attention; offline wins over the model notices. */
 export type LauncherNotice =
@@ -37,17 +38,19 @@ const FEATURES: { key: LauncherFeature; icon: LucideIcon }[] = [
   { key: 'converse', icon: MessageCircle },
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
+  { key: 'translate', icon: Languages },
   { key: 'dictionary', icon: BookOpen },
 ]
 
 const ENGLISH_ONLY: readonly LauncherFeature[] = ['game', 'sounds']
 const NEEDS_INTERNET: readonly LauncherFeature[] = ['shadowing', 'converse']
+const NEEDS_PROVIDER: readonly LauncherFeature[] = ['converse', 'translate']
 
 export interface LauncherData {
   learning: LearningLanguage
   notice: LauncherNotice | null
   offline: boolean
-  /** True when Converse has no AI provider to talk to. */
+  /** True when there is no AI provider for Converse and Translate. */
   noProvider: boolean
 }
 
@@ -101,10 +104,15 @@ export function HomeLauncher({
   const { t } = useTranslation()
   const headingId = useId()
   const features = FEATURES.filter((f) => data.learning === 'en' || !ENGLISH_ONLY.includes(f.key))
+  // Seven cards sit four to a row, so each is tighter to keep Home from scrolling.
+  const dense = features.length > 6
   return (
-    <div className="@container mx-auto w-full max-w-5xl space-y-4" data-testid="home">
+    <div
+      className={cn('@container mx-auto w-full max-w-5xl space-y-4', dense && 'space-y-3')}
+      data-testid="home"
+    >
       {data.notice && <Notice notice={data.notice} onDownload={onDownload} />}
-      <h2 id={headingId} className="text-2xl font-semibold">
+      <h2 id={headingId} className={cn('text-2xl font-semibold', dense && 'text-xl')}>
         {t('screens.launcher.title')}
       </h2>
       <ul
@@ -112,13 +120,15 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
+          // Seven cards would need a third row at the minimum window size (ENGC-223).
+          dense && '@3xl:grid-cols-4',
         )}
       >
         {features.map(({ key, icon: Icon }) => {
           const badge =
             data.offline && NEEDS_INTERNET.includes(key)
               ? 'needsInternet'
-              : key === 'converse' && data.noProvider
+              : NEEDS_PROVIDER.includes(key) && data.noProvider
                 ? 'needsProvider'
                 : null
           return (
@@ -126,16 +136,29 @@ export function HomeLauncher({
               <Link
                 to={`/${key}`}
                 data-testid={`launcher-${key}`}
-                className="bg-card hover:bg-primary-soft focus-visible:border-ring focus-visible:ring-ring/50 flex h-full min-h-32 flex-col items-start gap-2 rounded-xl border p-3.5 shadow-xs transition-colors outline-none focus-visible:ring-[3px]"
+                className={cn(
+                  'bg-card hover:bg-primary-soft focus-visible:border-ring focus-visible:ring-ring/50 flex h-full min-h-32 flex-col items-start gap-2 rounded-xl border p-3.5 shadow-xs transition-colors outline-none focus-visible:ring-[3px]',
+                  dense && 'gap-1 p-2.5',
+                )}
               >
-                <span className="bg-primary-soft text-primary flex size-9 items-center justify-center rounded-lg">
+                <span
+                  className={cn(
+                    'bg-primary-soft text-primary flex size-9 items-center justify-center rounded-lg',
+                    dense && 'size-8',
+                  )}
+                >
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="block min-w-0 space-y-1">
-                  <span className="block font-semibold wrap-break-word">
+                  <span className={cn('block font-semibold wrap-break-word', dense && 'text-sm')}>
                     {t(`screens.shell.${key}`)}
                   </span>
-                  <span className="text-muted-foreground block text-sm wrap-break-word">
+                  <span
+                    className={cn(
+                      'text-muted-foreground block text-sm wrap-break-word',
+                      dense && 'text-xs leading-snug',
+                    )}
+                  >
                     {t(
                       data.learning === 'zh' && (key === 'practice' || key === 'dictionary')
                         ? `screens.launcher.line.${key}Zh`

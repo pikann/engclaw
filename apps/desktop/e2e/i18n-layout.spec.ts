@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
 const LOCALE = process.env['E2E_LOCALE'] ?? 'en-XA'
-const SCREENS = ['home', 'practice', 'sounds', 'history', 'settings', 'game'] as const
+const SCREENS = ['home', 'practice', 'sounds', 'translate', 'history', 'settings', 'game'] as const
 const SIZE = { width: 960, height: 600 } // the app's minimum window size
 
 async function launch() {
@@ -69,6 +69,12 @@ test(`main screens in ${LOCALE} at ${SIZE.width}x${SIZE.height}: no clipped or o
   for (const key of SCREENS) {
     await page.getByTestId(`nav-${key}`).click()
     await expect(page.getByTestId(`nav-${key}`)).toHaveAttribute('aria-current', 'page')
+    // The one-time question on the first visit to Translate.
+    if (key === 'translate') {
+      await expect(page.getByTestId('quick-access-prompt')).toBeVisible()
+      for (const p of await clipped(page)) problems.push(`quick access prompt: ${p}`)
+      await page.getByTestId('quick-access-no').click()
+    }
     await page.waitForTimeout(300)
     const shot = await page.screenshot({ path: testInfo.outputPath(`${LOCALE}-${key}.png`) })
     await testInfo.attach(`${LOCALE}-${key}`, { body: shot, contentType: 'image/png' })

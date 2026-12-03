@@ -35,5 +35,17 @@
     "importLearning": "Kártyák és haladás importálása",
     "importDictionary": "Szótár importálása",
     "dictionaryFiles": "Szótárfájlok"
+  },
+  "tray": {
+    "quick": "Gyorsfordítás",
+    "open": "Engclaw megnyitása",
+    "floating": "Lebegő gomb",
+    "settings": "Beállítások…",
+    "quit": "Kilépés az Engclaw-ból",
+    "hideFloating": "Lebegő gomb elrejtése",
+    "floatingSettings": "Gyorselérés beállításai",
+    "closedTitle": "Az Engclaw még fut",
+    "closedBody": "A menüsor vagy a tálca ikonjából nyithatja meg vagy zárhatja be.",
+    "ok": "Rendben"
   }
 }

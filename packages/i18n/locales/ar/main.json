@@ -35,5 +35,17 @@
     "importLearning": "استيراد البطاقات والتقدم",
     "importDictionary": "استيراد قاموس",
     "dictionaryFiles": "ملفات القواميس"
+  },
+  "tray": {
+    "quick": "ترجمة سريعة",
+    "open": "فتح Engclaw",
+    "floating": "الزر العائم",
+    "settings": "الإعدادات…",
+    "quit": "إنهاء Engclaw",
+    "hideFloating": "إخفاء الزر العائم",
+    "floatingSettings": "إعدادات الوصول السريع",
+    "closedTitle": "ما زال Engclaw يعمل",
+    "closedBody": "افتحه أو أنهِه من الأيقونة في شريط القوائم أو العلبة.",
+    "ok": "فهمت"
   }
 }

@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclaw, telaffuzunuzu kontrol etmek için sesinizi kaydeder."
+  },
+  "tray": {
+    "quick": "Hızlı çeviri",
+    "open": "Engclaw’ı aç",
+    "floating": "Yüzen düğme",
+    "settings": "Ayarlar…",
+    "quit": "Engclaw’dan çık",
+    "hideFloating": "Yüzen düğmeyi gizle",
+    "floatingSettings": "Hızlı erişim ayarları",
+    "closedTitle": "Engclaw hâlâ çalışıyor",
+    "closedBody": "Menü çubuğundaki veya tepsideki simgeden açın ya da çıkın.",
+    "ok": "Anladım"
   }
 }

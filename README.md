@@ -34,6 +34,7 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 - **Pronunciation game**: pass chapters one word at a time and collect stars.
 - **IPA learning**: learn English sounds one by one, by ear and by voice.
 - **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards. Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary; one is the default and the others are a click away.
+- **Translate** (optional): translate with several options to choose from, or have a sentence corrected, through your AI provider. Say what you are writing (a PR comment, a social media post) for better suggestions, select a word to look it up, and, if you like, open it from any app with a shortcut, tray icon or floating button.
 - **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure.
 
 <p align="center">
@@ -74,7 +75,7 @@ Scores are an aid, not an exam: a phone-level model can disagree with a human li
 
 - **No server, no account, no telemetry.** Everything runs on your machine.
 - Your recordings, history and settings are stored locally in the app data directory.
-- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider. Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
+- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider (Converse messages, Shadowing subtitles you translate, and the text and context you run in Translate). Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
 
 The full list is also shown in the app under Settings → Privacy.
 

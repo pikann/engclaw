@@ -22,6 +22,7 @@ import { DictionariesPanel } from '@/components/dictionaries/dictionaries-panel'
 import { LicensesPanel } from '@/components/licenses-panel'
 import { ModelsPanel } from '@/components/models-panel'
 import { PrivacyPanel } from '@/components/privacy-panel'
+import { QuickAccessCard } from '@/components/translate/quick-access-settings'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -163,7 +164,7 @@ export function SettingsPanel() {
           ))}
         </TabsList>
 
-        <TabsContent value="general" className="min-w-0 outline-none">
+        <TabsContent value="general" className="min-w-0 space-y-8 outline-none">
           <Section title={t('settings.general')}>
             <div className={rows}>
               <SettingRow label={t('settings.language')} hint={t('settings.languageHint')}>
@@ -283,6 +284,7 @@ export function SettingsPanel() {
               )}
             </div>
           </Section>
+          <QuickAccessCard />
         </TabsContent>
         <TabsContent value="models" className="min-w-0 outline-none">
           <Section title={t('models.title')} hint={t('settings.modelsHint')}>

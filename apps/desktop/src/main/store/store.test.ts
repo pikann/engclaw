@@ -132,6 +132,7 @@ describe('store', () => {
       reviewsPerDay: 200,
       wordImages: true,
       captionsVisible: true,
+      saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
     store.settings.update({
@@ -152,6 +153,7 @@ describe('store', () => {
       reviewsPerDay: 200,
       wordImages: true,
       captionsVisible: false,
+      saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
   })

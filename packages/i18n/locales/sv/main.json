@@ -35,5 +35,17 @@
     "importLearning": "Importera kort och framsteg",
     "importDictionary": "Importera en ordbok",
     "dictionaryFiles": "Ordboksfiler"
+  },
+  "tray": {
+    "quick": "Snabböversättning",
+    "open": "Öppna Engclaw",
+    "floating": "Flytande knapp",
+    "settings": "Inställningar…",
+    "quit": "Avsluta Engclaw",
+    "hideFloating": "Dölj flytande knapp",
+    "floatingSettings": "Inställningar för snabbåtkomst",
+    "closedTitle": "Engclaw körs fortfarande",
+    "closedBody": "Öppna eller avsluta via ikonen i menyraden eller systemfältet.",
+    "ok": "Uppfattat"
   }
 }

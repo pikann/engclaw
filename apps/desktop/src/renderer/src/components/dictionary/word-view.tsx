@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { formatIpa } from '@/lib/dictionary'
 import { dictionaryChoices } from '@/lib/dictionary-choices'
-import { useLearningLanguage } from '@/lib/learning-language'
+import { useForeignWords, useLearningLanguage } from '@/lib/learning-language'
 
 type Props = WordPageProps & {
   /** The word as it was asked for; null while nothing is chosen. */
@@ -34,6 +34,7 @@ function Heading({
 }) {
   const { t } = useTranslation()
   const learning = useLearningLanguage()
+  const foreign = useForeignWords()
   return (
     <header className="space-y-2">
       <h2 lang={learning === 'zh' ? 'zh-CN' : 'en'} className="text-2xl font-semibold break-words">
@@ -51,16 +52,18 @@ function Heading({
           </span>
         ))}
         <HearReference text={title} variant="outline" />
-        <Button
-          variant="outline"
-          size="sm"
-          data-testid="send-practice"
-          onClick={() => onPractice(title)}
-        >
-          <Mic />
-          {t('dict.sendPractice')}
-        </Button>
-        {entry && entry.language !== 'zh' && <DeckToggle word={entry.word} />}
+        {!foreign && (
+          <Button
+            variant="outline"
+            size="sm"
+            data-testid="send-practice"
+            onClick={() => onPractice(title)}
+          >
+            <Mic />
+            {t('dict.sendPractice')}
+          </Button>
+        )}
+        {!foreign && entry && entry.language !== 'zh' && <DeckToggle word={entry.word} />}
       </div>
     </header>
   )

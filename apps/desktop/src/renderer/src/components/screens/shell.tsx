@@ -3,6 +3,7 @@ import {
   Gamepad2,
   History,
   Home,
+  Languages,
   type LucideIcon,
   MessageCircle,
   MessageSquareText,
@@ -39,6 +40,7 @@ export type NavKey =
   | 'converse'
   | 'game'
   | 'sounds'
+  | 'translate'
   | 'dictionary'
   | 'history'
   | 'settings'
@@ -50,6 +52,7 @@ const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'converse', icon: MessageCircle },
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
+  { key: 'translate', icon: Languages },
   { key: 'dictionary', icon: BookOpen },
   { key: 'history', icon: History },
 ]
@@ -61,6 +64,7 @@ const ROUTES: Record<Exclude<NavKey, 'settings'>, string> = {
   converse: '/converse',
   game: '/game',
   sounds: '/sounds',
+  translate: '/translate',
   dictionary: '/dictionary',
   history: '/history',
 }

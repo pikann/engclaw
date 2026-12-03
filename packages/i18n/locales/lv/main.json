@@ -35,5 +35,17 @@
     "importLearning": "Importēt kartītes un progresu",
     "importDictionary": "Importēt vārdnīcu",
     "dictionaryFiles": "Vārdnīcu faili"
+  },
+  "tray": {
+    "quick": "Ātrā tulkošana",
+    "open": "Atvērt Engclaw",
+    "floating": "Peldošā poga",
+    "settings": "Iestatījumi…",
+    "quit": "Iziet no Engclaw",
+    "hideFloating": "Paslēpt peldošo pogu",
+    "floatingSettings": "Ātrās piekļuves iestatījumi",
+    "closedTitle": "Engclaw joprojām darbojas",
+    "closedBody": "Atveriet vai aizveriet to no ikonas izvēļņu joslā vai teknē.",
+    "ok": "Sapratu"
   }
 }

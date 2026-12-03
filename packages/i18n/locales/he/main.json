@@ -35,5 +35,17 @@
     "importLearning": "ייבוא כרטיסים והתקדמות",
     "importDictionary": "ייבוא מילון",
     "dictionaryFiles": "קובצי מילון"
+  },
+  "tray": {
+    "quick": "תרגום מהיר",
+    "open": "פתיחת Engclaw",
+    "floating": "כפתור צף",
+    "settings": "הגדרות…",
+    "quit": "יציאה מ־Engclaw",
+    "hideFloating": "הסתרת הכפתור הצף",
+    "floatingSettings": "הגדרות גישה מהירה",
+    "closedTitle": "Engclaw עדיין פועל",
+    "closedBody": "פתחו או סגרו אותו דרך הסמל בשורת התפריטים או במגש.",
+    "ok": "הבנתי"
   }
 }

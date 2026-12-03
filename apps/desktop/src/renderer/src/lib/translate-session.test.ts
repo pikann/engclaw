@@ -1,0 +1,193 @@
+import { describe, expect, it, vi } from 'vitest'
+import type { TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
+import {
+  createTranslateSession,
+  dictionaryLanguage,
+  languageLabel,
+  textDirection,
+} from './translate-session'
+
+const done = (sourceLanguage: string | null = 'en', sameLanguage = false): TranslateResult => ({
+  ok: true,
+  sourceLanguage,
+  sameLanguage,
+  result: { kind: 'options', fallback: false, options: [{ label: 'a', text: 'b', note: '' }] },
+})
+
+function memory(initial: Record<string, string> = {}) {
+  const values = new Map(Object.entries(initial))
+  return {
+    getItem: (k: string) => values.get(k) ?? null,
+    setItem: (k: string, v: string) => void values.set(k, v),
+  }
+}
+
+function setup(reply: TranslateResult = done(), storage = memory()) {
+  const run = vi.fn<(r: TranslateRequest) => Promise<TranslateResult>>().mockResolvedValue(reply)
+  const cancel = vi.fn(() => Promise.resolve(null))
+  const session = createTranslateSession({ run, cancel }, storage, 'vi')
+  return { session, run, cancel, storage }
+}
+
+describe('translate session', () => {
+  it('starts with auto-detect into the app language', () => {
+    expect(setup().session.get()).toMatchObject({ source: 'auto', target: 'vi', phase: 'idle' })
+  })
+
+  it('sends the text with its context and keeps both afterwards', async () => {
+    const { session, run } = setup()
+    session.setText('  Looks good to me.  ')
+    session.setContext(' A GitHub PR comment ')
+    await session.submit()
+    expect(run.mock.calls[0]![0]).toMatchObject({
+      text: 'Looks good to me.',
+      context: 'A GitHub PR comment',
+      source: 'auto',
+      target: 'vi',
+    })
+    expect(session.get()).toMatchObject({
+      phase: 'done',
+      editing: false,
+      text: '  Looks good to me.  ',
+      context: ' A GitHub PR comment ',
+    })
+  })
+
+  it.each(['', '   ', 'a'.repeat(5001)])('does not run an unusable text', async (text) => {
+    const { session, run } = setup()
+    session.setText(text)
+    await session.submit()
+    expect(run).not.toHaveBeenCalled()
+  })
+
+  it('keeps the text on an error and can run again', async () => {
+    const { session } = setup({ ok: false, code: 'RATE_LIMIT' })
+    session.setText('Hello')
+    await session.submit()
+    expect(session.get()).toMatchObject({ phase: 'error', error: 'RATE_LIMIT', text: 'Hello' })
+  })
+
+  it('treats a failed call as an error', async () => {
+    const { session, run } = setup()
+    run.mockRejectedValueOnce(new Error('ipc'))
+    session.setText('Hello')
+    await session.submit()
+    expect(session.get()).toMatchObject({ phase: 'error', error: 'FAILED' })
+  })
+
+  it('cancels, and ignores a reply that arrives afterwards', async () => {
+    const { session, run, cancel } = setup()
+    let finish!: (r: TranslateResult) => void
+    run.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)))
+    session.setText('Hello')
+    const running = session.submit()
+    expect(session.get().phase).toBe('running')
+    session.cancel()
+    finish(done())
+    await running
+    expect(cancel).toHaveBeenCalledWith(run.mock.calls[0]![0].requestId)
+    expect(session.get()).toMatchObject({ phase: 'idle', result: null })
+  })
+
+  it('runs again when the detected language is overridden', async () => {
+    const { session, run } = setup()
+    session.setText('Hello')
+    await session.submit()
+    await session.setSource('fr')
+    expect(run).toHaveBeenCalledTimes(2)
+    expect(run.mock.calls[1]![0].source).toBe('fr')
+  })
+
+  it('does not run on a language choice before anything was run', async () => {
+    const { session, run } = setup()
+    session.setText('Hello')
+    await session.setSource('fr')
+    session.setTarget('de')
+    expect(run).not.toHaveBeenCalled()
+  })
+
+  it('goes back to editing when the target changes, so no tokens are spent unasked', async () => {
+    const { session, run } = setup()
+    session.setText('Hello')
+    await session.submit()
+    session.setTarget('de')
+    expect(session.get().editing).toBe(true)
+    expect(run).toHaveBeenCalledTimes(1)
+  })
+
+  it('swaps using the detected language', async () => {
+    const { session } = setup()
+    expect(session.canSwap()).toBe(false)
+    session.setText('Hello')
+    await session.submit()
+    session.swap()
+    expect(session.get()).toMatchObject({ source: 'vi', target: 'en', editing: true })
+  })
+
+  it('remembers the last pair', () => {
+    const { session, storage } = setup()
+    void session.setSource('ja')
+    session.setTarget('en')
+    expect(setup(done(), storage).session.get()).toMatchObject({ source: 'ja', target: 'en' })
+  })
+
+  it('ignores a damaged saved pair', () => {
+    const storage = memory({ 'engclaw.translate.pair': '{"source":4}' })
+    expect(setup(done(), storage).session.get()).toMatchObject({ source: 'auto', target: 'vi' })
+  })
+
+  it('shows a saved result without calling the provider', () => {
+    const { session, run } = setup()
+    session.show({
+      id: '1',
+      createdAt: 1,
+      text: 'Old',
+      context: 'A social media post',
+      source: 'auto',
+      target: 'de',
+      result: done() as Extract<TranslateResult, { ok: true }>,
+    })
+    expect(session.get()).toMatchObject({
+      text: 'Old',
+      context: 'A social media post',
+      target: 'de',
+      phase: 'done',
+      editing: false,
+    })
+    expect(run).not.toHaveBeenCalled()
+  })
+})
+
+describe('languages', () => {
+  it.each([
+    ['en', 'en'],
+    ['en-GB', 'en'],
+    ['zh-CN', 'zh'],
+    ['zh-TW', 'zh'],
+    ['ja', null],
+    ['vi', null],
+    [null, null],
+  ])('offers the dictionary for %s as %s', (tag, expected) => {
+    expect(dictionaryLanguage(tag)).toBe(expected)
+  })
+
+  it.each([
+    ['ar', 'x', 'rtl'],
+    ['fa', 'x', 'rtl'],
+    ['he', 'x', 'rtl'],
+    ['ur', 'x', 'rtl'],
+    ['ps', 'x', 'rtl'],
+    ['vi', 'x', 'ltr'],
+    ['zh-CN', 'x', 'ltr'],
+    [null, '“مرحبا” she said', 'rtl'],
+    [null, '123 שלום', 'rtl'],
+    [null, 'Hello مرحبا', 'ltr'],
+  ])('lays out %s text %s as %s', (tag, text, expected) => {
+    expect(textDirection(tag, text)).toBe(expected)
+  })
+
+  it('names languages inside and outside the list', () => {
+    expect(languageLabel('vi', 'en')).toBe('Tiếng Việt')
+    expect(languageLabel('km', 'en')).toBe('Khmer')
+  })
+})

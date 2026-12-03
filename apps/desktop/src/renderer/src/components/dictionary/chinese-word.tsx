@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import type { DictionaryWord } from '@engclaw/ipc-contract'
 import { HearReference } from '@/components/hear-reference'
 import { Button } from '@/components/ui/button'
+import { useForeignWords } from '@/lib/learning-language'
 
 export function ChineseWord({
   word,
@@ -11,6 +12,7 @@ export function ChineseWord({
   onPractice: (text: string) => void
 }) {
   const { t } = useTranslation()
+  const foreign = useForeignWords()
   return (
     <article className="space-y-5" data-testid="word-page">
       <h2 lang="zh-CN" className="text-3xl font-semibold">
@@ -26,14 +28,16 @@ export function ChineseWord({
       )}
       <div className="flex flex-wrap gap-2">
         <HearReference text={word.word} />
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => onPractice(word.word)}
-          data-testid="send-practice"
-        >
-          {t('dict.sendPractice')}
-        </Button>
+        {!foreign && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onPractice(word.word)}
+            data-testid="send-practice"
+          >
+            {t('dict.sendPractice')}
+          </Button>
+        )}
       </div>
       <h3 className="font-semibold">{t('learning.chineseDefinitions')}</h3>
       <ol lang="en" className="list-decimal space-y-2 ps-5">

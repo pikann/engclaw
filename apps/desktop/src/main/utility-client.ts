@@ -3,6 +3,7 @@ import type { RpcProgress, RpcRequest, RpcResult } from '../utility/rpc'
 
 export interface UtilityLike {
   postMessage(message: unknown): void
+  kill?(): unknown
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   on(event: 'message' | 'exit', cb: (arg: any) => void): unknown
 }
@@ -89,6 +90,14 @@ export class UtilityClient {
     if (!entry) return
     entry.cancelled = true
     this.child?.postMessage({ type: 'rpc-cancel', id })
+  }
+
+  /** Ends the process, and with it the loaded models, if nothing is in flight. */
+  release(): void {
+    if (this.pending.size > 0) return
+    const child = this.child
+    this.child = null
+    child?.kill?.()
   }
 
   private ensure(): UtilityLike {

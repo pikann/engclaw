@@ -18,6 +18,7 @@ import { registerDictionaryHandlers } from './dictionary'
 import { registerGameHandlers } from './game'
 import { registerSoundHandlers } from './sounds'
 import { registerLlmHandlers } from './llm/register'
+import { registerTranslateHandlers } from './translate-ipc'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
 import { loadLanguage, saveLanguage } from './settings'
@@ -26,6 +27,8 @@ import { PlayerController } from './player'
 import { AudioRangeCache } from './audio-range-cache'
 import { CachedYouTube } from './youtube-cache'
 import { startAutoUpdate } from './updater'
+import { QuickAccess } from './quick-access'
+import { isHiddenStart } from './quick-access-rules'
 import { appendInferenceLog } from './inference-log'
 
 const rendererDir = join(__dirname, '../renderer')
@@ -44,22 +47,37 @@ function registerAppProtocol(): void {
   })
 }
 
-function createWindow(): BrowserWindow {
-  // E2E headless mode: the window is still created and rendered, just never shown. A hidden window
-  // is otherwise throttled, which stalls CSS transitions and makes axe read mid-transition colours.
-  const headless = !app.isPackaged && process.env['ENGCLAW_E2E_HEADLESS'] === '1'
+// E2E headless mode: windows are still created and rendered, just never shown. A hidden window is
+// otherwise throttled, which stalls CSS transitions and makes axe read mid-transition colours.
+const headless = !app.isPackaged && process.env['ENGCLAW_E2E_HEADLESS'] === '1'
+
+/** A window of the app at `route`, hardened like every other one. */
+function createAppWindow(
+  route: string,
+  options: Electron.BrowserWindowConstructorOptions,
+): BrowserWindow {
   const win = new BrowserWindow({
+    ...options,
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js'),
+      ...secureWebPreferences,
+      ...(headless && { backgroundThrottling: false }),
+    },
+  })
+  hardenWindow(win)
+  const base = process.env['ELECTRON_RENDERER_URL'] ?? `${APP_ORIGIN}/`
+  void win.loadURL(route === '/' ? base : `${base}#${route}`)
+  return win
+}
+
+function createWindow(route = '/'): BrowserWindow {
+  const win = createAppWindow(route, {
     width: 1100,
     height: 760,
     minWidth: 960,
     minHeight: 600,
     useContentSize: true,
     show: false,
-    webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
-      ...secureWebPreferences,
-      ...(headless && { backgroundThrottling: false }),
-    },
   })
   if (!headless) win.once('ready-to-show', () => win.show())
   // On Windows/Linux a never-shown window still has its rAF throttled to ~1fps (and transitions
@@ -70,9 +88,6 @@ function createWindow(): BrowserWindow {
     win.once('ready-to-show', () =>
       console.log(`PERF cold-start-ms=${Math.round(process.uptime() * 1000)}`),
     )
-  hardenWindow(win)
-  if (process.env['ELECTRON_RENDERER_URL']) void win.loadURL(process.env['ELECTRON_RENDERER_URL'])
-  else void win.loadURL(`${APP_ORIGIN}/`)
   return win
 }
 
@@ -158,12 +173,24 @@ function registerPlayerHandlers(): void {
 }
 
 let language: Locale = 'en'
+let quickAccess: QuickAccess | undefined
+let mainWindow: BrowserWindow | null = null
+/** Set once the app is ready to open windows. */
+let openMain: (route?: string) => void = () => {}
+
+// One copy of the app: starting it again shows the running one. Development and E2E runs start
+// several side by side, so only packaged builds (or a test that asks) take the lock.
+const single = app.isPackaged || process.env['ENGCLAW_SINGLE_INSTANCE'] === '1'
+const first = !single || app.requestSingleInstanceLock()
+if (!first) app.quit()
+else app.on('second-instance', () => openMain())
 
 async function setLanguage(next: Locale): Promise<void> {
   language = next
   saveLanguage(next)
   await changeMainLanguage(next)
   buildMenu(next, (l) => void setLanguage(l))
+  quickAccess?.refreshMenu()
   for (const w of BrowserWindow.getAllWindows())
     w.webContents.send(IPC.settingsLanguageChanged, next)
 }
@@ -172,6 +199,7 @@ async function setLanguage(next: Locale): Promise<void> {
 if (import.meta.env.DEV || import.meta.env['VITE_DESIGN_SYSTEM'] === '1') registerPseudoLocale()
 
 void app.whenReady().then(async () => {
+  if (!first) return
   language = loadLanguage()
   await initMainI18n(language)
   buildMenu(language, (l) => void setLanguage(l))
@@ -188,6 +216,8 @@ void app.whenReady().then(async () => {
   const store = registerStoreHandlers(() => {
     llmConfig.clear()
     removeDictionaries()
+    // After the settings are wiped.
+    setImmediate(() => quickAccess?.reset())
   })
   const chineseDictionary = new ChineseDictionary(() =>
     readCedict(
@@ -225,12 +255,52 @@ void app.whenReady().then(async () => {
   })
   registerPlayerHandlers()
   registerGameHandlers(store.game)
+  registerTranslateHandlers(llmConfig, store, () => language)
   registerSoundHandlers(store.sounds)
   registerDeckHandlers(store, openDictionary)
-  createWindow()
-  if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())
-  const inference = new UtilityClient(startUtility)
   const resources = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
+  const inference = new UtilityClient(startUtility)
+  openMain = (route) => {
+    if (mainWindow) {
+      if (route) mainWindow.webContents.send(IPC.appNavigate, { route })
+      if (mainWindow.isMinimized()) mainWindow.restore()
+      if (!headless) {
+        mainWindow.show()
+        mainWindow.focus()
+      }
+      return
+    }
+    quickAccess?.mainOpened()
+    const win = createWindow(route)
+    mainWindow = win
+    win.on('closed', () => {
+      mainWindow = null
+      if (!quickAccess?.keepsRunning) {
+        // The quick window and floating button must not keep a closed app alive.
+        if (quickAccess) app.quit()
+        return
+      }
+      // Idle in the tray, nothing needs the speech models.
+      inference.release()
+      quickAccess.mainClosed()
+    })
+  }
+  quickAccess = new QuickAccess({
+    settings: store.settings,
+    resources,
+    createWindow: createAppWindow,
+    showMain: (route) => openMain(route),
+    hasMain: () => mainWindow !== null,
+    headless,
+  })
+  quickAccess.registerHandlers()
+  quickAccess.apply()
+  const atLogin = process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin
+  // A login start opens no window, as long as the tray is there to open one from.
+  if (isHiddenStart(process.argv, atLogin) && quickAccess.keepsRunning) quickAccess.mainClosed()
+  else openMain()
+  app.on('activate', () => openMain())
+  if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())
   registerTtsHandlers(
     inference,
     models,
@@ -250,4 +320,6 @@ void app.whenReady().then(async () => {
   if (!process.env['ENGCLAW_SMOKE']) startAutoUpdate(() => store.settings.get().checkForUpdates)
 })
 
-app.on('window-all-closed', () => app.quit())
+app.on('window-all-closed', () => {
+  if (!quickAccess?.keepsRunning) app.quit()
+})
