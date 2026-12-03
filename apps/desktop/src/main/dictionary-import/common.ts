@@ -44,6 +44,8 @@ export interface ImportSource {
   version: string
   entries: number
   contentFormat: ContentFormat
+  /** The language tags the file declares, when it does; empty or unknown ones are ignored. */
+  languages?: { learning: string; target: string }
   /** A few headwords and articles, for guessing the languages. */
   sample(): { words: string[]; text: string }
   write(writer: SourceWriter, language: SourceLanguage, progress: Progress): void
@@ -51,6 +53,22 @@ export interface ImportSource {
 }
 
 const count = (text: string, pattern: RegExp): number => text.match(pattern)?.length ?? 0
+
+const TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/
+
+/** The pair to suggest: what the file declares where that makes sense, else the guess. */
+export function suggestLanguages(
+  declared: ImportSource['languages'],
+  words: string[],
+  text: string,
+): { learningLanguage: SourceLanguage; targetLanguage: string } {
+  const input = declared?.learning.toLowerCase().split('-')[0]
+  const output = declared?.target ?? ''
+  return {
+    learningLanguage: input === 'en' || input === 'zh' ? input : guessLearningLanguage(words),
+    targetLanguage: TAG.test(output) ? output : guessTargetLanguage(text),
+  }
+}
 
 /** The headword language, guessed from the script of a sample. The user confirms it. */
 export function guessLearningLanguage(words: string[]): SourceLanguage {

@@ -11,14 +11,14 @@ import { ARCHIVE_PATTERN, extractArchive } from './archive'
 import {
   ImportError,
   LIMITS,
-  guessLearningLanguage,
-  guessTargetLanguage,
+  suggestLanguages,
   type ImportSource,
   type Limits,
   type Progress,
   type StagedFile,
 } from './common'
 import { openMdict } from './mdict'
+import { openMobi } from './mobi'
 import { openStarDict } from './stardict'
 
 export type WriteDb = SqlWriteDb & { close(): void }
@@ -82,7 +82,7 @@ export async function openImport(
   const main = found[0]!
   if (/\.ifo$/i.test(main.name)) return openStarDict(main, files, workDirectory, limits)
   if (/\.mdx$/i.test(main.name)) return openMdict(main, files, limits)
-  throw new ImportError('unsupported', 'this format cannot be imported yet')
+  return openMobi(main, limits)
 }
 
 export async function inspectImport(
@@ -94,13 +94,11 @@ export async function inspectImport(
   try {
     if (!source.entries) throw new ImportError('not-dictionary', 'the dictionary has no entries')
     const { words, text } = source.sample()
-    const learningLanguage = guessLearningLanguage(words)
     return {
       format: source.format,
       name: source.name.slice(0, 120),
       entries: source.entries,
-      learningLanguage,
-      targetLanguage: guessTargetLanguage(text),
+      ...suggestLanguages(source.languages, words, text),
       samples: words.slice(0, 5),
     }
   } finally {

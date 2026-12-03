@@ -203,3 +203,198 @@ export function mdict(fixture: MdictFixture): Buffer {
     recordBlock,
   ])
 }
+
+export interface MobiFixture {
+  entries: [word: string, article: string, inflections?: Buffer[]][]
+  compression?: 1 | 2 | 17480
+  encryption?: number
+  dictionary?: boolean
+  title?: string
+  /** EXTH 531 and 532. */
+  languages?: [input: string, output: string]
+  images?: Buffer[]
+  codepage?: 1252 | 65001
+}
+
+const u16 = (n: number): Buffer => {
+  const b = Buffer.alloc(2)
+  b.writeUInt16BE(n)
+  return b
+}
+const vwi = (n: number): Buffer => {
+  const bytes = [(n & 0x7f) | 0x80]
+  for (n >>>= 7; n; n >>>= 7) bytes.unshift(n & 0x7f)
+  return Buffer.from(bytes)
+}
+
+/** An index as two records: the description with its tag table, then the entries. */
+function mobiIndex(tags: [number, number, number][], entries: [Buffer, number, number[]][]) {
+  const table = Buffer.concat([
+    ...tags.map(([tag, per, mask]) => Buffer.from([tag, per, mask, 0])),
+    Buffer.from([0, 0, 0, 1]),
+  ])
+  const main = Buffer.alloc(192)
+  main.write('INDX')
+  main.writeUInt32BE(192, 4)
+  main.writeUInt32BE(1, 24)
+  main.writeUInt32BE(1, 164)
+  const tagx = Buffer.concat([Buffer.from('TAGX'), u32(12 + table.length), u32(1), table])
+  const rows = entries.map(([key, control, values]) =>
+    Buffer.concat([Buffer.from([key.length]), key, Buffer.from([control]), ...values.map(vwi)]),
+  )
+  const head = Buffer.alloc(192)
+  head.write('INDX')
+  head.writeUInt32BE(192, 4)
+  let at = 192
+  const offsets = rows.map((row) => {
+    const o = u16(at)
+    at += row.length
+    return o
+  })
+  head.writeUInt32BE(at, 20)
+  head.writeUInt32BE(rows.length, 24)
+  return [
+    Buffer.concat([main, tagx]),
+    Buffer.concat([head, ...rows, Buffer.from('IDXT'), ...offsets]),
+  ]
+}
+
+/** A HUFF/CDIC pair with eight-bit codes: every byte stands for itself, and `~` for `<br>`. */
+function huffTables(): Buffer[] {
+  const huff = Buffer.alloc(24 + 1024 + 256)
+  huff.write('HUFF')
+  huff.writeUInt32BE(24, 4)
+  huff.writeUInt32BE(24, 8)
+  huff.writeUInt32BE(24 + 1024, 12)
+  for (let i = 0; i < 256; i++) huff.writeUInt32BE((255 << 8) | 0x80 | 8, 24 + 4 * i)
+  const phrases = Array.from({ length: 256 }, (_, i) => {
+    const byte = 255 - i
+    const nested = byte === 0x7e
+    const data = nested ? Buffer.from('<br>') : Buffer.from([byte])
+    return Buffer.concat([u16(data.length | (nested ? 0 : 0x8000)), data])
+  })
+  let at = 512
+  const offsets = phrases.map((p) => {
+    const o = u16(at)
+    at += p.length
+    return o
+  })
+  const cdic = Buffer.concat([
+    Buffer.from('CDIC'),
+    u32(16),
+    u32(256),
+    u32(8),
+    ...offsets,
+    ...phrases,
+  ])
+  return [huff, cdic]
+}
+
+export function mobi(fixture: MobiFixture): Buffer {
+  const compression = fixture.compression ?? 2
+  const encode = (s: string) => Buffer.from(s, fixture.codepage === 1252 ? 'latin1' : 'utf8')
+  const articles = fixture.entries.map(([, a]) => encode(a))
+  const text = Buffer.concat(articles)
+  /** PalmDOC with literal runs only: each run of up to eight bytes is announced by its length. */
+  const palm = (data: Buffer) => {
+    const runs: Buffer[] = []
+    for (let i = 0; i < data.length; i += 8) {
+      const run = data.subarray(i, i + 8)
+      runs.push(Buffer.from([run.length]), run)
+    }
+    return Buffer.concat(runs)
+  }
+  const body = compression === 2 ? palm(text) : text
+
+  const rules: Buffer[] = []
+  const groups: number[][] = []
+  const words = fixture.entries.map(([word, , inflections]) => {
+    if (!inflections) return { word, group: -1 }
+    const refs = inflections.map((rule) => rules.push(rule) - 1)
+    return { word, group: groups.push(refs) - 1 }
+  })
+  // Group entries come first in the inflection index, the rules after them.
+  const inflection = mobiIndex(
+    [[26, 1, 0xff]],
+    [
+      ...groups.map((refs): [Buffer, number, number[]] => [
+        Buffer.alloc(0),
+        refs.length,
+        refs.map((r) => r + groups.length),
+      ]),
+      ...rules.map((rule): [Buffer, number, number[]] => [rule, 0, []]),
+    ],
+  )
+  let start = 0
+  const orth = mobiIndex(
+    [
+      [1, 1, 1],
+      [2, 1, 2],
+      [42, 1, 4],
+    ],
+    words.map(({ word, group }, i): [Buffer, number, number[]] => {
+      const values = [start, articles[i]!.length, ...(group < 0 ? [] : [group])]
+      start += articles[i]!.length
+      return [encode(word), group < 0 ? 3 : 7, values]
+    }),
+  )
+
+  const huff = compression === 17480 ? huffTables() : []
+  const orthAt = 2
+  const inflectionAt = orthAt + orth.length
+  const huffAt = inflectionAt + inflection.length
+  const imageAt = huffAt + huff.length
+
+  const exthItems: [number, string][] = [
+    [503, fixture.title ?? 'Tiny Kindle'],
+    ...(fixture.languages
+      ? ([
+          [531, fixture.languages[0]],
+          [532, fixture.languages[1]],
+        ] as [number, string][])
+      : []),
+  ]
+  const items = exthItems.map(([id, value]) => {
+    const data = Buffer.from(value)
+    return Buffer.concat([u32(id), u32(8 + data.length), data])
+  })
+  const exth = Buffer.concat([
+    Buffer.from('EXTH'),
+    u32(12 + items.reduce((n, i) => n + i.length, 0)),
+    u32(items.length),
+    ...items,
+  ])
+  const header = Buffer.alloc(16 + 232)
+  header.writeUInt16BE(compression, 0)
+  header.writeUInt32BE(text.length, 4)
+  header.writeUInt16BE(1, 8)
+  header.writeUInt16BE(4096, 10)
+  header.writeUInt16BE(fixture.encryption ?? 0, 12)
+  header.write('MOBI', 16)
+  header.writeUInt32BE(232, 20)
+  header.writeUInt32BE(fixture.codepage ?? 65001, 28)
+  header.writeUInt32BE(fixture.dictionary === false ? 0xffffffff : orthAt, 40)
+  header.writeUInt32BE(rules.length ? inflectionAt : 0xffffffff, 44)
+  header.writeUInt32BE(fixture.images ? imageAt : 0xffffffff, 108)
+  header.writeUInt32BE(huffAt, 112)
+  header.writeUInt32BE(huff.length, 116)
+  header.writeUInt32BE(0x40, 128)
+
+  const records = [
+    Buffer.concat([header, exth]),
+    body,
+    ...orth,
+    ...inflection,
+    ...huff,
+    ...(fixture.images ?? []),
+  ]
+  const pdb = Buffer.alloc(78 + records.length * 8 + 2)
+  pdb.write('BOOKMOBI', 60)
+  pdb.writeUInt16BE(records.length, 76)
+  let at = pdb.length
+  records.forEach((r, i) => {
+    pdb.writeUInt32BE(at, 78 + i * 8)
+    at += r.length
+  })
+  return Buffer.concat([pdb, ...records])
+}
