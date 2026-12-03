@@ -5,7 +5,12 @@ const TIME = /(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/
 function toSec(t: string): number {
   const m = TIME.exec(t)
   if (!m) return NaN
-  return Number(m[1] ?? 0) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]!.padEnd(3, '0')) / 1000
+  return (
+    Number(m[1] ?? 0) * 3600 +
+    Number(m[2]) * 60 +
+    Number(m[3]) +
+    Number(m[4]!.padEnd(3, '0')) / 1000
+  )
 }
 
 /** Parses SRT or WebVTT into cues (fallback when captions can't be fetched). */

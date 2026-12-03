@@ -109,12 +109,10 @@ export class HistoryStore {
     ].filter(Boolean)
     const where = filters.length ? `WHERE ${filters.join(' AND ')}` : ''
     return (
-      this.db
-        .prepare(`SELECT COUNT(*) AS n FROM attempts ${where}`)
-        .get({
-          ...(videoId === undefined ? {} : { videoId }),
-          ...(language === undefined ? {} : { language }),
-        }) as { n: number }
+      this.db.prepare(`SELECT COUNT(*) AS n FROM attempts ${where}`).get({
+        ...(videoId === undefined ? {} : { videoId }),
+        ...(language === undefined ? {} : { language }),
+      }) as { n: number }
     ).n
   }
 

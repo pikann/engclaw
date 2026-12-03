@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  INITIAL_STAR_STATE,
-  MAX_ASKS,
-  MOMENTS_BEFORE_FIRST_ASK,
-  recordMoment,
-} from './star-prompt'
+import { INITIAL_STAR_STATE, MAX_ASKS, MOMENTS_BEFORE_FIRST_ASK, recordMoment } from './star-prompt'
 
 const DAY = 24 * 60 * 60 * 1000
 const NOW = 1_700_000_000_000

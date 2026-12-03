@@ -4,7 +4,9 @@ import { parseVideoId } from './videoId'
 
 describe('parseSubtitles', () => {
   it('parses SRT', () => {
-    const cues = parseSubtitles('1\n00:00:01,000 --> 00:00:03,500\nHello <i>there</i>\n\n2\n00:01:00,000 --> 00:01:02,000\nBye\n')
+    const cues = parseSubtitles(
+      '1\n00:00:01,000 --> 00:00:03,500\nHello <i>there</i>\n\n2\n00:01:00,000 --> 00:01:02,000\nBye\n',
+    )
     expect(cues).toEqual([
       { start: 1, dur: 2.5, text: 'Hello there' },
       { start: 60, dur: 2, text: 'Bye' },
