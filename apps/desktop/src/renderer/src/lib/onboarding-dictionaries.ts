@@ -19,10 +19,10 @@ export type Row = { id: string; on: boolean; isDefault: boolean } & (
   | { pack: DictionaryPack; installed?: undefined }
 )
 
-/** At first the pack for the reader's language is on and default. */
+/** At first the pack for the reader's language is on; the built-in dictionary stays the default. */
 export function initialChoice(packs: readonly DictionaryPack[], interfaceLanguage: string): Choice {
   const mine = packs.find((p) => !p.installed && isForReader(p, interfaceLanguage))
-  return { chosen: mine ? [mine.id] : [], preferred: mine?.id ?? null, off: [] }
+  return { chosen: mine ? [mine.id] : [], preferred: null, off: [] }
 }
 
 /** The listed rows: the reader's pack and the chosen ones first, then what is installed. */

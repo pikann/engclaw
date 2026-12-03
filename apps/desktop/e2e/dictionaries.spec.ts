@@ -361,3 +361,28 @@ test('setup offers the dictionaries, imports one as default and can be skipped',
   await expect(page.getByTestId('onboarding-summary-dictionary')).toContainText('Engclaw English')
   await app.close()
 })
+
+test('setup in another language turns its pack on and keeps the built-in one as default', async () => {
+  const saved = process.env['ENGCLAW_E2E_SKIP_ONBOARDING']
+  process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] = ''
+  const { app, page } = await launchApp()
+  process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] = saved
+  await page.getByTestId('onboarding-language-vi').click()
+  // The switch is a round trip to the main process; the dictionary step reads it once.
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
+  await page.getByTestId('onboarding-continue').click()
+  await page.getByTestId('onboarding-skip').click()
+
+  const builtIn = page.getByTestId('dictionary-builtin-en')
+  const pack = page.getByTestId('dictionary-pack-en-vi')
+  await expect(pack.getByRole('switch')).toBeChecked()
+  await expect(builtIn).toContainText('Mặc định')
+  await expect(pack.getByRole('button', { name: /mặc định/i })).toBeVisible()
+  if (process.env['E2E_SHOTS']) {
+    await page.setViewportSize({ width: 960, height: 700 })
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: join(process.env['E2E_SHOTS'], 'setup-default.png') })
+  }
+  // Nothing is downloaded: the test skips.
+  await app.close()
+})
