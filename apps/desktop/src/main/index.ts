@@ -297,7 +297,8 @@ void app.whenReady().then(async () => {
   quickAccess.apply()
   const atLogin = process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin
   // A login start opens no window, as long as the tray is there to open one from.
-  if (isHiddenStart(process.argv, atLogin) && quickAccess.keepsRunning) quickAccess.mainClosed()
+  if (isHiddenStart(process.argv, atLogin) && quickAccess.keepsRunning)
+    quickAccess.startedInBackground()
   else openMain()
   app.on('activate', () => openMain())
   if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())

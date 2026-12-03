@@ -442,9 +442,14 @@ export class QuickAccess {
     }
   }
 
-  /** The main window was closed while the app stays in the tray. */
-  mainClosed(): void {
+  /** Running with no main window, for example after starting at login. */
+  startedInBackground(): void {
     if (process.platform === 'darwin') app.setActivationPolicy('accessory')
+  }
+
+  /** The user closed the main window while the app stays in the tray; the first time, say so. */
+  mainClosed(): void {
+    this.startedInBackground()
     if (this.settings.toldStillRunning || this.host.headless) return
     this.host.settings.setQuickAccess({ ...this.settings, toldStillRunning: true })
     void dialog.showMessageBox({

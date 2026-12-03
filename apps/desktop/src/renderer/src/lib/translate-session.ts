@@ -80,6 +80,8 @@ export interface TranslateState {
   ran: Ran | null
   result: Success | null
   error: TranslateErrorCode | null
+  /** Text that was typed but not translated when a saved result took its place. */
+  draft: Pick<TranslateState, 'text' | 'context' | 'source' | 'target'> | null
 }
 
 interface Api {
@@ -118,6 +120,7 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     ran: null,
     result: null,
     error: null,
+    draft: null,
   }
   let current: string | null = null
   const listeners = new Set<() => void>()
@@ -143,7 +146,7 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     }
     const requestId = crypto.randomUUID()
     current = requestId
-    set({ phase: 'running', error: null, result: null, ran })
+    set({ phase: 'running', error: null, result: null, ran, draft: null })
     const reply = await api
       .run({ requestId, ...ran })
       .catch((): TranslateResult => ({ ok: false, code: 'FAILED' }))
@@ -152,6 +155,17 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     if (reply.ok) set({ phase: 'done', result: reply })
     else if (reply.code === 'CANCELLED') set({ phase: 'idle' })
     else set({ phase: 'error', error: reply.code })
+  }
+
+  /**
+   * A request for a pair that is no longer chosen is dropped, so its reply can neither appear under
+   * the new languages nor be saved. True when there was one.
+   */
+  const dropRunning = (): boolean => {
+    if (state.phase !== 'running') return false
+    stop()
+    set({ phase: 'idle' })
+    return true
   }
 
   /** The language the source is known to be in, chosen or detected. */
@@ -166,16 +180,18 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     },
     setText: (text: string) => set({ text }),
     setContext: (context: string) => set({ context }),
-    /** Overriding the language of a result runs it again. */
+    /** Overriding the language of a result, or of a run under way, runs it again. */
     async setSource(source: string) {
       if (source === state.source) return
-      const rerun = state.phase === 'done' && state.text.trim() === state.ran?.text
+      const shown = state.phase === 'done' && state.text.trim() === state.ran?.text
+      const rerun = dropRunning() || shown
       set({ source })
       savePair()
       if (rerun) await submit()
     },
     setTarget(target: string) {
       if (target === state.target) return
+      dropRunning()
       set({ target })
       savePair()
     },
@@ -183,10 +199,16 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     swap() {
       const source = knownSource()
       if (!source) return
+      dropRunning()
       set({ source: state.target, target: source })
       savePair()
     },
     submit,
+    restoreDraft() {
+      if (!state.draft) return
+      stop()
+      set({ ...state.draft, draft: null, phase: 'idle', ran: null, result: null, error: null })
+    },
     cancel() {
       stop()
       set({ phase: 'idle' })
@@ -194,7 +216,19 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     /** A saved result is shown as it was; nothing is sent. */
     show({ text, context, source, target, result }: TranslationHistoryItem) {
       stop()
+      // Text without a result of its own exists nowhere else, so it is kept to come back to.
+      const translated = state.phase === 'done' && state.text.trim() === state.ran?.text
+      const draft =
+        state.text.trim() && !translated
+          ? {
+              text: state.text,
+              context: state.context,
+              source: state.source,
+              target: state.target,
+            }
+          : state.draft
       set({
+        draft,
         text,
         context,
         source,

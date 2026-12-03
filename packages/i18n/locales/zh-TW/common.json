@@ -1176,6 +1176,7 @@
     "shortcutHint": "Ctrl/⌘ Enter",
     "cancel": "取消",
     "wordsHint": "點選單字即可查詢。",
+    "restoreDraft": "復原我輸入的文字",
     "correcting": "兩側語言相同：進行修正，而非翻譯。",
     "options": "選項",
     "recommended": "建議",

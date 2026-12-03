@@ -972,6 +972,7 @@
     "translator.shortcutHint",
     "translator.cancel",
     "translator.wordsHint",
+    "translator.restoreDraft",
     "translator.correcting",
     "translator.options",
     "translator.recommended",

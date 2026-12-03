@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeftRight, BookOpen } from 'lucide-react'
+import { AlertTriangle, ArrowLeftRight, BookOpen, Undo2 } from 'lucide-react'
 import { useId, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATE_CONTEXT_MAX_CHARS, TRANSLATE_MAX_CHARS } from '@engclaw/ipc-contract'
@@ -240,6 +240,18 @@ export function Translator({
             text.trim() && (
               <p className="text-muted-foreground text-xs">{t('translator.wordsHint')}</p>
             )
+          )}
+          {state.draft && (
+            <Button
+              variant="link"
+              size="xs"
+              data-testid="translate-restore"
+              className="self-start px-0"
+              onClick={session.restoreDraft}
+            >
+              <Undo2 />
+              {t('translator.restoreDraft')}
+            </Button>
           )}
           {unsure && (
             <div

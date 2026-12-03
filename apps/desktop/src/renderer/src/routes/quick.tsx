@@ -1,5 +1,5 @@
 import { ExternalLink, History, Pin, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HistoryPanel } from '@/components/translate/history-panel'
 import { QuickDictionary } from '@/components/translate/quick-dictionary'
@@ -28,6 +28,10 @@ export function QuickPage() {
   const [tab, setTab] = useState<Tab>(() =>
     localStorage.getItem(TAB_KEY) === 'dictionary' ? 'dictionary' : 'translate',
   )
+  // The window is hidden rather than reloaded, and the languages are read only when their provider
+  // mounts: it starts afresh when they were changed in the main window. Typed text is kept.
+  const [generation, setGeneration] = useState(0)
+  const languages = useRef<string>(undefined)
   const choose = (next: string) => {
     localStorage.setItem(TAB_KEY, next)
     setTab(next as Tab)
@@ -37,8 +41,16 @@ export function QuickPage() {
 
   useEffect(() => {
     // Settings changed in the main window are picked up each time this window is used.
+    const readSettings = () =>
+      void window.engclaw.app.getSettings().then((s) => {
+        setThemePreference(s.theme)
+        const now = `${s.learningLanguage}/${s.pronunciationGuideLanguage}`
+        if (languages.current && languages.current !== now) setGeneration((n) => n + 1)
+        languages.current = now
+      })
+    readSettings()
     const refresh = () => {
-      void window.engclaw.app.getSettings().then((s) => setThemePreference(s.theme))
+      readSettings()
       notifyLlmChanged()
       document.querySelector<HTMLElement>(INPUT)?.focus()
     }
@@ -70,7 +82,7 @@ export function QuickPage() {
   )
 
   return (
-    <LearningLanguageProvider>
+    <LearningLanguageProvider key={generation}>
       <TooltipProvider>
         <div className="bg-background flex h-screen flex-col overflow-hidden" data-testid="quick">
           <header className="flex h-10 shrink-0 items-center gap-1 border-b ps-3 pe-1 [-webkit-app-region:drag]">

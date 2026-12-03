@@ -124,6 +124,89 @@ describe('translate session', () => {
     expect(run).toHaveBeenCalledTimes(1)
   })
 
+  /** A run that stays unanswered until `finish` is called. */
+  function running() {
+    const parts = setup()
+    let finish!: (r: TranslateResult) => void
+    parts.run.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)))
+    parts.session.setText('Hello')
+    const first = parts.session.submit()
+    return { ...parts, first, finish: () => (finish(done()), first) }
+  }
+
+  it('runs again with the new source when it is changed during a run', async () => {
+    const { session, run, cancel, finish } = running()
+    await session.setSource('fr')
+    await finish()
+    expect(cancel).toHaveBeenCalledWith(run.mock.calls[0]![0].requestId)
+    expect(run).toHaveBeenCalledTimes(2)
+    expect(session.get()).toMatchObject({ phase: 'done', ran: { source: 'fr' } })
+  })
+
+  it.each(['setTarget', 'swap'] as const)(
+    'drops a run whose pair is no longer chosen (%s)',
+    async (change) => {
+      const { session, run, cancel, finish } = running()
+      if (change === 'swap') {
+        // Swapping needs a known source: choosing one starts the run that is then dropped.
+        run.mockReturnValueOnce(new Promise(() => {}))
+        void session.setSource('fr')
+        session.swap()
+      } else session.setTarget('de')
+      await finish()
+      expect(cancel).toHaveBeenCalled()
+      expect(session.get()).toMatchObject({ phase: 'idle', result: null })
+    },
+  )
+
+  const saved = {
+    id: '1',
+    createdAt: 1,
+    text: 'Old',
+    context: '',
+    source: 'auto',
+    target: 'de',
+    result: done() as Extract<TranslateResult, { ok: true }>,
+  }
+
+  it('sets typed text aside when a saved result is opened, and brings it back', () => {
+    const { session } = setup()
+    session.setText('Not sent yet')
+    session.setContext('A social media post')
+    session.show(saved)
+    expect(session.get().draft).toMatchObject({ text: 'Not sent yet' })
+    // Looking at another saved result keeps the same draft.
+    session.show({ ...saved, id: '2', text: 'Older' })
+    session.restoreDraft()
+    expect(session.get()).toMatchObject({
+      text: 'Not sent yet',
+      context: 'A social media post',
+      source: 'auto',
+      target: 'vi',
+      phase: 'idle',
+      result: null,
+      draft: null,
+    })
+  })
+
+  it('has nothing to set aside when the box is empty or its text was already run', async () => {
+    const { session } = setup()
+    session.show(saved)
+    expect(session.get().draft).toBeNull()
+    session.setText('Hello')
+    await session.submit()
+    session.show(saved)
+    expect(session.get().draft).toBeNull()
+  })
+
+  it('forgets the draft once something else is run', async () => {
+    const { session } = setup()
+    session.setText('Not sent yet')
+    session.show(saved)
+    await session.submit()
+    expect(session.get().draft).toBeNull()
+  })
+
   it('swaps using the detected language', async () => {
     const { session } = setup()
     expect(session.canSwap()).toBe(false)

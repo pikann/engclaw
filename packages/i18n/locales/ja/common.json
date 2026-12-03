@@ -1176,6 +1176,7 @@
     "shortcutHint": "Ctrl/⌘ Enter",
     "cancel": "キャンセル",
     "wordsHint": "単語を選ぶと辞書で調べられます。",
+    "restoreDraft": "入力した文章を戻す",
     "correcting": "両方が同じ言語のため、翻訳ではなく添削します。",
     "options": "候補",
     "recommended": "おすすめ",

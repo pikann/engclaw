@@ -1241,6 +1241,7 @@
     "shortcutHint": "Ctrl/⌘ Enter",
     "cancel": "إلغاء",
     "wordsHint": "حدّد كلمة للبحث عنها.",
+    "restoreDraft": "استعادة نصي",
     "correcting": "اللغة نفسها في الجهتين: يجري التصحيح لا الترجمة.",
     "options": "الخيارات",
     "recommended": "موصى به",

@@ -229,6 +229,20 @@ test('corrects a sentence, keeps history without asking again, and shows errors'
   await expect(page.getByTestId('translate-history-item')).toHaveCount(0)
   await page.getByTestId('translate-history-save').click()
 
+  // Opening a saved result does not lose text that was never sent.
+  await page.getByTestId('translate-history-save').click()
+  await page.getByTestId('translate-text').fill('We met yesterday.')
+  await page.getByTestId('translate-run').click()
+  await expect(page.getByTestId('translate-history-item')).toHaveCount(1)
+  await page.getByTestId('translate-text').fill('Not sent yet.')
+  await page.getByTestId('translate-history-item').click()
+  await expect(page.getByTestId('translate-text')).toHaveValue('We met yesterday.')
+  await page.getByTestId('translate-restore').click()
+  await expect(page.getByTestId('translate-text')).toHaveValue('Not sent yet.')
+  await expect(page.getByTestId('translate-restore')).toHaveCount(0)
+  await page.getByTestId('translate-history-clear').click()
+  await page.getByTestId('translate-history-save').click()
+
   status = 429
   await page.getByTestId('translate-text').fill('Kept after the error.')
   await page.getByTestId('translate-run').click()
@@ -384,6 +398,32 @@ test('quick access: off by default, quick window, floating button, running witho
   expect(sent.length).toBe(requests)
   expect(await serious(quick)).toEqual([])
   await shot(quick, 'quick-word')
+
+  // The window is not reloaded, yet follows a change of the learning language.
+  await quick.getByRole('button', { name: 'Back' }).click()
+  await expect(quick.getByTestId('dictionary-search')).toHaveAttribute('placeholder', /word/i)
+  const learn = (language: string) =>
+    page.evaluate(
+      (learningLanguage) =>
+        (
+          window as unknown as {
+            engclaw: { app: { updateSettings(p: unknown): Promise<unknown> } }
+          }
+        ).engclaw.app.updateSettings({ learningLanguage }),
+      language,
+    )
+  const english = await quick.getByTestId('dictionary-search').getAttribute('placeholder')
+  await learn('zh')
+  await quick.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(quick.getByTestId('dictionary-search')).not.toHaveAttribute('placeholder', english!)
+  await learn('en')
+  await quick.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(quick.getByTestId('dictionary-search')).toHaveAttribute('placeholder', english!)
+  await quick.getByTestId('dictionary-search').fill('water')
+  await expect(quick.getByTestId('dictionary-results').getByRole('option').first()).toContainText(
+    'water',
+  )
+  await quick.getByTestId('dictionary-search').press('Enter')
 
   // Closing the main window keeps the app running; "Open in dictionary" brings a window back.
   await page.close()
