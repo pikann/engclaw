@@ -141,9 +141,10 @@ export class QuickAccess {
   start(): void {
     this.apply()
     // Only once: setting it at every launch would undo a removal in the system's own settings.
-    if (this.settings.loginItemSet || !app.isPackaged) return
-    this.applyLoginItem()
-    this.host.settings.setQuickAccess({ ...this.settings, loginItemSet: true })
+    // Without a tray there is nothing to register yet, so a later launch asks again.
+    if (this.settings.loginItemSet || !this.hasTray) return
+    if (this.applyLoginItem())
+      this.host.settings.setQuickAccess({ ...this.settings, loginItemSet: true })
   }
 
   /** Whether quick access will keep the app in the tray. */
@@ -219,12 +220,26 @@ export class QuickAccess {
     return { state: this.state(), rejected }
   }
 
-  private applyLoginItem(): void {
+  /**
+   * Makes the system start the app at login, or not. False when nothing was set. A failure is only
+   * logged: it happens during startup, which must carry on.
+   */
+  private applyLoginItem(): boolean {
     // Development builds must not add themselves to the developer's login items.
-    if (!app.isPackaged) return
+    if (!app.isPackaged) return false
     const { enabled, startAtLogin } = this.settings
     // Without a tray, a login start would leave an app nobody can reach.
     const open = enabled && startAtLogin && this.hasTray
+    try {
+      this.writeLoginItem(open)
+      return true
+    } catch (error) {
+      console.warn(`[quick-access] the login item could not be set: ${String(error)}`)
+      return false
+    }
+  }
+
+  private writeLoginItem(open: boolean): void {
     if (process.platform !== 'linux') {
       app.setLoginItemSettings({ openAtLogin: open, args: [HIDDEN_START_ARG] })
       return
