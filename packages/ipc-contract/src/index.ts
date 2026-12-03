@@ -1050,6 +1050,16 @@ export const DictionaryPack = z.object({
 })
 export type DictionaryPack = z.infer<typeof DictionaryPack>
 export const DictionaryPackRequest = z.object({ id: DictionaryId }).strict()
+export const DictionaryPackDownloadRequest = z
+  .object({
+    id: DictionaryId,
+    /** Make the pack the default once it has arrived. */
+    makeDefault: z.boolean().optional(),
+    /** Dictionaries to switch off once the pack is there to take their place. */
+    switchOff: z.array(DictionaryId).max(200).optional(),
+  })
+  .strict()
+export type DictionaryPackDownloadRequest = z.infer<typeof DictionaryPackDownloadRequest>
 
 export const DictionaryImportFormat = z.enum(['stardict', 'mdict', 'mobi'])
 export type DictionaryImportFormat = z.infer<typeof DictionaryImportFormat>
@@ -1536,7 +1546,10 @@ export const invokeChannels = {
     request: DictionaryListRequest.optional(),
     response: z.array(DictionaryPack),
   },
-  [IPC.dictionaryPackDownload]: { request: DictionaryPackRequest, response: ModelOpResult },
+  [IPC.dictionaryPackDownload]: {
+    request: DictionaryPackDownloadRequest,
+    response: ModelOpResult,
+  },
   [IPC.dictionaryPackCancel]: { request: DictionaryPackRequest, response: z.null() },
   [IPC.dictionaryImportPick]: {
     request: DictionaryImportPickRequest,
@@ -1737,7 +1750,7 @@ export interface EngclawApi {
     /** The ready-made dictionaries on offer for a learning language. */
     packs(req?: z.infer<typeof DictionaryListRequest>): Promise<DictionaryPack[]>
     /** Downloads or updates a pack. Nothing is fetched except through this. */
-    downloadPack(req: { id: string }): Promise<ModelOpResult>
+    downloadPack(req: DictionaryPackDownloadRequest): Promise<ModelOpResult>
     cancelPack(req: { id: string }): Promise<null>
     onPackProgress(cb: (progress: ModelProgress) => void): () => void
     /** Opens the file dialog, then reads what was chosen. */

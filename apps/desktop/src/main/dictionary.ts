@@ -182,7 +182,7 @@ export function registerDictionaryHandlers(
     },
   })
   handle(IPC.dictionaryPacks, (req) => packs.list(learning(req?.language)))
-  handle(IPC.dictionaryPackDownload, ({ id }) => op(() => packs.download(id)))
+  handle(IPC.dictionaryPackDownload, ({ id, ...then }) => op(() => packs.download(id, then)))
   handle(IPC.dictionaryPackCancel, ({ id }) => {
     packs.cancel(id)
     return null

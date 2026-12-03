@@ -324,3 +324,40 @@ test('a pack is downloaded only when asked, works after, updates and can be remo
   delete process.env['ENGCLAW_E2E_DICTIONARY_CATALOG']
   delete process.env['ENGCLAW_E2E_MODELS_URL']
 })
+
+test('setup offers the dictionaries, imports one as default and can be skipped', async () => {
+  const files = fixtures()
+  const saved = process.env['ENGCLAW_E2E_SKIP_ONBOARDING']
+  process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] = ''
+  const { app, page } = await launchApp()
+  process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] = saved
+  await page.getByTestId('onboarding-skip').click()
+  await page.getByTestId('onboarding-skip').click()
+
+  const list = page.getByTestId('onboarding-dictionaries')
+  await expect(list.getByRole('listitem')).toHaveCount(1)
+  await expect(list.getByRole('switch')).toBeDisabled()
+  await expect(page.getByTestId('onboarding-continue')).toHaveText('Continue')
+  expect(await seriousViolations(page)).toEqual([])
+
+  await choose(app, files.stardict)
+  await page.getByTestId('dictionary-import').click()
+  await page.getByTestId('dictionary-import-confirm').click({ timeout: 30_000 })
+  const imported = list.getByRole('listitem').filter({ hasText: 'My StarDict' })
+  await expect(imported).toContainText('Default')
+  await expect(list.getByRole('listitem')).toHaveCount(2)
+
+  // Switching off the default hands it to the other; that one then cannot be switched off.
+  await imported.getByRole('switch').click()
+  const builtIn = list.getByTestId('dictionary-builtin-en')
+  await expect(builtIn).toContainText('Default')
+  await expect(builtIn.getByRole('switch')).toBeDisabled()
+
+  if (process.env['E2E_SHOTS']) {
+    await page.setViewportSize({ width: 960, height: 700 })
+    await page.screenshot({ path: join(process.env['E2E_SHOTS'], 'setup-dictionaries.png') })
+  }
+  await page.getByTestId('onboarding-continue').click()
+  await expect(page.getByTestId('onboarding-summary-dictionary')).toContainText('Engclaw English')
+  await app.close()
+})

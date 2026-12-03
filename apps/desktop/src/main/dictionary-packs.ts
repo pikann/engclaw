@@ -67,13 +67,22 @@ export class DictionaryPacks {
   }
 
   /** Downloads a pack, or its newer version, and puts it in the library in place of the old one. */
-  async download(id: string): Promise<void> {
+  async download(
+    id: string,
+    then: { makeDefault?: boolean; switchOff?: string[] } = {},
+  ): Promise<void> {
     this.active.add(id)
     try {
       await this.manager.download(id)
       const status = await this.manager.status(id)
       const model = this.catalog.models.find((m) => m.id === id)!
-      this.library.install(id, join(status.path!, model.files[0]!.path))
+      const { learningLanguage } = this.library.install(
+        id,
+        join(status.path!, model.files[0]!.path),
+      )
+      if (then.makeDefault) this.library.configure(learningLanguage, { action: 'default', id })
+      for (const other of then.switchOff ?? [])
+        this.library.configure(learningLanguage, { action: 'disable', id: other })
       await this.manager.remove(id)
       this.report(id, totalSize(model))
     } finally {

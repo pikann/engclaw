@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type ComponentType } from 'react'
 import { useNavigate } from 'react-router'
 import type { OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
+import { DictionaryStep } from '@/components/onboarding/dictionary-step'
 import { ModelsStep } from '@/components/onboarding/models-step'
+import { isForReader } from '@/lib/dictionary-packs'
 import { DoneScreen, LanguagesStep, type StepProps } from '@/components/onboarding/onboarding-steps'
 import { LearningLanguageProvider } from '@/lib/learning-language'
 import {
@@ -13,10 +15,10 @@ import {
   resumeStep,
 } from '@/lib/onboarding'
 
-/** `dictionary` has no screen yet (ENGC-205), so it is never planned. */
-const SCREENS: Partial<Record<OnboardingStepId, ComponentType<StepProps>>> = {
+const SCREENS: Record<OnboardingStepId, ComponentType<StepProps>> = {
   languages: LanguagesStep,
   models: ModelsStep,
+  dictionary: DictionaryStep,
 }
 
 interface Plan {
@@ -48,11 +50,14 @@ function OnboardingFlow() {
       if (!state || state.done) return leave()
       // If the models cannot be listed, an upgrade has nothing it can offer.
       const models = await window.engclaw.models.list().catch(() => [])
-      const needAction: OnboardingStepId[] = modelsNeedAction(
-        modelsFor(settings.learningLanguage, models),
-      )
-        ? ['models']
-        : []
+      const needAction: OnboardingStepId[] = []
+      if (modelsNeedAction(modelsFor(settings.learningLanguage, models))) needAction.push('models')
+      // Someone upgrading is asked about dictionaries when there is one in their language to get.
+      const packs = await window.engclaw.dictionary
+        .packs({ language: settings.learningLanguage })
+        .catch(() => [])
+      const language = await window.engclaw.settings.getLanguage()
+      if (packs.some((p) => !p.installed && isForReader(p, language))) needAction.push('dictionary')
       const steps = plannedSteps(state.flow, needAction)
       const first = resumeStep(steps, state.step)
       if (!first) {

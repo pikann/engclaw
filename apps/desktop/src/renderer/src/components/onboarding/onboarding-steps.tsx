@@ -3,7 +3,10 @@ import { CheckCircle2, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { isLocale, localeName, pickerLocales } from '@engclaw/i18n'
 import type { OnboardingStepId } from '@engclaw/ipc-contract'
+import { PackStatus } from '@/components/dictionaries/pack-download'
 import { LanguagesStepView } from '@/components/onboarding/languages-step-view'
+import { useDictionaries } from '@/lib/use-dictionaries'
+import { useDictionaryPacks } from '@/lib/use-dictionary-packs'
 import { OnboardingFrame } from '@/components/onboarding/onboarding-frame'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -94,6 +97,11 @@ export function DoneScreen({
       ? 'downloading'
       : 'skipped'
   const progress = aggregateProgress(queue.queue, queue.progress)
+  const dictionaries = useDictionaries(learning)
+  const downloads = useDictionaryPacks(learning, () => void dictionaries.refresh())
+  const inUse = dictionaries.list?.filter((d) => d.enabled) ?? []
+  const preferred = inUse.find((d) => d.isDefault)
+  const arriving = downloads.packs?.filter((p) => p.downloading || downloads.errors[p.id]) ?? []
   const rows = [
     { key: 'app', value: localeName(i18n.resolvedLanguage ?? i18n.language), ok: true },
     { key: 'learn', value: t(`learning.${learning}`), ok: true },
@@ -101,6 +109,16 @@ export function DoneScreen({
       key: 'models',
       value: models ? t(`screens.onboarding.done.models.${state}`) : '…',
       ok: state === 'done',
+    },
+    {
+      key: 'dictionary',
+      value: preferred
+        ? t(`screens.onboarding.done.dictionaries.${inUse.length > 1 ? 'more' : 'one'}`, {
+            name: preferred.name,
+            n: inUse.length - 1,
+          })
+        : '…',
+      ok: arriving.length === 0,
     },
   ]
   return (
@@ -137,6 +155,17 @@ export function DoneScreen({
           </div>
         ))}
       </dl>
+      {arriving.map((pack) => (
+        <div key={pack.id} data-testid={`onboarding-pack-${pack.id}`}>
+          <p className="text-sm">{pack.name}</p>
+          <PackStatus pack={pack} downloads={downloads} />
+          {downloads.errors[pack.id] && (
+            <Button variant="outline" size="sm" onClick={() => void downloads.download(pack.id)}>
+              {t('screens.onboarding.retry')}
+            </Button>
+          )}
+        </div>
+      ))}
       {state === 'downloading' && queue.queue.length > 0 && (
         <div className="space-y-1.5" data-testid="onboarding-summary-progress">
           <Progress value={progress.percent} aria-label={t('models.dl.progressLabel')} />

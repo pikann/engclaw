@@ -10,7 +10,8 @@ import {
 
 describe('onboarding steps', () => {
   it('shows a new profile every step', () => {
-    expect(plannedSteps('new', [])).toEqual(['languages', 'models'])
+    expect(plannedSteps('new', [])).toEqual(['languages', 'models', 'dictionary'])
+    expect(plannedSteps('upgrade', ['dictionary'])).toEqual(['dictionary'])
   })
 
   it('shows someone upgrading only what needs action, never the languages', () => {

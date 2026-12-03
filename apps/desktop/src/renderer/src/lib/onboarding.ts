@@ -1,7 +1,7 @@
 import type { ModelStatus, OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
 
-/** The steps the app has a screen for, in order. ENGC-205 adds `dictionary`. */
-export const ONBOARDING_STEPS: readonly OnboardingStepId[] = ['languages', 'models']
+/** The steps of setup, in order. */
+export const ONBOARDING_STEPS: readonly OnboardingStepId[] = ['languages', 'models', 'dictionary']
 
 /**
  * What to show: everything for a new profile. Someone upgrading sees only the steps with

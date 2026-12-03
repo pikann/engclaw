@@ -133,6 +133,18 @@ describe('dictionary packs', () => {
     expect(readdirSync(join(dir, 'dictionaries', '.downloads'))).toEqual([])
   })
 
+  it('applies the choices made before the pack arrived', async () => {
+    const data = packFile('1', 'nước')
+    await service(catalog('1', data), data).download('pack-en-vi', {
+      makeDefault: true,
+      switchOff: [BUILTIN_ENGLISH],
+    })
+    expect(library.list('en')).toMatchObject([
+      { id: BUILTIN_ENGLISH, enabled: false },
+      { id: 'pack-en-vi', enabled: true, isDefault: true },
+    ])
+  })
+
   it('offers the newer pack of an app update and replaces the old one', async () => {
     const old = packFile('1', 'cũ')
     await service(catalog('1', old), old).download('pack-en-vi')

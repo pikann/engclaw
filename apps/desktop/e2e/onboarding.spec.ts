@@ -86,6 +86,13 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await expect(page.getByTestId('onboarding-progress')).toHaveCount(0)
   await page.getByTestId('onboarding-skip').click()
 
+  // Skipping the dictionaries leaves the built-in one as the default.
+  await expect(heading(page)).toHaveText('Set up your dictionaries')
+  await expect(heading(page)).toBeFocused()
+  await expect(page.getByTestId('dictionary-builtin-en')).toContainText('Default')
+  expect(await serious(page)).toEqual([])
+  await page.getByTestId('onboarding-skip').click()
+
   await expect(heading(page)).toHaveText('You are all set')
   await expect(heading(page)).toBeFocused()
   await expect(page.getByTestId('onboarding-summary-models')).toContainText('Not downloaded')
@@ -133,6 +140,8 @@ test('the languages chosen in setup apply at once and drive the models step', as
   // Mandarin has its own recognition model and needs neither English transcription nor Kokoro.
   await expect(page.getByTestId('onboarding-model-asr-zh')).toBeVisible()
   await expect(page.getByTestId('onboarding-model-stt-en')).toHaveCount(0)
+  await page.getByTestId('onboarding-skip').click()
+  await expect(page.getByTestId('dictionary-cc-cedict')).toBeVisible()
   await page.getByTestId('onboarding-skip').click()
   await expect(page.getByTestId('onboarding-summary-learn')).toContainText('Tiếng Trung')
   await run.app.close()
@@ -220,8 +229,7 @@ test('Settings runs setup again', async () => {
   await page.getByTestId('nav-settings').click()
   await page.getByTestId('setting-run-setup').click()
   await expect(heading(page)).toHaveText('Choose your languages')
-  await page.getByTestId('onboarding-skip').click()
-  await page.getByTestId('onboarding-skip').click()
+  for (let step = 0; step < 3; step++) await page.getByTestId('onboarding-skip').click()
   await page.getByTestId('onboarding-home').click()
   await expect(page.getByTestId('home')).toBeVisible()
   await run.app.close()
