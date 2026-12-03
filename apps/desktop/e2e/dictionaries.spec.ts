@@ -210,6 +210,40 @@ test('the word page shows the default dictionary, switches, falls back and finds
     await page.screenshot({ path: join(process.env['E2E_SHOTS'], 'word-page.png') })
   }
 
+  // One joined control while the names fit; separate, whole buttons once they do not.
+  const switcher = page.getByTestId('dictionary-switcher')
+  const shapes = () =>
+    switcher.getByRole('radio').evaluateAll((items) =>
+      items.map((item) => {
+        const s = getComputedStyle(item)
+        const box = item.getBoundingClientRect()
+        return {
+          rounded: parseFloat(s.borderTopLeftRadius) > 0,
+          leftBorder: parseFloat(s.borderLeftWidth) > 0,
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        }
+      }),
+    )
+  const shot = async (name: string) => {
+    if (process.env['ENGCLAW_SHOTS'])
+      await switcher.screenshot({ path: join(process.env['ENGCLAW_SHOTS'], `${name}.png`) })
+  }
+  const wide = await shapes()
+  expect(wide[1]).toMatchObject({ rounded: false, leftBorder: false, top: wide[0]!.top })
+  expect(Math.abs(wide[1]!.left - wide[0]!.right)).toBeLessThan(1)
+  await shot('switcher-wide')
+  await switcher.evaluate((el) => (el.parentElement!.style.width = '10rem'))
+  await expect.poll(async () => (await shapes())[1]!.leftBorder).toBe(true)
+  const narrow = await shapes()
+  expect(narrow.every((s) => s.rounded && s.leftBorder)).toBe(true)
+  expect(narrow[1]!.top - narrow[0]!.bottom).toBeGreaterThanOrEqual(4)
+  await shot('switcher-narrow')
+  await switcher.evaluate((el) => (el.parentElement!.style.width = ''))
+  await expect.poll(async () => (await shapes())[1]!.leftBorder).toBe(false)
+
   // One action to the built-in dictionary, with its own page.
   await page
     .getByTestId('dictionary-switcher')

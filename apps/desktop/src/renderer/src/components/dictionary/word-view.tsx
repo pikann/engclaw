@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Mic } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { DictionaryLookupResult, DictionaryWord } from '@engclaw/ipc-contract'
@@ -69,6 +69,27 @@ function Heading({
   )
 }
 
+/**
+ * Whether the group's items are too wide to share one line. Judged from the items and the room
+ * around them, neither of which depends on the answer, so it cannot flip back and forth.
+ */
+function useTooNarrow(): [boolean, (group: HTMLDivElement | null) => void] {
+  const [group, setGroup] = useState<HTMLDivElement | null>(null)
+  const [narrow, setNarrow] = useState(false)
+  useLayoutEffect(() => {
+    const room = group?.parentElement
+    if (!group || !room) return
+    const items = [...group.children] as HTMLElement[]
+    const measure = () =>
+      setNarrow(items.reduce((sum, item) => sum + item.offsetWidth, 0) > room.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    for (const element of [room, ...items]) observer.observe(element)
+    return () => observer.disconnect()
+  })
+  return [narrow, setGroup]
+}
+
 function Switcher({
   choices,
   selected,
@@ -79,12 +100,16 @@ function Switcher({
   onSelect: (id: string) => void
 }) {
   const { t } = useTranslation()
+  const [narrow, group] = useTooNarrow()
   if (choices.length < 2) return null
   return (
     <ToggleGroup
+      ref={group}
       type="single"
       variant="outline"
       size="sm"
+      // Joined while they share a line; once they wrap, joined segments would lose their borders.
+      spacing={narrow ? 2 : 0}
       value={selected}
       onValueChange={(id) => id && onSelect(id)}
       aria-label={t('screens.onboarding.done.row.dictionary')}
@@ -92,7 +117,7 @@ function Switcher({
       data-testid="dictionary-switcher"
     >
       {choices.map((c) => (
-        <ToggleGroupItem key={c.id} value={c.id} title={c.name} className="max-w-72">
+        <ToggleGroupItem key={c.id} value={c.id} title={c.name} className="max-w-[min(18rem,100%)]">
           {/* The text is cut at its end: the button itself centres what is inside it. */}
           <span className="min-w-0 truncate" dir="auto">
             {c.name}
