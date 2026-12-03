@@ -50,7 +50,7 @@ export function ResultSidebar({
 
 export function ResultSidebarBody({ children, hidden }: { children: ReactNode; hidden?: boolean }) {
   return (
-    <div hidden={hidden} className="min-h-0 flex-1 overflow-auto px-4 pb-4">
+    <div hidden={hidden} tabIndex={0} className="min-h-0 flex-1 overflow-auto px-4 pb-4">
       {children}
     </div>
   )

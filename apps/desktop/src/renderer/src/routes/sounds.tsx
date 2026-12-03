@@ -348,7 +348,6 @@ export function IpaLearningPage() {
           <div
             className="min-h-0 flex-1 overflow-auto pb-4"
             role="group"
-            tabIndex={0}
             aria-label={t('ipaLearning.mapLabel')}
           >
             {SOUND_LANDS.map((land) => (
