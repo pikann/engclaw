@@ -8,6 +8,7 @@ import {
   type TranslateResult,
   type TranslationHistoryItem,
 } from '@engclaw/ipc-contract'
+import { normalizeWord, segmentText } from './words'
 
 /** The languages offered in the pickers: independent of the interface and learning languages. */
 export const translateLanguages = (): string[] =>
@@ -37,6 +38,28 @@ export function textDirection(language: string | null, text: string): 'ltr' | 'r
   return RTL_FIRST.test(text) ? 'rtl' : 'ltr'
 }
 
+/** The word or short phrase selected in the source text, ready to look up; null for anything else. */
+export function selectedWord(
+  text: string,
+  start: number,
+  end: number,
+): { word: string; at: number } | null {
+  const picked = text.slice(start, end)
+  const parts = segmentText(picked)
+  const words = parts.filter((p) => p.word !== null)
+  if (words.length === 0 || picked.trim().length > 40 || picked.includes('\n')) return null
+  const first = parts.findIndex((p) => p.word !== null)
+  let last = parts.length - 1
+  while (parts[last]!.word === null) last--
+  const phrase = parts
+    .slice(first, last + 1)
+    .map((p) => p.text)
+    .join('')
+  if (phrase.split(/\s+/u).length > 3) return null
+  const at = start + parts.slice(0, first).reduce((n, p) => n + p.text.length, 0)
+  return { word: normalizeWord(phrase), at }
+}
+
 export type Success = Extract<TranslateResult, { ok: true }>
 
 export interface Ran {
@@ -53,8 +76,6 @@ export interface TranslateState {
   source: string
   target: string
   phase: 'idle' | 'running' | 'done' | 'error'
-  /** The text box is shown; otherwise the source is shown as clickable words. */
-  editing: boolean
   /** What produced the result on screen. */
   ran: Ran | null
   result: Success | null
@@ -94,7 +115,6 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     context: '',
     ...loadPair(storage, appLanguage),
     phase: 'idle',
-    editing: true,
     ran: null,
     result: null,
     error: null,
@@ -123,13 +143,13 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     }
     const requestId = crypto.randomUUID()
     current = requestId
-    set({ phase: 'running', error: null, result: null, ran, editing: true })
+    set({ phase: 'running', error: null, result: null, ran })
     const reply = await api
       .run({ requestId, ...ran })
       .catch((): TranslateResult => ({ ok: false, code: 'FAILED' }))
     if (current !== requestId) return
     current = null
-    if (reply.ok) set({ phase: 'done', result: reply, editing: false })
+    if (reply.ok) set({ phase: 'done', result: reply })
     else if (reply.code === 'CANCELLED') set({ phase: 'idle' })
     else set({ phase: 'error', error: reply.code })
   }
@@ -149,21 +169,21 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
     /** Overriding the language of a result runs it again. */
     async setSource(source: string) {
       if (source === state.source) return
-      const rerun = state.phase === 'done' && !state.editing
+      const rerun = state.phase === 'done' && state.text.trim() === state.ran?.text
       set({ source })
       savePair()
       if (rerun) await submit()
     },
     setTarget(target: string) {
       if (target === state.target) return
-      set({ target, editing: true })
+      set({ target })
       savePair()
     },
     canSwap: () => knownSource() !== null,
     swap() {
       const source = knownSource()
       if (!source) return
-      set({ source: state.target, target: source, editing: true })
+      set({ source: state.target, target: source })
       savePair()
     },
     submit,
@@ -171,7 +191,6 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
       stop()
       set({ phase: 'idle' })
     },
-    edit: () => set({ editing: true }),
     /** A saved result is shown as it was; nothing is sent. */
     show({ text, context, source, target, result }: TranslationHistoryItem) {
       stop()
@@ -181,7 +200,6 @@ export function createTranslateSession(api: Api, storage: Storage, appLanguage: 
         source,
         target,
         phase: 'done',
-        editing: false,
         ran: { text, context, source, target },
         result,
         error: null,

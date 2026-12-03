@@ -171,8 +171,10 @@ test('translates with auto-detect and context, offers options, copy and the dict
   await page.getByTestId('translate-option').first().locator('[data-word="good"]').click()
   await expect(page.getByRole('dialog').getByTestId('word-page')).toBeVisible()
   await page.keyboard.press('Escape')
-  // Vietnamese source text is plain.
-  await expect(page.getByTestId('translate-source-words').locator('[data-word]')).toHaveCount(0)
+  // The input stays a text box, and a selection in Vietnamese offers no dictionary.
+  await expect(page.getByTestId('translate-text')).toBeEditable()
+  await page.getByTestId('translate-text').selectText()
+  await expect(page.getByTestId('translate-lookup')).toHaveCount(0)
 
   // Overriding the detected language runs again.
   await pick(page, 'from', 'fr')
@@ -199,7 +201,17 @@ test('corrects a sentence, keeps history without asking again, and shows errors'
   await expect(page.getByRole('dialog').getByTestId('word-page')).toBeVisible()
   await page.keyboard.press('Escape')
 
-  await page.getByTestId('translate-edit').click()
+  // A word selected in the typed text opens the dictionary.
+  await page.getByTestId('translate-text').click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.press('ArrowRight')
+  // Back over the full stop, then select "meeting".
+  await page.keyboard.press('ArrowLeft')
+  for (let i = 0; i < 'meeting'.length; i++) await page.keyboard.press('Shift+ArrowLeft')
+  await expect(page.getByTestId('translate-lookup')).toContainText('meeting')
+  await page.getByTestId('translate-lookup').click()
+  await expect(page.getByRole('dialog').getByTestId('word-page')).toBeVisible()
+  await page.keyboard.press('Escape')
   await page.getByTestId('translate-text').fill('We met yesterday.')
   await page.getByTestId('translate-run').click()
   await expect(page.getByTestId('translate-already-correct')).toBeVisible()
@@ -218,7 +230,6 @@ test('corrects a sentence, keeps history without asking again, and shows errors'
   await page.getByTestId('translate-history-save').click()
 
   status = 429
-  await page.getByTestId('translate-edit').click()
   await page.getByTestId('translate-text').fill('Kept after the error.')
   await page.getByTestId('translate-run').click()
   await expect(page.getByTestId('translate-error-rate')).toBeVisible()
@@ -232,7 +243,7 @@ test('corrects a sentence, keeps history without asking again, and shows errors'
   // The text survives a visit to another page.
   await page.getByTestId('nav-home').click()
   await page.getByTestId('nav-translate').click()
-  await expect(page.getByTestId('translate-source-words')).toContainText('Kept after the error.')
+  await expect(page.getByTestId('translate-text')).toHaveValue('Kept after the error.')
   await app.close()
 })
 
@@ -259,13 +270,6 @@ test('Chinese words open the Chinese dictionary, and right-to-left text reads th
   await expect(arabic).toContainText('التقرير')
   expect(await arabic.evaluate((el) => getComputedStyle(el).direction)).toBe('rtl')
   await expect(arabic.locator('[data-word]')).toHaveCount(0)
-  // The English source beside it still reads left to right.
-  expect(
-    await page
-      .getByTestId('translate-source-words')
-      .evaluate((el) => getComputedStyle(el).direction),
-  ).toBe('ltr')
-  await page.getByTestId('translate-edit').click()
   await page.getByTestId('translate-text').fill('هل يمكنك المساعدة؟')
   expect(
     await page.getByTestId('translate-text').evaluate((el) => getComputedStyle(el).direction),
@@ -365,6 +369,21 @@ test('quick access: off by default, quick window, floating button, running witho
   await quick.getByTestId('translate-option').first().locator('[data-word="good"]').click()
   await expect(quick.getByTestId('quick-dictionary').getByTestId('word-page')).toBeVisible()
   await expect(quick.getByTestId('send-practice')).toHaveCount(0)
+
+  // The same window looks words up without translating anything.
+  await quick.getByRole('button', { name: 'Back' }).click()
+  await quick.getByTestId('quick-tab-dictionary').click()
+  await expect(quick.getByTestId('dictionary-search')).toBeFocused()
+  await quick.getByTestId('dictionary-search').fill('water')
+  await expect(quick.getByTestId('dictionary-results').getByRole('option').first()).toContainText(
+    'water',
+  )
+  const requests = sent.length
+  await quick.getByTestId('dictionary-search').press('Enter')
+  await expect(quick.getByTestId('quick-dictionary').getByTestId('word-page')).toBeVisible()
+  expect(sent.length).toBe(requests)
+  expect(await serious(quick)).toEqual([])
+  await shot(quick, 'quick-word')
 
   // Closing the main window keeps the app running; "Open in dictionary" brings a window back.
   await page.close()

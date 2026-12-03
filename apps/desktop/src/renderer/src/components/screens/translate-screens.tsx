@@ -488,30 +488,16 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
   const ran = RAN.includes(state)
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      {ran ? (
-        <div
-          className={cn(
-            'bg-card overflow-auto rounded-md border px-3 py-2 text-base leading-8',
-            compact ? 'max-h-24' : 'max-h-72 min-h-40',
-          )}
-          tabIndex={0}
-          role="group"
-          aria-label={t('screens.translate.input')}
-        >
-          <Words text={text} lang="en" />
-        </div>
-      ) : (
-        <Textarea
-          id={id}
-          aria-label={t('screens.translate.input')}
-          aria-invalid={over || undefined}
-          aria-describedby={over ? `${id}-over` : undefined}
-          placeholder={t('screens.translate.placeholder')}
-          defaultValue={text}
-          readOnly={state === 'loading'}
-          className={cn('field-sizing-fixed resize-none', compact ? 'h-24' : 'h-40')}
-        />
-      )}
+      <Textarea
+        id={id}
+        aria-label={t('screens.translate.input')}
+        aria-invalid={over || undefined}
+        aria-describedby={over ? `${id}-over` : undefined}
+        placeholder={t('screens.translate.placeholder')}
+        defaultValue={text}
+        readOnly={state === 'loading'}
+        className={cn('field-sizing-fixed resize-none', compact ? 'h-24' : 'h-40')}
+      />
       {ran && <p className="text-muted-foreground text-xs">{t('screens.translate.wordsHint')}</p>}
       <label className="flex flex-col gap-1 text-sm font-medium">
         {t('screens.translate.context')}
@@ -553,11 +539,6 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
           {t('screens.translate.count', { count })}
         </span>
         <span className="ms-auto flex items-center gap-2">
-          {ran && (
-            <Button size="sm" variant="outline">
-              {t('screens.translate.edit')}
-            </Button>
-          )}
           <Button
             size="sm"
             disabled={!text || over || state === 'loading' || state === 'noProvider'}

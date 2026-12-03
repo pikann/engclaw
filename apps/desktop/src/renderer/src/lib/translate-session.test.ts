@@ -4,6 +4,7 @@ import {
   createTranslateSession,
   dictionaryLanguage,
   languageLabel,
+  selectedWord,
   textDirection,
 } from './translate-session'
 
@@ -47,7 +48,6 @@ describe('translate session', () => {
     })
     expect(session.get()).toMatchObject({
       phase: 'done',
-      editing: false,
       text: '  Looks good to me.  ',
       context: ' A GitHub PR comment ',
     })
@@ -106,12 +106,21 @@ describe('translate session', () => {
     expect(run).not.toHaveBeenCalled()
   })
 
-  it('goes back to editing when the target changes, so no tokens are spent unasked', async () => {
+  it('does not run on a new target, so no tokens are spent unasked', async () => {
     const { session, run } = setup()
     session.setText('Hello')
     await session.submit()
     session.setTarget('de')
-    expect(session.get().editing).toBe(true)
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(session.get()).toMatchObject({ phase: 'done', target: 'de' })
+  })
+
+  it('does not run again on a language choice once the text has changed', async () => {
+    const { session, run } = setup()
+    session.setText('Hello')
+    await session.submit()
+    session.setText('Hello there')
+    await session.setSource('fr')
     expect(run).toHaveBeenCalledTimes(1)
   })
 
@@ -121,7 +130,7 @@ describe('translate session', () => {
     session.setText('Hello')
     await session.submit()
     session.swap()
-    expect(session.get()).toMatchObject({ source: 'vi', target: 'en', editing: true })
+    expect(session.get()).toMatchObject({ source: 'vi', target: 'en' })
   })
 
   it('remembers the last pair', () => {
@@ -152,9 +161,29 @@ describe('translate session', () => {
       context: 'A social media post',
       target: 'de',
       phase: 'done',
-      editing: false,
     })
     expect(run).not.toHaveBeenCalled()
+  })
+})
+
+describe('a selection in the source text', () => {
+  it.each([
+    ['Read the report today', 9, 15, 'report', 9],
+    ['Read the report today', 8, 16, 'report', 9],
+    ['Please look after it', 7, 17, 'look after', 7],
+    ['“Bank”, she said', 0, 7, 'bank', 1],
+  ])('looks up "%s" from %i to %i as %s', (text, from, to, word, at) => {
+    expect(selectedWord(text, from, to)).toEqual({ word, at })
+  })
+
+  it.each([
+    ['nothing', 3, 3],
+    ['... !!', 0, 6],
+    ['one two three four', 0, 18],
+    ['first\nsecond', 0, 12],
+    ['a'.repeat(41), 0, 41],
+  ])('offers nothing for %j', (text, from, to) => {
+    expect(selectedWord(text, from, to)).toBeNull()
   })
 })
 

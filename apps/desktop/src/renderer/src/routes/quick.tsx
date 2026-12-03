@@ -2,9 +2,11 @@ import { ExternalLink, History, Pin, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HistoryPanel } from '@/components/translate/history-panel'
+import { QuickDictionary } from '@/components/translate/quick-dictionary'
 import { Translator } from '@/components/translate/translator'
 import { Button } from '@/components/ui/button'
 import { Logo } from '@/components/ui/logo'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
 import { LearningLanguageProvider } from '@/lib/learning-language'
@@ -12,18 +14,33 @@ import { notifyLlmChanged } from '@/lib/llm-events'
 import { setThemePreference } from '@/lib/theme'
 import { useQuickAccess } from '@/lib/use-quick-access'
 
-/** The compact quick translate window (ENGC-230). */
+const TAB_KEY = 'engclaw.quick.tab'
+const TABS = ['translate', 'dictionary'] as const
+type Tab = (typeof TABS)[number]
+/** Where typing goes in either tab. */
+const INPUT = '[data-testid="translate-text"], [data-testid="dictionary-search"]'
+
+/** The compact window of quick access: translate or look a word up (ENGC-230). */
 export function QuickPage() {
   const { t } = useTranslation()
   const pinned = useQuickAccess()?.pinned ?? false
   const [history, setHistory] = useState(false)
+  const [tab, setTab] = useState<Tab>(() =>
+    localStorage.getItem(TAB_KEY) === 'dictionary' ? 'dictionary' : 'translate',
+  )
+  const choose = (next: string) => {
+    localStorage.setItem(TAB_KEY, next)
+    setTab(next as Tab)
+    // After the tab's content is there.
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(INPUT)?.focus())
+  }
 
   useEffect(() => {
     // Settings changed in the main window are picked up each time this window is used.
     const refresh = () => {
       void window.engclaw.app.getSettings().then((s) => setThemePreference(s.theme))
       notifyLlmChanged()
-      document.querySelector<HTMLTextAreaElement>('[data-testid="translate-text"]')?.focus()
+      document.querySelector<HTMLElement>(INPUT)?.focus()
     }
     const onKey = (e: KeyboardEvent) => {
       // A dialog that is open takes Escape for itself.
@@ -76,7 +93,21 @@ export function QuickPage() {
           ) : (
             <main className="relative min-h-0 flex-1 overflow-auto p-3">
               <WordLookupProvider inline>
-                <Translator compact onSettings={() => open('/settings?tab=agent')} />
+                <Tabs value={tab} onValueChange={choose} className="gap-3">
+                  <TabsList className="w-full">
+                    {TABS.map((name) => (
+                      <TabsTrigger key={name} value={name} data-testid={`quick-tab-${name}`}>
+                        {t(`screens.shell.${name}`)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  <TabsContent value="translate">
+                    <Translator compact onSettings={() => open('/settings?tab=agent')} />
+                  </TabsContent>
+                  <TabsContent value="dictionary">
+                    <QuickDictionary />
+                  </TabsContent>
+                </Tabs>
               </WordLookupProvider>
             </main>
           )}

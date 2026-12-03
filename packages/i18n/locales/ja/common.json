@@ -1175,7 +1175,6 @@
     "runCorrect": "添削",
     "shortcutHint": "Ctrl/⌘ Enter",
     "cancel": "キャンセル",
-    "edit": "テキストを編集",
     "wordsHint": "単語を選ぶと辞書で調べられます。",
     "correcting": "両方が同じ言語のため、翻訳ではなく添削します。",
     "options": "候補",

@@ -118,7 +118,7 @@ Translate works with the AI provider you set up in **Settings → AI provider**.
 3. Optionally fill in **Context** with the kind of writing it is, for example _An email to my boss_ or _A social media post_, so the suggestions suit that place.
 4. Press **Translate**, or Ctrl/⌘ + Enter.
 
-Sentences get about three options, the first one recommended; a word or short phrase gets its meanings. **Select any English or Chinese word** to open the dictionary, whatever language you are learning.
+The text box stays editable. To look up a word you typed, select it and press **Look up**. Sentences get about three options, the first one recommended; a word or short phrase gets its meanings. **Select any English or Chinese word** to open the dictionary, whatever language you are learning.
 
 **Correction.** Use the same language for **From** and **To** to have a sentence corrected: you see what changed (struck through and underlined), why, and a couple of more natural ways to say it. A single misspelled word gets spelling suggestions.
 
@@ -131,6 +131,7 @@ Sentences get about three options, the first one recommended; a word or short ph
 Off until you turn it on (you are asked once, or use **Settings → General → Quick access**).
 
 - Closing the main window then leaves Engclaw in the menu bar or tray. Quit from the tray menu.
+- The small window also has a **Dictionary** tab to search a word directly.
 - **Alt+Shift+T** (⌥⇧T on macOS) opens a small translate window over whatever you are doing; press it again or Esc to close. Pin it to keep it open. You can change or turn off the shortcut. On macOS it takes over the character that combination types.
 - The optional **floating button** rests half hidden at a screen edge; drag it to either side of any screen.
 - **Start at login** starts Engclaw in the tray without a window.

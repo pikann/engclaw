@@ -1,17 +1,25 @@
-import { AlertTriangle, ArrowLeftRight } from 'lucide-react'
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { AlertTriangle, ArrowLeftRight, BookOpen } from 'lucide-react'
+import { useId, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATE_CONTEXT_MAX_CHARS, TRANSLATE_MAX_CHARS } from '@engclaw/ipc-contract'
 import { LanguagePicker } from '@/components/language-picker'
-import { ErrorState, Message, ResultView, Words } from '@/components/translate/result-view'
+import { ErrorState, Message, ResultView } from '@/components/translate/result-view'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { LiveRegion } from '@/components/ui/live-region'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
-import { languageLabel, runnable, textDirection, translateLanguages } from '@/lib/translate-session'
+import {
+  dictionaryLanguage,
+  languageLabel,
+  runnable,
+  selectedWord,
+  translateLanguages,
+} from '@/lib/translate-session'
+import { sentenceAround } from '@/lib/ask-agent'
 import { useLlmStatus } from '@/lib/use-llm-status'
 import { translateSession } from '@/lib/use-translate-session'
+import { useWordLookup } from '@/lib/word-lookup'
 import { cn } from '@/lib/utils'
 
 function LanguageButton({
@@ -85,25 +93,25 @@ export function Translator({
   const llm = useLlmStatus()
   const noProvider = llm?.kind === 'none' || state.error === 'NO_PROVIDER'
   const [picking, setPicking] = useState<'source' | 'target' | null>(null)
-  const textbox = useRef<HTMLTextAreaElement>(null)
   const ids = useId()
 
   const { phase, result, ran, source, target, text } = state
-  const detected = source === 'auto' && phase === 'done' ? (result?.sourceLanguage ?? null) : null
-  const unsure = source === 'auto' && phase === 'done' && result?.sourceLanguage === null
+  // What the result on screen says about the source holds only while the source is unchanged.
+  const matches = phase === 'done' && ran?.text === text.trim() && ran.source === source
+  const detected = source === 'auto' && matches ? (result?.sourceLanguage ?? null) : null
+  const unsure = source === 'auto' && matches && result?.sourceLanguage === null
   const correcting =
-    source === target || ((phase === 'running' || phase === 'done') && !!result?.sameLanguage)
-  const showWords = phase === 'done' && !state.editing && !!ran && ran.text === text.trim()
+    source === target || (matches && ran.target === target && !!result?.sameLanguage)
+  const lookup = useWordLookup()
+  const [selection, setSelection] = useState({ start: 0, end: 0 })
+  // The language of the typed text: chosen, or as last detected.
+  const dictionary = dictionaryLanguage(
+    source !== 'auto' ? source : (result?.sourceLanguage ?? null),
+  )
+  const picked = dictionary && lookup ? selectedWord(text, selection.start, selection.end) : null
   const over = text.trim().length - TRANSLATE_MAX_CHARS
   const canRun = runnable(state) && phase !== 'running' && !noProvider
   const run = () => canRun && void session.submit()
-
-  // Back in the text box after "Edit text".
-  const wasShowingWords = useRef(showWords)
-  useEffect(() => {
-    if (wasShowingWords.current && !showWords) textbox.current?.focus()
-    wasShowingWords.current = showWords
-  }, [showWords])
 
   const name = (tag: string) => languageLabel(tag, i18n.language)
   const sourceLabel =
@@ -197,38 +205,41 @@ export function Translator({
         )}
       >
         <div className="flex min-w-0 flex-col gap-2">
-          {showWords ? (
-            <>
-              <div
-                role="group"
-                tabIndex={0}
-                aria-label={t('translator.input')}
-                data-testid="translate-source-words"
-                dir={textDirection(result?.sourceLanguage ?? null, ran.text)}
-                className={cn(
-                  'bg-card overflow-auto rounded-md border px-3 py-2 text-base leading-8 wrap-break-word whitespace-pre-wrap',
-                  compact ? 'max-h-28' : 'max-h-72 min-h-40',
-                )}
-              >
-                <Words text={ran.text} language={result?.sourceLanguage ?? null} />
-              </div>
-              <p className="text-muted-foreground text-xs">{t('translator.wordsHint')}</p>
-            </>
+          <Textarea
+            autoFocus
+            dir="auto"
+            data-testid="translate-text"
+            aria-label={t('translator.input')}
+            aria-invalid={over > 0 || undefined}
+            aria-describedby={over > 0 ? `${ids}-over` : undefined}
+            placeholder={t('translator.placeholder')}
+            value={text}
+            onChange={(e) => session.setText(e.target.value)}
+            onSelect={(e) =>
+              setSelection({
+                start: e.currentTarget.selectionStart,
+                end: e.currentTarget.selectionEnd,
+              })
+            }
+            className={cn('field-sizing-fixed resize-none', compact ? 'h-24' : 'h-40')}
+          />
+          {picked ? (
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="translate-lookup"
+              className="h-auto max-w-full self-start py-1.5 text-start whitespace-normal"
+              onClick={() => lookup!(picked.word, sentenceAround(text, picked.at), dictionary!)}
+            >
+              <BookOpen />
+              {t('dict.lookupWord', { word: picked.word })}
+            </Button>
           ) : (
-            <Textarea
-              ref={textbox}
-              autoFocus
-              dir="auto"
-              data-testid="translate-text"
-              aria-label={t('translator.input')}
-              aria-invalid={over > 0 || undefined}
-              aria-describedby={over > 0 ? `${ids}-over` : undefined}
-              placeholder={t('translator.placeholder')}
-              value={text}
-              readOnly={phase === 'running'}
-              onChange={(e) => session.setText(e.target.value)}
-              className={cn('field-sizing-fixed resize-none', compact ? 'h-24' : 'h-40')}
-            />
+            dictionary &&
+            lookup &&
+            text.trim() && (
+              <p className="text-muted-foreground text-xs">{t('translator.wordsHint')}</p>
+            )
           )}
           {unsure && (
             <div
@@ -266,7 +277,6 @@ export function Translator({
               placeholder={t('translator.contextPlaceholder')}
               maxLength={TRANSLATE_CONTEXT_MAX_CHARS}
               value={state.context}
-              readOnly={phase === 'running'}
               onChange={(e) => session.setContext(e.target.value)}
             />
           </label>
@@ -280,16 +290,6 @@ export function Translator({
               {t('translator.count', { count: text.trim().length })}
             </span>
             <span className="ms-auto flex items-center gap-2">
-              {showWords && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  data-testid="translate-edit"
-                  onClick={session.edit}
-                >
-                  {t('translator.edit')}
-                </Button>
-              )}
               <Button
                 size="sm"
                 data-testid="translate-run"
