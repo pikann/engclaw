@@ -1182,7 +1182,7 @@
     "input": "Tekstong isasalin o iwawasto",
     "placeholder": "Mag-type o mag-paste ng teksto",
     "context": "Konteksto (opsyonal)",
-    "contextPlaceholder": "Halimbawa: Komento sa GitHub PR, Post sa social media",
+    "contextPlaceholder": "Halimbawa: Email sa boss ko, Post sa social media",
     "tooLong": "Lampas ng {{over}} na character ang teksto. Paikliin para magpatuloy.",
     "run": "Isalin",
     "runCorrect": "Iwasto",

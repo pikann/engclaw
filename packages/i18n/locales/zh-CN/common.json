@@ -1169,7 +1169,7 @@
     "input": "要翻译或修改的文本",
     "placeholder": "输入或粘贴文本",
     "context": "语境（可选）",
-    "contextPlaceholder": "例如：GitHub PR 评论、社交媒体帖子",
+    "contextPlaceholder": "例如：给上司的邮件、社交媒体帖子",
     "tooLong": "文本超出上限 {{over}} 个字符，请缩短后再运行。",
     "run": "翻译",
     "runCorrect": "修改",

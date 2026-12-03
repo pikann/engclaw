@@ -517,7 +517,7 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
         {t('screens.translate.context')}
         <Input
           placeholder={t('screens.translate.contextPlaceholder')}
-          defaultValue={ran ? 'A GitHub PR comment' : ''}
+          defaultValue={ran ? 'An email to my boss' : ''}
           maxLength={500}
         />
       </label>
@@ -823,13 +823,13 @@ export function FloatingButton({ state }: { state: FloatState }) {
         type="button"
         aria-label={t('screens.translate.float.button')}
         className={cn(
-          'bg-primary text-primary-foreground absolute top-16 flex size-11 items-center justify-center rounded-full shadow-md',
-          state === 'rest' && '-right-5',
-          (state === 'hover' || state === 'menu') && 'right-2',
-          state === 'drag' && 'ring-ring right-32 scale-110 cursor-grabbing shadow-lg ring-2',
+          'absolute flex items-center justify-center bg-[#007A7B] text-white shadow-md',
+          state === 'rest' && 'top-[4.5rem] right-0 h-8 w-1.5 rounded-l-full opacity-35',
+          (state === 'hover' || state === 'menu') && 'top-16 right-0 size-11 rounded-l-xl',
+          state === 'drag' && 'ring-ring top-16 right-32 size-11 cursor-grabbing rounded-xl ring-2',
         )}
       >
-        <Logo className={cn('h-5', state === 'rest' && '-translate-x-2.5')} />
+        {state !== 'rest' && <Logo className="h-5" />}
       </button>
       {state === 'hover' && (
         <span className="bg-popover absolute top-[4.6rem] right-16 rounded-md border px-2 py-1 text-xs shadow-sm">

@@ -304,6 +304,46 @@ test('quick access: off by default, quick window, floating button, running witho
 
   await page.getByTestId('quick-access-floating').click()
   const floating = await windowAt(app, '/floating')
+  // The pointer is looked at by the main process, so the test says where it is.
+  const pointerAt = (where: 'away' | 'edge' | 'corner') =>
+    app.evaluate(({ BrowserWindow, screen }, at) => {
+      const w = BrowserWindow.getAllWindows().find((x) =>
+        x.webContents.getURL().includes('#/floating'),
+      )!
+      const b = w.getBounds()
+      const point =
+        at === 'edge'
+          ? { x: b.x + b.width - 2, y: b.y + 24 }
+          : at === 'corner'
+            ? { x: b.x + 1, y: b.y + 1 }
+            : { x: b.x - 300, y: b.y + 24 }
+      screen.getCursorScreenPoint = () => point
+    }, where)
+  const button = floating.getByTestId('floating-button')
+  const handle = floating.getByTestId('floating-handle')
+  const opacity = () => handle.evaluate((el) => Number(getComputedStyle(el).opacity))
+  await pointerAt('away')
+  await expect(button).toHaveAttribute('data-open', 'false')
+  await expect.poll(opacity).toBeLessThan(0.5)
+  expect(await floating.evaluate(() => window.innerWidth)).toBe(48)
+  // Resting, only a 6px sliver is inside the window.
+  expect((await handle.boundingBox())!.x).toBeGreaterThanOrEqual(41)
+  await shot(floating, 'floating-rest')
+  await pointerAt('edge')
+  await expect(button).toHaveAttribute('data-open', 'true')
+  await expect.poll(opacity).toBe(1)
+  await pointerAt('corner')
+  await floating.waitForTimeout(600)
+  await expect(button).toHaveAttribute('data-open', 'true')
+  // Square against the screen edge, in the logo's colours whatever the theme.
+  expect(
+    await handle.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return [s.borderTopRightRadius, s.borderBottomRightRadius, s.backgroundColor]
+    }),
+  ).toEqual(['0px', '0px', 'rgb(0, 122, 123)'])
+  await expect.poll(async () => Math.round((await handle.boundingBox())!.x)).toBe(4)
+  await shot(floating, 'floating-hover')
   await floating.getByTestId('floating-button').click()
   const quick = await windowAt(app, '/quick')
   await expect(quick.getByTestId('quick')).toBeVisible()
@@ -321,7 +361,6 @@ test('quick access: off by default, quick window, floating button, running witho
       }),
     ).toEqual([0, 0])
   await shot(quick, 'quick')
-  await shot(floating, 'floating')
   expect(await serious(quick)).toEqual([])
   await quick.getByTestId('translate-option').first().locator('[data-word="good"]').click()
   await expect(quick.getByTestId('quick-dictionary').getByTestId('word-page')).toBeVisible()

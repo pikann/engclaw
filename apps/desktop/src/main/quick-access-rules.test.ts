@@ -4,6 +4,7 @@ import {
   autostartEntry,
   fitBounds,
   floatingBounds,
+  floatingHover,
   floatingSupport,
   isHiddenStart,
   nextToFloating,
@@ -72,11 +73,40 @@ describe('quick window position', () => {
 })
 
 describe('floating button', () => {
-  it('rests half hidden against its side edge and slides out on hover', () => {
+  it('keeps one size against its side edge', () => {
     const at = { side: 'right' as const, x: 1440, y: 300 }
-    expect(floatingBounds(at, [left], false)).toEqual({ x: 1416, y: 300, width: 24, height: 48 })
-    expect(floatingBounds(at, [left], true)).toEqual({ x: 1388, y: 300, width: 52, height: 48 })
-    expect(floatingBounds({ side: 'left', x: 0, y: 300 }, [left], false).x).toBe(0)
+    expect(floatingBounds(at, [left])).toEqual({ x: 1392, y: 300, width: 48, height: 48 })
+    expect(floatingBounds({ side: 'left', x: 0, y: 300 }, [left]).x).toBe(0)
+  })
+
+  const box = { x: 1392, y: 300, width: 48, height: 48 }
+  const closed = { open: false, leftAt: null }
+  const open = { open: true, leftAt: null }
+
+  it('opens from the handle at the screen edge only', () => {
+    expect(floatingHover(closed, { x: 1400, y: 320 }, box, 'right', 0)).toEqual(closed)
+    expect(floatingHover(closed, { x: 1439, y: 320 }, box, 'right', 0)).toEqual(open)
+    expect(floatingHover(closed, { x: 1439, y: 200 }, box, 'right', 0)).toEqual(closed)
+    const onLeft = { ...box, x: 0 }
+    expect(floatingHover(closed, { x: 2, y: 320 }, onLeft, 'left', 0)).toEqual(open)
+    expect(floatingHover(closed, { x: 40, y: 320 }, onLeft, 'left', 0)).toEqual(closed)
+  })
+
+  it('stays open anywhere on the button, corners included', () => {
+    for (const pointer of [
+      { x: 1392, y: 300 },
+      { x: 1440, y: 348 },
+    ])
+      expect(floatingHover(open, pointer, box, 'right', 0)).toEqual(open)
+  })
+
+  it('closes only a moment after the pointer has left', () => {
+    const away = { x: 1000, y: 320 }
+    const leaving = floatingHover(open, away, box, 'right', 1000)
+    expect(leaving).toEqual({ open: true, leftAt: 1000 })
+    expect(floatingHover(leaving, away, box, 'right', 1200)).toEqual(leaving)
+    expect(floatingHover(leaving, { x: 1400, y: 320 }, box, 'right', 1200)).toEqual(open)
+    expect(floatingHover(leaving, away, box, 'right', 1350)).toEqual(closed)
   })
 
   it('snaps to the nearest side of the screen it was dropped on', () => {
@@ -88,16 +118,16 @@ describe('floating button', () => {
   })
 
   it('stays visible after monitors change', () => {
-    const b = floatingBounds({ side: 'right', x: 1993, y: -500 }, [left], false)
-    expect(b).toMatchObject({ x: 1416, y: 30 })
+    const b = floatingBounds({ side: 'right', x: 1993, y: -500 }, [left])
+    expect(b).toMatchObject({ x: 1392, y: 30 })
   })
 
   it('starts on the right of the main screen', () => {
-    expect(floatingBounds(null, [left], false)).toMatchObject({ x: 1416 })
+    expect(floatingBounds(null, [left])).toMatchObject({ x: 1392 })
   })
 
   it('opens the quick window beside it', () => {
-    const b = floatingBounds({ side: 'right', x: 1440, y: 300 }, [left], true)
+    const b = floatingBounds({ side: 'right', x: 1440, y: 300 }, [left])
     const q = nextToFloating(b, 'right', left, { width: 420, height: 560 })
     expect(q.x + q.width).toBeLessThanOrEqual(b.x)
     expect(q.y + q.height).toBeLessThanOrEqual(left.y + left.height)

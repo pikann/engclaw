@@ -1187,7 +1187,7 @@
     "input": "Text to translate or correct",
     "placeholder": "Type or paste text",
     "context": "Context (optional)",
-    "contextPlaceholder": "For example: A GitHub PR comment, A social media post",
+    "contextPlaceholder": "For example: An email to my boss, A social media post",
     "count": "{{count}} / 5,000",
     "tooLong": "The text is {{over}} characters over the limit. Shorten it to run.",
     "run": "Translate",

@@ -1169,7 +1169,7 @@
     "input": "Teks untuk diterjemah atau dibetulkan",
     "placeholder": "Taip atau tampal teks",
     "context": "Konteks (pilihan)",
-    "contextPlaceholder": "Contohnya: Komen PR GitHub, Hantaran media sosial",
+    "contextPlaceholder": "Contohnya: E-mel kepada bos saya, Hantaran media sosial",
     "tooLong": "Teks melebihi had sebanyak {{over}} aksara. Pendekkan untuk meneruskan.",
     "run": "Terjemah",
     "runCorrect": "Betulkan",

@@ -1182,7 +1182,7 @@
     "input": "Text zum Übersetzen oder Korrigieren",
     "placeholder": "Text eingeben oder einfügen",
     "context": "Kontext (optional)",
-    "contextPlaceholder": "Zum Beispiel: Kommentar zu einem GitHub-PR, Beitrag in sozialen Medien",
+    "contextPlaceholder": "Zum Beispiel: E-Mail an meine Chefin oder meinen Chef, Beitrag in sozialen Medien",
     "tooLong": "Der Text ist {{over}} Zeichen zu lang. Kürze ihn, um fortzufahren.",
     "run": "Übersetzen",
     "runCorrect": "Korrigieren",

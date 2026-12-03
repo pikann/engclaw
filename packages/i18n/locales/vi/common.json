@@ -1174,7 +1174,7 @@
     "input": "Văn bản cần dịch hoặc sửa",
     "placeholder": "Gõ hoặc dán văn bản",
     "context": "Ngữ cảnh (không bắt buộc)",
-    "contextPlaceholder": "Ví dụ: Bình luận PR trên GitHub, Bài đăng mạng xã hội",
+    "contextPlaceholder": "Ví dụ: Email gửi sếp, Bài đăng mạng xã hội",
     "count": "{{count}} / 5.000",
     "tooLong": "Văn bản vượt giới hạn {{over}} ký tự. Hãy rút ngắn.",
     "run": "Dịch",

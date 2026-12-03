@@ -25,8 +25,10 @@ import { t } from './i18n'
 import { handle } from './ipc'
 import {
   autostartEntry,
+  CLOSED,
   fitBounds,
   floatingBounds,
+  floatingHover,
   floatingSupport,
   HIDDEN_START_ARG,
   nextToFloating,
@@ -34,6 +36,7 @@ import {
   QUICK_SIZE,
   snapFloating,
   type FloatingPosition,
+  type Hover,
   type Rect,
 } from './quick-access-rules'
 import type { SettingsStore } from './store/settings-store'
@@ -48,6 +51,9 @@ export interface QuickAccessHost {
   /** E2E headless runs keep every window hidden. */
   headless: boolean
 }
+
+/** How often the pointer is looked at while the floating button is shown. */
+const POINTER_POLL_MS = 60
 
 /** Linux desktops without a StatusNotifier host (GNOME without the extension) show no tray. */
 function trayAvailable(): boolean {
@@ -85,6 +91,8 @@ export class QuickAccess {
   private shortcutState: QuickAccessState['shortcut'] = 'inactive'
   private registered: string | null = null
   private dragged = false
+  private hover: Hover = CLOSED
+  private pointerWatch: ReturnType<typeof setInterval> | undefined
   private quitting = false
   private readonly hasTray = trayAvailable()
   private readonly floatingSupport = floatingSupport(process.platform, process.env)
@@ -92,7 +100,7 @@ export class QuickAccess {
   constructor(private readonly host: QuickAccessHost) {
     app.on('before-quit', () => (this.quitting = true))
     app.on('will-quit', () => globalShortcut.unregisterAll())
-    const replace = (): void => this.placeFloating(false)
+    const replace = (): void => this.placeFloating()
     screen.on('display-added', replace)
     screen.on('display-removed', replace)
     screen.on('display-metrics-changed', replace)
@@ -113,10 +121,15 @@ export class QuickAccess {
       platform: process.platform,
       tray: this.hasTray,
       floating: this.floatingSupport,
-      floatingSide: this.host.settings.placement<FloatingPosition>('floating')?.side ?? 'right',
+      floatingSide: this.floatingSide(),
+      floatingOpen: this.hover.open,
       shortcut: this.shortcutState,
       pinned: this.pinned,
     }
+  }
+
+  private floatingSide(): 'left' | 'right' {
+    return this.host.settings.placement<FloatingPosition>('floating')?.side ?? 'right'
   }
 
   private broadcast(): void {
@@ -140,6 +153,7 @@ export class QuickAccess {
     else {
       this.floating?.destroy()
       this.floating = null
+      this.stopWatching()
     }
     this.refreshMenu()
   }
@@ -336,12 +350,14 @@ export class QuickAccess {
   private showFloating(): void {
     if (this.floating) return
     const win = this.host.createWindow('/floating', {
-      ...floatingBounds(this.host.settings.placement('floating'), this.areas(), false),
+      ...floatingBounds(this.host.settings.placement('floating'), this.areas()),
       frame: false,
       transparent: true,
       resizable: false,
       focusable: false,
       hasShadow: false,
+      // The system would otherwise round the corners against the screen edge too.
+      roundedCorners: false,
       skipTaskbar: true,
       fullscreenable: false,
       acceptFirstMouse: true,
@@ -351,28 +367,54 @@ export class QuickAccess {
     this.overEverything(win)
     win.once('ready-to-show', () => {
       if (!this.host.headless) win.showInactive()
-      this.placeFloating(false)
+      this.placeFloating()
     })
     win.on('closed', () => {
-      if (this.floating === win) this.floating = null
+      if (this.floating !== win) return
+      this.floating = null
+      this.stopWatching()
     })
     this.floating = win
+    this.hover = CLOSED
+    win.setIgnoreMouseEvents(true)
+    // A window that lets clicks through hears nothing from the pointer, so it is looked at here.
+    this.stopWatching()
+    this.pointerWatch = setInterval(() => this.watchPointer(), POINTER_POLL_MS)
+  }
+
+  private stopWatching(): void {
+    clearInterval(this.pointerWatch)
+    this.hover = CLOSED
+    this.dragged = false
+  }
+
+  private watchPointer(): void {
+    const win = this.floating
+    if (!win || win.isDestroyed() || this.dragged) return
+    const next = floatingHover(
+      this.hover,
+      screen.getCursorScreenPoint(),
+      win.getBounds(),
+      this.floatingSide(),
+      Date.now(),
+    )
+    const changed = next.open !== this.hover.open
+    this.hover = next
+    if (!changed) return
+    win.setIgnoreMouseEvents(!next.open)
+    this.broadcast()
   }
 
   /** Positioned after showing: macOS pushes a window placed beforehand back onto the screen. */
-  private placeFloating(hovered: boolean): void {
-    this.floating?.setBounds(
-      floatingBounds(this.host.settings.placement('floating'), this.areas(), hovered),
-    )
+  private placeFloating(): void {
+    this.floating?.setBounds(floatingBounds(this.host.settings.placement('floating'), this.areas()))
   }
 
-  private floatingAction(action: 'over' | 'out' | 'drag' | 'drop' | 'open' | 'menu'): void {
+  private floatingAction(action: 'drag' | 'drop' | 'open' | 'menu'): void {
     const win = this.floating
     if (!win) return
     const pointer = screen.getCursorScreenPoint()
-    if (action === 'over' || action === 'out') {
-      if (!this.dragged) this.placeFloating(action === 'over')
-    } else if (action === 'drag') {
+    if (action === 'drag') {
       this.dragged = true
       const { width, height } = win.getBounds()
       win.setBounds({
@@ -385,7 +427,7 @@ export class QuickAccess {
       this.dragged = false
       const at: FloatingPosition = snapFloating(pointer, this.areas())
       this.host.settings.setPlacement('floating', at)
-      this.placeFloating(false)
+      this.placeFloating()
       // The page keeps the side it hangs on.
       this.broadcast()
     } else if (action === 'open') {

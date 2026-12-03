@@ -1182,7 +1182,7 @@
     "input": "Fordítandó vagy javítandó szöveg",
     "placeholder": "Írjon vagy illesszen be szöveget",
     "context": "Környezet (nem kötelező)",
-    "contextPlaceholder": "Például: megjegyzés egy GitHub PR-hez, bejegyzés a közösségi médiában",
+    "contextPlaceholder": "Például: e-mail a főnökömnek, bejegyzés a közösségi médiában",
     "tooLong": "A szöveg {{over}} karakterrel túllépi a korlátot. Rövidítse le a folytatáshoz.",
     "run": "Fordítás",
     "runCorrect": "Javítás",

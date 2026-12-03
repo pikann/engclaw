@@ -261,7 +261,7 @@
       "edit": "Edit text",
       "wordsHint": "Select a word to look it up.",
       "context": "Context (optional)",
-      "contextPlaceholder": "For example: A GitHub PR comment, A social media post",
+      "contextPlaceholder": "For example: An email to my boss, A social media post",
       "history": "History",
       "correcting": "Same language on both sides: correcting, not translating.",
       "options": "Options",

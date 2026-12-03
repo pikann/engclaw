@@ -1195,7 +1195,7 @@
     "input": "Texto para traduzir ou corrigir",
     "placeholder": "Digite ou cole um texto",
     "context": "Contexto (opcional)",
-    "contextPlaceholder": "Por exemplo: um comentário em um PR do GitHub, uma publicação em rede social",
+    "contextPlaceholder": "Por exemplo: um e-mail para meu chefe, uma publicação em rede social",
     "tooLong": "O texto passou {{over}} caracteres do limite. Encurte-o para continuar.",
     "run": "Traduzir",
     "runCorrect": "Corrigir",

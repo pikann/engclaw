@@ -1169,7 +1169,7 @@
     "input": "Teks untuk diterjemahkan atau dikoreksi",
     "placeholder": "Ketik atau tempel teks",
     "context": "Konteks (opsional)",
-    "contextPlaceholder": "Misalnya: Komentar PR di GitHub, Unggahan media sosial",
+    "contextPlaceholder": "Misalnya: Email kepada atasan, Unggahan media sosial",
     "tooLong": "Teks melebihi batas sebanyak {{over}} karakter. Persingkat untuk melanjutkan.",
     "run": "Terjemahkan",
     "runCorrect": "Koreksi",

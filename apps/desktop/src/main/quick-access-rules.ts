@@ -16,7 +16,11 @@ export interface FloatingPosition {
 
 export const QUICK_SIZE = { width: 420, height: 560 }
 export const QUICK_MIN_SIZE = { width: 360, height: 420 }
-const FLOAT = { rest: 24, hover: 52, height: 48 }
+const FLOAT = { width: 48, height: 48 }
+/** How far from the screen edge the pointer opens the resting handle. */
+const HANDLE_ZONE = 12
+/** Waited after the pointer leaves, so that brushing past does not make it flicker. */
+const CLOSE_DELAY_MS = 350
 
 const clamp = (v: number, min: number, max: number): number =>
   Math.min(Math.max(v, min), Math.max(min, max))
@@ -58,11 +62,12 @@ export function fitBounds(
 }
 
 /**
- * The window of the floating button. It stays inside the screen and shows only part of the button
- * while resting: an edge shared with another monitor would otherwise show the "hidden" half there.
- * The first area is the main screen.
+ * The window of the floating button. Its size never changes: resizing a window cannot be animated,
+ * so the button slides inside it and the window lets clicks through while resting. It stays inside
+ * the screen (an edge shared with another monitor would otherwise show a "hidden" half there). The
+ * first area is the main screen.
  */
-export function floatingBounds(at: FloatingPosition | null, areas: Rect[], hovered: boolean): Rect {
+export function floatingBounds(at: FloatingPosition | null, areas: Rect[]): Rect {
   const main = areas[0]!
   const home = at
     ? areas.find(
@@ -71,11 +76,9 @@ export function floatingBounds(at: FloatingPosition | null, areas: Rect[], hover
     : undefined
   const area = home ?? main
   const side = at?.side ?? 'right'
-  const width = hovered ? FLOAT.hover : FLOAT.rest
   return {
-    width,
-    height: FLOAT.height,
-    x: side === 'left' ? area.x : area.x + area.width - width,
+    ...FLOAT,
+    x: side === 'left' ? area.x : area.x + area.width - FLOAT.width,
     // A button from a screen that is gone goes to the top of the same side.
     y: clamp(
       at ? (home ? at.y : area.y) : Math.round(area.y + area.height / 3),
@@ -83,6 +86,43 @@ export function floatingBounds(at: FloatingPosition | null, areas: Rect[], hover
       area.y + area.height - FLOAT.height,
     ),
   }
+}
+
+export interface Hover {
+  open: boolean
+  /** When the pointer left an open button, or null while it is on it. */
+  leftAt: number | null
+}
+
+export const CLOSED: Hover = { open: false, leftAt: null }
+
+/**
+ * Whether the button is slid out, from where the pointer is. Only the handle at the screen edge
+ * opens it; once open, anywhere on its window keeps it open.
+ */
+export function floatingHover(
+  hover: Hover,
+  pointer: { x: number; y: number },
+  window: Rect,
+  side: 'left' | 'right',
+  now: number,
+): Hover {
+  const within = (from: number, to: number): boolean =>
+    pointer.x >= from &&
+    pointer.x <= to &&
+    pointer.y >= window.y &&
+    pointer.y <= window.y + window.height
+  const right = window.x + window.width
+  if (!hover.open) {
+    const zone =
+      side === 'left'
+        ? within(window.x, window.x + HANDLE_ZONE)
+        : within(right - HANDLE_ZONE, right)
+    return zone ? { open: true, leftAt: null } : hover
+  }
+  if (within(window.x, right)) return hover.leftAt === null ? hover : { open: true, leftAt: null }
+  if (hover.leftAt === null) return { open: true, leftAt: now }
+  return now - hover.leftAt >= CLOSE_DELAY_MS ? CLOSED : hover
 }
 
 const distance = (p: { x: number; y: number }, a: Rect): number =>

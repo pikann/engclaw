@@ -1182,7 +1182,7 @@
     "input": "Çevrilecek veya düzeltilecek metin",
     "placeholder": "Metin yazın veya yapıştırın",
     "context": "Bağlam (isteğe bağlı)",
-    "contextPlaceholder": "Örneğin: Bir GitHub PR yorumu, bir sosyal medya gönderisi",
+    "contextPlaceholder": "Örneğin: Müdürüme bir e-posta, bir sosyal medya gönderisi",
     "tooLong": "Metin sınırı {{over}} karakter aşıyor. Devam etmek için kısaltın.",
     "run": "Çevir",
     "runCorrect": "Düzelt",

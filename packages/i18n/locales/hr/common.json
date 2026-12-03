@@ -1195,7 +1195,7 @@
     "input": "Tekst za prijevod ili ispravak",
     "placeholder": "Upišite ili zalijepite tekst",
     "context": "Kontekst (neobavezno)",
-    "contextPlaceholder": "Na primjer: komentar na PR na GitHubu, objava na društvenoj mreži",
+    "contextPlaceholder": "Na primjer: e-pošta šefu, objava na društvenoj mreži",
     "tooLong": "Tekst prelazi ograničenje za {{over}} znakova. Skratite ga za nastavak.",
     "run": "Prevedi",
     "runCorrect": "Ispravi",

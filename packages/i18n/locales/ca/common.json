@@ -1195,7 +1195,7 @@
     "input": "Text per traduir o corregir",
     "placeholder": "Escriu o enganxa text",
     "context": "Context (opcional)",
-    "contextPlaceholder": "Per exemple: un comentari en un PR de GitHub, una publicació a les xarxes socials",
+    "contextPlaceholder": "Per exemple: un correu al meu cap, una publicació a les xarxes socials",
     "tooLong": "El text supera el límit en {{over}} caràcters. Escurça’l per continuar.",
     "run": "Tradueix",
     "runCorrect": "Corregeix",

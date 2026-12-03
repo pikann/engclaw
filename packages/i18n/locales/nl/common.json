@@ -1182,7 +1182,7 @@
     "input": "Tekst om te vertalen of verbeteren",
     "placeholder": "Typ of plak tekst",
     "context": "Context (optioneel)",
-    "contextPlaceholder": "Bijvoorbeeld: een reactie op een GitHub-PR, een bericht op sociale media",
+    "contextPlaceholder": "Bijvoorbeeld: een e-mail aan mijn leidinggevende, een bericht op sociale media",
     "tooLong": "De tekst is {{over}} tekens te lang. Kort hem in om verder te gaan.",
     "run": "Vertalen",
     "runCorrect": "Verbeteren",

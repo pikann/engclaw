@@ -1182,7 +1182,7 @@
     "input": "Tekst, der skal oversættes eller rettes",
     "placeholder": "Skriv eller indsæt tekst",
     "context": "Sammenhæng (valgfrit)",
-    "contextPlaceholder": "For eksempel: en kommentar til en GitHub-PR, et opslag på sociale medier",
+    "contextPlaceholder": "For eksempel: en e-mail til min chef, et opslag på sociale medier",
     "tooLong": "Teksten er {{over}} tegn for lang. Gør den kortere for at fortsætte.",
     "run": "Oversæt",
     "runCorrect": "Ret",

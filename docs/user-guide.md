@@ -115,7 +115,7 @@ Translate works with the AI provider you set up in **Settings → AI provider**.
 
 1. Choose the languages. **From** is detected for you until you pick one; if the detected language is wrong, choose it and the text runs again.
 2. Type or paste up to 5,000 characters.
-3. Optionally fill in **Context** with the kind of writing it is, for example _A GitHub PR comment_ or _A social media post_, so the suggestions suit that place.
+3. Optionally fill in **Context** with the kind of writing it is, for example _An email to my boss_ or _A social media post_, so the suggestions suit that place.
 4. Press **Translate**, or Ctrl/⌘ + Enter.
 
 Sentences get about three options, the first one recommended; a word or short phrase gets its meanings. **Select any English or Chinese word** to open the dictionary, whatever language you are learning.

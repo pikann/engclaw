@@ -1169,7 +1169,7 @@
     "input": "要翻譯或修正的文字",
     "placeholder": "輸入或貼上文字",
     "context": "情境（選填）",
-    "contextPlaceholder": "例如：GitHub PR 留言、社群媒體貼文",
+    "contextPlaceholder": "例如：寫給主管的電子郵件、社群媒體貼文",
     "tooLong": "文字超出上限 {{over}} 個字元，請縮短後再執行。",
     "run": "翻譯",
     "runCorrect": "修正",

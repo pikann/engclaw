@@ -1195,7 +1195,7 @@
     "input": "Testo da tradurre o correggere",
     "placeholder": "Scrivi o incolla un testo",
     "context": "Contesto (facoltativo)",
-    "contextPlaceholder": "Per esempio: un commento a una PR su GitHub, un post sui social",
+    "contextPlaceholder": "Per esempio: un’email al mio capo, un post sui social",
     "tooLong": "Il testo supera il limite di {{over}} caratteri. Accorcialo per continuare.",
     "run": "Traduci",
     "runCorrect": "Correggi",

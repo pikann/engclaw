@@ -1195,7 +1195,7 @@
     "input": "Tulkojamais vai labojamais teksts",
     "placeholder": "Ierakstiet vai ielīmējiet tekstu",
     "context": "Konteksts (neobligāts)",
-    "contextPlaceholder": "Piemēram: komentārs GitHub PR, ieraksts sociālajā tīklā",
+    "contextPlaceholder": "Piemēram: e-pasts priekšniekam, ieraksts sociālajā tīklā",
     "tooLong": "Teksts pārsniedz ierobežojumu par {{over}} rakstzīmēm. Saīsiniet, lai turpinātu.",
     "run": "Tulkot",
     "runCorrect": "Labot",

@@ -1182,7 +1182,7 @@
     "input": "Tõlgitav või parandatav tekst",
     "placeholder": "Kirjuta või kleebi tekst",
     "context": "Kontekst (valikuline)",
-    "contextPlaceholder": "Näiteks: GitHubi PR-i kommentaar, sotsiaalmeedia postitus",
+    "contextPlaceholder": "Näiteks: e-kiri ülemusele, sotsiaalmeedia postitus",
     "tooLong": "Tekst ületab piiri {{over}} märgi võrra. Jätkamiseks lühenda seda.",
     "run": "Tõlgi",
     "runCorrect": "Paranda",

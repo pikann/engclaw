@@ -1208,7 +1208,7 @@
     "input": "Text k překladu nebo opravě",
     "placeholder": "Napište nebo vložte text",
     "context": "Kontext (nepovinný)",
-    "contextPlaceholder": "Například: komentář k PR na GitHubu, příspěvek na sociální síti",
+    "contextPlaceholder": "Například: e-mail šéfovi, příspěvek na sociální síti",
     "tooLong": "Text překračuje limit o {{over}} znaků. Zkraťte ho, abyste mohli pokračovat.",
     "run": "Přeložit",
     "runCorrect": "Opravit",

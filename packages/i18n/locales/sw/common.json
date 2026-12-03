@@ -1182,7 +1182,7 @@
     "input": "Maandishi ya kutafsiri au kusahihisha",
     "placeholder": "Andika au bandika maandishi",
     "context": "Muktadha (si lazima)",
-    "contextPlaceholder": "Kwa mfano: Maoni ya PR kwenye GitHub, Chapisho la mitandao ya kijamii",
+    "contextPlaceholder": "Kwa mfano: Barua pepe kwa bosi wangu, Chapisho la mitandao ya kijamii",
     "tooLong": "Maandishi yamezidi kikomo kwa herufi {{over}}. Yafupishe ili uendelee.",
     "run": "Tafsiri",
     "runCorrect": "Sahihisha",

@@ -1195,7 +1195,7 @@
     "input": "Text de tradus sau de corectat",
     "placeholder": "Scrie sau lipește un text",
     "context": "Context (opțional)",
-    "contextPlaceholder": "De exemplu: un comentariu la un PR pe GitHub, o postare pe rețelele sociale",
+    "contextPlaceholder": "De exemplu: un e-mail către șeful meu, o postare pe rețelele sociale",
     "tooLong": "Textul depășește limita cu {{over}} caractere. Scurtează-l pentru a continua.",
     "run": "Tradu",
     "runCorrect": "Corectează",

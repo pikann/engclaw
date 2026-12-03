@@ -1169,7 +1169,7 @@
     "input": "翻訳または添削するテキスト",
     "placeholder": "テキストを入力または貼り付け",
     "context": "コンテキスト（任意）",
-    "contextPlaceholder": "例: GitHub の PR コメント、SNS の投稿",
+    "contextPlaceholder": "例: 上司へのメール、SNS の投稿",
     "tooLong": "上限を {{over}} 文字超えています。短くしてください。",
     "run": "翻訳",
     "runCorrect": "添削",

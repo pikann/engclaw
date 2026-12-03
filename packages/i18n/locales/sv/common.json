@@ -1182,7 +1182,7 @@
     "input": "Text att översätta eller rätta",
     "placeholder": "Skriv eller klistra in text",
     "context": "Sammanhang (valfritt)",
-    "contextPlaceholder": "Till exempel: en kommentar på en GitHub-PR, ett inlägg i sociala medier",
+    "contextPlaceholder": "Till exempel: ett mejl till min chef, ett inlägg i sociala medier",
     "tooLong": "Texten är {{over}} tecken för lång. Korta den för att köra.",
     "run": "Översätt",
     "runCorrect": "Rätta",

@@ -1182,7 +1182,7 @@
     "input": "Käännettävä tai korjattava teksti",
     "placeholder": "Kirjoita tai liitä tekstiä",
     "context": "Asiayhteys (valinnainen)",
-    "contextPlaceholder": "Esimerkiksi: GitHubin PR-kommentti, sosiaalisen median julkaisu",
+    "contextPlaceholder": "Esimerkiksi: sähköposti esihenkilölle, sosiaalisen median julkaisu",
     "tooLong": "Teksti ylittää rajan {{over}} merkillä. Lyhennä sitä jatkaaksesi.",
     "run": "Käännä",
     "runCorrect": "Korjaa",

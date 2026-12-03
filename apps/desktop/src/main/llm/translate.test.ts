@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
 import type { FetchLike, ProviderConfig } from './provider'
-import { Translator } from './translate'
+import { knownLanguage, Translator } from './translate'
 
 const config: ProviderConfig = {
   baseUrl: 'https://example.com/v1',
@@ -127,6 +127,19 @@ describe('translating sentences', () => {
       sourceLanguage: 'en',
     })
     expect(body().messages[0].content).toContain('from English')
+  })
+})
+
+describe('a runtime that leaves `und` without a language', () => {
+  it('still reads it as unknown', async () => {
+    const Real = Intl.Locale
+    const spy = vi.spyOn(Intl, 'Locale').mockImplementation(function (tag) {
+      const locale = new Real(tag as string)
+      return (locale.language === 'und' ? { language: undefined } : locale) as Intl.Locale
+    })
+    expect(knownLanguage('und')).toBeNull()
+    expect(knownLanguage('vi')).toBe('vi')
+    spy.mockRestore()
   })
 })
 

@@ -1334,7 +1334,7 @@ export type SentenceTranslationResult = z.infer<typeof SentenceTranslationResult
 
 /** Longest text the translator accepts. */
 export const TRANSLATE_MAX_CHARS = 5000
-/** Longest context, such as "A GitHub PR comment". */
+/** Longest context, such as "An email to my boss". */
 export const TRANSLATE_CONTEXT_MAX_CHARS = 500
 export const TranslateRequest = z
   .object({
@@ -1463,6 +1463,8 @@ export const QuickAccessState = z.object({
   floating: z.enum(['available', 'wayland']),
   /** The screen edge the floating button hangs on. */
   floatingSide: z.enum(['left', 'right']),
+  /** The floating button is slid out because the pointer is on it. */
+  floatingOpen: z.boolean(),
   /** `inactive` while quick access is off. */
   shortcut: z.enum(['inactive', 'off', 'registered', 'taken']),
   /** The quick window stays open when focus moves away. */
@@ -1486,7 +1488,7 @@ export const QuickWindowOpenMainRequest = z
   })
   .strict()
 export const FloatingActionRequest = z
-  .object({ action: z.enum(['over', 'out', 'drag', 'drop', 'open', 'menu']) })
+  .object({ action: z.enum(['drag', 'drop', 'open', 'menu']) })
   .strict()
 export const AppNavigateEvent = z.object({ route: z.string() })
 

@@ -64,7 +64,7 @@ const QUICK: [QuickState, string][] = [
 ]
 
 const FLOAT: [FloatState, string][] = [
-  ['rest', 'Resting'],
+  ['rest', 'Resting: a faint handle'],
   ['hover', 'Hover'],
   ['drag', 'Dragging'],
   ['menu', 'Menu'],
