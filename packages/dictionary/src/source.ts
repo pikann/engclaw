@@ -8,6 +8,8 @@ import type { SqlDb } from './search'
 
 export const SOURCE_FORMAT_VERSION = 1
 export const SOURCE_FILE_SUFFIX = '.dict.sqlite'
+/** The resource that holds a dictionary's own (sanitised) style sheet. */
+export const STYLE_RESOURCE = '@style.css'
 
 export type SourceLanguage = 'en' | 'zh'
 /** `senses` is structured (packs); `text` and `html` are an imported dictionary's own article. */

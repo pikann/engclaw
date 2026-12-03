@@ -3,10 +3,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { lookupSource, readResource } from '@engclaw/dictionary'
+import { STYLE_RESOURCE, lookupSource, readResource } from '@engclaw/dictionary'
 import { mdict, zip, type MdictFixture } from './fixtures'
 import { lzoDecompress } from './lzo'
-import { STYLE_RESOURCE } from './mdict'
 import { inspectImport, stageFiles, writeImport } from './pipeline'
 
 const ENTRIES: MdictFixture['entries'] = [

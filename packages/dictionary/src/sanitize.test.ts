@@ -80,6 +80,7 @@ describe('sanitizeCss', () => {
     )
     expect(css).not.toMatch(/@import|x\.test\/(?:y|z)|expression|<\/style|url\s*\(\s*["']?http/i)
     expect(css).toContain('color:red')
+    expect(sanitizeCss(':host{position:fixed} :HOST-CONTEXT(.dark) a{}')).not.toMatch(/:host/i)
     expect(sanitizeCss('a{background:url(data:image/png;base64,AA)}')).toContain('data:image/png')
   })
 })

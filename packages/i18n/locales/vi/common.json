@@ -1156,6 +1156,7 @@
       "invalid": "Tệp bị hỏng hoặc thiếu phần.",
       "too-large": "Từ điển này quá lớn để nhập.",
       "failed": "Nhập không thành công. Hãy kiểm tra dung lượng đĩa còn trống rồi thử lại."
-    }
+    },
+    "fallback": "“{{missing}}” không có từ này. Đang hiện {{from}}."
   }
 }

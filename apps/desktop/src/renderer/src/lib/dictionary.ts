@@ -7,9 +7,18 @@ export interface RecentWord {
 
 const RECENT_KEY = 'engclaw.recentWords'
 
+/** Words only an installed dictionary has share the id -1, so those are told apart by spelling. */
+const same = (a: RecentWord, b: RecentWord): boolean =>
+  a.id === b.id && (a.id >= 0 || a.word === b.word)
+
 export function pushRecent(list: RecentWord[], entry: RecentWord, max = 10): RecentWord[] {
-  return [entry, ...list.filter((w) => w.id !== entry.id)].slice(0, max)
+  const { id, word } = entry
+  return [{ id, word }, ...list.filter((w) => !same(w, entry))].slice(0, max)
 }
+
+/** Which learning language a remembered word belongs to. */
+export const isChineseWord = ({ id, word }: RecentWord): boolean =>
+  id >= 1_000_000_000 || (id < 0 && /\p{Script=Han}/u.test(word))
 
 type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem'>
 

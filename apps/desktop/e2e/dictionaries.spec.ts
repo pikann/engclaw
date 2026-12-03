@@ -142,3 +142,94 @@ test('a dropped file is imported, and cancelling the confirmation installs nothi
   await expect(page.getByTestId('dictionaries-en').getByRole('listitem')).toHaveCount(2)
   await app.close()
 })
+
+test('the word page shows the default dictionary, switches, falls back and finds imported words', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'engclaw-wordpage-'))
+  const file = join(dir, 'rich.mdx')
+  writeFileSync(
+    file,
+    mdict({
+      header: { Title: 'Rich' },
+      entries: [
+        [
+          'water',
+          '<b class="hw">nước uống</b> <a href="entry://zzyzxword">see also</a><img src="drop.png">',
+        ],
+        ['zzyzxword', '<i>chỉ có ở đây</i>'],
+      ],
+    }),
+  )
+  writeFileSync(
+    join(dir, 'rich.mdd'),
+    mdict({
+      resources: true,
+      entries: [
+        [
+          '\\drop.png',
+          Buffer.from(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==',
+            'base64',
+          ),
+        ],
+        ['\\rich.css', Buffer.from('.hw { letter-spacing: 3px } :host { position: fixed }')],
+      ],
+    }),
+  )
+
+  const { app, page } = await launchApp()
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.getByTestId('nav-settings').click()
+  await page.getByTestId('settings-tab-dictionaries').click()
+  await choose(app, file)
+  await page.getByTestId('dictionary-import').click()
+  await page.getByTestId('dictionary-import-confirm').click({ timeout: 30_000 })
+  await expect(page.getByTestId('dictionaries-en').getByRole('listitem')).toHaveCount(2)
+
+  await page.getByTestId('nav-dictionary').click()
+  const search = page.getByTestId('dictionary-search')
+  await search.fill('water')
+  await expect(page.getByTestId('dictionary-results').getByRole('option').first()).toHaveText(
+    'water',
+  )
+  await search.press('Enter')
+  const article = page.getByTestId('dictionary-article')
+  await expect(article.locator('b.hw')).toHaveText('nước uống')
+  await expect(article.locator('b.hw')).toHaveCSS('letter-spacing', '3px')
+  await expect(article.locator('img')).toHaveAttribute('src', /^data:image\/png/)
+  await expect(page.getByTestId('word-ipa').first()).toBeVisible()
+  await expect(page.getByTestId('deck-toggle')).toBeVisible()
+  await expect(page.getByTestId('ask-agent')).toBeVisible()
+  expect(await seriousViolations(page)).toEqual([])
+  if (process.env['E2E_SHOTS']) {
+    await page.setViewportSize({ width: 1200, height: 800 })
+    await page.screenshot({ path: join(process.env['E2E_SHOTS'], 'word-page.png') })
+  }
+
+  // One action to the built-in dictionary, with its own page.
+  await page
+    .getByTestId('dictionary-switcher')
+    .getByRole('radio', { name: 'Engclaw English' })
+    .click()
+  await expect(page.getByTestId('word-page')).toContainText('Definitions')
+  await page.getByTestId('dictionary-switcher').getByRole('radio', { name: 'Rich' }).click()
+
+  // A link inside the article leads to a word only this dictionary has.
+  await article.getByRole('button', { name: 'see also' }).click()
+  await expect(article.locator('i')).toHaveText('chỉ có ở đây')
+  await search.fill('zzyzx')
+  await expect(page.getByTestId('dictionary-results').getByRole('option').first()).toContainText(
+    'Rich',
+  )
+
+  // A word the default lacks is answered by the next one, which is named.
+  await search.fill('elephant')
+  await expect(page.getByTestId('dictionary-results').getByRole('option').first()).toHaveText(
+    'elephant',
+  )
+  await search.press('Enter')
+  await expect(page.getByTestId('dictionary-fallback')).toContainText('Rich')
+  await expect(page.getByTestId('word-page')).toContainText('Definitions')
+  expect(errors).toEqual([])
+  await app.close()
+})

@@ -308,7 +308,7 @@ export function AskAgent({ available, onAsk, onSetup }: AskAgentProps) {
   )
 }
 
-type WordPageProps = {
+export type WordPageProps = {
   state: Loadable<DictionaryWord | null> | null
   activeRootId: number | null
   onOpenWord: (word: { id: number; word: string }) => void

@@ -8,6 +8,9 @@ import {
   getWord,
   lookupSource,
   normalizeKey,
+  readResource,
+  searchSource,
+  STYLE_RESOURCE,
   englishBaseForms,
   readSourceMeta,
   resolveRegistry,
@@ -28,6 +31,24 @@ import type { ChineseDictionary } from './chinese-dictionary'
 
 export const BUILTIN_ENGLISH = 'builtin-en'
 export const BUILTIN_CHINESE = 'cc-cedict'
+
+const MIME: Record<string, string> = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  bmp: 'image/bmp',
+  svg: 'image/svg+xml',
+  mp3: 'audio/mpeg',
+  ogg: 'audio/ogg',
+  oga: 'audio/ogg',
+  opus: 'audio/ogg',
+  wav: 'audio/wav',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
+  css: 'text/css',
+}
 
 type Description = Omit<InstalledDictionary, 'enabled' | 'isDefault'>
 
@@ -186,9 +207,40 @@ export class DictionaryLibrary {
     this.installed = undefined
   }
 
+  /** Words starting with the query in the installed dictionaries in use, default first. */
+  search(language: LearningLanguage, query: string, limit = 20): { word: string; from: string }[] {
+    const found = new Map<string, { word: string; from: string }>()
+    const inUse = this.list(language)
+      .filter((d) => d.enabled && d.origin !== 'builtin')
+      .sort((a, b) => Number(b.isDefault) - Number(a.isDefault))
+    for (const d of inUse) {
+      try {
+        const file = this.files().get(d.id)!
+        for (const { word } of searchSource(file.db, language, query, limit)) {
+          const key = normalizeKey(word)
+          if (!found.has(key)) found.set(key, { word, from: d.name })
+        }
+      } catch (error) {
+        console.error(`dictionary ${d.id}:`, error)
+      }
+    }
+    return [...found.values()]
+  }
+
+  /** A file an installed dictionary carries with its articles. */
+  resource(id: string, name: string): { mime: string; data: Uint8Array } | null {
+    const file = this.files().get(id)
+    const data = file && readResource(file.db, name)
+    if (!data) return null
+    const extension = name === STYLE_RESOURCE ? 'css' : name.slice(name.lastIndexOf('.') + 1)
+    return { mime: MIME[extension] ?? 'application/octet-stream', data: new Uint8Array(data) }
+  }
+
   /** What every dictionary in use says about a word, the default's answer first. */
   lookup(language: LearningLanguage, word: string): DictionaryLookupResult {
-    const inUse = this.list(language)
+    const list = this.list(language)
+    const preferred = list.find((d) => d.isDefault)!
+    const inUse = list
       .filter((d) => d.enabled)
       .sort((a, b) => Number(b.isDefault) - Number(a.isDefault))
     const results = inUse.flatMap((d) => {
@@ -216,7 +268,7 @@ export class DictionaryLibrary {
           ]
         : []
     })
-    return { results }
+    return { defaultDictionary: { id: preferred.id, name: preferred.name }, results }
   }
 
   private lookupEnglish(word: string): DictionaryEntry[] {

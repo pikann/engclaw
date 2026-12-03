@@ -6,12 +6,20 @@ import { Flashcards } from '@/components/dictionary/flashcards'
 import { RootFamily } from '@/components/dictionary/root-family'
 import { RootsBrowser } from '@/components/dictionary/roots-browser'
 import { SearchPane } from '@/components/dictionary/search-pane'
-import { primaryRootId, WordPage } from '@/components/dictionary/word-page'
+import { primaryRootId } from '@/components/dictionary/word-page'
+import { WordView } from '@/components/dictionary/word-view'
 import { Pane, useLayout } from '@/components/screens/shell'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { loadRecent, pushRecent, saveRecent, type RecentWord } from '@/lib/dictionary'
+import {
+  isChineseWord,
+  loadRecent,
+  pushRecent,
+  saveRecent,
+  type RecentWord,
+} from '@/lib/dictionary'
 import { useAskAgent } from '@/lib/use-ask-agent'
 import { useDictionaryWord } from '@/lib/use-dictionary'
+import { resolveWord } from '@/lib/words'
 import { cn } from '@/lib/utils'
 
 const toId = (raw: string | null): number | null => {
@@ -28,9 +36,7 @@ export function DictionaryPage() {
   const [params, setParams] = useSearchParams()
   const [pageTab, setPageTab] = useState('word')
   const [recent, setRecent] = useState(() =>
-    loadRecent(localStorage).filter((word) =>
-      language === 'zh' ? word.id >= 1_000_000_000 : word.id < 1_000_000_000,
-    ),
+    loadRecent(localStorage).filter((word) => isChineseWord(word) === (language === 'zh')),
   )
 
   const sectionParam = params.get('section')
@@ -66,14 +72,18 @@ export function DictionaryPage() {
         const next = pushRecent(list, w)
         saveRecent(localStorage, [
           ...next,
-          ...loadRecent(localStorage).filter((word) =>
-            language === 'zh' ? word.id < 1_000_000_000 : word.id >= 1_000_000_000,
-          ),
+          ...loadRecent(localStorage).filter((word) => isChineseWord(word) !== (language === 'zh')),
         ])
         return next
       })
       setPageTab('word')
-      go({ section: null, word: String(w.id), root: null })
+      // A word only an installed dictionary has is addressed by its spelling.
+      go({
+        section: null,
+        word: w.id < 0 ? null : String(w.id),
+        q: w.id < 0 ? w.word : null,
+        root: null,
+      })
     },
     [go, language],
   )
@@ -84,9 +94,21 @@ export function DictionaryPage() {
   const drill = (id: number) => go({ section: 'flashcards', drill: String(id) })
   const practice = (text: string) => navigate('/practice', { state: { practiceText: text } })
 
-  const ask = useAskAgent(
-    word?.status === 'ready' && word.value ? word.value.word : null,
-    undefined,
+  const spelled = wordId === null ? params.get('q') : null
+  const text =
+    section !== 'search'
+      ? null
+      : (spelled ?? (word?.status === 'ready' && word.value ? word.value.word : null))
+  const ask = useAskAgent(text, undefined)
+  const follow = useCallback(
+    (target: string) => {
+      void resolveWord(
+        target,
+        (query) => window.engclaw.dictionary.search({ query, limit: 8, language }),
+        language,
+      ).then((hit) => openWord(hit ?? { id: -1, word: target }))
+    },
+    [language, openWord],
   )
 
   const wide = layout === 'wide'
@@ -99,7 +121,10 @@ export function DictionaryPage() {
     />
   )
   const wordPage = (
-    <WordPage
+    <WordView
+      text={text}
+      outsideBuiltin={spelled !== null}
+      onFollow={follow}
       state={word}
       activeRootId={activeRootId}
       onOpenWord={openWord}
@@ -146,7 +171,12 @@ export function DictionaryPage() {
             )}
           >
             <Pane title={t('dict.section.search')}>
-              <SearchPane selectedId={wordId} recent={recent} onOpen={openWord} />
+              <SearchPane
+                selectedId={wordId}
+                selectedWord={spelled}
+                recent={recent}
+                onOpen={openWord}
+              />
             </Pane>
             {language === 'zh' ? (
               <Pane>{wordPage}</Pane>

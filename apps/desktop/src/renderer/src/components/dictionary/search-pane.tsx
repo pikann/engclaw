@@ -18,10 +18,13 @@ type Search =
 /** Autocomplete search (prefix, then fuzzy) with a recent-words list when the box is empty. */
 export function SearchPane({
   selectedId,
+  selectedWord,
   recent,
   onOpen,
 }: {
   selectedId: number | null
+  /** The open word when only an installed dictionary has it. */
+  selectedWord?: string | null
   recent: RecentWord[]
   onOpen: (word: RecentWord) => void
 }) {
@@ -42,7 +45,7 @@ export function SearchPane({
     }
     const timer = setTimeout(() => {
       window.engclaw.dictionary
-        .search({ query: trimmed, limit: 20, language })
+        .search({ query: trimmed, limit: 20, language, installed: true })
         .then(
           (results): Search => ({ status: 'ready', query: trimmed, results }),
           (): Search => ({ status: 'error' }),
@@ -57,9 +60,14 @@ export function SearchPane({
   }, [query, language])
 
   const searching = query.trim() !== ''
-  const items: { id: number; word: string; fuzzy?: boolean }[] =
+  const items: { id: number; word: string; fuzzy?: boolean; from?: string }[] =
     searching && search.status === 'ready'
-      ? search.results.map((r) => ({ id: r.id, word: r.word, fuzzy: r.match === 'fuzzy' }))
+      ? search.results.map((r) => ({
+          id: r.id,
+          word: r.word,
+          fuzzy: r.match === 'fuzzy',
+          from: r.from,
+        }))
       : searching
         ? []
         : recent
@@ -133,25 +141,33 @@ export function SearchPane({
           data-testid="dictionary-results"
           className="space-y-0.5"
         >
-          {items.map((item, i) => (
-            <li
-              key={item.id}
-              id={optionId(i)}
-              role="option"
-              aria-selected={i === active}
-              data-current={item.id === selectedId ? 'true' : undefined}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => onOpen({ id: item.id, word: item.word })}
-              className={cn(
-                'flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm',
-                i === active && 'bg-primary-soft',
-                item.id === selectedId && 'font-medium',
-              )}
-            >
-              <span className="min-w-0 break-words">{item.word}</span>
-              {item.fuzzy && <Badge variant="outline">{t('dict.didYouMean')}</Badge>}
-            </li>
-          ))}
+          {items.map((item, i) => {
+            const current = item.id < 0 ? item.word === selectedWord : item.id === selectedId
+            return (
+              <li
+                key={`${item.id}:${item.word}`}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === active}
+                data-current={current ? 'true' : undefined}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => onOpen({ id: item.id, word: item.word })}
+                className={cn(
+                  'flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm',
+                  i === active && 'bg-primary-soft',
+                  current && 'font-medium',
+                )}
+              >
+                <span className="min-w-0 break-words">{item.word}</span>
+                {item.fuzzy && <Badge variant="outline">{t('dict.didYouMean')}</Badge>}
+                {item.from && (
+                  <span className="text-muted-foreground max-w-24 truncate text-xs" dir="auto">
+                    {item.from}
+                  </span>
+                )}
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>

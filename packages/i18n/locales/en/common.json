@@ -1169,6 +1169,7 @@
       "invalid": "The file is damaged or incomplete.",
       "too-large": "This dictionary is too large to import.",
       "failed": "The import failed. Check that there is enough free disk space and try again."
-    }
+    },
+    "fallback": "“{{missing}}” has no entry for this word. Showing {{from}}."
   }
 }

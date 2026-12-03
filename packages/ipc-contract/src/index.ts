@@ -531,6 +531,8 @@ export const DictionarySearchRequest = z
     language: LearningLanguage.optional(),
     query: z.string().max(100),
     limit: z.number().int().min(1).max(50).optional(),
+    /** Also look through the installed dictionaries in use. */
+    installed: z.boolean().optional(),
   })
   .strict()
 export const GameChapterRequest = z.object({ order: z.number().int().min(1) }).strict()
@@ -876,6 +878,8 @@ export const DictionaryRootsRequest = z
   .object({ origin: z.string().max(40).optional(), query: z.string().max(100).optional() })
   .strict()
 export const DictionarySearchResult = z.object({
+  /** For a word only an installed dictionary has (`id` is then -1): that dictionary's name. */
+  from: z.string().optional(),
   /** Exact traditional alias for Mandarin lookup; English results omit it. */
   traditional: z.string().optional(),
   id: z.number().int(),
@@ -1007,6 +1011,7 @@ export const DictionaryEntry = z.object({
 })
 export type DictionaryEntry = z.infer<typeof DictionaryEntry>
 export const DictionaryLookupResult = z.object({
+  defaultDictionary: z.object({ id: DictionaryId, name: z.string() }),
   /** Dictionaries in use that answered, in the user's order with the default first. */
   results: z.array(
     z.object({
@@ -1019,6 +1024,15 @@ export const DictionaryLookupResult = z.object({
   ),
 })
 export type DictionaryLookupResult = z.infer<typeof DictionaryLookupResult>
+
+export const DictionaryResourceRequest = z
+  .object({ id: DictionaryId, name: z.string().min(1).max(500) })
+  .strict()
+export const DictionaryResource = z.object({
+  mime: z.string(),
+  data: z.custom<Uint8Array>((v) => v instanceof Uint8Array),
+})
+export type DictionaryResource = z.infer<typeof DictionaryResource>
 
 export const DictionaryImportFormat = z.enum(['stardict', 'mdict', 'mobi'])
 export type DictionaryImportFormat = z.infer<typeof DictionaryImportFormat>
@@ -1345,6 +1359,7 @@ export const IPC = {
   dictionaryConfigure: 'dictionary:configure',
   dictionaryRemove: 'dictionary:remove',
   dictionaryLookup: 'dictionary:lookup',
+  dictionaryResource: 'dictionary:resource',
   dictionaryImportPick: 'dictionary:importPick',
   dictionaryImportDrop: 'dictionary:importDrop',
   dictionaryImportStart: 'dictionary:importStart',
@@ -1492,6 +1507,10 @@ export const invokeChannels = {
     response: z.array(InstalledDictionary),
   },
   [IPC.dictionaryLookup]: { request: DictionaryLookupRequest, response: DictionaryLookupResult },
+  [IPC.dictionaryResource]: {
+    request: DictionaryResourceRequest,
+    response: DictionaryResource.nullable(),
+  },
   [IPC.dictionaryImportPick]: {
     request: DictionaryImportPickRequest,
     response: DictionaryImportInspectResult,
@@ -1685,6 +1704,8 @@ export interface EngclawApi {
     configure(req: DictionaryConfigureRequest): Promise<InstalledDictionary[]>
     remove(req: z.infer<typeof DictionaryRemoveRequest>): Promise<InstalledDictionary[]>
     lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
+    /** A picture, sound or style sheet an installed dictionary carries. */
+    resource(req: z.infer<typeof DictionaryResourceRequest>): Promise<DictionaryResource | null>
     /** Opens the file dialog, then reads what was chosen. */
     importPick(req: { token: string }): Promise<DictionaryImportInspectResult>
     importFiles(req: { token: string }, files: File[]): Promise<DictionaryImportInspectResult>

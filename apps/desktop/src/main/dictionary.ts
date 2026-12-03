@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { getRoot, getWord, listRootOrigins, listRoots, searchWords } from '@engclaw/dictionary'
 import { IPC, type LearningLanguage } from '@engclaw/ipc-contract'
 import { BUILTIN_CHINESE, BUILTIN_ENGLISH, DictionaryLibrary } from './dictionary-library'
+import { mergeResults } from './dictionary-search'
 import { handle } from './ipc'
 import type { Store } from './store'
 import { WordImageService } from './word-image'
@@ -109,11 +110,15 @@ export function registerDictionaryHandlers(
   const open = (): Database.Database =>
     (db ??= new Database(dictionaryPath(), { readonly: true, fileMustExist: true }))
 
-  handle(IPC.dictionarySearch, ({ query, limit, language }) =>
-    (language ?? target()) === 'zh'
-      ? chinese.search(query, limit)
-      : searchWords(open(), query, limit),
-  )
+  handle(IPC.dictionarySearch, ({ query, limit = 20, language, installed }) => {
+    const own =
+      (language ?? target()) === 'zh'
+        ? chinese.search(query, limit)
+        : searchWords(open(), query, limit)
+    return installed
+      ? mergeResults(own, library.search(language ?? target(), query, limit), query, limit)
+      : own
+  })
   handle(IPC.dictionaryWord, ({ id, language }) =>
     (language ?? target()) === 'zh'
       ? chinese.word(id)
@@ -147,6 +152,7 @@ export function registerDictionaryHandlers(
   handle(IPC.dictionaryConfigure, ({ language, ...change }) => library.configure(language, change))
   handle(IPC.dictionaryRemove, ({ language, id }) => library.remove(language, id))
   handle(IPC.dictionaryLookup, ({ word, language }) => library.lookup(learning(language), word))
+  handle(IPC.dictionaryResource, ({ id, name }) => library.resource(id, name))
   const imports = new ImportService(
     libraryDirectory(),
     library,

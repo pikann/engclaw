@@ -53,12 +53,15 @@ export function VocabularyCard({
   ipa,
   meaning,
   example,
+  onLookup,
   className,
 }: {
   word: string
   ipa?: string
   meaning: string
   example?: string
+  /** Opens the word in the user's dictionaries. */
+  onLookup?: () => void
   className?: string
 }) {
   const { t } = useTranslation()
@@ -69,7 +72,18 @@ export function VocabularyCard({
       className={className}
     >
       <p className="text-base font-semibold">
-        {word} {ipa && <span className="text-muted-foreground font-normal">/{ipa}/</span>}
+        {onLookup ? (
+          <Button
+            variant="link"
+            className="h-auto p-0 text-base font-semibold whitespace-normal"
+            onClick={onLookup}
+          >
+            {word}
+          </Button>
+        ) : (
+          word
+        )}{' '}
+        {ipa && <span className="text-muted-foreground font-normal">/{ipa}/</span>}
       </p>
       <p className="text-sm">{meaning}</p>
       {example && <p className="text-muted-foreground text-sm italic">“{example}”</p>}

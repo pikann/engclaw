@@ -7,7 +7,13 @@
  */
 import { closeSync, fstatSync, openSync, readFileSync, readSync, statSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
-import { escapeHtml, resourceName, sanitizeCss, sanitizeHtml } from '@engclaw/dictionary'
+import {
+  STYLE_RESOURCE,
+  escapeHtml,
+  resourceName,
+  sanitizeCss,
+  sanitizeHtml,
+} from '@engclaw/dictionary'
 import { ImportError, type ImportSource, type Limits, type StagedFile } from './common'
 import { lzoDecompress } from './lzo'
 
@@ -17,7 +23,6 @@ const MAX_BLOCK = 128 * 1024 * 1024
 /** Pictures, sounds, fonts and styles; scripts and anything else are left behind. */
 const RESOURCE =
   /\.(png|jpe?g|gif|webp|bmp|svg|mp3|ogg|oga|wav|m4a|aac|opus|spx|ttf|otf|woff2?|css)$/
-export const STYLE_RESOURCE = '@style.css'
 
 const invalid = (message = 'the MDict file is damaged') => new ImportError('invalid', message)
 

@@ -213,9 +213,13 @@ export function sanitizeCss(css: string): string {
     .replace(/\/\*[\s\S]*?(?:\*\/|$)/g, ' ')
     // Escapes can spell any keyword, so none survive.
     .replace(/\\/g, '')
-  return plain
-    .replace(/@(?:import|namespace|charset)[^;{}]*;?/gi, '')
-    .replace(/url\s*\(\s*(?!['"]?data:image\/)[^)]*\)?/gi, 'none')
-    .replace(/(?:image-set|expression|-moz-binding|behavior)\s*[(:][^;}]*/gi, '')
-    .replace(/<\/?style/gi, '')
+  return (
+    plain
+      .replace(/@(?:import|namespace|charset)[^;{}]*;?/gi, '')
+      .replace(/url\s*\(\s*(?!['"]?data:image\/)[^)]*\)?/gi, 'none')
+      .replace(/(?:image-set|expression|-moz-binding|behavior)\s*[(:][^;}]*/gi, '')
+      .replace(/<\/?style/gi, '')
+      // The sheet styles the article, never the element that holds it.
+      .replace(/:host(-context)?/gi, ':not(*)')
+  )
 }
