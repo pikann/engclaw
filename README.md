@@ -28,12 +28,17 @@
 
 Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
 
+- **Home**: one card per feature, with a notice only when something needs doing.
 - **Practice**: read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.
 - **Shadowing**: repeat sentences from a YouTube video with a transcript, or test yourself with dictation.
 - **Pronunciation game**: pass chapters one word at a time and collect stars.
 - **IPA learning**: learn English sounds one by one, by ear and by voice.
-- **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards.
+- **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards. Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary; one is the default and the others are a click away.
 - **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure.
+
+<p align="center">
+  <img src="docs/media/home.png" alt="Home: one card each for Practice, Shadowing, Converse, Game, IPA learning and Dictionary" width="760">
+</p>
 
 <table>
   <tr>
@@ -69,7 +74,7 @@ Scores are an aid, not an exam: a phone-level model can disagree with a human li
 
 - **No server, no account, no telemetry.** Everything runs on your machine.
 - Your recordings, history and settings are stored locally in the app data directory.
-- The app only makes network requests when you ask it to: downloading models from Hugging Face on first use of a feature, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider. Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
+- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider. Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
 
 The full list is also shown in the app under Settings → Privacy.
 
@@ -77,21 +82,21 @@ The full list is also shown in the app under Settings → Privacy.
 
 Please read this before installing; these are the honest limits of the current release.
 
-|                      |                                                                                                                                                                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                 |
-| **Windows**          | x64.                                                                                                                                                                                                                                                                            |
-| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                      |
-| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                            |
-| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.        |
-| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower. |
-| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                           |
-| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. Mandarin dictionary definitions are in English. Game and flashcards currently have English content only. The interface is available in 48 languages.                |
-| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                |
+|                      |                                                                                                                                                                                                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                                                            |
+| **Windows**          | x64.                                                                                                                                                                                                                                                                                                                                       |
+| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                                                                 |
+| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                       |
+| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                   |
+| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                            |
+| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                      |
+| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. Game and flashcards currently have English content only. The interface is available in 48 languages. |
+| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                           |
 
 ## Install
 
-Use the download buttons at the top of this page (or pick a file from [GitHub Releases](https://github.com/pikann/engclaw/releases)). On first use of a scoring feature, Engclaw shows the model names, sizes and licenses and asks before downloading.
+Use the download buttons at the top of this page (or pick a file from [GitHub Releases](https://github.com/pikann/engclaw/releases)). The first start opens a short setup, which you can skip: choose the app's language and the one to learn, download the speech models, and set up your dictionaries. On first use of a scoring feature, Engclaw shows the model names, sizes and licenses and asks before downloading.
 
 ## Models
 
@@ -147,4 +152,4 @@ bun run package    # unpacked production build in apps/desktop/release
 
 Engclaw is licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`). It bundles the `espeak-ng` binary (GPL-3.0-or-later). Third-party notices are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and in Settings → Licenses.
 
-Engclaw's scoring algorithm is a TypeScript port of OpenPronounce, used under the MIT License. Dictionary data comes from Open English WordNet, CMUdict and Wiktionary-derived data (the latter under CC BY-SA 4.0). If you are a rights holder and want content removed, open an issue or contact the maintainers and it will be removed promptly.
+Engclaw's scoring algorithm is a TypeScript port of OpenPronounce, used under the MIT License. Dictionary data comes from Open English WordNet, CMUdict, CC-CEDICT and Wiktionary-derived data; downloadable packs also use CFDICT and HanDeDict. Each keeps its own licence (see [dictionary sources](apps/desktop/resources/data/DICTIONARY_SOURCES.md)). If you are a rights holder and want content removed, open an issue or contact the maintainers and it will be removed promptly.

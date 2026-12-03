@@ -273,12 +273,21 @@ export class DictionaryLibrary {
 
   private lookupEnglish(word: string): DictionaryEntry[] {
     const db = this.options.english()
-    const byNorm = db.prepare('SELECT id FROM entries WHERE norm = ? ORDER BY id LIMIT 4')
+    // The shipped database indexes words for full-text search only: find through that, then
+    // keep the exact spelling.
+    const byNorm = db.prepare(
+      `SELECT e.id FROM entries_fts f JOIN entries e ON e.id = f.rowid
+       WHERE entries_fts MATCH ? AND e.norm = ? ORDER BY e.id LIMIT 4`,
+    )
+    const exact = (word: string) => {
+      const tokens = word.match(/[\p{L}\p{N}]+/gu)
+      return tokens ? (byNorm.all(`"${tokens.join(' ')}"`, word) as { id: number }[]) : []
+    }
     const norm = normalizeKey(word)
     let match: DictionaryEntry['match'] = 'headword'
-    let rows = byNorm.all(norm) as { id: number }[]
+    let rows = exact(norm)
     for (const base of rows.length ? [] : englishBaseForms(norm)) {
-      rows = byNorm.all(base) as { id: number }[]
+      rows = exact(base)
       match = 'base'
       if (rows.length) break
     }

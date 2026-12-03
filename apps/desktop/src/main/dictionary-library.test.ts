@@ -115,6 +115,12 @@ describe('dictionary library', () => {
     expect(answers('xuexi', 'zh')).toEqual([BUILTIN_CHINESE])
   })
 
+  it('finds built-in words whatever their spelling holds', () => {
+    for (const word of ["o'clock", 'ice cream', 'well-known', 'Polish'])
+      expect(answers(word), word).toEqual([BUILTIN_ENGLISH])
+    expect(answers('!!!')).toEqual([])
+  })
+
   it('answers from every dictionary in use, the default first', () => {
     library.install('mine', build([{ word: 'water', content: 'nước' }]))
     expect(answers('water')).toEqual([BUILTIN_ENGLISH, 'mine'])
