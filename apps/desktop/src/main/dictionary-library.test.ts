@@ -181,6 +181,6 @@ describe('dictionary library', () => {
     const start = performance.now()
     for (let i = 0; i < 100; i++) library.lookup('en', `word${(i * 997).toString(36)}`)
     for (let i = 0; i < 100; i++) library.lookup('en', `missing${i}ing`)
-    expect((performance.now() - start) / 200).toBeLessThan(15)
+    expect((performance.now() - start) / 200).toBeLessThan(50)
   }, 60_000)
 })

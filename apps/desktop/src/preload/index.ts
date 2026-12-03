@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
+import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
 import {
   eventChannels,
   IPC,
@@ -126,6 +126,15 @@ const api: EngclawApi = {
     configure: (req) => invoke(IPC.dictionaryConfigure, req),
     remove: (req) => invoke(IPC.dictionaryRemove, req),
     lookup: (req) => invoke(IPC.dictionaryLookup, req),
+    importPick: (req) => invoke(IPC.dictionaryImportPick, req),
+    importFiles: (req, files) =>
+      invoke(IPC.dictionaryImportDrop, {
+        ...req,
+        paths: files.map((file) => webUtils.getPathForFile(file)).filter(Boolean),
+      }),
+    importStart: (req) => invoke(IPC.dictionaryImportStart, req),
+    importCancel: (req) => invoke(IPC.dictionaryImportCancel, req),
+    onImportProgress: (cb) => subscribe(IPC.dictionaryImportProgress, cb),
   },
   deck: {
     add: (req) => invoke(IPC.deckAdd, req),

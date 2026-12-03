@@ -198,7 +198,7 @@ void app.whenReady().then(async () => {
   )
   const dictionaries = registerDictionaryHandlers(store, chineseDictionary)
   const openDictionary = dictionaries.open
-  removeDictionaries = () => dictionaries.library.clear()
+  removeDictionaries = dictionaries.clear
   registerAgentHandlers(llmConfig, store, openDictionary, chineseDictionary)
   const models = registerModelHandlers()
   const cachedYoutube = new CachedYouTube(

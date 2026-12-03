@@ -1020,6 +1020,72 @@ export const DictionaryLookupResult = z.object({
 })
 export type DictionaryLookupResult = z.infer<typeof DictionaryLookupResult>
 
+export const DictionaryImportFormat = z.enum(['stardict', 'mdict', 'mobi'])
+export type DictionaryImportFormat = z.infer<typeof DictionaryImportFormat>
+export const DictionaryImportError = z.enum([
+  'unsupported',
+  /** Encrypted or DRM-protected: refused, never unlocked. */
+  'protected',
+  'not-dictionary',
+  'invalid',
+  'too-large',
+  'cancelled',
+  'failed',
+])
+export type DictionaryImportError = z.infer<typeof DictionaryImportError>
+export const DictionaryImportPhase = z.enum(['unpacking', 'importing'])
+export type DictionaryImportPhase = z.infer<typeof DictionaryImportPhase>
+/** Chosen by the page, so it can follow and cancel an import from its first moment. */
+const ImportToken = z.string().regex(/^[A-Za-z0-9-]{8,64}$/)
+export const DictionaryImportPickRequest = z.object({ token: ImportToken }).strict()
+/** `paths` are filled in by the preload from dropped files; the page cannot name a path. */
+export const DictionaryImportDropRequest = z
+  .object({ token: ImportToken, paths: z.array(z.string().min(1).max(4096)).min(1).max(40) })
+  .strict()
+export const DictionaryImportStartRequest = z
+  .object({
+    token: ImportToken,
+    name: z.string().trim().min(1).max(120),
+    learningLanguage: LearningLanguage,
+    targetLanguage: LocaleTag,
+  })
+  .strict()
+export type DictionaryImportStartRequest = z.infer<typeof DictionaryImportStartRequest>
+export const DictionaryImportCancelRequest = z.object({ token: ImportToken }).strict()
+export const DictionaryImportPreview = z.object({
+  format: DictionaryImportFormat,
+  name: z.string(),
+  entries: z.number().int().min(0),
+  /** Guessed from the file; the user confirms or changes both. */
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  samples: z.array(z.string()),
+})
+export type DictionaryImportPreview = z.infer<typeof DictionaryImportPreview>
+const ImportFailure = z.object({
+  ok: z.literal(false),
+  code: DictionaryImportError,
+  message: z.string(),
+})
+export const DictionaryImportInspectResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), token: ImportToken, preview: DictionaryImportPreview }),
+  ImportFailure,
+])
+export type DictionaryImportInspectResult = z.infer<typeof DictionaryImportInspectResult>
+export const DictionaryImportResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), dictionary: InstalledDictionary }),
+  ImportFailure,
+])
+export type DictionaryImportResult = z.infer<typeof DictionaryImportResult>
+export const DictionaryImportProgress = z.object({
+  token: ImportToken,
+  phase: DictionaryImportPhase,
+  done: z.number().min(0),
+  /** 0 while the amount of work is not known. */
+  total: z.number().min(0),
+})
+export type DictionaryImportProgress = z.infer<typeof DictionaryImportProgress>
+
 export const DeckGrade = z.enum(['again', 'hard', 'good', 'easy'])
 export type DeckGrade = z.infer<typeof DeckGrade>
 const DeckWord = z.string().min(1).max(100)
@@ -1279,6 +1345,11 @@ export const IPC = {
   dictionaryConfigure: 'dictionary:configure',
   dictionaryRemove: 'dictionary:remove',
   dictionaryLookup: 'dictionary:lookup',
+  dictionaryImportPick: 'dictionary:importPick',
+  dictionaryImportDrop: 'dictionary:importDrop',
+  dictionaryImportStart: 'dictionary:importStart',
+  dictionaryImportCancel: 'dictionary:importCancel',
+  dictionaryImportProgress: 'dictionary:importProgress',
   gameChapter: 'game:chapter',
   gameMap: 'game:map',
   gameWorld: 'game:world',
@@ -1421,6 +1492,19 @@ export const invokeChannels = {
     response: z.array(InstalledDictionary),
   },
   [IPC.dictionaryLookup]: { request: DictionaryLookupRequest, response: DictionaryLookupResult },
+  [IPC.dictionaryImportPick]: {
+    request: DictionaryImportPickRequest,
+    response: DictionaryImportInspectResult,
+  },
+  [IPC.dictionaryImportDrop]: {
+    request: DictionaryImportDropRequest,
+    response: DictionaryImportInspectResult,
+  },
+  [IPC.dictionaryImportStart]: {
+    request: DictionaryImportStartRequest,
+    response: DictionaryImportResult,
+  },
+  [IPC.dictionaryImportCancel]: { request: DictionaryImportCancelRequest, response: z.null() },
   /** A chapter by its 1-based global order (null when out of range), plus the catalog size. */
   [IPC.gameChapter]: { request: GameChapterRequest, response: GameChapter },
   /** World list, catalog size and every passed chapter: the level map's first paint. */
@@ -1493,6 +1577,7 @@ export const invokeChannels = {
 
 /** Main -> renderer push channels and their payload schemas. */
 export const eventChannels = {
+  [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
   [IPC.settingsOpenLanguagePicker]: z.null(),
   [IPC.modelsProgress]: ModelProgress,
@@ -1600,6 +1685,12 @@ export interface EngclawApi {
     configure(req: DictionaryConfigureRequest): Promise<InstalledDictionary[]>
     remove(req: z.infer<typeof DictionaryRemoveRequest>): Promise<InstalledDictionary[]>
     lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
+    /** Opens the file dialog, then reads what was chosen. */
+    importPick(req: { token: string }): Promise<DictionaryImportInspectResult>
+    importFiles(req: { token: string }, files: File[]): Promise<DictionaryImportInspectResult>
+    importStart(req: DictionaryImportStartRequest): Promise<DictionaryImportResult>
+    importCancel(req: { token: string }): Promise<null>
+    onImportProgress(cb: (progress: DictionaryImportProgress) => void): () => void
   }
   llm: {
     translateSentence(req: SentenceTranslationRequest): Promise<SentenceTranslationResult>

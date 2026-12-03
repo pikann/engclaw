@@ -1,5 +1,8 @@
 import { CHINESE_ID_BASE, type ChineseDictionary } from './chinese-dictionary'
-import { app, net } from 'electron'
+import { app, BrowserWindow, dialog, net } from 'electron'
+import createImportWorker from './dictionary-import/worker?nodeWorker'
+import { ImportService } from './dictionary-import/service'
+import { t } from './i18n'
 import Database from 'better-sqlite3'
 import { statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -24,11 +27,30 @@ const size = (path: string): number => {
   }
 }
 
+const libraryDirectory = (): string => join(app.getPath('userData'), 'dictionaries')
+
+const IMPORT_EXTENSIONS = [
+  'ifo',
+  'mdx',
+  'mobi',
+  'prc',
+  'azw',
+  'zip',
+  'tar',
+  'gz',
+  'tgz',
+  'bz2',
+  'tbz2',
+  'xz',
+  'txz',
+]
+
 function createLibrary(
   store: Store,
   chinese: ChineseDictionary,
   english: () => Database.Database,
 ): DictionaryLibrary {
+  let englishCount: number | undefined
   const builtin = {
     origin: 'builtin' as const,
     targetLanguage: 'en',
@@ -36,7 +58,7 @@ function createLibrary(
     version: '',
   }
   return new DictionaryLibrary({
-    directory: join(app.getPath('userData'), 'dictionaries'),
+    directory: libraryDirectory(),
     registry: {
       get: (language) => store.settings.dictionaries(language),
       set: (language, state) => store.settings.setDictionaries(language, state),
@@ -55,7 +77,9 @@ function createLibrary(
         url: 'https://github.com/pikann/engclaw',
         bytes: size(dictionaryPath()),
         get entries() {
-          return (english().prepare('SELECT COUNT(*) AS n FROM entries').get() as { n: number }).n
+          return (englishCount ??= (
+            english().prepare('SELECT COUNT(*) AS n FROM entries').get() as { n: number }
+          ).n)
         },
       },
       [BUILTIN_CHINESE]: {
@@ -79,7 +103,7 @@ function createLibrary(
 export function registerDictionaryHandlers(
   store: Store,
   chinese: ChineseDictionary,
-): { open: () => Database.Database; library: DictionaryLibrary } {
+): { open: () => Database.Database; library: DictionaryLibrary; clear: () => void } {
   const target = () => store.settings.get().learningLanguage
   let db: Database.Database | undefined
   const open = (): Database.Database =>
@@ -123,9 +147,40 @@ export function registerDictionaryHandlers(
   handle(IPC.dictionaryConfigure, ({ language, ...change }) => library.configure(language, change))
   handle(IPC.dictionaryRemove, ({ language, id }) => library.remove(language, id))
   handle(IPC.dictionaryLookup, ({ word, language }) => library.lookup(learning(language), word))
+  const imports = new ImportService(
+    libraryDirectory(),
+    library,
+    (task) => createImportWorker({ workerData: task }),
+    (progress) => {
+      for (const w of BrowserWindow.getAllWindows())
+        w.webContents.send(IPC.dictionaryImportProgress, progress)
+    },
+  )
+  handle(IPC.dictionaryImportPick, async ({ token }, event) => {
+    const win = BrowserWindow.fromWebContents(event.sender)
+    const options: Electron.OpenDialogOptions = {
+      title: t('dialog.importDictionary'),
+      properties: ['openFile', 'multiSelections'],
+      filters: [{ name: t('dialog.dictionaryFiles'), extensions: IMPORT_EXTENSIONS }],
+    }
+    const res = win
+      ? await dialog.showOpenDialog(win, options)
+      : await dialog.showOpenDialog(options)
+    if (res.canceled || !res.filePaths.length)
+      return { ok: false as const, code: 'cancelled' as const, message: 'cancelled' }
+    return imports.inspect(token, res.filePaths.slice(0, 40))
+  })
+  handle(IPC.dictionaryImportDrop, ({ token, paths }) => imports.inspect(token, paths))
+  handle(IPC.dictionaryImportStart, ({ token, ...choice }) => imports.start(token, choice))
+  handle(IPC.dictionaryImportCancel, ({ token }) => {
+    imports.cancel(token)
+    return null
+  })
   app.on('will-quit', () => {
+    void imports.close()
     library.close()
     db?.close()
   })
-  return { open, library }
+  const clear = (): void => void imports.close().then(() => library.clear())
+  return { open, library, clear }
 }

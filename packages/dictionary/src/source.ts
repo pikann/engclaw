@@ -89,6 +89,7 @@ export function createSourceWriter(db: SqlWriteDb, meta: SourceMeta) {
   db.exec('BEGIN')
   const insert = db.prepare('INSERT INTO entries (id, word, readings, content) VALUES (?, ?, ?, ?)')
   const key = db.prepare('INSERT OR IGNORE INTO keys (norm, kind, entry_id) VALUES (?, ?, ?)')
+  const resource = db.prepare('INSERT OR IGNORE INTO resources (name, data) VALUES (?, ?)')
   let count = 0
 
   const addKey = (id: number, form: string, kind: number) => {
@@ -118,6 +119,10 @@ export function createSourceWriter(db: SqlWriteDb, meta: SourceMeta) {
     },
     /** Adds another way to reach an entry already written (synonym files, entry links). */
     addForm: link,
+    /** A bundled picture, sound or style sheet; the first one stored under a name wins. */
+    addResource(name: string, data: Uint8Array): void {
+      resource.run(name, data)
+    },
     finish(): number {
       const put = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)')
       put.run('formatVersion', String(SOURCE_FORMAT_VERSION))
@@ -173,16 +178,26 @@ export interface SourceHit {
 
 const MATCHES: MatchKind[] = ['headword', 'form', 'reading']
 
+const statements = new WeakMap<SqlDb, Map<string, ReturnType<SqlDb['prepare']>>>()
+
+/** Compiling a query costs more than running it on a key index, so each database keeps its own. */
+function prepared(db: SqlDb, sql: string): ReturnType<SqlDb['prepare']> {
+  let own = statements.get(db)
+  if (!own) statements.set(db, (own = new Map()))
+  let statement = own.get(sql)
+  if (!statement) own.set(sql, (statement = db.prepare(sql)))
+  return statement
+}
+
 function exact(db: SqlDb, norm: string, kinds: number[], limit: number): SourceHit[] {
   if (!norm) return []
-  const rows = db
-    .prepare(
-      `SELECT e.id, e.word, e.readings, e.content, MIN(k.kind) AS kind
+  const rows = prepared(
+    db,
+    `SELECT e.id, e.word, e.readings, e.content, MIN(k.kind) AS kind
        FROM keys k JOIN entries e ON e.id = k.entry_id
        WHERE k.norm = ? AND k.kind IN (${kinds.map(() => '?').join(',')})
        GROUP BY e.id ORDER BY kind, e.id LIMIT ?`,
-    )
-    .all(norm, ...kinds, limit) as {
+  ).all(norm, ...kinds, limit) as {
     id: number
     word: string
     readings: string | null
@@ -240,4 +255,10 @@ export function searchSource(
     for (const row of rows) if (!found.has(row.word)) found.set(row.word, row.id)
   }
   return [...found].slice(0, limit).map(([word, entryId]) => ({ entryId, word }))
+}
+
+export function readResource(db: SqlDb, name: string): Uint8Array | null {
+  const row = db.prepare('SELECT data FROM resources WHERE name = ?').get(name) as
+    { data: Uint8Array } | undefined
+  return row?.data ?? null
 }
