@@ -224,7 +224,7 @@ function RoadNode({
         <Icon aria-hidden="true" className="size-6" />
         <span
           aria-hidden="true"
-          className="bg-background text-foreground absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border text-xs font-semibold tabular-nums"
+          className="bg-background text-foreground absolute -end-1 -bottom-1 flex size-6 items-center justify-center rounded-full border text-xs font-semibold tabular-nums"
         >
           {c.index}
         </span>
@@ -522,7 +522,7 @@ function ListView({ chapters, selected }: { chapters: Chapter[]; selected: numbe
       <Table className="w-full text-sm" data-testid="chapter-list">
         <TableCaption className="sr-only">{t('screens.game.listCaption')}</TableCaption>
         <TableHeader>
-          <TableRow className="text-muted-foreground text-left text-xs">
+          <TableRow className="text-muted-foreground text-start text-xs">
             {(['num', 'target', 'kind', 'world', 'stars', 'status'] as const).map((k) => (
               <TableHead key={k} scope="col" className="h-auto px-0 pb-2 font-medium">
                 {t(`screens.game.col.${k}`)}
@@ -560,7 +560,7 @@ function JumpMenu({ chapters }: { chapters: Chapter[] }) {
     <div
       role="menu"
       aria-label={t('screens.game.jump')}
-      className="bg-popover absolute top-14 right-4 z-20 w-64 rounded-lg border p-1 shadow-lg"
+      className="bg-popover absolute top-14 end-4 z-20 w-64 rounded-lg border p-1 shadow-lg"
       data-testid="jump-menu"
     >
       {worlds.map((w) => {

@@ -91,7 +91,7 @@ function ResultWords() {
   return (
     <p className="text-2xl leading-loose" data-testid="screen-result-words">
       {WORDS.map(({ w, bad }) => (
-        <span key={w} className="mr-2 inline-block">
+        <span key={w} className="me-2 inline-block">
           <ClickableWord
             className={cn(
               bad
@@ -103,11 +103,11 @@ function ResultWords() {
           </ClickableWord>
           {bad ? (
             <X
-              className="text-destructive ml-0.5 inline size-4"
+              className="text-destructive ms-0.5 inline size-4"
               aria-label={t('screens.practice.needsWork')}
             />
           ) : (
-            <Check className="text-success ml-0.5 inline size-4" aria-label={t('result.chipOk')} />
+            <Check className="text-success ms-0.5 inline size-4" aria-label={t('result.chipOk')} />
           )}
         </span>
       ))}
@@ -155,7 +155,7 @@ function PhonemeDetail({ view, hearing }: { view: 'ipa' | 'text'; hearing: boole
             <span
               key={i}
               className={cn(
-                'mr-1',
+                'me-1',
                 bad && 'underline decoration-score-low decoration-2 underline-offset-4',
               )}
             >
@@ -173,7 +173,7 @@ function PhonemeDetail({ view, hearing }: { view: 'ipa' | 'text'; hearing: boole
                 bad && 'border-destructive bg-destructive-soft text-destructive-soft-foreground',
               )}
             >
-              {bad && <X className="mr-1 inline size-3.5" aria-hidden="true" />}
+              {bad && <X className="me-1 inline size-3.5" aria-hidden="true" />}
               {t('screens.practice.asIn', { sound, word })}
             </li>
           ))}
@@ -447,10 +447,13 @@ function HistoryList({ mode, state }: { mode: PracticeMode; state: 'closed' | 'l
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-1 rounded-md px-1 py-1 text-left text-sm font-medium focus-visible:ring-[3px] focus-visible:outline-none"
+        className="hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-1 rounded-md px-1 py-1 text-start text-sm font-medium focus-visible:ring-[3px] focus-visible:outline-none"
       >
         <ChevronRight
-          className={cn('size-4 shrink-0 transition-transform', open && 'rotate-90')}
+          className={cn(
+            'size-4 shrink-0 transition-transform',
+            open ? 'rotate-90' : 'rtl:-scale-x-100',
+          )}
           aria-hidden="true"
         />
         {t('screens.practice.historyTitle')}
@@ -464,7 +467,7 @@ function HistoryList({ mode, state }: { mode: PracticeMode; state: 'closed' | 'l
               <li key={text}>
                 <button
                   type="button"
-                  className="hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-2 px-3 py-2 text-left focus-visible:ring-[3px] focus-visible:outline-none"
+                  className="hover:bg-primary-soft focus-visible:ring-ring/50 flex w-full items-center gap-2 px-3 py-2 text-start focus-visible:ring-[3px] focus-visible:outline-none"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm">{text}</span>
@@ -519,6 +522,7 @@ function InputPane({
         </Label>
         <Textarea
           id={`screen-text-${mode}`}
+          dir="auto"
           readOnly
           rows={4}
           value={text}
@@ -656,7 +660,7 @@ export function PracticeScreen({
           <p className="text-muted-foreground shrink-0 px-4 py-2 text-sm">
             {t(`screens.practice.helper.${mode}`)}
             {extras.tabs === 'draft' && (
-              <span className="text-foreground ml-2 font-medium" data-testid="screen-draft-kept">
+              <span className="text-foreground ms-2 font-medium" data-testid="screen-draft-kept">
                 {t('screens.practice.draftKept', { tab: otherName })}
               </span>
             )}

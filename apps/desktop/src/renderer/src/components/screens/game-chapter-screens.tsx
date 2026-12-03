@@ -92,7 +92,7 @@ function TargetText({ target, onWord }: { target: Target; onWord?: boolean }) {
   return (
     <p className={cn(size, 'leading-snug font-semibold wrap-break-word')} data-testid="target-text">
       {target.text.split(' ').map((w, i) => (
-        <span key={i} className="mr-2 inline-block">
+        <span key={i} className="me-2 inline-block">
           <ClickableWord aria-expanded={onWord ? true : undefined}>{w}</ClickableWord>
         </span>
       ))}
@@ -231,7 +231,7 @@ const PROMPTS: Record<Target['type'], string[]> = {
 }
 
 function AskPanelBody({ target }: { target: Target }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   return (
     <div className="flex h-full min-h-0 flex-col gap-3" data-testid="ask-panel">
       <div className="flex items-center gap-2">
@@ -244,7 +244,7 @@ function AskPanelBody({ target }: { target: Target }) {
       </div>
       <p className="text-muted-foreground text-xs">
         {t('screens.game.askContext', {
-          type: t(`screens.game.type.${target.type}`).toLocaleLowerCase(i18n.language),
+          type: t(`screens.game.typeInline.${target.type}`),
           count: 2,
         })}
       </p>
@@ -272,7 +272,7 @@ function AskPanelBody({ target }: { target: Target }) {
           readOnly
         />
         <Button size="icon" aria-label={t('screens.converse.send')}>
-          <Send />
+          <Send className="rtl:-scale-x-100" />
         </Button>
       </div>
       <Button variant="link" size="sm" className="justify-start px-0">
@@ -372,7 +372,7 @@ export function ChapterScreen({
         title={
           <span className="flex items-center gap-2">
             <Button variant="ghost" size="sm">
-              <ArrowLeft />
+              <ArrowLeft className="rtl:-scale-x-100" />
               {t('screens.game.backMap')}
             </Button>
             <span className="truncate">
@@ -487,7 +487,7 @@ export function ChapterScreen({
       {compact && askOpen && (
         <aside
           aria-label={t('screens.game.askTitle')}
-          className="bg-card absolute top-12 right-0 bottom-7 z-20 w-[420px] max-w-[85%] border-l p-4 shadow-lg"
+          className="bg-card absolute top-12 end-0 bottom-7 z-20 w-[420px] max-w-[85%] border-s p-4 shadow-lg"
         >
           <AskPanelBody target={target} />
         </aside>

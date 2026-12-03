@@ -18,4 +18,32 @@ export default tseslint.config(
       'react-hooks/exhaustive-deps': 'warn',
     },
   },
+  {
+    // Interface text must go through t(). Learning content (IPA, practice sentences, dictionary
+    // entries) and brand names are not UI text: wrap them in an expression ({'ə'}) or use a
+    // per-line `eslint-disable-next-line no-restricted-syntax -- <reason>`.
+    files: ['apps/desktop/src/renderer/src/**/*.tsx'],
+    // The dev galleries show English-only text from packages/i18n/gallery and are not shipped.
+    ignores: [
+      '**/*.test.tsx',
+      'apps/desktop/src/renderer/src/components/screens/**',
+      'apps/desktop/src/renderer/src/routes/screens-*.tsx',
+      'apps/desktop/src/renderer/src/routes/design-system.tsx',
+      'apps/desktop/src/renderer/src/routes/dev-ping.tsx',
+    ],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'JSXText[value=/\\p{L}{2,}/u]',
+          message: 'Hard-coded UI text: use t() so it can be translated.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name=/^(aria-label|aria-description|aria-placeholder|title|placeholder|alt)$/] > Literal[value=/\\p{L}{2,}/u]',
+          message: 'Hard-coded UI text in an attribute: use t() so it can be translated.',
+        },
+      ],
+    },
+  },
 )

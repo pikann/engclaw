@@ -1,20 +1,14 @@
+import { useState } from 'react'
 import { CheckCircle2, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { isLocale, SUPPORTED_LOCALES } from '@engclaw/i18n'
+import { isLocale, localeName, pickerLocales } from '@engclaw/i18n'
 import type { OnboardingStepId } from '@engclaw/ipc-contract'
+import { LanguagesStepView } from '@/components/onboarding/languages-step-view'
 import { OnboardingFrame } from '@/components/onboarding/onboarding-frame'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { formatBytes } from '@/lib/format'
-import { LearningLanguageSelect, useLearningLanguage } from '@/lib/learning-language'
+import { useChangeLearningLanguage, useLearningLanguage } from '@/lib/learning-language'
 import { aggregateProgress } from '@/lib/model-download'
 import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
@@ -48,53 +42,37 @@ function ContinueButton({ onNext }: Pick<StepProps, 'onNext'>) {
   )
 }
 
-/** Interim content with the existing controls; ENGC-202 builds the designed picker. */
+/** The language of the app, which applies at once everywhere, and the language to learn. */
 export function LanguagesStep(props: StepProps) {
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
+  const learning = useLearningLanguage()
+  const { change, saving, error } = useChangeLearningLanguage()
+  const [query, setQuery] = useState('')
   return (
-    <OnboardingFrame
+    <LanguagesStepView
       live
       steps={props.steps}
-      at="languages"
       back={Boolean(props.onBack)}
       onBack={props.onBack}
-      title={t('screens.onboarding.languages.title')}
-      body={t('screens.onboarding.languages.body')}
+      locales={pickerLocales()}
+      // Main persisted the OS preference match on first run, so this is already preselected.
+      appLanguage={i18n.language}
+      learning={learning}
+      query={query}
+      onQuery={setQuery}
+      onAppLanguage={(language) => {
+        if (isLocale(language)) void window.engclaw.settings.setLanguage({ language })
+      }}
+      onLearning={change}
+      saving={saving}
+      error={error}
       actions={
         <>
           <SkipButton {...props} />
           <ContinueButton onNext={props.onNext} />
         </>
       }
-    >
-      <div className="bg-card divide-border divide-y rounded-xl border shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Label htmlFor="onboarding-app-language">{t('screens.onboarding.languages.app')}</Label>
-          <Select
-            value={i18n.resolvedLanguage}
-            onValueChange={(language) => {
-              if (isLocale(language)) void window.engclaw.settings.setLanguage({ language })
-            }}
-          >
-            <SelectTrigger id="onboarding-app-language" data-testid="onboarding-app-language">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SUPPORTED_LOCALES.map((l) => (
-                <SelectItem key={l} value={l}>
-                  {t(`language.${l}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        {/* The shared control, laid out as a row like the one above. */}
-        <div className="[&>div]:justify-between [&_label]:text-foreground px-4 py-3">
-          <LearningLanguageSelect />
-        </div>
-      </div>
-      <p className="text-muted-foreground text-xs">{t('screens.onboarding.languages.follow')}</p>
-    </OnboardingFrame>
+    />
   )
 }
 
@@ -117,7 +95,7 @@ export function DoneScreen({
       : 'skipped'
   const progress = aggregateProgress(queue.queue, queue.progress)
   const rows = [
-    { key: 'app', value: t(`language.${i18n.resolvedLanguage}`), ok: true },
+    { key: 'app', value: localeName(i18n.resolvedLanguage ?? i18n.language), ok: true },
     { key: 'learn', value: t(`learning.${learning}`), ok: true },
     {
       key: 'models',

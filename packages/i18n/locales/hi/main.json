@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "फ़ाइल",
+    "edit": "संपादित करें",
+    "view": "देखें",
+    "window": "विंडो",
+    "help": "सहायता",
+    "language": "भाषा",
+    "about": "{{name}} के बारे में",
+    "quit": "{{name}} से बाहर निकलें",
+    "undo": "पूर्ववत करें",
+    "redo": "फिर से करें",
+    "cut": "काटें",
+    "copy": "कॉपी करें",
+    "paste": "चिपकाएँ",
+    "selectAll": "सब चुनें",
+    "reload": "फिर से लोड करें",
+    "toggleDevTools": "डेवलपर टूल टॉगल करें",
+    "toggleFullScreen": "पूर्ण स्क्रीन टॉगल करें",
+    "minimize": "छोटा करें",
+    "zoom": "ज़ूम",
+    "close": "विंडो बंद करें",
+    "chooseLanguage": "भाषा: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "अपडेट तैयार है",
+    "updateReadyMessage": "संस्करण {{version}} डाउनलोड हो गया है। इंस्टॉल करने के लिए फिर से शुरू करें?",
+    "restart": "फिर से शुरू करें",
+    "later": "बाद में",
+    "chooseModelsDir": "मॉडल फ़ोल्डर चुनें",
+    "exportHistory": "अभ्यास इतिहास निर्यात करें",
+    "importHistory": "अभ्यास इतिहास आयात करें",
+    "exportLearning": "कार्ड और प्रगति निर्यात करें",
+    "exportTranscript": "प्रतिलेख सहेजें",
+    "importLearning": "कार्ड और प्रगति आयात करें"
+  }
+}

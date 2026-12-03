@@ -72,7 +72,7 @@ export function MeetStage({
       label={t('ipaLearning.plan')}
       side={
         <ResultSection title={t('ipaLearning.plan')}>
-          <ol className="list-decimal space-y-2 pl-5 text-sm">
+          <ol className="list-decimal space-y-2 ps-5 text-sm">
             <li>{t('ipaLearning.planListen')}</li>
             <li>
               {t('ipaLearning.planSay')}{' '}

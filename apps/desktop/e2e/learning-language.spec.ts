@@ -6,6 +6,9 @@ import { chooseLearningLanguage, expectLearningLanguage } from './support/learni
 import { callLog, scored, stubSpeech } from './support/speech-stubs'
 import { stubPlayer, VIDEO } from './support/shadowing'
 
+// Real speech synthesis runs in these tests; give it room when the suite runs in parallel.
+const SYNTH_TIMEOUT = 30_000
+
 async function setInterfaceLanguage(page: Page, language: 'en' | 'vi') {
   await page.evaluate(
     (next) =>
@@ -21,7 +24,8 @@ async function setGuideLanguage(page: Page, language: 'English' | 'Tiếng Việ
   await page.getByTestId('nav-settings').click()
   const selector = page.getByTestId('pronunciation-guide-language')
   await selector.click()
-  await page.getByRole('option', { name: language, exact: true }).click()
+  // Options also carry the English name as a subtitle, so pick by test id rather than exact name.
+  await page.getByTestId(language === 'English' ? 'language-en' : 'language-vi').click()
   await expect(selector).toHaveText(language)
 }
 
@@ -142,18 +146,20 @@ test('Mandarin pinyin practice plays samples and scores microphone audio', async
     })
     const sample = guide.getByTestId('hear-reference')
     await sample.click()
-    await expect(sample).toHaveAttribute('data-playback', 'playing')
+    await expect(sample).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
     await expect(sample).toHaveAttribute('data-playback', 'idle')
     await guide.getByRole('button', { name: /0[.,]75×/ }).click()
     await sample.click()
-    await expect(page.locator('body')).toHaveAttribute('data-reference-playback', '0.75:true')
+    await expect(page.locator('body')).toHaveAttribute('data-reference-playback', '0.75:true', {
+      timeout: SYNTH_TIMEOUT,
+    })
     await expect(guide.getByTestId('hear-reference-error')).toHaveCount(0)
     await guide.getByRole('button', { name: 'tiáo' }).click()
     await expect(vietnamesePhrase).toHaveText('“miền” → “thi-ao”')
     await expect(guide).toContainText('Đầu lưỡi chạm lợi trên rồi bật hơi rõ')
     const syllable = guide.getByTestId('hear-reference-alternate')
     await syllable.click()
-    await expect(syllable).toHaveAttribute('data-playback', 'playing')
+    await expect(syllable).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
     await expect(guide.getByTestId('hear-reference-error')).toHaveCount(0)
 
     await page.getByTestId('practice-text').fill('yu3yan1, yong')
@@ -166,7 +172,7 @@ test('Mandarin pinyin practice plays samples and scores microphone audio', async
     await expect(guide.getByTestId('mandarin-reference-text')).toContainText('yǔ yán')
     const separated = guide.getByTestId('hear-reference-segmented')
     await separated.click()
-    await expect(separated).toHaveAttribute('data-playback', 'playing')
+    await expect(separated).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
     await expect(guide.getByTestId('hear-reference-error')).toHaveCount(0)
     await page.getByTestId('practice-text').fill('yi2ding4')
     await expect(vietnamesePhrase).toHaveText('“í” → “tìng”')
@@ -220,7 +226,9 @@ test('Mandarin standalone j animates the tongue and records the example syllable
     await expect(guide.getByTestId('tongue')).toHaveAttribute('data-phone', 'tɕ')
     await expect(guide.getByTestId('articulation-airflow')).toBeVisible()
     await guide.getByTestId('hear-reference').click()
-    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing')
+    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing', {
+      timeout: SYNTH_TIMEOUT,
+    })
 
     const result = scored(100)
     await stubSpeech(app, {
@@ -262,7 +270,7 @@ test('Mandarin standalone iang gives guidance and plays its sample', async () =>
     await expect(guide.getByTestId('articulation-profile')).toBeVisible()
     const hear = guide.getByTestId('hear-reference')
     await hear.click()
-    await expect(hear).toHaveAttribute('data-playback', 'playing')
+    await expect(hear).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
     await expect(guide.getByTestId('hear-reference-error')).toHaveCount(0)
   } finally {
     await app.close()
@@ -289,7 +297,9 @@ test('d3 opens the English sound guide and uses judge for playback and practice'
     await expect(guide).toContainText('có rung giọng')
     await expect(guide.getByTestId('articulation')).toBeVisible()
     await guide.getByTestId('hear-reference').click()
-    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing')
+    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing', {
+      timeout: SYNTH_TIMEOUT,
+    })
     expect((await callLog(app)).tts.at(-1)?.text).toBe('judge')
 
     await page.getByTestId('practice-record').click()
@@ -337,7 +347,9 @@ test('Pronunciation guide language changes independently and survives a relaunch
     await expect(guide).toContainText('Keep your pitch high and level')
     await expect(guide.getByTestId('mandarin-vietnamese-phrase')).toHaveCount(0)
     await guide.getByTestId('hear-reference').click()
-    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing')
+    await expect(guide.getByTestId('hear-reference')).toHaveAttribute('data-playback', 'playing', {
+      timeout: SYNTH_TIMEOUT,
+    })
     await setGuideLanguage(page, 'Tiếng Việt')
     await expectLearningLanguage(page, 'zh')
   } finally {
@@ -384,14 +396,14 @@ test('English phrase playback continues when per-word samples become available',
     const phrase = guide.getByTestId('hear-reference')
     const word = guide.getByTestId('hear-reference-alternate')
     await phrase.click()
-    await expect(phrase).toHaveAttribute('data-playback', 'playing')
+    await expect(phrase).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
     await expect(word).toHaveCount(0)
     await app.evaluate(() => {
       const main = globalThis as typeof globalThis & { releasePronunciation?: () => void }
       main.releasePronunciation?.()
     })
     await expect(word).toBeVisible()
-    await expect(phrase).toHaveAttribute('data-playback', 'playing')
+    await expect(phrase).toHaveAttribute('data-playback', 'playing', { timeout: SYNTH_TIMEOUT })
   } finally {
     await app.close()
   }

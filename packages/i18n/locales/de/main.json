@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Datei",
+    "edit": "Bearbeiten",
+    "view": "Ansicht",
+    "window": "Fenster",
+    "help": "Hilfe",
+    "language": "Sprache",
+    "about": "Über {{name}}",
+    "quit": "{{name}} beenden",
+    "undo": "Widerrufen",
+    "redo": "Wiederholen",
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "paste": "Einfügen",
+    "selectAll": "Alles auswählen",
+    "reload": "Neu laden",
+    "toggleDevTools": "Entwicklerwerkzeuge ein-/ausblenden",
+    "toggleFullScreen": "Vollbild ein-/ausschalten",
+    "minimize": "Minimieren",
+    "zoom": "Zoomen",
+    "close": "Fenster schließen",
+    "chooseLanguage": "Sprache: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Update bereit",
+    "updateReadyMessage": "Version {{version}} wurde heruntergeladen. Zum Installieren neu starten?",
+    "restart": "Neu starten",
+    "later": "Später",
+    "chooseModelsDir": "Modellordner auswählen",
+    "exportHistory": "Übungsverlauf exportieren",
+    "importHistory": "Übungsverlauf importieren",
+    "exportLearning": "Karteikarten und Fortschritt exportieren",
+    "exportTranscript": "Transkript speichern",
+    "importLearning": "Karteikarten und Fortschritt importieren"
+  },
+  "permission": {
+    "microphone": "Engclaw nimmt deine Stimme auf, um deine Aussprache zu prüfen."
+  }
+}

@@ -38,6 +38,7 @@ const api: EngclawApi = {
     getLanguage: () => invoke(IPC.settingsGetLanguage),
     setLanguage: (req) => invoke(IPC.settingsSetLanguage, req),
     onLanguageChanged: (cb) => subscribe(IPC.settingsLanguageChanged, cb),
+    onOpenLanguagePicker: (cb) => subscribe(IPC.settingsOpenLanguagePicker, () => cb()),
   },
   history: {
     save: (req) => invoke(IPC.historySave, req),

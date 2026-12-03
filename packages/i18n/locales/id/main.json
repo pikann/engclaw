@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Berkas",
+    "edit": "Edit",
+    "view": "Tampilan",
+    "window": "Jendela",
+    "help": "Bantuan",
+    "language": "Bahasa",
+    "about": "Tentang {{name}}",
+    "quit": "Keluar dari {{name}}",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "cut": "Potong",
+    "copy": "Salin",
+    "paste": "Tempel",
+    "selectAll": "Pilih semua",
+    "reload": "Muat ulang",
+    "toggleDevTools": "Alihkan alat pengembang",
+    "toggleFullScreen": "Alihkan layar penuh",
+    "minimize": "Minimalkan",
+    "zoom": "Zoom",
+    "close": "Tutup jendela",
+    "chooseLanguage": "Bahasa: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Pembaruan siap",
+    "updateReadyMessage": "Versi {{version}} telah diunduh. Mulai ulang untuk memasangnya?",
+    "restart": "Mulai ulang",
+    "later": "Nanti",
+    "chooseModelsDir": "Pilih folder model",
+    "exportHistory": "Ekspor riwayat latihan",
+    "importHistory": "Impor riwayat latihan",
+    "exportLearning": "Ekspor kartu dan kemajuan",
+    "exportTranscript": "Simpan transkrip",
+    "importLearning": "Impor kartu dan kemajuan"
+  },
+  "permission": {
+    "microphone": "Engclaw merekam suara Anda untuk memeriksa pelafalan."
+  }
+}

@@ -103,17 +103,51 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await run.app.close()
 })
 
-test('the languages chosen in setup apply at once', async () => {
+const menuLabels = (run: Awaited<ReturnType<typeof launch>>) =>
+  run.app.evaluate(({ Menu }) => Menu.getApplicationMenu()!.items.map((i) => i.label))
+
+test('the languages chosen in setup apply at once and drive the models step', async () => {
   const run = await launch(profile())
   const { page } = run
-  await page.getByTestId('onboarding-app-language').click()
-  await page.getByRole('option', { name: /Tiếng Việt|Vietnamese/ }).click()
+  await expect(heading(page)).toHaveText('Choose your languages')
+  // Preselected: whatever the app matched from the system's preferred languages.
+  const preselected = await page.evaluate(() =>
+    (window as unknown as { engclaw: EngclawApi }).engclaw.settings.getLanguage(),
+  )
+  await expect(page.getByTestId(`onboarding-language-${preselected}`)).toHaveAttribute(
+    'data-state',
+    'on',
+  )
+  await expect(page.getByTestId(`onboarding-language-${preselected}`)).toBeInViewport()
+  await expect(page.getByTestId('onboarding-learn-zh')).toContainText('English only')
+  expect(await serious(page)).toEqual([])
+
+  await page.getByTestId('onboarding-search').fill('vietnam')
+  await page.getByTestId('onboarding-language-vi').click()
   await expect(heading(page)).toHaveText('Chọn ngôn ngữ')
-  await page.getByTestId('learning-language').click()
-  await page.getByRole('option', { name: 'Tiếng Trung (Trung Quốc)' }).click()
+  await expect.poll(() => menuLabels(run)).toContain('Tệp')
+
+  await page.getByTestId('onboarding-learn-zh').click()
+  await expect(page.getByTestId('onboarding-learn-zh')).toHaveAttribute('data-state', 'on')
   await page.getByTestId('onboarding-continue').click()
+  // Mandarin has its own recognition model and needs neither English transcription nor Kokoro.
+  await expect(page.getByTestId('onboarding-model-asr-zh')).toBeVisible()
+  await expect(page.getByTestId('onboarding-model-stt-en')).toHaveCount(0)
   await page.getByTestId('onboarding-skip').click()
   await expect(page.getByTestId('onboarding-summary-learn')).toContainText('Tiếng Trung')
+  await run.app.close()
+})
+
+test('the pronunciation guide and translations follow the app language chosen in setup', async () => {
+  const run = await launch(profile())
+  const { page } = run
+  await page.getByTestId('onboarding-language-vi').click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
+  const settings = await page.evaluate(() =>
+    (window as unknown as { engclaw: EngclawApi }).engclaw.app.getSettings(),
+  )
+  // Neither has a value of its own until the user picks one: both read the app language.
+  expect(settings.pronunciationGuideLanguage).toBe('auto')
   await run.app.close()
 })
 

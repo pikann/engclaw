@@ -98,12 +98,27 @@ Two small models ship in the installer. `bun run vad` downloads the pinned Siler
 
 Users cannot choose models; a model change is an app release that pins a new revision in `apps/desktop/resources/models.json`. The full procedure (ONNX export, verification, publishing, checksums) is in the [model export guide](docs/model-export.md).
 
+## Translate
+
+Most translators do not need Git: translate on Hosted Weblate once the project is open (setup and rules in [docs/translating.md](docs/translating.md)). Weblate sends your work as a pull request, and its commits must carry the DCO sign-off described below. If you prefer a pull request, follow [Add a locale](#add-a-locale) and run `bun scripts/i18n-report.ts` to see your language's completeness. Pronunciation guidance is its own file, `guide.json`, so a phonetics reviewer can check it separately. Product and phonetics terms are in `packages/i18n/glossary.csv`.
+
 ## Add a locale
 
-1. Copy `packages/i18n/locales/en` to `packages/i18n/locales/<code>` (for example `fr`) and translate every value in `common.json` and `main.json`. Keep the keys and `{{placeholders}}` unchanged; plural keys (`_one`, `_other`) follow the target language's plural forms.
-2. Register it in `packages/i18n/src/index.ts`: import the two JSON files and add `<code>: { common, main }` to `resources`.
-3. Add the new language's name under the `language` key (`"<code>": "Name"`) in every locale's `common.json`; the language switcher lists locales from `SUPPORTED_LOCALES` and reads these names.
-4. Run `bun run test`. `tests/i18n-parity.test.ts` fails if any key is missing or empty.
+1. Copy `packages/i18n/locales/en` to `packages/i18n/locales/<tag>` (a BCP 47 tag such as `fr`, `pt-BR` or `zh-Hant`) and translate every value in `common.json`, `guide.json` and `main.json` (a language may leave strings untranslated; they show English). Keep the keys and `{{placeholders}}` unchanged; plural keys (`_one`, `_other`) follow the target language's plural forms.
+2. Add one entry to `packages/i18n/locales/meta.json`: `"<tag>": { "name": "<the language's own name>", "dir": "ltr" }` (`"rtl"` for right-to-left scripts). That is the only registration: the folder is discovered automatically in the app, the main process and the tests, and the language pickers read the name from this table. Do not add `language.<code>` keys.
+3. The OS language is matched against the preferred-language list with script and region (`zh-TW` and `zh-HK` pick Traditional Chinese, `zh-CN` and `zh-SG` Simplified, `pt-PT` any Portuguese locale). A language the user saved always wins.
+4. Run `bun run test`. `tests/i18n-parity.test.ts` fails on unknown keys, empty values, changed `{{placeholders}}` and wrong plural forms. Plural keys must carry exactly the categories `Intl.PluralRules` reports for the language (`_one`/`_other` for English, `_one`/`_few`/`_many`/`_other` for Russian, only `_other` for Vietnamese). Missing keys are allowed and fall back to English; `bun scripts/i18n-report.ts` prints each locale's completeness (`--min 90` applies the release bar).
+
+### Check the layout in a language
+
+A development-only pseudo-locale, `en-XA`, is generated from English (accented letters, about 40% longer, text in `[brackets]`). It is in the language picker of dev builds and of builds made with `VITE_DESIGN_SYSTEM=1`, never in releases. To check that main screens do not clip or overflow at the minimum window size (960x600), and to capture a screenshot of each:
+
+```bash
+VITE_DESIGN_SYSTEM=1 bun run --cwd apps/desktop build
+E2E_LOCALE=en-XA bun run --cwd apps/desktop test:e2e e2e/i18n-layout.spec.ts
+```
+
+Use `E2E_LOCALE=<tag>` to run the same check on a real locale. The spec also checks that Chinese, Japanese and Korean text wraps inside a narrow column.
 
 ## Commits and pull requests
 

@@ -114,3 +114,13 @@ Some Chinese videos have subtitles drawn into the image, with no downloadable Yo
 YouTube can refuse audio downloads (HTTP 403) even when the video plays in its embedded player. In that case generation stops, displays the download error, and does not save an incomplete transcript. Retry later or use another video.
 
 Mandarin comparison normalizes simplified and traditional characters to simplified orthography before calculating character accuracy. Original caption text is preserved for display. Traditional dictionary clicks resolve through the exact traditional aliases in CC-CEDICT, and pinyin is displayed without IPA slash delimiters.
+
+## Interface languages
+
+Choose the language of menus, buttons and messages in **Settings → General → Language**, or with the **Language** button in the header (type to search by name). On first launch Engclaw follows your system language when it has a matching translation. The first setup step shows that choice with a searchable list, next to the language you want to learn (English or Mandarin; the game and IPA learning are English only for now).
+
+Available languages: English, Tiếng Việt, Español, Português (Brasil), Français, Deutsch, Italiano, Polski, Русский, Українська, Türkçe, Bahasa Indonesia, 简体中文, 繁體中文, 日本語, 한국어, Nederlands, Svenska, Norsk bokmål, Dansk, Suomi, Čeština, Slovenčina, Magyar, Română, Български, Ελληνικά, Hrvatski, Српски, Slovenščina, Lietuvių, Latviešu, Eesti, Català, Português (Portugal), Bahasa Melayu, Filipino, ไทย, हिन्दी, বাংলা, मराठी, தமிழ், తెలుగు, Kiswahili, العربية, فارسی, עברית, اردو.
+
+Arabic, Persian, Hebrew and Urdu mirror the interface to read right to left; learning text, charts and IPA stay left to right. The Windows installer and the macOS microphone prompt follow your system language for English, Vietnamese, Spanish, Portuguese (Brazil), French, German, Italian, Polish, Russian, Ukrainian, Turkish, Indonesian, Chinese, Japanese and Korean.
+
+Pronunciation tips for specific mouth and tongue movements stay in English until a person who knows phonetics has reviewed a translation. Want to help translate or review a language? See [Translating Engclaw](translating.md).

@@ -84,7 +84,7 @@ export function SearchPane({
       <div className="relative">
         <Search
           aria-hidden="true"
-          className="text-muted-foreground pointer-events-none absolute top-2.5 left-2.5 size-4"
+          className="text-muted-foreground pointer-events-none absolute top-2.5 start-2.5 size-4"
         />
         <Input
           role="combobox"
@@ -98,7 +98,7 @@ export function SearchPane({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
-          className="pl-8"
+          className="ps-8"
           autoComplete="off"
           spellCheck={false}
         />

@@ -275,7 +275,7 @@ export function ShadowingSession({
       )}
       <div className="flex shrink-0 items-center gap-2 border-b px-4 py-2">
         <Button variant="ghost" size="sm" onClick={onBack}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t('screens.shadowing.another')}
         </Button>
         <h2 className="min-w-0 flex-1 truncate font-medium" data-testid="shadowing-title">
@@ -604,7 +604,7 @@ export function ShadowingSession({
                   {showIpa && ipa.status === 'loading' && (
                     <span
                       role="status"
-                      className="text-muted-foreground absolute top-full left-0 mt-1 whitespace-nowrap"
+                      className="text-muted-foreground absolute top-full start-0 mt-1 whitespace-nowrap"
                     >
                       {t(
                         language === 'zh'
@@ -616,7 +616,7 @@ export function ShadowingSession({
                   {showIpa && ipa.status === 'error' && (
                     <span
                       role="alert"
-                      className="absolute top-full left-0 mt-1 flex items-center gap-1 whitespace-nowrap"
+                      className="absolute top-full start-0 mt-1 flex items-center gap-1 whitespace-nowrap"
                     >
                       {t(language === 'zh' ? 'learning.pinyinError' : 'screens.shadowing.ipaError')}
                       <Button size="sm" variant="outline" onClick={retryIpa}>
@@ -660,7 +660,7 @@ export function ShadowingSession({
                     <span
                       role="status"
                       data-testid="shadowing-prosody-loading"
-                      className="text-muted-foreground absolute top-full left-0 mt-1 whitespace-nowrap"
+                      className="text-muted-foreground absolute top-full start-0 mt-1 whitespace-nowrap"
                     >
                       {t('screens.shadowing.prosody.loading')}
                     </span>
@@ -669,7 +669,7 @@ export function ShadowingSession({
                     <span
                       role="alert"
                       data-testid="shadowing-prosody-error"
-                      className="absolute top-full left-0 mt-1 flex items-center gap-1 whitespace-nowrap"
+                      className="absolute top-full start-0 mt-1 flex items-center gap-1 whitespace-nowrap"
                     >
                       {t('screens.shadowing.prosody.error')}
                       <Button size="sm" variant="outline" onClick={retryProsody}>
@@ -740,7 +740,7 @@ export function ShadowingSession({
                           lookup?.(word.dataset['word']!, s.text)
                       }}
                       className={cn(
-                        'hover:bg-muted flex w-full cursor-pointer gap-2 rounded-md px-2 py-1.5 text-left',
+                        'hover:bg-muted flex w-full cursor-pointer gap-2 rounded-md px-2 py-1.5 text-start',
                         i === index && 'bg-primary-soft font-medium',
                       )}
                     >
@@ -753,7 +753,7 @@ export function ShadowingSession({
                           n: i + 1,
                           total: segments.length,
                         })}
-                        className="focus-visible:ring-ring/50 text-muted-foreground w-10 shrink-0 rounded text-left tabular-nums outline-none focus-visible:ring-[3px]"
+                        className="focus-visible:ring-ring/50 text-muted-foreground w-10 shrink-0 rounded text-start tabular-nums outline-none focus-visible:ring-[3px]"
                       >
                         {formatClock(s.start)}
                       </button>

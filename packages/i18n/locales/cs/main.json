@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Soubor",
+    "edit": "Úpravy",
+    "view": "Zobrazení",
+    "window": "Okno",
+    "help": "Nápověda",
+    "language": "Jazyk",
+    "about": "O aplikaci {{name}}",
+    "quit": "Ukončit {{name}}",
+    "undo": "Zpět",
+    "redo": "Znovu",
+    "cut": "Vyjmout",
+    "copy": "Kopírovat",
+    "paste": "Vložit",
+    "selectAll": "Vybrat vše",
+    "reload": "Znovu načíst",
+    "toggleDevTools": "Přepnout nástroje pro vývojáře",
+    "toggleFullScreen": "Přepnout celou obrazovku",
+    "minimize": "Minimalizovat",
+    "zoom": "Lupa",
+    "close": "Zavřít okno",
+    "chooseLanguage": "Jazyk: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Aktualizace je připravena",
+    "updateReadyMessage": "Verze {{version}} byla stažena. Restartovat a nainstalovat ji?",
+    "restart": "Restartovat",
+    "later": "Později",
+    "chooseModelsDir": "Vyberte složku modelů",
+    "exportHistory": "Exportovat historii cvičení",
+    "importHistory": "Importovat historii cvičení",
+    "exportLearning": "Exportovat karty a postup",
+    "exportTranscript": "Uložit přepis",
+    "importLearning": "Importovat karty a postup"
+  }
+}

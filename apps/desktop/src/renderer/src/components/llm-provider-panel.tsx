@@ -181,6 +181,7 @@ export function LlmProviderPanel() {
               {...props}
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
+              // eslint-disable-next-line no-restricted-syntax -- example URL
               placeholder="https://api.openai.com/v1"
               spellCheck={false}
               autoComplete="off"
@@ -254,6 +255,7 @@ export function LlmProviderPanel() {
                 }}
                 rows={3}
                 spellCheck={false}
+                // eslint-disable-next-line no-restricted-syntax -- example header
                 placeholder="HTTP-Referer: https://example.com"
               />
             )}

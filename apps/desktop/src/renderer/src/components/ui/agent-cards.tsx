@@ -195,7 +195,7 @@ export function CorrectionCard({
   const { t } = useTranslation()
   return (
     <AgentCard
-      icon={<ArrowRight className="size-4" />}
+      icon={<ArrowRight className="size-4 rtl:-scale-x-100" />}
       title={t('ds.card.correction')}
       tone="destructive"
       className={className}

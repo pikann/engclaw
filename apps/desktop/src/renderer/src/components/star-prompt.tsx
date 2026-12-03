@@ -62,7 +62,7 @@ export function StarPrompt() {
       role="dialog"
       aria-labelledby="star-prompt-title"
       data-testid="star-prompt"
-      className="bg-card fixed right-4 bottom-10 z-[100] max-w-sm space-y-3 rounded-lg border p-4 text-sm shadow-lg"
+      className="bg-card fixed end-4 bottom-10 z-[100] max-w-sm space-y-3 rounded-lg border p-4 text-sm shadow-lg"
     >
       <div className="flex items-start gap-3">
         <Star aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-amber-500" />

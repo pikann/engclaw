@@ -78,7 +78,7 @@ function ConversationList({
             aria-current={c.id === activeId ? 'true' : undefined}
             onClick={() => onOpen(c.id)}
             className={cn(
-              'h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 w-full truncate rounded-md px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-[3px]',
+              'h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 w-full truncate rounded-md px-2 py-1.5 text-start text-sm outline-none focus-visible:ring-[3px]',
               c.id === activeId && 'bg-primary-soft font-medium',
             )}
           >
@@ -142,7 +142,7 @@ export function ConverseScreen() {
 
   return (
     <div className="grid h-full grid-cols-[minmax(0,14rem)_minmax(0,1fr)]" data-testid="converse">
-      <aside aria-label={t('converse.conversations')} className="flex min-h-0 flex-col border-r">
+      <aside aria-label={t('converse.conversations')} className="flex min-h-0 flex-col border-e">
         <div className="flex items-center justify-between gap-2 border-b p-3">
           <h2 className="text-sm font-semibold">{t('converse.conversations')}</h2>
           <Button

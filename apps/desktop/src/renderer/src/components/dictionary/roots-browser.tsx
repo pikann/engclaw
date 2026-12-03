@@ -60,7 +60,7 @@ export function RootsBrowser({
           <div className="relative">
             <Search
               aria-hidden="true"
-              className="text-muted-foreground pointer-events-none absolute top-2.5 left-2.5 size-4"
+              className="text-muted-foreground pointer-events-none absolute top-2.5 start-2.5 size-4"
             />
             <Input
               aria-label={t('dict.rootsSearch')}
@@ -68,7 +68,7 @@ export function RootsBrowser({
               data-testid="roots-filter"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="pl-8"
+              className="ps-8"
               autoComplete="off"
               spellCheck={false}
             />
@@ -106,7 +106,7 @@ export function RootsBrowser({
                     type="button"
                     aria-current={r.id === selectedId ? 'true' : undefined}
                     onClick={() => onSelect(r.id)}
-                    className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 aria-[current=true]:bg-primary-soft flex w-full flex-col rounded-md px-2 py-1.5 text-left text-sm focus-visible:ring-[3px] focus-visible:outline-none aria-[current=true]:font-medium"
+                    className="h-auto justify-start whitespace-normal font-normal hover:bg-primary-soft focus-visible:ring-ring/50 aria-[current=true]:bg-primary-soft flex w-full flex-col rounded-md px-2 py-1.5 text-start text-sm focus-visible:ring-[3px] focus-visible:outline-none aria-[current=true]:font-medium"
                   >
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="break-words">{r.root}</span>

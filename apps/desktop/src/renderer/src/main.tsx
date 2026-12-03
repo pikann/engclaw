@@ -1,6 +1,9 @@
 import { EnglishContentOnly } from '@/components/english-content-only'
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { useTranslation } from 'react-i18next'
+import { Direction } from 'radix-ui'
+import { isLocale, localeDir } from '@engclaw/i18n'
 import { createHashRouter, RouterProvider } from 'react-router'
 import { AppLayout } from '@/components/app-shell'
 import { OnboardingGate } from '@/components/onboarding/onboarding-gate'
@@ -114,6 +117,13 @@ const router = createHashRouter([
     : []),
 ])
 
+/** Gives Radix components (menus, selects, tooltips, tabs) the direction of the UI language. */
+function DirectionRoot({ children }: { children: React.ReactNode }) {
+  const { i18n } = useTranslation()
+  const dir = isLocale(i18n.language) ? localeDir(i18n.language) : 'ltr'
+  return <Direction.Provider dir={dir}>{children}</Direction.Provider>
+}
+
 /** Applies the persisted theme preference (system / light / dark) to <html>. */
 function ThemeRoot({ children }: { children: React.ReactNode }) {
   const pref = useThemePreference()
@@ -127,13 +137,15 @@ function ThemeRoot({ children }: { children: React.ReactNode }) {
 void initI18n().then(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <ThemeRoot>
-        <ErrorBoundary>
-          <RouterProvider router={router} />
-        </ErrorBoundary>
-        <Toaster />
-        <StarPrompt />
-      </ThemeRoot>
+      <DirectionRoot>
+        <ThemeRoot>
+          <ErrorBoundary>
+            <RouterProvider router={router} />
+          </ErrorBoundary>
+          <Toaster />
+          <StarPrompt />
+        </ThemeRoot>
+      </DirectionRoot>
     </StrictMode>,
   ),
 )

@@ -15,7 +15,7 @@ export function Chart({
   const domain = domainOf(...lines.map((l) => l.values))
   const empty = lines.every((l) => !l.values.length)
   return (
-    <figure className="space-y-1" data-testid={testId}>
+    <figure dir="ltr" className="space-y-1" data-testid={testId}>
       <figcaption className="text-muted-foreground text-xs font-medium">{title}</figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}

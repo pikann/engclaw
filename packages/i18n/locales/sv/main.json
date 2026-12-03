@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Arkiv",
+    "edit": "Redigera",
+    "view": "Visa",
+    "window": "Fönster",
+    "help": "Hjälp",
+    "language": "Språk",
+    "about": "Om {{name}}",
+    "quit": "Avsluta {{name}}",
+    "undo": "Ångra",
+    "redo": "Gör om",
+    "cut": "Klipp ut",
+    "copy": "Kopiera",
+    "paste": "Klistra in",
+    "selectAll": "Markera allt",
+    "reload": "Ladda om",
+    "toggleDevTools": "Växla utvecklarverktyg",
+    "toggleFullScreen": "Växla helskärm",
+    "minimize": "Minimera",
+    "zoom": "Zooma",
+    "close": "Stäng fönstret",
+    "chooseLanguage": "Språk: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Uppdateringen är klar",
+    "updateReadyMessage": "Version {{version}} har laddats ned. Starta om för att installera?",
+    "restart": "Starta om",
+    "later": "Senare",
+    "chooseModelsDir": "Välj modellmapp",
+    "exportHistory": "Exportera övningshistorik",
+    "importHistory": "Importera övningshistorik",
+    "exportLearning": "Exportera kort och framsteg",
+    "exportTranscript": "Spara utskrift",
+    "importLearning": "Importera kort och framsteg"
+  }
+}

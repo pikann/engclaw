@@ -2,6 +2,15 @@
 @import 'tw-animate-css';
 /* Includes the latin, latin-ext and vietnamese subsets (bundled, works offline). */
 @import '@fontsource-variable/inter/wght.css';
+/* Scripts Inter lacks and that no system font can be relied on for (Noto Sans, OFL-1.1). Each file
+   is split by unicode-range, so only the subsets a language actually uses are loaded. */
+@import '@fontsource-variable/noto-sans-thai/wght.css';
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+@import '@fontsource-variable/noto-sans-bengali/wght.css';
+@import '@fontsource-variable/noto-sans-tamil/wght.css';
+@import '@fontsource-variable/noto-sans-telugu/wght.css';
+@import '@fontsource-variable/noto-sans-arabic/wght.css';
+@import '@fontsource-variable/noto-sans-hebrew/wght.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -251,6 +260,91 @@
   ::after {
     border-color: var(--border);
   }
+}
+
+/* Chinese, Japanese and Korean: system CJK fonts, and line breaks that never overflow a column.
+   Chinese and Japanese break between characters but keep punctuation off the start of a line;
+   Korean breaks between words. `overflow-wrap: anywhere` is the safety net for long unbroken runs. */
+:lang(zh),
+:lang(ja),
+:lang(ko) {
+  overflow-wrap: anywhere;
+}
+:lang(zh),
+:lang(ja) {
+  line-break: strict;
+  word-break: normal;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(zh) {
+  font-family:
+    'Inter Variable', system-ui, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif;
+}
+:lang(zh-Hant),
+:lang(zh-TW),
+:lang(zh-HK) {
+  font-family:
+    'Inter Variable', system-ui, 'PingFang TC', 'Microsoft JhengHei UI', 'Noto Sans CJK TC',
+    sans-serif;
+}
+:lang(ja) {
+  font-family:
+    'Inter Variable', system-ui, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif;
+}
+:lang(ko) {
+  font-family:
+    'Inter Variable', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR',
+    sans-serif;
+}
+
+/* Indic scripts and Thai: the script font follows Inter, so Latin text (product names, IPA) keeps
+   the app face. Taller stacked glyphs need more line height than Latin. Thai has no spaces between
+   words, so let the browser break at word boundaries. */
+:lang(th),
+:lang(hi),
+:lang(mr),
+:lang(bn),
+:lang(ta),
+:lang(te) {
+  line-height: 1.6;
+}
+:lang(th) {
+  font-family: 'Inter Variable', 'Noto Sans Thai Variable', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+:lang(hi),
+:lang(mr) {
+  font-family: 'Inter Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+}
+:lang(bn) {
+  font-family: 'Inter Variable', 'Noto Sans Bengali Variable', system-ui, sans-serif;
+}
+:lang(ta) {
+  font-family: 'Inter Variable', 'Noto Sans Tamil Variable', system-ui, sans-serif;
+}
+:lang(te) {
+  font-family: 'Inter Variable', 'Noto Sans Telugu Variable', system-ui, sans-serif;
+}
+/* Right-to-left scripts. Noto Sans Arabic also covers the Persian and Urdu letters. */
+:lang(ar),
+:lang(fa),
+:lang(ur) {
+  font-family: 'Inter Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  line-height: 1.6;
+}
+:lang(he) {
+  font-family: 'Inter Variable', 'Noto Sans Hebrew Variable', system-ui, sans-serif;
+}
+
+/* Learning content (English, Chinese) reads left to right even inside a right-to-left screen.
+   Markup that carries lang="en" or lang="zh*" is isolated so its punctuation and word order
+   cannot be rearranged by the surrounding Arabic, Persian, Hebrew or Urdu text. */
+[lang|='en'],
+[lang|='zh'] {
+  unicode-bidi: isolate;
+  direction: ltr;
 }
 
 body {

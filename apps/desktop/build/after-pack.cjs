@@ -1,8 +1,9 @@
-// electron-builder afterPack hook: checks that the bundled models were packaged, then flips Electron
-// fuses on the packaged binary (Architecture §6).
+// electron-builder afterPack hook: checks that the bundled models were packaged, localises the macOS
+// permission prompt, then flips Electron fuses on the packaged binary (Architecture §6).
 const { existsSync } = require('node:fs')
 const path = require('node:path')
 const { flipFuses, FuseVersion, FuseV1Options } = require('@electron/fuses')
+const { writeMicrophoneStrings } = require('./mac-localizations.cjs')
 
 /** Keep in sync with tests/security.test.ts, which asserts these values. */
 exports.fuses = {
@@ -38,6 +39,8 @@ exports.assertBundledModels = assertBundledModels
 exports.default = async function afterPack(context) {
   const { appOutDir, packager, electronPlatformName } = context
   assertBundledModels(packager.getResourcesDir(appOutDir))
+  // Before signing, which seals the bundle's resources.
+  if (electronPlatformName === 'darwin') writeMicrophoneStrings(packager.getResourcesDir(appOutDir))
   const name = packager.appInfo.productFilename
   const binary =
     electronPlatformName === 'darwin'

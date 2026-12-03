@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Faili",
+    "edit": "Hariri",
+    "view": "Mwonekano",
+    "window": "Dirisha",
+    "help": "Msaada",
+    "language": "Lugha",
+    "about": "Kuhusu {{name}}",
+    "quit": "Toka {{name}}",
+    "undo": "Tendua",
+    "redo": "Fanya tena",
+    "cut": "Kata",
+    "copy": "Nakili",
+    "paste": "Bandika",
+    "selectAll": "Chagua yote",
+    "reload": "Pakia upya",
+    "toggleDevTools": "Washa/zima zana za msanidi",
+    "toggleFullScreen": "Washa/zima skrini nzima",
+    "minimize": "Punguza",
+    "zoom": "Kuza",
+    "close": "Funga dirisha",
+    "chooseLanguage": "Lugha: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Sasisho liko tayari",
+    "updateReadyMessage": "Toleo {{version}} limepakuliwa. Anzisha upya ili kusakinisha?",
+    "restart": "Anzisha upya",
+    "later": "Baadaye",
+    "chooseModelsDir": "Chagua folda ya miundo",
+    "exportHistory": "Hamisha historia ya mazoezi nje",
+    "importHistory": "Ingiza historia ya mazoezi",
+    "exportLearning": "Hamisha kadi na maendeleo nje",
+    "exportTranscript": "Hifadhi nakala",
+    "importLearning": "Ingiza kadi na maendeleo"
+  }
+}

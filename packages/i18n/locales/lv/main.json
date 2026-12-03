@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fails",
+    "edit": "Rediģēt",
+    "view": "Skats",
+    "window": "Logs",
+    "help": "Palīdzība",
+    "language": "Valoda",
+    "about": "Par {{name}}",
+    "quit": "Iziet no {{name}}",
+    "undo": "Atsaukt",
+    "redo": "Atcelt atsaukšanu",
+    "cut": "Izgriezt",
+    "copy": "Kopēt",
+    "paste": "Ielīmēt",
+    "selectAll": "Atlasīt visu",
+    "reload": "Pārlādēt",
+    "toggleDevTools": "Pārslēgt izstrādātāju rīkus",
+    "toggleFullScreen": "Pārslēgt pilnekrāna režīmu",
+    "minimize": "Minimizēt",
+    "zoom": "Tālummaiņa",
+    "close": "Aizvērt logu",
+    "chooseLanguage": "Valoda: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Atjauninājums ir gatavs",
+    "updateReadyMessage": "Versija {{version}} ir lejupielādēta. Restartēt, lai to instalētu?",
+    "restart": "Restartēt",
+    "later": "Vēlāk",
+    "chooseModelsDir": "Izvēlieties modeļu mapi",
+    "exportHistory": "Eksportēt vingrināšanās vēsturi",
+    "importHistory": "Importēt vingrināšanās vēsturi",
+    "exportLearning": "Eksportēt kartītes un progresu",
+    "exportTranscript": "Saglabāt atšifrējumu",
+    "importLearning": "Importēt kartītes un progresu"
+  }
+}

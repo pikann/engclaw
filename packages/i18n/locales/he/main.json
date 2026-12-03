@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "קובץ",
+    "edit": "עריכה",
+    "view": "תצוגה",
+    "window": "חלון",
+    "help": "עזרה",
+    "language": "שפה",
+    "about": "אודות {{name}}",
+    "quit": "יציאה מ-{{name}}",
+    "undo": "ביטול",
+    "redo": "ביצוע חוזר",
+    "cut": "גזירה",
+    "copy": "העתקה",
+    "paste": "הדבקה",
+    "selectAll": "בחירת הכול",
+    "reload": "טעינה מחדש",
+    "toggleDevTools": "החלפת כלי מפתחים",
+    "toggleFullScreen": "החלפת מסך מלא",
+    "minimize": "מזעור",
+    "zoom": "הגדלה",
+    "close": "סגירת החלון",
+    "chooseLanguage": "שפה: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "העדכון מוכן",
+    "updateReadyMessage": "גרסה {{version}} הורדה. להפעיל מחדש כדי להתקין?",
+    "restart": "הפעלה מחדש",
+    "later": "מאוחר יותר",
+    "chooseModelsDir": "בחירת תיקיית מודלים",
+    "exportHistory": "ייצוא היסטוריית תרגול",
+    "importHistory": "ייבוא היסטוריית תרגול",
+    "exportLearning": "ייצוא כרטיסים והתקדמות",
+    "exportTranscript": "שמירת התמליל",
+    "importLearning": "ייבוא כרטיסים והתקדמות"
+  }
+}

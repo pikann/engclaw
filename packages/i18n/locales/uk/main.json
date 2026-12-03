@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Файл",
+    "edit": "Редагування",
+    "view": "Вигляд",
+    "window": "Вікно",
+    "help": "Довідка",
+    "language": "Мова",
+    "about": "Про програму {{name}}",
+    "quit": "Вийти з {{name}}",
+    "undo": "Скасувати",
+    "redo": "Повторити",
+    "cut": "Вирізати",
+    "copy": "Копіювати",
+    "paste": "Вставити",
+    "selectAll": "Вибрати все",
+    "reload": "Перезавантажити",
+    "toggleDevTools": "Інструменти розробника",
+    "toggleFullScreen": "Повноекранний режим",
+    "minimize": "Згорнути",
+    "zoom": "Масштаб",
+    "close": "Закрити вікно",
+    "chooseLanguage": "Мова: {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Оновлення готове",
+    "updateReadyMessage": "Версію {{version}} завантажено. Перезапустити для встановлення?",
+    "restart": "Перезапустити",
+    "later": "Пізніше",
+    "chooseModelsDir": "Виберіть теку моделей",
+    "exportHistory": "Експорт історії тренувань",
+    "importHistory": "Імпорт історії тренувань",
+    "exportLearning": "Експорт карток і прогресу",
+    "exportTranscript": "Зберегти транскрипцію",
+    "importLearning": "Імпорт карток і прогресу"
+  },
+  "permission": {
+    "microphone": "Engclaw записує ваш голос, щоб перевірити вимову."
+  }
+}

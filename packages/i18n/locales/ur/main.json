@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "فائل",
+    "edit": "ترمیم",
+    "view": "منظر",
+    "window": "ونڈو",
+    "help": "مدد",
+    "language": "زبان",
+    "about": "{{name}} کے بارے میں",
+    "quit": "{{name}} سے باہر نکلیں",
+    "undo": "کالعدم کریں",
+    "redo": "دوبارہ کریں",
+    "cut": "کاٹیں",
+    "copy": "کاپی کریں",
+    "paste": "چسپاں کریں",
+    "selectAll": "سب منتخب کریں",
+    "reload": "دوبارہ لوڈ کریں",
+    "toggleDevTools": "ڈویلپر ٹولز تبدیل کریں",
+    "toggleFullScreen": "فل اسکرین تبدیل کریں",
+    "minimize": "چھوٹا کریں",
+    "zoom": "زوم",
+    "close": "ونڈو بند کریں",
+    "chooseLanguage": "زبان: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "اپ ڈیٹ تیار ہے",
+    "updateReadyMessage": "ورژن {{version}} ڈاؤن لوڈ ہو گیا۔ انسٹال کرنے کے لیے دوبارہ شروع کریں؟",
+    "restart": "دوبارہ شروع کریں",
+    "later": "بعد میں",
+    "chooseModelsDir": "ماڈلز کا فولڈر چنیں",
+    "exportHistory": "مشق کی تاریخ برآمد کریں",
+    "importHistory": "مشق کی تاریخ درآمد کریں",
+    "exportLearning": "کارڈز اور پیش رفت برآمد کریں",
+    "exportTranscript": "نقل محفوظ کریں",
+    "importLearning": "کارڈز اور پیش رفت درآمد کریں"
+  }
+}

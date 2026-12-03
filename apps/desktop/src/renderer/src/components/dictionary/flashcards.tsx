@@ -34,13 +34,13 @@ type Load<T> = { status: 'loading' } | { status: 'ready'; value: T } | { status:
 function CardBack({ entry }: { entry: DictionaryWord }) {
   const { t } = useTranslation()
   return (
-    <div className="space-y-3 text-left" data-testid="flashcard-back">
+    <div className="space-y-3 text-start" data-testid="flashcard-back">
       {groupSenses(entry.senses).map((g) => (
         <div key={g.pos} className="space-y-1">
           <p className="text-muted-foreground text-xs font-medium">
             {t(`dict.pos.${g.pos}`, { defaultValue: g.pos })}
           </p>
-          <ol className="list-decimal space-y-1 pl-5 text-sm">
+          <ol className="list-decimal space-y-1 ps-5 text-sm">
             {g.senses.slice(0, 3).map((s, i) => (
               <li key={i}>
                 {s.definition}
@@ -204,7 +204,7 @@ function ReviewPane({
                     onClick={() => void grade(g)}
                   >
                     {t(`dict.deck.grade.${g}`)}
-                    <kbd className="text-muted-foreground ml-1 text-xs">{i + 1}</kbd>
+                    <kbd className="text-muted-foreground ms-1 text-xs">{i + 1}</kbd>
                   </Button>
                 ))}
               </div>
@@ -286,7 +286,7 @@ function QuizPane({ onAnswered }: { onAnswered: () => void }) {
       <h2 className="text-xl font-semibold" lang="en">
         {t('dict.deck.quizUi.prompt', { word: q.word })}
         {q.ipa && (
-          <span lang="en-fonipa" className="text-muted-foreground ml-2 text-base font-normal">
+          <span lang="en-fonipa" className="text-muted-foreground ms-2 text-base font-normal">
             {formatIpa(q.ipa)}
           </span>
         )}
@@ -302,7 +302,7 @@ function QuizPane({ onAnswered }: { onAnswered: () => void }) {
               data-correct={answered ? String(i === q.answer) : undefined}
               onClick={() => choose(i)}
               className={cn(
-                'focus-visible:ring-ring/50 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:ring-[3px] focus-visible:outline-none',
+                'focus-visible:ring-ring/50 w-full rounded-lg border px-3 py-2 text-start text-sm focus-visible:ring-[3px] focus-visible:outline-none',
                 !answered && 'hover:bg-primary-soft',
                 answered && i === q.answer && 'border-success bg-success-soft',
                 answered && quiz.picked === i && i !== q.answer && 'border-destructive',

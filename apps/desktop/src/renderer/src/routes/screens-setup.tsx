@@ -17,6 +17,9 @@ import {
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { setThemePreference, useThemePreference } from '@/lib/theme'
+import { addGalleryStrings } from '@/lib/gallery-strings'
+
+addGalleryStrings()
 
 /** Window presets: minimum, default and wide (IA doc §0.2). */
 const SIZES = [
@@ -48,6 +51,7 @@ function longTextInstance(): I18n {
     lng: 'en',
     initAsync: false,
   })
+  addGalleryStrings(instance, lengthen as (s: object) => object)
   return instance
 }
 

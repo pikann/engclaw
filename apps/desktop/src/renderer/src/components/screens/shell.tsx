@@ -187,7 +187,7 @@ function FeedbackToast({ onClose }: { onClose: () => void }) {
     <div
       role="status"
       data-testid="feedback-toast"
-      className="bg-card absolute right-4 bottom-10 z-20 flex max-w-sm items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg"
+      className="bg-card absolute end-4 bottom-10 z-20 flex max-w-sm items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg"
     >
       <span className="flex-1">
         {copied ? t('screens.shell.feedbackCopied') : t('screens.shell.feedbackFailed')}
@@ -308,7 +308,7 @@ export function AppShell({
             data-testid="sidebar-toggle"
             aria-label={t('screens.shell.toggleSidebar')}
             title={`${t('screens.shell.toggleSidebar')} (Ctrl/⌘ B)`}
-            className="-ml-2"
+            className="-ms-2"
           />
           <h1 data-testid="page-title" className="min-w-0 flex-1 truncate text-lg font-semibold">
             {title}

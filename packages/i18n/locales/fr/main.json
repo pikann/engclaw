@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "file": "Fichier",
+    "edit": "Édition",
+    "view": "Affichage",
+    "window": "Fenêtre",
+    "help": "Aide",
+    "language": "Langue",
+    "about": "À propos de {{name}}",
+    "quit": "Quitter {{name}}",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "selectAll": "Tout sélectionner",
+    "reload": "Recharger",
+    "toggleDevTools": "Afficher ou masquer les outils de développement",
+    "toggleFullScreen": "Plein écran",
+    "minimize": "Réduire",
+    "zoom": "Zoom",
+    "close": "Fermer la fenêtre",
+    "chooseLanguage": "Langue : {{language}}…"
+  },
+  "dialog": {
+    "updateReadyTitle": "Mise à jour prête",
+    "updateReadyMessage": "La version {{version}} a été téléchargée. Redémarrer pour l’installer ?",
+    "restart": "Redémarrer",
+    "later": "Plus tard",
+    "chooseModelsDir": "Choisir le dossier des modèles",
+    "exportHistory": "Exporter l’historique d’entraînement",
+    "importHistory": "Importer l’historique d’entraînement",
+    "exportLearning": "Exporter les cartes et la progression",
+    "exportTranscript": "Enregistrer la transcription",
+    "importLearning": "Importer les cartes et la progression"
+  },
+  "permission": {
+    "microphone": "Engclaw enregistre votre voix pour vérifier votre prononciation."
+  }
+}

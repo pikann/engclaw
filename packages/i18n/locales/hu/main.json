@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fájl",
+    "edit": "Szerkesztés",
+    "view": "Nézet",
+    "window": "Ablak",
+    "help": "Súgó",
+    "language": "Nyelv",
+    "about": "A(z) {{name}} névjegye",
+    "quit": "{{name}} bezárása",
+    "undo": "Visszavonás",
+    "redo": "Ismétlés",
+    "cut": "Kivágás",
+    "copy": "Másolás",
+    "paste": "Beillesztés",
+    "selectAll": "Összes kijelölése",
+    "reload": "Újratöltés",
+    "toggleDevTools": "Fejlesztői eszközök ki/be",
+    "toggleFullScreen": "Teljes képernyő ki/be",
+    "minimize": "Kis méret",
+    "zoom": "Nagyítás",
+    "close": "Ablak bezárása",
+    "chooseLanguage": "Nyelv: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "A frissítés készen áll",
+    "updateReadyMessage": "A(z) {{version}} verzió letöltődött. Újraindítja a telepítéshez?",
+    "restart": "Újraindítás",
+    "later": "Később",
+    "chooseModelsDir": "Modellmappa kiválasztása",
+    "exportHistory": "Gyakorlási előzmények exportálása",
+    "importHistory": "Gyakorlási előzmények importálása",
+    "exportLearning": "Kártyák és haladás exportálása",
+    "exportTranscript": "Átirat mentése",
+    "importLearning": "Kártyák és haladás importálása"
+  }
+}

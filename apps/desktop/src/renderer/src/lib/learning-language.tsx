@@ -1,7 +1,8 @@
 import { useNavigate, useLocation } from 'react-router'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { resolveLocale } from '@engclaw/i18n'
+import { DEFAULT_LOCALE, localeName, pickerLocales, resolveLocale } from '@engclaw/i18n'
+import { LanguagePickerButton } from '@/components/language-picker'
 import type { LearningLanguage, PronunciationGuideLanguage } from '@engclaw/ipc-contract'
 import {
   Select,
@@ -25,29 +26,31 @@ const GuideContext = createContext<{
 export function usePronunciationGuide() {
   const { preference } = useContext(GuideContext)
   const { i18n } = useTranslation()
-  const language = preference === 'auto' ? resolveLocale(i18n.language) : preference
+  const chosen = preference === 'auto' ? resolveLocale(i18n.language) : preference
+  // A locale without translated guidance shows English text, labelled as English.
+  const language = i18n.exists('englishGuide.title', { lng: chosen, fallbackLng: [] })
+    ? chosen
+    : DEFAULT_LOCALE
   return { language, t: i18n.getFixedT(language, 'common') }
 }
 
 export function PronunciationGuideLanguageSelect({ id }: { id: string }) {
   const { t } = useTranslation()
   const { preference, change, saving, error } = useContext(GuideContext)
+  const auto = t('pronunciation.followInterface')
   return (
     <div>
-      <Select
+      <LanguagePickerButton
+        ariaDescribedBy={id}
+        testId="pronunciation-guide-language"
         value={preference}
+        label={preference === 'auto' ? auto : localeName(preference)}
         disabled={saving}
-        onValueChange={(value) => change(value as PronunciationGuideLanguage)}
-      >
-        <SelectTrigger aria-labelledby={id} data-testid="pronunciation-guide-language">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="auto">{t('pronunciation.followInterface')}</SelectItem>
-          <SelectItem value="en">English</SelectItem>
-          <SelectItem value="vi">Tiếng Việt</SelectItem>
-        </SelectContent>
-      </Select>
+        locales={pickerLocales()}
+        extras={[{ value: 'auto', label: auto }]}
+        title={t('pronunciation.settingsLabel')}
+        onSelect={(value) => change(value as PronunciationGuideLanguage)}
+      />
       {error && <p role="alert">{t('pronunciation.saveError')}</p>}
     </div>
   )
@@ -138,10 +141,13 @@ export function LearningLanguageProvider({ children }: { children: ReactNode }) 
   )
 }
 
+/** Changes the language to learn, with the state of the save. */
+export const useChangeLearningLanguage = () => useContext(ChangeContext)
+
 export function LearningLanguageSelect() {
   const { t } = useTranslation()
   const language = useLearningLanguage()
-  const { change, saving, error } = useContext(ChangeContext)
+  const { change, saving, error } = useChangeLearningLanguage()
   return (
     <div className="flex items-center gap-2 text-sm">
       <Label htmlFor="learning-language" className="text-muted-foreground">

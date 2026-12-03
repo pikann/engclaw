@@ -6,8 +6,15 @@ import { mandarinGuide, vietnameseFinals } from './mandarin-pronunciation'
 
 describe('Standalone Mandarin finals', () => {
   it('provides a listenable example and Vietnamese guidance for every supported final', () => {
-    for (const { common } of Object.values(resources))
-      expect(Object.keys(common.pronunciation.finals).sort()).toEqual([...MANDARIN_FINALS].sort())
+    // English and Vietnamese carry every final's tip. Machine-translated locales leave the mouth and
+    // tongue tips in English on purpose, so they may have none or a subset, never an unknown final.
+    for (const [tag, { guide }] of Object.entries(resources)) {
+      const finals = Object.keys(
+        (guide as { pronunciation: { finals?: object } }).pronunciation.finals ?? {},
+      ).sort()
+      if (tag === 'en' || tag === 'vi') expect(finals).toEqual([...MANDARIN_FINALS].sort())
+      else for (const f of finals) expect(MANDARIN_FINALS as readonly string[]).toContain(f)
+    }
     expect(Object.keys(vietnameseFinals).sort()).toEqual([...MANDARIN_FINALS].sort())
     for (const final of MANDARIN_FINALS) {
       const item = mandarinFinal(final)!

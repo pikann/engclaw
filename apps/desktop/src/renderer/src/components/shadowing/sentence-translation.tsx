@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import type { LearningLanguage, SentenceTranslationResult } from '@engclaw/ipc-contract'
-import { resolveLocale } from '@engclaw/i18n'
+import { isSameLanguage, resolveLocale } from '@engclaw/i18n'
 import { Button } from '@/components/ui/button'
 
 export const TRANSLATION_MAX_HEIGHT = 80
@@ -46,10 +46,11 @@ export function SentenceTranslation({
   } | null>(null)
   const [attempt, setAttempt] = useState(0)
   const result = response?.key === key ? response.result : null
+  const same = isSameLanguage(source, target)
   const eligible = enabled && !!text.trim() && text.trim().length <= 2000
 
   useEffect(() => {
-    if (!eligible || source === target) return
+    if (!eligible || same) return
     let live = true
     const timer = window.setTimeout(() => {
       let pending = cache.current.get(key)
@@ -72,7 +73,7 @@ export function SentenceTranslation({
       live = false
       window.clearTimeout(timer)
     }
-  }, [attempt, eligible, key, source, target, text])
+  }, [attempt, eligible, key, same, source, target, text])
 
   if (!eligible) return null
   return (
@@ -81,7 +82,7 @@ export function SentenceTranslation({
       style={{ maxHeight: TRANSLATION_MAX_HEIGHT }}
       aria-live="polite"
     >
-      {source === target ? (
+      {same ? (
         <p className="text-muted-foreground">{t('translation.sameLanguage')}</p>
       ) : result?.ok ? (
         <p

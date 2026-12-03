@@ -7,7 +7,20 @@
     "help": "Trợ giúp",
     "language": "Ngôn ngữ",
     "about": "Giới thiệu {{name}}",
-    "quit": "Thoát {{name}}"
+    "quit": "Thoát {{name}}",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "cut": "Cắt",
+    "copy": "Sao chép",
+    "paste": "Dán",
+    "selectAll": "Chọn tất cả",
+    "reload": "Tải lại",
+    "toggleDevTools": "Bật/tắt công cụ nhà phát triển",
+    "toggleFullScreen": "Bật/tắt toàn màn hình",
+    "minimize": "Thu nhỏ",
+    "zoom": "Phóng to",
+    "close": "Đóng cửa sổ",
+    "chooseLanguage": "Ngôn ngữ: {{language}}…"
   },
   "dialog": {
     "updateReadyTitle": "Đã có bản cập nhật",
@@ -20,5 +33,8 @@
     "exportLearning": "Xuất thẻ ghi nhớ và tiến độ",
     "exportTranscript": "Lưu bản ghi lời thoại",
     "importLearning": "Nhập thẻ ghi nhớ và tiến độ"
+  },
+  "permission": {
+    "microphone": "Engclaw ghi âm giọng nói của bạn để kiểm tra phát âm."
   }
 }

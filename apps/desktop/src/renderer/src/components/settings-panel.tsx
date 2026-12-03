@@ -152,7 +152,7 @@ export function SettingsPanel() {
               key={id}
               value={id}
               data-testid={`settings-tab-${id}`}
-              className="hover:bg-muted/60 data-[state=active]:bg-muted h-auto flex-none justify-start gap-2 px-3 py-2 text-left after:hidden"
+              className="hover:bg-muted/60 data-[state=active]:bg-muted h-auto flex-none justify-start gap-2 px-3 py-2 text-start after:hidden"
             >
               <Icon aria-hidden="true" className="size-4" />
               {t(label)}

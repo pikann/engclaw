@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fail",
+    "edit": "Edit",
+    "view": "Paparan",
+    "window": "Tetingkap",
+    "help": "Bantuan",
+    "language": "Bahasa",
+    "about": "Perihal {{name}}",
+    "quit": "Keluar {{name}}",
+    "undo": "Buat asal",
+    "redo": "Buat semula",
+    "cut": "Potong",
+    "copy": "Salin",
+    "paste": "Tampal",
+    "selectAll": "Pilih semua",
+    "reload": "Muat semula",
+    "toggleDevTools": "Togol alat pembangun",
+    "toggleFullScreen": "Togol skrin penuh",
+    "minimize": "Minimumkan",
+    "zoom": "Zum",
+    "close": "Tutup tetingkap",
+    "chooseLanguage": "Bahasa: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Kemas kini sedia",
+    "updateReadyMessage": "Versi {{version}} telah dimuat turun. Mulakan semula untuk memasangnya?",
+    "restart": "Mulakan semula",
+    "later": "Kemudian",
+    "chooseModelsDir": "Pilih folder model",
+    "exportHistory": "Eksport sejarah latihan",
+    "importHistory": "Import sejarah latihan",
+    "exportLearning": "Eksport kad dan kemajuan",
+    "exportTranscript": "Simpan transkrip",
+    "importLearning": "Import kad dan kemajuan"
+  }
+}

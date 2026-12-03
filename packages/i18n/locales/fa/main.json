@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "پرونده",
+    "edit": "ویرایش",
+    "view": "نما",
+    "window": "پنجره",
+    "help": "راهنما",
+    "language": "زبان",
+    "about": "دربارهٔ {{name}}",
+    "quit": "خروج از {{name}}",
+    "undo": "واگرد",
+    "redo": "ازنو",
+    "cut": "برش",
+    "copy": "کپی",
+    "paste": "جایگذاری",
+    "selectAll": "انتخاب همه",
+    "reload": "بارگذاری دوباره",
+    "toggleDevTools": "تغییر ابزارهای توسعه‌دهنده",
+    "toggleFullScreen": "تغییر تمام‌صفحه",
+    "minimize": "کوچک کردن",
+    "zoom": "بزرگ‌نمایی",
+    "close": "بستن پنجره",
+    "chooseLanguage": "زبان: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "به‌روزرسانی آماده است",
+    "updateReadyMessage": "نسخهٔ {{version}} دانلود شد. برای نصب دوباره راه‌اندازی شود؟",
+    "restart": "راه‌اندازی دوباره",
+    "later": "بعداً",
+    "chooseModelsDir": "انتخاب پوشهٔ مدل‌ها",
+    "exportHistory": "برون‌بری تاریخچهٔ تمرین",
+    "importHistory": "درون‌ریزی تاریخچهٔ تمرین",
+    "exportLearning": "برون‌بری کارت‌ها و پیشرفت",
+    "exportTranscript": "ذخیرهٔ متن پیاده‌شده",
+    "importLearning": "درون‌ریزی کارت‌ها و پیشرفت"
+  }
+}

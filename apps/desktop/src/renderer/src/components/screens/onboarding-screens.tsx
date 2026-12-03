@@ -1,16 +1,9 @@
-import {
-  AlertTriangle,
-  Check,
-  CheckCircle2,
-  Download,
-  FileUp,
-  Search,
-  WifiOff,
-  X,
-} from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Download, FileUp, WifiOff, X } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { OnboardingStepId } from '@engclaw/ipc-contract'
+import type { LearningLanguage, OnboardingStepId } from '@engclaw/ipc-contract'
+import { pickerLocales } from '@engclaw/i18n'
+import { LanguagesStepView } from '@/components/onboarding/languages-step-view'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -24,7 +17,6 @@ import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
 
 export type LanguagesState = 'default' | 'mandarin' | 'noResults'
@@ -57,23 +49,6 @@ export type DictionaryState =
 export type DoneState = 'done' | 'downloading' | 'skipped'
 
 const ALL_STEPS: readonly OnboardingStepId[] = ['languages', 'models', 'dictionary']
-
-/** Sample picker rows. Endonyms are data (ENGC-131), not translated strings. */
-const LANGUAGES = [
-  { code: 'en', endonym: 'English', machine: false },
-  { code: 'vi', endonym: 'Tiếng Việt', machine: false },
-  { code: 'es', endonym: 'Español', machine: true },
-  { code: 'pt-BR', endonym: 'Português (Brasil)', machine: true },
-  { code: 'fr', endonym: 'Français', machine: true },
-  { code: 'de', endonym: 'Deutsch', machine: true },
-  { code: 'ja', endonym: '日本語', machine: true },
-  { code: 'ko', endonym: '한국어', machine: true },
-  { code: 'zh-CN', endonym: '简体中文', machine: true },
-] as const
-
-/** Radio-style choice rows built on the existing toggle group. */
-const CHOICE =
-  'h-auto w-full min-w-0 shrink items-start justify-start gap-3 rounded-lg bg-card px-3 py-2.5 text-start whitespace-normal data-[state=on]:border-primary'
 
 function Tone({
   tone,
@@ -113,124 +88,27 @@ function Transfer({ label, percent, detail }: { label: string; percent: number; 
 
 export function LanguagesStep({ state, dir }: { state: LanguagesState; dir: 'ltr' | 'rtl' }) {
   const { t, i18n } = useTranslation()
-  const appId = useId()
-  const learnId = useId()
-  const names = new Intl.DisplayNames([i18n.resolvedLanguage === 'vi' ? 'vi' : 'en'], {
-    type: 'language',
-  })
-  const selected = i18n.resolvedLanguage === 'vi' ? 'vi' : 'en'
+  const [query, setQuery] = useState(state === 'noResults' ? 'qwerty' : '')
+  const [app, setApp] = useState(i18n.resolvedLanguage ?? i18n.language)
+  const [learning, setLearning] = useState<LearningLanguage>(state === 'mandarin' ? 'zh' : 'en')
   return (
-    <Frame
+    <LanguagesStepView
       steps={ALL_STEPS}
-      at="languages"
       dir={dir}
-      title={t('screens.onboarding.languages.title')}
-      body={t('screens.onboarding.languages.body')}
+      locales={pickerLocales()}
+      appLanguage={app}
+      learning={learning}
+      query={query}
+      onQuery={setQuery}
+      onAppLanguage={setApp}
+      onLearning={setLearning}
       actions={
         <>
           <Button variant="outline">{t('screens.onboarding.skip')}</Button>
           <Button>{t('screens.onboarding.continue')}</Button>
         </>
       }
-    >
-      <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
-        <section aria-labelledby={appId} className="min-w-0 space-y-2">
-          <h4 id={appId} className="text-sm font-medium">
-            {t('screens.onboarding.languages.app')}
-          </h4>
-          <div className="relative">
-            <Search
-              aria-hidden="true"
-              className="text-muted-foreground absolute start-3 top-2.5 size-4"
-            />
-            <Input
-              type="search"
-              className="ps-9"
-              aria-label={t('screens.onboarding.languages.search')}
-              placeholder={t('screens.onboarding.languages.search')}
-              defaultValue={state === 'noResults' ? 'qwerty' : ''}
-            />
-          </div>
-          {state === 'noResults' ? (
-            <p role="status" className="text-muted-foreground px-1 py-3 text-sm">
-              {t('screens.onboarding.languages.noResults')}
-            </p>
-          ) : (
-            <div
-              role="region"
-              aria-labelledby={appId}
-              tabIndex={0}
-              className="focus-visible:ring-ring/50 h-56 overflow-auto rounded-lg border p-1 outline-none focus-visible:ring-[3px]"
-            >
-              <ToggleGroup
-                type="single"
-                dir={dir}
-                orientation="vertical"
-                spacing={1}
-                defaultValue={selected}
-                aria-labelledby={appId}
-                className="w-full flex-col items-stretch"
-              >
-                {LANGUAGES.map((l) => (
-                  <ToggleGroupItem
-                    key={l.code}
-                    value={l.code}
-                    className="group/lang h-auto w-full shrink justify-start gap-2 py-1.5 text-start whitespace-normal"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span lang={l.code} className="block">
-                        {l.endonym}
-                      </span>
-                      <span className="text-muted-foreground block text-xs font-normal">
-                        {names.of(l.code)}
-                        {l.machine && ` · ${t('screens.onboarding.languages.machine')}`}
-                      </span>
-                    </span>
-                    <Check
-                      aria-hidden="true"
-                      className="text-primary invisible size-4 group-data-[state=on]/lang:visible"
-                    />
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-          )}
-        </section>
-        <section aria-labelledby={learnId} className="min-w-0 space-y-2">
-          <h4 id={learnId} className="text-sm font-medium">
-            {t('screens.onboarding.languages.learn')}
-          </h4>
-          <ToggleGroup
-            type="single"
-            dir={dir}
-            variant="outline"
-            orientation="vertical"
-            spacing={2}
-            defaultValue={state === 'mandarin' ? 'zh' : 'en'}
-            aria-labelledby={learnId}
-            className="w-full flex-col items-stretch"
-          >
-            {(['en', 'zh'] as const).map((code) => (
-              <ToggleGroupItem key={code} value={code} className={cn(CHOICE, 'group/learn')}>
-                <span className="min-w-0 flex-1">
-                  <span className="block">{t(`learning.${code}`)}</span>
-                  <span className="text-muted-foreground block text-xs font-normal">
-                    {t(`screens.onboarding.languages.hint.${code}`)}
-                  </span>
-                </span>
-                <Check
-                  aria-hidden="true"
-                  className="text-primary invisible mt-0.5 size-4 group-data-[state=on]/learn:visible"
-                />
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          <p className="text-muted-foreground text-xs">
-            {t('screens.onboarding.languages.follow')}
-          </p>
-        </section>
-      </div>
-    </Frame>
+    />
   )
 }
 

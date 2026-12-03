@@ -1070,7 +1070,12 @@ export const StarPromptState = z.object({
 })
 export type StarPromptState = z.infer<typeof StarPromptState>
 
-export const PronunciationGuideLanguage = z.enum(['auto', 'en', 'vi'])
+/** A BCP 47 language tag such as `vi`, `pt-BR` or `zh-Hant`; the app checks it against its locale registry. */
+export const LocaleTag = z
+  .string()
+  .max(35)
+  .regex(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/)
+export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
 export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary'])
@@ -1123,7 +1128,7 @@ const appSettingsPatchShape = Object.fromEntries(
 }
 export const AppSettingsPatch = z.strictObject(appSettingsPatchShape)
 
-export const TranslationLanguage = z.enum(['en', 'vi'])
+export const TranslationLanguage = LocaleTag
 export type TranslationLanguage = z.infer<typeof TranslationLanguage>
 export const SentenceTranslationRequest = z
   .object({
@@ -1147,6 +1152,8 @@ export const IPC = {
   settingsGetLanguage: 'settings:getLanguage',
   settingsSetLanguage: 'settings:setLanguage',
   settingsLanguageChanged: 'settings:languageChanged',
+  /** The app menu asks the renderer to open the searchable language picker. */
+  settingsOpenLanguagePicker: 'settings:openLanguagePicker',
   historySave: 'history:save',
   historyList: 'history:list',
   historyAudio: 'history:audio',
@@ -1394,6 +1401,7 @@ export const invokeChannels = {
 /** Main -> renderer push channels and their payload schemas. */
 export const eventChannels = {
   [IPC.settingsLanguageChanged]: z.string(),
+  [IPC.settingsOpenLanguagePicker]: z.null(),
   [IPC.modelsProgress]: ModelProgress,
   [IPC.inferenceProgress]: InferenceProgress,
   [IPC.playerEvent]: PlayerEvent,
@@ -1421,6 +1429,8 @@ export interface EngclawApi {
     setLanguage(req: z.infer<typeof LanguageRequest>): Promise<string>
     /** Subscribes to language changes made anywhere (e.g. the app menu); returns an unsubscribe fn. */
     onLanguageChanged(cb: (language: string) => void): () => void
+    /** Fires when the app menu's "Language…" item is chosen. */
+    onOpenLanguagePicker(cb: () => void): () => void
   }
   history: {
     save(req: HistorySaveRequest): Promise<HistoryAttempt>

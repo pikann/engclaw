@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "file": "Fil",
+    "edit": "Rediger",
+    "view": "Visning",
+    "window": "Vindu",
+    "help": "Hjelp",
+    "language": "Språk",
+    "about": "Om {{name}}",
+    "quit": "Avslutt {{name}}",
+    "undo": "Angre",
+    "redo": "Gjør om",
+    "cut": "Klipp ut",
+    "copy": "Kopier",
+    "paste": "Lim inn",
+    "selectAll": "Velg alt",
+    "reload": "Last inn på nytt",
+    "toggleDevTools": "Veksle utviklerverktøy",
+    "toggleFullScreen": "Veksle fullskjerm",
+    "minimize": "Minimer",
+    "zoom": "Zoom",
+    "close": "Lukk vindu",
+    "chooseLanguage": "Språk: {{language}} …"
+  },
+  "dialog": {
+    "updateReadyTitle": "Oppdateringen er klar",
+    "updateReadyMessage": "Versjon {{version}} er lastet ned. Starte på nytt for å installere den?",
+    "restart": "Start på nytt",
+    "later": "Senere",
+    "chooseModelsDir": "Velg modellmappe",
+    "exportHistory": "Eksporter øvingshistorikk",
+    "importHistory": "Importer øvingshistorikk",
+    "exportLearning": "Eksporter kort og fremdrift",
+    "exportTranscript": "Lagre utskrift",
+    "importLearning": "Importer kort og fremdrift"
+  }
+}

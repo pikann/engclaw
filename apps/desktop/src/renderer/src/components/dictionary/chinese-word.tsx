@@ -36,7 +36,7 @@ export function ChineseWord({
         </Button>
       </div>
       <h3 className="font-semibold">{t('learning.chineseDefinitions')}</h3>
-      <ol lang="en" className="list-decimal space-y-2 pl-5">
+      <ol lang="en" className="list-decimal space-y-2 ps-5">
         {word.senses.map((sense, index) => (
           <li key={index}>{sense.definition}</li>
         ))}
@@ -48,9 +48,9 @@ export function ChineseWord({
           rel="noreferrer"
           className="underline"
         >
-          CC-CEDICT
+          {'CC-CEDICT'}
         </a>{' '}
-        · CC BY-SA 4.0
+        {'· CC BY-SA 4.0'}
       </p>
     </article>
   )

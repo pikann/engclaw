@@ -20,12 +20,18 @@ const render = (ui: React.ReactNode, lookup: ((w: string) => void) | null) =>
   )
 
 describe('ClickableText', () => {
+  // The words are learning-language text, so they are isolated and read left to right even inside
+  // a right-to-left screen.
   it('renders plain text without a dictionary provider', () => {
-    expect(render(<ClickableText text="Hello, world!" />, null)).toBe('Hello, world!')
+    expect(render(<ClickableText text="Hello, world!" />, null)).toBe(
+      '<bdi dir="ltr">Hello, world!</bdi>',
+    )
   })
 
   it('renders plain text when disabled', () => {
-    expect(render(<ClickableText text="Hello" disabled />, () => {})).toBe('Hello')
+    expect(render(<ClickableText text="Hello" disabled />, () => {})).toBe(
+      '<bdi dir="ltr">Hello</bdi>',
+    )
   })
 
   it('makes each word a labelled button and leaves punctuation outside', () => {
@@ -35,6 +41,6 @@ describe('ClickableText', () => {
     expect(html).toContain('data-word="well-known"')
     expect(html).toContain('aria-label="Look up “stop” in the dictionary"')
     expect(html).toContain('</button>, ')
-    expect(html.endsWith('</button>!')).toBe(true)
+    expect(html.endsWith('</button>!</bdi>')).toBe(true)
   })
 })
