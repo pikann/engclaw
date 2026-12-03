@@ -44,8 +44,10 @@ const view = (choice: Choice, language = 'vi') =>
   rows(choice, language).map((r) => `${r.id}${r.on ? '' : ':off'}${r.isDefault ? '*' : ''}`)
 
 describe('dictionary setup', () => {
-  it('starts with the pack for the pair on and default, beside the built-in dictionary', () => {
-    expect(view(initialChoice(packs, 'vi'))).toEqual(['pack-en-vi*', 'builtin-en'])
+  it('starts with the pack for the pair on and the built-in dictionary as default', () => {
+    const start = initialChoice(packs, 'vi')
+    expect(view(start)).toEqual(['pack-en-vi', 'builtin-en*'])
+    expect(downloadsFor(rows(start), start)).toMatchObject([{ makeDefault: false }])
     expect(view(initialChoice(packs, 'fa'), 'fa')).toEqual(['builtin-en*'])
   })
 
@@ -66,7 +68,8 @@ describe('dictionary setup', () => {
   })
 
   it('passes the default on when the default is switched off', () => {
-    const start = initialChoice(packs, 'vi')
+    const first = initialChoice(packs, 'vi')
+    const start = makeDefault(rows(first), first, 'pack-en-vi').choice
     const change = toggle(rows(start), start, 'pack-en-vi', false)
     expect(change.registry).toEqual({ action: 'default', id: 'builtin-en' })
     expect(view(change.choice)).toEqual(['pack-en-vi:off', 'builtin-en*'])
