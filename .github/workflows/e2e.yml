@@ -24,6 +24,23 @@ jobs:
         run: bun run vad
       - name: Fetch the pitch model
         run: bun run pitch
+      # Reference-voice samples and scoring run the bundled espeak-ng; without it the sample
+      # buttons fail ("Could not play the reference") and the Mandarin/English guide tests time out.
+      - name: Set up MSYS2 (Windows espeak-ng build)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          path-type: inherit
+          install: >-
+            mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja curl
+      - name: Build bundled espeak-ng
+        if: runner.os != 'Windows'
+        run: ./scripts/espeak/build.sh
+      - name: Build bundled espeak-ng (Windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: ./scripts/espeak/build.sh
       - name: Build (with the dev-only design-system route for e2e)
         run: bun run build
         env:
