@@ -1,23 +1,85 @@
 import { CHINESE_ID_BASE, type ChineseDictionary } from './chinese-dictionary'
 import { app, net } from 'electron'
 import Database from 'better-sqlite3'
+import { statSync } from 'node:fs'
 import { join } from 'node:path'
 import { getRoot, getWord, listRootOrigins, listRoots, searchWords } from '@engclaw/dictionary'
-import { IPC } from '@engclaw/ipc-contract'
+import { IPC, type LearningLanguage } from '@engclaw/ipc-contract'
+import { BUILTIN_CHINESE, BUILTIN_ENGLISH, DictionaryLibrary } from './dictionary-library'
 import { handle } from './ipc'
 import type { Store } from './store'
 import { WordImageService } from './word-image'
 
-const dictionaryPath = (): string =>
+const resourcePath = (name: string): string =>
   app.isPackaged
-    ? join(process.resourcesPath, 'dictionary.sqlite')
-    : join(app.getAppPath(), 'resources', 'data', 'dictionary.sqlite')
+    ? join(process.resourcesPath, name)
+    : join(app.getAppPath(), 'resources', 'data', name)
+const dictionaryPath = (): string => resourcePath('dictionary.sqlite')
 
-/** Registers the read-only dictionary channels; returns the lazy database opener for other features. */
+const size = (path: string): number => {
+  try {
+    return statSync(path).size
+  } catch {
+    return 0
+  }
+}
+
+function createLibrary(
+  store: Store,
+  chinese: ChineseDictionary,
+  english: () => Database.Database,
+): DictionaryLibrary {
+  const builtin = {
+    origin: 'builtin' as const,
+    targetLanguage: 'en',
+    attribution: '',
+    version: '',
+  }
+  return new DictionaryLibrary({
+    directory: join(app.getPath('userData'), 'dictionaries'),
+    registry: {
+      get: (language) => store.settings.dictionaries(language),
+      set: (language, state) => store.settings.setDictionaries(language, state),
+    },
+    openFile: (path) => new Database(path, { readonly: true, fileMustExist: true }),
+    english,
+    chinese,
+    builtins: {
+      [BUILTIN_ENGLISH]: {
+        ...builtin,
+        id: BUILTIN_ENGLISH,
+        name: 'Engclaw English',
+        learningLanguage: 'en',
+        source: 'Open English WordNet, CMUdict, Wiktionary',
+        license: 'CC BY 4.0, BSD-2-Clause, CC BY-SA 4.0',
+        url: 'https://github.com/pikann/engclaw',
+        bytes: size(dictionaryPath()),
+        get entries() {
+          return (english().prepare('SELECT COUNT(*) AS n FROM entries').get() as { n: number }).n
+        },
+      },
+      [BUILTIN_CHINESE]: {
+        ...builtin,
+        id: BUILTIN_CHINESE,
+        name: 'CC-CEDICT',
+        learningLanguage: 'zh',
+        source: 'CC-CEDICT contributors, MDBG',
+        license: 'CC BY-SA 4.0',
+        url: 'https://www.mdbg.net/chinese/dictionary?page=cc-cedict',
+        bytes: size(resourcePath('cedict.txt.gz')),
+        get entries() {
+          return chinese.size()
+        },
+      },
+    },
+  })
+}
+
+/** Registers the dictionary channels; returns the built-in database opener and the library. */
 export function registerDictionaryHandlers(
   store: Store,
   chinese: ChineseDictionary,
-): () => Database.Database {
+): { open: () => Database.Database; library: DictionaryLibrary } {
   const target = () => store.settings.get().learningLanguage
   let db: Database.Database | undefined
   const open = (): Database.Database =>
@@ -55,6 +117,15 @@ export function registerDictionaryHandlers(
       entry.senses.some((s) => s.pos === 'n'),
     )
   })
-  app.on('will-quit', () => db?.close())
-  return open
+  const library = createLibrary(store, chinese, open)
+  const learning = (language?: LearningLanguage) => language ?? target()
+  handle(IPC.dictionaryList, (req) => library.list(learning(req?.language)))
+  handle(IPC.dictionaryConfigure, ({ language, ...change }) => library.configure(language, change))
+  handle(IPC.dictionaryRemove, ({ language, id }) => library.remove(language, id))
+  handle(IPC.dictionaryLookup, ({ word, language }) => library.lookup(learning(language), word))
+  app.on('will-quit', () => {
+    library.close()
+    db?.close()
+  })
+  return { open, library }
 }

@@ -115,6 +115,11 @@ const youtubeResult = <T extends z.ZodTypeAny>(value: T) =>
 
 export const LearningLanguage = z.enum(['en', 'zh'])
 export type LearningLanguage = z.infer<typeof LearningLanguage>
+/** A BCP 47 language tag such as `vi`, `pt-BR` or `zh-Hant`; the app checks it against its locale registry. */
+export const LocaleTag = z
+  .string()
+  .max(35)
+  .regex(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/)
 export const SpeakRequest = z
   .object({
     text: z.string().min(1).max(3000),
@@ -939,6 +944,82 @@ export type DictionaryWord = z.infer<typeof DictionaryWord>
 export type DictionaryRoot = z.infer<typeof DictionaryRoot>
 export type DictionaryRootList = z.infer<typeof DictionaryRootList>
 
+/** Built-in ids, or the file name of an installed pack or imported dictionary. */
+export const DictionaryId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/)
+export const InstalledDictionary = z.object({
+  id: DictionaryId,
+  name: z.string(),
+  origin: z.enum(['builtin', 'pack', 'imported']),
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  source: z.string(),
+  license: z.string(),
+  attribution: z.string(),
+  url: z.string(),
+  version: z.string(),
+  bytes: z.number().int().min(0),
+  entries: z.number().int().min(0),
+  enabled: z.boolean(),
+  isDefault: z.boolean(),
+})
+export type InstalledDictionary = z.infer<typeof InstalledDictionary>
+export const DictionaryListRequest = z.object({ language: LearningLanguage.optional() }).strict()
+export const DictionaryConfigureRequest = z.discriminatedUnion('action', [
+  z
+    .object({
+      language: LearningLanguage,
+      action: z.enum(['enable', 'disable', 'default']),
+      id: DictionaryId,
+    })
+    .strict(),
+  z
+    .object({
+      language: LearningLanguage,
+      action: z.literal('order'),
+      ids: z.array(DictionaryId).max(200),
+    })
+    .strict(),
+])
+export type DictionaryConfigureRequest = z.infer<typeof DictionaryConfigureRequest>
+export const DictionaryRemoveRequest = z
+  .object({ language: LearningLanguage, id: DictionaryId })
+  .strict()
+export const DictionaryLookupRequest = z
+  .object({ language: LearningLanguage.optional(), word: z.string().min(1).max(100) })
+  .strict()
+export const DictionaryEntry = z.object({
+  word: z.string(),
+  /** How the query reached this entry; `base` is a guessed dictionary form of an inflection. */
+  match: z.enum(['headword', 'form', 'reading', 'base']),
+  readings: z.array(z.string()),
+  content: z.discriminatedUnion('format', [
+    z.object({
+      format: z.literal('senses'),
+      senses: z.array(
+        z.object({ pos: z.string(), definition: z.string(), example: z.string().nullable() }),
+      ),
+    }),
+    z.object({ format: z.literal('text'), body: z.string() }),
+    z.object({ format: z.literal('html'), body: z.string() }),
+  ]),
+  /** Set for a built-in entry: the id `dictionary.word` opens with roots and etymology. */
+  wordId: z.number().int().optional(),
+})
+export type DictionaryEntry = z.infer<typeof DictionaryEntry>
+export const DictionaryLookupResult = z.object({
+  /** Dictionaries in use that answered, in the user's order with the default first. */
+  results: z.array(
+    z.object({
+      dictionaryId: DictionaryId,
+      name: z.string(),
+      targetLanguage: LocaleTag,
+      isDefault: z.boolean(),
+      entries: z.array(DictionaryEntry),
+    }),
+  ),
+})
+export type DictionaryLookupResult = z.infer<typeof DictionaryLookupResult>
+
 export const DeckGrade = z.enum(['again', 'hard', 'good', 'easy'])
 export type DeckGrade = z.infer<typeof DeckGrade>
 const DeckWord = z.string().min(1).max(100)
@@ -1070,11 +1151,6 @@ export const StarPromptState = z.object({
 })
 export type StarPromptState = z.infer<typeof StarPromptState>
 
-/** A BCP 47 language tag such as `vi`, `pt-BR` or `zh-Hant`; the app checks it against its locale registry. */
-export const LocaleTag = z
-  .string()
-  .max(35)
-  .regex(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/)
 export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
@@ -1199,6 +1275,10 @@ export const IPC = {
   dictionaryRoot: 'dictionary:root',
   dictionaryRoots: 'dictionary:roots',
   dictionaryImage: 'dictionary:image',
+  dictionaryList: 'dictionary:list',
+  dictionaryConfigure: 'dictionary:configure',
+  dictionaryRemove: 'dictionary:remove',
+  dictionaryLookup: 'dictionary:lookup',
   gameChapter: 'game:chapter',
   gameMap: 'game:map',
   gameWorld: 'game:world',
@@ -1328,6 +1408,19 @@ export const invokeChannels = {
   [IPC.dictionaryRoot]: { request: DictionaryIdRequest, response: DictionaryRoot.nullable() },
   /** Illustration for a word, or null when there is none, images are off, or the network failed. */
   [IPC.dictionaryImage]: { request: DictionaryIdRequest, response: WordImage.nullable() },
+  [IPC.dictionaryList]: {
+    request: DictionaryListRequest.optional(),
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryConfigure]: {
+    request: DictionaryConfigureRequest,
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryRemove]: {
+    request: DictionaryRemoveRequest,
+    response: z.array(InstalledDictionary),
+  },
+  [IPC.dictionaryLookup]: { request: DictionaryLookupRequest, response: DictionaryLookupResult },
   /** A chapter by its 1-based global order (null when out of range), plus the catalog size. */
   [IPC.gameChapter]: { request: GameChapterRequest, response: GameChapter },
   /** World list, catalog size and every passed chapter: the level map's first paint. */
@@ -1503,6 +1596,10 @@ export interface EngclawApi {
     root(req: z.infer<typeof DictionaryIdRequest>): Promise<DictionaryRoot | null>
     roots(req?: z.infer<typeof DictionaryRootsRequest>): Promise<DictionaryRootList>
     image(req: z.infer<typeof DictionaryIdRequest>): Promise<WordImage | null>
+    list(req?: z.infer<typeof DictionaryListRequest>): Promise<InstalledDictionary[]>
+    configure(req: DictionaryConfigureRequest): Promise<InstalledDictionary[]>
+    remove(req: z.infer<typeof DictionaryRemoveRequest>): Promise<InstalledDictionary[]>
+    lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
   }
   llm: {
     translateSentence(req: SentenceTranslationRequest): Promise<SentenceTranslationResult>

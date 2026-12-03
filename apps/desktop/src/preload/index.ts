@@ -122,6 +122,10 @@ const api: EngclawApi = {
     root: (req) => invoke(IPC.dictionaryRoot, req),
     roots: (req) => invoke(IPC.dictionaryRoots, req),
     image: (req) => invoke(IPC.dictionaryImage, req),
+    list: (req) => invoke(IPC.dictionaryList, req),
+    configure: (req) => invoke(IPC.dictionaryConfigure, req),
+    remove: (req) => invoke(IPC.dictionaryRemove, req),
+    lookup: (req) => invoke(IPC.dictionaryLookup, req),
   },
   deck: {
     add: (req) => invoke(IPC.deckAdd, req),

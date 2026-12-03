@@ -184,7 +184,11 @@ void app.whenReady().then(async () => {
     return language
   })
   const llmConfig = registerLlmHandlers()
-  const store = registerStoreHandlers(() => llmConfig.clear())
+  let removeDictionaries = (): void => {}
+  const store = registerStoreHandlers(() => {
+    llmConfig.clear()
+    removeDictionaries()
+  })
   const chineseDictionary = new ChineseDictionary(() =>
     readCedict(
       app.isPackaged
@@ -192,7 +196,9 @@ void app.whenReady().then(async () => {
         : join(app.getAppPath(), 'resources/data/cedict.txt.gz'),
     ),
   )
-  const openDictionary = registerDictionaryHandlers(store, chineseDictionary)
+  const dictionaries = registerDictionaryHandlers(store, chineseDictionary)
+  const openDictionary = dictionaries.open
+  removeDictionaries = () => dictionaries.library.clear()
   registerAgentHandlers(llmConfig, store, openDictionary, chineseDictionary)
   const models = registerModelHandlers()
   const cachedYoutube = new CachedYouTube(
