@@ -1281,12 +1281,7 @@
       "floatingHint": "Un petit bouton au bord de l’écran, au-dessus des autres fenêtres.",
       "floatingUnsupported": "Indisponible sous Wayland : impossible de placer les fenêtres ou de les garder au premier plan.",
       "login": "Lancer à l’ouverture de session",
-      "loginHint": "Démarre dans la zone de notification sans ouvrir la fenêtre.",
-      "promptTitle": "Traduire depuis n’importe quelle application ?",
-      "promptBody": "Engclaw peut rester dans la barre des menus ou la zone de notification : un raccourci ouvre la traduction rapide par-dessus votre travail.",
-      "promptYes": "Activer l’accès rapide",
-      "promptNo": "Pas maintenant",
-      "promptLater": "Vous pouvez changer ce choix dans les Réglages."
+      "loginHint": "Démarre dans la zone de notification sans ouvrir la fenêtre."
     }
   }
 }

@@ -128,13 +128,13 @@ The text box stays editable. To look up a word you typed, select it and press **
 
 ### Quick access
 
-Off until you turn it on (you are asked once, or use **Settings → General → Quick access**).
+On from the start: the tray icon, the shortcut, the floating button and starting at login. Change or turn off any of them in **Settings → Quick access**.
 
-- Closing the main window then leaves Engclaw in the menu bar or tray. Quit from the tray menu.
+- Closing the main window leaves Engclaw in the menu bar or tray. Quit from the tray menu.
 - The small window also has a **Dictionary** tab to search a word directly.
 - **Alt+Shift+T** (⌥⇧T on macOS) opens a small translate window over whatever you are doing; press it again or Esc to close. Pin it to keep it open. You can change or turn off the shortcut. On macOS it takes over the character that combination types.
-- The optional **floating button** rests half hidden at a screen edge; drag it to either side of any screen.
-- **Start at login** starts Engclaw in the tray without a window.
+- The **floating button** rests half hidden at a screen edge; drag it to either side of any screen.
+- **Start at login** (installed versions) starts Engclaw in the tray without a window.
 
 Platform limits: macOS cannot tell an app that another one already uses a shortcut, so press it once to check. On Linux under Wayland there is no floating button, and the global shortcut depends on your desktop. A desktop without a tray (GNOME without a tray extension) cannot turn quick access on. These Windows and Linux limits come from the platform documentation and have not yet been verified on real machines.
 
@@ -144,7 +144,8 @@ Converse is a speaking-practice chat with an AI agent. It needs a provider you s
 
 ## Settings
 
-- **General**: interface language, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again, quick access.
+- **General**: interface language, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
+- **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.
 - **AI provider**: provider setup for Converse, Translate and Shadowing translation.

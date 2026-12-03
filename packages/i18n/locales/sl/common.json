@@ -1294,12 +1294,7 @@
       "floatingHint": "Majhen gumb na robu zaslona, nad drugimi okni.",
       "floatingUnsupported": "Na Waylandu ni na voljo: oken ni mogoče postavljati ali obdržati na vrhu.",
       "login": "Zaženi ob prijavi",
-      "loginHint": "Zažene se v sistemski vrstici, ne da bi odprl okno.",
-      "promptTitle": "Prevajati iz katerega koli programa?",
-      "promptBody": "Engclaw lahko ostane v menijski ali sistemski vrstici, bližnjica pa odpre hitri prevod nad tem, kar počnete.",
-      "promptYes": "Vklopi hitri dostop",
-      "promptNo": "Ne zdaj",
-      "promptLater": "To lahko spremenite v Nastavitvah."
+      "loginHint": "Zažene se v sistemski vrstici, ne da bi odprl okno."
     }
   }
 }

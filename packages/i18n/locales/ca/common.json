@@ -1281,12 +1281,7 @@
       "floatingHint": "Un botó petit a la vora de la pantalla, per sobre d’altres finestres.",
       "floatingUnsupported": "No disponible a Wayland: no es poden col·locar finestres ni mantenir-les al davant.",
       "login": "Inicia en iniciar la sessió",
-      "loginHint": "S’inicia a la safata sense obrir la finestra.",
-      "promptTitle": "Traduir des de qualsevol aplicació?",
-      "promptBody": "Engclaw pot quedar-se a la barra de menús o a la safata, i una drecera obre la traducció ràpida sobre el que facis.",
-      "promptYes": "Activa l’accés ràpid",
-      "promptNo": "Ara no",
-      "promptLater": "Ho pots canviar a Configuració."
+      "loginHint": "S’inicia a la safata sense obrir la finestra."
     }
   }
 }

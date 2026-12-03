@@ -117,7 +117,6 @@ test('design screenshots', async () => {
       'float-menu',
       'tray-macos',
       'tray-windows',
-      'access-prompt',
       'access-on',
       'access-taken',
     ])

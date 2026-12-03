@@ -81,8 +81,12 @@ test.beforeEach(() => {
   status = 200
 })
 
-async function open({ provider = true } = {}) {
+async function open({ provider = true, defaults = false } = {}) {
+  const env = { ...(process.env as Record<string, string>) }
+  // As a new user gets it: quick access on.
+  if (defaults) delete env['ENGCLAW_E2E_QUICK_ACCESS_OFF']
   const app = await electron.launch({
+    env,
     args: [
       join(__dirname, '..'),
       `--user-data-dir=${mkdtempSync(join(tmpdir(), 'engclaw-e2e-translate-'))}`,
@@ -102,8 +106,6 @@ async function open({ provider = true } = {}) {
   await page.getByTestId('nav-translate').click()
   return { app, page }
 }
-
-const notNow = (page: Page) => page.getByTestId('quick-access-no').click()
 
 async function pick(page: Page, side: 'from' | 'to', tag: string) {
   await page.getByTestId(`translate-${side}`).click()
@@ -150,7 +152,6 @@ async function windowAt(app: ElectronApplication, route: string): Promise<Page> 
 
 test('translates with auto-detect and context, offers options, copy and the dictionary', async () => {
   const { app, page } = await open()
-  await notNow(page)
   await pick(page, 'to', 'en')
   await page.getByTestId('translate-text').fill('Tôi thấy ổn rồi.')
   await page.getByTestId('translate-context').fill('A GitHub PR comment')
@@ -185,7 +186,6 @@ test('translates with auto-detect and context, offers options, copy and the dict
 
 test('corrects a sentence, keeps history without asking again, and shows errors', async () => {
   const { app, page } = await open()
-  await notNow(page)
   await pick(page, 'from', 'en')
   await pick(page, 'to', 'en')
   await page.getByTestId('translate-text').fill('Yesterday I go to a meeting.')
@@ -263,7 +263,6 @@ test('corrects a sentence, keeps history without asking again, and shows errors'
 
 test('Chinese words open the Chinese dictionary, and right-to-left text reads that way', async () => {
   const { app, page } = await open()
-  await notNow(page)
   await pick(page, 'to', 'zh-CN')
   await page.getByTestId('translate-text').fill('Let us go to the bank.')
   await page.getByTestId('translate-run').click()
@@ -294,7 +293,6 @@ test('Chinese words open the Chinese dictionary, and right-to-left text reads th
 
 test('without a provider it explains and links to settings', async () => {
   const { app, page } = await open({ provider: false })
-  await notNow(page)
   await expect(page.getByTestId('translate-run')).toBeDisabled()
   expect(await serious(page)).toEqual([])
   await page.getByTestId('translate-setup').click()
@@ -302,14 +300,14 @@ test('without a provider it explains and links to settings', async () => {
   await app.close()
 })
 
-test('quick access: off by default, quick window, floating button, running without a window', async () => {
-  const { app, page } = await open()
-  await expect(page.getByTestId('quick-access-prompt')).toBeVisible()
-  expect(await serious(page)).toEqual([])
-  await page.getByTestId('quick-access-yes').click()
+test('quick access: on by default, quick window, floating button, running without a window', async () => {
+  const { app, page } = await open({ defaults: true })
   await page.getByTestId('nav-settings').click()
-  const toggle = page.getByTestId('quick-access-enabled')
-  await expect(toggle).toBeChecked()
+  // It has a tab of its own.
+  await expect(page.getByTestId('quick-access')).toHaveCount(0)
+  await page.getByTestId('settings-tab-quick').click()
+  for (const id of ['enabled', 'floating', 'login'])
+    await expect(page.getByTestId(`quick-access-${id}`)).toBeChecked()
   expect(await serious(page)).toEqual([])
 
   // A shortcut the system owns is refused and the old one stays.
@@ -320,7 +318,6 @@ test('quick access: off by default, quick window, floating button, running witho
   await expect(page.getByTestId('quick-access-shortcut')).toHaveText(shortcut!)
   await page.getByTestId('quick-access-off').click()
 
-  await page.getByTestId('quick-access-floating').click()
   const floating = await windowAt(app, '/floating')
   // The pointer is looked at by the main process, so the test says where it is.
   const pointerAt = (where: 'away' | 'edge' | 'corner') =>
@@ -435,6 +432,7 @@ test('quick access: off by default, quick window, floating button, running witho
 
   // Turning it off removes the small windows.
   await main.getByTestId('nav-settings').click()
+  await main.getByTestId('settings-tab-quick').click()
   await main.getByTestId('quick-access-enabled').click()
   await expect.poll(() => app.windows().length).toBe(1)
   const closed = app.waitForEvent('close')

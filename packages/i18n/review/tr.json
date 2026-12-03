@@ -1020,12 +1020,7 @@
     "translator.access.floatingHint",
     "translator.access.floatingUnsupported",
     "translator.access.login",
-    "translator.access.loginHint",
-    "translator.access.promptTitle",
-    "translator.access.promptBody",
-    "translator.access.promptYes",
-    "translator.access.promptNo",
-    "translator.access.promptLater"
+    "translator.access.loginHint"
   ],
   "guide": [
     "englishGuide.vowelComparison",

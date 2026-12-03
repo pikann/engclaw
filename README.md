@@ -34,7 +34,7 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 - **Pronunciation game**: pass chapters one word at a time and collect stars.
 - **IPA learning**: learn English sounds one by one, by ear and by voice.
 - **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards. Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary; one is the default and the others are a click away.
-- **Translate** (optional): translate with several options to choose from, or have a sentence corrected, through your AI provider. Say what you are writing (an email to your boss, a social media post) for better suggestions, select a word to look it up, and, if you like, open it from any app with a shortcut, tray icon or floating button.
+- **Translate** (optional): translate with several options to choose from, or have a sentence corrected, through your AI provider. Say what you are writing (an email to your boss, a social media post) for better suggestions, select a word to look it up, and open it from any app with a shortcut, tray icon or floating button (quick access is on by default, including start at login; turn it off in Settings → Quick access).
 - **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure.
 
 <p align="center">

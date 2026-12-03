@@ -1294,12 +1294,7 @@
       "floatingHint": "Mažas mygtukas ekrano krašte, virš kitų langų.",
       "floatingUnsupported": "„Wayland“ nepasiekiama: langų negalima išdėstyti ar laikyti viršuje.",
       "login": "Paleisti prisijungus",
-      "loginHint": "Paleidžiama dėkle neatveriant lango.",
-      "promptTitle": "Versti iš bet kurios programos?",
-      "promptBody": "„Engclaw“ gali likti meniu juostoje ar dėkle, o spartusis klavišas atvers greitą vertimą virš to, ką darote.",
-      "promptYes": "Įjungti greitą prieigą",
-      "promptNo": "Ne dabar",
-      "promptLater": "Tai galite pakeisti nustatymuose."
+      "loginHint": "Paleidžiama dėkle neatveriant lango."
     }
   }
 }

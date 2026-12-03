@@ -84,6 +84,11 @@ export class SettingsStore {
     return parsed.success ? parsed.data : QuickAccessSettings.parse({})
   }
 
+  /** Starting values for a profile that has none yet. */
+  initQuickAccess(value: Partial<QuickAccessSettings>): void {
+    if (this.read('quickAccess') === null) this.setQuickAccess(QuickAccessSettings.parse(value))
+  }
+
   setQuickAccess(value: QuickAccessSettings): void {
     this.write('quickAccess', value)
   }

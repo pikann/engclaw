@@ -46,7 +46,7 @@ function Row({
   )
 }
 
-/** Settings → General: the tray, the shortcut, the floating button and starting at login. */
+/** Settings → Quick access: the tray, the shortcut, the floating button and starting at login. */
 export function QuickAccessCard() {
   const { t } = useTranslation()
   const state = useQuickAccess()
@@ -104,7 +104,7 @@ export function QuickAccessCard() {
           hint={t(tray ? 'translator.access.switchHint' : 'translator.access.noTray')}
           checked={on}
           disabled={!tray}
-          onChange={(enabled) => void update({ enabled, asked: true })}
+          onChange={(enabled) => void update({ enabled })}
         />
         <div className="space-y-2 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-2">

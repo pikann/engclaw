@@ -1268,12 +1268,7 @@
       "floatingHint": "Ekran kenarında, diğer pencerelerin üstünde küçük bir düğme.",
       "floatingUnsupported": "Wayland’da yok: pencereler konumlandırılamaz veya üstte tutulamaz.",
       "login": "Oturum açınca başlat",
-      "loginHint": "Pencere açmadan tepside başlar.",
-      "promptTitle": "Her uygulamadan çeviri yapılsın mı?",
-      "promptBody": "Engclaw menü çubuğunda veya tepside kalabilir; bir kısayol, ne yapıyorsanız onun üzerinde hızlı çeviriyi açar.",
-      "promptYes": "Hızlı erişimi aç",
-      "promptNo": "Şimdi değil",
-      "promptLater": "Bunu Ayarlar’dan değiştirebilirsiniz."
+      "loginHint": "Pencere açmadan tepside başlar."
     }
   }
 }

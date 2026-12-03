@@ -1268,12 +1268,7 @@
       "floatingHint": "Kis gomb a képernyő szélén, a többi ablak fölött.",
       "floatingUnsupported": "Waylanden nem érhető el: az ablakokat nem lehet elhelyezni vagy felül tartani.",
       "login": "Indítás bejelentkezéskor",
-      "loginHint": "A tálcán indul, az ablak megnyitása nélkül.",
-      "promptTitle": "Fordítana bármelyik alkalmazásból?",
-      "promptBody": "Az Engclaw a menüsoron vagy a tálcán maradhat, és egy billentyűparancs a munkája fölött nyitja meg a gyorsfordítást.",
-      "promptYes": "Gyorselérés bekapcsolása",
-      "promptNo": "Most nem",
-      "promptLater": "Ezt a Beállításokban módosíthatja."
+      "loginHint": "A tálcán indul, az ablak megnyitása nélkül."
     }
   }
 }

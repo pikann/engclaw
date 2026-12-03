@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useLayout } from '@/components/screens/shell'
 import { HistoryPanel } from '@/components/translate/history-panel'
-import { QuickAccessPrompt } from '@/components/translate/quick-access-prompt'
 import { Translator } from '@/components/translate/translator'
 import { Button } from '@/components/ui/button'
 
@@ -36,7 +35,6 @@ export function TranslatePage() {
           />
         </div>
       </div>
-      <QuickAccessPrompt />
       {history && (
         <HistoryPanel onClose={() => setHistory(false)} className="w-72 shrink-0 border-s" />
       )}

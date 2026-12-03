@@ -1268,12 +1268,7 @@
       "floatingHint": "Maliit na button sa gilid ng screen, nasa ibabaw ng ibang window.",
       "floatingUnsupported": "Hindi available sa Wayland: hindi mailalagay o mapapanatili sa ibabaw ang mga window.",
       "login": "Magsimula sa pag-log in",
-      "loginHint": "Nagsisimula sa tray nang hindi binubuksan ang window.",
-      "promptTitle": "Magsalin mula sa anumang app?",
-      "promptBody": "Puwedeng manatili ang Engclaw sa menu bar o tray, para mabuksan ng shortcut ang mabilisang salin sa ibabaw ng ginagawa mo.",
-      "promptYes": "I-on ang mabilisang access",
-      "promptNo": "Hindi muna",
-      "promptLater": "Mababago mo ito sa Mga Setting."
+      "loginHint": "Nagsisimula sa tray nang hindi binubuksan ang window."
     }
   }
 }

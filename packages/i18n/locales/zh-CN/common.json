@@ -1255,12 +1255,7 @@
       "floatingHint": "位于屏幕边缘、浮在其他窗口之上的小按钮。",
       "floatingUnsupported": "Wayland 下不可用：无法放置窗口或让其保持在最前。",
       "login": "登录时启动",
-      "loginHint": "在托盘中启动，不打开窗口。",
-      "promptTitle": "要在任何应用中翻译吗？",
-      "promptBody": "Engclaw 可以留在菜单栏或托盘中，按快捷键即可在当前工作之上打开快速翻译。",
-      "promptYes": "开启快速访问",
-      "promptNo": "暂时不用",
-      "promptLater": "可在设置中更改。"
+      "loginHint": "在托盘中启动，不打开窗口。"
     }
   }
 }

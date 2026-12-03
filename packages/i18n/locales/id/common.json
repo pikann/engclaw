@@ -1255,12 +1255,7 @@
       "floatingHint": "Tombol kecil di tepi layar, di atas jendela lain.",
       "floatingUnsupported": "Tidak tersedia di Wayland: jendela tidak bisa diposisikan atau ditahan di atas.",
       "login": "Mulai saat masuk",
-      "loginHint": "Mulai di baki tanpa membuka jendela.",
-      "promptTitle": "Terjemahkan dari aplikasi apa pun?",
-      "promptBody": "Engclaw bisa tetap di bilah menu atau baki, sehingga pintasan membuka terjemahan cepat di atas pekerjaan Anda.",
-      "promptYes": "Nyalakan akses cepat",
-      "promptNo": "Nanti saja",
-      "promptLater": "Anda bisa mengubahnya di Pengaturan."
+      "loginHint": "Mulai di baki tanpa membuka jendela."
     }
   }
 }

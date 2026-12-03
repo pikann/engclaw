@@ -1281,12 +1281,7 @@
       "floatingHint": "Un piccolo pulsante sul bordo dello schermo, sopra le altre finestre.",
       "floatingUnsupported": "Non disponibile su Wayland: le finestre non si possono posizionare né tenere in primo piano.",
       "login": "Avvia all’accesso",
-      "loginHint": "Si avvia nell’area di notifica senza aprire la finestra.",
-      "promptTitle": "Tradurre da qualsiasi app?",
-      "promptBody": "Engclaw può restare nella barra dei menu o nell’area di notifica: una scorciatoia apre la traduzione rapida sopra ciò che stai facendo.",
-      "promptYes": "Attiva accesso rapido",
-      "promptNo": "Non ora",
-      "promptLater": "Puoi cambiarlo nelle Impostazioni."
+      "loginHint": "Si avvia nell’area di notifica senza aprire la finestra."
     }
   }
 }

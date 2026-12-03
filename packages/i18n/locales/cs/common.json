@@ -1294,12 +1294,7 @@
       "floatingHint": "Malé tlačítko na okraji obrazovky, nad ostatními okny.",
       "floatingUnsupported": "Ve Waylandu není k dispozici: okna nelze umisťovat ani držet navrchu.",
       "login": "Spouštět po přihlášení",
-      "loginHint": "Spustí se v oznamovací oblasti bez otevření okna.",
-      "promptTitle": "Překládat z libovolné aplikace?",
-      "promptBody": "Engclaw může zůstat na liště nabídek nebo v oznamovací oblasti a zkratka otevře rychlý překlad nad tím, co právě děláte.",
-      "promptYes": "Zapnout rychlý přístup",
-      "promptNo": "Teď ne",
-      "promptLater": "Můžete to změnit v Nastavení."
+      "loginHint": "Spustí se v oznamovací oblasti bez otevření okna."
     }
   }
 }

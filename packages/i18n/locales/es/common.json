@@ -1281,12 +1281,7 @@
       "floatingHint": "Un botón pequeño en el borde de la pantalla, por encima de otras ventanas.",
       "floatingUnsupported": "No disponible en Wayland: no se pueden colocar ventanas ni mantenerlas delante.",
       "login": "Abrir al iniciar sesión",
-      "loginHint": "Arranca en la bandeja sin abrir la ventana.",
-      "promptTitle": "¿Traducir desde cualquier aplicación?",
-      "promptBody": "Engclaw puede quedarse en la barra de menús o la bandeja, y un atajo abre la traducción rápida sobre lo que estés haciendo.",
-      "promptYes": "Activar acceso rápido",
-      "promptNo": "Ahora no",
-      "promptLater": "Puedes cambiarlo en Ajustes."
+      "loginHint": "Arranca en la bandeja sin abrir la ventana."
     }
   }
 }

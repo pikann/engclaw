@@ -1268,12 +1268,7 @@
       "floatingHint": "En liten knapp ved skjermkanten, over andre vinduer.",
       "floatingUnsupported": "Ikke tilgjengelig på Wayland: vinduer kan ikke plasseres eller holdes øverst.",
       "login": "Start ved innlogging",
-      "loginHint": "Starter i statusfeltet uten å åpne vinduet.",
-      "promptTitle": "Oversette fra hvilken som helst app?",
-      "promptBody": "Engclaw kan bli liggende i menylinjen eller statusfeltet, så en hurtigtast åpner hurtigoversettelsen over det du holder på med.",
-      "promptYes": "Slå på hurtigtilgang",
-      "promptNo": "Ikke nå",
-      "promptLater": "Du kan endre dette i Innstillinger."
+      "loginHint": "Starter i statusfeltet uten å åpne vinduet."
     }
   }
 }

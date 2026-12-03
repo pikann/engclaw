@@ -1268,12 +1268,7 @@
       "floatingHint": "En liten knapp vid skärmkanten, ovanför andra fönster.",
       "floatingUnsupported": "Inte tillgängligt på Wayland: fönster kan inte placeras eller hållas överst.",
       "login": "Starta vid inloggning",
-      "loginHint": "Startar i systemfältet utan att öppna fönstret.",
-      "promptTitle": "Översätta från vilken app som helst?",
-      "promptBody": "Engclaw kan stanna i menyraden eller systemfältet, så öppnar ett kortkommando snabböversättningen ovanpå det du gör.",
-      "promptYes": "Slå på snabbåtkomst",
-      "promptNo": "Inte nu",
-      "promptLater": "Du kan ändra det i Inställningar."
+      "loginHint": "Startar i systemfältet utan att öppna fönstret."
     }
   }
 }

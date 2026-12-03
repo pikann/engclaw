@@ -1436,20 +1436,20 @@ export const TranslationHistoryDeleteRequest = z.object({ id: z.string().max(64)
 
 /** Quick access: staying in the tray, the global shortcut, the quick window and the floating button. */
 export const QuickAccessSettings = z.object({
-  enabled: z.boolean().default(false),
-  /** The one-time question has been answered. */
-  asked: z.boolean().default(false),
+  /** Everything is on out of the box (D69). */
+  enabled: z.boolean().default(true),
   /** Empty when the shortcut is turned off. */
   shortcut: z.string().max(60).default('Alt+Shift+T'),
-  floating: z.boolean().default(false),
-  startAtLogin: z.boolean().default(false),
+  floating: z.boolean().default(true),
+  startAtLogin: z.boolean().default(true),
+  /** The system's login item has been set up for these defaults. */
+  loginItemSet: z.boolean().default(false),
   /** The first close of the main window was explained. */
   toldStillRunning: z.boolean().default(false),
 })
 export type QuickAccessSettings = z.infer<typeof QuickAccessSettings>
 export const QuickAccessPatch = z.strictObject({
   enabled: z.boolean().optional(),
-  asked: z.boolean().optional(),
   shortcut: z.string().max(60).optional(),
   floating: z.boolean().optional(),
   startAtLogin: z.boolean().optional(),

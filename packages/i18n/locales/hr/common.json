@@ -1281,12 +1281,7 @@
       "floatingHint": "Mali gumb na rubu zaslona, iznad drugih prozora.",
       "floatingUnsupported": "Nije dostupno na Waylandu: prozori se ne mogu postavljati ni držati na vrhu.",
       "login": "Pokreni pri prijavi",
-      "loginHint": "Pokreće se u paleti bez otvaranja prozora.",
-      "promptTitle": "Prevoditi iz bilo koje aplikacije?",
-      "promptBody": "Engclaw može ostati na traci izbornika ili u paleti, a prečac otvara brzi prijevod iznad onoga što radite.",
-      "promptYes": "Uključi brzi pristup",
-      "promptNo": "Ne sada",
-      "promptLater": "To možete promijeniti u Postavkama."
+      "loginHint": "Pokreće se u paleti bez otvaranja prozora."
     }
   }
 }

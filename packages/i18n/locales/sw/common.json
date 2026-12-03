@@ -1268,12 +1268,7 @@
       "floatingHint": "Kitufe kidogo kwenye ukingo wa skrini, juu ya madirisha mengine.",
       "floatingUnsupported": "Hakipatikani kwenye Wayland: madirisha hayawezi kuwekwa mahali au kubaki juu.",
       "login": "Anza wakati wa kuingia",
-      "loginHint": "Huanza kwenye trei bila kufungua dirisha.",
-      "promptTitle": "Utafsiri kutoka programu yoyote?",
-      "promptBody": "Engclaw inaweza kubaki kwenye upau wa menyu au trei, ili njia ya mkato ifungue tafsiri ya haraka juu ya unachofanya.",
-      "promptYes": "Washa ufikiaji wa haraka",
-      "promptNo": "Si sasa",
-      "promptLater": "Unaweza kubadilisha hili katika Mipangilio."
+      "loginHint": "Huanza kwenye trei bila kufungua dirisha."
     }
   }
 }

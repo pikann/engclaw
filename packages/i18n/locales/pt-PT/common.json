@@ -1281,12 +1281,7 @@
       "floatingHint": "Um pequeno botão na margem do ecrã, por cima das outras janelas.",
       "floatingUnsupported": "Indisponível no Wayland: não é possível posicionar janelas nem mantê-las à frente.",
       "login": "Iniciar ao iniciar sessão",
-      "loginHint": "Arranca no tabuleiro sem abrir a janela.",
-      "promptTitle": "Traduzir a partir de qualquer aplicação?",
-      "promptBody": "O Engclaw pode ficar na barra de menus ou no tabuleiro, e um atalho abre a tradução rápida sobre o que estiver a fazer.",
-      "promptYes": "Ligar o acesso rápido",
-      "promptNo": "Agora não",
-      "promptLater": "Pode alterar isto nas Definições."
+      "loginHint": "Arranca no tabuleiro sem abrir a janela."
     }
   }
 }

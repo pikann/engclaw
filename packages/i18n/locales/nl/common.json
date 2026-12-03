@@ -1268,12 +1268,7 @@
       "floatingHint": "Een kleine knop aan de schermrand, boven andere vensters.",
       "floatingUnsupported": "Niet beschikbaar op Wayland: vensters kunnen niet worden geplaatst of bovenop gehouden.",
       "login": "Starten bij aanmelden",
-      "loginHint": "Start in het systeemvak zonder het venster te openen.",
-      "promptTitle": "Vanuit elke app vertalen?",
-      "promptBody": "Engclaw kan in de menubalk of het systeemvak blijven, zodat een sneltoets snel vertalen opent boven waar je mee bezig bent.",
-      "promptYes": "Snelle toegang aanzetten",
-      "promptNo": "Niet nu",
-      "promptLater": "Je kunt dit wijzigen in Instellingen."
+      "loginHint": "Start in het systeemvak zonder het venster te openen."
     }
   }
 }

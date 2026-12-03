@@ -1294,12 +1294,7 @@
       "floatingHint": "Mały przycisk przy krawędzi ekranu, nad innymi oknami.",
       "floatingUnsupported": "Niedostępne w Wayland: okien nie można umieszczać ani trzymać na wierzchu.",
       "login": "Uruchamiaj po zalogowaniu",
-      "loginHint": "Uruchamia się w zasobniku bez otwierania okna.",
-      "promptTitle": "Tłumaczyć z każdej aplikacji?",
-      "promptBody": "Engclaw może zostać na pasku menu lub w zasobniku, a skrót otworzy szybkie tłumaczenie nad tym, co robisz.",
-      "promptYes": "Włącz szybki dostęp",
-      "promptNo": "Nie teraz",
-      "promptLater": "Możesz to zmienić w Ustawieniach."
+      "loginHint": "Uruchamia się w zasobniku bez otwierania okna."
     }
   }
 }

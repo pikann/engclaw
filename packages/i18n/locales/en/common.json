@@ -1274,12 +1274,7 @@
       "floatingHint": "A small button at the screen edge, above other windows.",
       "floatingUnsupported": "Not available on Wayland: windows cannot be placed or kept on top.",
       "login": "Start at login",
-      "loginHint": "Starts in the tray without opening the window.",
-      "promptTitle": "Translate from any app?",
-      "promptBody": "Engclaw can stay in the menu bar or tray, so a shortcut opens quick translate over whatever you are doing.",
-      "promptYes": "Turn on quick access",
-      "promptNo": "Not now",
-      "promptLater": "You can change this in Settings."
+      "loginHint": "Starts in the tray without opening the window."
     }
   }
 }

@@ -1281,12 +1281,7 @@
       "floatingHint": "Maza poga ekrāna malā, virs citiem logiem.",
       "floatingUnsupported": "Wayland nav pieejams: logus nevar novietot vai paturēt virspusē.",
       "login": "Palaist pierakstoties",
-      "loginHint": "Palaižas teknē, neatverot logu.",
-      "promptTitle": "Tulkot no jebkuras lietotnes?",
-      "promptBody": "Engclaw var palikt izvēļņu joslā vai teknē, un īsinājumtaustiņš atvērs ātro tulkošanu virs tā, ko darāt.",
-      "promptYes": "Ieslēgt ātro piekļuvi",
-      "promptNo": "Ne tagad",
-      "promptLater": "To var mainīt iestatījumos."
+      "loginHint": "Palaižas teknē, neatverot logu."
     }
   }
 }

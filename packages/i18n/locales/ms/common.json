@@ -1255,12 +1255,7 @@
       "floatingHint": "Butang kecil di tepi skrin, di atas tetingkap lain.",
       "floatingUnsupported": "Tidak tersedia pada Wayland: tetingkap tidak boleh diletakkan atau dikekalkan di atas.",
       "login": "Mula semasa log masuk",
-      "loginHint": "Bermula di dulang tanpa membuka tetingkap.",
-      "promptTitle": "Terjemah daripada mana-mana aplikasi?",
-      "promptBody": "Engclaw boleh kekal di bar menu atau dulang, supaya pintasan membuka terjemahan pantas di atas kerja anda.",
-      "promptYes": "Hidupkan akses pantas",
-      "promptNo": "Bukan sekarang",
-      "promptLater": "Anda boleh mengubahnya dalam Tetapan."
+      "loginHint": "Bermula di dulang tanpa membuka tetingkap."
     }
   }
 }

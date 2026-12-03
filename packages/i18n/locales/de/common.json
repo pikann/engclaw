@@ -1268,12 +1268,7 @@
       "floatingHint": "Eine kleine Schaltfläche am Bildschirmrand, über anderen Fenstern.",
       "floatingUnsupported": "Unter Wayland nicht verfügbar: Fenster lassen sich nicht platzieren oder im Vordergrund halten.",
       "login": "Beim Anmelden starten",
-      "loginHint": "Startet im Infobereich, ohne das Fenster zu öffnen.",
-      "promptTitle": "Aus jeder App übersetzen?",
-      "promptBody": "Engclaw kann in der Menüleiste oder im Infobereich bleiben. So öffnet ein Tastenkürzel die Schnellübersetzung über dem, was du gerade tust.",
-      "promptYes": "Schnellzugriff einschalten",
-      "promptNo": "Nicht jetzt",
-      "promptLater": "Du kannst das in den Einstellungen ändern."
+      "loginHint": "Startet im Infobereich, ohne das Fenster zu öffnen."
     }
   }
 }

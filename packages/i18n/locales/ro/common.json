@@ -1281,12 +1281,7 @@
       "floatingHint": "Un buton mic la marginea ecranului, peste celelalte ferestre.",
       "floatingUnsupported": "Indisponibil pe Wayland: ferestrele nu pot fi așezate sau ținute deasupra.",
       "login": "Pornește la autentificare",
-      "loginHint": "Pornește în zona de notificare fără să deschidă fereastra.",
-      "promptTitle": "Traduci din orice aplicație?",
-      "promptBody": "Engclaw poate rămâne în bara de meniu sau în zona de notificare, iar o scurtătură deschide traducerea rapidă peste ce faci.",
-      "promptYes": "Activează accesul rapid",
-      "promptNo": "Nu acum",
-      "promptLater": "Poți schimba asta în Setări."
+      "loginHint": "Pornește în zona de notificare fără să deschidă fereastra."
     }
   }
 }

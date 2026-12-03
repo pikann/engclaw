@@ -970,23 +970,16 @@ export function QuickAccessSettings({ state }: { state: AccessState }) {
   )
 }
 
-/** Drawn in place rather than as a live dialog, so every frame of the gallery can show one. */
-export function QuickAccessNotice({ kind }: { kind: 'prompt' | 'stillRunning' }) {
+/** Drawn in place rather than as a live dialog. */
+export function QuickAccessNotice() {
   const { t } = useTranslation()
   const k = (key: string) => t(`screens.translate.access.${key}`)
-  const prompt = kind === 'prompt'
   return (
     <div className="bg-background max-w-md space-y-3 rounded-lg border p-6 shadow-lg">
-      <h3 className="text-lg font-semibold">{k(prompt ? 'promptTitle' : 'closedTitle')}</h3>
-      <p className="text-muted-foreground text-sm">{k(prompt ? 'promptBody' : 'closedBody')}</p>
-      {prompt && <p className="text-muted-foreground text-xs">{k('promptLater')}</p>}
+      <h3 className="text-lg font-semibold">{k('closedTitle')}</h3>
+      <p className="text-muted-foreground text-sm">{k('closedBody')}</p>
       <div className="flex flex-wrap justify-end gap-2">
-        {prompt && (
-          <Button size="sm" variant="outline">
-            {k('promptNo')}
-          </Button>
-        )}
-        <Button size="sm">{k(prompt ? 'promptYes' : 'ok')}</Button>
+        <Button size="sm">{k('ok')}</Button>
       </div>
     </div>
   )

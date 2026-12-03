@@ -1268,12 +1268,7 @@
       "floatingHint": "En lille knap ved skærmkanten, over andre vinduer.",
       "floatingUnsupported": "Ikke tilgængelig på Wayland: vinduer kan ikke placeres eller holdes øverst.",
       "login": "Start ved login",
-      "loginHint": "Starter i bakken uden at åbne vinduet.",
-      "promptTitle": "Oversætte fra en hvilken som helst app?",
-      "promptBody": "Engclaw kan blive i menulinjen eller bakken, så en genvej åbner hurtig oversættelse oven på det, du laver.",
-      "promptYes": "Slå hurtig adgang til",
-      "promptNo": "Ikke nu",
-      "promptLater": "Du kan ændre det i Indstillinger."
+      "loginHint": "Starter i bakken uden at åbne vinduet."
     }
   }
 }

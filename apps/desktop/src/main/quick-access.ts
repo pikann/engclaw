@@ -137,7 +137,21 @@ export class QuickAccess {
     for (const w of BrowserWindow.getAllWindows()) w.webContents.send(IPC.quickAccessChanged, state)
   }
 
-  /** Makes the tray, shortcut, windows and login item match the settings. */
+  /** At launch: shows what the settings ask for, and sets up the login item the first time. */
+  start(): void {
+    this.apply()
+    // Only once: setting it at every launch would undo a removal in the system's own settings.
+    if (this.settings.loginItemSet || !app.isPackaged) return
+    this.applyLoginItem()
+    this.host.settings.setQuickAccess({ ...this.settings, loginItemSet: true })
+  }
+
+  /** Whether quick access will keep the app in the tray. */
+  get wanted(): boolean {
+    return this.settings.enabled && this.hasTray
+  }
+
+  /** Makes the tray, shortcut and windows match the settings. */
   apply(): void {
     const s = this.settings
     const on = s.enabled && this.hasTray
@@ -209,7 +223,8 @@ export class QuickAccess {
     // Development builds must not add themselves to the developer's login items.
     if (!app.isPackaged) return
     const { enabled, startAtLogin } = this.settings
-    const open = enabled && startAtLogin
+    // Without a tray, a login start would leave an app nobody can reach.
+    const open = enabled && startAtLogin && this.hasTray
     if (process.platform !== 'linux') {
       app.setLoginItemSettings({ openAtLogin: open, args: [HIDDEN_START_ARG] })
       return
@@ -256,7 +271,7 @@ export class QuickAccess {
           enabled: this.floatingSupport === 'available',
           click: (item) => void this.update({ floating: item.checked }),
         },
-        { label: t('tray.settings'), click: () => this.host.showMain('/settings') },
+        { label: t('tray.settings'), click: () => this.host.showMain('/settings?tab=quick') },
         { type: 'separator' },
         { label: t('tray.quit'), click: () => app.quit() },
       ]),
@@ -437,7 +452,10 @@ export class QuickAccess {
       Menu.buildFromTemplate([
         { label: t('tray.quick'), click: () => this.openQuick() },
         { label: t('tray.hideFloating'), click: () => void this.update({ floating: false }) },
-        { label: t('tray.floatingSettings'), click: () => this.host.showMain('/settings') },
+        {
+          label: t('tray.floatingSettings'),
+          click: () => this.host.showMain('/settings?tab=quick'),
+        },
       ]).popup({ window: win })
     }
   }

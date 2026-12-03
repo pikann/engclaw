@@ -77,8 +77,8 @@ const TRAY: [TrayPlatform, string][] = [
 ]
 
 const ACCESS: [AccessState, string][] = [
-  ['off', 'Off (default)'],
-  ['on', 'On'],
+  ['off', 'Off'],
+  ['on', 'On (default)'],
   ['recording', 'Recording a shortcut'],
   ['taken', 'Shortcut taken'],
   ['invalid', 'Shortcut invalid'],
@@ -226,12 +226,9 @@ export function ScreensTranslate() {
                   </Frame>
                 ))}
               </Section>
-              <Section title="Quick access: one-time prompt and first close">
-                <Frame id="access-prompt" title="Asked once, on the first visit to Translate">
-                  <QuickAccessNotice kind="prompt" />
-                </Frame>
+              <Section title="Quick access: first close">
                 <Frame id="access-closed" title="First time the window is closed">
-                  <QuickAccessNotice kind="stillRunning" />
+                  <QuickAccessNotice />
                 </Frame>
               </Section>
               <Section title="Quick access: settings">

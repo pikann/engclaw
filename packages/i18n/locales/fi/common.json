@@ -1268,12 +1268,7 @@
       "floatingHint": "Pieni painike näytön reunassa muiden ikkunoiden päällä.",
       "floatingUnsupported": "Ei saatavilla Waylandissa: ikkunoita ei voi sijoittaa eikä pitää päällimmäisenä.",
       "login": "Käynnistä kirjautuessa",
-      "loginHint": "Käynnistyy ilmoitusalueelle avaamatta ikkunaa.",
-      "promptTitle": "Käännetäänkö mistä tahansa sovelluksesta?",
-      "promptBody": "Engclaw voi jäädä valikkoriville tai ilmoitusalueelle, jolloin pikanäppäin avaa pikakäännöksen tekemisesi päälle.",
-      "promptYes": "Ota pikakäyttö käyttöön",
-      "promptNo": "Ei nyt",
-      "promptLater": "Voit muuttaa tätä asetuksissa."
+      "loginHint": "Käynnistyy ilmoitusalueelle avaamatta ikkunaa."
     }
   }
 }

@@ -1255,12 +1255,7 @@
       "floatingHint": "位於螢幕邊緣、浮在其他視窗上方的小按鈕。",
       "floatingUnsupported": "Wayland 下無法使用：無法放置視窗或讓它保持在最上層。",
       "login": "登入時啟動",
-      "loginHint": "在系統匣中啟動，不開啟視窗。",
-      "promptTitle": "要在任何應用程式中翻譯嗎？",
-      "promptBody": "Engclaw 可以留在選單列或系統匣，按快速鍵即可在目前工作上方開啟快速翻譯。",
-      "promptYes": "開啟快速存取",
-      "promptNo": "暫時不要",
-      "promptLater": "可在設定中變更。"
+      "loginHint": "在系統匣中啟動，不開啟視窗。"
     }
   }
 }

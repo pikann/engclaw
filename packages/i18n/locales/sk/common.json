@@ -1294,12 +1294,7 @@
       "floatingHint": "Malé tlačidlo na okraji obrazovky, nad ostatnými oknami.",
       "floatingUnsupported": "Vo Waylande nie je k dispozícii: okná nemožno umiestňovať ani držať navrchu.",
       "login": "Spúšťať po prihlásení",
-      "loginHint": "Spustí sa v oblasti oznámení bez otvorenia okna.",
-      "promptTitle": "Prekladať z ľubovoľnej aplikácie?",
-      "promptBody": "Engclaw môže ostať v paneli ponúk alebo v oblasti oznámení a skratka otvorí rýchly preklad nad tým, čo práve robíte.",
-      "promptYes": "Zapnúť rýchly prístup",
-      "promptNo": "Teraz nie",
-      "promptLater": "Môžete to zmeniť v Nastaveniach."
+      "loginHint": "Spustí sa v oblasti oznámení bez otvorenia okna."
     }
   }
 }

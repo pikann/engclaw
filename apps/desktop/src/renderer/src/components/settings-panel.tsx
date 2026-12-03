@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Trash2,
+  Zap,
 } from 'lucide-react'
 import type { AppSettings } from '@engclaw/ipc-contract'
 import { setThemePreference, useThemePreference, type ThemePreference } from '@/lib/theme'
@@ -41,6 +42,7 @@ const THEMES = ['system', 'light', 'dark'] as const satisfies readonly ThemePref
 
 const SECTIONS = [
   { id: 'general', icon: SlidersHorizontal, label: 'settings.general' },
+  { id: 'quick', icon: Zap, label: 'translator.access.title' },
   { id: 'models', icon: Mic, label: 'models.title' },
   { id: 'dictionaries', icon: BookOpen, label: 'screens.onboarding.done.row.dictionary' },
   { id: 'agent', icon: Bot, label: 'settings.llm.title' },
@@ -164,7 +166,11 @@ export function SettingsPanel() {
           ))}
         </TabsList>
 
-        <TabsContent value="general" className="min-w-0 space-y-8 outline-none">
+        <TabsContent value="quick" className="min-w-0 outline-none">
+          <QuickAccessCard />
+        </TabsContent>
+
+        <TabsContent value="general" className="min-w-0 outline-none">
           <Section title={t('settings.general')}>
             <div className={rows}>
               <SettingRow label={t('settings.language')} hint={t('settings.languageHint')}>
@@ -284,7 +290,6 @@ export function SettingsPanel() {
               )}
             </div>
           </Section>
-          <QuickAccessCard />
         </TabsContent>
         <TabsContent value="models" className="min-w-0 outline-none">
           <Section title={t('models.title')} hint={t('settings.modelsHint')}>

@@ -294,12 +294,13 @@ void app.whenReady().then(async () => {
     headless,
   })
   quickAccess.registerHandlers()
-  quickAccess.apply()
   const atLogin = process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin
   // A login start opens no window, as long as the tray is there to open one from.
-  if (isHiddenStart(process.argv, atLogin) && quickAccess.keepsRunning)
-    quickAccess.startedInBackground()
-  else openMain()
+  const hidden = isHiddenStart(process.argv, atLogin) && quickAccess.wanted
+  // The main window comes first, before the floating button's.
+  if (!hidden) openMain()
+  quickAccess.start()
+  if (hidden) quickAccess.startedInBackground()
   app.on('activate', () => openMain())
   if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())
   registerTtsHandlers(

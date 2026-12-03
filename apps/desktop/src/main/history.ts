@@ -29,6 +29,10 @@ export function registerStoreHandlers(onDeleteAll: () => void = () => {}): Store
     // Unpackaged builds only: E2E tests start on Home.
     skip: !app.isPackaged && process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] === '1',
   })
+  // Unpackaged builds only: E2E tests run without the tray, global shortcut and floating button
+  // unless they are about them.
+  if (!app.isPackaged && process.env['ENGCLAW_E2E_QUICK_ACCESS_OFF'] === '1')
+    store.settings.initQuickAccess({ enabled: false })
   const parent = (e: Electron.IpcMainInvokeEvent) => BrowserWindow.fromWebContents(e.sender)
 
   handle(IPC.historySave, (req) => store.history.save(req))

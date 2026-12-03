@@ -1268,12 +1268,7 @@
       "floatingHint": "Väike nupp ekraani servas, teiste akende kohal.",
       "floatingUnsupported": "Waylandis pole saadaval: aknaid ei saa paigutada ega peal hoida.",
       "login": "Käivita sisselogimisel",
-      "loginHint": "Käivitub salves akent avamata.",
-      "promptTitle": "Kas tõlkida igast rakendusest?",
-      "promptBody": "Engclaw võib jääda menüüribale või salve ning kiirklahv avab kiirtõlke sinu töö kohal.",
-      "promptYes": "Lülita kiirjuurdepääs sisse",
-      "promptNo": "Mitte praegu",
-      "promptLater": "Saad seda seadetes muuta."
+      "loginHint": "Käivitub salves akent avamata."
     }
   }
 }
