@@ -1,11 +1,15 @@
-import { expect, test, type ElectronApplication } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
 import type { EngclawApi } from '@engclaw/ipc-contract'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { mdict, mobi, starDict } from '../src/main/dictionary-import/fixtures'
 import { seriousViolations } from './support/axe'
 import { launchApp } from './support/launch'
+import { buildPack } from './support/pack'
 
 function fixtures() {
   const dir = mkdtempSync(join(tmpdir(), 'engclaw-dictionaries-'))
@@ -232,4 +236,91 @@ test('the word page shows the default dictionary, switches, falls back and finds
   await expect(page.getByTestId('word-page')).toContainText('Definitions')
   expect(errors).toEqual([])
   await app.close()
+})
+
+test('a pack is downloaded only when asked, works after, updates and can be removed', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'engclaw-packs-'))
+  let served = buildPack(dir, '1', 'nước (bản một)')
+  const requests: string[] = []
+  const server = createServer((req, res) => {
+    requests.push(req.url!)
+    res.end(served)
+  })
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const catalog = (version: string) => {
+    const path = join(dir, `catalog-${version}.json`)
+    writeFileSync(
+      path,
+      JSON.stringify({
+        models: [
+          {
+            id: 'pack-en-vi',
+            name: 'English – Vietnamese',
+            license: 'CC BY-SA 4.0',
+            repo: 'owner/dictionaries',
+            type: 'dataset',
+            revision: version,
+            dictionary: { learningLanguage: 'en', targetLanguage: 'vi', version, entries: 1 },
+            files: [
+              {
+                path: 'packs/pack-en-vi.dict.sqlite',
+                size: served.length,
+                sha256: createHash('sha256').update(served).digest('hex'),
+              },
+            ],
+          },
+        ],
+      }),
+    )
+    return path
+  }
+  const env = (version: string) => ({
+    ENGCLAW_E2E_DICTIONARY_CATALOG: catalog(version),
+    ENGCLAW_E2E_MODELS_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+  })
+  const settings = async (page: Page) => {
+    await page.getByTestId('nav-settings').click()
+    await page.getByTestId('settings-tab-dictionaries').click()
+  }
+
+  Object.assign(process.env, env('1'))
+  const first = await launchApp()
+  await settings(first.page)
+  await first.page.getByTestId('more-dictionaries').click()
+  const offer = first.page.getByTestId('offer-pack-en-vi')
+  await expect(offer).toContainText('CC BY-SA 4.0')
+  expect(requests).toEqual([])
+  expect(await seriousViolations(first.page)).toEqual([])
+  await offer.getByRole('button', { name: /Download/ }).click()
+  await expect(first.page.getByTestId('dictionary-pack-en-vi')).toContainText('Downloaded')
+  await expect(offer).toBeHidden()
+  expect(requests).toEqual(['/datasets/owner/dictionaries/resolve/1/packs/pack-en-vi.dict.sqlite'])
+  await first.app.close()
+
+  served = buildPack(dir, '2', 'nước (bản hai)')
+  Object.assign(process.env, env('2'))
+  const second = await launchApp({ userData: first.userData })
+  const meaning = () =>
+    second.page.evaluate(async () => {
+      const found = await (window as unknown as { engclaw: EngclawApi }).engclaw.dictionary.lookup({
+        word: 'water',
+      })
+      return JSON.stringify(found.results.find((r) => r.dictionaryId === 'pack-en-vi')?.entries)
+    })
+  // Offline, the installed pack still answers.
+  expect(await meaning()).toContain('bản một')
+  await settings(second.page)
+  await expect(second.page.getByTestId('update-pack-en-vi')).toBeVisible()
+  await second.page.getByRole('button', { name: /Update:/ }).click()
+  await expect(second.page.getByTestId('update-pack-en-vi')).toBeHidden()
+  expect(await meaning()).toContain('bản hai')
+
+  await second.page.getByRole('button', { name: 'Delete: English – Vietnamese' }).click()
+  await second.page.getByTestId('dictionary-delete-confirm').click()
+  await second.page.getByTestId('more-dictionaries').click()
+  await expect(second.page.getByTestId('offer-pack-en-vi')).toBeVisible()
+  await second.app.close()
+  server.close()
+  delete process.env['ENGCLAW_E2E_DICTIONARY_CATALOG']
+  delete process.env['ENGCLAW_E2E_MODELS_URL']
 })

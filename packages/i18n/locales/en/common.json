@@ -1144,7 +1144,7 @@
   },
   "dictionaries": {
     "hint": "The dictionaries you look words up in. The default answers first; you can switch to the others at lookup.",
-    "empty": "Only the built-in dictionary so far. Import one of your own above.",
+    "empty": "Only the built-in dictionary so far. Download a ready-made dictionary below, or import one of your own above.",
     "entries_one": "{{formatted}} entry",
     "entries_other": "{{formatted}} entries",
     "moveUp": "Move {{name}} up",
@@ -1170,6 +1170,7 @@
       "too-large": "This dictionary is too large to import.",
       "failed": "The import failed. Check that there is enough free disk space and try again."
     },
-    "fallback": "“{{missing}}” has no entry for this word. Showing {{from}}."
+    "fallback": "“{{missing}}” has no entry for this word. Showing {{from}}.",
+    "noSpace": "Not enough free disk space for this dictionary."
   }
 }

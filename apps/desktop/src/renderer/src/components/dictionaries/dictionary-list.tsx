@@ -15,17 +15,23 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
+import { PackStatus } from '@/components/dictionaries/pack-download'
 import { isLastInUse } from '@/lib/dictionaries'
+import { formatBytes, isolateLtr } from '@/lib/format'
+import type { useDictionaryPacks } from '@/lib/use-dictionary-packs'
 import type { useDictionaries } from '@/lib/use-dictionaries'
 
 /** The installed dictionaries of one learning language, in lookup order. */
 export function DictionaryList({
   language,
   dictionaries,
+  downloads,
   label,
 }: {
   language: LearningLanguage
   dictionaries: ReturnType<typeof useDictionaries>
+  /** The pack downloads, for installed packs that have a newer version. */
+  downloads?: ReturnType<typeof useDictionaryPacks>
   label: string
 }) {
   const { t, i18n } = useTranslation()
@@ -48,6 +54,7 @@ export function DictionaryList({
       <ul aria-label={label} className="space-y-2" data-testid={`dictionaries-${language}`}>
         {list.map((d, i) => {
           const { name } = d
+          const update = downloads?.packs?.find((p) => p.id === d.id && p.updateAvailable)
           return (
             <DictionaryRow
               key={d.id}
@@ -62,6 +69,27 @@ export function DictionaryList({
               onToggle={(on) => void dictionaries.setEnabled(d.id, on)}
               onDefault={() => void dictionaries.setDefault(d.id)}
             >
+              {update && downloads && (
+                <>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-sm" data-testid={`update-${d.id}`}>
+                      {t('models.updateAvailable')}
+                    </span>
+                    {!update.downloading && (
+                      <Button
+                        variant="outline"
+                        size="xs"
+                        aria-label={`${t('models.update')}: ${name}`}
+                        onClick={() => void downloads.download(d.id)}
+                      >
+                        {t('models.update')} ·{' '}
+                        {isolateLtr(formatBytes(update.sizeBytes, i18n.language))}
+                      </Button>
+                    )}
+                  </div>
+                  <PackStatus pack={update} downloads={downloads} />
+                </>
+              )}
               {(list.length > 1 || d.origin !== 'builtin') && (
                 <div className="flex flex-wrap gap-1 pt-1">
                   <Button

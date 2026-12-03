@@ -1034,6 +1034,23 @@ export const DictionaryResource = z.object({
 })
 export type DictionaryResource = z.infer<typeof DictionaryResource>
 
+/** A ready-made dictionary the app can download. */
+export const DictionaryPack = z.object({
+  id: DictionaryId,
+  name: z.string(),
+  learningLanguage: LearningLanguage,
+  targetLanguage: LocaleTag,
+  license: z.string(),
+  sizeBytes: z.number().int().min(0),
+  entries: z.number().int().min(0),
+  installed: z.boolean(),
+  /** Installed, and this version of the app lists a newer one. */
+  updateAvailable: z.boolean(),
+  downloading: z.boolean(),
+})
+export type DictionaryPack = z.infer<typeof DictionaryPack>
+export const DictionaryPackRequest = z.object({ id: DictionaryId }).strict()
+
 export const DictionaryImportFormat = z.enum(['stardict', 'mdict', 'mobi'])
 export type DictionaryImportFormat = z.infer<typeof DictionaryImportFormat>
 export const DictionaryImportError = z.enum([
@@ -1360,6 +1377,10 @@ export const IPC = {
   dictionaryRemove: 'dictionary:remove',
   dictionaryLookup: 'dictionary:lookup',
   dictionaryResource: 'dictionary:resource',
+  dictionaryPacks: 'dictionary:packs',
+  dictionaryPackDownload: 'dictionary:packDownload',
+  dictionaryPackCancel: 'dictionary:packCancel',
+  dictionaryPackProgress: 'dictionary:packProgress',
   dictionaryImportPick: 'dictionary:importPick',
   dictionaryImportDrop: 'dictionary:importDrop',
   dictionaryImportStart: 'dictionary:importStart',
@@ -1511,6 +1532,12 @@ export const invokeChannels = {
     request: DictionaryResourceRequest,
     response: DictionaryResource.nullable(),
   },
+  [IPC.dictionaryPacks]: {
+    request: DictionaryListRequest.optional(),
+    response: z.array(DictionaryPack),
+  },
+  [IPC.dictionaryPackDownload]: { request: DictionaryPackRequest, response: ModelOpResult },
+  [IPC.dictionaryPackCancel]: { request: DictionaryPackRequest, response: z.null() },
   [IPC.dictionaryImportPick]: {
     request: DictionaryImportPickRequest,
     response: DictionaryImportInspectResult,
@@ -1596,6 +1623,7 @@ export const invokeChannels = {
 
 /** Main -> renderer push channels and their payload schemas. */
 export const eventChannels = {
+  [IPC.dictionaryPackProgress]: ModelProgress,
   [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
   [IPC.settingsOpenLanguagePicker]: z.null(),
@@ -1706,6 +1734,12 @@ export interface EngclawApi {
     lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
     /** A picture, sound or style sheet an installed dictionary carries. */
     resource(req: z.infer<typeof DictionaryResourceRequest>): Promise<DictionaryResource | null>
+    /** The ready-made dictionaries on offer for a learning language. */
+    packs(req?: z.infer<typeof DictionaryListRequest>): Promise<DictionaryPack[]>
+    /** Downloads or updates a pack. Nothing is fetched except through this. */
+    downloadPack(req: { id: string }): Promise<ModelOpResult>
+    cancelPack(req: { id: string }): Promise<null>
+    onPackProgress(cb: (progress: ModelProgress) => void): () => void
     /** Opens the file dialog, then reads what was chosen. */
     importPick(req: { token: string }): Promise<DictionaryImportInspectResult>
     importFiles(req: { token: string }, files: File[]): Promise<DictionaryImportInspectResult>

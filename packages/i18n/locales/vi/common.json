@@ -1132,7 +1132,7 @@
   },
   "dictionaries": {
     "hint": "Các từ điển bạn dùng để tra từ. Từ điển mặc định trả lời trước; khi tra bạn có thể chuyển sang từ điển khác.",
-    "empty": "Hiện chỉ có từ điển tích hợp sẵn. Hãy nhập từ điển của bạn ở phía trên.",
+    "empty": "Hiện chỉ có từ điển tích hợp sẵn. Hãy tải một từ điển có sẵn ở dưới, hoặc nhập từ điển của bạn ở trên.",
     "entries_other": "{{formatted}} mục từ",
     "moveUp": "Đưa {{name}} lên",
     "moveDown": "Đưa {{name}} xuống",
@@ -1157,6 +1157,7 @@
       "too-large": "Từ điển này quá lớn để nhập.",
       "failed": "Nhập không thành công. Hãy kiểm tra dung lượng đĩa còn trống rồi thử lại."
     },
-    "fallback": "“{{missing}}” không có từ này. Đang hiện {{from}}."
+    "fallback": "“{{missing}}” không có từ này. Đang hiện {{from}}.",
+    "noSpace": "Không đủ dung lượng đĩa trống cho từ điển này."
   }
 }

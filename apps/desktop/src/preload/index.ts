@@ -127,6 +127,10 @@ const api: EngclawApi = {
     remove: (req) => invoke(IPC.dictionaryRemove, req),
     lookup: (req) => invoke(IPC.dictionaryLookup, req),
     resource: (req) => invoke(IPC.dictionaryResource, req),
+    packs: (req) => invoke(IPC.dictionaryPacks, req),
+    downloadPack: (req) => invoke(IPC.dictionaryPackDownload, req),
+    cancelPack: (req) => invoke(IPC.dictionaryPackCancel, req),
+    onPackProgress: (cb) => subscribe(IPC.dictionaryPackProgress, cb),
     importPick: (req) => invoke(IPC.dictionaryImportPick, req),
     importFiles: (req, files) =>
       invoke(IPC.dictionaryImportDrop, {

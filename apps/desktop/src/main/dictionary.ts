@@ -4,12 +4,15 @@ import createImportWorker from './dictionary-import/worker?nodeWorker'
 import { ImportService } from './dictionary-import/service'
 import { t } from './i18n'
 import Database from 'better-sqlite3'
-import { statSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { getRoot, getWord, listRootOrigins, listRoots, searchWords } from '@engclaw/dictionary'
 import { IPC, type LearningLanguage } from '@engclaw/ipc-contract'
 import { BUILTIN_CHINESE, BUILTIN_ENGLISH, DictionaryLibrary } from './dictionary-library'
+import { DictionaryPacks } from './dictionary-packs'
 import { mergeResults } from './dictionary-search'
+import { modelFetch, op } from './models'
+import { Catalog } from '@engclaw/models'
 import { handle } from './ipc'
 import type { Store } from './store'
 import { WordImageService } from './word-image'
@@ -29,6 +32,23 @@ const size = (path: string): number => {
 }
 
 const libraryDirectory = (): string => join(app.getPath('userData'), 'dictionaries')
+
+/** The packs this version of the app offers; an unreadable list means none. */
+function loadPackCatalog(): Catalog {
+  const file =
+    // Unpackaged builds only: E2E tests point the app at a stub catalog.
+    (!app.isPackaged && process.env['ENGCLAW_E2E_DICTIONARY_CATALOG']) ||
+    join(
+      app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources'),
+      'dictionaries.json',
+    )
+  try {
+    return Catalog.parse(JSON.parse(readFileSync(file, 'utf8')))
+  } catch (error) {
+    console.error('[dictionaries] cannot load dictionaries.json', error)
+    return { models: [] }
+  }
+}
 
 const IMPORT_EXTENSIONS = [
   'ifo',
@@ -153,6 +173,20 @@ export function registerDictionaryHandlers(
   handle(IPC.dictionaryRemove, ({ language, id }) => library.remove(language, id))
   handle(IPC.dictionaryLookup, ({ word, language }) => library.lookup(learning(language), word))
   handle(IPC.dictionaryResource, ({ id, name }) => library.resource(id, name))
+  const packs = new DictionaryPacks(loadPackCatalog(), library, {
+    directory: join(libraryDirectory(), '.downloads'),
+    fetch: modelFetch,
+    onProgress: (progress) => {
+      for (const w of BrowserWindow.getAllWindows())
+        w.webContents.send(IPC.dictionaryPackProgress, progress)
+    },
+  })
+  handle(IPC.dictionaryPacks, (req) => packs.list(learning(req?.language)))
+  handle(IPC.dictionaryPackDownload, ({ id }) => op(() => packs.download(id)))
+  handle(IPC.dictionaryPackCancel, ({ id }) => {
+    packs.cancel(id)
+    return null
+  })
   const imports = new ImportService(
     libraryDirectory(),
     library,
