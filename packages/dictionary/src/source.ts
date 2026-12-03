@@ -97,6 +97,7 @@ export function createSourceWriter(db: SqlWriteDb, meta: SourceMeta) {
     if (norm) key.run(norm, kind, id)
   }
   const link = (id: number, form: string) => addKey(id, form, KEY_FORM)
+  const targets = db.prepare('SELECT entry_id AS id FROM keys WHERE norm = ? AND kind < 2 LIMIT 4')
 
   return {
     /** Returns the entry's id, or null when it has no headword or no content. */
@@ -119,6 +120,12 @@ export function createSourceWriter(db: SqlWriteDb, meta: SourceMeta) {
     },
     /** Adds another way to reach an entry already written (synonym files, entry links). */
     addForm: link,
+    /** Leads `form` to whatever `target` already finds; false while the target is unknown. */
+    addLink(form: string, target: string): boolean {
+      const found = targets.all(normalizeKey(target)) as { id: number }[]
+      for (const { id } of found) link(id, form)
+      return found.length > 0
+    },
     /** A bundled picture, sound or style sheet; the first one stored under a name wins. */
     addResource(name: string, data: Uint8Array): void {
       resource.run(name, data)

@@ -1,5 +1,5 @@
 /** Builders for the small dictionaries and archives the import tests use. */
-import { crc32, deflateRawSync, gzipSync } from 'node:zlib'
+import { crc32, deflateRawSync, deflateSync, gzipSync } from 'node:zlib'
 
 const u32 = (n: number): Buffer => {
   const b = Buffer.alloc(4)
@@ -93,4 +93,113 @@ export function tar(files: Record<string, Buffer>): Buffer {
     return [header, data, Buffer.alloc((512 - (data.length % 512)) % 512)]
   })
   return Buffer.concat([...blocks, Buffer.alloc(1024)])
+}
+
+export interface MdictFixture {
+  entries: [key: string, value: string | Buffer][]
+  header?: Record<string, string>
+  version?: '1.2' | '2.0'
+  /** 0 stored, 1 LZO (a single literal run), 2 zlib. */
+  compression?: 0 | 1 | 2
+  resources?: boolean
+}
+
+/** The shortest valid LZO1X stream: everything as one run of literals, then the end marker. */
+function lzoLiterals(data: Buffer): Buffer {
+  let rest = data.length - 18
+  const length: number[] = [0]
+  if (data.length <= 238) length[0] = data.length + 17
+  else {
+    for (; rest > 255; rest -= 255) length.push(0)
+    length.push(rest)
+  }
+  return Buffer.concat([Buffer.from(length), data, Buffer.from([0x11, 0, 0])])
+}
+
+export function mdict(fixture: MdictFixture): Buffer {
+  const modern = (fixture.version ?? '2.0') === '2.0'
+  const kind = fixture.compression ?? 2
+  const encoding = fixture.header?.['Encoding'] ?? 'UTF-8'
+  const wide = fixture.resources || encoding === 'UTF-16'
+  const text = (s: string) => Buffer.from(s, wide ? 'utf16le' : 'utf8')
+  const nul = Buffer.alloc(wide ? 2 : 1)
+  const num = (n: number): Buffer => {
+    const b = Buffer.alloc(modern ? 8 : 4)
+    if (modern) b.writeBigUInt64BE(BigInt(n))
+    else b.writeUInt32BE(n)
+    return b
+  }
+  const block = (data: Buffer): Buffer => {
+    const head = Buffer.alloc(8)
+    head.writeUInt32LE(kind)
+    const body = kind === 2 ? deflateSync(data) : kind === 1 ? lzoLiterals(data) : data
+    return Buffer.concat([head, body])
+  }
+  const records = fixture.entries.map(([, v]) =>
+    typeof v === 'string' ? Buffer.concat([text(v), nul]) : v,
+  )
+  let offset = 0
+  const keys = Buffer.concat(
+    fixture.entries.map(([key], i) => {
+      const row = Buffer.concat([num(offset), text(key), nul])
+      offset += records[i]!.length
+      return row
+    }),
+  )
+  const keyBlock = block(keys)
+  const boundary = (key: string) => {
+    const length = Buffer.alloc(modern ? 2 : 1)
+    if (modern) length.writeUInt16BE(text(key).length / nul.length)
+    else length.writeUInt8(text(key).length / nul.length)
+    return Buffer.concat([length, text(key), ...(modern ? [nul] : [])])
+  }
+  const index = Buffer.concat([
+    num(fixture.entries.length),
+    boundary(fixture.entries[0]![0]),
+    boundary(fixture.entries.at(-1)![0]),
+    num(keyBlock.length),
+    num(keys.length),
+  ])
+  const head = Buffer.alloc(8)
+  head.writeUInt32LE(2)
+  const keyIndex = modern ? Buffer.concat([head, deflateSync(index)]) : index
+  const all = Buffer.concat(records)
+  const recordBlock = block(all)
+  const attributes = {
+    GeneratedByEngineVersion: fixture.version ?? '2.0',
+    Encrypted: 'No',
+    ...(fixture.resources ? {} : { Encoding: encoding, Format: 'Html' }),
+    ...fixture.header,
+  }
+  const tag = fixture.resources ? 'Library_Data' : 'Dictionary'
+  const header = Buffer.from(
+    `<${tag} ${Object.entries(attributes)
+      .map(
+        ([k, v]) =>
+          `${k}="${v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')}"`,
+      )
+      .join(' ')}/>\r\n\0`,
+    'utf16le',
+  )
+  const check = Buffer.alloc(4)
+  return Buffer.concat([
+    u32(header.length),
+    header,
+    check,
+    num(1),
+    num(fixture.entries.length),
+    ...(modern ? [num(index.length)] : []),
+    num(keyIndex.length),
+    num(keyBlock.length),
+    ...(modern ? [check] : []),
+    keyIndex,
+    keyBlock,
+    num(1),
+    num(fixture.entries.length),
+    num((modern ? 8 : 4) * 2),
+    num(recordBlock.length),
+    num(recordBlock.length),
+    num(all.length),
+    recordBlock,
+  ])
 }

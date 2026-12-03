@@ -18,6 +18,7 @@ import {
   type Progress,
   type StagedFile,
 } from './common'
+import { openMdict } from './mdict'
 import { openStarDict } from './stardict'
 
 export type WriteDb = SqlWriteDb & { close(): void }
@@ -80,6 +81,7 @@ export async function openImport(
     throw new ImportError('unsupported', 'there is more than one dictionary; import one at a time')
   const main = found[0]!
   if (/\.ifo$/i.test(main.name)) return openStarDict(main, files, workDirectory, limits)
+  if (/\.mdx$/i.test(main.name)) return openMdict(main, files, limits)
   throw new ImportError('unsupported', 'this format cannot be imported yet')
 }
 
