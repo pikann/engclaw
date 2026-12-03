@@ -24,21 +24,25 @@ import { openStarDict } from './stardict'
 export type WriteDb = SqlWriteDb & { close(): void }
 export type OpenDb = (path: string) => WriteDb
 
+/** What may sit beside a picked file, by format: the other parts of the same dictionary. */
+const FAMILIES: [picked: RegExp, parts: RegExp][] = [
+  [/\.(ifo|idx|idx\.gz|dict|dict\.dz|syn)$/i, /^(ifo|idx|idx\.gz|dict|dict\.dz|syn)$/i],
+  [/\.(mdx|mdd)$/i, /^(mdx|mdd|\d+\.mdd|css)$/i],
+]
+
 /** Files that belong to a picked file: same folder, same name, and StarDict's `res` folder. */
 function companions(path: string): StagedFile[] {
   const directory = dirname(path)
   const name = basename(path)
-  const stem = name.replace(/\.(ifo|idx|idx\.gz|dict|dict\.dz|syn|mdx|mobi|prc|azw)$/i, '')
-  if (stem === name) return [{ name, path }]
+  const family = FAMILIES.find(([picked]) => picked.test(name))
+  if (!family) return [{ name, path }]
+  const stem = name.replace(/(\.\d+\.mdd|\.idx\.gz|\.dict\.dz|\.[a-z]+)$/i, '')
   const related = (other: string) =>
-    other.startsWith(`${stem}.`) &&
-    /^(ifo|idx|idx\.gz|dict|dict\.dz|syn|mdx|mdd|\d+\.mdd|mobi|prc|azw|css)$/i.test(
-      other.slice(stem.length + 1),
-    )
+    other.startsWith(`${stem}.`) && family[1].test(other.slice(stem.length + 1))
   const files: StagedFile[] = readdirSync(directory, { withFileTypes: true })
     .filter((e) => e.isFile() && (e.name === name || related(e.name)))
     .map((e) => ({ name: e.name, path: join(directory, e.name) }))
-  if (/\.(ifo|idx|dict|dict\.dz)$/i.test(name)) {
+  if (family === FAMILIES[0]) {
     try {
       for (const e of readdirSync(join(directory, 'res'), { withFileTypes: true }))
         if (e.isFile()) files.push({ name: `res/${e.name}`, path: join(directory, 'res', e.name) })

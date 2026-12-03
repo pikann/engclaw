@@ -1141,5 +1141,34 @@
       "correct": "Word {{index}}: correct",
       "wrong": "Word {{index}}: missed"
     }
+  },
+  "dictionaries": {
+    "hint": "The dictionaries you look words up in. The default answers first; you can switch to the others at lookup.",
+    "empty": "Only the built-in dictionary so far. Import one of your own above.",
+    "entries_one": "{{formatted}} entry",
+    "entries_other": "{{formatted}} entries",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "deleteImported": "The dictionary is removed from Engclaw. Your original files are not touched; you can import them again.",
+    "deletePack": "The dictionary is removed from this computer. You can download it again.",
+    "listFailed": "The dictionaries could not be listed.",
+    "import": {
+      "reading": "Reading the files…",
+      "done": "{{name}} is imported and is now the default."
+    },
+    "confirm": {
+      "title": "Import this dictionary?",
+      "name": "Name",
+      "from": "Language of the words",
+      "to": "Language of the definitions"
+    },
+    "importError": {
+      "unsupported": "This is not a supported dictionary. Choose one StarDict, MDict or Kindle dictionary with all its files.",
+      "protected": "This file is encrypted or protected by DRM, so it cannot be imported.",
+      "not-dictionary": "This file is not a dictionary.",
+      "invalid": "The file is damaged or incomplete.",
+      "too-large": "This dictionary is too large to import.",
+      "failed": "The import failed. Check that there is enough free disk space and try again."
+    }
   }
 }

@@ -1129,5 +1129,33 @@
       "correct": "Từ {{index}}: đúng",
       "wrong": "Từ {{index}}: sai"
     }
+  },
+  "dictionaries": {
+    "hint": "Các từ điển bạn dùng để tra từ. Từ điển mặc định trả lời trước; khi tra bạn có thể chuyển sang từ điển khác.",
+    "empty": "Hiện chỉ có từ điển tích hợp sẵn. Hãy nhập từ điển của bạn ở phía trên.",
+    "entries_other": "{{formatted}} mục từ",
+    "moveUp": "Đưa {{name}} lên",
+    "moveDown": "Đưa {{name}} xuống",
+    "deleteImported": "Từ điển sẽ bị gỡ khỏi Engclaw. Tệp gốc của bạn không bị động đến; bạn có thể nhập lại.",
+    "deletePack": "Từ điển sẽ bị gỡ khỏi máy này. Bạn có thể tải lại.",
+    "listFailed": "Không liệt kê được từ điển.",
+    "import": {
+      "reading": "Đang đọc tệp…",
+      "done": "Đã nhập {{name}} và đặt làm mặc định."
+    },
+    "confirm": {
+      "title": "Nhập từ điển này?",
+      "name": "Tên",
+      "from": "Ngôn ngữ của từ",
+      "to": "Ngôn ngữ của định nghĩa"
+    },
+    "importError": {
+      "unsupported": "Đây không phải từ điển được hỗ trợ. Hãy chọn một từ điển StarDict, MDict hoặc Kindle cùng đầy đủ các tệp.",
+      "protected": "Tệp này được mã hóa hoặc có DRM nên không thể nhập.",
+      "not-dictionary": "Tệp này không phải từ điển.",
+      "invalid": "Tệp bị hỏng hoặc thiếu phần.",
+      "too-large": "Từ điển này quá lớn để nhập.",
+      "failed": "Nhập không thành công. Hãy kiểm tra dung lượng đĩa còn trống rồi thử lại."
+    }
   }
 }

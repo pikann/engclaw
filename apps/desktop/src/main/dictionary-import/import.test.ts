@@ -128,6 +128,20 @@ describe('StarDict import', () => {
     await expect(run([join(other, 'notes.txt')])).rejects.toMatchObject({ code: 'unsupported' })
   })
 
+  it('takes only the picked format when other dictionaries share the name', async () => {
+    const root = put({
+      ...starDict({ entries: ENTRIES }),
+      'tiny.mobi': Buffer.from('x'),
+      'tiny.mdx': Buffer.from('x'),
+      'tiny.mdd': Buffer.from('x'),
+    })
+    const names = async (pick: string) =>
+      (await stageFiles([join(root, pick)], join(dir, 'work'))).map((f) => f.name).sort()
+    expect(await names('tiny.ifo')).toEqual(['tiny.dict', 'tiny.idx', 'tiny.ifo'])
+    expect(await names('tiny.mdx')).toEqual(['tiny.mdd', 'tiny.mdx'])
+    expect(await names('tiny.mobi')).toEqual(['tiny.mobi'])
+  })
+
   it('gives the same dictionary the same id', () => {
     expect(importedId(choice)).toBe(importedId({ ...choice, name: ' tiny ' }))
     expect(importedId(choice)).not.toBe(importedId({ ...choice, targetLanguage: 'fr' }))

@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
+  BookOpen,
   Bot,
   CheckCircle2,
   Database,
@@ -17,6 +18,7 @@ import { cn } from '@/lib/utils'
 import { PronunciationGuideLanguageSelect } from '@/lib/learning-language'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { LlmProviderPanel } from '@/components/llm-provider-panel'
+import { DictionariesPanel } from '@/components/dictionaries/dictionaries-panel'
 import { LicensesPanel } from '@/components/licenses-panel'
 import { ModelsPanel } from '@/components/models-panel'
 import { PrivacyPanel } from '@/components/privacy-panel'
@@ -39,6 +41,7 @@ const THEMES = ['system', 'light', 'dark'] as const satisfies readonly ThemePref
 const SECTIONS = [
   { id: 'general', icon: SlidersHorizontal, label: 'settings.general' },
   { id: 'models', icon: Mic, label: 'models.title' },
+  { id: 'dictionaries', icon: BookOpen, label: 'screens.onboarding.done.row.dictionary' },
   { id: 'agent', icon: Bot, label: 'settings.llm.title' },
   { id: 'data', icon: Database, label: 'settings.data' },
   { id: 'privacy', icon: ShieldCheck, label: 'settings.privacy' },
@@ -285,6 +288,9 @@ export function SettingsPanel() {
           <Section title={t('models.title')} hint={t('settings.modelsHint')}>
             <ModelsPanel />
           </Section>
+        </TabsContent>
+        <TabsContent value="dictionaries" className="min-w-0 outline-none">
+          <DictionariesPanel />
         </TabsContent>
         <TabsContent value="agent" className="min-w-0 outline-none">
           <Section title={t('settings.llm.title')}>
