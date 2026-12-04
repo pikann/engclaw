@@ -126,8 +126,7 @@
     "hint": "Hutumika kwa mifano unayosikia na kama kielelezo cha kutathmini rekodi zako.",
     "female": "Ya kike",
     "male": "Ya kiume",
-    "sample": "Cheza sampuli",
-    "switchHint": "Hubadilisha mifano na kielelezo kinachotumika kutoa alama."
+    "sample": "Cheza sampuli"
   },
   "reference": {
     "pinyinFallback": "Mfano huu unatumia pinyin iliyozalishwa kiotomatiki. Angalia namba za toni, au weka herufi za Kichina, ili kusikia neno.",

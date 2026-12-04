@@ -126,8 +126,7 @@
     "hint": "Wordt gebruikt voor de voorbeelden die je hoort en als referentie waarmee je opnames worden beoordeeld.",
     "female": "Vrouw",
     "male": "Man",
-    "sample": "Voorbeeld afspelen",
-    "switchHint": "Wijzigt de voorbeelden en de referentie voor de score."
+    "sample": "Voorbeeld afspelen"
   },
   "reference": {
     "pinyinFallback": "Dit voorbeeld gebruikt gesynthetiseerde pinyin. Controleer de toonnummers of voer Chinese tekens in om het woord te horen.",

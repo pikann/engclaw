@@ -35,7 +35,7 @@ async function practiceSentence(page: Page) {
   await page.getByTestId('practice-text').fill('Hello there')
 }
 
-test('the practice voice is chosen in Settings or beside the reference, and survives a restart', async () => {
+test('the practice voice is chosen only in Settings, and survives a restart', async () => {
   const first = await launchApp()
   try {
     const { app, page } = first
@@ -60,21 +60,19 @@ test('the practice voice is chosen in Settings or beside the reference, and surv
     await waitForCalls(app, 'tts')
     expect((await callLog(app)).tts[0]!.text).toBe(SAMPLE)
 
-    // The same choice beside "Hear the reference", changed from the keyboard.
-    await practiceSentence(page)
-    const card = page.getByTestId('practice-card')
-    const beside = card.getByTestId('practice-voice-male')
-    await expect(beside).toHaveAttribute('aria-checked', 'true')
-    await expect(card.getByTestId('practice-voice')).toHaveAccessibleDescription(
-      'Changes the examples and the reference used for scoring.',
-    )
-    await beside.focus()
+    // Changed from the keyboard.
+    await male.focus()
     await page.keyboard.press('ArrowLeft')
-    await expect(card.getByTestId('practice-voice-female')).toBeFocused()
+    await expect(female).toBeFocused()
     await page.keyboard.press('Space')
     await expect.poll(() => savedVoice(page)).toBe('female')
-    await beside.click()
+    await male.click()
     await expect.poll(() => savedVoice(page)).toBe('male')
+
+    // Settings is the only place that offers the choice.
+    await practiceSentence(page)
+    await expect(page.getByTestId('practice-card').getByTestId('hear-reference')).toBeVisible()
+    await expect(page.getByTestId('practice-card').getByTestId('practice-voice')).toHaveCount(0)
   } finally {
     await first.app.close()
   }

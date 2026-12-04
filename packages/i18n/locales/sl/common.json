@@ -128,8 +128,7 @@
     "hint": "Uporablja se za primere, ki jih poslušate, in kot vzorec, po katerem se ocenjujejo vaši posnetki.",
     "female": "Ženski",
     "male": "Moški",
-    "sample": "Predvajaj vzorec",
-    "switchHint": "Spremeni primere in vzorec za ocenjevanje."
+    "sample": "Predvajaj vzorec"
   },
   "reference": {
     "pinyinFallback": "Ta primer uporablja sintetiziran pinjin. Preverite številke tonov ali vnesite kitajske znake, da slišite besedo.",

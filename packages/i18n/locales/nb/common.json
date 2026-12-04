@@ -126,8 +126,7 @@
     "hint": "Brukes i eksemplene du hører, og som referansen opptakene dine vurderes mot.",
     "female": "Kvinne",
     "male": "Mann",
-    "sample": "Spill av prøve",
-    "switchHint": "Endrer eksemplene og referansen for vurderingen."
+    "sample": "Spill av prøve"
   },
   "reference": {
     "pinyinFallback": "Dette eksempelet bruker syntetisert pinyin. Sjekk tonenumrene eller skriv inn kinesiske tegn for å høre ordet.",

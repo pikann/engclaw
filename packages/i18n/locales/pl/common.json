@@ -128,8 +128,7 @@
     "hint": "Używany w przykładach, których słuchasz, i jako wzorzec do oceny Twoich nagrań.",
     "female": "Żeński",
     "male": "Męski",
-    "sample": "Odtwórz próbkę",
-    "switchHint": "Zmienia przykłady i wzorzec używany do oceny."
+    "sample": "Odtwórz próbkę"
   },
   "reference": {
     "pinyinFallback": "Ten przykład używa syntetyzowanego pinyin. Sprawdź numery tonów lub wpisz chińskie znaki, aby usłyszeć słowo.",

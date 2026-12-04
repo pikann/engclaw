@@ -125,8 +125,7 @@
     "hint": "Dipakai untuk contoh yang Anda dengar dan sebagai acuan penilaian rekaman Anda.",
     "female": "Perempuan",
     "male": "Laki-laki",
-    "sample": "Putar sampel",
-    "switchHint": "Mengubah contoh dan acuan yang dipakai untuk penilaian."
+    "sample": "Putar sampel"
   },
   "reference": {
     "pinyinFallback": "Contoh ini memakai pinyin sintetis. Periksa nomor nada atau masukkan aksara Mandarin untuk mendengar kata tersebut.",

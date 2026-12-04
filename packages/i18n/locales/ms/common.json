@@ -125,8 +125,7 @@
     "hint": "Digunakan untuk contoh yang anda dengar dan sebagai rujukan bagi menilai rakaman anda.",
     "female": "Perempuan",
     "male": "Lelaki",
-    "sample": "Mainkan sampel",
-    "switchHint": "Mengubah contoh dan rujukan yang digunakan untuk markah."
+    "sample": "Mainkan sampel"
   },
   "reference": {
     "pinyinFallback": "Contoh ini menggunakan pinyin sintesis. Semak nombor nada atau taip aksara Cina untuk mendengar perkataan itu.",

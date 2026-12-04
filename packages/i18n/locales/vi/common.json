@@ -125,8 +125,7 @@
     "hint": "Dùng cho các ví dụ bạn nghe và làm chuẩn để chấm điểm bản ghi âm của bạn.",
     "female": "Nữ",
     "male": "Nam",
-    "sample": "Nghe thử",
-    "switchHint": "Thay đổi cả ví dụ và giọng chuẩn dùng để chấm điểm."
+    "sample": "Nghe thử"
   },
   "reference": {
     "pinyinFallback": "Mẫu này dùng giọng pinyin tổng hợp. Kiểm tra số thanh hoặc nhập chữ Hán để nghe theo từ.",

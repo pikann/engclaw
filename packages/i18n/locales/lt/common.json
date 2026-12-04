@@ -128,8 +128,7 @@
     "hint": "Naudojamas girdimiems pavyzdžiams ir kaip etalonas, pagal kurį vertinami jūsų įrašai.",
     "female": "Moteriškas",
     "male": "Vyriškas",
-    "sample": "Paleisti pavyzdį",
-    "switchHint": "Pakeičia pavyzdžius ir vertinimo etaloną."
+    "sample": "Paleisti pavyzdį"
   },
   "reference": {
     "pinyinFallback": "Šis pavyzdys naudoja sintezuotą pinyin. Patikrinkite tonų numerius arba įveskite kiniškus ženklus, kad išgirstumėte žodį.",

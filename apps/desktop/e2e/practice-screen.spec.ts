@@ -4,6 +4,9 @@ import axe from 'axe-core'
 import { join, resolve } from 'node:path'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { launchApp } from './support/launch'
+import { chooseLearningLanguage } from './support/learning-language'
+import { stubSpeech } from './support/speech-stubs'
 
 const wav = resolve(__dirname, '../../../tests/golden/audio/bundled-developer.wav')
 
@@ -69,6 +72,77 @@ test('both tabs fit and pass axe at every window size, theme and language', asyn
     }
   }
   await app.close()
+})
+
+test('the pronunciation guide sits beside the text and leaves the record button in view', async () => {
+  const app = await launch()
+  const page = await app.firstWindow()
+  await page.getByTestId('nav-practice').click()
+  await page.getByTestId('practice-mode-sentence').click()
+  const text = page.getByTestId('practice-text')
+  await text.click()
+  await page.keyboard.type('The weather is really lovely this morning, so we walked to school.')
+  // Typing keeps the field: the guide filling in beside it does not move the cursor away.
+  await expect(text).toBeFocused()
+  const guide = page.getByTestId('practice-guide')
+  for (const [w, h] of SIZES) {
+    await app.evaluate(
+      ({ BrowserWindow }, [cw, ch]) => BrowserWindow.getAllWindows()[0]?.setContentSize(cw!, ch!),
+      [w, h],
+    )
+    const label = `${w}x${h}`
+    await expect(page.getByTestId('practice-record'), label).toBeInViewport({ ratio: 1 })
+    const field = (await text.boundingBox())!
+    const side = (await guide.boundingBox())!
+    expect(side.x, label).toBeGreaterThan(field.x + field.width)
+  }
+  await app.close()
+})
+
+/** Collects every sound the mouth beside the guide goes through from now on. */
+const watchMouth = (page: Page) =>
+  page.evaluate(() => {
+    const seen: string[] = []
+    Object.assign(window, { mouthSounds: seen })
+    const root = document.querySelector('[data-testid="guide-mouth"]')!
+    new MutationObserver(() => {
+      const phone = root.querySelector('[data-testid="tongue"]')!.getAttribute('data-phone')
+      if (phone && seen.at(-1) !== phone) seen.push(phone)
+    }).observe(root, { subtree: true, attributes: true, attributeFilter: ['data-phone'] })
+  })
+const mouthSounds = (page: Page) =>
+  page.evaluate(() => (window as unknown as { mouthSounds: string[] }).mouthSounds.join(' '))
+
+test('the mouth beside the guide follows the reference and the picked word', async () => {
+  const { app, page } = await launchApp()
+  try {
+    await stubSpeech(app, { tts: [{ reply: { ok: true, seconds: 2 } }] })
+    await page.getByTestId('nav-practice').click()
+    await page.getByTestId('practice-mode-sentence').click()
+    await page.getByTestId('practice-text').fill('We see')
+    const guide = page.getByTestId('practice-guide')
+    const tongue = guide.getByTestId('guide-mouth').getByTestId('tongue')
+    // Still until asked.
+    await expect(tongue).toHaveAttribute('data-phone', '')
+    await watchMouth(page)
+    await guide.getByTestId('hear-reference').click()
+    await expect.poll(() => mouthSounds(page)).toMatch(/^w i.* s i/)
+    await expect(tongue).toHaveAttribute('data-phone', '')
+    await watchMouth(page)
+    await guide.getByRole('button', { name: 'see', exact: true }).click()
+    await expect.poll(() => mouthSounds(page)).toMatch(/^s i/)
+
+    await chooseLearningLanguage(page, 'zh')
+    await page.getByTestId('nav-practice').click()
+    await page.getByTestId('practice-mode-sentence').click()
+    await page.getByTestId('practice-text').fill('hǎo bā')
+    await expect(guide.getByTestId('guide-mouth')).toBeVisible()
+    await watchMouth(page)
+    await guide.getByRole('button', { name: /bā/ }).first().click()
+    await expect.poll(() => mouthSounds(page)).toBe('p a')
+  } finally {
+    await app.close()
+  }
 })
 
 test('each tab keeps its own draft and shows it on the other tab', async () => {

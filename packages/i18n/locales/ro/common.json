@@ -127,8 +127,7 @@
     "hint": "Este folosită pentru exemplele pe care le asculți și ca reper pentru notarea înregistrărilor tale.",
     "female": "Feminină",
     "male": "Masculină",
-    "sample": "Redă o mostră",
-    "switchHint": "Schimbă exemplele și reperul folosit la notare."
+    "sample": "Redă o mostră"
   },
   "reference": {
     "pinyinFallback": "Acest exemplu folosește pinyin sintetizat. Verificați numerele tonurilor sau introduceți caractere chinezești pentru a auzi cuvântul.",

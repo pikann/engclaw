@@ -8,7 +8,7 @@ import { setThemePreference, useThemePreference } from '@/lib/theme'
 
 addGalleryStrings()
 
-/** Dev/test-only gallery of the approved practice voice setting and quick switch (ENGC-236). */
+/** Dev/test-only gallery of the approved practice voice setting (ENGC-236). */
 export function ScreensVoice() {
   const { t } = useTranslation()
   const theme = useThemePreference()
@@ -44,21 +44,6 @@ export function ScreensVoice() {
                 <PracticeVoiceSwitch labelledBy="voice-setting" />
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-base font-semibold">Practice: next to “Hear the reference”</h2>
-          <div className="border-border bg-card space-y-3 rounded-xl border p-4 shadow-xs">
-            <p className="text-sm">The weather is really lovely this morning.</p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm">
-                <Volume2 />
-                {t('reference.hear')}
-              </Button>
-              <PracticeVoiceSwitch testId="practice-voice-switch" />
-            </div>
-            <p className="text-muted-foreground text-xs">{t('voice.switchHint')}</p>
           </div>
         </section>
       </div>

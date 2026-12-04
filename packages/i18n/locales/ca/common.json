@@ -127,8 +127,7 @@
     "hint": "S’utilitza per als exemples que escoltes i com a referència per puntuar les teves gravacions.",
     "female": "Femenina",
     "male": "Masculina",
-    "sample": "Reprodueix una mostra",
-    "switchHint": "Canvia els exemples i la referència per puntuar."
+    "sample": "Reprodueix una mostra"
   },
   "reference": {
     "pinyinFallback": "Aquest exemple fa servir pinyin sintetitzat. Comproveu els números dels tons o escriviu caràcters xinesos per sentir la paraula.",

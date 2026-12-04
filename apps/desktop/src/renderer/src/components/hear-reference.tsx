@@ -1,10 +1,9 @@
 import { useLearningLanguage } from '@/lib/learning-language'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DownloadModelsButton, useModelDownload } from '@/components/download-models'
-import { PracticeVoiceSwitch } from '@/components/practice-voice'
 import { usePracticeVoice } from '@/lib/practice-voice'
 import { playPcm, playSlowPcm } from '@/lib/audio'
 import type { Playback } from '@/lib/mouth-sync'
@@ -36,7 +35,6 @@ export function HearReference({
   onPlaybackStart,
   onPlaybackStop,
   testId,
-  voiceSwitch = false,
 }: Sample & {
   variant?: 'outline' | 'ghost'
   disabled?: boolean
@@ -48,14 +46,10 @@ export function HearReference({
   /** The clip was cut short; not called when it plays to its end. */
   onPlaybackStop?: () => void
   testId?: string
-  /** Offers the female / male practice voice beside the button (English only). */
-  voiceSwitch?: boolean
 }) {
   const language = useLearningLanguage()
   const { t } = useTranslation()
   const voice = usePracticeVoice()
-  const voiceHintId = useId()
-  const offersVoice = voiceSwitch && language === 'en' && !ipa
   const [state, setState] = useState<State>('idle')
   const [rate, setRate] = useState<number>(defaultRate)
   const [active, setActive] = useState<SampleId>('hear-reference')
@@ -187,13 +181,7 @@ export function HearReference({
             </Button>
           )
         })}
-        {offersVoice && <PracticeVoiceSwitch describedBy={voiceHintId} disabled={disabled} />}
       </div>
-      {offersVoice && (
-        <p id={voiceHintId} className="text-muted-foreground text-xs">
-          {t('voice.switchHint')}
-        </p>
-      )}
       {speedControls && (
         <div role="group" aria-label={t('ds.player.speed')} className="flex flex-wrap gap-1">
           {([0.75, 1] as const).map((option) => (

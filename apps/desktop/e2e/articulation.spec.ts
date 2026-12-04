@@ -78,6 +78,8 @@ test.describe('practice result word box', () => {
     await expect(box.getByTestId('tongue')).toBeVisible()
     await expect(box.getByTestId('word-hear')).toBeEnabled()
     await expect(page.getByTestId('mouth-play')).toHaveCount(0)
+    // The reference guide on this page leaves the mouth to the word box.
+    await expect(page.getByTestId('mouth')).toHaveCount(1)
     await app.close()
   })
 

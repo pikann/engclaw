@@ -127,8 +127,7 @@
     "hint": "Usata per gli esempi che ascolti e come riferimento per valutare le tue registrazioni.",
     "female": "Femminile",
     "male": "Maschile",
-    "sample": "Ascolta un campione",
-    "switchHint": "Cambia gli esempi e il riferimento usato per il punteggio."
+    "sample": "Ascolta un campione"
   },
   "reference": {
     "pinyinFallback": "Questo esempio usa pinyin sintetizzato. Controlla i numeri dei toni o inserisci caratteri cinesi per ascoltare la parola.",

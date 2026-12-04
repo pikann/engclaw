@@ -127,8 +127,7 @@
     "hint": "Koristi se za primjere koje slušate i kao uzor prema kojem se ocjenjuju vaše snimke.",
     "female": "Ženski",
     "male": "Muški",
-    "sample": "Pusti uzorak",
-    "switchHint": "Mijenja primjere i uzor za ocjenjivanje."
+    "sample": "Pusti uzorak"
   },
   "reference": {
     "pinyinFallback": "Ovaj primjer koristi sintetizirani pinyin. Provjerite brojeve tonova ili unesite kineske znakove da biste čuli riječ.",

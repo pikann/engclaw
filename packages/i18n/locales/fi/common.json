@@ -126,8 +126,7 @@
     "hint": "Käytetään kuulemissasi esimerkeissä ja vertailukohtana, johon nauhoituksiasi verrataan pisteytyksessä.",
     "female": "Nainen",
     "male": "Mies",
-    "sample": "Toista näyte",
-    "switchHint": "Vaihtaa esimerkit ja pisteytyksen vertailukohdan."
+    "sample": "Toista näyte"
   },
   "reference": {
     "pinyinFallback": "Tämä esimerkki käyttää syntetisoitua pinyiniä. Tarkista äänteiden numerot tai kirjoita kiinalaisia merkkejä kuullaksesi sanan.",

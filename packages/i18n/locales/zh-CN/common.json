@@ -125,8 +125,7 @@
     "hint": "用于播放示例，也是给你的录音打分时的参照。",
     "female": "女声",
     "male": "男声",
-    "sample": "试听",
-    "switchHint": "同时更改示例和评分参照。"
+    "sample": "试听"
   },
   "reference": {
     "pinyinFallback": "此示例使用合成的拼音。请检查声调数字，或输入汉字来听这个词。",

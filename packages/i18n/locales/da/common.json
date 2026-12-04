@@ -126,8 +126,7 @@
     "hint": "Bruges til de eksempler, du hører, og som den reference, dine optagelser bedømmes ud fra.",
     "female": "Kvinde",
     "male": "Mand",
-    "sample": "Afspil prøve",
-    "switchHint": "Ændrer eksemplerne og referencen til bedømmelsen."
+    "sample": "Afspil prøve"
   },
   "reference": {
     "pinyinFallback": "Dette eksempel bruger syntetiseret pinyin. Tjek tonetallene, eller skriv kinesiske tegn for at høre ordet.",

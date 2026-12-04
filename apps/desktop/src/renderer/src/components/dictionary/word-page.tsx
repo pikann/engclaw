@@ -14,7 +14,6 @@ import { ASK_KINDS, type AskKind } from '@/lib/ask-agent'
 import { formatIpa, groupSenses, mergeRelated, type RelatedItem } from '@/lib/dictionary'
 import { useDictionaryRoot, useWordImage, type Loadable } from '@/lib/use-dictionary'
 import { useWordArticulation } from '@/lib/use-word-articulation'
-import { PracticeVoiceSwitch } from '@/components/practice-voice'
 import { cn } from '@/lib/utils'
 
 const RELATED_LIMIT = 12
@@ -395,7 +394,6 @@ function EnglishWord({
           ) : (
             <HearReference text={word.word} variant="ghost" />
           )}
-          {!foreign && <PracticeVoiceSwitch />}
           {!foreign && (
             <Button
               variant="outline"

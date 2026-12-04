@@ -51,7 +51,7 @@ function Heading({
             {formatIpa(ipa)}
           </span>
         ))}
-        <HearReference text={title} variant="outline" voiceSwitch={!foreign} />
+        <HearReference text={title} variant="outline" />
         {!foreign && (
           <Button
             variant="outline"

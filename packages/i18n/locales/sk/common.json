@@ -128,8 +128,7 @@
     "hint": "Používa sa na ukážky, ktoré počujete, a ako vzor, podľa ktorého sa hodnotia vaše nahrávky.",
     "female": "Ženský",
     "male": "Mužský",
-    "sample": "Prehrať ukážku",
-    "switchHint": "Zmení ukážky aj vzor použitý na hodnotenie."
+    "sample": "Prehrať ukážku"
   },
   "reference": {
     "pinyinFallback": "Tento príklad používa syntetizovaný pinyin. Skontrolujte čísla tónov alebo zadajte čínske znaky, aby ste slovo počuli.",
