@@ -74,6 +74,11 @@ describe('bundled models in installers', () => {
     expect(builder).toMatch(/from: resources\/voices\n\s+to: voices/)
   })
 
+  // Redistributing a model needs its license next to it, and each folder is packaged whole.
+  it.each(['vad', 'pitch', 'voices'])('ships the license of the bundled %s model', (dir) => {
+    expect(read('apps/desktop/resources', dir, 'LICENSE')).toMatch(/SHA-256 [0-9a-f]+/)
+  })
+
   it('fails a build whose packaged resources lack a model', () => {
     const resources = mkdtempSync(join(tmpdir(), 'engclaw-resources-'))
     const add = (dir: string, file: string) => {
