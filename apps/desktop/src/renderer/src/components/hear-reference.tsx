@@ -5,6 +5,7 @@ import { Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DownloadModelsButton, useModelDownload } from '@/components/download-models'
 import { playPcm, playSlowPcm } from '@/lib/audio'
+import type { Playback } from '@/lib/mouth-sync'
 
 type State = 'idle' | 'loading' | 'playing'
 type SampleId = 'hear-reference' | 'hear-reference-alternate' | 'hear-reference-segmented'
@@ -31,6 +32,7 @@ export function HearReference({
   speedControls = false,
   defaultRate = speedControls ? 0.75 : 1,
   onPlaybackStart,
+  onPlaybackStop,
   testId,
 }: Sample & {
   variant?: 'outline' | 'ghost'
@@ -39,7 +41,9 @@ export function HearReference({
   segmented?: Sample
   speedControls?: boolean
   defaultRate?: 0.75 | 1
-  onPlaybackStart?: () => void
+  onPlaybackStart?: (playback: Playback) => void
+  /** The clip was cut short; not called when it plays to its end. */
+  onPlaybackStop?: () => void
   testId?: string
 }) {
   const language = useLearningLanguage()
@@ -53,9 +57,14 @@ export function HearReference({
 
   const lastSample = useRef<{ id: SampleId; text: string; pinyin: boolean } | null>(null)
   const token = useRef(0)
+  const stopped = useRef(onPlaybackStop)
+  stopped.current = onPlaybackStop
   const halt = useCallback(() => {
     token.current++
-    playing.current?.stop()
+    if (playing.current) {
+      playing.current.stop()
+      stopped.current?.()
+    }
     playing.current = null
   }, [])
   const reset = useCallback(() => {
@@ -88,7 +97,10 @@ export function HearReference({
   }, [text, pinyin, alternateText, alternatePinyin, segmentedText, segmentedPinyin, reset])
 
   const onClick = async (sample: Sample, id: SampleId): Promise<void> => {
-    if (state === 'playing' && id === active) return playing.current?.stop()
+    if (state === 'playing' && id === active) {
+      stopped.current?.()
+      return playing.current?.stop()
+    }
     halt()
     const mine = token.current
     lastSample.current = { id, text: sample.text, pinyin: !!sample.pinyin }
@@ -117,7 +129,13 @@ export function HearReference({
           : playSlowPcm(res.samples, res.sampleRate, rate)
       playing.current = handle
       setState('playing')
-      onPlaybackStart?.()
+      onPlaybackStart?.({
+        text: sample.text,
+        ipa: sample.ipa,
+        samples: res.samples,
+        sampleRate: res.sampleRate,
+        rate,
+      })
       await handle.done
     } catch {
       if (mine === token.current) setError('failed')

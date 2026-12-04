@@ -4,6 +4,7 @@ import { Loader2, Play, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ClickableText } from '@/components/ui/clickable-text'
 import { DownloadModelsButton, useModelDownload } from '@/components/download-models'
+import type { Playback } from '@/lib/mouth-sync'
 import { useSpeech } from '@/lib/use-speech'
 
 function SpeechError({
@@ -36,13 +37,20 @@ export function TargetAudioActions({
   text,
   silenced = false,
   ask,
+  onPlaybackStart,
+  onPlaybackStop,
 }: {
   text: string
   silenced?: boolean
   ask?: ReactNode
+  onPlaybackStart?: (playback: Playback) => void
+  onPlaybackStop?: () => void
 }) {
   const { t } = useTranslation()
-  const { active, error, play, stop, replay } = useSpeech()
+  const { active, error, play, stop, replay } = useSpeech({
+    start: onPlaybackStart,
+    stop: onPlaybackStop,
+  })
   const download = useModelDownload(replay)
   useEffect(() => {
     if (silenced) stop()

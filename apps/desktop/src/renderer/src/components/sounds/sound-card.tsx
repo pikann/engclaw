@@ -2,15 +2,18 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Sound } from '@engclaw/game'
 import { HearReference } from '@/components/hear-reference'
+import type { Playback } from '@/lib/mouth-sync'
 
 /** The chapter's sound, set like the target of a game chapter. */
 export function SoundCard({
   sound,
   onPlaybackStart,
+  onPlaybackStop,
   children,
 }: {
   sound: Sound
-  onPlaybackStart?: () => void
+  onPlaybackStart?: (playback: Playback) => void
+  onPlaybackStop?: () => void
   children?: ReactNode
 }) {
   const { t } = useTranslation()
@@ -33,6 +36,7 @@ export function SoundCard({
           label: t('englishGuide.hearWord', { word: sound.example }),
         }}
         onPlaybackStart={onPlaybackStart}
+        onPlaybackStop={onPlaybackStop}
       />
       {children}
     </div>

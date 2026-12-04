@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Mouth } from '@/components/mouth'
 import { Tongue } from '@/components/tongue'
-import {
-  REST_POSE,
-  articulationFrames,
-  scaleFrames,
-  type ArticulationFrame,
-} from '@/lib/articulation'
+import { REST_POSE, type ArticulationFrame } from '@/lib/articulation'
 import { usePrefersReducedMotion } from '@/lib/motion'
+import { movement } from '@/lib/mouth-sync'
 import { REST } from '@/lib/viseme'
 
 const RESTING: ArticulationFrame = { phone: '', viseme: REST, pose: REST_POSE, ms: 0 }
@@ -15,23 +11,26 @@ const RESTING: ArticulationFrame = { phone: '', viseme: REST, pose: REST_POSE, m
 /**
  * Front-view mouth and side-view tongue, side by side and driven by one timeline so they always
  * show the same sound. `phones` animate in sequence each time `playId` changes, stretched to
- * `durationMs` when given (to match a spoken word); a change of `stopId` ends it early on the
- * rest pose. With reduced motion the first sound is shown still instead.
+ * `durationMs` when given (to match a spoken word) and starting after `delayMs`; a change of
+ * `stopId` ends it early. It ends on the rest pose, or on `holdPhones` when given. With reduced
+ * motion a still picture is shown instead.
  */
 export function ArticulationView({
   phones,
   playId,
+  delayMs,
   durationMs,
   stopId = 0,
   showProfile = false,
-  holdPose = false,
+  holdPhones,
 }: {
   phones: readonly string[]
   playId: number
+  delayMs?: number
   durationMs?: number
   stopId?: number
   showProfile?: boolean
-  holdPose?: boolean
+  holdPhones?: readonly string[]
 }) {
   const reduced = usePrefersReducedMotion()
   const key = phones.join(' ')
@@ -42,27 +41,31 @@ export function ArticulationView({
     timers.current = []
   }
 
+  const holdKey = holdPhones?.join(' ')
+  const options = { playId, delayMs, durationMs, holdPhones }
+
   useEffect(() => {
     clear()
-    let frames = articulationFrames(phones)
-    const finalPose = frames.at(-2)
-    if (holdPose && finalPose) frames[frames.length - 1] = { ...finalPose, ms: 0 }
-    if (durationMs) frames = scaleFrames(frames, durationMs)
     if (!phones.length) return setFrame(RESTING)
-    if (reduced) return setFrame(frames[0] ?? RESTING)
+    const frames = movement(phones, options)
+    if (reduced) {
+      const still = holdPhones ? frames.at(-1) : frames.find((f) => f.phone)
+      return setFrame(still ?? RESTING)
+    }
     let at = 0
     for (const f of frames) {
       timers.current.push(window.setTimeout(() => setFrame(f), at))
       at += f.ms
     }
     return clear
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands in for `phones`
-  }, [key, playId, reduced, durationMs, holdPose])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the keys stand in for the arrays
+  }, [key, holdKey, playId, reduced, delayMs, durationMs])
 
   useEffect(() => {
     if (!stopId) return
     clear()
-    setFrame(RESTING)
+    setFrame(holdPhones ? movement(holdPhones, { playId: 0, holdPhones }).at(-1)! : RESTING)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new stop ends the movement
   }, [stopId])
 
   return (
