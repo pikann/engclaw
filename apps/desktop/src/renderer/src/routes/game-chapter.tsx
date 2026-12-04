@@ -29,6 +29,7 @@ import type { GameChapter, GameProgressEntry, PronunciationResult } from '@engcl
 import { ChapterAsk } from '@/components/chapter-ask'
 import { ExamplesPanel, TargetAudioActions } from '@/components/game-learning-aids'
 import { ModelDownloadDialog } from '@/components/model-download-dialog'
+import { MouthPanel } from '@/components/mouth-panel'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ClickableText } from '@/components/ui/clickable-text'
@@ -57,6 +58,7 @@ import {
 import { prefetchSpeech } from '@/lib/speech'
 import { useChapterAsk } from '@/lib/use-ask-agent'
 import { notifyStarMoment } from '@/lib/star-prompt'
+import { useMouthPlayback } from '@/lib/use-mouth-playback'
 
 type Chapter = NonNullable<GameChapter['chapter']>
 type Phase = 'idle' | 'recording' | 'analyzing'
@@ -165,6 +167,7 @@ function ChapterPlay({
   const correct = correctCount(run)
   const result = runResult(run)
   const leavingForAsk = useRef(false)
+  const mouth = useMouthPlayback()
   const latest = useRef({ run, last, summaries, best, outcome })
   latest.current = { run, last, summaries, best, outcome }
 
@@ -375,6 +378,8 @@ function ChapterPlay({
             <TargetAudioActions
               text={chapter.text}
               silenced={phase === 'recording'}
+              onPlaybackStart={mouth.onPlaybackStart}
+              onPlaybackStop={mouth.onPlaybackStop}
               ask={
                 <ChapterAsk
                   {...ask}
@@ -383,6 +388,12 @@ function ChapterPlay({
                   busy={phase !== 'idle'}
                 />
               }
+            />
+            <MouthPanel
+              key={chapter.id}
+              text={chapter.text}
+              playback={mouth.playback}
+              disabled={phase === 'recording'}
             />
           </div>
           <div className="bg-card rounded-xl border border-input p-5">

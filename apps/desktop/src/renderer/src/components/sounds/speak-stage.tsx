@@ -15,6 +15,7 @@ import {
 import type { PhonemizeResult } from '@engclaw/ipc-contract'
 import { HearReference } from '@/components/hear-reference'
 import { ModelDownloadDialog } from '@/components/model-download-dialog'
+import { MouthPanel } from '@/components/mouth-panel'
 import { RecordButton } from '@/components/record-button'
 import { PronunciationResultSections } from '@/components/result-sidebar'
 import { ChapterPanes, EmptyResult } from '@/components/sounds/chapter-chrome'
@@ -25,6 +26,7 @@ import { ClickableText } from '@/components/ui/clickable-text'
 import { AttemptFeedbackChip } from '@/components/ui/game'
 import { formatTimer } from '@/lib/practice'
 import { notifyStarMoment } from '@/lib/star-prompt'
+import { useMouthPlayback } from '@/lib/use-mouth-playback'
 import { useTake, type Take } from '@/lib/use-take'
 import { cn } from '@/lib/utils'
 
@@ -139,6 +141,7 @@ export function SpeakStage({
   const [last, setLast] = useState<Feedback | null>(null)
   const [downloadOpen, setDownloadOpen] = useState(false)
   const feedback = last?.line === line ? last : null
+  const mouth = useMouthPlayback()
 
   const take = useTake(
     line,
@@ -215,20 +218,13 @@ export function SpeakStage({
                 </Button>
               </div>
             </div>
-            {/* The whole-word analysis judges more than this sound, so it stays folded away. */}
-            <details data-testid="sound-details">
-              <summary className="cursor-pointer text-sm font-medium">
-                {t('result.technicalDetails')}
-              </summary>
-              <div className="pt-3">
-                <PronunciationResultSections
-                  result={shown.take.result}
-                  text={line}
-                  onPlay={() => take.replay(shown.take.samples)}
-                  onRetry={() => void take.start()}
-                />
-              </div>
-            </details>
+            <PronunciationResultSections
+              result={shown.take.result}
+              text={line}
+              onPlay={() => take.replay(shown.take.samples)}
+              onRetry={() => void take.start()}
+              testId="sound-details"
+            />
           </div>
         ) : (
           !analyzing && (
@@ -254,7 +250,17 @@ export function SpeakStage({
           text={line}
           speedControls={boss}
           disabled={recording}
-          onPlaybackStart={take.silence}
+          onPlaybackStart={(clip) => {
+            take.silence()
+            mouth.onPlaybackStart(clip)
+          }}
+          onPlaybackStop={mouth.onPlaybackStop}
+        />
+        <MouthPanel
+          key={`mouth-${line}`}
+          text={line}
+          playback={mouth.playback}
+          disabled={recording}
         />
       </div>
       {take.mic && (

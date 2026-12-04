@@ -236,3 +236,90 @@ test.describe('dictionary word page', () => {
     await app.close()
   })
 })
+
+test.describe('IPA learning and game chapters', () => {
+  const clear = (page: Page) =>
+    page.evaluate(() => ((window as unknown as { __art: Frame[] }).__art.length = 0))
+  const phones = async (page: Page) => (await frames(page)).map((x) => x.phone)
+  const settled = async (page: Page, expected: string[]) => {
+    await expect.poll(() => phones(page), { timeout: 10_000 }).toEqual(expected)
+  }
+
+  test('Meet: replay visibly moves a single sound, and Hear moves with the voice', async () => {
+    const VOICE_S = 1.2
+    const { app, page } = await launchApp()
+    await stubSpeech(app, { tts: [{ reply: { ok: true, seconds: VOICE_S } }] })
+    await page.getByTestId('nav-sounds').click()
+    await page.getByTestId('sound-preview-play').click()
+    const meet = page.getByTestId('sound-meet')
+    await expect(meet.getByTestId('tongue')).toHaveAttribute('data-phone', 'p')
+    await page.waitForTimeout(500)
+    await watch(page)
+
+    await page.getByTestId('sound-replay-motion').click()
+    await settled(page, ['', 'p', '', 'p'])
+
+    await clear(page)
+    await meet.getByTestId('hear-reference').click()
+    await settled(page, ['', 'p', '', 'p'])
+    const f = await frames(page)
+    const spoken = f[2]!.at - f[0]!.at
+    expect(spoken).toBeGreaterThan(VOICE_S * 1000 * 0.75)
+    expect(spoken).toBeLessThan(VOICE_S * 1000 * 1.35)
+
+    await clear(page)
+    await meet.getByTestId('hear-reference-alternate').click()
+    await settled(page, ['', 'p', 'ɛ', 'n', '', 'p'])
+    await app.close()
+  })
+
+  test('Say: the mouth view opens, follows Hear, and shows one sound on request', async () => {
+    const { app, page } = await launchApp({ audio: 'speech' })
+    await stubSpeech(app, { tts: [{ reply: { ok: true, seconds: 0.8 } }] })
+    await page.getByTestId('nav-sounds').click()
+    await page.getByTestId('sound-preview-play').click()
+    await page.getByTestId('sound-start').click()
+    for (let round = 0; round < 5; round++) {
+      await expect(page.getByTestId('sound-choice-0')).toBeEnabled()
+      await page.getByTestId('sound-choice-0').click()
+      await page.getByTestId('sound-next').click()
+    }
+    const say = page.getByTestId('sound-say')
+    await expect(say.getByTestId('mouth')).toHaveCount(0)
+    await say.getByTestId('mouth-toggle').click()
+    await expect(say.getByTestId('mouth-panel')).toBeVisible()
+    // Opening the panel shows the movement once; let it finish.
+    await page.waitForTimeout(1500)
+    await watch(page)
+    await say.getByTestId('hear-reference').click()
+    await settled(page, ['p', 'ɛ', 'n', ''])
+    await clear(page)
+    await say.getByTestId('word-phone').first().click()
+    await settled(page, ['p', ''])
+    await clear(page)
+    await say.getByTestId('mouth-replay').click()
+    await settled(page, ['p', ''])
+    await app.close()
+  })
+
+  test('Game: the mouth view follows Hear and can look at one word', async () => {
+    const { app, page } = await launchApp()
+    await stubSpeech(app, { tts: [{ reply: { ok: true, seconds: 1.5 } }] })
+    await page.evaluate(() => (location.hash = '#/game/chapter/1'))
+    const game = page.getByTestId('game-chapter')
+    await game.getByTestId('mouth-toggle').click()
+    await expect(game.getByTestId('mouth-panel')).toBeVisible()
+    await page.waitForTimeout(3000)
+    await watch(page)
+    await game.getByTestId('hear-reference').click()
+    await finished(page)
+    expect((await phones(page)).length).toBeGreaterThan(1)
+    const words = game.getByTestId('mouth-word')
+    if (await words.count()) {
+      await words.first().click()
+      await expect(game.getByTestId('word-phone').first()).toBeVisible()
+      await game.getByTestId('mouth-hear-word').click()
+    }
+    await app.close()
+  })
+})

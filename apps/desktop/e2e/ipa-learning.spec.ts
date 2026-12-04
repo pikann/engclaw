@@ -73,6 +73,7 @@ test('a sound chapter is played from the map to three stars and stays passed', a
         'data-verdict',
         'passed',
       )
+      await expect(page.getByTestId('sound-details')).toBeVisible()
       await page.getByTestId('sound-next').click()
     }
 
