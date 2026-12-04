@@ -92,6 +92,24 @@ const api: EngclawApi = {
   contours: {
     has: (req) => invoke(IPC.contoursHas, req),
   },
+  translate: {
+    run: (req) => invoke(IPC.translateRun, req),
+    cancel: (requestId) => invoke(IPC.translateCancel, { requestId }),
+    history: () => invoke(IPC.translateHistory),
+    deleteHistory: (id) => invoke(IPC.translateHistoryDelete, { id }),
+    clearHistory: () => invoke(IPC.translateHistoryClear),
+  },
+  quick: {
+    state: () => invoke(IPC.quickAccessGet),
+    update: (patch) => invoke(IPC.quickAccessUpdate, patch),
+    onChanged: (cb) => subscribe(IPC.quickAccessChanged, cb),
+    open: () => invoke(IPC.quickWindowOpen),
+    hide: () => invoke(IPC.quickWindowHide),
+    pin: (pinned) => invoke(IPC.quickWindowPin, { pinned }),
+    openMain: (route) => invoke(IPC.quickWindowOpenMain, { route }),
+    floating: (action) => invoke(IPC.floatingAction, { action }),
+    onNavigate: (cb) => subscribe(IPC.appNavigate, cb),
+  },
   llm: {
     translateSentence: (req) => invoke(IPC.llmTranslateSentence, req),
     status: () => invoke(IPC.llmStatus),

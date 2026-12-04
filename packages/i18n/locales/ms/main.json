@@ -35,5 +35,17 @@
     "importLearning": "Import kad dan kemajuan",
     "importDictionary": "Import kamus",
     "dictionaryFiles": "Fail kamus"
+  },
+  "tray": {
+    "quick": "Terjemahan pantas",
+    "open": "Buka Engclaw",
+    "floating": "Butang terapung",
+    "settings": "Tetapan…",
+    "quit": "Keluar dari Engclaw",
+    "hideFloating": "Sembunyikan butang terapung",
+    "floatingSettings": "Tetapan akses pantas",
+    "closedTitle": "Engclaw masih berjalan",
+    "closedBody": "Buka atau tutupnya melalui ikon di bar menu atau dulang.",
+    "ok": "Faham"
   }
 }

@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclaw ghi âm giọng nói của bạn để kiểm tra phát âm."
+  },
+  "tray": {
+    "quick": "Dịch nhanh",
+    "open": "Mở Engclaw",
+    "floating": "Nút nổi",
+    "settings": "Cài đặt…",
+    "quit": "Thoát Engclaw",
+    "hideFloating": "Ẩn nút nổi",
+    "floatingSettings": "Cài đặt truy cập nhanh",
+    "closedTitle": "Engclaw vẫn đang chạy",
+    "closedBody": "Mở hoặc thoát từ biểu tượng trên thanh menu hoặc khay.",
+    "ok": "Đã hiểu"
   }
 }

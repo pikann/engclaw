@@ -35,5 +35,17 @@
     "importLearning": "Importă cardurile și progresul",
     "importDictionary": "Importă un dicționar",
     "dictionaryFiles": "Fișiere de dicționar"
+  },
+  "tray": {
+    "quick": "Traducere rapidă",
+    "open": "Deschide Engclaw",
+    "floating": "Buton plutitor",
+    "settings": "Setări…",
+    "quit": "Închide Engclaw",
+    "hideFloating": "Ascunde butonul plutitor",
+    "floatingSettings": "Setări de acces rapid",
+    "closedTitle": "Engclaw încă rulează",
+    "closedBody": "Deschide-l sau închide-l din pictograma din bara de meniu sau zona de notificare.",
+    "ok": "Am înțeles"
   }
 }

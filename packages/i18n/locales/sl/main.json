@@ -35,5 +35,17 @@
     "importLearning": "Uvozi kartice in napredek",
     "importDictionary": "Uvozi slovar",
     "dictionaryFiles": "Datoteke slovarjev"
+  },
+  "tray": {
+    "quick": "Hitri prevod",
+    "open": "Odpri Engclaw",
+    "floating": "Lebdeči gumb",
+    "settings": "Nastavitve…",
+    "quit": "Zapri Engclaw",
+    "hideFloating": "Skrij lebdeči gumb",
+    "floatingSettings": "Nastavitve hitrega dostopa",
+    "closedTitle": "Engclaw še teče",
+    "closedBody": "Odprite ali zaprite ga prek ikone v menijski ali sistemski vrstici.",
+    "ok": "Razumem"
   }
 }

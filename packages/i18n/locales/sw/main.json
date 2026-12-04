@@ -35,5 +35,17 @@
     "importLearning": "Ingiza kadi na maendeleo",
     "importDictionary": "Ingiza kamusi",
     "dictionaryFiles": "Faili za kamusi"
+  },
+  "tray": {
+    "quick": "Tafsiri ya haraka",
+    "open": "Fungua Engclaw",
+    "floating": "Kitufe kinachoelea",
+    "settings": "Mipangilio…",
+    "quit": "Ondoka Engclaw",
+    "hideFloating": "Ficha kitufe kinachoelea",
+    "floatingSettings": "Mipangilio ya ufikiaji wa haraka",
+    "closedTitle": "Engclaw bado inafanya kazi",
+    "closedBody": "Ifungue au uifunge kupitia aikoni kwenye upau wa menyu au trei.",
+    "ok": "Nimeelewa"
   }
 }

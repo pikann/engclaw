@@ -1,4 +1,4 @@
-import { useLearningLanguage } from '@/lib/learning-language'
+import { LookupLanguage, useForeignWords, useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
@@ -27,9 +27,24 @@ const toId = (raw: string | null): number | null => {
   return Number.isInteger(n) && n >= 0 ? n : null
 }
 
-/** Dictionary (IA doc §5): search · word page · roots and family, plus the roots explorer. */
+/** `?lang=` opens the page on the language of a word clicked in Translate. */
 export function DictionaryPage() {
+  const learning = useLearningLanguage()
+  const [params] = useSearchParams()
+  const asked = params.get('lang')
+  const language = asked === 'en' || asked === 'zh' ? asked : learning
+  return (
+    <LookupLanguage language={language}>
+      <Dictionary key={language} />
+    </LookupLanguage>
+  )
+}
+
+/** Dictionary (IA doc §5): search · word page · roots and family, plus the roots explorer. */
+function Dictionary() {
   const language = useLearningLanguage()
+  // Roots lists and flashcards belong to what is being learned.
+  const foreign = useForeignWords()
   const { t } = useTranslation()
   const navigate = useNavigate()
   const layout = useLayout()
@@ -41,7 +56,7 @@ export function DictionaryPage() {
 
   const sectionParam = params.get('section')
   const section =
-    language === 'zh'
+    language === 'zh' || foreign
       ? 'search'
       : sectionParam === 'roots' || sectionParam === 'flashcards'
         ? sectionParam
@@ -99,7 +114,8 @@ export function DictionaryPage() {
     section !== 'search'
       ? null
       : (spelled ?? (word?.status === 'ready' && word.value ? word.value.word : null))
-  const ask = useAskAgent(text, undefined)
+  const agent = useAskAgent(text, undefined)
+  const ask = foreign ? undefined : agent
   const follow = useCallback(
     (target: string) => {
       void resolveWord(
@@ -146,12 +162,12 @@ export function DictionaryPage() {
             <TabsTrigger value="search" data-testid="dictionary-tab-search">
               {t('dict.section.search')}
             </TabsTrigger>
-            {language !== 'zh' && (
+            {language !== 'zh' && !foreign && (
               <TabsTrigger value="roots" data-testid="dictionary-tab-roots">
                 {t('dict.section.roots')}
               </TabsTrigger>
             )}
-            {language !== 'zh' && (
+            {language !== 'zh' && !foreign && (
               <TabsTrigger value="flashcards" data-testid="dictionary-tab-flashcards">
                 {t('dict.section.flashcards')}
               </TabsTrigger>

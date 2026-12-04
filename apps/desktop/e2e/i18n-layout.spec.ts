@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
 const LOCALE = process.env['E2E_LOCALE'] ?? 'en-XA'
-const SCREENS = ['home', 'practice', 'sounds', 'history', 'settings', 'game'] as const
+const SCREENS = ['home', 'practice', 'sounds', 'translate', 'history', 'settings', 'game'] as const
 const SIZE = { width: 960, height: 600 } // the app's minimum window size
 
 async function launch() {

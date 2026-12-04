@@ -79,6 +79,8 @@ export function SearchPane({
       e.preventDefault()
       setActive((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length)
     } else if (e.key === 'Enter') {
+      // Otherwise the same key press goes on to whatever the entry focuses, such as its Back button.
+      e.preventDefault()
       const item = items[active]
       if (item) onOpen({ id: item.id, word: item.word })
     } else if (e.key === 'Escape' && query) {

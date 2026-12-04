@@ -38,5 +38,17 @@
   },
   "permission": {
     "microphone": "Engclawは発音を確認するためにあなたの声を録音します。"
+  },
+  "tray": {
+    "quick": "クイック翻訳",
+    "open": "Engclaw を開く",
+    "floating": "フローティングボタン",
+    "settings": "設定…",
+    "quit": "Engclaw を終了",
+    "hideFloating": "フローティングボタンを隠す",
+    "floatingSettings": "クイックアクセスの設定",
+    "closedTitle": "Engclaw は実行中です",
+    "closedBody": "メニューバーまたはトレイのアイコンから開く・終了できます。",
+    "ok": "了解"
   }
 }

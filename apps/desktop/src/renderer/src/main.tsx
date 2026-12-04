@@ -18,6 +18,9 @@ import { SoundChapterPage } from '@/routes/sound-chapter'
 import { IpaLearningPage } from '@/routes/sounds'
 import { SettingsPage } from '@/routes/settings'
 import { SetupPage } from '@/routes/setup'
+import { TranslatePage } from '@/routes/translate'
+import { FloatingPage } from '@/routes/floating'
+import { QuickPage } from '@/routes/quick'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/toaster'
 import { StarPrompt } from '@/components/star-prompt'
@@ -43,6 +46,7 @@ const router = createHashRouter([
       { path: 'practice', element: null },
       { path: 'shadowing', element: <ShadowingPage /> },
       { path: 'converse', element: <ConversePage /> },
+      { path: 'translate', element: <TranslatePage /> },
       { path: 'dictionary', element: <DictionaryPage /> },
       {
         path: 'game',
@@ -82,6 +86,9 @@ const router = createHashRouter([
     ],
   },
   { path: '/setup', element: <SetupPage /> },
+  // The windows of quick access.
+  { path: '/quick', element: <QuickPage /> },
+  { path: '/floating', element: <FloatingPage /> },
   ...(showDesignSystem
     ? [
         {
@@ -114,6 +121,12 @@ const router = createHashRouter([
           path: '/screens/setup',
           lazy: async () => ({ Component: (await import('@/routes/screens-setup')).ScreensSetup }),
         },
+        {
+          path: '/screens/translate',
+          lazy: async () => ({
+            Component: (await import('@/routes/screens-translate')).ScreensTranslate,
+          }),
+        },
       ]
     : []),
 ])
@@ -135,6 +148,10 @@ function ThemeRoot({ children }: { children: React.ReactNode }) {
   return children
 }
 
+// The small windows of quick access show none of the app-wide prompts.
+const mainWindow = !/^#\/(quick|floating)/.test(location.hash)
+document.documentElement.classList.toggle('small-window', !mainWindow)
+
 void initI18n().then(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -143,9 +160,13 @@ void initI18n().then(() =>
           <ErrorBoundary>
             <RouterProvider router={router} />
           </ErrorBoundary>
-          <Toaster />
-          <StarPrompt />
-          <MenuLanguagePicker />
+          {mainWindow && (
+            <>
+              <Toaster />
+              <StarPrompt />
+              <MenuLanguagePicker />
+            </>
+          )}
         </ThemeRoot>
       </DirectionRoot>
     </StrictMode>,

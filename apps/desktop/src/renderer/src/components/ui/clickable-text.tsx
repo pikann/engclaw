@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ClickableWord } from '@/components/ui/clickable-word'
 import { useWordLookup } from '@/lib/word-lookup'
 import { cn } from '@/lib/utils'
+import type { LearningLanguage } from '@engclaw/ipc-contract'
 import { sentenceAround } from '@/lib/ask-agent'
 import { segmentText } from '@/lib/words'
 
@@ -20,8 +21,11 @@ export function ClickableText({
   disabled,
   className,
   light,
+  language: textLanguage,
 }: {
   text: string
+  /** The language of this text, when it is not the learning language (Translate). */
+  language?: LearningLanguage
   disabled?: boolean
   className?: string
   /**
@@ -31,7 +35,8 @@ export function ClickableText({
    */
   light?: boolean
 }) {
-  const language = useLearningLanguage()
+  const learning = useLearningLanguage()
+  const language = textLanguage ?? learning
   const { t } = useTranslation()
   const lookup = useWordLookup()
   const parts = useMemo(() => {
@@ -78,7 +83,9 @@ export function ClickableText({
             data-word={p.word}
             onClick={() => {
               if (window.getSelection()?.toString().trim()) return
-              lookup(p.word!, sentenceAround(text, p.offset))
+              const sentence = sentenceAround(text, p.offset)
+              if (textLanguage) lookup(p.word!, sentence, textLanguage)
+              else lookup(p.word!, sentence)
             }}
           >
             {p.text}

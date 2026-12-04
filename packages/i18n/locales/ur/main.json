@@ -35,5 +35,17 @@
     "importLearning": "کارڈز اور پیش رفت درآمد کریں",
     "importDictionary": "لغت درآمد کریں",
     "dictionaryFiles": "لغت کی فائلیں"
+  },
+  "tray": {
+    "quick": "فوری ترجمہ",
+    "open": "Engclaw کھولیں",
+    "floating": "تیرتا بٹن",
+    "settings": "سیٹنگز…",
+    "quit": "Engclaw سے باہر نکلیں",
+    "hideFloating": "تیرتا بٹن چھپائیں",
+    "floatingSettings": "فوری رسائی کی سیٹنگز",
+    "closedTitle": "Engclaw اب بھی چل رہا ہے",
+    "closedBody": "اسے مینو بار یا ٹرے کے آئیکن سے کھولیں یا بند کریں۔",
+    "ok": "سمجھ گیا"
   }
 }

@@ -35,5 +35,17 @@
     "importLearning": "Importuoti korteles ir pažangą",
     "importDictionary": "Importuoti žodyną",
     "dictionaryFiles": "Žodynų failai"
+  },
+  "tray": {
+    "quick": "Greitas vertimas",
+    "open": "Atverti „Engclaw“",
+    "floating": "Slankusis mygtukas",
+    "settings": "Nustatymai…",
+    "quit": "Išeiti iš „Engclaw“",
+    "hideFloating": "Slėpti slankųjį mygtuką",
+    "floatingSettings": "Greitos prieigos nustatymai",
+    "closedTitle": "„Engclaw“ tebeveikia",
+    "closedBody": "Atverkite ar uždarykite per piktogramą meniu juostoje ar dėkle.",
+    "ok": "Supratau"
   }
 }

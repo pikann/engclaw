@@ -8,6 +8,9 @@ process.env['ENGCLAW_E2E_HEADLESS'] = process.env['E2E_HEADED'] ? '' : '1'
 // Specs start on Home; onboarding.spec.ts clears this to see the first-run flow.
 process.env['ENGCLAW_E2E_SKIP_ONBOARDING'] = '1'
 
+// Quick access is on by default; specs that are not about it run without it.
+process.env['ENGCLAW_E2E_QUICK_ACCESS_OFF'] = '1'
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,

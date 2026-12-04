@@ -5,7 +5,7 @@ import {
 } from '@/lib/learning-language'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation, useNavigate } from 'react-router'
 import { LanguageModelsOffer } from '@/components/language-models-offer'
 import { PracticeScreen } from '@/components/practice-screen'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
@@ -22,6 +22,7 @@ const TITLES: Record<string, NavKey> = {
   '/converse': 'converse',
   '/game': 'game',
   '/sounds': 'sounds',
+  '/translate': 'translate',
   '/dictionary': 'dictionary',
   '/history': 'history',
   '/settings': 'settings',
@@ -74,6 +75,9 @@ function LearningAppLayout() {
   if (!switched && learningLanguage !== atStart) setSwitched(true)
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  // The tray, the quick window and the floating button open pages here.
+  useEffect(() => window.engclaw.quick.onNavigate(({ route }) => void navigate(route)), [navigate])
   const layout = useLayout()
   const models = useModelsStatus()
   const mic = useMic()
@@ -88,6 +92,7 @@ function LearningAppLayout() {
     pathname === '/shadowing' ||
     pathname === '/converse' ||
     pathname === '/dictionary' ||
+    pathname === '/translate' ||
     section === '/sounds' ||
     pathname.startsWith('/game/chapter/')
   const known = section in TITLES

@@ -35,5 +35,17 @@
     "importLearning": "درون‌ریزی کارت‌ها و پیشرفت",
     "importDictionary": "وارد کردن واژه‌نامه",
     "dictionaryFiles": "پرونده‌های واژه‌نامه"
+  },
+  "tray": {
+    "quick": "ترجمهٔ سریع",
+    "open": "باز کردن Engclaw",
+    "floating": "دکمهٔ شناور",
+    "settings": "تنظیمات…",
+    "quit": "خروج از Engclaw",
+    "hideFloating": "پنهان کردن دکمهٔ شناور",
+    "floatingSettings": "تنظیمات دسترسی سریع",
+    "closedTitle": "Engclaw هنوز در حال اجراست",
+    "closedBody": "از نماد نوار منو یا سینی آن را باز یا بسته کنید.",
+    "ok": "متوجه شدم"
   }
 }

@@ -35,5 +35,17 @@
     "importLearning": "कार्ड और प्रगति आयात करें",
     "importDictionary": "शब्दकोश आयात करें",
     "dictionaryFiles": "शब्दकोश फ़ाइलें"
+  },
+  "tray": {
+    "quick": "त्वरित अनुवाद",
+    "open": "Engclaw खोलें",
+    "floating": "तैरता बटन",
+    "settings": "सेटिंग्स…",
+    "quit": "Engclaw से बाहर निकलें",
+    "hideFloating": "तैरता बटन छिपाएँ",
+    "floatingSettings": "त्वरित पहुँच सेटिंग्स",
+    "closedTitle": "Engclaw अब भी चल रहा है",
+    "closedBody": "इसे मेनू बार या ट्रे के आइकन से खोलें या बंद करें।",
+    "ok": "समझ गया"
   }
 }

@@ -35,5 +35,17 @@
     "importLearning": "Importa les targetes i el progrés",
     "importDictionary": "Importa un diccionari",
     "dictionaryFiles": "Fitxers de diccionari"
+  },
+  "tray": {
+    "quick": "Traducció ràpida",
+    "open": "Obre Engclaw",
+    "floating": "Botó flotant",
+    "settings": "Configuració…",
+    "quit": "Surt d’Engclaw",
+    "hideFloating": "Amaga el botó flotant",
+    "floatingSettings": "Configuració de l’accés ràpid",
+    "closedTitle": "Engclaw continua funcionant",
+    "closedBody": "Obre’l o tanca’l des de la icona de la barra de menús o de la safata.",
+    "ok": "Entesos"
   }
 }

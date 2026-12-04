@@ -35,5 +35,17 @@
     "importLearning": "কার্ড ও অগ্রগতি আমদানি করুন",
     "importDictionary": "অভিধান আমদানি করুন",
     "dictionaryFiles": "অভিধান ফাইল"
+  },
+  "tray": {
+    "quick": "দ্রুত অনুবাদ",
+    "open": "Engclaw খুলুন",
+    "floating": "ভাসমান বোতাম",
+    "settings": "সেটিংস…",
+    "quit": "Engclaw থেকে প্রস্থান",
+    "hideFloating": "ভাসমান বোতাম লুকান",
+    "floatingSettings": "দ্রুত প্রবেশের সেটিংস",
+    "closedTitle": "Engclaw এখনও চলছে",
+    "closedBody": "মেনু বার বা ট্রের আইকন থেকে খুলুন বা বন্ধ করুন।",
+    "ok": "বুঝেছি"
   }
 }

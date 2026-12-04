@@ -9,6 +9,7 @@ import { HistoryStore } from './history'
 import { migrate } from './migrations'
 import { SettingsStore } from './settings-store'
 import { SoundProgressStore } from './sound-progress'
+import { TranslationStore } from './translations'
 import { VideoStore } from './videos'
 import { WordImageStore } from './word-images'
 
@@ -22,6 +23,7 @@ export interface Store {
   videos: VideoStore
   wordImages: WordImageStore
   agent: AgentStore
+  translations: TranslationStore
   /** History plus game and sound progress, as written to the export file. */
   exportData(): HistoryExportFile
   /** Validates the whole file first, then imports attempts and merges progress (best of both). */
@@ -43,6 +45,7 @@ export function openStore(dbPath: string): Store {
   const deck = new DeckStore(db)
   const videos = new VideoStore(db)
   const agent = new AgentStore(db)
+  const translations = new TranslationStore(db)
   const wordImages = new WordImageStore(db, join(dirname(dbPath), 'word-images'), 50 * 1024 * 1024)
   return {
     db,
@@ -54,6 +57,7 @@ export function openStore(dbPath: string): Store {
     videos,
     wordImages,
     agent,
+    translations,
     exportData: () => ({
       ...history.export(),
       gameProgress: game.list(),
@@ -77,6 +81,7 @@ export function openStore(dbPath: string): Store {
       videos.clear()
       wordImages.clear()
       agent.clear()
+      translations.clear()
       rmSync(audioDir, { recursive: true, force: true })
     },
   }

@@ -35,5 +35,17 @@
     "importLearning": "Tuo kortit ja edistyminen",
     "importDictionary": "Tuo sanakirja",
     "dictionaryFiles": "Sanakirjatiedostot"
+  },
+  "tray": {
+    "quick": "Pikakäännös",
+    "open": "Avaa Engclaw",
+    "floating": "Kelluva painike",
+    "settings": "Asetukset…",
+    "quit": "Lopeta Engclaw",
+    "hideFloating": "Piilota kelluva painike",
+    "floatingSettings": "Pikakäytön asetukset",
+    "closedTitle": "Engclaw on yhä käynnissä",
+    "closedBody": "Avaa tai lopeta se valikkorivin tai ilmoitusalueen kuvakkeesta.",
+    "ok": "Selvä"
   }
 }

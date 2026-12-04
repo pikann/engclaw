@@ -35,5 +35,17 @@
     "importLearning": "Uvezi kartice i napredak",
     "importDictionary": "Uvezi rječnik",
     "dictionaryFiles": "Datoteke rječnika"
+  },
+  "tray": {
+    "quick": "Brzi prijevod",
+    "open": "Otvori Engclaw",
+    "floating": "Plutajući gumb",
+    "settings": "Postavke…",
+    "quit": "Zatvori Engclaw",
+    "hideFloating": "Sakrij plutajući gumb",
+    "floatingSettings": "Postavke brzog pristupa",
+    "closedTitle": "Engclaw i dalje radi",
+    "closedBody": "Otvorite ga ili zatvorite putem ikone na traci izbornika ili u paleti.",
+    "ok": "U redu"
   }
 }

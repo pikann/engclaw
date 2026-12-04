@@ -18,7 +18,7 @@ Nothing is downloaded unless you press the button that says how much. If you upg
 
 ![Home with one card per feature](media/home.png)
 
-Home has one card per feature: Practice, Shadowing, Converse, Game, IPA learning and Dictionary (Mandarin learners see the four that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse card says it needs one.
+Home has one card per feature: Practice, Shadowing, Converse, Game, IPA learning, Translate and Dictionary (Mandarin learners see the five that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
 
 ## First run: download the models
 
@@ -109,6 +109,35 @@ There is no ready-made English pack yet for Bengali, Croatian, Estonian, Filipin
 
 Speex (`.spx`) sounds are kept but cannot be played.
 
+## Translate (optional)
+
+Translate works with the AI provider you set up in **Settings → AI provider**.
+
+1. Choose the languages. **From** is detected for you until you pick one; if the detected language is wrong, choose it and the text runs again.
+2. Type or paste up to 5,000 characters.
+3. Optionally fill in **Context** with the kind of writing it is, for example _An email to my boss_ or _A social media post_, so the suggestions suit that place.
+4. Press **Translate**, or Ctrl/⌘ + Enter.
+
+The text box stays editable. To look up a word you typed, select it and press **Look up**. Sentences get about three options, the first one recommended; a word or short phrase gets its meanings. **Select any English or Chinese word** to open the dictionary, whatever language you are learning.
+
+**Correction.** Use the same language for **From** and **To** to have a sentence corrected: you see what changed (struck through and underlined), why, and a couple of more natural ways to say it. A single misspelled word gets spelling suggestions.
+
+**History** keeps the last 100 results on your computer; reopening one sends nothing. You can delete entries, clear them or switch saving off.
+
+**What is sent:** the text and the context you run, with the chosen languages, to your provider. Nothing is sent while you type, and Engclaw never reads your selection or clipboard.
+
+### Quick access
+
+On from the start: the tray icon, the shortcut, the floating button and starting at login. Change or turn off any of them in **Settings → Quick access**.
+
+- Closing the main window leaves Engclaw in the menu bar or tray. Quit from the tray menu.
+- The small window also has a **Dictionary** tab to search a word directly.
+- **Alt+Shift+T** (⌥⇧T on macOS) opens a small translate window over whatever you are doing; press it again or Esc to close. Pin it to keep it open. You can change or turn off the shortcut. On macOS it takes over the character that combination types.
+- The **floating button** rests half hidden at a screen edge; drag it to either side of any screen.
+- **Start at login** (installed versions) starts Engclaw in the tray without a window.
+
+Platform limits: macOS cannot tell an app that another one already uses a shortcut, so press it once to check. On Linux under Wayland there is no floating button, and the global shortcut depends on your desktop. A desktop without a tray (GNOME without a tray extension) cannot turn quick access on. These Windows and Linux limits come from the platform documentation and have not yet been verified on real machines.
+
 ## Converse (optional)
 
 Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text and short pronunciation summaries to that provider. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
@@ -116,12 +145,13 @@ Converse is a speaking-practice chat with an AI agent. It needs a provider you s
 ## Settings
 
 - **General**: interface language, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
+- **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.
-- **AI provider**: provider setup for Converse and Shadowing translation.
+- **AI provider**: provider setup for Converse, Translate and Shadowing translation.
 - **Privacy**: what stays on your device and the only connections the app makes.
 - **Licenses**: third-party notices.
-- **Delete all data** removes history, recordings and preferences. Downloaded models are kept.
+- **Delete all data** removes history, translations, recordings and preferences. Downloaded models are kept.
 
 ## Troubleshooting
 

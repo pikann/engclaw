@@ -16,6 +16,30 @@ import { Label } from '@/components/ui/label'
 const Context = createContext<{ language: LearningLanguage }>({ language: 'en' })
 export const useLearningLanguage = () => useContext(Context).language
 
+const ForeignContext = createContext(false)
+/** True while showing words of a language other than the one being learned: no practice, no cards. */
+export const useForeignWords = () => useContext(ForeignContext)
+
+/** Makes the dictionary below follow the language of a word instead of the learning language. */
+export function LookupLanguage({
+  language,
+  lookOnly,
+  children,
+}: {
+  language: LearningLanguage
+  /** No practice or flashcards even in the learned language (the quick window). */
+  lookOnly?: boolean
+  children: ReactNode
+}) {
+  const own = useLearningLanguage()
+  const foreign = useContext(ForeignContext) || lookOnly || language !== own
+  return (
+    <ForeignContext.Provider value={foreign}>
+      <Context.Provider value={{ language }}>{children}</Context.Provider>
+    </ForeignContext.Provider>
+  )
+}
+
 const GuideContext = createContext<{
   preference: PronunciationGuideLanguage
   change: (value: PronunciationGuideLanguage) => void

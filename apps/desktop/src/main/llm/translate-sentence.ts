@@ -10,7 +10,7 @@ import { createModel, toAgentError } from '../agent/model'
 import type { FetchLike, ProviderConfig } from './provider'
 
 /** English name of a language for the prompt; `zh` is the learner's Simplified Mandarin. */
-function languageName(tag: LearningLanguage | TranslationLanguage): string {
+export function languageName(tag: LearningLanguage | TranslationLanguage): string {
   if (tag === 'zh') return 'Simplified Mandarin Chinese'
   if (writingSystem(tag) === 'Hant') return 'Traditional Chinese'
   if (writingSystem(tag) === 'Hans') return 'Simplified Chinese'

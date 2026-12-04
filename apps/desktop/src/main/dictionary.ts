@@ -146,7 +146,8 @@ export function registerDictionaryHandlers(
         ? getWord(open(), id)
         : null,
   )
-  handle(IPC.dictionaryRoot, ({ id }) => (target() === 'zh' ? null : getRoot(open(), id)))
+  // Root and image ids come from English words only, which Translate shows to Mandarin learners too.
+  handle(IPC.dictionaryRoot, ({ id }) => getRoot(open(), id))
   handle(IPC.dictionaryRoots, (req) => ({
     roots: target() === 'zh' ? [] : listRoots(open(), req ?? {}),
     origins: target() === 'zh' ? [] : listRootOrigins(open()),
@@ -158,7 +159,7 @@ export function registerDictionaryHandlers(
     userAgent: `Engclaw/${app.getVersion()} (https://github.com/pikann/engclaw; word illustrations)`,
   })
   handle(IPC.dictionaryImage, async ({ id }) => {
-    if (id >= CHINESE_ID_BASE || target() === 'zh') return null
+    if (id >= CHINESE_ID_BASE) return null
     const entry = getWord(open(), id)
     if (!entry) return null
     return images.get(

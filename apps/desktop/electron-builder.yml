@@ -15,6 +15,9 @@ extraResources:
   # Silero VAD (MIT): finds speech before any model is downloaded.
   - from: resources/vad
     to: vad
+  # Tray / menu bar icons for quick access.
+  - from: resources/tray
+    to: tray
   # SwiftF0 (MIT): pitch for the charts, intonation and word stress.
   - from: resources/pitch
     to: pitch

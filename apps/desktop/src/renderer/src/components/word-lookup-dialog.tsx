@@ -1,5 +1,7 @@
-import { useLearningLanguage } from '@/lib/learning-language'
+import { LookupLanguage, useForeignWords, useLearningLanguage } from '@/lib/learning-language'
+import { ArrowLeft } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import type { LearningLanguage } from '@engclaw/ipc-contract'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { primaryRootId } from '@/components/dictionary/word-page'
@@ -13,25 +15,78 @@ import { resolveWord } from '@/lib/words'
 
 type Resolved = { word: string; id: number | null } | null
 
+interface Target {
+  word: string
+  context?: string
+  language: LearningLanguage
+  /** A new number for each lookup, so that asking for the same word again starts afresh. */
+  seq: number
+}
+
 /**
  * App-wide dictionary dialog. Any `ClickableText` below it opens the entry for the clicked word
  * in place, so the session underneath (a playing video, a recording) is left untouched.
  */
-export function WordLookupProvider({ children }: { children: ReactNode }) {
+export function WordLookupProvider({
+  children,
+  inline,
+}: {
+  children: ReactNode
+  /** The quick window: the entry replaces the content, and the dictionary page is the main window's. */
+  inline?: boolean
+}) {
+  const learning = useLearningLanguage()
+  const [target, setTarget] = useState<Target | null>(null)
+  const [shown, setShown] = useState<LearningLanguage>(learning)
+
+  const lookup = useCallback(
+    (word: string, context?: string, language?: LearningLanguage) => {
+      setShown(language ?? learning)
+      setTarget((last) => ({
+        word,
+        context,
+        language: language ?? learning,
+        seq: (last?.seq ?? 0) + 1,
+      }))
+    },
+    [learning],
+  )
+  const close = useCallback(() => setTarget(null), [])
+
+  return (
+    <WordLookupContext.Provider value={lookup}>
+      {/* Hidden rather than removed, so that the translator underneath keeps its place. */}
+      {inline ? <div hidden={target !== null}>{children}</div> : children}
+      {/* The last word's language stays while the dialog closes. */}
+      <LookupLanguage language={shown} lookOnly={inline}>
+        <LookupDialog target={target} inline={inline} onClose={close} onFollow={lookup} />
+      </LookupLanguage>
+    </WordLookupContext.Provider>
+  )
+}
+
+function LookupDialog({
+  target,
+  inline,
+  onClose,
+  onFollow,
+}: {
+  target: Target | null
+  inline?: boolean
+  onClose: () => void
+  onFollow: (word: string, context?: string, language?: LearningLanguage) => void
+}) {
   const language = useLearningLanguage()
+  const foreign = useForeignWords()
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [word, setWord] = useState<string | null>(null)
-  const [resolved, setResolved] = useState<Resolved>(null)
-  const [override, setOverride] = useState<{ id: number; word: string } | null>(null)
-  const [context, setContext] = useState<string | undefined>()
-
-  const lookup = useCallback((w: string, sentence?: string) => {
-    setOverride(null)
-    setResolved(null)
-    setContext(sentence)
-    setWord(w)
-  }, [])
+  const word = target?.word ?? null
+  const context = target?.context
+  const seq = target?.seq ?? 0
+  const [resolved, setResolved] = useState<(Resolved & { seq: number }) | null>(null)
+  const [override, setOverride] = useState<{ id: number; word: string; seq: number } | null>(null)
+  const own = override?.seq === seq ? override : null
+  const hit = resolved?.seq === seq ? resolved : null
 
   useEffect(() => {
     if (word === null) return
@@ -41,18 +96,18 @@ export function WordLookupProvider({ children }: { children: ReactNode }) {
       (query) => window.engclaw.dictionary.search({ query, limit: 8, language }),
       language,
     ).then(
-      (hit) => live && setResolved({ word, id: hit?.id ?? null }),
-      () => live && setResolved({ word, id: null }),
+      (found) => live && setResolved({ word, id: found?.id ?? null, seq }),
+      () => live && setResolved({ word, id: null, seq }),
     )
     return () => {
       live = false
     }
-  }, [word, language])
+  }, [word, language, seq])
 
-  const id = override?.id ?? (resolved?.word === word ? (resolved?.id ?? null) : null)
-  const searching = word !== null && !override && resolved?.word !== word
+  const id = own?.id ?? hit?.id ?? null
+  const searching = word !== null && !own && !hit
   const entry = useDictionaryWord(id)
-  const title = override?.word ?? (entry?.status === 'ready' && entry.value?.word) ?? word ?? ''
+  const title = own?.word ?? (entry?.status === 'ready' && entry.value?.word) ?? word ?? ''
 
   const state = useMemo(
     () =>
@@ -61,68 +116,82 @@ export function WordLookupProvider({ children }: { children: ReactNode }) {
   )
   const root = entry?.status === 'ready' && entry.value ? primaryRootId(entry.value) : null
 
-  const close = useCallback(() => setWord(null), [])
   const ask = useAskAgent(
     entry?.status === 'ready' && entry.value ? entry.value.word : null,
-    override ? undefined : context,
-    close,
+    own ? undefined : context,
+    onClose,
   )
 
   // The word as asked for, so that an installed dictionary's own inflections are found.
-  const text = override?.word ?? (searching ? null : word)
-  const outside = !override && !searching && word !== null && id === null
-  const askOutside = useAskAgent(outside ? word : null, context, close)
+  const text = own?.word ?? (searching ? null : word)
+  const outside = !own && !searching && word !== null && id === null
+  const askOutside = useAskAgent(outside ? word : null, context, onClose)
+
+  /** The dictionary page keeps to the word's language, even when another one is being learned. */
+  const dictionary = (query: Record<string, string>) => {
+    const q = new URLSearchParams(query)
+    if (foreign) q.set('lang', language)
+    onClose()
+    if (inline) void window.engclaw.quick.openMain(`/dictionary?${q}`)
+    else navigate(`/dictionary?${q}`)
+  }
 
   const openInDictionary = () => {
     if (word === null) return
-    const q = new URLSearchParams(id === null ? { q: word } : { word: String(id) })
-    if (root !== null) q.set('root', String(root))
-    setWord(null)
-    navigate(`/dictionary?${q}`)
+    dictionary({
+      ...(id === null ? { q: word } : { word: String(id) }),
+      ...(root !== null && { root: String(root) }),
+    })
   }
 
+  const footer = !searching && word !== null && (
+    <Button
+      variant="outline"
+      size="sm"
+      className="justify-self-start"
+      data-testid="open-in-dictionary"
+      onClick={openInDictionary}
+    >
+      {t('dict.openInDictionary')}
+    </Button>
+  )
+  const view = (
+    <WordView
+      text={text}
+      outsideBuiltin={outside}
+      onFollow={(next) => onFollow(next, undefined, language)}
+      state={state}
+      activeRootId={root}
+      onOpenWord={(next) => setOverride({ ...next, seq })}
+      // The agent talks about the language being learned.
+      ask={foreign ? undefined : outside ? askOutside : ask}
+      onOpenRoot={(rootId) => dictionary({ word: String(id ?? ''), root: String(rootId) })}
+      onPractice={(practiceText) => {
+        onClose()
+        navigate('/practice', { state: { practiceText } })
+      }}
+    />
+  )
+
+  if (inline)
+    return word === null ? null : (
+      <div className="space-y-3" data-testid="quick-dictionary">
+        <Button variant="ghost" size="sm" className="-ms-2" autoFocus onClick={onClose}>
+          <ArrowLeft className="rtl:-scale-x-100" />
+          {t('translator.quick.back')}
+        </Button>
+        {view}
+        {footer}
+      </div>
+    )
   return (
-    <WordLookupContext.Provider value={lookup}>
-      {children}
-      <DictionaryDialog
-        open={word !== null}
-        onOpenChange={(open) => !open && setWord(null)}
-        word={title || ''}
-        footer={
-          !searching &&
-          word !== null && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="justify-self-start"
-              data-testid="open-in-dictionary"
-              onClick={openInDictionary}
-            >
-              {t('dict.openInDictionary')}
-            </Button>
-          )
-        }
-      >
-        <WordView
-          text={text}
-          outsideBuiltin={outside}
-          onFollow={(target) => lookup(target)}
-          state={state}
-          activeRootId={root}
-          onOpenWord={setOverride}
-          ask={outside ? askOutside : ask}
-          onOpenRoot={(rootId) => {
-            setWord(null)
-            navigate(
-              `/dictionary?${new URLSearchParams({ word: String(id ?? ''), root: String(rootId) })}`,
-            )
-          }}
-          onPractice={(text) => {
-            setWord(null)
-            navigate('/practice', { state: { practiceText: text } })
-          }}
-        />
-      </DictionaryDialog>
-    </WordLookupContext.Provider>
+    <DictionaryDialog
+      open={word !== null}
+      onOpenChange={(open) => !open && onClose()}
+      word={title || ''}
+      footer={footer}
+    >
+      {view}
+    </DictionaryDialog>
   )
 }

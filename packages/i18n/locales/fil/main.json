@@ -35,5 +35,17 @@
     "importLearning": "I-import ang mga card at progreso",
     "importDictionary": "Mag-import ng diksyunaryo",
     "dictionaryFiles": "Mga file ng diksyunaryo"
+  },
+  "tray": {
+    "quick": "Mabilisang salin",
+    "open": "Buksan ang Engclaw",
+    "floating": "Lumulutang na button",
+    "settings": "Mga setting…",
+    "quit": "Isara ang Engclaw",
+    "hideFloating": "Itago ang lumulutang na button",
+    "floatingSettings": "Mga setting ng mabilisang access",
+    "closedTitle": "Tumatakbo pa ang Engclaw",
+    "closedBody": "Buksan o isara ito mula sa icon sa menu bar o tray.",
+    "ok": "Sige"
   }
 }

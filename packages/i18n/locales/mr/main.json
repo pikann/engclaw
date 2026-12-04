@@ -35,5 +35,17 @@
     "importLearning": "कार्ड आणि प्रगती आयात करा",
     "importDictionary": "शब्दकोश आयात करा",
     "dictionaryFiles": "शब्दकोश फाइल्स"
+  },
+  "tray": {
+    "quick": "झटपट भाषांतर",
+    "open": "Engclaw उघडा",
+    "floating": "तरंगते बटण",
+    "settings": "सेटिंग्ज…",
+    "quit": "Engclaw मधून बाहेर पडा",
+    "hideFloating": "तरंगते बटण लपवा",
+    "floatingSettings": "झटपट प्रवेश सेटिंग्ज",
+    "closedTitle": "Engclaw अजून चालू आहे",
+    "closedBody": "मेनू बार किंवा ट्रेमधील आयकॉनवरून ते उघडा किंवा बंद करा.",
+    "ok": "समजले"
   }
 }
