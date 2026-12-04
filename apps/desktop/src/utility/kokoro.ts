@@ -78,6 +78,10 @@ export interface KokoroFiles {
   /** Folder of raw float32 voice packs, one `<voice>.bin` each (`[510, 1, 256]`). */
   voices: string
   voice: string
+  /** The voice pack file itself, for a voice shipped with the app rather than with the model. */
+  voicePath?: string
+  /** Kokoro speed; 1 when absent. */
+  speed?: number
 }
 
 /**
@@ -103,7 +107,7 @@ export function readKokoroAssets(files: KokoroFiles): KokoroAssets {
   }
   const vocab = tok.model?.vocab
   if (!vocab) throw new Error(`kokoro: no vocab in ${files.tokenizer}`)
-  const voicePath = join(files.dir, files.voices, `${files.voice}.bin`)
+  const voicePath = files.voicePath ?? join(files.dir, files.voices, `${files.voice}.bin`)
   if (!existsSync(voicePath))
     throw new Error(`kokoro: voice ${files.voice} not found in ${files.voices}`)
   const b = readFileSync(voicePath)
@@ -114,6 +118,18 @@ export function readKokoroAssets(files: KokoroFiles): KokoroAssets {
 /** The 8-bit model is faster on the CPU than on WebGPU, and was only scored there (ENGC-125). */
 const KOKORO_PROVIDERS = ['cpu']
 
+/** The model session is the same for every voice, so the last one loaded is shared. */
+let warm: { key: string; session: ReturnType<typeof createSession> } | null = null
+function sessionFor(modelPath: string, providers: string[]) {
+  const key = `${modelPath}|${providers.join()}`
+  if (warm?.key !== key) {
+    const session = createSession(modelPath, providers)
+    session.catch(() => (warm?.session === session ? (warm = null) : undefined))
+    warm = { key, session }
+  }
+  return warm.session
+}
+
 /** Loads vocab + voice pack and an onnxruntime-node session. */
 export async function loadKokoro(
   files: KokoroFiles,
@@ -121,7 +137,7 @@ export async function loadKokoro(
   providers: string[] = KOKORO_PROVIDERS,
 ): Promise<KokoroSynthesizer> {
   const { modelPath, vocab, voice } = readKokoroAssets(files)
-  const { ort, session } = await createSession(modelPath, providers)
+  const { ort, session } = await sessionFor(modelPath, providers)
   const run: KokoroRun = async (tokens, style, speed) => {
     const out = await session.run({
       input_ids: new ort.Tensor('int64', BigInt64Array.from(tokens.map(BigInt)), [
@@ -142,10 +158,13 @@ export async function loadKokoro(
       basename(files.dir),
       files.voice,
       basename(files.model, '.onnx'),
+      // Only when set, so audio cached before voices had a speed is still found.
+      ...(files.speed && files.speed !== 1 ? [`x${files.speed}`] : []),
     ].join('-'),
     ipa,
     run,
     vocab,
     voice,
+    ...(files.speed ? { speed: files.speed } : {}),
   })
 }

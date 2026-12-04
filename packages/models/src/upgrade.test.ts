@@ -50,12 +50,12 @@ beforeEach(async () => {
 afterEach(() => rm(dir, { recursive: true, force: true }))
 
 /** Writes an install the way v0.4.1 left it. */
-async function install(id: string, folder = dir): Promise<void> {
-  const m = model(before.catalog, id)
+async function install(id: string, folder = dir, from = before): Promise<void> {
+  const m = model(from.catalog, id)
   const root = join(folder, m.id, m.revision)
   for (const f of m.files) {
     await mkdir(dirname(join(root, f.path)), { recursive: true })
-    await writeFile(join(root, f.path), before.bodies.get(`${m.repo}/${f.path}`)!)
+    await writeFile(join(root, f.path), from.bodies.get(`${m.repo}/${f.path}`)!)
   }
   await writeFile(
     join(root, '.engclaw-model.json'),
@@ -232,5 +232,24 @@ describe('upgrade from v0.4.1', () => {
     await mkdir(join(dir, 'tts-ref', `${revision}.partial`), { recursive: true })
     await manager().discard('tts-ref')
     expect(existsSync(join(dir, 'tts-ref'))).toBe(false)
+  })
+})
+
+describe('upgrade from v0.5.0 to the male practice voice (ENGC-237)', () => {
+  const released = small(read('./fixtures/models-v0.5.0.json'))
+
+  it('leaves the installed reference voice ready: nothing is downloaded again, even offline', async () => {
+    const old = model(released.catalog, 'tts-ref')
+    await install('tts-ref', dir, released)
+    const m = manager({ offline: true })
+    expect(await m.status('tts-ref')).toMatchObject({
+      state: 'ready',
+      revision: old.revision,
+      updateAvailable: false,
+    })
+    // The male voice pack ships with the app instead of being one of the model's files.
+    expect(model(bundled, 'tts-ref').files.map((f) => f.path)).not.toContain(
+      'voices/am_michael.bin',
+    )
   })
 })

@@ -121,6 +121,14 @@
     "toggle": "Pagsasalin",
     "sameLanguage": "Nasa wika na ng interface ang caption na ito."
   },
+  "voice": {
+    "label": "Boses sa pagsasanay (Ingles)",
+    "hint": "Ginagamit sa mga halimbawang naririnig mo at bilang batayan sa pag-iskor ng iyong mga recording.",
+    "female": "Babae",
+    "male": "Lalaki",
+    "sample": "Patugtugin ang sample",
+    "switchHint": "Binabago ang mga halimbawa at ang batayan ng pag-iskor."
+  },
   "reference": {
     "pinyinFallback": "Gumagamit ang halimbawang ito ng synthesized na pinyin. Suriin ang mga numero ng tono o mag-type ng mga karakter na Tsino para marinig ang salita.",
     "reading": "Halimbawang teksto",

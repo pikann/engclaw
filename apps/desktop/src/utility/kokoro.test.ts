@@ -137,4 +137,19 @@ describe('loadKokoro', () => {
       rmSync(join(dir, '..', '..'), { recursive: true })
     }
   })
+
+  it('keys the audio cache by a speed other than 1, and reads a pack from outside the model', async () => {
+    const dir = install()
+    try {
+      const voicePath = join(dir, 'shipped.bin')
+      writeFileSync(voicePath, Buffer.from(Float32Array.of(2).buffer))
+      const synth = await loadKokoro(
+        { dir, ...DEFAULT_KOKORO_FILES, voice: 'am_test', speed: 1.16, voicePath },
+        async (l) => l,
+      )
+      expect(synth.id).toBe('tts-ref-rev1-am_test-model_quantized-x1.16')
+    } finally {
+      rmSync(join(dir, '..', '..'), { recursive: true })
+    }
+  })
 })

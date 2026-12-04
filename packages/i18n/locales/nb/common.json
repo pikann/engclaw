@@ -121,6 +121,14 @@
     "toggle": "Oversettelse",
     "sameLanguage": "Denne undertittelen er allerede på grensesnittspråket."
   },
+  "voice": {
+    "label": "Øvestemme (engelsk)",
+    "hint": "Brukes i eksemplene du hører, og som referansen opptakene dine vurderes mot.",
+    "female": "Kvinne",
+    "male": "Mann",
+    "sample": "Spill av prøve",
+    "switchHint": "Endrer eksemplene og referansen for vurderingen."
+  },
   "reference": {
     "pinyinFallback": "Dette eksempelet bruker syntetisert pinyin. Sjekk tonenumrene eller skriv inn kinesiske tegn for å høre ordet.",
     "reading": "Eksempeltekst",

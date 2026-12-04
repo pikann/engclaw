@@ -23,6 +23,7 @@ interface Row {
   has_audio: number
   video_id: string | null
   segment_index: number | null
+  voice: string | null
 }
 
 const toAttempt = (r: Row): HistoryAttempt => ({
@@ -34,6 +35,7 @@ const toAttempt = (r: Row): HistoryAttempt => ({
   score: r.score,
   errors: JSON.parse(r.errors) as HistoryAttempt['errors'],
   hasAudio: r.has_audio === 1,
+  ...(r.voice !== null && { voice: r.voice }),
   ...(r.video_id !== null && { videoId: r.video_id, segmentIndex: r.segment_index }),
 })
 
@@ -52,14 +54,15 @@ export class HistoryStore {
   private insert(a: HistoryAttempt, wav: Buffer | null): boolean {
     const res = this.db
       .prepare(
-        `INSERT OR IGNORE INTO attempts (id, created_at, mode, text, language, score, errors, has_audio, video_id, segment_index)
-         VALUES (@id, @createdAt, @mode, @text, @language, @score, @errors, @hasAudio, @videoId, @segmentIndex)`,
+        `INSERT OR IGNORE INTO attempts (id, created_at, mode, text, language, score, errors, has_audio, video_id, segment_index, voice)
+         VALUES (@id, @createdAt, @mode, @text, @language, @score, @errors, @hasAudio, @videoId, @segmentIndex, @voice)`,
       )
       .run({
         ...a,
         errors: JSON.stringify(a.errors),
         hasAudio: wav ? 1 : 0,
         videoId: a.videoId ?? null,
+        voice: a.voice ?? null,
         segmentIndex: a.videoId ? (a.segmentIndex ?? null) : null,
       })
     if (res.changes === 0) return false

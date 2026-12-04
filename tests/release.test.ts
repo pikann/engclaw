@@ -54,7 +54,7 @@ describe('bundled models in installers', () => {
   // These workflows call electron-builder directly, so the package.json `pre*` hooks never run.
   it.each(['release.yml', 'packaging.yml'])('%s fetches the models before packaging', (name) => {
     const text = read('.github/workflows', name)
-    for (const step of ['run: bun run vad', 'run: bun run pitch']) {
+    for (const step of ['run: bun run vad', 'run: bun run pitch', 'run: bun run voice']) {
       expect(text.indexOf(step), step).toBeGreaterThan(-1)
       expect(text.indexOf(step), step).toBeLessThan(text.indexOf('bunx electron-builder'))
     }
@@ -65,11 +65,13 @@ describe('bundled models in installers', () => {
     const text = read('.github/workflows', name)
     expect(text).toContain('run: bun run vad')
     expect(text).toContain('run: bun run pitch')
+    expect(text).toContain('run: bun run voice')
   })
 
-  it('packages both model folders', () => {
+  it('packages every model folder', () => {
     expect(builder).toMatch(/from: resources\/vad\n\s+to: vad/)
     expect(builder).toMatch(/from: resources\/pitch\n\s+to: pitch/)
+    expect(builder).toMatch(/from: resources\/voices\n\s+to: voices/)
   })
 
   it('fails a build whose packaged resources lack a model', () => {
@@ -82,6 +84,8 @@ describe('bundled models in installers', () => {
     add('vad', 'silero_vad_16k_op15.onnx')
     expect(() => assertBundledModels(resources)).toThrow('bun run pitch')
     add('pitch', 'swiftf0.onnx')
+    expect(() => assertBundledModels(resources)).toThrow('bun run voice')
+    add('voices', 'am_michael.bin')
     expect(() => assertBundledModels(resources)).not.toThrow()
   })
 })

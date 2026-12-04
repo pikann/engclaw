@@ -121,6 +121,14 @@
     "toggle": "Translation",
     "sameLanguage": "This subtitle is already in the interface language."
   },
+  "voice": {
+    "label": "Practice voice (English)",
+    "hint": "Used for the examples you hear and as the reference your recordings are scored against.",
+    "female": "Female",
+    "male": "Male",
+    "sample": "Play sample",
+    "switchHint": "Changes the examples and the reference used for scoring."
+  },
   "reference": {
     "pinyinFallback": "This sample uses synthesized pinyin. Check the tone numbers or enter Chinese characters to hear the word.",
     "reading": "Sample text",

@@ -101,6 +101,7 @@ export function useSegmentAttempt(
       text: string,
       body: {
         language: string
+        voice: string | undefined
         score: number
         errors: HistorySaveRequest['errors']
         audio: Float32Array
@@ -147,6 +148,7 @@ export function useSegmentAttempt(
         void runIntonation(i, audio, id)
         await save(segment, text, {
           language: result.language,
+          voice: result.voice,
           score: result.score,
           errors: result.differences.errors.map((e) => ({
             word: e.word,

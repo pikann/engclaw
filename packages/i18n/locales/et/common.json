@@ -121,6 +121,14 @@
     "toggle": "Tõlge",
     "sameLanguage": "See subtiiter on juba liidese keeles."
   },
+  "voice": {
+    "label": "Harjutushääl (inglise keel)",
+    "hint": "Kasutatakse näidete ettelugemiseks ja etalonina, mille järgi teie salvestisi hinnatakse.",
+    "female": "Naine",
+    "male": "Mees",
+    "sample": "Mängi näidist",
+    "switchHint": "Muudab näiteid ja hindamise etaloni."
+  },
   "reference": {
     "pinyinFallback": "See näide kasutab sünteesitud pinyini. Kontrollige toonide numbreid või sisestage hiina märgid, et sõna kuulda.",
     "reading": "Näidistekst",

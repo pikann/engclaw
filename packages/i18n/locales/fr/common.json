@@ -122,6 +122,14 @@
     "toggle": "Traduction",
     "sameLanguage": "Ce sous-titre est déjà dans la langue de l’interface."
   },
+  "voice": {
+    "label": "Voix d’entraînement (anglais)",
+    "hint": "Utilisée pour les exemples que vous écoutez et comme référence pour noter vos enregistrements.",
+    "female": "Féminine",
+    "male": "Masculine",
+    "sample": "Écouter un extrait",
+    "switchHint": "Change les exemples et la référence utilisée pour la note."
+  },
   "reference": {
     "pinyinFallback": "Cet exemple utilise un pinyin synthétisé. Vérifiez les numéros de ton ou saisissez des caractères chinois pour entendre le mot.",
     "reading": "Texte d’exemple",

@@ -49,6 +49,12 @@ The result shows an overall score out of 100 and, beside it, **Accuracy** (sound
 - **Words** lists the words to work on. Press **Hear it** (or select a single sound) to see the mouth shape (front view) and a side view of where the tongue, jaw and lips go, animated together (a blue zigzag marks voiced sounds, a dashed arrow marks nasal sounds).
 - **Hear it** plays the reference voice, so you can compare by ear.
 
+### Practice voice (English)
+
+Choose a **Female** or **Male** voice in **Settings → General → Practice voice (English)**, where **Play sample** lets you listen, or with the same two buttons beside **Hear the reference** on the Practice screen and beside a word in the dictionary. The default is female.
+
+The choice changes both what you hear (examples, the game, cards and voice chat) and the reference your recordings are scored against. The two voices speak at about the same pace, so their scores are close, but not identical: in our test on 600 recordings a score differed by about 1.4 points on average, and by 5 points or more for about 4 recordings in 100. Intonation comparisons that use the voice as the reference can differ more. Single mouth sounds (IPA) and Mandarin do not use this setting. The male voice is included with the app, so nothing extra is downloaded.
+
 Your attempts are saved in **History**, where you can replay recordings, delete attempts, and export or import them as a file. Recording is capped at 15 minutes per clip.
 
 Microphone blocked? On macOS open System Settings → Privacy & Security → Microphone and enable Engclaw; on Windows open Settings → Privacy & security → Microphone and allow desktop apps. Then restart the app.
@@ -144,7 +150,7 @@ Converse is a speaking-practice chat with an AI agent. It needs a provider you s
 
 ## Settings
 
-- **General**: interface language, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
+- **General**: interface language, practice voice, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
 - **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.

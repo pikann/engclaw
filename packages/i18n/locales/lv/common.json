@@ -122,6 +122,14 @@
     "toggle": "Tulkojums",
     "sameLanguage": "Šie subtitri jau ir saskarnes valodā."
   },
+  "voice": {
+    "label": "Vingrinājumu balss (angļu)",
+    "hint": "Tiek izmantota piemēriem, ko dzirdat, un kā paraugs, pēc kura vērtē jūsu ierakstus.",
+    "female": "Sievietes",
+    "male": "Vīrieša",
+    "sample": "Atskaņot paraugu",
+    "switchHint": "Maina piemērus un vērtēšanas paraugu."
+  },
   "reference": {
     "pinyinFallback": "Šajā piemērā tiek izmantots sintezēts pinyin. Pārbaudiet toņu numurus vai ievadiet ķīniešu rakstzīmes, lai dzirdētu vārdu.",
     "reading": "Piemēra teksts",

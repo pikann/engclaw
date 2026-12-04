@@ -122,6 +122,14 @@
     "toggle": "Traduzione",
     "sameLanguage": "Questo sottotitolo è già nella lingua dell'interfaccia."
   },
+  "voice": {
+    "label": "Voce di esercizio (inglese)",
+    "hint": "Usata per gli esempi che ascolti e come riferimento per valutare le tue registrazioni.",
+    "female": "Femminile",
+    "male": "Maschile",
+    "sample": "Ascolta un campione",
+    "switchHint": "Cambia gli esempi e il riferimento usato per il punteggio."
+  },
   "reference": {
     "pinyinFallback": "Questo esempio usa pinyin sintetizzato. Controlla i numeri dei toni o inserisci caratteri cinesi per ascoltare la parola.",
     "reading": "Testo di esempio",

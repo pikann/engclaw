@@ -122,6 +122,10 @@ const router = createHashRouter([
           lazy: async () => ({ Component: (await import('@/routes/screens-setup')).ScreensSetup }),
         },
         {
+          path: '/screens/voice',
+          lazy: async () => ({ Component: (await import('@/routes/screens-voice')).ScreensVoice }),
+        },
+        {
           path: '/screens/translate',
           lazy: async () => ({
             Component: (await import('@/routes/screens-translate')).ScreensTranslate,

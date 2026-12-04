@@ -122,6 +122,14 @@
     "toggle": "Tradução",
     "sameLanguage": "Esta legenda já está no idioma da interface."
   },
+  "voice": {
+    "label": "Voz de prática (inglês)",
+    "hint": "Usada nos exemplos que ouve e como referência para avaliar as suas gravações.",
+    "female": "Feminina",
+    "male": "Masculina",
+    "sample": "Ouvir amostra",
+    "switchHint": "Altera os exemplos e a referência usada na pontuação."
+  },
   "reference": {
     "pinyinFallback": "Este exemplo usa pinyin sintetizado. Verifique os números dos tons ou introduza carateres chineses para ouvir a palavra.",
     "reading": "Texto de exemplo",

@@ -21,6 +21,9 @@ extraResources:
   # SwiftF0 (MIT): pitch for the charts, intonation and word stress.
   - from: resources/pitch
     to: pitch
+  # Voice pack (Apache-2.0) of the male practice voice, 522 KB.
+  - from: resources/voices
+    to: voices
   - from: resources/data/cedict.txt.gz
     to: cedict.txt.gz
   - from: resources/data/dictionary.sqlite

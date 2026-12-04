@@ -120,6 +120,14 @@
     "toggle": "Terjemahan",
     "sameLanguage": "Subjudul ini sudah dalam bahasa antarmuka."
   },
+  "voice": {
+    "label": "Suara latihan (Inggris)",
+    "hint": "Dipakai untuk contoh yang Anda dengar dan sebagai acuan penilaian rekaman Anda.",
+    "female": "Perempuan",
+    "male": "Laki-laki",
+    "sample": "Putar sampel",
+    "switchHint": "Mengubah contoh dan acuan yang dipakai untuk penilaian."
+  },
   "reference": {
     "pinyinFallback": "Contoh ini memakai pinyin sintetis. Periksa nomor nada atau masukkan aksara Mandarin untuk mendengar kata tersebut.",
     "reading": "Teks contoh",

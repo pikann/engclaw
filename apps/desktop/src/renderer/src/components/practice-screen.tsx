@@ -96,6 +96,7 @@ async function saveAttempt(
       mode,
       text,
       language: r.language,
+      voice: r.voice,
       score: r.score,
       errors: r.differences.errors.map((e) => ({
         word: e.word,
@@ -626,7 +627,11 @@ export function PracticeScreen() {
   ) : englishRead ? (
     <EnglishPronunciation key={s.text} text={s.text} disabled={isRecording || isPlaying} />
   ) : (
-    <HearReference text={s.text} disabled={mandarinRead && (isRecording || isPlaying)} />
+    <HearReference
+      voiceSwitch
+      text={s.text}
+      disabled={mandarinRead && (isRecording || isPlaying)}
+    />
   )
 
   const alerts = (

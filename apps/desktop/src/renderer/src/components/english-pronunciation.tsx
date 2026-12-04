@@ -213,6 +213,7 @@ export function EnglishPronunciation({ text, disabled }: { text: string; disable
       </p>
       <HearReference
         speedControls
+        voiceSwitch
         text={text}
         disabled={disabled}
         label={t('mandarinGuide.hearAll')}

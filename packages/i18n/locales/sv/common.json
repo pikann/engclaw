@@ -121,6 +121,14 @@
     "toggle": "Översättning",
     "sameLanguage": "Den här undertexten är redan på gränssnittets språk."
   },
+  "voice": {
+    "label": "Övningsröst (engelska)",
+    "hint": "Används för exemplen du hör och som referens när dina inspelningar bedöms.",
+    "female": "Kvinna",
+    "male": "Man",
+    "sample": "Spela upp prov",
+    "switchHint": "Ändrar exemplen och referensen för bedömningen."
+  },
   "reference": {
     "pinyinFallback": "Det här exemplet använder syntetiserad pinyin. Kontrollera tonnumren eller skriv in kinesiska tecken för att höra ordet.",
     "reading": "Exempeltext",

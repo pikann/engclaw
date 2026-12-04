@@ -16,7 +16,10 @@ import {
 import type { AppSettings } from '@engclaw/ipc-contract'
 import { setThemePreference, useThemePreference, type ThemePreference } from '@/lib/theme'
 import { cn } from '@/lib/utils'
-import { PronunciationGuideLanguageSelect } from '@/lib/learning-language'
+import { PronunciationGuideLanguageSelect, useLearningLanguage } from '@/lib/learning-language'
+import { refreshPracticeVoice } from '@/lib/practice-voice'
+import { HearReference } from '@/components/hear-reference'
+import { PracticeVoiceSwitch } from '@/components/practice-voice'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { LlmProviderPanel } from '@/components/llm-provider-panel'
 import { DictionariesPanel } from '@/components/dictionaries/dictionaries-panel'
@@ -50,6 +53,9 @@ const SECTIONS = [
   { id: 'privacy', icon: ShieldCheck, label: 'settings.privacy' },
   { id: 'licenses', icon: FileText, label: 'settings.licenses' },
 ] as const
+
+/** What "Play sample" says: English to listen to, so it is not translated. */
+const VOICE_SAMPLE = 'The weather is really lovely this morning.'
 
 /** A titled group of rows, rendered as a single card. */
 function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -129,6 +135,8 @@ export function SettingsPanel() {
   }
 
   const guideLanguageId = useId()
+  const voiceId = useId()
+  const learningLanguage = useLearningLanguage()
   const silenceId = useId()
   const updatesId = useId()
   const imagesId = useId()
@@ -183,6 +191,14 @@ export function SettingsPanel() {
               >
                 <PronunciationGuideLanguageSelect id={guideLanguageId} />
               </SettingRow>
+              {learningLanguage === 'en' && (
+                <SettingRow label={t('voice.label')} hint={t('voice.hint')} labelId={voiceId}>
+                  <div className="flex flex-wrap items-start gap-2">
+                    <HearReference text={VOICE_SAMPLE} label={t('voice.sample')} variant="ghost" />
+                    <PracticeVoiceSwitch labelledBy={voiceId} />
+                  </div>
+                </SettingRow>
+              )}
               <SettingRow label={t('settings.setup')} hint={t('settings.setupHint')}>
                 <Button
                   variant="outline"
@@ -354,6 +370,7 @@ export function SettingsPanel() {
               data-testid="delete-all-confirm"
               onClick={async () => {
                 await window.engclaw.app.deleteAllData()
+                await refreshPracticeVoice()
                 setSettings(await window.engclaw.app.getSettings())
                 setDeleted(true)
                 setConfirming(false)

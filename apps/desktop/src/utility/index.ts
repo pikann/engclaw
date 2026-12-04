@@ -5,7 +5,7 @@ import type { ContourData } from '@engclaw/ipc-contract'
 import { CachedPhonemizer, TTS_MODEL_ID } from '@engclaw/pronounce'
 import { EspeakProcess, speakEnglishIpa } from './espeak'
 import { resolveEspeak } from './espeak-binary'
-import { DEFAULT_KOKORO_FILES, loadKokoro } from './kokoro'
+import { loadKokoro } from './kokoro'
 import { InferenceError, toInferenceError } from './errors'
 import { InferenceService, type ModelDirs } from './inference'
 import { analyzeIntonation } from './intonation'
@@ -14,25 +14,15 @@ import { loadMoonshine, MOONSHINE_FILES } from './moonshine'
 import { loadSwiftF0 } from './pitch'
 import type { RpcCancel, RpcRequest, RpcResult } from './rpc'
 import { runSmoke } from './smoke'
-import { SpeechService } from './speech'
 import { loadSileroVad } from './vad'
+import { speechPool } from './voice-speech'
+import type { KokoroLocation } from '../shared/practice-voice'
 
 const espeak = new EspeakProcess(resolveEspeak())
 const phonemizer = new CachedPhonemizer(espeak)
 
-// Kokoro loads lazily on the first `speak` and stays warm; one service per installed model folder.
-let speech: { key: string; service: Promise<SpeechService> } | null = null
-function speechFor(modelDir: string, cacheDir: string): Promise<SpeechService> {
-  const key = `${modelDir}|${cacheDir}`
-  if (speech?.key !== key) {
-    const service = loadKokoro({ dir: modelDir, ...DEFAULT_KOKORO_FILES }, (l) =>
-      espeak.phonemize(l),
-    ).then((synth) => new SpeechService(synth, join(cacheDir, synth.id.replace(/[^\w.-]+/g, '_'))))
-    service.catch(() => (speech?.service === service ? (speech = null) : undefined))
-    speech = { key, service }
-  }
-  return speech.service
-}
+// Kokoro loads lazily on the first use of a voice and stays warm.
+const speechFor = speechPool((files) => loadKokoro(files, (l) => espeak.phonemize(l)))
 process.on('exit', () => phonemizer.dispose())
 
 /** Loads once, on first use, and keeps the result; a failed load is tried again next time. */
@@ -52,19 +42,16 @@ function once<T>(load: (path: string) => Promise<T>): (path: string) => Promise<
 const vadFor = once((path) => loadSileroVad(path))
 const pitchFor = once((path) => loadSwiftF0(path))
 
-// Set by each request that carries it: where the reference-voice model and its audio cache live.
-let kokoroDirs: { modelDir: string; cacheDir: string } | null = null
-
 const inference = new InferenceService({
   loadAdapter: loadModelAdapter,
   loadTranscriber: (dir) => loadMoonshine(join(dir, MOONSHINE_FILES)),
   speechDetector: vadFor,
   pitchTracker: pitchFor,
   phonemizer,
-  speak: async (text) => {
-    if (!kokoroDirs)
+  speak: async (text, voice) => {
+    if (!voice)
       throw new InferenceError('MODEL_MISSING', 'reference voice not installed', TTS_MODEL_ID)
-    return (await (await speechFor(kokoroDirs.modelDir, kokoroDirs.cacheDir)).speak(text)).samples
+    return (await (await speechFor(voice)).speak(text)).samples
   },
 })
 const running = new Map<number, AbortController>()
@@ -82,7 +69,7 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
     language?: string
     reference?: { audio: Float32Array } | { contour: ContourData }
     models?: ModelDirs
-    kokoro?: { modelDir: string; cacheDir: string }
+    kokoro?: KokoroLocation
     modelPath?: string
     frames?: Float32Array
     state?: Float32Array
@@ -91,12 +78,14 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
     signal,
     onStage: (stage: string) => post({ type: 'rpc-progress', id: req.id, stage }),
   }
-  if (p.kokoro) kokoroDirs = p.kokoro
   switch (req.method) {
     case 'vad':
       return (await vadFor(p.modelPath!)).process(p.frames!, p.state)
     case 'analyze':
-      return inference.analyze(p.audio!, p.text!, p.language, p.models ?? {}, opts)
+      return inference.analyze(p.audio!, p.text!, p.language, p.models ?? {}, {
+        ...opts,
+        ...(p.kokoro ? { voice: p.kokoro } : {}),
+      })
     case 'transcribe':
       return inference.transcribe(p.audio!, p.language, p.models ?? {}, opts)
     case 'intonation':
@@ -124,7 +113,7 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
         }
       if (!p.kokoro)
         throw new InferenceError('MODEL_MISSING', 'reference voice not installed', TTS_MODEL_ID)
-      return (await speechFor(p.kokoro.modelDir, p.kokoro.cacheDir)).speak(p.text!, p.segmented)
+      return (await speechFor(p.kokoro)).speak(p.text!, p.segmented)
     }
   }
 }
