@@ -121,6 +121,13 @@
     "toggle": "Vertaling",
     "sameLanguage": "Deze ondertitel is al in de taal van de interface."
   },
+  "voice": {
+    "label": "Oefenstem (Engels)",
+    "hint": "Wordt gebruikt voor de voorbeelden die je hoort en als referentie waarmee je opnames worden beoordeeld.",
+    "female": "Vrouw",
+    "male": "Man",
+    "sample": "Voorbeeld afspelen"
+  },
   "reference": {
     "pinyinFallback": "Dit voorbeeld gebruikt gesynthetiseerde pinyin. Controleer de toonnummers of voer Chinese tekens in om het woord te horen.",
     "reading": "Voorbeeldtekst",

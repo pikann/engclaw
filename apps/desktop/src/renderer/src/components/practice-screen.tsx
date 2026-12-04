@@ -7,7 +7,15 @@ import { MandarinPronunciation } from '@/components/mandarin-pronunciation'
 import { hasHanzi, mandarinGuide } from '@/lib/mandarin-pronunciation'
 import { MandarinResult } from '@/components/mandarin-result'
 import { useLearningLanguage } from '@/lib/learning-language'
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import {
@@ -96,6 +104,7 @@ async function saveAttempt(
       mode,
       text,
       language: r.language,
+      voice: r.voice,
       score: r.score,
       errors: r.differences.errors.map((e) => ({
         word: e.word,
@@ -624,10 +633,32 @@ export function PracticeScreen() {
   ) : englishSoundItem ? (
     <EnglishSoundGuide sound={englishSoundItem} disabled={isRecording || isPlaying} />
   ) : englishRead ? (
-    <EnglishPronunciation key={s.text} text={s.text} disabled={isRecording || isPlaying} />
+    <EnglishPronunciation
+      key={s.text}
+      text={s.text}
+      disabled={isRecording || isPlaying}
+      showMouth={stage !== 'result'}
+    />
   ) : (
     <HearReference text={s.text} disabled={mandarinRead && (isRecording || isPlaying)} />
   )
+
+  // Reading keeps the pronunciation guide beside the text, so that it never pushes the record
+  // button out of sight; a narrow page puts it underneath instead.
+  const withGuide = (main: ReactNode) =>
+    free ? (
+      main
+    ) : (
+      <div className="grid items-start gap-5 @xl:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-5">{main}</div>
+        <div
+          className="bg-card min-w-0 rounded-xl border border-input p-5"
+          data-testid="practice-guide"
+        >
+          {reference}
+        </div>
+      </div>
+    )
 
   const alerts = (
     <>
@@ -719,7 +750,7 @@ export function PracticeScreen() {
     </>
   )
 
-  const recordStep = (
+  const recordStep = withGuide(
     <>
       {free && !hasText(s.text) ? (
         <p className="text-foreground pt-4 text-center text-xl" data-testid="practice-prompt">
@@ -753,7 +784,6 @@ export function PracticeScreen() {
               </div>
             </div>
           )}
-          {reference}
         </div>
       )}
       <div className="flex justify-center">
@@ -805,60 +835,63 @@ export function PracticeScreen() {
           if (!free && !busy) send(mode, { type: 'text', text })
         }}
       />
-    </>
+    </>,
   )
 
-  const reviewStep = s.audio && (
-    <>
-      <div className="bg-card space-y-4 rounded-xl border border-input p-5">
-        {textField}
-        <p
-          className={cn(
-            'text-sm',
-            awaitingEdit ? 'text-foreground font-medium' : 'text-muted-foreground',
-          )}
-          data-testid="practice-review-hint"
-        >
-          {free && !s.transcribed
-            ? t('practice.transcriptNote')
-            : t(free ? 'screens.practice.reviewHint' : 'screens.practice.reviewHintRead')}
-        </p>
-        {(mandarinRead || englishRead) && reference}
-      </div>
-      <div className="flex flex-wrap items-center gap-2" data-testid="practice-review">
-        {!mandarinRead && !englishRead && reference}
-        <Button variant="outline" size="sm" data-testid="practice-play" onClick={togglePlay}>
-          {isPlaying ? <Pause /> : <Play />}
-          {t('screens.practice.playTake')}
-          <span className="text-muted-foreground tabular-nums">{formatTimer(s.audio.seconds)}</span>
-        </Button>
-        <Button variant="ghost" size="sm" data-testid="practice-rerecord" onClick={rerecord}>
-          <Mic />
-          {t('screens.practice.reRecord')}
-        </Button>
-      </div>
-      {s.audio.truncated && (
-        <p className="text-muted-foreground text-xs">
-          {t('audio.truncated', { minutes: MAX_CLIP_SECONDS / 60 })}
-        </p>
-      )}
-      {free && !s.transcribed ? (
-        <Button size="lg" data-testid="practice-transcribe" onClick={() => runTranscribe(mode)}>
-          {t('practice.transcribe')}
-        </Button>
-      ) : (
-        <Button
-          size="lg"
-          data-testid="practice-analyze"
-          disabled={!validReference}
-          onClick={() => runAnalyze(mode)}
-        >
-          {t('screens.practice.check')}
-        </Button>
-      )}
-      {alerts}
-    </>
-  )
+  const reviewStep =
+    s.audio &&
+    withGuide(
+      <>
+        <div className="bg-card space-y-4 rounded-xl border border-input p-5">
+          {textField}
+          <p
+            className={cn(
+              'text-sm',
+              awaitingEdit ? 'text-foreground font-medium' : 'text-muted-foreground',
+            )}
+            data-testid="practice-review-hint"
+          >
+            {free && !s.transcribed
+              ? t('practice.transcriptNote')
+              : t(free ? 'screens.practice.reviewHint' : 'screens.practice.reviewHintRead')}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2" data-testid="practice-review">
+          {free && reference}
+          <Button variant="outline" size="sm" data-testid="practice-play" onClick={togglePlay}>
+            {isPlaying ? <Pause /> : <Play />}
+            {t('screens.practice.playTake')}
+            <span className="text-muted-foreground tabular-nums">
+              {formatTimer(s.audio.seconds)}
+            </span>
+          </Button>
+          <Button variant="ghost" size="sm" data-testid="practice-rerecord" onClick={rerecord}>
+            <Mic />
+            {t('screens.practice.reRecord')}
+          </Button>
+        </div>
+        {s.audio.truncated && (
+          <p className="text-muted-foreground text-xs">
+            {t('audio.truncated', { minutes: MAX_CLIP_SECONDS / 60 })}
+          </p>
+        )}
+        {free && !s.transcribed ? (
+          <Button size="lg" data-testid="practice-transcribe" onClick={() => runTranscribe(mode)}>
+            {t('practice.transcribe')}
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            data-testid="practice-analyze"
+            disabled={!validReference}
+            onClick={() => runAnalyze(mode)}
+          >
+            {t('screens.practice.check')}
+          </Button>
+        )}
+        {alerts}
+      </>,
+    )
 
   const body =
     stage === 'loading' ? (
@@ -989,11 +1022,15 @@ export function PracticeScreen() {
             </span>
           )}
         </div>
-        <TabsContent value={mode} className="min-h-0 flex-1 overflow-auto">
+        <TabsContent value={mode} className="@container min-h-0 flex-1 overflow-auto">
           <div
             className={cn(
               'mx-auto flex w-full flex-col gap-5 p-6',
-              stage === 'result' ? 'max-w-6xl' : 'max-w-xl',
+              stage === 'result'
+                ? 'max-w-6xl'
+                : free || stage === 'loading'
+                  ? 'max-w-xl'
+                  : 'max-w-5xl',
             )}
           >
             {body}

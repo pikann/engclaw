@@ -121,6 +121,13 @@
     "toggle": "Fordítás",
     "sameLanguage": "Ez a felirat már a felület nyelvén van."
   },
+  "voice": {
+    "label": "Gyakorlóhang (angol)",
+    "hint": "Ezen szólalnak meg a példák, és ehhez viszonyítva pontozzuk a felvételeidet.",
+    "female": "Női",
+    "male": "Férfi",
+    "sample": "Minta lejátszása"
+  },
   "reference": {
     "pinyinFallback": "Ez a példa szintetizált pinjint használ. Ellenőrizze a hangsúlyszámokat, vagy írjon kínai karaktereket, hogy meghallja a szót.",
     "reading": "Példaszöveg",

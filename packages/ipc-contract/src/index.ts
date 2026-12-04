@@ -287,6 +287,8 @@ export const PronunciationResult = z.object({
   score: z.number(),
   /** Mandarin: edits between the characters said and expected. */
   distance: z.number().optional(),
+  /** English: the reference voice the recording was scored against, e.g. `af_heart`. */
+  voice: z.string().max(40).optional(),
   /** English: speaking pace against the reference voice, 0-100 (100: as fast or faster). */
   pace: z.number().optional(),
   /** Bounds in the analyzed 16 kHz recording, indexed by reference word and end-exclusive. */
@@ -464,6 +466,8 @@ export const HistoryAttempt = z.object({
   score: z.number(),
   errors: z.array(HistoryError).max(500),
   hasAudio: z.boolean(),
+  /** The reference voice the score was measured against; absent on older attempts. */
+  voice: z.string().max(40).nullish(),
   /** Set for shadowing attempts: the YouTube video and the sentence's index in its transcript. */
   videoId: z.string().min(1).max(32).nullish(),
   segmentIndex: z.number().int().nonnegative().nullish(),
@@ -1273,12 +1277,17 @@ export const OnboardingState = z.strictObject({
 })
 export type OnboardingState = z.infer<typeof OnboardingState>
 
+/** English practice voice: what the learner hears and what recordings are scored against. */
+export const PracticeVoice = z.enum(['female', 'male'])
+export type PracticeVoice = z.infer<typeof PracticeVoice>
+
 export const AppSettings = z.object({
   /** Null until the main process has looked at the profile (and after "delete all data"). */
   onboarding: OnboardingState.nullable().default(null),
   /** Target language for learning, separate from the interface locale. */
   learningLanguage: LearningLanguage.default('en'),
   pronunciationGuideLanguage: PronunciationGuideLanguage.default('auto'),
+  practiceVoice: PracticeVoice.default('female'),
   /** Stop recording after ~2 s of silence once speech was heard. */
   silenceAutoStop: z.boolean().default(true),
   /** Check GitHub releases for a newer version on launch. */

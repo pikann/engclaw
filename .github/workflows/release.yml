@@ -55,6 +55,9 @@ jobs:
       - name: Fetch the pitch model
         working-directory: .
         run: bun run pitch
+      - name: Fetch the male practice voice
+        working-directory: .
+        run: bun run voice
       - name: Set up MSYS2 (Windows espeak-ng build)
         if: matrix.name == 'windows-x64'
         uses: msys2/setup-msys2@v2

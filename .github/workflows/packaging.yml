@@ -11,6 +11,7 @@ on:
       - 'scripts/espeak/**'
       - 'scripts/vad/**'
       - 'scripts/pitch/**'
+      - 'scripts/voice/**'
       - 'scripts/perf/**'
       - '.github/workflows/packaging.yml'
 
@@ -38,6 +39,9 @@ jobs:
       - name: Fetch the pitch model
         working-directory: .
         run: bun run pitch
+      - name: Fetch the male practice voice
+        working-directory: .
+        run: bun run voice
       - name: Build bundled espeak-ng
         working-directory: .
         run: ./scripts/espeak/build.sh

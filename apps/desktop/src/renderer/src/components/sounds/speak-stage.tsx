@@ -37,6 +37,7 @@ async function saveToHistory(text: string, { result, samples }: Take): Promise<v
       mode: 'sentence',
       text,
       language: result.language,
+      voice: result.voice,
       score: result.score,
       errors: result.differences.errors.map((e) => ({
         word: e.word,

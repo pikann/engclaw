@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { PhonemizeResult } from '@engclaw/ipc-contract'
 import { ArticulationView } from '@/components/articulation-view'
 import type { EnglishSound } from '@/lib/english-sound'
+import { GuideMouth, useGuideMouth } from '@/components/guide-mouth'
 import { HearReference } from '@/components/hear-reference'
 import { usePronunciationGuide } from '@/lib/learning-language'
 import { Button } from '@/components/ui/button'
@@ -103,11 +104,21 @@ export function EnglishSoundGuide({ sound, disabled }: { sound: EnglishSound; di
   )
 }
 
-export function EnglishPronunciation({ text, disabled }: { text: string; disabled: boolean }) {
+export function EnglishPronunciation({
+  text,
+  disabled,
+  showMouth = true,
+}: {
+  text: string
+  disabled: boolean
+  /** Off where the page already draws the mouth, as the word box of a result does. */
+  showMouth?: boolean
+}) {
   const { t } = useTranslation()
   const { language, t: guideT } = usePronunciationGuide()
   const [words, setWords] = useState<PhonemizeResult['words'] | null>(null)
   const [selected, setSelected] = useState(0)
+  const mouth = useGuideMouth()
 
   useEffect(() => {
     let stale = false
@@ -129,6 +140,7 @@ export function EnglishPronunciation({ text, disabled }: { text: string; disable
 
   const word = words?.[selected]
   const sounds = word ? ipaPhones(word.phones.join('')) : []
+  const allSounds = words?.flatMap((w) => ipaPhones(w.phones.join(''))) ?? []
   const ipa = word?.phones.join('')
   const next = words?.[selected + 1]
   const nextSound = next && ipaPhones(next.phones.join(''))[0]
@@ -159,19 +171,44 @@ export function EnglishPronunciation({ text, disabled }: { text: string; disable
       )}
       {!!words?.length && (
         <div className="flex max-h-40 flex-wrap gap-2 overflow-y-auto p-1">
-          {words.map(({ word }, index) => (
+          {words.map(({ word, phones }, index) => (
             <Button
               key={index}
               type="button"
               variant={index === selected ? 'secondary' : 'outline'}
               aria-pressed={index === selected}
-              onClick={() => setSelected(index)}
+              onClick={() => {
+                setSelected(index)
+                mouth.move(ipaPhones(phones.join('')))
+              }}
             >
               <span lang="en">{word}</span>
             </Button>
           ))}
         </div>
       )}
+      {showMouth && !!words?.length && (
+        <GuideMouth cue={mouth.cue} onReplay={() => mouth.move(sounds)} />
+      )}
+      <p className="text-sm">
+        <span className="text-muted-foreground">{t('reference.reading')}</span>{' '}
+        <span lang="en" className="break-words">
+          {text}
+        </span>
+      </p>
+      <HearReference
+        speedControls
+        text={text}
+        disabled={disabled}
+        label={t('mandarinGuide.hearAll')}
+        onPlaybackStart={(clip) => mouth.move(clip.text === text ? allSounds : sounds, clip)}
+        onPlaybackStop={mouth.stop}
+        alternate={
+          word
+            ? { text: word.word, label: t('englishGuide.hearWord', { word: word.word }) }
+            : undefined
+        }
+      />
       {ipa && (
         <div className="bg-muted/50 space-y-2 rounded-lg p-3 text-sm" aria-live="polite">
           <p className="font-semibold" lang="en-fonipa">
@@ -205,23 +242,6 @@ export function EnglishPronunciation({ text, disabled }: { text: string; disable
           </div>
         </div>
       )}
-      <p className="text-sm">
-        <span className="text-muted-foreground">{t('reference.reading')}</span>{' '}
-        <span lang="en" className="break-words">
-          {text}
-        </span>
-      </p>
-      <HearReference
-        speedControls
-        text={text}
-        disabled={disabled}
-        label={t('mandarinGuide.hearAll')}
-        alternate={
-          word
-            ? { text: word.word, label: t('englishGuide.hearWord', { word: word.word }) }
-            : undefined
-        }
-      />
     </section>
   )
 }

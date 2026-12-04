@@ -20,6 +20,8 @@ jobs:
         run: bun run vad
       - name: Fetch the pitch model
         run: bun run pitch
+      - name: Fetch the male practice voice
+        run: bun run voice
       - run: bun run test
       - name: Build bundled espeak-ng
         run: ./scripts/espeak/build.sh

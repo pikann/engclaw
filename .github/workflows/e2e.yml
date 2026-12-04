@@ -24,6 +24,8 @@ jobs:
         run: bun run vad
       - name: Fetch the pitch model
         run: bun run pitch
+      - name: Fetch the male practice voice
+        run: bun run voice
       # Reference-voice samples and scoring run the bundled espeak-ng; without it the sample
       # buttons fail ("Could not play the reference") and the Mandarin/English guide tests time out.
       - name: Set up MSYS2 (Windows espeak-ng build)

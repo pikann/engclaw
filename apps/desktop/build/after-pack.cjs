@@ -24,6 +24,8 @@ const BUNDLED_MODELS = [
   { file: ['vad', 'silero_vad_16k_op15.onnx'], name: 'speech detector', script: 'vad' },
   // Without it pitch charts, intonation scores and word stress fail.
   { file: ['pitch', 'swiftf0.onnx'], name: 'pitch model', script: 'pitch' },
+  // Without it the male practice voice cannot speak or score.
+  { file: ['voices', 'am_michael.bin'], name: 'male practice voice', script: 'voice' },
 ]
 
 /** The models are fetched before packaging, not committed, so a build that lacks one fails. */

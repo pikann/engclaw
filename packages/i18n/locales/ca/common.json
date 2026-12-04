@@ -122,6 +122,13 @@
     "toggle": "Traducció",
     "sameLanguage": "Aquest subtítol ja és a la llengua de la interfície."
   },
+  "voice": {
+    "label": "Veu de pràctica (anglès)",
+    "hint": "S’utilitza per als exemples que escoltes i com a referència per puntuar les teves gravacions.",
+    "female": "Femenina",
+    "male": "Masculina",
+    "sample": "Reprodueix una mostra"
+  },
   "reference": {
     "pinyinFallback": "Aquest exemple fa servir pinyin sintetitzat. Comproveu els números dels tons o escriviu caràcters xinesos per sentir la paraula.",
     "reading": "Text d'exemple",

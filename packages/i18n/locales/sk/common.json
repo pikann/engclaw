@@ -123,6 +123,13 @@
     "toggle": "Preklad",
     "sameLanguage": "Tento titulok je už v jazyku rozhrania."
   },
+  "voice": {
+    "label": "Hlas na precvičovanie (angličtina)",
+    "hint": "Používa sa na ukážky, ktoré počujete, a ako vzor, podľa ktorého sa hodnotia vaše nahrávky.",
+    "female": "Ženský",
+    "male": "Mužský",
+    "sample": "Prehrať ukážku"
+  },
   "reference": {
     "pinyinFallback": "Tento príklad používa syntetizovaný pinyin. Skontrolujte čísla tónov alebo zadajte čínske znaky, aby ste slovo počuli.",
     "reading": "Ukážkový text",

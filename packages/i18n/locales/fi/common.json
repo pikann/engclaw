@@ -121,6 +121,13 @@
     "toggle": "Käännös",
     "sameLanguage": "Tämä tekstitys on jo käyttöliittymän kielellä."
   },
+  "voice": {
+    "label": "Harjoitusääni (englanti)",
+    "hint": "Käytetään kuulemissasi esimerkeissä ja vertailukohtana, johon nauhoituksiasi verrataan pisteytyksessä.",
+    "female": "Nainen",
+    "male": "Mies",
+    "sample": "Toista näyte"
+  },
   "reference": {
     "pinyinFallback": "Tämä esimerkki käyttää syntetisoitua pinyiniä. Tarkista äänteiden numerot tai kirjoita kiinalaisia merkkejä kuullaksesi sanan.",
     "reading": "Esimerkkiteksti",

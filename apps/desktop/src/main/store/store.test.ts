@@ -30,6 +30,17 @@ describe('store', () => {
     rmSync(dir, { recursive: true, force: true })
   })
 
+  it('keeps the voice an attempt was scored against', () => {
+    store.history.save(attempt({ voice: 'af_heart' }))
+    expect(store.history.list()[0]).toMatchObject({ voice: 'af_heart' })
+    expect(store.settings.get().practiceVoice).toBe('female')
+    store.settings.update({ practiceVoice: 'male' })
+    store.db.close()
+    store = openStore(dbPath())
+    expect(store.settings.get().practiceVoice).toBe('male')
+    expect(store.history.list()[0]).toMatchObject({ voice: 'af_heart' })
+  })
+
   it('history persists across restarts', () => {
     const saved = store.history.save(attempt({ audio: tone() }))
     store.db.close()
@@ -124,6 +135,7 @@ describe('store', () => {
     expect(store.settings.get()).toEqual({
       onboarding: null,
       learningLanguage: 'en',
+      practiceVoice: 'female',
       pronunciationGuideLanguage: 'auto',
       silenceAutoStop: true,
       checkForUpdates: true,
@@ -145,6 +157,7 @@ describe('store', () => {
     expect(store.settings.get()).toEqual({
       onboarding: null,
       learningLanguage: 'en',
+      practiceVoice: 'female',
       pronunciationGuideLanguage: 'vi',
       silenceAutoStop: false,
       checkForUpdates: true,

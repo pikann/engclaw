@@ -121,6 +121,13 @@
     "toggle": "Çeviri",
     "sameLanguage": "Bu altyazı zaten arayüz dilinde."
   },
+  "voice": {
+    "label": "Alıştırma sesi (İngilizce)",
+    "hint": "Dinlediğiniz örneklerde ve kayıtlarınızın puanlandığı referans olarak kullanılır.",
+    "female": "Kadın",
+    "male": "Erkek",
+    "sample": "Örneği dinle"
+  },
   "reference": {
     "pinyinFallback": "Bu örnek sentezlenmiş pinyin kullanıyor. Kelimeyi duymak için ton numaralarını kontrol edin veya Çince karakterler girin.",
     "reading": "Örnek metin",

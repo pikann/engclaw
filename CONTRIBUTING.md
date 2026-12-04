@@ -92,7 +92,7 @@ The dictionary and game content databases in `apps/desktop/resources/data` are b
 
 ## Bundled models
 
-Two small models ship in the installer. `bun run vad` downloads the pinned Silero VAD model (speech detection) into `apps/desktop/resources/vad/`, and `bun run pitch` takes the pinned SwiftF0 model (pitch) out of its published Python package into `apps/desktop/resources/pitch/`. Both check SHA-256. `bun run test`, `dev`, `package` and `dist` run them for you; run both once before `test:e2e` on a fresh clone. The model files are git-ignored.
+Two small models and one voice pack ship in the installer. `bun run vad` downloads the pinned Silero VAD model (speech detection) into `apps/desktop/resources/vad/`, and `bun run pitch` takes the pinned SwiftF0 model (pitch) out of its published Python package into `apps/desktop/resources/pitch/`. `bun run voice` downloads the pinned Kokoro voice pack of the male practice voice into `apps/desktop/resources/voices/`; it ships with the app so that an installed reference voice model is not downloaded again. All three check SHA-256. `bun run test`, `dev`, `package` and `dist` run them for you; run all three once before `test:e2e` on a fresh clone. The model files are git-ignored.
 
 ## Export or update models
 

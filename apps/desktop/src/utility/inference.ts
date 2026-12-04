@@ -5,6 +5,7 @@ import { getLanguage, wordTimings, type Phonemizer } from '@engclaw/pronounce'
 import { analyzeSegmentProsody, SPEECH_PITCH_RANGE, type SegmentProsody } from '@engclaw/prosody'
 import { analyzeRecording, recognizePhones, transcribeAudio, type Control } from './analyze'
 import { InferenceError } from './errors'
+import type { KokoroLocation } from '../shared/practice-voice'
 import type { ModelAdapter } from './model-adapter'
 import type { Transcriber } from './moonshine'
 import type { PitchTracker } from './pitch'
@@ -23,7 +24,7 @@ export interface ServiceDeps {
   pitchTracker(path: string): Promise<Pick<PitchTracker, 'track'>>
   phonemizer: Phonemizer
   /** Reference-voice audio (16 kHz mono) for a sentence, from the Kokoro speech service. */
-  speak(text: string): Promise<Float32Array>
+  speak(text: string, voice?: KokoroLocation): Promise<Float32Array>
   /** Models stay warm this long after the last request, then are released (default 5 min). */
   idleMs?: number
   /** Free system memory in bytes (defaults to `os.freemem`); injectable for tests. */
@@ -46,6 +47,8 @@ export interface ModelDirs {
 export interface CallOptions {
   signal: AbortSignal
   onStage(stage: InferenceProgress['stage']): void
+  /** The reference voice of this request, which may wait in the queue behind another voice's. */
+  voice?: KokoroLocation
 }
 
 type Model = ModelAdapter | Transcriber
@@ -108,7 +111,7 @@ export class InferenceService {
           phone,
           transcribe: async (a) => (await transcriber.transcribe(a, detector, ctl.check)).text,
           phonemizer: this.deps.phonemizer,
-          reference: this.deps.speak,
+          reference: (t) => this.deps.speak(t, opts.voice),
           pitch,
         },
         audio,

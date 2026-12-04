@@ -122,6 +122,13 @@
     "toggle": "Traducere",
     "sameLanguage": "Această subtitrare este deja în limba interfeței."
   },
+  "voice": {
+    "label": "Voce de exersare (engleză)",
+    "hint": "Este folosită pentru exemplele pe care le asculți și ca reper pentru notarea înregistrărilor tale.",
+    "female": "Feminină",
+    "male": "Masculină",
+    "sample": "Redă o mostră"
+  },
   "reference": {
     "pinyinFallback": "Acest exemplu folosește pinyin sintetizat. Verificați numerele tonurilor sau introduceți caractere chinezești pentru a auzi cuvântul.",
     "reading": "Text de exemplu",

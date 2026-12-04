@@ -2,6 +2,7 @@ import {
   IPC,
   type InferenceErrorCode,
   type InferenceResult,
+  type PronunciationResult,
   type IntonationResult,
   type ContourData,
   type PhonemizeResult,
@@ -12,8 +13,9 @@ import { DEFAULT_LANGUAGE, LANGUAGES, TARGET_SAMPLE_RATE, getLanguage } from '@e
 import { handle } from './ipc'
 import type { VideoStore } from './store/videos'
 import { transcriptIpa } from './transcript-ipa'
-import { kokoroLocation, KOKORO_MODEL_ID } from './tts'
+import { DEFAULT_VOICE, kokoroLocation, KOKORO_MODEL_ID, type VoiceChoice } from './tts'
 import { RpcFailure, type UtilityClient } from './utility-client'
+import { voiceTag } from '../shared/practice-voice'
 
 /** Bump when the prosody heuristics or the pitch tracker change so stale cache rows are ignored. */
 const PROSODY_VERSION = 3
@@ -46,6 +48,7 @@ export function registerInferenceHandlers(
   videos: VideoStore,
   learningLanguage: () => string = () => DEFAULT_LANGUAGE,
   bundled: BundledModels = { vad: '', pitch: '' },
+  voice: VoiceChoice = DEFAULT_VOICE,
 ): void {
   const active = new Map<string, number>()
 
@@ -88,7 +91,7 @@ export function registerInferenceHandlers(
     const withSpeech = !!use.speech || lang.code === 'zh'
     const phone = withPhone ? await installed(models, lang.phoneModelId) : null
     const asr = withSpeech ? await installed(models, lang.asrModelId) : null
-    const kokoro = withVoice ? await kokoroLocation(models) : null
+    const kokoro = withVoice ? await kokoroLocation(models, voice) : null
     const missing = [
       withPhone && !phone && lang.phoneModelId,
       withSpeech && !asr && lang.asrModelId,
@@ -109,7 +112,13 @@ export function registerInferenceHandlers(
     if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the recording is too short')
     const n = await needs(language, { voice: true, phone: true, speech: true })
     if (n.error) return n.error
-    return run(event, requestId, 'analyze', { ...n.params, audio, text })
+    const out = await run<PronunciationResult>(event, requestId, 'analyze', {
+      ...n.params,
+      audio,
+      text,
+    })
+    const used = n.params.kokoro
+    return out.ok && used ? { ok: true, value: { ...out.value, voice: voiceTag(used) } } : out
   })
   handle(IPC.inferenceTranscribe, async ({ requestId, audio, language }, event) => {
     if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the recording is too short')

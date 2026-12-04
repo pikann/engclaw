@@ -28,7 +28,8 @@ const writtenGlides: Record<string, string> = {
   weng: 'ueng',
 }
 
-function spokenFinal(item: MandarinSyllable): string {
+/** The final as said, with the spellings y, w and j/q/x + u resolved. */
+export function spokenFinal(item: MandarinSyllable): string {
   return (
     writtenGlides[item.plain] ??
     (/^[jqx]$/u.test(item.initial) ? item.final.replace(/^u/u, 'ü') : item.final)

@@ -121,6 +121,13 @@
     "toggle": "Übersetzung",
     "sameLanguage": "Dieser Untertitel ist bereits in der Sprache der Oberfläche."
   },
+  "voice": {
+    "label": "Übungsstimme (Englisch)",
+    "hint": "Wird für die Hörbeispiele verwendet und als Referenz, an der deine Aufnahmen bewertet werden.",
+    "female": "Weiblich",
+    "male": "Männlich",
+    "sample": "Hörprobe abspielen"
+  },
   "reference": {
     "pinyinFallback": "Dieses Beispiel verwendet synthetisiertes Pinyin. Prüfe die Tonnummern oder gib chinesische Schriftzeichen ein, um das Wort zu hören.",
     "reading": "Beispieltext",

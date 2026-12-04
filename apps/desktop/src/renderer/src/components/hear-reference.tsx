@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DownloadModelsButton, useModelDownload } from '@/components/download-models'
+import { usePracticeVoice } from '@/lib/practice-voice'
 import { playPcm, playSlowPcm } from '@/lib/audio'
 import type { Playback } from '@/lib/mouth-sync'
 
@@ -48,6 +49,7 @@ export function HearReference({
 }) {
   const language = useLearningLanguage()
   const { t } = useTranslation()
+  const voice = usePracticeVoice()
   const [state, setState] = useState<State>('idle')
   const [rate, setRate] = useState<number>(defaultRate)
   const [active, setActive] = useState<SampleId>('hear-reference')
@@ -78,7 +80,7 @@ export function HearReference({
   useEffect(() => {
     reset()
     return halt
-  }, [language, disabled, rate, ipa, ipaExample, halt, reset])
+  }, [language, voice, disabled, rate, ipa, ipaExample, halt, reset])
 
   const alternateText = alternate?.text
   const alternatePinyin = alternate?.pinyin
@@ -157,7 +159,7 @@ export function HearReference({
 
   return (
     <div className="space-y-1">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {samples.map(({ sample, id }) => {
           const status = id === active ? state : 'idle'
           return (

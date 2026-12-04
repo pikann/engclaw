@@ -13,3 +13,5 @@ apps/desktop/resources/espeak-ng/
 apps/desktop/resources/vad/*.onnx
 # Fetched by scripts/pitch/fetch.mjs
 apps/desktop/resources/pitch/*.onnx
+# Fetched by scripts/voice/fetch.mjs
+apps/desktop/resources/voices/*.bin

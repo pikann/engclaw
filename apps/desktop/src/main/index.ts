@@ -303,11 +303,16 @@ void app.whenReady().then(async () => {
   if (hidden) quickAccess.startedInBackground()
   app.on('activate', () => openMain())
   if (process.env['ENGCLAW_SMOKE']) runSmoke(startUtility())
+  const voiceChoice = {
+    voice: () => store.settings.get().practiceVoice,
+    bundledVoices: join(resources, 'voices'),
+  }
   registerTtsHandlers(
     inference,
     models,
     () => store.settings.get().learningLanguage,
     chineseDictionary,
+    voiceChoice,
   )
   registerInferenceHandlers(
     inference,
@@ -318,6 +323,7 @@ void app.whenReady().then(async () => {
       vad: join(resources, 'vad', 'silero_vad_16k_op15.onnx'),
       pitch: join(resources, 'pitch', 'swiftf0.onnx'),
     },
+    voiceChoice,
   )
   if (!process.env['ENGCLAW_SMOKE']) startAutoUpdate(() => store.settings.get().checkForUpdates)
 })

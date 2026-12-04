@@ -123,6 +123,13 @@
     "toggle": "Tłumaczenie",
     "sameLanguage": "Ten napis jest już w języku interfejsu."
   },
+  "voice": {
+    "label": "Głos do ćwiczeń (angielski)",
+    "hint": "Używany w przykładach, których słuchasz, i jako wzorzec do oceny Twoich nagrań.",
+    "female": "Żeński",
+    "male": "Męski",
+    "sample": "Odtwórz próbkę"
+  },
   "reference": {
     "pinyinFallback": "Ten przykład używa syntetyzowanego pinyin. Sprawdź numery tonów lub wpisz chińskie znaki, aby usłyszeć słowo.",
     "reading": "Przykładowy tekst",

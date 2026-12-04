@@ -120,6 +120,13 @@
     "toggle": "翻譯",
     "sameLanguage": "此字幕已是介面語言。"
   },
+  "voice": {
+    "label": "練習語音（英語）",
+    "hint": "用於播放範例，也是為你的錄音評分時的參照。",
+    "female": "女聲",
+    "male": "男聲",
+    "sample": "試聽"
+  },
   "reference": {
     "pinyinFallback": "此範例使用合成的拼音。請檢查聲調數字，或輸入漢字來聆聽這個詞。",
     "reading": "範例文字",

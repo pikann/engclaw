@@ -114,6 +114,7 @@ async function saveToHistory(text: string, r: PronunciationResult, samples: Floa
       mode: 'sentence',
       text,
       language: r.language,
+      voice: r.voice,
       score: r.score,
       errors: r.differences.errors.map((e) => ({
         word: e.word,

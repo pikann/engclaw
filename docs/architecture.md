@@ -34,7 +34,7 @@ Audio flow: the renderer records, resamples to 16 kHz mono, and sends the buffer
 ## Models and data
 
 - `apps/desktop/resources/models.json` pins each model's Hugging Face repo, revision and per-file SHA-256. Models are downloaded at runtime, never committed.
-- The speech detector (Silero VAD) and the pitch tracker (SwiftF0) are small enough to ship in the installer. `scripts/vad/fetch.mjs` and `scripts/pitch/fetch.mjs` fetch them at build time, checked by SHA-256.
+- The speech detector (Silero VAD) and the pitch tracker (SwiftF0) are small enough to ship in the installer. `scripts/vad/fetch.mjs` and `scripts/pitch/fetch.mjs` fetch them at build time, checked by SHA-256. The male practice voice pack is shipped the same way (`scripts/voice/fetch.mjs`), so the `tts-ref` model stays unchanged.
 - `apps/desktop/resources/data/` holds the dictionary and game-content SQLite databases, built by the scripts in `scripts/data`.
 - `espeak-ng` is built from a pinned release by `scripts/espeak/build.sh` and shipped as a separate executable.
 

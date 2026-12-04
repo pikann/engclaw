@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { GuideMouth, useGuideMouth } from '@/components/guide-mouth'
 import { HearReference } from '@/components/hear-reference'
 import { usePronunciationGuide } from '@/lib/learning-language'
 import { Button } from '@/components/ui/button'
@@ -10,6 +11,7 @@ import {
   vietnameseApproximation,
   type MandarinSyllable,
 } from '@/lib/mandarin-pronunciation'
+import { syllableSounds } from '@/lib/mandarin-sounds'
 
 function readTogether(items: MandarinSyllable[], index: number): string | null {
   const current = items[index]
@@ -41,6 +43,8 @@ export function MandarinPronunciation({
   const item = items[selected]!
   const next = items[selected + 1]
   const tip = readTogether(items, selected)
+  const mouth = useGuideMouth()
+  const spoken = isPinyin ? pinyinSpeech(items) : text
 
   return (
     <section
@@ -84,7 +88,10 @@ export function MandarinPronunciation({
             type="button"
             variant={index === selected ? 'secondary' : 'outline'}
             aria-pressed={index === selected}
-            onClick={() => setSelected(index)}
+            onClick={() => {
+              setSelected(index)
+              mouth.move(syllableSounds(syllable))
+            }}
           >
             {syllable.han && <span lang="zh-CN">{syllable.han}</span>}
             <span lang="zh-Latn-pinyin">{syllable.marked}</span>
@@ -92,6 +99,47 @@ export function MandarinPronunciation({
           </Button>
         ))}
       </div>
+      <GuideMouth cue={mouth.cue} onReplay={() => mouth.move(syllableSounds(item))} showProfile />
+      <p data-testid="mandarin-reference-text" className="text-sm">
+        <span className="text-muted-foreground">{t('reference.reading')}</span>{' '}
+        {!isPinyin && <span lang="zh-CN">{text} · </span>}
+        <span lang="zh-Latn-pinyin">
+          {items
+            .map(
+              ({ marked, pauseBefore }, index) =>
+                `${index ? (pauseBefore ? ', ' : ' ') : ''}${marked}`,
+            )
+            .join('')}
+        </span>
+      </p>
+      <HearReference
+        speedControls
+        defaultRate={1}
+        text={spoken}
+        onPlaybackStart={(clip) => {
+          // One syllable on its own, or the whole line (read through or syllable by syllable).
+          const one = items.length > 1 && clip.text === pinyinSpeech([item])
+          mouth.move(one ? syllableSounds(item) : items.flatMap(syllableSounds), clip)
+        }}
+        onPlaybackStop={mouth.stop}
+        pinyin={isPinyin}
+        disabled={disabled}
+        label={t('mandarinGuide.hearAll')}
+        segmented={
+          items.length > 1
+            ? {
+                text: items.map((syllable) => pinyinSpeech([syllable])).join(', '),
+                label: t('mandarinGuide.hearSeparated'),
+                pinyin: true,
+              }
+            : undefined
+        }
+        alternate={{
+          text: pinyinSpeech([item]),
+          label: t('mandarinGuide.hearSyllable', { syllable: item.marked }),
+          pinyin: true,
+        }}
+      />
       <dl
         className="bg-muted/50 space-y-2 rounded-lg p-3 text-sm"
         lang={language}
@@ -127,40 +175,6 @@ export function MandarinPronunciation({
           </div>
         )}
       </dl>
-      <p data-testid="mandarin-reference-text" className="text-sm">
-        <span className="text-muted-foreground">{t('reference.reading')}</span>{' '}
-        {!isPinyin && <span lang="zh-CN">{text} · </span>}
-        <span lang="zh-Latn-pinyin">
-          {items
-            .map(
-              ({ marked, pauseBefore }, index) =>
-                `${index ? (pauseBefore ? ', ' : ' ') : ''}${marked}`,
-            )
-            .join('')}
-        </span>
-      </p>
-      <HearReference
-        speedControls
-        defaultRate={1}
-        text={isPinyin ? pinyinSpeech(items) : text}
-        pinyin={isPinyin}
-        disabled={disabled}
-        label={t('mandarinGuide.hearAll')}
-        segmented={
-          items.length > 1
-            ? {
-                text: items.map((syllable) => pinyinSpeech([syllable])).join(', '),
-                label: t('mandarinGuide.hearSeparated'),
-                pinyin: true,
-              }
-            : undefined
-        }
-        alternate={{
-          text: pinyinSpeech([item]),
-          label: t('mandarinGuide.hearSyllable', { syllable: item.marked }),
-          pinyin: true,
-        }}
-      />
     </section>
   )
 }

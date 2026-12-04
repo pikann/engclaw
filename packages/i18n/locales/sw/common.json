@@ -121,6 +121,13 @@
     "toggle": "Tafsiri",
     "sameLanguage": "Manukuu haya tayari yako katika lugha ya kiolesura."
   },
+  "voice": {
+    "label": "Sauti ya mazoezi (Kiingereza)",
+    "hint": "Hutumika kwa mifano unayosikia na kama kielelezo cha kutathmini rekodi zako.",
+    "female": "Ya kike",
+    "male": "Ya kiume",
+    "sample": "Cheza sampuli"
+  },
   "reference": {
     "pinyinFallback": "Mfano huu unatumia pinyin iliyozalishwa kiotomatiki. Angalia namba za toni, au weka herufi za Kichina, ili kusikia neno.",
     "reading": "Maandishi ya mfano",

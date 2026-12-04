@@ -156,6 +156,7 @@ export const MIGRATIONS: readonly string[] = [
      target      TEXT NOT NULL,
      result      TEXT NOT NULL
    );`,
+  `ALTER TABLE attempts ADD COLUMN voice TEXT;`,
 ]
 
 export class FutureSchemaError extends Error {

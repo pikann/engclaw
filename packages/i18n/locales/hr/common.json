@@ -122,6 +122,13 @@
     "toggle": "Prijevod",
     "sameLanguage": "Ovaj je titl već na jeziku sučelja."
   },
+  "voice": {
+    "label": "Glas za vježbu (engleski)",
+    "hint": "Koristi se za primjere koje slušate i kao uzor prema kojem se ocjenjuju vaše snimke.",
+    "female": "Ženski",
+    "male": "Muški",
+    "sample": "Pusti uzorak"
+  },
   "reference": {
     "pinyinFallback": "Ovaj primjer koristi sintetizirani pinyin. Provjerite brojeve tonova ili unesite kineske znakove da biste čuli riječ.",
     "reading": "Primjer teksta",
