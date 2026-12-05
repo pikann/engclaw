@@ -104,7 +104,7 @@ export function HomeLauncher({
   const { t } = useTranslation()
   const headingId = useId()
   const features = FEATURES.filter((f) => data.learning === 'en' || !ENGLISH_ONLY.includes(f.key))
-  // Seven cards sit four to a row, so each is tighter to keep Home from scrolling.
+  // Seven cards need three rows, so each is tighter to limit scrolling on Home.
   const dense = features.length > 6
   return (
     <div
@@ -120,8 +120,6 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
-          // Seven cards would need a third row at the minimum window size (ENGC-223).
-          dense && '@3xl:grid-cols-4',
         )}
       >
         {features.map(({ key, icon: Icon }) => {
@@ -138,7 +136,7 @@ export function HomeLauncher({
                 data-testid={`launcher-${key}`}
                 className={cn(
                   'bg-card hover:bg-primary-soft focus-visible:border-ring focus-visible:ring-ring/50 flex h-full min-h-32 flex-col items-start gap-2 rounded-xl border p-3.5 shadow-xs transition-colors outline-none focus-visible:ring-[3px]',
-                  dense && 'gap-1 p-2.5',
+                  dense && 'min-h-0 gap-1 p-2.5',
                 )}
               >
                 <span
