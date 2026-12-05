@@ -57,6 +57,8 @@ const POINTER_POLL_MS = 60
 
 /** Linux desktops without a StatusNotifier host (GNOME without the extension) show no tray. */
 function trayAvailable(): boolean {
+  // Unpackaged builds only: CI's Linux session has no tray host, so a spec says there is one.
+  if (!app.isPackaged && process.env['ENGCLAW_E2E_TRAY'] === '1') return true
   if (process.platform !== 'linux') return true
   try {
     return execFileSync(

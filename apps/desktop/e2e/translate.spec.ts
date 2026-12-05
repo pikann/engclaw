@@ -84,7 +84,10 @@ test.beforeEach(() => {
 async function open({ provider = true, defaults = false } = {}) {
   const env = { ...(process.env as Record<string, string>) }
   // As a new user gets it: quick access on.
-  if (defaults) delete env['ENGCLAW_E2E_QUICK_ACCESS_OFF']
+  if (defaults) {
+    delete env['ENGCLAW_E2E_QUICK_ACCESS_OFF']
+    env['ENGCLAW_E2E_TRAY'] = '1'
+  }
   const app = await electron.launch({
     env,
     args: [
