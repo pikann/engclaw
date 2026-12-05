@@ -23,7 +23,22 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
 - **Aussprachespiel**: schaffe Kapitel Wort für Wort und sammle Sterne.
 - **IPA lernen**: lerne die englischen Laute einzeln, mit Ohr und Stimme.
 - **Wörterbuch**: schlage Wörter mit IPA, Wurzeln und Wortfamilien nach und lerne mit Karteikarten.
+- **Übersetzen** (optional): mit mehreren Vorschlägen übersetzen oder einen Satz korrigieren lassen, über Ihren KI-Anbieter.
 - **Gespräch** (optional): sprich mit einem KI-Agenten über einen von dir eingerichteten Anbieter.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA lernen" width="420"><br><sub><b>IPA lernen</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Rückmeldung im Gespräch" width="420"><br><sub><b>Rückmeldung im Gespräch</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Übersetzen" width="420"><br><sub><b>Übersetzen</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Herunterladbare Wörterbücher" width="420"><br><sub><b>Herunterladbare Wörterbücher</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Schnellübersetzung" width="760"><br><sub><b>Schnellübersetzung</b></sub></td>
+  </tr>
+</table>
 
 ## So funktioniert die Bewertung
 

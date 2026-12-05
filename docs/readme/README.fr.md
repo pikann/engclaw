@@ -23,7 +23,22 @@ Engclaw est une application de bureau open source (macOS, Windows, Linux) pour t
 - **Jeu de prononciation** : réussissez les chapitres mot par mot et gagnez des étoiles.
 - **Apprendre l’API** : apprenez les sons de l’anglais un par un, à l’oreille et à la voix.
 - **Dictionnaire** : cherchez des mots avec API, racines et familles, et révisez avec des cartes.
+- **Traduire** (facultatif): traduisez avec plusieurs propositions ou faites corriger une phrase par votre fournisseur d’IA.
 - **Conversation** (facultatif) : parlez avec un agent IA via un fournisseur que vous configurez.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="Apprendre l’API" width="420"><br><sub><b>Apprendre l’API</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Retours pendant la conversation" width="420"><br><sub><b>Retours pendant la conversation</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Traduire" width="420"><br><sub><b>Traduire</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Dictionnaires à télécharger" width="420"><br><sub><b>Dictionnaires à télécharger</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Traduction rapide" width="760"><br><sub><b>Traduction rapide</b></sub></td>
+  </tr>
+</table>
 
 ## Fonctionnement de l’évaluation
 

@@ -23,7 +23,22 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
 - **Telaffuz oyunu**: bölümleri sözcük sözcük geçin ve yıldız toplayın.
 - **IPA öğrenin**: İngilizce sesleri tek tek, kulakla ve sesle öğrenin.
 - **Sözlük**: IPA, kök ve sözcük aileleriyle arama yapın, bilgi kartlarıyla çalışın.
+- **Çeviri** (isteğe bağlı): yapay zekâ sağlayıcınızla birkaç seçenekli çeviri yapın veya bir cümleyi düzelttirin.
 - **Sohbet** (isteğe bağlı): kendi ayarladığınız sağlayıcıyla bir yapay zekâ temsilcisiyle konuşun.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA öğrenin" width="420"><br><sub><b>IPA öğrenin</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Sohbette geri bildirim" width="420"><br><sub><b>Sohbette geri bildirim</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Çeviri" width="420"><br><sub><b>Çeviri</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="İndirilebilir sözlükler" width="420"><br><sub><b>İndirilebilir sözlükler</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Hızlı çeviri" width="760"><br><sub><b>Hızlı çeviri</b></sub></td>
+  </tr>
+</table>
 
 ## Puanlama nasıl çalışır
 

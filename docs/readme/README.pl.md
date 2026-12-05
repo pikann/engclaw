@@ -23,7 +23,22 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 - **Gra wymowy**: zaliczaj rozdziały słowo po słowie i zbieraj gwiazdki.
 - **Nauka IPA**: poznawaj angielskie dźwięki po kolei, słuchem i głosem.
 - **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i ucz się z fiszek.
+- **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami lub popraw zdanie przez własnego dostawcę AI.
 - **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="Nauka IPA" width="420"><br><sub><b>Nauka IPA</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Wskazówki w rozmowie" width="420"><br><sub><b>Wskazówki w rozmowie</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Tłumaczenie" width="420"><br><sub><b>Tłumaczenie</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Słowniki do pobrania" width="420"><br><sub><b>Słowniki do pobrania</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Szybkie tłumaczenie" width="760"><br><sub><b>Szybkie tłumaczenie</b></sub></td>
+  </tr>
+</table>
 
 ## Jak działa ocena
 

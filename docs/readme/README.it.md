@@ -23,7 +23,22 @@ Engclaw è un’app desktop open source (macOS, Windows, Linux) per esercitare l
 - **Gioco di pronuncia**: supera i capitoli una parola alla volta e raccogli stelle.
 - **Impara l’IPA**: impara i suoni inglesi uno a uno, con l’orecchio e la voce.
 - **Dizionario**: cerca parole con IPA, radici e famiglie e studiale con le schede.
+- **Traduci** (facoltativo): traduci con più opzioni o fai correggere una frase tramite il tuo provider di IA.
 - **Conversazione** (facoltativa): parla con un agente IA tramite un fornitore configurato da te.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="Impara l’IPA" width="420"><br><sub><b>Impara l’IPA</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Correzioni nella conversazione" width="420"><br><sub><b>Correzioni nella conversazione</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Traduci" width="420"><br><sub><b>Traduci</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Dizionari scaricabili" width="420"><br><sub><b>Dizionari scaricabili</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Traduzione rapida" width="760"><br><sub><b>Traduzione rapida</b></sub></td>
+  </tr>
+</table>
 
 ## Come funziona la valutazione
 

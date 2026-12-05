@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the score appears with the mispronounced word 'hello' marked, then Hear it plays the word while the mouth and tongue animate for each sound" width="760">
+  <img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760">
 </p>
 
 Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
@@ -35,7 +35,7 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 - **IPA learning**: learn English sounds one by one, by ear and by voice.
 - **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards. Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary; one is the default and the others are a click away.
 - **Translate** (optional): translate with several options to choose from, or have a sentence corrected, through your AI provider. Say what you are writing (an email to your boss, a social media post) for better suggestions, select a word to look it up, and open it from any app with a shortcut, tray icon or floating button (quick access is on by default, including start at login; turn it off in Settings → Quick access).
-- **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure.
+- **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure. In English, it marks words with an unclear sound so you can hear them, see the mouth and try again.
 
 <p align="center">
   <img src="docs/media/home.png" alt="Home: one card each for Practice, Shadowing, Converse, Game, IPA learning and Dictionary" width="760">
@@ -45,6 +45,17 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
   <tr>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
     <td align="center" width="50%"><img src="docs/media/game.gif" alt="Pronunciation game: pick a chapter on the map, a low-scoring try does not count, a good one fills a star" width="420"><br><sub><b>Game</b>: pick a chapter, only a clean try counts</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/ipa.gif" alt="IPA learning: pick the sound /p/ on the map, see the mouth and tongue, pick the word you hear, then say a word and get a score" width="420"><br><sub><b>IPA learning</b>: meet a sound, hear it, say it</sub></td>
+    <td align="center"><img src="docs/media/coaching.gif" alt="Converse feedback: a marked word asks 'Did you say tree?', shows how to make the sound and the mouth, and a second try comes out clear" width="420"><br><sub><b>Converse feedback</b>: fix a sound mid-chat</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/translate.gif" alt="Translate: a Vietnamese sentence gets three English options for an email to a boss, then an English sentence is corrected" width="420"><br><sub><b>Translate</b>: options to choose from, or a correction</sub></td>
+    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="760"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/media/dictionary.gif" alt="Dictionary: search 'accel', open the word, hear it and watch the mouth and tongue for each sound" width="420"><br><sub><b>Dictionary</b>: IPA, roots, mouth and tongue</sub></td>

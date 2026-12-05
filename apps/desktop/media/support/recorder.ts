@@ -22,7 +22,11 @@ export class Recorder {
   private running = false
   private loop?: Promise<void>
 
-  constructor(private page: Page) {}
+  /** `beforeFrame` runs before each screenshot, to bring a composed page up to date. */
+  constructor(
+    private page: Page,
+    private beforeFrame?: () => Promise<void>,
+  ) {}
 
   start(): void {
     this.running = true
@@ -32,6 +36,7 @@ export class Recorder {
         const began = Date.now()
         const file = join(this.dir, `f${String(this.frames.length).padStart(5, '0')}.jpg`)
         try {
+          await this.beforeFrame?.()
           writeFileSync(file, await this.page.screenshot({ type: 'jpeg', quality: 92 }))
           this.frames.push({ file, at: began - t0 })
         } catch {

@@ -23,7 +23,22 @@ Engclaw は英語の発音を練習するオープンソースのデスクトッ
 - **発音ゲーム**：単語ごとに章をクリアして星を集めます。
 - **IPA 学習**：英語の音を耳と声で一つずつ身につけます。
 - **辞書**：IPA・語根・語族付きで単語を引き、単語カードで学習します。
+- **翻訳**（任意）：お使いの AI プロバイダーで、複数の候補付きの翻訳や文の添削ができます。
 - **会話**（任意）：自分で設定したプロバイダー経由で AI と話します。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA 学習" width="420"><br><sub><b>IPA 学習</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="会話中の発音フィードバック" width="420"><br><sub><b>会話中の発音フィードバック</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="翻訳" width="420"><br><sub><b>翻訳</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="ダウンロードできる辞書" width="420"><br><sub><b>ダウンロードできる辞書</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="クイック翻訳" width="760"><br><sub><b>クイック翻訳</b></sub></td>
+  </tr>
+</table>
 
 ## 採点の仕組み
 
