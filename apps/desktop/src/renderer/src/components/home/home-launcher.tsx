@@ -108,7 +108,7 @@ export function HomeLauncher({
   const dense = features.length > 6
   return (
     <div
-      className={cn('@container mx-auto w-full max-w-5xl space-y-4', dense && 'space-y-3')}
+      className={cn('@container mx-auto w-full max-w-5xl space-y-4', dense && 'space-y-2')}
       data-testid="home"
     >
       {data.notice && <Notice notice={data.notice} onDownload={onDownload} />}
@@ -120,6 +120,7 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
+          dense && 'gap-2',
         )}
       >
         {features.map(({ key, icon: Icon }) => {
@@ -136,13 +137,13 @@ export function HomeLauncher({
                 data-testid={`launcher-${key}`}
                 className={cn(
                   'bg-card hover:bg-primary-soft focus-visible:border-ring focus-visible:ring-ring/50 flex h-full min-h-32 flex-col items-start gap-2 rounded-xl border p-3.5 shadow-xs transition-colors outline-none focus-visible:ring-[3px]',
-                  dense && 'min-h-0 gap-1 p-2.5',
+                  dense && 'min-h-0 gap-1 p-2',
                 )}
               >
                 <span
                   className={cn(
                     'bg-primary-soft text-primary flex size-9 items-center justify-center rounded-lg',
-                    dense && 'size-8',
+                    dense && 'size-7',
                   )}
                 >
                   <Icon className="size-5" aria-hidden="true" />
