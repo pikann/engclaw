@@ -8,6 +8,11 @@ import { join, resolve } from 'node:path'
 export const MEDIA_DIR = resolve(__dirname, '../../../../docs/media')
 
 const INTERVAL_MS = 70
+/**
+ * Set by the tour (media/tour.ts): scenes then write a full-resolution video here, for the
+ * overview video, and leave the GIFs alone.
+ */
+const MASTERS_DIR = process.env['ENGCLAW_MEDIA_MASTERS']
 /** The bottom status bar ("Models missing", "No AI provider") is cropped out of every GIF. */
 const STATUS_BAR_PX = 28
 const WINDOW_HEIGHT = 760 // CSS px; screenshots may be 2x, so crop proportionally
@@ -66,12 +71,15 @@ export class Recorder {
     list.push(`file '${this.frames.at(-1)!.file}'`) // concat demuxer quirk: repeat the last file
     const listFile = join(this.dir, 'frames.txt')
     writeFileSync(listFile, list.join('\n'))
-    mkdirSync(MEDIA_DIR, { recursive: true })
-    const out = join(MEDIA_DIR, `${name}.gif`)
-    const filter =
-      `crop=iw:ih-ih*${STATUS_BAR_PX}/${WINDOW_HEIGHT}:0:0,fps=${fps},scale=${width}:-1:flags=lanczos,split[a][b];` +
-      `[a]palettegen=max_colors=128:stats_mode=diff[p];` +
-      `[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`
+    const dir = MASTERS_DIR ?? MEDIA_DIR
+    mkdirSync(dir, { recursive: true })
+    const out = join(dir, `${name}.${MASTERS_DIR ? 'mp4' : 'gif'}`)
+    const crop = `crop=iw:ih-ih*${STATUS_BAR_PX}/${WINDOW_HEIGHT}:0:0`
+    const filter = MASTERS_DIR
+      ? `${crop},fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p`
+      : `${crop},fps=${fps},scale=${width}:-1:flags=lanczos,split[a][b];` +
+        `[a]palettegen=max_colors=128:stats_mode=diff[p];` +
+        `[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`
     execFileSync(
       'ffmpeg',
       [
@@ -86,6 +94,7 @@ export class Recorder {
         listFile,
         '-vf',
         filter,
+        ...(MASTERS_DIR ? ['-c:v', 'libx264', '-crf', '14'] : []),
         out,
       ],
       { stdio: 'inherit' },

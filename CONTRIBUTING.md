@@ -1,6 +1,6 @@
 # Contributing to Engclaw
 
-Thanks for helping out. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Questions and ideas are welcome in [GitHub Discussions](https://github.com/pikann/engclaw/discussions).
+Thanks for helping out. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Questions and ideas are welcome in [GitHub Issues](https://github.com/pikann/engclaw/issues).
 
 ## Set up
 
@@ -83,6 +83,17 @@ Read the [architecture overview](docs/architecture.md) first. In short:
 - `packages/ipc-contract`: zod schemas for every IPC call. Add a method here first; main, preload and renderer all depend on it.
 
 Rules that are checked by tests or review: no Node APIs in the renderer, every IPC payload is validated, and no generic fs/shell access is exposed to the UI (see `tests/security.test.ts`).
+
+### The overview video
+
+`docs/media/tour.mp4` (and `tour.gif`, at the top of the READMEs) shows every feature with a caption. It is built from the same scenes, recorded at full resolution:
+
+```bash
+cd apps/desktop
+bun run media:tour   # also needs Google Chrome, for the title and caption cards
+```
+
+Captions and which part of each scene is shown are in `apps/desktop/media/tour.ts`; re-check them after changing a scene. `ENGCLAW_TOUR_MASTERS=<folder>` reuses the recordings of an earlier run.
 
 ## Regenerate the golden data
 

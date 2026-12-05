@@ -6,17 +6,34 @@
 
 <h1 align="center">Engclaw</h1>
 
-[English](../../README.md) · Tiếng Việt · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
-
-> Đây là bản tóm tắt bằng tiếng Việt. Bản đầy đủ và được cập nhật là [README tiếng Anh](../../README.md).
+<div align="center">
 
 _Không đủ tiền học một khóa tiếng Anh, nên mình tự làm một cái. Miễn phí, mã nguồn mở, và không bao giờ thở dài vì âm “th” của bạn. Cảnh báo trước: nó chấm điểm khá gắt._
 
-[macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Các tệp khác và mã kiểm tra](https://github.com/pikann/engclaw/releases/latest)
+</div>
 
-![Engclaw](../media/practice.gif)
+<p align="center">
+  <a href="https://github.com/pikann/engclaw/releases/latest"><img src="https://img.shields.io/github/v/release/pikann/engclaw?label=release&color=007A7B" alt="Latest release"></a>
+  <a href="https://github.com/pikann/engclaw/actions/workflows/ci.yml"><img src="https://github.com/pikann/engclaw/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-007A7B" alt="License: GPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-007A7B" alt="Platforms: macOS, Windows, Linux">
+</p>
+
+<p align="center">
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg"><img src="https://img.shields.io/badge/Download%20for-macOS-007A7B?style=for-the-badge&logo=apple&logoColor=white" alt="Download Engclaw for macOS (Apple Silicon)"></a>
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe"><img src="https://img.shields.io/badge/Download%20for-Windows-007A7B?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNiAxMC40IDIuNXY4LjFIMnpNMTEuNCAyLjQgMjIgMXY5LjZIMTEuNHpNMiAxMS42aDguNHY4LjFMMiAxOC41ek0xMS40IDExLjZIMjJWMjNsLTEwLjYtMS40eiIvPjwvc3ZnPg%3D%3D" alt="Download Engclaw for Windows (x64)"></a>
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage"><img src="https://img.shields.io/badge/Download%20for-Linux-007A7B?style=for-the-badge&logo=linux&logoColor=white" alt="Download Engclaw for Linux (x64 AppImage)"></a>
+</p>
+
+[English](../../README.md) · Tiếng Việt · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+![Giới thiệu Engclaw: luyện tập, shadowing, trò chơi, học IPA, từ điển, hội thoại, dịch và dịch nhanh.](../media/tour.gif)
+
+> Đây là bản tóm tắt bằng tiếng Việt. Bản đầy đủ và được cập nhật là [README tiếng Anh](../../README.md).
 
 Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) để luyện phát âm tiếng Anh. Ứng dụng chấm cách bạn nói một câu so với câu mẫu, theo từng âm, và cho bạn luyện nói đuổi theo video YouTube. Có thể chọn học tiếng Anh hoặc tiếng Trung (Trung Quốc).
+
+## Tính năng
 
 - **Luyện tập**: đọc to một câu hoặc nói tự do, rồi xem âm, từ và ngữ điệu nào cần sửa.
 - **Shadowing**: lặp lại các câu trong video YouTube có bản chép lời, hoặc tự kiểm tra bằng chép chính tả.
@@ -26,7 +43,14 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 - **Dịch** (tùy chọn): dịch với nhiều lựa chọn, hoặc sửa câu, qua nhà cung cấp AI của bạn.
 - **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình.
 
+<details>
+<summary><strong>Xem từng tính năng hoạt động</strong></summary>
+<br>
+
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Luyện tập" width="760"><br><sub><b>Luyện tập</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Học IPA" width="420"><br><sub><b>Học IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Phản hồi trong hội thoại" width="420"><br><sub><b>Phản hồi trong hội thoại</b></sub></td>
@@ -40,6 +64,23 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
   </tr>
 </table>
 
+</details>
+
+## Cài đặt
+
+[macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Các tệp khác và mã kiểm tra](https://github.com/pikann/engclaw/releases/latest)
+
+Tải tệp cho hệ điều hành của bạn ở các liên kết phía trên. Lần đầu dùng tính năng chấm điểm, Engclaw hiển thị tên, dung lượng và giấy phép của mô hình rồi hỏi trước khi tải.
+
+### Yêu cầu
+
+|                     |                                                    |
+| ------------------- | -------------------------------------------------- |
+| **macOS**           | Chỉ Apple Silicon (arm64)                          |
+| **Windows / Linux** | x64                                                |
+| **Dung lượng đĩa**  | Khoảng 1,5 GB cho mô hình giọng nói, cộng ứng dụng |
+| **Bộ nhớ**          | Nên có từ 8 GB RAM                                 |
+
 ## Cách chấm phát âm
 
 Mọi thứ chạy trên máy bạn: một mô hình nhận dạng âm vị nghe bản ghi, espeak-ng tạo các âm mong đợi của câu, hai chuỗi được so sánh và mỗi chỗ sai được đánh dấu. Điểm trên 100 chỉ là công cụ hỗ trợ, không phải bài thi.
@@ -49,19 +90,6 @@ Mọi thứ chạy trên máy bạn: một mô hình nhận dạng âm vị nghe
 - Không máy chủ, không tài khoản, không thu thập dữ liệu từ xa.
 - Bản ghi âm, lịch sử và cài đặt được lưu trên máy bạn.
 - Ứng dụng chỉ kết nối mạng khi cần: tải mô hình từ Hugging Face, video YouTube bạn chọn, kiểm tra cập nhật trên GitHub (tắt được), hình minh họa từ Wikimedia (tắt được) và nhà cung cấp AI nếu bạn thiết lập.
-
-## Yêu cầu
-
-|                     |                                                    |
-| ------------------- | -------------------------------------------------- |
-| **macOS**           | Chỉ Apple Silicon (arm64)                          |
-| **Windows / Linux** | x64                                                |
-| **Dung lượng đĩa**  | Khoảng 1,5 GB cho mô hình giọng nói, cộng ứng dụng |
-| **Bộ nhớ**          | Nên có từ 8 GB RAM                                 |
-
-## Cài đặt
-
-Tải tệp cho hệ điều hành của bạn ở các liên kết phía trên. Lần đầu dùng tính năng chấm điểm, Engclaw hiển thị tên, dung lượng và giấy phép của mô hình rồi hỏi trước khi tải.
 
 ## YouTube
 
