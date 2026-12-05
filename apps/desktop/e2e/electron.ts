@@ -1,4 +1,5 @@
-import { _electron, type ElectronApplication } from '@playwright/test'
+import { _electron, test, type ElectronApplication } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
 import { copyFileSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
@@ -35,11 +36,33 @@ function withPrivateAudio(options: LaunchOptions): LaunchOptions {
   }
 }
 
+/**
+ * Kills an app that outlives its test. A test that times out never closes its app, and one that
+ * will not quit (seen on Windows) then runs out the worker's teardown timeout, which fails the whole
+ * run even when the retry passes. The grace period ends well inside that teardown timeout.
+ */
+function killIfLeftOver(app: ElectronApplication): ElectronApplication {
+  const child = app.process()
+  const timer = setTimeout(() => {
+    try {
+      // Windows needs the whole tree: a surviving child process keeps the app's pipes open.
+      if (process.platform === 'win32')
+        execFileSync('taskkill', ['/pid', String(child.pid), '/T', '/F'])
+      else child.kill('SIGKILL')
+    } catch {
+      // It exited in the meantime.
+    }
+  }, test.info().timeout + 15_000)
+  timer.unref()
+  child.once('exit', () => clearTimeout(timer))
+  return app
+}
+
 export const electron = {
   async launch(options?: LaunchOptions): Promise<ElectronApplication> {
     for (let attempt = 1; ; attempt++) {
       try {
-        return await _electron.launch(withPrivateAudio(options))
+        return killIfLeftOver(await _electron.launch(withPrivateAudio(options)))
       } catch (e) {
         if (attempt >= 5 || !/ETXTBSY|used by another process|failed to launch/i.test(String(e)))
           throw e
