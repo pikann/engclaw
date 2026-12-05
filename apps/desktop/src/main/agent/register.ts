@@ -3,6 +3,7 @@ import type { ChineseDictionary } from '../chinese-dictionary'
 import { BrowserWindow, net } from 'electron'
 import type Database from 'better-sqlite3'
 import { IPC, type AgentEvent } from '@engclaw/ipc-contract'
+import { parseSoundedWords, similarWords, type SoundedWord } from '@engclaw/dictionary'
 import { handle } from '../ipc'
 import type { LlmConfigStore } from '../llm/config-store'
 import type { Store } from '../store'
@@ -15,6 +16,8 @@ export function registerAgentHandlers(
   store: Store,
   openDictionary: () => Database.Database,
   chinese: ChineseDictionary,
+  /** The shipped list of words and pronunciations; read on first use. */
+  readSoundedWords: () => string,
 ): AgentService {
   const emit = (e: AgentEvent): void => {
     for (const w of BrowserWindow.getAllWindows()) w.webContents.send(IPC.agentEvent, e)
@@ -36,11 +39,24 @@ export function registerAgentHandlers(
     },
   })
   handle(IPC.agentSend, (req) => service.send(req))
-  handle(IPC.agentCancel, ({ requestId }) => {
-    service.cancel(requestId)
+  handle(IPC.agentCancel, async ({ requestId }) => {
+    await service.cancel(requestId)
     return null
   })
   handle(IPC.agentMessages, ({ conversationId }) => service.messages(conversationId))
+  handle(IPC.agentFindings, (req) => {
+    service.setFindings(req)
+    return null
+  })
+  let sounded: SoundedWord[] | undefined
+  const meanings = agentDictionarySource(openDictionary, chinese, () => 'en')
+  handle(IPC.agentSimilarWords, ({ word }) => {
+    sounded ??= parseSoundedWords(readSoundedWords())
+    return similarWords(word, sounded).map((w) => {
+      const meaning = meanings.lookup(w.word)?.senses[0]?.definition.slice(0, 120)
+      return { ...w, ...(meaning ? { meaning } : {}) }
+    })
+  })
   handle(IPC.agentList, () => service.conversations())
   return service
 }

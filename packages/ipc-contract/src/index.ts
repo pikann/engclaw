@@ -324,7 +324,19 @@ export const PronunciationResult = z.object({
     heard_phones: z.array(z.string()),
     heard_phones_confidence: z.array(z.number()),
     /** English: how each word's sounds were heard; empty for a word said exactly. */
-    phone_reports: z.array(z.array(PhoneReport.extend({ said: z.boolean() }))).optional(),
+    phone_reports: z
+      .array(
+        z.array(
+          PhoneReport.extend({
+            said: z.boolean(),
+            /** Forced-alignment score of the expected sound, 0 (fits best) down to -12. */
+            alignment: z.number().optional(),
+          }),
+        ),
+      )
+      .optional(),
+    /** English: the words of the analyzed text, in the order of `phone_reports`. */
+    expected_words: z.array(z.string()).optional(),
   }),
   feedback: z.object({ code: z.enum(['EXCELLENT', 'NEEDS_WORK']), words: z.array(z.string()) }),
   transcribe: z.string(),
@@ -714,38 +726,56 @@ export const AgentErrorCode = z.enum([
 ])
 export type AgentErrorCode = z.infer<typeof AgentErrorCode>
 
+/** How much Converse coaches pronunciation (D70). */
+export const PronunciationFeedback = z.enum(['off', 'light', 'balanced', 'detailed'])
+export type PronunciationFeedback = z.infer<typeof PronunciationFeedback>
+
+export const CONVERSE_MAX_FINDINGS = 3
+/** One sound of one spoken word worth working on. */
+export const PronunciationFinding = z
+  .object({
+    /** Index of the word in the message. */
+    position: z.number().int().min(0).max(4000),
+    word: z.string().min(1).max(40),
+    /** How the word should sound, as IPA. */
+    ipa: z.string().min(1).max(80),
+    /** The sound to work on; '' only when `certainty` is 'none'. */
+    target: z.string().max(8),
+    /**
+     * On a word the learner corrected that did not pass the feedback level: the sound is a weaker
+     * guess ('possible'), or none differed ('none').
+     */
+    certainty: z.enum(['possible', 'none']).optional(),
+    /** The word the transcript had here, when the learner corrected it to `word`. */
+    heardWord: z.string().min(1).max(40).optional(),
+    at: z.enum(['start', 'middle', 'end']),
+    /** What came out in its place; '' when it was missing. */
+    heard: z.string().max(8),
+    /** False while the transcript may have the wrong word (D71). */
+    confirmed: z.boolean(),
+  })
+  .strict()
+export type PronunciationFinding = z.infer<typeof PronunciationFinding>
+
 /**
  * Compact, versioned pronunciation and fluency summary of one spoken turn. This is the only
  * speech-derived data that leaves the device (as text, with the transcript); audio, pitch and
  * energy contours never do. Bounded so a turn adds only a few hundred tokens.
  */
-export const SPEECH_SUMMARY_VERSION = 1
-export const SPEECH_SUMMARY_MAX_WORDS = 5
+export const SPEECH_SUMMARY_VERSION = 2
 export const SpeechSummary = z
   .object({
     v: z.literal(SPEECH_SUMMARY_VERSION),
     /** Overall pronunciation score, 0-100. */
     score: z.number().min(0).max(100),
-    /** Word and phoneme error rates, 0-1. */
-    wer: z.number().min(0).max(1),
+    /** Phoneme error rate, 0-1. */
     per: z.number().min(0).max(1),
-    /** Words flagged before truncation to the worst `words`. */
-    flaggedWords: z.number().int().min(0).max(1000),
-    /** Worst words first (lowest-confidence phones mispronounced), at most SPEECH_SUMMARY_MAX_WORDS. */
-    words: z
-      .array(
-        z
-          .object({
-            word: z.string().min(1).max(40),
-            /** Expected and heard phones for the word, as IPA-like strings. */
-            expected: z.string().max(40),
-            heard: z.string().max(40),
-            /** 0-1; higher = more clearly wrong. */
-            confidence: z.number().min(0).max(1),
-          })
-          .strict(),
-      )
-      .max(SPEECH_SUMMARY_MAX_WORDS),
+    /** Word error rate, 0-1; only for a text the learner corrected, where it means something. */
+    wer: z.number().min(0).max(1).optional(),
+    /** Sounds worth coaching, worst first. */
+    findings: z.array(PronunciationFinding).max(CONVERSE_MAX_FINDINGS),
+    /** How many of them one reply may work on. */
+    fixes: z.union([z.literal(1), z.literal(2)]),
     pace: z
       .object({
         /** Words per minute of speaking time (leading and trailing silence excluded). */
@@ -774,16 +804,45 @@ export const AgentSendRequest = z
     text: z.string().trim().min(1).max(4000),
     /** Local analysis of the audio that produced `text`; absent for typed messages. */
     speech: SpeechSummary.optional(),
+    /**
+     * The learner corrected their last message: it and everything after it are replaced. Refused
+     * unless it is the last message they sent in this conversation.
+     */
+    replaceMessageId: z.number().int().positive().optional(),
   })
   .strict()
 export type AgentSendRequest = z.infer<typeof AgentSendRequest>
 export const AgentSendResult = z.discriminatedUnion('ok', [
-  z.object({ ok: z.literal(true), conversationId: z.string(), requestId: z.string() }),
+  z.object({
+    ok: z.literal(true),
+    conversationId: z.string(),
+    requestId: z.string(),
+    /** The stored learner message. */
+    messageId: z.number().int(),
+  }),
   z.object({ ok: z.literal(false), code: AgentErrorCode }),
 ])
 export type AgentSendResult = z.infer<typeof AgentSendResult>
 export const AgentCancelRequest = z.object({ requestId: z.string().min(1).max(64) }).strict()
 export const AgentMessagesRequest = z.object({ conversationId: z.string().min(1).max(64) }).strict()
+/** What the learner answered about the marked words of one of their messages. */
+export const AgentFindingsRequest = z
+  .object({
+    conversationId: z.string().min(1).max(64),
+    messageId: z.number().int().positive(),
+    findings: z.array(PronunciationFinding).max(CONVERSE_MAX_FINDINGS),
+  })
+  .strict()
+export type AgentFindingsRequest = z.infer<typeof AgentFindingsRequest>
+export const SimilarWordsRequest = z.object({ word: z.string().trim().min(1).max(40) }).strict()
+/** A word that sounds like one in a misheard message. */
+export const SimilarWordSuggestion = z.object({
+  word: z.string().max(40),
+  ipa: z.string().max(80),
+  /** Short meaning from the built-in dictionary, when it has the word. */
+  meaning: z.string().max(120).optional(),
+})
+export type SimilarWordSuggestion = z.infer<typeof SimilarWordSuggestion>
 export const AgentConversation = z.object({
   id: z.string(),
   /** The first thing the learner said, trimmed for a list row. */
@@ -844,6 +903,10 @@ export const AgentMessage = z.object({
   text: z.string(),
   createdAt: z.number().int(),
   cards: z.array(AgentCard).max(AGENT_CARDS_PER_TURN),
+  /** Words of a spoken message with a sound to work on. */
+  findings: z.array(PronunciationFinding).max(CONVERSE_MAX_FINDINGS).optional(),
+  /** The learner corrected what was transcribed. */
+  edited: z.boolean().optional(),
 })
 export type AgentMessage = z.infer<typeof AgentMessage>
 
@@ -1302,6 +1365,8 @@ export const AppSettings = z.object({
   wordImages: z.boolean().default(true),
   /** Converse: show the live transcript of the conversation while it is spoken. */
   captionsVisible: z.boolean().default(true),
+  /** Converse: how much pronunciation is marked and coached. */
+  pronunciationFeedback: PronunciationFeedback.default('balanced'),
   /** Translate: keep recent translations and corrections on this computer. */
   saveTranslations: z.boolean().default(true),
   /** Friendly "star us on GitHub" reminder: how often it was shown and whether it is finished. */
@@ -1595,6 +1660,8 @@ export const IPC = {
   agentSend: 'agent:send',
   agentCancel: 'agent:cancel',
   agentMessages: 'agent:messages',
+  agentFindings: 'agent:findings',
+  agentSimilarWords: 'agent:similarWords',
   agentList: 'agent:list',
   agentEvent: 'agent:event',
   deckAdd: 'deck:add',
@@ -1788,6 +1855,11 @@ export const invokeChannels = {
   [IPC.agentSend]: { request: AgentSendRequest, response: AgentSendResult },
   [IPC.agentCancel]: { request: AgentCancelRequest, response: z.null() },
   [IPC.agentMessages]: { request: AgentMessagesRequest, response: z.array(AgentMessage) },
+  [IPC.agentFindings]: { request: AgentFindingsRequest, response: z.null() },
+  [IPC.agentSimilarWords]: {
+    request: SimilarWordsRequest,
+    response: z.array(SimilarWordSuggestion).max(5),
+  },
   /** Conversations that have at least one message, newest first. */
   [IPC.agentList]: { request: noArgs, response: z.array(AgentConversation) },
   [IPC.dictionaryRoots]: {
@@ -1991,6 +2063,8 @@ export interface EngclawApi {
     send(req: AgentSendRequest): Promise<AgentSendResult>
     cancel(req: z.infer<typeof AgentCancelRequest>): Promise<null>
     messages(req: z.infer<typeof AgentMessagesRequest>): Promise<AgentMessage[]>
+    findings(req: AgentFindingsRequest): Promise<null>
+    similarWords(req: z.infer<typeof SimilarWordsRequest>): Promise<SimilarWordSuggestion[]>
     list(): Promise<AgentConversation[]>
     onEvent(cb: (e: AgentEvent) => void): () => void
   }

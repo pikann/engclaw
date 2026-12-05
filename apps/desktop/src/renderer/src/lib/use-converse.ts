@@ -1,14 +1,46 @@
 import { useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import type { AgentConversation, AgentEvent, SpeechSummary } from '@engclaw/ipc-contract'
+import type {
+  AgentConversation,
+  AgentEvent,
+  PronunciationFinding,
+  SpeechSummary,
+} from '@engclaw/ipc-contract'
 import { classifyMicError, micGuidance, playPcm, Recorder, type MicErrorReason } from '@/lib/audio'
-import { converseReducer, initialConverse } from '@/lib/converse'
-import { buildSpeechSummary } from '@/lib/speech-summary'
+import { converseReducer, initialConverse, localId } from '@/lib/converse'
+import { textMatchesAudio } from '@engclaw/pronounce'
+import { checkPronunciation, tellFailureOnce } from '@/lib/pronunciation-check'
 
 const MIN_SPEECH_SECONDS = 0.4
 const MAX_SPOKEN_CHARS = 1000
 
 export type ConverseNotice = 'noSpeech' | 'speakFailed' | null
+
+/** The recording behind the last thing said. Held in memory only, and only until the next one. */
+export interface Spoken {
+  /** The message on screen. */
+  id: string
+  samples: Float32Array
+  /** What the speech model first wrote. */
+  transcript: string
+  /** How well the first transcript fitted the audio (phone error rate), when it was analysed. */
+  transcriptRate?: number
+}
+
+export interface Editing {
+  id: string
+  /** The word the learner said was not theirs, chosen from the start. */
+  position?: number
+  status: 'writing' | 'checking' | 'mismatch' | 'failed'
+}
+
+interface Sending {
+  text: string
+  speech?: SpeechSummary
+  unchecked?: boolean
+  recording?: Omit<Spoken, 'id'>
+  replace?: { id: string; messageId: number }
+}
 
 /** The Converse turn loop: mic -> local ASR -> agent -> local TTS, with barge-in and cancel. */
 export function useConverse(platform: string) {
@@ -16,9 +48,17 @@ export function useConverse(platform: string) {
   const [state, dispatch] = useReducer(converseReducer, initialConverse)
   const [mic, setMic] = useState<{ reason: MicErrorReason; guidance: string } | null>(null)
   const [needsModels, setNeedsModels] = useState(false)
+  const [feedbackOff, setFeedbackOff] = useState(false)
   const [notice, setNotice] = useState<ConverseNotice>(null)
   const [level, setLevel] = useState(0)
   const [conversations, setConversations] = useState<AgentConversation[]>([])
+  const [spoken, setSpoken] = useState<Spoken | null>(null)
+  const [editing, setEditing] = useState<Editing | null>(null)
+  const editingRef = useRef(editing)
+  editingRef.current = editing
+  /** Changes whenever an edit ends, so a check still running is ignored. */
+  const editToken = useRef<string | null>(null)
+  const mine = useRef<{ stop: () => void } | null>(null)
 
   const stateRef = useRef(state)
   stateRef.current = state
@@ -70,12 +110,27 @@ export function useConverse(platform: string) {
     (e: Exclude<AgentEvent, { type: 'tool' }>) => {
       dispatch(e)
       if (e.type === 'done') {
-        void speak(e.text)
+        // The learner is correcting what this answers: reading it out would only get in the way.
+        if (editingRef.current) dispatch({ type: 'spoken' })
+        else void speak(e.text)
         void refreshList()
       }
     },
     [refreshList, speak],
   )
+
+  const closeEdit = useCallback(() => {
+    if (editToken.current) void window.engclaw.inference.cancel({ requestId: editToken.current })
+    editToken.current = null
+    setEditing(null)
+  }, [])
+
+  /** Forgets the last recording, when what it belongs to is no longer the latest thing said. */
+  const forget = useCallback(() => {
+    closeEdit()
+    mine.current?.stop()
+    setSpoken(null)
+  }, [closeEdit])
 
   useEffect(
     () =>
@@ -91,6 +146,8 @@ export function useConverse(platform: string) {
     void refreshList()
     return () => {
       stopSpeaking()
+      mine.current?.stop()
+      if (editToken.current) void window.engclaw.inference.cancel({ requestId: editToken.current })
       const rec = recorder.current
       recorder.current = null
       void rec?.stop().catch(() => undefined)
@@ -100,9 +157,25 @@ export function useConverse(platform: string) {
     }
   }, [refreshList, stopSpeaking])
 
-  const submit = useCallback(
-    async (text: string, speech?: SpeechSummary) => {
-      dispatch({ type: 'heard', text })
+  /**
+   * Sends a learner message. A correction changes nothing on screen until it has been accepted,
+   * so a refusal leaves the original as it was.
+   */
+  const deliver = useCallback(
+    async ({ text, speech, unchecked, recording, replace }: Sending): Promise<boolean> => {
+      const id = localId()
+      const heard = {
+        type: 'heard' as const,
+        id,
+        text,
+        unchecked,
+        findings: speech?.findings,
+        ...(replace ? { replaces: replace.id, edited: true } : {}),
+      }
+      if (!replace) {
+        forget()
+        dispatch(heard)
+      }
       sending.current = true
       early.current = []
       const res = await window.engclaw.agent.send({
@@ -111,19 +184,35 @@ export function useConverse(platform: string) {
           : {}),
         text,
         ...(speech ? { speech } : {}),
+        ...(replace ? { replaceMessageId: replace.messageId } : {}),
       })
       if (!res.ok) {
         sending.current = false
-        return dispatch({ type: 'send-failed', code: res.code })
+        if (!replace) dispatch({ type: 'send-failed', code: res.code })
+        return false
       }
-      dispatch({ type: 'sent', conversationId: res.conversationId, requestId: res.requestId })
+      if (replace) {
+        closeEdit()
+        mine.current?.stop()
+        dispatch(heard)
+      }
+      setSpoken(recording ? { id, ...recording } : null)
+      dispatch({
+        type: 'sent',
+        conversationId: res.conversationId,
+        requestId: res.requestId,
+        messageId: res.messageId,
+      })
       sending.current = false
       const buffered = early.current
       early.current = []
       for (const e of buffered) handleEvent(e)
+      return true
     },
-    [handleEvent],
+    [handleEvent, forget, closeEdit],
   )
+
+  const submit = useCallback((text: string) => deliver({ text }), [deliver])
 
   const finishListening = useCallback(async () => {
     const rec = recorder.current
@@ -153,20 +242,40 @@ export function useConverse(platform: string) {
       setNotice('noSpeech')
       return dispatch({ type: 'stop-listening' })
     }
-    // The analysis is best-effort: if it fails or is cancelled the turn goes out as plain text.
-    const speech =
-      language === 'en'
-        ? await window.engclaw.inference
-            .analyze({ requestId: id, audio: clip.samples, text, language })
-            .then((r) => (r.ok ? buildSpeechSummary(r.value) : undefined))
-            .catch(() => undefined)
-        : undefined
+    // Mandarin is scored from its transcript alone, so there is nothing to analyse here.
+    let check = null
+    if (language === 'en') {
+      const { pronunciationFeedback } = await window.engclaw.app.getSettings()
+      check = await checkPronunciation(
+        () =>
+          window.engclaw.inference.analyze({
+            requestId: id,
+            audio: clip.samples,
+            text,
+            language,
+          }),
+        { level: pronunciationFeedback },
+      )
+    }
+    // Cancelled while analysing: nothing is sent.
     if (asrId.current !== id) return
     asrId.current = null
-    await submit(text, speech)
-  }, [submit, language])
+    if (check) setFeedbackOff(check.problem === 'models')
+    await deliver({
+      text,
+      speech: check?.speech,
+      unchecked: check?.problem === 'failed' && tellFailureOnce(),
+      recording: {
+        samples: clip.samples,
+        transcript: text,
+        transcriptRate: check?.result?.differences.phoneme_error_rate,
+      },
+    })
+  }, [deliver, language])
 
   const startListening = useCallback(async () => {
+    closeEdit()
+    mine.current?.stop()
     stopSpeaking()
     if (stateRef.current.turn === 'speaking') dispatch({ type: 'interrupt' })
     setMic(null)
@@ -186,7 +295,7 @@ export function useConverse(platform: string) {
     }
     recorder.current = rec
     dispatch({ type: 'listen' })
-  }, [finishListening, platform, stopSpeaking])
+  }, [finishListening, platform, stopSpeaking, closeEdit])
 
   const cancel = useCallback(() => {
     const s = stateRef.current
@@ -209,20 +318,121 @@ export function useConverse(platform: string) {
     dispatch({ type: 'interrupt' })
   }, [stopSpeaking])
 
+  /** Opens the editor on the last thing said; the reply being spoken falls silent. */
+  const startEdit = useCallback(
+    (id: string, position?: number) => {
+      mine.current?.stop()
+      if (stateRef.current.turn === 'speaking') interrupt()
+      setEditing({ id, position, status: 'writing' })
+    },
+    [interrupt],
+  )
+
+  /** Replaces the message being edited, after stopping any reply to it. */
+  const replaceWith = useCallback(
+    async (text: string, speech?: SpeechSummary): Promise<void> => {
+      const target = editingRef.current
+      const message = stateRef.current.messages.find((m) => m.id === target?.id)
+      if (!target || message?.serverId === undefined || !spoken) return
+      const requestId = stateRef.current.requestId
+      if (requestId) await window.engclaw.agent.cancel({ requestId })
+      if (editingRef.current?.id !== target.id) return
+      stopSpeaking()
+      const sent = await deliver({
+        text,
+        speech,
+        recording: {
+          samples: spoken.samples,
+          transcript: spoken.transcript,
+          transcriptRate: spoken.transcriptRate,
+        },
+        replace: { id: target.id, messageId: message.serverId },
+      })
+      if (!sent) setEditing({ ...target, status: 'failed' })
+    },
+    [spoken, deliver, stopSpeaking],
+  )
+
+  /** Checks the same recording against what the learner says they meant, then replaces. */
+  const applyEdit = useCallback(
+    async (text: string): Promise<void> => {
+      const target = editingRef.current
+      const message = stateRef.current.messages.find((m) => m.id === target?.id)
+      if (!target || !message || !spoken) return
+      if (text === message.text) return closeEdit()
+      const id = crypto.randomUUID()
+      editToken.current = id
+      setEditing({ ...target, status: 'checking' })
+      // Mandarin has nothing to check against: only the text changes.
+      if (language !== 'en') return replaceWith(text)
+      const { pronunciationFeedback } = await window.engclaw.app.getSettings()
+      const check = await checkPronunciation(
+        () =>
+          window.engclaw.inference.analyze({
+            requestId: id,
+            audio: spoken.samples,
+            text,
+            language,
+          }),
+        {
+          level: pronunciationFeedback,
+          corrected: { transcriptRate: spoken.transcriptRate, transcript: spoken.transcript },
+        },
+      )
+      if (editToken.current !== id) return
+      editToken.current = null
+      setFeedbackOff(check.problem === 'models')
+      if (check.problem === 'failed') return setEditing({ ...target, status: 'failed' })
+      if (
+        check.result &&
+        !textMatchesAudio(check.result.differences.phoneme_error_rate, spoken.transcriptRate)
+      )
+        return setEditing({ ...target, status: 'mismatch' })
+      await replaceWith(text, check.speech)
+    },
+    [spoken, language, closeEdit, replaceWith],
+  )
+
+  const editText = useCallback(() => {
+    setEditing((e) => (e ? { ...e, status: 'writing' } : e))
+  }, [])
+
+  /** Saves what the learner answered about the marked words of a message. */
+  const setFindings = useCallback((id: string, findings: PronunciationFinding[]) => {
+    const { conversationId, messages } = stateRef.current
+    const messageId = messages.find((m) => m.id === id)?.serverId
+    dispatch({ type: 'findings', id, findings })
+    if (conversationId && messageId !== undefined)
+      void window.engclaw.agent.findings({ conversationId, messageId, findings })
+  }, [])
+
+  /** Stops the playback of the learner's own recording. */
+  const stopMine = useCallback(() => mine.current?.stop(), [])
+
+  const playMine = useCallback(() => {
+    if (!spoken) return
+    mine.current?.stop()
+    stopSpeaking()
+    if (stateRef.current.turn === 'speaking') dispatch({ type: 'interrupt' })
+    mine.current = playPcm(spoken.samples, 16000)
+  }, [spoken, stopSpeaking])
+
   const open = useCallback(
     async (conversationId: string) => {
       stopSpeaking()
+      forget()
       const messages = await window.engclaw.agent.messages({ conversationId })
       dispatch({ type: 'load', conversationId, messages })
     },
-    [stopSpeaking],
+    [stopSpeaking, forget],
   )
 
   const reset = useCallback(() => {
     stopSpeaking()
+    forget()
     dispatch({ type: 'reset' })
     setNotice(null)
-  }, [stopSpeaking])
+  }, [stopSpeaking, forget])
 
   return {
     state,
@@ -231,6 +441,8 @@ export function useConverse(platform: string) {
     level,
     needsModels,
     setNeedsModels,
+    feedbackOff,
+    setFeedbackOff,
     conversations,
     sendText: submit,
     startListening,
@@ -239,5 +451,16 @@ export function useConverse(platform: string) {
     interrupt,
     open,
     reset,
+    spoken,
+    editing,
+    startEdit,
+    closeEdit,
+    editText,
+    applyEdit,
+    sendEditPlain: replaceWith,
+    setFindings,
+    playMine,
+    stopMine,
+    stopSpeaking,
   }
 }

@@ -146,11 +146,28 @@ Platform limits: macOS cannot tell an app that another one already uses a shortc
 
 ## Converse (optional)
 
-Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text and short pronunciation summaries to that provider. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
+Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text and short pronunciation summaries to that provider: for a spoken message, the score, up to three words with a sound to work on (how the word should sound, how to make that sound and what was heard), and your pace and intonation. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
+
+Speak with the microphone button. If the app writes your words wrong, you can correct them (below).
+
+### Pronunciation feedback (English)
+
+After you speak, up to three words with a sound that came out unclear are marked in your message (with captions hidden, a small label says how many words to check). Select a marked word:
+
+- The app first asks **Did you say “…”?**, because speech recognition can write down the wrong word. **Yes** opens the sound: how to make it, similar example words, **Hear the reference**, **Show mouth**, **Play mine** and **Try again**, which records that word on its own and judges the new recording by the same rule that marks words; **Play mine** then plays your latest try. **No** lets you correct your latest message; on an older one it removes the mark.
+- The agent may mention a word you confirmed. For a word you have not confirmed, it only treats it as possibly misheard.
+
+Checks are an aid and can be wrong: some marked sounds will have been fine, and some real mistakes are not marked. Choose **Off**, **Light**, **Balanced** (default) or **Detailed** under **Settings → General → Pronunciation feedback**. Light marks only the clearest problems; Detailed marks more, with more false alarms.
+
+### When your words are written wrong
+
+If your latest message was spoken, select **Not what you said?** under it. Type what you meant, or pick a word to see similar-sounding words, each with its sounds and a **Hear** button. **Check again** compares the same recording with your text, so you don't need to repeat it, then replaces the message and makes a new reply. Every word you changed is then marked and its help opens straight away, with no “Did you say” question: what the app heard, how the word should sound, and **Hear the reference** and **Try again**. A sound is named only when the check finds one to suggest, and is worded as “may be” when it is less sure. The agent’s new reply also helps you say the word. If the text doesn't match the recording, you can keep editing or send it without pronunciation feedback. In Mandarin the corrected text is sent without a pronunciation check.
+
+The recording of your latest spoken message is kept only in memory for this, and for **Play mine**. It is not saved, so after your next message, or after you leave the conversation or restart the app, those two are no longer available for it. The marks and your answers are saved with the conversation on your device.
 
 ## Settings
 
-- **General**: interface language, practice voice, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
+- **General**: interface language, practice voice, pronunciation feedback in Converse, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
 - **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.

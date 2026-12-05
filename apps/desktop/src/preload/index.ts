@@ -121,6 +121,8 @@ const api: EngclawApi = {
     send: (req) => invoke(IPC.agentSend, req),
     cancel: (req) => invoke(IPC.agentCancel, req),
     messages: (req) => invoke(IPC.agentMessages, req),
+    findings: (req) => invoke(IPC.agentFindings, req),
+    similarWords: (req) => invoke(IPC.agentSimilarWords, req),
     list: () => invoke(IPC.agentList),
     onEvent: (cb) => subscribe(IPC.agentEvent, cb),
   },

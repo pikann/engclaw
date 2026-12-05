@@ -157,6 +157,8 @@ export const MIGRATIONS: readonly string[] = [
      result      TEXT NOT NULL
    );`,
   `ALTER TABLE attempts ADD COLUMN voice TEXT;`,
+  // Converse: the marked words of a spoken message, and whether the learner corrected it.
+  `ALTER TABLE agent_message ADD COLUMN speech TEXT;`,
 ]
 
 export class FutureSchemaError extends Error {

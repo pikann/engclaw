@@ -1,8 +1,9 @@
 import { Mic, Square } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-/** One big round record / stop button: a single focusable element, so Space toggles it in place. */
+/** One round record / stop button: a single focusable element, so Space toggles it in place. */
 export function RecordButton({
   recording,
   level,
@@ -10,6 +11,7 @@ export function RecordButton({
   disabled,
   startTestId = 'practice-record',
   stopTestId = 'practice-stop',
+  compact = false,
   onStart,
   onStop,
 }: {
@@ -19,13 +21,15 @@ export function RecordButton({
   disabled: boolean
   startTestId?: string
   stopTestId?: string
+  /** A smaller button, where the screen needs the height for something else. */
+  compact?: boolean
   onStart: () => void
   onStop: () => void
 }) {
   const { t } = useTranslation()
   const label = t(recording ? 'ds.recorder.stop' : 'ds.recorder.start')
   return (
-    <div className="flex flex-col items-center gap-3 py-2">
+    <div className={cn('flex flex-col items-center', compact ? 'gap-1' : 'gap-3 py-2')}>
       <div className="relative">
         {recording && (
           <span
@@ -41,7 +45,12 @@ export function RecordButton({
           aria-label={label}
           data-testid={recording ? stopTestId : startTestId}
           onClick={recording ? onStop : onStart}
-          className="relative size-20 rounded-full shadow-md [&_svg:not([class*='size-'])]:size-8"
+          className={cn(
+            'relative rounded-full shadow-md',
+            compact
+              ? "size-14 [&_svg:not([class*='size-'])]:size-6"
+              : "size-20 [&_svg:not([class*='size-'])]:size-8",
+          )}
         >
           {recording ? <Square /> : <Mic />}
         </Button>

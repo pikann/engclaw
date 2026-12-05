@@ -238,6 +238,39 @@ test.describe('speech engine failures', () => {
   })
 })
 
+test.describe('pronunciation analysis that cannot run', () => {
+  test('models missing: the turn is still sent, and the download is offered', async () => {
+    const { app, page } = await start('speech', {
+      analyze: [{ reply: fail('MODEL_MISSING', 'phone missing', 'phone') }],
+    })
+    await speakTurn(page)
+    await expect(page.getByTestId('converse-transcript')).toContainText(REPLY, { timeout: 20_000 })
+    await expect(page.getByTestId('converse-feedback-off')).toContainText(
+      'Pronunciation feedback is off',
+    )
+    await expect(page.getByTestId('converse-models')).toHaveCount(0)
+    await expect(page.getByTestId('converse-unchecked')).toHaveCount(0)
+    await page.getByTestId('converse-feedback-download').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    expect(llm.chats).toHaveLength(1)
+    await app.close()
+  })
+
+  test('another failure: both turns are sent, and the notice appears once', async () => {
+    const { app, page } = await start('speech', { analyze: [{ reply: fail('FAILED', 'boom') }] })
+    await speakTurn(page)
+    await expect(page.getByTestId('converse-transcript')).toContainText(REPLY, { timeout: 20_000 })
+    await expect(page.getByTestId('converse-unchecked')).toHaveCount(1)
+    await expect(page.getByTestId('converse-feedback-off')).toHaveCount(0)
+    await expect(page.getByTestId('converse-mic')).toBeEnabled({ timeout: 20_000 })
+    await speakTurn(page)
+    await expect.poll(() => llm.chats.length, { timeout: 20_000 }).toBe(2)
+    await expect(page.locator('[data-role="user"]')).toHaveCount(2)
+    await expect(page.getByTestId('converse-unchecked')).toHaveCount(1)
+    await app.close()
+  })
+})
+
 test.describe('speaking the reply', () => {
   test('TTS failing keeps the captions, shows a notice and returns to idle', async () => {
     const { app, page } = await start('speech', {

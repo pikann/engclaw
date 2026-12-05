@@ -2,6 +2,7 @@ import type { InferenceProgress, PronunciationResult } from '@engclaw/ipc-contra
 import {
   align,
   alignByPath,
+  alignPhones,
   cleanTranscription,
   compareTranscriptions,
   comparePhones,
@@ -83,6 +84,34 @@ export function soundReports(report: WordReport | undefined, reference: WordRepo
         [...aligned[k]!].some((j) => report.actual[j] === p.expected) ||
         (!!p.heard && model?.expected === p.expected && model.heard === p.heard),
     }
+  })
+}
+
+/**
+ * Every word's sound reports, each with the forced-alignment score of its expected sound. Words
+ * said exactly have no reports but still take their place in the alignment.
+ */
+export function scoredSoundReports(
+  rec: PhoneRecognition,
+  groups: readonly (readonly string[])[],
+  reports: readonly ReturnType<typeof soundReports>[],
+) {
+  const sounds = groups.map((group, k) =>
+    reports[k]?.length ? reports[k]!.map((r) => r.expected) : group,
+  )
+  // One phone per group, so each gets its own score.
+  const scores = alignPhones(
+    rec,
+    sounds.flat().map((p) => [p]),
+  ).words
+  let offset = 0
+  return sounds.map((list, k) => {
+    const first = offset
+    offset += list.length
+    return (reports[k] ?? []).map((r, i) => {
+      const score = scores[first + i]
+      return score ? { ...r, alignment: round(score.mean, 2) } : r
+    })
   })
 }
 
@@ -198,13 +227,19 @@ export async function analyzeRecording(
       expected_phones: pc.expectedPhones,
       heard_phones: pc.heardPhones,
       heard_phones_confidence: pc.heardPhonesConfidence,
-      // Also covers words too close to flag, so one sound can be judged on its own (IPA learning).
-      phone_reports: words.map((_, position) =>
-        soundReports(
-          reports.find((r) => r.position === position),
-          referenceReports.find((r) => r.position === position),
+      // Also covers words too close to flag, so one sound can be judged on its own (IPA learning
+      // and Converse coaching).
+      phone_reports: scoredSoundReports(
+        rec,
+        groups,
+        words.map((_, position) =>
+          soundReports(
+            reports.find((r) => r.position === position),
+            referenceReports.find((r) => r.position === position),
+          ),
         ),
       ),
+      expected_words: words,
     },
     feedback: {
       code: pc.wordsWithErrors.length ? 'NEEDS_WORK' : 'EXCELLENT',
