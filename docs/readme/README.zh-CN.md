@@ -14,7 +14,9 @@ _上不起英语课，于是我自己做了一个。免费、开源，而且从�
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [其他文件和校验和](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Engclaw 功能总览：练习、影子跟读、游戏、IPA 学习、词典、对话、翻译和快速翻译。](../media/tour.gif)
+
+[下载视频（MP4，1080p，74 秒）](../media/tour.mp4)
 
 Engclaw 是一款开源桌面应用（macOS、Windows、Linux），用于练习英语发音。它按音素对比你读句子与参考音的差异并打分，还能用 YouTube 视频做影子跟读。学习语言可选英语或中文（中国大陆）。
 
@@ -27,6 +29,9 @@ Engclaw 是一款开源桌面应用（macOS、Windows、Linux），用于练习�
 - **对话**（可选）：通过你自行配置的服务商与 AI 口语伙伴交谈。
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="练习" width="760"><br><sub><b>练习</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="学习 IPA" width="420"><br><sub><b>学习 IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="对话中的发音反馈" width="420"><br><sub><b>对话中的发音反馈</b></sub></td>

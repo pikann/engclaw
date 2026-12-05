@@ -14,7 +14,9 @@ _Курс англійської був не по кишені, тож я зро
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Інші файли та контрольні суми](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Огляд Engclaw: практика, shadowing, гра, IPA, словники, розмова, переклад і швидкий переклад.](../media/tour.gif)
+
+[Завантажити відео (MP4, 1080p, 74 секунди)](../media/tour.mp4)
 
 Engclaw — настільний застосунок з відкритим кодом (macOS, Windows, Linux) для тренування англійської вимови. Він за звуками оцінює, як ви вимовляєте речення порівняно зі зразком, і дає змогу займатися shadowing з відео YouTube. Можна вчити англійську або китайську (Китай).
 
@@ -27,6 +29,9 @@ Engclaw — настільний застосунок з відкритим ко
 - **Розмова** (за бажанням): спілкуйтеся з ШІ-агентом через налаштованого вами провайдера.
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Практика" width="760"><br><sub><b>Практика</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Вивчення IPA" width="420"><br><sub><b>Вивчення IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Підказки в розмові" width="420"><br><sub><b>Підказки в розмові</b></sub></td>

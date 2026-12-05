@@ -23,7 +23,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760">
+  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880"><br>
+  <sub><a href="docs/media/tour.mp4">Download the video (MP4, 1080p, 74 seconds)</a></sub>
 </p>
 
 Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
@@ -42,6 +43,9 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 </p>
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760"><br><sub><b>Practice</b>: read aloud, see what to fix</sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
     <td align="center" width="50%"><img src="docs/media/game.gif" alt="Pronunciation game: pick a chapter on the map, a low-scoring try does not count, a good one fills a star" width="420"><br><sub><b>Game</b>: pick a chapter, only a clean try counts</sub></td>

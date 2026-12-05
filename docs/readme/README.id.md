@@ -14,7 +14,9 @@ _Tidak mampu membayar kursus bahasa Inggris, jadi saya membuatnya sendiri. Grati
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Berkas lain dan checksum](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Tur Engclaw: latihan, shadowing, gim, IPA, kamus, percakapan, terjemahan, dan terjemahan cepat.](../media/tour.gif)
+
+[Unduh video (MP4, 1080p, 74 detik)](../media/tour.mp4)
 
 Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk berlatih pelafalan bahasa Inggris. Aplikasi menilai cara Anda mengucapkan kalimat dibanding acuan, bunyi demi bunyi, dan memungkinkan shadowing dengan video YouTube. Anda bisa belajar bahasa Inggris atau Mandarin (Tiongkok).
 
@@ -27,6 +29,9 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
 - **Percakapan** (opsional): bicara dengan agen AI lewat penyedia yang Anda atur.
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Latihan" width="760"><br><sub><b>Latihan</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Belajar IPA" width="420"><br><sub><b>Belajar IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Masukan saat percakapan" width="420"><br><sub><b>Masukan saat percakapan</b></sub></td>

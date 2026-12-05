@@ -14,7 +14,9 @@ _İngilizce kursuna param yetmedi, ben de bir tane yaptım. Ücretsiz, açık ka
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Diğer dosyalar ve sağlama toplamları](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Engclaw turu: alıştırma, shadowing, oyun, IPA, sözlükler, sohbet, çeviri ve hızlı çeviri.](../media/tour.gif)
+
+[Videoyu indir (MP4, 1080p, 74 saniye)](../media/tour.mp4)
 
 Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü uygulamasıdır (macOS, Windows, Linux). Bir cümleyi referansa göre nasıl söylediğinizi ses ses puanlar ve YouTube videolarıyla shadowing yapmanızı sağlar. İngilizce veya Çince (Çin) öğrenebilirsiniz.
 
@@ -27,6 +29,9 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
 - **Sohbet** (isteğe bağlı): kendi ayarladığınız sağlayıcıyla bir yapay zekâ temsilcisiyle konuşun.
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Alıştırma" width="760"><br><sub><b>Alıştırma</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA öğrenin" width="420"><br><sub><b>IPA öğrenin</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Sohbette geri bildirim" width="420"><br><sub><b>Sohbette geri bildirim</b></sub></td>

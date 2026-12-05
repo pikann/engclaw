@@ -14,7 +14,9 @@ _Ein Englischkurs war zu teuer, also habe ich einen gebaut. Kostenlos, Open Sour
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Weitere Dateien und Prüfsummen](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Ein Rundgang durch Engclaw: Üben, Shadowing, Spiel, IPA, Wörterbücher, Gespräch, Übersetzen und Schnellübersetzung.](../media/tour.gif)
+
+[Video herunterladen (MP4, 1080p, 74 Sekunden)](../media/tour.mp4)
 
 Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der englischen Aussprache. Sie bewertet Laut für Laut, wie du einen Satz im Vergleich zu einer Referenz sprichst, und ermöglicht Shadowing mit YouTube-Videos. Du kannst Englisch oder Chinesisch (China) lernen.
 
@@ -27,6 +29,9 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
 - **Gespräch** (optional): sprich mit einem KI-Agenten über einen von dir eingerichteten Anbieter.
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Üben" width="760"><br><sub><b>Üben</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA lernen" width="420"><br><sub><b>IPA lernen</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Rückmeldung im Gespräch" width="420"><br><sub><b>Rückmeldung im Gespräch</b></sub></td>

@@ -14,7 +14,9 @@ _上不起英文課，於是我自己做了一個。免費、開源，而且從�
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [其他檔案與校驗碼](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Engclaw 功能總覽：練習、跟讀、遊戲、IPA 學習、字典、對話、翻譯和快速翻譯。](../media/tour.gif)
+
+[下載影片（MP4，1080p，74 秒）](../media/tour.mp4)
 
 Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來練習英語發音。它逐音素比較你念句子與參考音的差異並評分，還能用 YouTube 影片做跟讀練習。學習語言可選英語或中文（中國大陸）。
 
@@ -27,6 +29,9 @@ Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來�
 - **對話**（選用）：透過你自行設定的服務商與 AI 口說夥伴交談。
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="練習" width="760"><br><sub><b>練習</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="學習 IPA" width="420"><br><sub><b>學習 IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="對話中的發音回饋" width="420"><br><sub><b>對話中的發音回饋</b></sub></td>

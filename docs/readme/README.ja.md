@@ -14,7 +14,9 @@ _英会話講座に通うお金がなかったので、自分で作りました�
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [その他のファイルとチェックサム](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Engclaw の全機能紹介：練習、シャドーイング、ゲーム、IPA 学習、辞書、会話、翻訳、クイック翻訳。](../media/tour.gif)
+
+[動画をダウンロード（MP4、1080p、74秒）](../media/tour.mp4)
 
 Engclaw は英語の発音を練習するオープンソースのデスクトップアプリ（macOS、Windows、Linux）です。お手本と比べて文の言い方を音素ごとに採点し、YouTube 動画でシャドーイングもできます。学習言語は英語か中国語（中国）を選べます。
 
@@ -27,6 +29,9 @@ Engclaw は英語の発音を練習するオープンソースのデスクトッ
 - **会話**（任意）：自分で設定したプロバイダー経由で AI と話します。
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="練習" width="760"><br><sub><b>練習</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA 学習" width="420"><br><sub><b>IPA 学習</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="会話中の発音フィードバック" width="420"><br><sub><b>会話中の発音フィードバック</b></sub></td>

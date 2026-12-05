@@ -84,6 +84,17 @@ Read the [architecture overview](docs/architecture.md) first. In short:
 
 Rules that are checked by tests or review: no Node APIs in the renderer, every IPC payload is validated, and no generic fs/shell access is exposed to the UI (see `tests/security.test.ts`).
 
+### The overview video
+
+`docs/media/tour.mp4` (and `tour.gif`, at the top of the READMEs) shows every feature with a caption. It is built from the same scenes, recorded at full resolution:
+
+```bash
+cd apps/desktop
+bun run media:tour   # also needs Google Chrome, for the title and caption cards
+```
+
+Captions and which part of each scene is shown are in `apps/desktop/media/tour.ts`; re-check them after changing a scene. `ENGCLAW_TOUR_MASTERS=<folder>` reuses the recordings of an earlier run.
+
 ## Regenerate the golden data
 
 The scoring port is tested against outputs from the Python [OpenPronounce](https://github.com/Halleck45/OpenPronounce) reference, stored in `tests/golden`. Regenerate only when you change the algorithm on purpose or move to a newer upstream commit. The steps (Python 3.10+, `espeak-ng`, `ffmpeg`, network on first run) are in [tests/golden/README.md](tests/golden/README.md). Record the new upstream commit there and explain the diff in your PR.

@@ -14,7 +14,9 @@ _Không đủ tiền học một khóa tiếng Anh, nên mình tự làm một c
 
 [macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Các tệp khác và mã kiểm tra](https://github.com/pikann/engclaw/releases/latest)
 
-![Engclaw](../media/practice.gif)
+![Giới thiệu Engclaw: luyện tập, shadowing, trò chơi, học IPA, từ điển, hội thoại, dịch và dịch nhanh.](../media/tour.gif)
+
+[Tải video (MP4, 1080p, 74 giây)](../media/tour.mp4)
 
 Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) để luyện phát âm tiếng Anh. Ứng dụng chấm cách bạn nói một câu so với câu mẫu, theo từng âm, và cho bạn luyện nói đuổi theo video YouTube. Có thể chọn học tiếng Anh hoặc tiếng Trung (Trung Quốc).
 
@@ -27,6 +29,9 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 - **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình.
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Luyện tập" width="760"><br><sub><b>Luyện tập</b></sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Học IPA" width="420"><br><sub><b>Học IPA</b></sub></td>
     <td align="center" width="50%"><img src="../media/coaching.gif" alt="Phản hồi trong hội thoại" width="420"><br><sub><b>Phản hồi trong hội thoại</b></sub></td>
