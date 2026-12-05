@@ -136,6 +136,8 @@ export async function analyzeRecording(
   text: string,
   language: string,
   ctl: Control,
+  /** `soundScores`: also run the alignment that scores every expected sound. */
+  options: { soundScores?: boolean } = {},
 ): Promise<PronunciationResult> {
   const expected = await deps.phonemizer.getPhonemesWithWordMapping(text)
   if (expected.length === 0)
@@ -194,6 +196,13 @@ export async function analyzeRecording(
     return end > start ? [start, end] : null
   })
 
+  const sounds = words.map((_, position) =>
+    soundReports(
+      reports.find((r) => r.position === position),
+      referenceReports.find((r) => r.position === position),
+    ),
+  )
+
   const chart = extractContour(audio, SAMPLE_RATE, await deps.pitch.track(audio, CHART_PITCH_RANGE))
   return {
     score: speechScore(features),
@@ -229,16 +238,7 @@ export async function analyzeRecording(
       heard_phones_confidence: pc.heardPhonesConfidence,
       // Also covers words too close to flag, so one sound can be judged on its own (IPA learning
       // and Converse coaching).
-      phone_reports: scoredSoundReports(
-        rec,
-        groups,
-        words.map((_, position) =>
-          soundReports(
-            reports.find((r) => r.position === position),
-            referenceReports.find((r) => r.position === position),
-          ),
-        ),
-      ),
+      phone_reports: options.soundScores ? scoredSoundReports(rec, groups, sounds) : sounds,
       expected_words: words,
     },
     feedback: {

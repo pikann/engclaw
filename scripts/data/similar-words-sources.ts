@@ -1,0 +1,102 @@
+/** Reading and filtering of the sources of `build-similar-words.ts`. */
+
+const PROFANITY = new RegExp(
+  `\\b(${[
+    'fuck\\w*',
+    'shit\\w*',
+    'bitch\\w*',
+    'bastard\\w*',
+    'cunt\\w*',
+    'dick\\w*',
+    'cock\\w*',
+    'pussy\\w*',
+    'asshole\\w*',
+    'arse\\w*',
+    'ass',
+    'damn\\w*',
+    'hell',
+    'crap\\w*',
+    'piss\\w*',
+    'slut\\w*',
+    'whore\\w*',
+    'prick\\w*',
+    'tits?',
+    'boob\\w*',
+    'wank\\w*',
+    'bollocks',
+    'twat\\w*',
+    'nigg\\w*',
+    'fag\\w*',
+    'retard\\w*',
+    'spic\\w*',
+    'chink\\w*',
+    'kike\\w*',
+    'dyke\\w*',
+    'tranny',
+    'cripple\\w*',
+    'nazi\\w*',
+    'rape\\w*',
+    'rapist\\w*',
+    'sex\\w*',
+    'porn\\w*',
+    'nude\\w*',
+    'naked',
+    'erotic\\w*',
+    'orgasm\\w*',
+    'masturbat\\w*',
+    'penis\\w*',
+    'vagina\\w*',
+    'condom\\w*',
+    'horny',
+    'suicid\\w*',
+    'genocid\\w*',
+    'terroris\\w*',
+    'jesus',
+    'christ',
+    'goddamn\\w*',
+    'god damn\\w*',
+    'balls',
+    'queer',
+    'gay',
+    'lesbian',
+    'drunk\\w*',
+    'booze',
+    'cocaine',
+    'heroin',
+    'weed',
+    'penile',
+    'erect\\w*',
+    'genital\\w*',
+    'anal',
+    'anus',
+    'urin\\w*',
+    'excrement',
+    'feces',
+    'faeces',
+    'vomit\\w*',
+    'defecat\\w*',
+    'copulat\\w*',
+    'fornicat\\w*',
+    'prostitut\\w*',
+    'incest\\w*',
+    'molest\\w*',
+    'murder\\w*',
+    'kill\\w*',
+    'corpse\\w*',
+  ].join('|')})\\b`,
+  'i',
+)
+
+export function isOffensive(text: string): boolean {
+  return PROFANITY.test(text)
+}
+
+export function parseFrequencyList(text: string): Map<string, number> {
+  const ranks = new Map<string, number>()
+  for (const line of text.split('\n')) {
+    const word = line.split(/\s+/)[0]?.toLowerCase()
+    if (!word || !/^[a-z]+(?:'[a-z]+)?$/.test(word) || ranks.has(word)) continue
+    ranks.set(word, ranks.size + 1)
+  }
+  return ranks
+}

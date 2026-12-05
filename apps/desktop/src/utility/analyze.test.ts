@@ -102,6 +102,17 @@ describe('analyzeRecording', () => {
     expect(misheard.differences.word_error_rate).toBeGreaterThan(0)
   })
 
+  it('scores each expected sound only when asked to', async () => {
+    const plain = await analyzeRecording(deps([1, 2], 'Hi.'), audio, 'hi', 'en', ctl)
+    expect(plain.differences.phone_reports).toEqual([[]])
+    const wrong = deps([2, 1], 'Ha.')
+    const unscored = await analyzeRecording(wrong, audio, 'hi', 'en', ctl)
+    expect(unscored.differences.phone_reports![0]![0]).not.toHaveProperty('alignment')
+    const scored = await analyzeRecording(wrong, audio, 'hi', 'en', ctl, { soundScores: true })
+    expect(scored.differences.phone_reports![0]![0]!.alignment).toEqual(expect.any(Number))
+    expect(scored.score).toBe(unscored.score)
+  })
+
   it('stops between stages once cancelled', async () => {
     const stages: string[] = []
     const cancelling: Control = {

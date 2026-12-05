@@ -1,20 +1,43 @@
 /**
  * FrequencyWords + CMUdict -> apps/desktop/resources/data/similar-words.txt, the words Converse
- * offers when a message was misheard. Reads the sources the other data pipelines cache in .cache.
+ * offers when a message was misheard. Sources are downloaded to .cache once, shared with the other
+ * data pipelines.
  *
  *   bun scripts/data/build-similar-words.ts
  */
-import { readFile, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 import { Database } from 'bun:sqlite'
 import { parseCmudict } from './dictionary-sources'
-import { isOffensive, parseFrequencyList } from './game-content'
+import { isOffensive, parseFrequencyList } from './similar-words-sources'
 
 const LIMIT = 20_000
 const ROOT = resolve(import.meta.dirname, '../..')
 
-const ranks = parseFrequencyList(await readFile(resolve(ROOT, '.cache/game/en_50k.txt'), 'utf8'))
-const cmu = parseCmudict(await readFile(resolve(ROOT, '.cache/dictionary/cmudict.dict'), 'utf8'))
+async function cached(path: string, url: string): Promise<string> {
+  const file = resolve(ROOT, path)
+  if (existsSync(file)) return readFile(file, 'utf8')
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`)
+  const body = await res.text()
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, body)
+  return body
+}
+
+const ranks = parseFrequencyList(
+  await cached(
+    '.cache/game/en_50k.txt',
+    'https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt',
+  ),
+)
+const cmu = parseCmudict(
+  await cached(
+    '.cache/dictionary/cmudict.dict',
+    'https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict',
+  ),
+)
 
 // Past the common words the subtitle list is full of names and fragments: those need a dictionary
 // entry, written in lower case.

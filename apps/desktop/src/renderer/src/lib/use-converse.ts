@@ -253,6 +253,7 @@ export function useConverse(platform: string) {
             audio: clip.samples,
             text,
             language,
+            soundScores: true,
           }),
         { level: pronunciationFeedback },
       )
@@ -373,6 +374,7 @@ export function useConverse(platform: string) {
             audio: spoken.samples,
             text,
             language,
+            soundScores: true,
           }),
         {
           level: pronunciationFeedback,

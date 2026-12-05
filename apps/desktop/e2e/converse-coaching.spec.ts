@@ -133,6 +133,8 @@ test('a marked word is asked about, coached, tried again, and kept with the conv
   // The try is a recording of its own: that is what is checked, and what "Play mine" now plays.
   const checked = (await callLog(app)).analyze.at(-1)!
   expect(checked.text).toBe('tree')
+  // The turn and the try both ask for the per-sound scores the marks are judged by.
+  expect((await callLog(app)).analyze.map((a) => a.soundScores)).toEqual([true, true])
   expect(Math.abs(checked.seconds - said)).toBeGreaterThan(0.2)
   await playMine.click()
   await expect.poll(lastPlayed).toBeCloseTo(checked.seconds, 1)
@@ -176,6 +178,7 @@ test('a misheard message is corrected with a suggested word and checked against 
   )
   const { analyze } = await callLog(app)
   expect(analyze[1]!.text).toBe(RIGHT)
+  expect(analyze[1]!.soundScores).toBe(true)
   expect(analyze[1]!.seconds).toBeCloseTo(analyze[0]!.seconds, 3)
   expect(userText(1)).toHaveLength(1)
   expect(userText(1)[0]).toContain(RIGHT)

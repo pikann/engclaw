@@ -177,6 +177,8 @@ export const AnalyzeRequest = z
     audio: Pcm16k,
     text: z.string().min(1).max(1000),
     language: LanguageCode.optional(),
+    /** English: also score every expected sound (`phone_reports[].alignment`), for coaching. */
+    soundScores: z.boolean().optional(),
   })
   .strict()
 export const TranscribeRequest = z

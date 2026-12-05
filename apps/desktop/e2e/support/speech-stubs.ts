@@ -54,6 +54,8 @@ export interface AudioCall {
   peak: number
   /** Analyze only: the sentence the learner was asked to say. */
   text?: string
+  /** Analyze only: whether every expected sound was asked to be scored. */
+  soundScores?: boolean
 }
 export interface SpeakCall {
   text: string
@@ -159,12 +161,16 @@ export async function stubSpeech(
       ipcMain.removeHandler(channel)
       ipcMain.handle(
         channel,
-        async (_e, req: { requestId?: string; audio: Float32Array; text?: string }) => {
+        async (
+          _e,
+          req: { requestId?: string; audio: Float32Array; text?: string; soundScores?: boolean },
+        ) => {
           const n = log[key]!.length
           log[key]!.push({
             requestId: req.requestId,
             ...measure(req.audio),
             ...(req.text !== undefined ? { text: req.text } : {}),
+            ...(req.soundScores !== undefined ? { soundScores: req.soundScores } : {}),
           })
           const step = next(scripts[key] as { reply: unknown; delayMs?: number }[], n)
           await sleep(step.delayMs)

@@ -86,6 +86,7 @@ export function ConverseSoundPanel({
       })
     },
     () => setDownload(true),
+    { soundScores: true },
   )
   const recording = take.phase === 'recording'
   const checking = take.phase === 'analyzing'

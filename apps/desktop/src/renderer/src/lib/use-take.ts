@@ -21,6 +21,8 @@ export function useTake(
   text: string,
   onTake: (take: Take) => void,
   onModelMissing: () => void,
+  /** `soundScores`: see `AnalyzeRequest.soundScores`. */
+  { soundScores }: { soundScores?: boolean } = {},
 ): {
   phase: TakePhase
   seconds: number
@@ -99,6 +101,7 @@ export function useTake(
           audio: samples,
           text,
           language: 'en',
+          soundScores,
         })
         if (request.current !== id) return
         request.current = null
@@ -115,7 +118,7 @@ export function useTake(
         setFailed(true)
       }
     },
-    [text],
+    [text, soundScores],
   )
 
   const stop = useCallback(async () => {
