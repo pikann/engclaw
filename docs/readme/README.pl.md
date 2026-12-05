@@ -16,8 +16,6 @@ _Nie stać mnie było na kurs angielskiego, więc zbudowałem własny. Darmowy, 
 
 ![Przegląd Engclaw: ćwiczenia, shadowing, gra, IPA, słowniki, rozmowa, tłumaczenie i szybkie tłumaczenie.](../media/tour.gif)
 
-[Pobierz film (MP4, 1080p, 74 sekundy)](../media/tour.mp4)
-
 Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do ćwiczenia wymowy angielskiej. Ocenia głoska po głosce, jak mówisz zdanie w porównaniu ze wzorcem, i pozwala na shadowing z filmami z YouTube. Możesz uczyć się angielskiego lub chińskiego (Chiny).
 
 - **Ćwiczenie**: czytaj na głos lub mów swobodnie i sprawdź, które głoski, słowa i intonację poprawić.

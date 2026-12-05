@@ -16,8 +16,6 @@ _Pas les moyens de payer un cours d’anglais, alors j’en ai construit un. Gra
 
 ![Visite d’Engclaw : pratique, shadowing, jeu, API, dictionnaires, conversation, traduction et traduction rapide.](../media/tour.gif)
 
-[Télécharger la vidéo (MP4, 1080p, 74 secondes)](../media/tour.mp4)
-
 Engclaw est une application de bureau open source (macOS, Windows, Linux) pour travailler la prononciation de l’anglais. Elle évalue votre façon de dire une phrase par rapport à une référence, son par son, et permet le shadowing avec des vidéos YouTube. Vous pouvez apprendre l’anglais ou le chinois (Chine).
 
 - **Pratique** : lisez à voix haute ou parlez librement, puis voyez les sons, mots et intonations à corriger.

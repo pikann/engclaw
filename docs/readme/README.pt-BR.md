@@ -16,8 +16,6 @@ _Não dava para pagar um curso de inglês, então criei um. Grátis, de código 
 
 ![Um passeio pelo Engclaw: prática, shadowing, jogo, AFI, dicionários, conversa, tradução e tradução rápida.](../media/tour.gif)
 
-[Baixar o vídeo (MP4, 1080p, 74 segundos)](../media/tour.mp4)
-
 Engclaw é um aplicativo de desktop de código aberto (macOS, Windows, Linux) para praticar a pronúncia do inglês. Ele avalia como você diz uma frase em relação a uma referência, som por som, e permite fazer shadowing com vídeos do YouTube. Dá para aprender inglês ou chinês (China).
 
 - **Prática**: leia em voz alta ou fale livremente e veja quais sons, palavras e entonação corrigir.

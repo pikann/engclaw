@@ -23,8 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880"><br>
-  <sub><a href="docs/media/tour.mp4">Download the video (MP4, 1080p, 74 seconds)</a></sub>
+  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
 </p>
 
 Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.

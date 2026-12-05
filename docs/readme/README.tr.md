@@ -16,8 +16,6 @@ _İngilizce kursuna param yetmedi, ben de bir tane yaptım. Ücretsiz, açık ka
 
 ![Engclaw turu: alıştırma, shadowing, oyun, IPA, sözlükler, sohbet, çeviri ve hızlı çeviri.](../media/tour.gif)
 
-[Videoyu indir (MP4, 1080p, 74 saniye)](../media/tour.mp4)
-
 Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü uygulamasıdır (macOS, Windows, Linux). Bir cümleyi referansa göre nasıl söylediğinizi ses ses puanlar ve YouTube videolarıyla shadowing yapmanızı sağlar. İngilizce veya Çince (Çin) öğrenebilirsiniz.
 
 - **Alıştırma**: sesli okuyun ya da serbestçe konuşun; hangi ses, sözcük ve tonlamayı düzelteceğinizi görün.

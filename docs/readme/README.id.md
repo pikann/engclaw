@@ -16,8 +16,6 @@ _Tidak mampu membayar kursus bahasa Inggris, jadi saya membuatnya sendiri. Grati
 
 ![Tur Engclaw: latihan, shadowing, gim, IPA, kamus, percakapan, terjemahan, dan terjemahan cepat.](../media/tour.gif)
 
-[Unduh video (MP4, 1080p, 74 detik)](../media/tour.mp4)
-
 Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk berlatih pelafalan bahasa Inggris. Aplikasi menilai cara Anda mengucapkan kalimat dibanding acuan, bunyi demi bunyi, dan memungkinkan shadowing dengan video YouTube. Anda bisa belajar bahasa Inggris atau Mandarin (Tiongkok).
 
 - **Latihan**: baca nyaring atau bicara bebas, lalu lihat bunyi, kata, dan intonasi yang perlu diperbaiki.

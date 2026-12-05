@@ -16,8 +16,6 @@ _Không đủ tiền học một khóa tiếng Anh, nên mình tự làm một c
 
 ![Giới thiệu Engclaw: luyện tập, shadowing, trò chơi, học IPA, từ điển, hội thoại, dịch và dịch nhanh.](../media/tour.gif)
 
-[Tải video (MP4, 1080p, 74 giây)](../media/tour.mp4)
-
 Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) để luyện phát âm tiếng Anh. Ứng dụng chấm cách bạn nói một câu so với câu mẫu, theo từng âm, và cho bạn luyện nói đuổi theo video YouTube. Có thể chọn học tiếng Anh hoặc tiếng Trung (Trung Quốc).
 
 - **Luyện tập**: đọc to một câu hoặc nói tự do, rồi xem âm, từ và ngữ điệu nào cần sửa.

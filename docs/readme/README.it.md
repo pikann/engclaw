@@ -16,8 +16,6 @@ _Un corso di inglese costava troppo, così ne ho costruito uno. Gratis, open sou
 
 ![Un giro di Engclaw: esercizio, shadowing, gioco, IPA, dizionari, conversazione, traduzione e traduzione rapida.](../media/tour.gif)
 
-[Scarica il video (MP4, 1080p, 74 secondi)](../media/tour.mp4)
-
 Engclaw è un’app desktop open source (macOS, Windows, Linux) per esercitare la pronuncia inglese. Valuta suono per suono come dici una frase rispetto a un riferimento e permette lo shadowing con i video di YouTube. Puoi studiare inglese o cinese (Cina).
 
 - **Esercizio**: leggi ad alta voce o parla liberamente e scopri quali suoni, parole e intonazione correggere.

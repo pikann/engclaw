@@ -16,8 +16,6 @@ _Ein Englischkurs war zu teuer, also habe ich einen gebaut. Kostenlos, Open Sour
 
 ![Ein Rundgang durch Engclaw: Üben, Shadowing, Spiel, IPA, Wörterbücher, Gespräch, Übersetzen und Schnellübersetzung.](../media/tour.gif)
 
-[Video herunterladen (MP4, 1080p, 74 Sekunden)](../media/tour.mp4)
-
 Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der englischen Aussprache. Sie bewertet Laut für Laut, wie du einen Satz im Vergleich zu einer Referenz sprichst, und ermöglicht Shadowing mit YouTube-Videos. Du kannst Englisch oder Chinesisch (China) lernen.
 
 - **Üben**: lies laut vor oder sprich frei und sieh, welche Laute, Wörter und Betonungen du verbessern solltest.
