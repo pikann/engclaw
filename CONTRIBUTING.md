@@ -1,6 +1,6 @@
 # Contributing to Engclaw
 
-Thanks for helping out. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Questions and ideas are welcome in [GitHub Discussions](https://github.com/pikann/engclaw/discussions).
+Thanks for helping out. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Questions and ideas are welcome in [GitHub Issues](https://github.com/pikann/engclaw/issues).
 
 ## Set up
 

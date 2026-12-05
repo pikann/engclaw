@@ -4,11 +4,15 @@
 
 <h1 align="center">Engclaw</h1>
 
-**Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
+<p align="center">
+  <strong>An open-source English pronunciation coach that scores your speech sound by sound, on your own computer.</strong>
+</p>
 
 <p align="center">
-  <em>Couldn't afford an English course, so I built one. Free, open source, and it never sighs at my "th".<br>
-  Fair warning: it's a tough grader.</em>
+  <a href="https://github.com/pikann/engclaw/releases/latest"><img src="https://img.shields.io/github/v/release/pikann/engclaw?label=release&color=007A7B" alt="Latest release"></a>
+  <a href="https://github.com/pikann/engclaw/actions/workflows/ci.yml"><img src="https://github.com/pikann/engclaw/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-007A7B" alt="License: GPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-007A7B" alt="Platforms: macOS, Windows, Linux">
 </p>
 
 <p align="center">
@@ -18,28 +22,50 @@
 </p>
 
 <p align="center">
-  macOS Apple Silicon (.dmg) · Windows x64 (.exe) · Linux x64 (<a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage">AppImage</a> or <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb">.deb</a>)<br>
-  Other files and checksums: <a href="https://github.com/pikann/engclaw/releases/latest">all releases</a>
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#how-scoring-works">How scoring works</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="#contributing">Contributing</a>
 </p>
+
+**Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
 
 <p align="center">
   <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
 </p>
 
-Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising English pronunciation. It scores how you say a sentence against a reference, phone by phone, and lets you shadow YouTube videos. Choose **Learning language → English / Chinese (China)** in the header. Dictionary, Practice, Shadowing and Converse follow that choice; the interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)). Mandarin currently uses speech recognition to measure character accuracy, not individual sounds or tones.
+## Why Engclaw
 
-- **Home**: one card per feature, with a notice only when something needs doing.
-- **Practice**: read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.
-- **Shadowing**: repeat sentences from a YouTube video with a transcript, or test yourself with dictation.
-- **Pronunciation game**: pass chapters one word at a time and collect stars.
-- **IPA learning**: learn English sounds one by one, by ear and by voice.
-- **Dictionary**: look up words with IPA, roots and word families, and study them as flashcards. Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary; one is the default and the others are a click away.
-- **Translate** (optional): translate with several options to choose from, or have a sentence corrected, through your AI provider. Say what you are writing (an email to your boss, a social media post) for better suggestions, select a word to look it up, and open it from any app with a shortcut, tray icon or floating button (quick access is on by default, including start at login; turn it off in Settings → Quick access).
-- **Converse** (optional): talk to an AI speaking-practice agent through a provider you configure. In English, it marks words with an unclear sound so you can hear them, see the mouth and try again.
+> _Couldn't afford an English course, so I built one. Free, open source, and it never sighs at my "th".
+> Fair warning: it's a tough grader._
 
-<p align="center">
-  <img src="docs/media/home.png" alt="Home: one card each for Practice, Shadowing, Converse, Game, IPA learning and Dictionary" width="760">
-</p>
+- **Feedback on individual sounds.** See which sounds, words and intonation to fix, not just a single "good job".
+- **Private by design.** Speech is scored on your computer. No server, no account, no telemetry.
+- **Free and open source.** Licensed under GPL-3.0-or-later, for macOS, Windows and Linux.
+
+## Features
+
+| Feature                | What you can do                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Practice**           | Read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.                           |
+| **Shadowing**          | Repeat sentences from a YouTube video with a transcript, or test yourself with dictation.                            |
+| **Pronunciation game** | Pass chapters one word at a time and collect stars.                                                                  |
+| **IPA learning**       | Learn English sounds one by one, by ear and by voice.                                                                |
+| **Dictionary**         | Look up words with IPA, roots and word families, and study them as flashcards.                                       |
+| **Your dictionaries**  | Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary. |
+| **Translate**¹         | Choose from several translations or have a sentence corrected, with context such as "an email to my boss".           |
+| **Quick translate**¹   | Open translation from any app with a shortcut, tray icon or floating button.                                         |
+| **Converse**¹          | Talk with an AI speaking partner. In English, words with an unclear sound are marked so you can hear and retry them. |
+
+¹ Optional, and uses an AI provider that you configure. Quick access is on by default, including start at login; turn it off in **Settings → Quick access**.
+
+**Languages.** Choose **Learning language → English / Chinese (China)** in the header; Dictionary, Practice, Shadowing and Converse follow that choice. Mandarin support is experimental: it uses speech recognition to measure character accuracy, not individual sounds or tones. The interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)).
+
+<details>
+<summary><strong>See each feature in action</strong></summary>
+<br>
 
 <table>
   <tr>
@@ -68,7 +94,37 @@ Engclaw is an open-source desktop app (macOS, Windows, Linux) for practising Eng
 
 <sub>The GIFs are scripted recordings of the real interface (fixed audio and results, so they look the same on every run). See [CONTRIBUTING.md](CONTRIBUTING.md#regenerate-the-readme-gifs).</sub>
 
-## How the pronunciation check works
+</details>
+
+## Installation
+
+| Platform                  | Download                                                                                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **macOS** (Apple Silicon) | [.dmg](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg)                                                                                                   |
+| **Windows** (x64)         | [.exe](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe)                                                                                                   |
+| **Linux** (x64)           | [AppImage](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [.deb](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) |
+
+Other files and checksums are on [GitHub Releases](https://github.com/pikann/engclaw/releases).
+
+The first start opens a short setup, which you can skip: choose the app's language and the one to learn, download the speech models, and set up your dictionaries. Before downloading models, Engclaw shows their names, sizes and licenses and asks you.
+
+### Requirements and limitations
+
+Please read this before installing; these are the honest limits of the current release.
+
+| Area                 | Requirement or limit                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                                                            |
+| **Windows**          | x64.                                                                                                                                                                                                                                                                                                                                       |
+| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                                                                 |
+| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                       |
+| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                   |
+| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                            |
+| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                      |
+| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. Game and flashcards currently have English content only. The interface is available in 48 languages. |
+| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                           |
+
+## How scoring works
 
 Engclaw does not ask a cloud service "does this sound OK?". It runs a stack of models on your computer and compares what you said with what you were supposed to say:
 
@@ -81,37 +137,24 @@ Engclaw does not ask a cloud service "does this sound OK?". It runs a stack of m
 
 The final score out of 100 comes from a small model fitted to human ratings of non-native speech ([speechocean762](https://huggingface.co/datasets/mispeech/speechocean762)). It reads how many sounds were wrong, how well each expected sound fits your audio, how close you were to the reference and how fast you spoke. The phone comparison is a TypeScript port of [OpenPronounce](https://github.com/Halleck45/OpenPronounce), checked against its Python output. Beside the score, **Accuracy** is the share of sounds said as expected, **Words** the share of words the transcription recognised, and **Pace** your speed against the reference.
 
-**Fair warning: it is strict, and it has no sense of charm.** A confident "mostly right" earns a mediocre score, a swallowed vowel is a wrong vowel, and a perfectly fluent sentence with one mumbled word still gets a red mark on that word. In the game, a try only counts when the score reaches 50 _and_ no word is flagged, so "close enough" does not pass. To clear a chapter, you really do have to pronounce it well. That is the point, but do not be surprised if the robot is harder to impress than your friends.
-
-Scores are an aid, not an exam: a phone-level model can disagree with a human listener, especially for accents it has seen less of.
+> [!NOTE]
+> **Fair warning: it is strict, and it has no sense of charm.** A confident "mostly right" earns a mediocre score, a swallowed vowel is a wrong vowel, and a perfectly fluent sentence with one mumbled word still gets a red mark on that word. In the game, a try only counts when the score reaches 50 _and_ no word is flagged, so "close enough" does not pass. To clear a chapter, you really do have to pronounce it well. That is the point, but do not be surprised if the robot is harder to impress than your friends.
+>
+> Scores are an aid, not an exam: a phone-level model can disagree with a human listener, especially for accents it has seen less of.
 
 ## Privacy
 
-- **No server, no account, no telemetry.** Everything runs on your machine.
-- Your recordings, history and settings are stored locally in the app data directory.
-- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider (Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, and the text and context you run in Translate). Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
+**No server, no account, no telemetry.** Your recordings, history and settings are stored locally in the app data directory. The app only uses the network for the following:
 
-The full list is also shown in the app under Settings → Privacy.
+| Purpose                                      | Service                      | When                   |
+| -------------------------------------------- | ---------------------------- | ---------------------- |
+| Speech models and dictionaries               | Hugging Face                 | When you download them |
+| Captions and audio for Shadowing             | YouTube                      | When you open a video  |
+| Update checks                                | GitHub                       | Can be turned off      |
+| Illustrations for dictionary words           | Wikipedia, Wikimedia Commons | Can be turned off      |
+| Converse, Translate and subtitle translation | Your AI provider             | Only if you set one up |
 
-## Requirements and limitations
-
-Please read this before installing; these are the honest limits of the current release.
-
-|                      |                                                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                                                            |
-| **Windows**          | x64.                                                                                                                                                                                                                                                                                                                                       |
-| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                                                                 |
-| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                       |
-| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                   |
-| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                            |
-| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                      |
-| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. Game and flashcards currently have English content only. The interface is available in 48 languages. |
-| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                           |
-
-## Install
-
-Use the download buttons at the top of this page (or pick a file from [GitHub Releases](https://github.com/pikann/engclaw/releases)). The first start opens a short setup, which you can skip: choose the app's language and the one to learn, download the speech models, and set up your dictionaries. On first use of a scoring feature, Engclaw shows the model names, sizes and licenses and asks before downloading.
+Your AI provider receives Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, and the text and context you run in Translate. For illustrations, only the word itself is sent to Wikimedia (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`), with a generic Engclaw user agent, and pictures are cached locally. The full list is also shown in the app under **Settings → Privacy**.
 
 ## Models
 
@@ -126,45 +169,63 @@ Models are never committed. Two small ones, for speech detection and pitch, ship
 
 The phone and Mandarin recognizers run at original fp32 precision; int8 was tested on the phone recognizer and rejected because it changed its output too much. English transcription uses Moonshine's official 8-bit files, and the reference voice its 8-bit file; both run on the CPU. See [docs/model-export.md](docs/model-export.md) for how the ONNX files are produced.
 
+## Development
+
+You need [Bun](https://bun.sh), Git, CMake and a C compiler (to build the bundled `espeak-ng` once). See [CONTRIBUTING.md](CONTRIBUTING.md) for the full walkthrough.
+
+```bash
+git clone https://github.com/pikann/engclaw.git
+cd engclaw
+bun install
+bun run dev        # start the app in development mode
+```
+
+Before opening a pull request:
+
+```bash
+bun run lint
+bun run typecheck
+bun run test
+```
+
+`bun run package` makes an unpacked production build in `apps/desktop/release`.
+
+| Path           | Contents                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `apps/desktop` | Electron app: main process, renderer, utility process, end-to-end tests                          |
+| `packages/*`   | Pronunciation scoring, prosody, YouTube adapter, IPC contract, i18n, models, dictionary and game |
+| `scripts`      | Build-time data pipelines, espeak-ng build, performance tools                                    |
+| `tests`        | Cross-package tests and golden data                                                              |
+
+## Documentation
+
+| Document                                      | Covers                                          |
+| --------------------------------------------- | ----------------------------------------------- |
+| [User guide](docs/user-guide.md)              | Every feature, settings and troubleshooting     |
+| [Architecture overview](docs/architecture.md) | Processes, packages and data flow               |
+| [Contributing](CONTRIBUTING.md)               | Setup, testing, golden data and adding a locale |
+| [Translating](docs/translating.md)            | Interface translations                          |
+| [Model export guide](docs/model-export.md)    | Producing and publishing the ONNX model files   |
+
+## Contributing
+
+Contributions are welcome: code, translations, bug reports and ideas. Start with [CONTRIBUTING.md](CONTRIBUTING.md); commits need a [Developer Certificate of Origin](CONTRIBUTING.md#developer-certificate-of-origin-dco) sign-off, and everyone is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+- **Bugs and feature requests:** [open an issue](https://github.com/pikann/engclaw/issues).
+- **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
+
+### Roadmap
+
+Near-term focus: signed and auto-updating releases, accessibility and performance hardening, more interface languages, and more game content. The roadmap is a direction, not a promise.
+
 ## YouTube
 
 Fetching captions and audio outside the official player may be against YouTube's Terms of Service. This feature is intended for personal, educational use only, and you are responsible for how you use it. Engclaw has no server that proxies YouTube; the requests are made from your own machine for the video you open. Engclaw is not affiliated with or endorsed by YouTube or Google. The extraction code is isolated in `packages/youtube` so it can be removed or replaced, and YouTube can change its behavior at any time, which may break the feature until the app is updated.
 
-## Documentation
-
-- [User guide](docs/user-guide.md): modes, shadowing, dictionary, game, settings, troubleshooting.
-- [Contributing](CONTRIBUTING.md): set up, build, run and test; regenerate golden data; add a locale.
-- [Architecture overview](docs/architecture.md): processes, packages and data flow.
-- [Model export guide](docs/model-export.md): produce and publish the ONNX model files.
-
-## Roadmap and community
-
-Questions, ideas and show-and-tell go in [GitHub Discussions](https://github.com/pikann/engclaw/discussions). Bugs and feature requests go in [Issues](https://github.com/pikann/engclaw/issues). Security problems: [SECURITY.md](SECURITY.md).
-
-Near-term focus: signed and auto-updating releases, accessibility and performance hardening, more interface languages, and more game content. Larger ideas are discussed in Discussions before they become issues; the roadmap there is a direction, not a promise.
-
-## Build and run from source
-
-Requirements: [Bun](https://bun.sh), a C compiler and CMake (to build the bundled `espeak-ng` once), and Node.js tooling that Electron needs. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full walkthrough.
-
-```bash
-bun install
-bun run dev        # start the app in development mode
-bun run lint
-bun run typecheck
-bun run test
-bun run package    # unpacked production build in apps/desktop/release
-```
-
-## Repository layout
-
-- `apps/desktop`: Electron app (main process, renderer, utility process, e2e tests)
-- `packages/*`: pronunciation scoring, prosody, YouTube adapter, IPC contract, i18n, models, dictionary, game
-- `scripts`: build-time data pipelines, espeak-ng build, perf tools
-- `tests`: cross-package tests and golden data
-
 ## License
 
 Engclaw is licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`). It bundles the `espeak-ng` binary (GPL-3.0-or-later). Third-party notices are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and in Settings → Licenses.
+
+## Acknowledgements
 
 Engclaw's scoring algorithm is a TypeScript port of OpenPronounce, used under the MIT License. Dictionary data comes from Open English WordNet, CMUdict, CC-CEDICT and Wiktionary-derived data; downloadable packs also use CFDICT and HanDeDict. Each keeps its own licence (see [dictionary sources](apps/desktop/resources/data/DICTIONARY_SOURCES.md)). If you are a rights holder and want content removed, open an issue or contact the maintainers and it will be removed promptly.

@@ -6,17 +6,34 @@
 
 <h1 align="center">Engclaw</h1>
 
-[English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · Polski · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
-
-> To streszczenie po polsku. Pełna i aktualna wersja to [README po angielsku](../../README.md).
+<div align="center">
 
 _Nie stać mnie było na kurs angielskiego, więc zbudowałem własny. Darmowy, otwartoźródłowy i nigdy nie wzdycha nad twoim „th”. Uwaga: ocenia surowo._
 
-[macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Inne pliki i sumy kontrolne](https://github.com/pikann/engclaw/releases/latest)
+</div>
+
+<p align="center">
+  <a href="https://github.com/pikann/engclaw/releases/latest"><img src="https://img.shields.io/github/v/release/pikann/engclaw?label=release&color=007A7B" alt="Latest release"></a>
+  <a href="https://github.com/pikann/engclaw/actions/workflows/ci.yml"><img src="https://github.com/pikann/engclaw/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-007A7B" alt="License: GPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-007A7B" alt="Platforms: macOS, Windows, Linux">
+</p>
+
+<p align="center">
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg"><img src="https://img.shields.io/badge/Download%20for-macOS-007A7B?style=for-the-badge&logo=apple&logoColor=white" alt="Download Engclaw for macOS (Apple Silicon)"></a>
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe"><img src="https://img.shields.io/badge/Download%20for-Windows-007A7B?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNiAxMC40IDIuNXY4LjFIMnpNMTEuNCAyLjQgMjIgMXY5LjZIMTEuNHpNMiAxMS42aDguNHY4LjFMMiAxOC41ek0xMS40IDExLjZIMjJWMjNsLTEwLjYtMS40eiIvPjwvc3ZnPg%3D%3D" alt="Download Engclaw for Windows (x64)"></a>
+  <a href="https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage"><img src="https://img.shields.io/badge/Download%20for-Linux-007A7B?style=for-the-badge&logo=linux&logoColor=white" alt="Download Engclaw for Linux (x64 AppImage)"></a>
+</p>
+
+[English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · Polski · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 ![Przegląd Engclaw: ćwiczenia, shadowing, gra, IPA, słowniki, rozmowa, tłumaczenie i szybkie tłumaczenie.](../media/tour.gif)
 
+> To streszczenie po polsku. Pełna i aktualna wersja to [README po angielsku](../../README.md).
+
 Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do ćwiczenia wymowy angielskiej. Ocenia głoska po głosce, jak mówisz zdanie w porównaniu ze wzorcem, i pozwala na shadowing z filmami z YouTube. Możesz uczyć się angielskiego lub chińskiego (Chiny).
+
+## Funkcje
 
 - **Ćwiczenie**: czytaj na głos lub mów swobodnie i sprawdź, które głoski, słowa i intonację poprawić.
 - **Shadowing**: powtarzaj zdania z filmu na YouTube z transkrypcją lub sprawdź się w dyktandzie.
@@ -25,6 +42,10 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 - **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i ucz się z fiszek.
 - **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami lub popraw zdanie przez własnego dostawcę AI.
 - **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę.
+
+<details>
+<summary><strong>Zobacz każdą funkcję w działaniu</strong></summary>
+<br>
 
 <table>
   <tr>
@@ -43,6 +64,23 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
   </tr>
 </table>
 
+</details>
+
+## Instalacja
+
+[macOS (.dmg)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-macOS-arm64.dmg) · [Windows (.exe)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Windows-x64.exe) · [Linux (AppImage)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.AppImage) · [Linux (.deb)](https://github.com/pikann/engclaw/releases/latest/download/Engclaw-Linux-x64.deb) · [Inne pliki i sumy kontrolne](https://github.com/pikann/engclaw/releases/latest)
+
+Pobierz plik dla swojego systemu z linków powyżej. Przy pierwszej ocenie Engclaw pokazuje nazwę, rozmiar i licencję modeli i pyta przed pobraniem.
+
+### Wymagania
+
+|                      |                                            |
+| -------------------- | ------------------------------------------ |
+| **macOS**            | Tylko Apple Silicon (arm64)                |
+| **Windows / Linux**  | x64                                        |
+| **Miejsce na dysku** | Około 1,5 GB na modele mowy plus aplikacja |
+| **Pamięć**           | Zalecane co najmniej 8 GB RAM              |
+
 ## Jak działa ocena
 
 Wszystko działa na twoim komputerze: model rozpoznaje głoski z nagrania, espeak-ng tworzy oczekiwane, obie sekwencje są porównywane, a każda różnica oznaczana. Wynik w skali do 100 to pomoc, nie egzamin.
@@ -52,19 +90,6 @@ Wszystko działa na twoim komputerze: model rozpoznaje głoski z nagrania, espea
 - Bez serwera, bez konta, bez telemetrii.
 - Nagrania, historia i ustawienia zostają na twoim komputerze.
 - Sieć jest używana tylko w razie potrzeby: modele z Hugging Face, wybrany film z YouTube, sprawdzanie aktualizacji na GitHub (można wyłączyć), ilustracje z Wikimedia (można wyłączyć) i twój dostawca AI, jeśli go ustawisz.
-
-## Wymagania
-
-|                      |                                            |
-| -------------------- | ------------------------------------------ |
-| **macOS**            | Tylko Apple Silicon (arm64)                |
-| **Windows / Linux**  | x64                                        |
-| **Miejsce na dysku** | Około 1,5 GB na modele mowy plus aplikacja |
-| **Pamięć**           | Zalecane co najmniej 8 GB RAM              |
-
-## Instalacja
-
-Pobierz plik dla swojego systemu z linków powyżej. Przy pierwszej ocenie Engclaw pokazuje nazwę, rozmiar i licencję modeli i pyta przed pobraniem.
 
 ## YouTube
 
