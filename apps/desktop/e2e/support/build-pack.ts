@@ -2,7 +2,12 @@
 import { Database } from 'bun:sqlite'
 import { createSourceWriter } from '../../../../packages/dictionary/src'
 
-const [output, version, definition] = process.argv.slice(2) as [string, string, string]
+const [output, version, definition, word = 'water'] = process.argv.slice(2) as [
+  string,
+  string,
+  string,
+  string?,
+]
 const db = new Database(output)
 const writer = createSourceWriter(db, {
   name: 'English – Vietnamese',
@@ -16,6 +21,6 @@ const writer = createSourceWriter(db, {
   version,
   contentFormat: 'senses',
 })
-writer.add({ word: 'water', content: [{ pos: 'n', definition }] })
+writer.add({ word, content: [{ pos: 'n', definition }] })
 writer.finish()
 db.close()

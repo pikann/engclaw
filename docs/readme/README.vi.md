@@ -23,7 +23,22 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 - **Trò chơi phát âm**: vượt từng chương một từ một và thu thập sao.
 - **Học IPA**: học từng âm tiếng Anh, bằng tai và bằng giọng.
 - **Từ điển**: tra từ kèm IPA, gốc từ, họ từ và ôn bằng thẻ ghi nhớ.
+- **Dịch** (tùy chọn): dịch với nhiều lựa chọn, hoặc sửa câu, qua nhà cung cấp AI của bạn.
 - **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="Học IPA" width="420"><br><sub><b>Học IPA</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Phản hồi trong hội thoại" width="420"><br><sub><b>Phản hồi trong hội thoại</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Dịch" width="420"><br><sub><b>Dịch</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Từ điển tải về" width="420"><br><sub><b>Từ điển tải về</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Dịch nhanh" width="760"><br><sub><b>Dịch nhanh</b></sub></td>
+  </tr>
+</table>
 
 ## Cách chấm phát âm
 

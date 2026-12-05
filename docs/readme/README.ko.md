@@ -23,7 +23,22 @@ Engclaw는 영어 발음을 연습하는 오픈 소스 데스크톱 앱(macOS, W
 - **발음 게임**: 단어 하나씩 챕터를 통과하며 별을 모읍니다.
 - **IPA 배우기**: 영어 소리를 귀와 목소리로 하나씩 익힙니다.
 - **사전**: IPA, 어근, 단어족과 함께 단어를 찾고 플래시카드로 공부합니다.
+- **번역** (선택): 설정한 AI 제공업체로 여러 번역안을 받거나 문장을 교정합니다.
 - **대화**(선택): 직접 설정한 제공업체를 통해 AI와 대화합니다.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA 배우기" width="420"><br><sub><b>IPA 배우기</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="대화 중 발음 피드백" width="420"><br><sub><b>대화 중 발음 피드백</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="번역" width="420"><br><sub><b>번역</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="내려받는 사전" width="420"><br><sub><b>내려받는 사전</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="빠른 번역" width="760"><br><sub><b>빠른 번역</b></sub></td>
+  </tr>
+</table>
 
 ## 채점 방식
 

@@ -62,11 +62,11 @@ Chromium's fake mic only works with `--no-sandbox` (on macOS its audio service c
 
 ## Regenerate the README GIFs
 
-The GIFs in `docs/media` are recorded from the real UI by `apps/desktop/media/readme-gifs.spec.ts`. Like the e2e specs they use the fake microphone and the scripted speech engine and fake LLM, so they are deterministic and need no models, microphone or network (the shadowing video is a drawn look-alike of a video player, because the real one is a native view that screenshots cannot see, and it needs the network). The navigation sidebar is collapsed in every GIF. Requires `ffmpeg` on your `PATH`.
+The GIFs in `docs/media` are recorded from the real UI by `apps/desktop/media/readme-gifs.spec.ts`. Like the e2e specs they use the fake microphone and the scripted speech engine and fake LLM, so they are deterministic and need no models, microphone or network (the shadowing video is a drawn look-alike of a video player, because the real one is a native view that screenshots cannot see, and it needs the network). The navigation sidebar is collapsed in every GIF. The quick translate GIF places live screenshots of the floating button and small window over a drawn mail app, since they are windows of their own. Requires `ffmpeg` on your `PATH`.
 
 ```bash
 cd apps/desktop
-bun run media                                             # build, then record all five GIFs
+bun run media                                             # build, then record all the GIFs
 bunx playwright test -c playwright.media.config.ts -g game  # re-record one scene (needs a build)
 ```
 

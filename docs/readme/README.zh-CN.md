@@ -23,7 +23,22 @@ Engclaw 是一款开源桌面应用（macOS、Windows、Linux），用于练习�
 - **发音游戏**：逐词闯关，收集星星。
 - **学习 IPA**：用耳朵和嗓音逐个掌握英语音素。
 - **词典**：查询带音标、词根和词族的单词，并用闪卡复习。
+- **翻译**（可选）：通过你的 AI 服务商翻译并给出多个选项，或修改句子。
 - **对话**（可选）：通过你自行配置的服务商与 AI 口语伙伴交谈。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="学习 IPA" width="420"><br><sub><b>学习 IPA</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="对话中的发音反馈" width="420"><br><sub><b>对话中的发音反馈</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="翻译" width="420"><br><sub><b>翻译</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="可下载的词典" width="420"><br><sub><b>可下载的词典</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="快速翻译" width="760"><br><sub><b>快速翻译</b></sub></td>
+  </tr>
+</table>
 
 ## 评分原理
 

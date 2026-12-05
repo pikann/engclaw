@@ -23,7 +23,22 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
 - **Gim pelafalan**: selesaikan bab kata demi kata dan kumpulkan bintang.
 - **Belajar IPA**: pelajari bunyi bahasa Inggris satu per satu, lewat telinga dan suara.
 - **Kamus**: cari kata dengan IPA, akar, dan keluarga kata, lalu pelajari dengan kartu.
+- **Terjemahan** (opsional): terjemahkan dengan beberapa pilihan, atau perbaiki kalimat, lewat penyedia AI Anda.
 - **Percakapan** (opsional): bicara dengan agen AI lewat penyedia yang Anda atur.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../media/ipa.gif" alt="Belajar IPA" width="420"><br><sub><b>Belajar IPA</b></sub></td>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Masukan saat percakapan" width="420"><br><sub><b>Masukan saat percakapan</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/translate.gif" alt="Terjemahan" width="420"><br><sub><b>Terjemahan</b></sub></td>
+    <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Kamus yang bisa diunduh" width="420"><br><sub><b>Kamus yang bisa diunduh</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Terjemahan cepat" width="760"><br><sub><b>Terjemahan cepat</b></sub></td>
+  </tr>
+</table>
 
 ## Cara kerja penilaian
 
