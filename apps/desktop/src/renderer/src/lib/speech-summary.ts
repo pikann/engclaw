@@ -1,9 +1,17 @@
 import {
-  SPEECH_SUMMARY_MAX_WORDS,
   SPEECH_SUMMARY_VERSION,
   SpeechSummary,
+  type PronunciationFeedback,
+  type PronunciationFinding,
   type PronunciationResult,
 } from '@engclaw/ipc-contract'
+import {
+  correctedFindings,
+  pronunciationFindings,
+  replacedWords,
+  splitWords,
+  textMatchesAudio,
+} from '@engclaw/pronounce'
 import { toSemitones } from '@engclaw/prosody'
 
 /** Seconds per energy frame (hop 512 at 16 kHz, see `extractEnergy`). */
@@ -57,32 +65,58 @@ function intonation(f0: readonly number[]): SpeechSummary['intonation'] {
   }
 }
 
-/**
- * Condenses a local analysis into the schema the agent receives. Only the `SPEECH_SUMMARY_MAX_WORDS`
- * words with the highest error confidence are kept (ties keep sentence order).
- */
-export function buildSpeechSummary(result: PronunciationResult): SpeechSummary {
-  const { differences, prosody } = result
-  const flagged = differences.errors
-    .map((e, i) => ({ e, i }))
-    .sort((a, b) => b.e.confidence - a.e.confidence || a.i - b.i)
-  const words = flagged.slice(0, SPEECH_SUMMARY_MAX_WORDS).map(({ e }) => ({
-    word: e.word.slice(0, 40),
-    expected: e.expected.slice(0, 40),
-    heard: e.phones
-      .map((p) => p.heard)
-      .join('')
-      .slice(0, 40),
-    confidence: clamp(e.confidence, 0, 1),
+export interface SummaryOptions {
+  level: PronunciationFeedback
+  /** The learner wrote this text over the transcript: its words are what they meant. */
+  corrected?: { transcriptRate?: number; transcript?: string }
+}
+
+/** The sounds of this analysis worth coaching; none when feedback is off or the text cannot fit. */
+export function findingsOf(
+  result: PronunciationResult,
+  { level, corrected }: SummaryOptions,
+): PronunciationFinding[] {
+  const { expected_words: words, phone_reports: reports } = result.differences
+  if (level === 'off' || !words || !reports) return []
+  if (
+    corrected &&
+    !textMatchesAudio(result.differences.phoneme_error_rate, corrected.transcriptRate)
+  )
+    return []
+  const transcript = corrected?.transcript ? splitWords(corrected.transcript) : undefined
+  const meant = splitWords(words.join(' '))
+  const evidence = { words, reports, phones: result.differences.expected_phones }
+  const before = transcript ? replacedWords(transcript, meant) : undefined
+  const found = transcript
+    ? correctedFindings(evidence, transcript, level)
+    : pronunciationFindings(evidence, level)
+  return found.map((f) => ({
+    ...(f.certainty ? { certainty: f.certainty } : {}),
+    ...(before?.has(f.position) ? { heardWord: before.get(f.position)!.slice(0, 40) } : {}),
+    position: f.position,
+    word: f.word.slice(0, 40),
+    ipa: f.ipa.slice(0, 80),
+    target: f.target.slice(0, 8),
+    at: f.at,
+    heard: f.heard.slice(0, 8),
+    confirmed: !!corrected,
   }))
+}
+
+/** Condenses a local analysis into the schema the agent receives. */
+export function buildSpeechSummary(
+  result: PronunciationResult,
+  options: SummaryOptions,
+): SpeechSummary {
+  const { differences, prosody } = result
   const wordCount = result.transcribe.trim().split(/\s+/).filter(Boolean).length
   return SpeechSummary.parse({
     v: SPEECH_SUMMARY_VERSION,
     score: clamp(result.score, 0, 100),
-    wer: clamp(differences.word_error_rate, 0, 1),
     per: clamp(differences.phoneme_error_rate, 0, 1),
-    flaggedWords: Math.min(1000, differences.errors.length),
-    words,
+    ...(options.corrected ? { wer: clamp(differences.word_error_rate, 0, 1) } : {}),
+    findings: findingsOf(result, options),
+    fixes: options.level === 'detailed' ? 2 : 1,
     pace: pace(prosody.energy, wordCount),
     intonation: intonation(prosody.f0),
   })

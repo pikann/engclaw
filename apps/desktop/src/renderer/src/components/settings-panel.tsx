@@ -13,6 +13,7 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react'
+import { PronunciationFeedback } from '@engclaw/ipc-contract'
 import type { AppSettings } from '@engclaw/ipc-contract'
 import { setThemePreference, useThemePreference, type ThemePreference } from '@/lib/theme'
 import { cn } from '@/lib/utils'
@@ -138,6 +139,7 @@ export function SettingsPanel() {
   const voiceId = useId()
   const learningLanguage = useLearningLanguage()
   const silenceId = useId()
+  const feedbackId = useId()
   const updatesId = useId()
   const imagesId = useId()
   const newCardsId = useId()
@@ -232,6 +234,34 @@ export function SettingsPanel() {
               </SettingRow>
               {settings && (
                 <>
+                  {learningLanguage === 'en' && (
+                    <SettingRow
+                      label={t('converse.coaching.levelLabel')}
+                      hint={t(`converse.coaching.levelHint.${settings.pronunciationFeedback}`)}
+                      labelId={feedbackId}
+                    >
+                      <ToggleGroup
+                        type="single"
+                        variant="outline"
+                        size="sm"
+                        value={settings.pronunciationFeedback}
+                        aria-labelledby={feedbackId}
+                        onValueChange={(v) => {
+                          const level = PronunciationFeedback.safeParse(v)
+                          if (!level.success) return
+                          void window.engclaw.app
+                            .updateSettings({ pronunciationFeedback: level.data })
+                            .then(setSettings)
+                        }}
+                      >
+                        {PronunciationFeedback.options.map((v) => (
+                          <ToggleGroupItem key={v} value={v} data-testid={`feedback-${v}`}>
+                            {t(`converse.coaching.level.${v}`)}
+                          </ToggleGroupItem>
+                        ))}
+                      </ToggleGroup>
+                    </SettingRow>
+                  )}
                   <SettingRow
                     label={t('settings.silenceAutoStop')}
                     hint={t('settings.silenceAutoStopHint')}

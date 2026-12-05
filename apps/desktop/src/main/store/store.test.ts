@@ -144,6 +144,7 @@ describe('store', () => {
       reviewsPerDay: 200,
       wordImages: true,
       captionsVisible: true,
+      pronunciationFeedback: 'balanced',
       saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
@@ -166,6 +167,7 @@ describe('store', () => {
       reviewsPerDay: 200,
       wordImages: true,
       captionsVisible: false,
+      pronunciationFeedback: 'balanced',
       saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })

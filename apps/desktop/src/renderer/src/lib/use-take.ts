@@ -21,12 +21,16 @@ export function useTake(
   text: string,
   onTake: (take: Take) => void,
   onModelMissing: () => void,
+  /** `soundScores`: see `AnalyzeRequest.soundScores`. */
+  { soundScores }: { soundScores?: boolean } = {},
 ): {
   phase: TakePhase
   seconds: number
   level: number
   mic: { reason: MicErrorReason; message: string } | null
   failed: boolean
+  /** The latest recording of this line, analyzed or not. */
+  samples: Float32Array | null
   start: () => Promise<void>
   stop: () => Promise<void>
   /** Analyzes the kept recording again, after a failure or a model download. */
@@ -40,6 +44,7 @@ export function useTake(
   const [level, setLevel] = useState(0)
   const [mic, setMic] = useState<{ reason: MicErrorReason; message: string } | null>(null)
   const [failed, setFailed] = useState(false)
+  const [latest, setLatest] = useState<Float32Array | null>(null)
   const recorder = useRef<Recorder | null>(null)
   const request = useRef<string | null>(null)
   const pending = useRef<Float32Array | null>(null)
@@ -72,6 +77,7 @@ export function useTake(
   useEffect(() => {
     cancel()
     pending.current = null
+    setLatest(null)
     setPhase('idle')
     setFailed(false)
   }, [text, cancel])
@@ -95,6 +101,7 @@ export function useTake(
           audio: samples,
           text,
           language: 'en',
+          soundScores,
         })
         if (request.current !== id) return
         request.current = null
@@ -111,7 +118,7 @@ export function useTake(
         setFailed(true)
       }
     },
-    [text],
+    [text, soundScores],
   )
 
   const stop = useCallback(async () => {
@@ -119,7 +126,9 @@ export function useTake(
     if (!active) return
     recorder.current = null
     const { samples } = await active.stop()
-    if (mounted.current) void analyze(samples)
+    if (!mounted.current) return
+    setLatest(samples)
+    void analyze(samples)
   }, [analyze])
   const stopRef = useRef(stop)
   stopRef.current = stop
@@ -170,5 +179,17 @@ export function useTake(
     })
   }, [])
 
-  return { phase, seconds, level, mic, failed, start, stop, retry, replay, silence }
+  return {
+    phase,
+    seconds,
+    level,
+    mic,
+    failed,
+    samples: latest,
+    start,
+    stop,
+    retry,
+    replay,
+    silence,
+  }
 }

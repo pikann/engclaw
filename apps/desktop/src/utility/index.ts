@@ -70,6 +70,7 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
     reference?: { audio: Float32Array } | { contour: ContourData }
     models?: ModelDirs
     kokoro?: KokoroLocation
+    soundScores?: boolean
     modelPath?: string
     frames?: Float32Array
     state?: Float32Array
@@ -85,6 +86,7 @@ async function dispatch(req: RpcRequest, signal: AbortSignal): Promise<unknown> 
       return inference.analyze(p.audio!, p.text!, p.language, p.models ?? {}, {
         ...opts,
         ...(p.kokoro ? { voice: p.kokoro } : {}),
+        ...(p.soundScores ? { soundScores: true } : {}),
       })
     case 'transcribe':
       return inference.transcribe(p.audio!, p.language, p.models ?? {}, opts)

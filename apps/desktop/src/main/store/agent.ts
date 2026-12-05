@@ -1,5 +1,11 @@
 import type Database from 'better-sqlite3'
-import { AgentCard, type AgentConversation, type AgentMessage } from '@engclaw/ipc-contract'
+import {
+  AgentCard,
+  AgentMessage as MessageShape,
+  type AgentConversation,
+  type AgentMessage,
+  type PronunciationFinding,
+} from '@engclaw/ipc-contract'
 
 interface Row {
   id: number
@@ -7,7 +13,11 @@ interface Row {
   text: string
   created_at: number
   cards: string
+  speech: string | null
 }
+
+/** What is kept about a spoken or corrected message, beside its text. */
+export type MessageSpeech = Pick<AgentMessage, 'findings' | 'edited'>
 
 /** Stored cards are re-validated on read; anything that no longer fits the schema is dropped. */
 function parseCards(json: string): AgentCard[] {
@@ -20,6 +30,17 @@ function parseCards(json: string): AgentCard[] {
     })
   } catch {
     return []
+  }
+}
+
+const StoredSpeech = MessageShape.pick({ findings: true, edited: true })
+
+function parseSpeech(json: string | null): MessageSpeech {
+  try {
+    const r = StoredSpeech.safeParse(JSON.parse(json ?? '{}'))
+    return r.success ? r.data : {}
+  } catch {
+    return {}
   }
 }
 
@@ -43,24 +64,65 @@ export class AgentStore {
     text: string,
     now: number,
     cards: readonly AgentCard[] = [],
-  ): void {
-    this.db.transaction(() => {
-      this.db
+    speech?: MessageSpeech,
+  ): number {
+    return this.db.transaction(() => {
+      const { lastInsertRowid } = this.db
         .prepare(
-          'INSERT INTO agent_message (conversation_id, role, text, created_at, cards) VALUES (?, ?, ?, ?, ?)',
+          'INSERT INTO agent_message (conversation_id, role, text, created_at, cards, speech) VALUES (?, ?, ?, ?, ?, ?)',
         )
-        .run(conversationId, role, text, now, JSON.stringify(cards))
+        .run(
+          conversationId,
+          role,
+          text,
+          now,
+          JSON.stringify(cards),
+          speech ? JSON.stringify(speech) : null,
+        )
       this.db
         .prepare('UPDATE agent_conversation SET updated_at = ? WHERE id = ?')
         .run(now, conversationId)
+      return Number(lastInsertRowid)
     })()
+  }
+
+  /** Whether `id` is the latest thing the learner said in this conversation. */
+  isLastSaid(conversationId: string, id: number): boolean {
+    const row = this.db
+      .prepare(
+        "SELECT MAX(id) AS id FROM agent_message WHERE conversation_id = ? AND role = 'user'",
+      )
+      .get(conversationId) as { id: number | null }
+    return row.id === id
+  }
+
+  /** Removes a message and everything after it, and puts `then` in their place, all or nothing. */
+  replaceFrom<T>(conversationId: string, id: number, then: () => T): T {
+    return this.db.transaction(() => {
+      this.db
+        .prepare('DELETE FROM agent_message WHERE conversation_id = ? AND id >= ?')
+        .run(conversationId, id)
+      return then()
+    })()
+  }
+
+  setFindings(conversationId: string, id: number, findings: PronunciationFinding[]): void {
+    const row = this.db
+      .prepare(
+        "SELECT speech FROM agent_message WHERE conversation_id = ? AND id = ? AND role = 'user'",
+      )
+      .get(conversationId, id) as { speech: string | null } | undefined
+    if (!row) return
+    this.db
+      .prepare('UPDATE agent_message SET speech = ? WHERE id = ?')
+      .run(JSON.stringify({ ...parseSpeech(row.speech), findings }), id)
   }
 
   messages(conversationId: string): AgentMessage[] {
     return (
       this.db
         .prepare(
-          'SELECT id, role, text, created_at, cards FROM agent_message WHERE conversation_id = ? ORDER BY id',
+          'SELECT id, role, text, created_at, cards, speech FROM agent_message WHERE conversation_id = ? ORDER BY id',
         )
         .all(conversationId) as Row[]
     ).map((r) => ({
@@ -69,6 +131,7 @@ export class AgentStore {
       text: r.text,
       createdAt: r.created_at,
       cards: parseCards(r.cards),
+      ...parseSpeech(r.speech),
     }))
   }
 

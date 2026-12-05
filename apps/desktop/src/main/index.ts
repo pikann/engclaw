@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { ChineseDictionary, readCedict } from './chinese-dictionary'
 import { app, BrowserWindow, net, protocol, systemPreferences, utilityProcess } from 'electron'
 import { join, normalize } from 'node:path'
@@ -229,7 +230,14 @@ void app.whenReady().then(async () => {
   const dictionaries = registerDictionaryHandlers(store, chineseDictionary)
   const openDictionary = dictionaries.open
   removeDictionaries = dictionaries.clear
-  registerAgentHandlers(llmConfig, store, openDictionary, chineseDictionary)
+  registerAgentHandlers(llmConfig, store, openDictionary, chineseDictionary, () =>
+    readFileSync(
+      app.isPackaged
+        ? join(process.resourcesPath, 'similar-words.txt')
+        : join(app.getAppPath(), 'resources/data/similar-words.txt'),
+      'utf8',
+    ),
+  )
   const models = registerModelHandlers()
   const cachedYoutube = new CachedYouTube(
     youtube,

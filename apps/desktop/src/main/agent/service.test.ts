@@ -43,7 +43,7 @@ describe('AgentService', () => {
     const { model, calls } = replying('Sounds fun. What did you eat?')
     const { service, events } = setup(model)
     const res = service.send({ text: 'I went out' })
-    expect(res).toEqual({ ok: true, conversationId: 'id1', requestId: 'id2' })
+    expect(res).toEqual({ ok: true, conversationId: 'id1', requestId: 'id2', messageId: 1 })
     await service.idle
     expect(events.filter((e) => e.type === 'delta').length).toBeGreaterThan(1)
     expect(events.at(-1)).toEqual({
@@ -171,24 +171,133 @@ describe('AgentService', () => {
     const { model, calls } = replying('Say market once more. Ready?')
     const { service, store } = setup(model)
     const speech: SpeechSummary = {
-      v: 1,
+      v: 2,
       score: 70,
-      wer: 0.1,
       per: 0.2,
-      flaggedWords: 1,
-      words: [{ word: 'market', expected: 'mɑːkɪt', heard: 'mækɪt', confidence: 0.9 }],
+      findings: [
+        {
+          position: 4,
+          word: 'market',
+          ipa: 'mɑɹkɪt',
+          target: 'ɹ',
+          at: 'middle',
+          heard: '',
+          confirmed: false,
+        },
+      ],
+      fixes: 1,
       pace: { wpm: 120, pauses: 1, longestPauseSec: 0.5 },
       intonation: { ending: 'falling', rangeSemitones: 5 },
     }
     service.send({ text: 'I go to the market', speech })
     await service.idle
-    expect(sent(calls[0]!).at(-1)![1]).toContain('I go to the market\n\n[speech analysis v1')
+    expect(sent(calls[0]!).at(-1)![1]).toContain('I go to the market\n\n[speech analysis v2')
     expect(store.messages('id1')[0]!.text).toBe('I go to the market')
 
     service.send({ conversationId: 'id1', text: 'typed message' })
     await service.idle
     const second = sent(calls[1]!)
-    expect(second.find(([r]) => r === 'user')![1]).toBe('I go to the market')
+    expect(second.find(([r]) => r === 'user')![1]).toBe(
+      'I go to the market\n\n[earlier speech note: "market" had an unclear /ɹ/ (unconfirmed)]',
+    )
     expect(second.at(-1)![1]).not.toContain('speech analysis')
+  })
+
+  it('replaces the last thing said, and its reply, with the correction', async () => {
+    const { model, calls } = replying('Lovely. What next?')
+    const { service, store } = setup(model)
+    const first = service.send({ text: 'hello' })
+    await service.idle
+    const said = service.send({ conversationId: 'id1', text: 'I read tree books' })
+    await service.idle
+    if (!first.ok || !said.ok) throw new Error('not sent')
+
+    expect(
+      service.send({ conversationId: 'id1', text: 'x', replaceMessageId: first.messageId }),
+    ).toEqual({ ok: false, code: 'NOT_FOUND' })
+    expect(service.send({ text: 'x', replaceMessageId: said.messageId })).toEqual({
+      ok: false,
+      code: 'NOT_FOUND',
+    })
+
+    const finding = {
+      position: 2,
+      word: 'three',
+      ipa: 'θɹi',
+      target: 'θ',
+      at: 'start' as const,
+      heard: 't',
+      confirmed: true,
+    }
+    const fixed = service.send({
+      conversationId: 'id1',
+      text: 'I read three books',
+      replaceMessageId: said.messageId,
+      speech: {
+        v: 2,
+        score: 80,
+        per: 0.1,
+        wer: 0.1,
+        findings: [finding],
+        fixes: 1,
+        pace: { wpm: 120, pauses: 0, longestPauseSec: 0 },
+        intonation: { ending: 'flat', rangeSemitones: 4 },
+      },
+    })
+    await service.idle
+    if (!fixed.ok) throw new Error('not sent')
+    const messages = store.messages('id1')
+    expect(messages.map((m) => m.text)).toEqual([
+      'hello',
+      'Lovely. What next?',
+      'I read three books',
+      'Lovely. What next?',
+    ])
+    expect(messages[2]).toMatchObject({ id: fixed.messageId, edited: true, findings: [finding] })
+    expect(sent(calls.at(-1)!).some(([, text]) => text.includes('tree'))).toBe(false)
+
+    service.setFindings({ conversationId: 'id1', messageId: fixed.messageId, findings: [] })
+    expect(store.messages('id1')[2]).toMatchObject({ edited: true, findings: [] })
+  })
+
+  it('reminds the model of the last turn and stops pushing a word after two turns', async () => {
+    const { model, calls } = replying('Try think again?')
+    const { service } = setup(model)
+    const finding = {
+      position: 0,
+      word: 'think',
+      ipa: 'θɪŋk',
+      target: 'θ',
+      at: 'start' as const,
+      heard: 't',
+      confirmed: true,
+    }
+    const speech = (findings: (typeof finding)[]): SpeechSummary => ({
+      v: 2,
+      score: 70,
+      per: 0.2,
+      findings,
+      fixes: 1,
+      pace: { wpm: 120, pauses: 0, longestPauseSec: 0 },
+      intonation: { ending: 'flat', rangeSemitones: 4 },
+    })
+    for (let turn = 0; turn < 3; turn++) {
+      service.send({
+        ...(turn ? { conversationId: 'id1' } : {}),
+        text: `think ${turn}`,
+        speech: speech([finding]),
+      })
+      await service.idle
+    }
+    const users = (call: number) => sent(calls[call]!).filter(([role]) => role === 'user')
+    expect(users(1)[0]![1]).toBe(
+      'think 0\n\n[earlier speech note: "think" had an unclear /θ/ (confirmed)]',
+    )
+    expect(users(1)[1]![1]).toContain('fix "think"')
+    expect(users(2)[2]![1]).toContain('no sound stands out')
+
+    service.send({ conversationId: 'id1', text: 'I think so', speech: speech([]) })
+    await service.idle
+    expect(users(3)[2]![1]).toContain('and the sound came through this time')
   })
 })

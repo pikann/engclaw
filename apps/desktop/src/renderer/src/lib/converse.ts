@@ -1,5 +1,10 @@
 import { visibleUserText } from './ask-agent'
-import type { AgentCard, AgentErrorCode, AgentMessage } from '@engclaw/ipc-contract'
+import type {
+  AgentCard,
+  AgentErrorCode,
+  AgentMessage,
+  PronunciationFinding,
+} from '@engclaw/ipc-contract'
 
 export type ConverseError = AgentErrorCode | 'FAILED'
 
@@ -12,6 +17,14 @@ export interface ConverseMessage {
   cards?: AgentCard[]
   streaming?: boolean
   interrupted?: boolean
+  /** Spoken, but its pronunciation could not be checked, and this one says so. */
+  unchecked?: boolean
+  /** The id of the stored learner message, once it was accepted. */
+  serverId?: number
+  /** Words of a spoken message with a sound to work on. */
+  findings?: PronunciationFinding[]
+  /** The learner corrected what was transcribed. */
+  edited?: boolean
 }
 
 export interface ConverseState {
@@ -36,8 +49,16 @@ export type ConverseEvent =
   | { type: 'listen' }
   | { type: 'stop-listening' }
   | { type: 'transcribing' }
-  | { type: 'heard'; text: string }
-  | { type: 'sent'; conversationId: string; requestId: string }
+  | ({
+      type: 'heard'
+      text: string
+      /** The id the message gets on screen, to refer to it later. */
+      id?: string
+      /** The message this one corrects: it and everything after it make way. */
+      replaces?: string
+    } & Pick<ConverseMessage, 'unchecked' | 'findings' | 'edited'>)
+  | { type: 'sent'; conversationId: string; requestId: string; messageId?: number }
+  | { type: 'findings'; id: string; findings: PronunciationFinding[] }
   | { type: 'delta'; requestId: string; text: string }
   | {
       type: 'done'
@@ -55,7 +76,7 @@ export type ConverseEvent =
   | { type: 'reset' }
 
 let seq = 0
-const localId = (): string => `l${++seq}`
+export const localId = (): string => `l${++seq}`
 
 /** The server keeps no partial reply, so a streaming one that ends without `done` is dropped. */
 const dropStreamingReply = (messages: ConverseMessage[]): ConverseMessage[] =>
@@ -73,20 +94,44 @@ export function converseReducer(s: ConverseState, e: ConverseEvent): ConverseSta
         : s
     case 'transcribing':
       return { ...s, turn: 'thinking', error: null, errorDetail: null }
-    case 'heard':
+    case 'heard': {
+      const from = e.replaces ? s.messages.findIndex((m) => m.id === e.replaces) : -1
       return {
         ...s,
         turn: 'thinking',
         error: null,
         errorDetail: null,
-        messages: [...s.messages, { id: localId(), role: 'user', text: visibleUserText(e.text) }],
+        messages: [
+          ...(from < 0 ? s.messages : s.messages.slice(0, from)),
+          {
+            id: e.id ?? localId(),
+            role: 'user',
+            text: visibleUserText(e.text),
+            ...(e.unchecked ? { unchecked: true } : {}),
+            ...(e.findings?.length ? { findings: e.findings } : {}),
+            ...(e.edited ? { edited: true } : {}),
+          },
+        ],
       }
-    case 'sent':
+    }
+    case 'sent': {
+      const said = s.messages.map((m) => m.role).lastIndexOf('user')
       return {
         ...s,
         conversationId: e.conversationId,
         requestId: e.requestId,
-        messages: [...s.messages, { id: localId(), role: 'assistant', text: '', streaming: true }],
+        messages: [
+          ...s.messages.map((m, k) =>
+            k === said && e.messageId !== undefined ? { ...m, serverId: e.messageId } : m,
+          ),
+          { id: localId(), role: 'assistant', text: '', streaming: true },
+        ],
+      }
+    }
+    case 'findings':
+      return {
+        ...s,
+        messages: s.messages.map((m) => (m.id === e.id ? { ...m, findings: e.findings } : m)),
       }
     case 'delta': {
       if (e.requestId !== s.requestId) return s
@@ -150,6 +195,9 @@ export function converseReducer(s: ConverseState, e: ConverseEvent): ConverseSta
           role: m.role,
           text: m.role === 'user' ? visibleUserText(m.text) : m.text,
           cards: m.cards,
+          ...(m.role === 'user' ? { serverId: m.id } : {}),
+          ...(m.findings ? { findings: m.findings } : {}),
+          ...(m.edited ? { edited: true } : {}),
         })),
       }
     case 'reset':

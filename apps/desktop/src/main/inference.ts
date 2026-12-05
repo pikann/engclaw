@@ -108,7 +108,7 @@ export function registerInferenceHandlers(
     }
   }
 
-  handle(IPC.inferenceAnalyze, async ({ requestId, audio, text, language }, event) => {
+  handle(IPC.inferenceAnalyze, async ({ requestId, audio, text, language, soundScores }, event) => {
     if (audio.length < MIN_SAMPLES) return fail('INVALID_INPUT', 'the recording is too short')
     const n = await needs(language, { voice: true, phone: true, speech: true })
     if (n.error) return n.error
@@ -116,6 +116,7 @@ export function registerInferenceHandlers(
       ...n.params,
       audio,
       text,
+      soundScores,
     })
     const used = n.params.kokoro
     return out.ok && used ? { ok: true, value: { ...out.value, voice: voiceTag(used) } } : out

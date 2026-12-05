@@ -26,6 +26,9 @@ extraResources:
     to: voices
   - from: resources/data/cedict.txt.gz
     to: cedict.txt.gz
+  # Words offered when Converse mishears one (FrequencyWords CC BY-SA 4.0, CMUdict BSD-2-Clause).
+  - from: resources/data/similar-words.txt
+    to: similar-words.txt
   - from: resources/data/dictionary.sqlite
     to: dictionary.sqlite
   - from: resources/data/game-content.sqlite

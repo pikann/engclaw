@@ -49,6 +49,8 @@ export interface CallOptions {
   onStage(stage: InferenceProgress['stage']): void
   /** The reference voice of this request, which may wait in the queue behind another voice's. */
   voice?: KokoroLocation
+  /** `analyze` only: see `AnalyzeRequest.soundScores`. */
+  soundScores?: boolean
 }
 
 type Model = ModelAdapter | Transcriber
@@ -118,6 +120,7 @@ export class InferenceService {
         text,
         lang.code,
         ctl,
+        { soundScores: opts.soundScores },
       )
     })
   }

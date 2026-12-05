@@ -75,7 +75,7 @@ Scores are an aid, not an exam: a phone-level model can disagree with a human li
 
 - **No server, no account, no telemetry.** Everything runs on your machine.
 - Your recordings, history and settings are stored locally in the app data directory.
-- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider (Converse messages, Shadowing subtitles you translate, and the text and context you run in Translate). Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
+- The app only makes network requests when you ask it to: downloading models and the dictionaries you choose from Hugging Face, fetching a YouTube video you choose, checking GitHub for updates (can be turned off), looking up a free illustration for dictionary words on Wikipedia and Wikimedia Commons (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, can be turned off), and, only if you set one up, your chosen AI provider (Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, and the text and context you run in Translate). Only the word itself is sent to Wikimedia, with a generic Engclaw user agent. Pictures are cached locally.
 
 The full list is also shown in the app under Settings → Privacy.
 

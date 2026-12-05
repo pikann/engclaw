@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
-import { AlertTriangle, Hand, MicOff, Plus, X } from 'lucide-react'
+import { AlertTriangle, Ear, Hand, MicOff, Plus, X } from 'lucide-react'
 import type { AgentConversation } from '@engclaw/ipc-contract'
 import { AgentCardList } from '@/components/agent-card-view'
+import { ConverseLearnerTurn, type LearnerActions } from '@/components/converse-learner-turn'
 import { ModelDownloadDialog } from '@/components/model-download-dialog'
 import { RecordButton } from '@/components/record-button'
 import { Alert } from '@/components/ui/alert'
@@ -16,19 +17,44 @@ import {
 } from '@/components/ui/conversation'
 import { LiveRegion } from '@/components/ui/live-region'
 import { captionsAnnouncement, isCaptionsShortcut, type ConverseMessage } from '@/lib/converse'
-import { useConverse } from '@/lib/use-converse'
+import { useConverse, type Editing } from '@/lib/use-converse'
+import { useLearningLanguage } from '@/lib/learning-language'
 import type { AskNavigationState } from '@/lib/use-ask-agent'
 import { cn } from '@/lib/utils'
 
 const platformOf = (p: string): string =>
   /mac/i.test(p) ? 'darwin' : /win/i.test(p) ? 'win32' : 'linux'
 
-function Transcript({ messages }: { messages: ConverseMessage[] }) {
+function Unchecked() {
+  const { t } = useTranslation()
+  return (
+    <p className="text-muted-foreground text-end text-xs" data-testid="converse-unchecked">
+      {t('converse.analysisFailed')}
+    </p>
+  )
+}
+
+function Transcript({
+  messages,
+  spokenId,
+  editing,
+  english,
+  marking,
+  actions,
+}: {
+  messages: ConverseMessage[]
+  spokenId: string | null
+  editing: Editing | null
+  english: boolean
+  marking: boolean
+  actions: LearnerActions
+}) {
   const { t } = useTranslation()
   if (messages.length === 0)
     return (
       <p className="text-muted-foreground text-center text-sm">{t('converse.emptyTranscript')}</p>
     )
+  const lastSaid = messages.filter((m) => m.role === 'user').at(-1)?.id
   return (
     <div
       role="log"
@@ -40,10 +66,23 @@ function Transcript({ messages }: { messages: ConverseMessage[] }) {
         .filter((m) => m.streaming !== true || m.text !== '')
         .map((m) => (
           <div key={m.id} className="space-y-1">
-            <MessageBubble role={m.role === 'user' ? 'user' : 'agent'} streaming={m.streaming}>
-              {/* Usually the learning language: isolated so a right-to-left screen cannot reorder it. */}
-              <bdi>{m.text}</bdi>
-            </MessageBubble>
+            {m.role === 'user' ? (
+              <ConverseLearnerTurn
+                message={m}
+                latest={m.id === lastSaid}
+                recorded={m.id === spokenId}
+                editing={editing}
+                english={english}
+                marking={marking}
+                actions={actions}
+              />
+            ) : (
+              <MessageBubble role="agent" streaming={m.streaming}>
+                {/* Usually the learning language: isolated so a right-to-left screen cannot reorder it. */}
+                <bdi>{m.text}</bdi>
+              </MessageBubble>
+            )}
+            {m.unchecked && <Unchecked />}
             {m.cards && <AgentCardList cards={m.cards} />}
             {m.interrupted && (
               <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
@@ -97,7 +136,9 @@ export function ConverseScreen() {
   const navigate = useNavigate()
   const c = useConverse(platformOf(window.navigator.platform))
   const { state } = c
+  const language = useLearningLanguage()
   const [captions, setCaptions] = useState(true)
+  const [marking, setMarking] = useState(true)
   const [announce, setAnnounce] = useState('')
   const [modelsOpen, setModelsOpen] = useState(false)
   const [configured, setConfigured] = useState<boolean | null>(null)
@@ -114,7 +155,10 @@ export function ConverseScreen() {
   }, [seed, configured])
 
   useEffect(() => {
-    void window.engclaw.app.getSettings().then((s) => setCaptions(s.captionsVisible))
+    void window.engclaw.app.getSettings().then((s) => {
+      setCaptions(s.captionsVisible)
+      setMarking(s.pronunciationFeedback !== 'off')
+    })
     void window.engclaw.llm.status().then((s) => setConfigured(s.kind !== 'none'))
   }, [])
 
@@ -136,10 +180,27 @@ export function ConverseScreen() {
     return () => window.removeEventListener('keydown', on)
   })
 
-  const busy = state.turn === 'thinking'
+  const checking = c.editing?.status === 'checking'
+  const busy = state.turn === 'thinking' || checking
   const listening = state.turn === 'listening'
   const speaking = state.turn === 'speaking'
   const errorText = state.error ? t(`converse.error.${state.error}`) : null
+  const lastSaid = state.messages.filter((m) => m.role === 'user').at(-1)
+  const toCheck = marking ? (lastSaid?.findings?.length ?? 0) : 0
+  const actions: LearnerActions = {
+    edit: c.startEdit,
+    setFindings: c.setFindings,
+    playMine: c.playMine,
+    quiet: () => {
+      c.stopMine()
+      if (speaking) c.interrupt()
+      else c.stopSpeaking()
+    },
+    check: (text) => void c.applyEdit(text),
+    sendPlain: (text) => void c.sendEditPlain(text),
+    keepEditing: c.editText,
+    cancelEdit: c.closeEdit,
+  }
 
   return (
     <div className="grid h-full grid-cols-[minmax(0,14rem)_minmax(0,1fr)]" data-testid="converse">
@@ -194,6 +255,24 @@ export function ConverseScreen() {
             </Button>
           </Alert>
         )}
+        {c.feedbackOff && !c.needsModels && (
+          <Alert
+            className="m-4 flex flex-wrap items-center gap-3"
+            data-testid="converse-feedback-off"
+          >
+            <div className="min-w-0 flex-1 basis-60">
+              <p className="font-medium">{t('converse.feedbackOffTitle')}</p>
+              <p className="text-sm">{t('converse.feedbackOffBody')}</p>
+            </div>
+            <Button
+              size="sm"
+              onClick={() => setModelsOpen(true)}
+              data-testid="converse-feedback-download"
+            >
+              {t('converse.modelsAction')}
+            </Button>
+          </Alert>
+        )}
         {c.mic && (
           <Alert
             variant="error"
@@ -227,34 +306,50 @@ export function ConverseScreen() {
 
         <div className="min-h-0 flex-1 overflow-auto p-4">
           {captions ? (
-            <Transcript messages={state.messages} />
+            <Transcript
+              messages={state.messages}
+              spokenId={c.spoken?.id ?? null}
+              editing={c.editing}
+              english={language === 'en'}
+              marking={marking}
+              actions={actions}
+            />
           ) : (
             <div className="space-y-3">
               <HiddenCaptions onShow={() => setCaptionsVisible(true)} />
+              {toCheck > 0 && (
+                <div className="flex justify-center">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full"
+                    data-testid="converse-words-to-check"
+                    onClick={() => setCaptionsVisible(true)}
+                  >
+                    <Ear aria-hidden="true" />
+                    {t('converse.coaching.captionsWord', { count: toCheck })}
+                  </Button>
+                </div>
+              )}
+              {state.messages.some((m) => m.unchecked) && <Unchecked />}
               {state.messages.map((m) => m.cards && <AgentCardList key={m.id} cards={m.cards} />)}
             </div>
           )}
         </div>
 
-        <footer className="flex flex-col items-center gap-3 border-t p-4">
-          {state.turn === 'idle' ? (
-            <p className="text-muted-foreground text-sm">
-              {c.notice ? t(`converse.${c.notice}`) : t('converse.idle')}
-            </p>
-          ) : (
-            !listening && <TurnStateIndicator state={state.turn} />
-          )}
-          <RecordButton
-            recording={listening}
-            level={c.level}
-            timer={t('ds.turn.listening')}
-            disabled={busy || configured === false}
-            startTestId="converse-mic"
-            stopTestId="converse-stop"
-            onStart={() => void c.startListening()}
-            onStop={() => void c.finishListening()}
-          />
-          <div className="flex h-9 items-center justify-center">
+        <footer className="flex flex-col items-center gap-1 border-t p-2">
+          {/* One row for what is going on and what can be done about it, kept at one height so the
+              button below never moves. */}
+          <div className="flex min-h-9 flex-wrap items-center justify-center gap-3">
+            {state.turn === 'idle' && !checking ? (
+              <p className="text-muted-foreground text-sm">
+                {c.notice ? t(`converse.${c.notice}`) : t('converse.idle')}
+              </p>
+            ) : (
+              !listening && (
+                <TurnStateIndicator state={state.turn === 'idle' ? 'thinking' : state.turn} />
+              )
+            )}
             {speaking && (
               <Button
                 variant="secondary"
@@ -270,7 +365,7 @@ export function ConverseScreen() {
                 {t('converse.interrupt')}
               </Button>
             )}
-            {(busy || listening) && (
+            {(state.turn === 'thinking' || listening) && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -283,6 +378,17 @@ export function ConverseScreen() {
               </Button>
             )}
           </div>
+          <RecordButton
+            compact
+            recording={listening}
+            level={c.level}
+            timer={t('ds.turn.listening')}
+            disabled={busy || configured === false}
+            startTestId="converse-mic"
+            stopTestId="converse-stop"
+            onStart={() => void c.startListening()}
+            onStop={() => void c.finishListening()}
+          />
         </footer>
       </section>
 
@@ -293,6 +399,7 @@ export function ConverseScreen() {
         onReady={() => {
           setModelsOpen(false)
           c.setNeedsModels(false)
+          c.setFeedbackOff(false)
         }}
       />
     </div>

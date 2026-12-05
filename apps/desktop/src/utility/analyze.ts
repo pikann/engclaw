@@ -2,6 +2,7 @@ import type { InferenceProgress, PronunciationResult } from '@engclaw/ipc-contra
 import {
   align,
   alignByPath,
+  alignPhones,
   cleanTranscription,
   compareTranscriptions,
   comparePhones,
@@ -86,6 +87,34 @@ export function soundReports(report: WordReport | undefined, reference: WordRepo
   })
 }
 
+/**
+ * Every word's sound reports, each with the forced-alignment score of its expected sound. Words
+ * said exactly have no reports but still take their place in the alignment.
+ */
+export function scoredSoundReports(
+  rec: PhoneRecognition,
+  groups: readonly (readonly string[])[],
+  reports: readonly ReturnType<typeof soundReports>[],
+) {
+  const sounds = groups.map((group, k) =>
+    reports[k]?.length ? reports[k]!.map((r) => r.expected) : group,
+  )
+  // One phone per group, so each gets its own score.
+  const scores = alignPhones(
+    rec,
+    sounds.flat().map((p) => [p]),
+  ).words
+  let offset = 0
+  return sounds.map((list, k) => {
+    const first = offset
+    offset += list.length
+    return (reports[k] ?? []).map((r, i) => {
+      const score = scores[first + i]
+      return score ? { ...r, alignment: round(score.mean, 2) } : r
+    })
+  })
+}
+
 export interface AnalyzeDeps {
   phone: ModelAdapter
   /** What the transcription model hears; shown to the user, never part of the score. */
@@ -107,6 +136,8 @@ export async function analyzeRecording(
   text: string,
   language: string,
   ctl: Control,
+  /** `soundScores`: also run the alignment that scores every expected sound. */
+  options: { soundScores?: boolean } = {},
 ): Promise<PronunciationResult> {
   const expected = await deps.phonemizer.getPhonemesWithWordMapping(text)
   if (expected.length === 0)
@@ -165,6 +196,13 @@ export async function analyzeRecording(
     return end > start ? [start, end] : null
   })
 
+  const sounds = words.map((_, position) =>
+    soundReports(
+      reports.find((r) => r.position === position),
+      referenceReports.find((r) => r.position === position),
+    ),
+  )
+
   const chart = extractContour(audio, SAMPLE_RATE, await deps.pitch.track(audio, CHART_PITCH_RANGE))
   return {
     score: speechScore(features),
@@ -198,13 +236,10 @@ export async function analyzeRecording(
       expected_phones: pc.expectedPhones,
       heard_phones: pc.heardPhones,
       heard_phones_confidence: pc.heardPhonesConfidence,
-      // Also covers words too close to flag, so one sound can be judged on its own (IPA learning).
-      phone_reports: words.map((_, position) =>
-        soundReports(
-          reports.find((r) => r.position === position),
-          referenceReports.find((r) => r.position === position),
-        ),
-      ),
+      // Also covers words too close to flag, so one sound can be judged on its own (IPA learning
+      // and Converse coaching).
+      phone_reports: options.soundScores ? scoredSoundReports(rec, groups, sounds) : sounds,
+      expected_words: words,
     },
     feedback: {
       code: pc.wordsWithErrors.length ? 'NEEDS_WORK' : 'EXCELLENT',

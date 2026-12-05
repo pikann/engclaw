@@ -14,6 +14,14 @@ const run = (events: ConverseEvent[], from: ConverseState = initialConverse) =>
 const card = { type: 'vocabulary', word: 'market', meaning: 'a place to buy things' } as const
 
 describe('converse turn', () => {
+  it('marks only the message whose pronunciation could not be checked', () => {
+    const s = run([
+      { type: 'heard', text: 'one', unchecked: true },
+      { type: 'heard', text: 'two', unchecked: false },
+    ])
+    expect(s.messages.map((m) => m.unchecked)).toEqual([true, undefined])
+  })
+
   it('goes listening -> thinking -> speaking -> idle with both messages kept', () => {
     let s = run([{ type: 'listen' }])
     expect(s.turn).toBe('listening')
@@ -132,7 +140,7 @@ describe('converse turn', () => {
     ])
     expect(s.conversationId).toBe('c9')
     expect(s.messages).toEqual([
-      { id: 'm1', role: 'user', text: 'hi', cards: [] },
+      { id: 'm1', role: 'user', serverId: 1, text: 'hi', cards: [] },
       { id: 'm2', role: 'assistant', text: 'yo', cards: [card] },
     ])
     expect(run([{ type: 'reset' }], s)).toEqual(initialConverse)
@@ -159,5 +167,48 @@ describe('captions', () => {
     expect(isCaptionsShortcut(key({ altKey: false }))).toBe(false)
     expect(isCaptionsShortcut(key({ metaKey: true }))).toBe(false)
     expect(isCaptionsShortcut(key({ code: 'KeyV' }))).toBe(false)
+  })
+})
+
+describe('correcting a message', () => {
+  const finding = {
+    position: 0,
+    word: 'three',
+    ipa: 'θɹi',
+    target: 'θ',
+    at: 'start' as const,
+    heard: 't',
+    confirmed: false,
+  }
+  const said = run([
+    { type: 'heard', id: 'a', text: 'hello' },
+    { type: 'sent', conversationId: 'c', requestId: 'r1', messageId: 1 },
+    { type: 'done', requestId: 'r1', conversationId: 'c', text: 'Hi', cards: [] },
+    { type: 'heard', id: 'b', text: 'tree', findings: [finding] },
+    { type: 'sent', conversationId: 'c', requestId: 'r2', messageId: 3 },
+    { type: 'done', requestId: 'r2', conversationId: 'c', text: 'A tree?', cards: [] },
+  ])
+
+  it('keeps the stored id of each learner message and its findings', () => {
+    expect(said.messages.map((m) => m.serverId)).toEqual([1, undefined, 3, undefined])
+    expect(said.messages[2]!.findings).toEqual([finding])
+    const answered = run(
+      [{ type: 'findings', id: 'b', findings: [{ ...finding, confirmed: true }] }],
+      said,
+    )
+    expect(answered.messages[2]!.findings![0]!.confirmed).toBe(true)
+  })
+
+  it('puts the correction in place of the message and what answered it', () => {
+    const s = run(
+      [
+        { type: 'heard', id: 'c', text: 'three', replaces: 'b', edited: true },
+        { type: 'sent', conversationId: 'c', requestId: 'r3', messageId: 5 },
+      ],
+      said,
+    )
+    expect(s.messages.map((m) => m.text)).toEqual(['hello', 'Hi', 'three', ''])
+    expect(s.messages[2]).toMatchObject({ edited: true, serverId: 5 })
+    expect(s.messages[2]!.findings).toBeUndefined()
   })
 })
