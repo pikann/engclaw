@@ -73,22 +73,20 @@
     <td align="center" colspan="2"><img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760"><br><sub><b>Practice</b>: read aloud, see what to fix</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/media/dictation.gif" alt="Dictation: paste a YouTube link, type the words blanked out of a sentence, press Check and see each blank graded, with the correct spelling shown for a near miss" width="760"><br><sub><b>Dictation</b>: type what you hear, then check</sub></td>
-  </tr>
-  <tr>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
+    <td align="center" width="50%"><img src="docs/media/dictation.gif" alt="Dictation: paste a YouTube link, type the words blanked out of a sentence, press Check and see each blank graded, with the correct spelling shown for a near miss" width="420"><br><sub><b>Dictation</b>: type what you hear, then check</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/media/game.gif" alt="Pronunciation game: pick a chapter on the map, a low-scoring try does not count, a good one fills a star" width="420"><br><sub><b>Game</b>: pick a chapter, only a clean try counts</sub></td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/media/ipa.gif" alt="IPA learning: pick the sound /p/ on the map, see the mouth and tongue, pick the word you hear, then say a word and get a score" width="420"><br><sub><b>IPA learning</b>: meet a sound, hear it, say it</sub></td>
+  </tr>
+  <tr>
     <td align="center"><img src="docs/media/coaching.gif" alt="Converse feedback: a marked word asks 'Did you say tree?', shows how to make the sound and the mouth, and a second try comes out clear" width="420"><br><sub><b>Converse feedback</b>: fix a sound mid-chat</sub></td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/media/translate.gif" alt="Translate: a Vietnamese sentence gets three English options for an email to a boss, then an English sentence is corrected" width="420"><br><sub><b>Translate</b>: options to choose from, or a correction</sub></td>
-    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="760"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
+    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
+    <td align="center" width="50%"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="420"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/media/dictionary.gif" alt="Dictionary: search 'accel', open the word, hear it and watch the mouth and tongue for each sound" width="420"><br><sub><b>Dictionary</b>: IPA, roots, mouth and tongue</sub></td>
