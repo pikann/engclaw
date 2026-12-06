@@ -33,7 +33,7 @@
 **Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
 
 <p align="center">
-  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
+  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, dictation, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
 </p>
 
 ## Why Engclaw
@@ -50,7 +50,8 @@
 | Feature                | What you can do                                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | **Practice**           | Read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.                           |
-| **Shadowing**          | Repeat sentences from a YouTube video with a transcript, or test yourself with dictation.                            |
+| **Dictation**          | Type the words blanked out of a YouTube video's sentences, then check and review.                                    |
+| **Shadowing**          | Repeat sentences from a YouTube video with a transcript and get a score for each one.                                |
 | **Pronunciation game** | Pass chapters one word at a time and collect stars.                                                                  |
 | **IPA learning**       | Learn English sounds one by one, by ear and by voice.                                                                |
 | **Dictionary**         | Look up words with IPA, roots and word families, and study them as flashcards.                                       |
@@ -73,18 +74,19 @@
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
+    <td align="center" width="50%"><img src="docs/media/dictation.gif" alt="Dictation: paste a YouTube link, type the words blanked out of a sentence, press Check and see each blank graded, with the correct spelling shown for a near miss" width="420"><br><sub><b>Dictation</b>: type what you hear, then check</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/media/game.gif" alt="Pronunciation game: pick a chapter on the map, a low-scoring try does not count, a good one fills a star" width="420"><br><sub><b>Game</b>: pick a chapter, only a clean try counts</sub></td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/media/ipa.gif" alt="IPA learning: pick the sound /p/ on the map, see the mouth and tongue, pick the word you hear, then say a word and get a score" width="420"><br><sub><b>IPA learning</b>: meet a sound, hear it, say it</sub></td>
+  </tr>
+  <tr>
     <td align="center"><img src="docs/media/coaching.gif" alt="Converse feedback: a marked word asks 'Did you say tree?', shows how to make the sound and the mouth, and a second try comes out clear" width="420"><br><sub><b>Converse feedback</b>: fix a sound mid-chat</sub></td>
-  </tr>
-  <tr>
     <td align="center"><img src="docs/media/translate.gif" alt="Translate: a Vietnamese sentence gets three English options for an email to a boss, then an English sentence is corrected" width="420"><br><sub><b>Translate</b>: options to choose from, or a correction</sub></td>
-    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="760"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
+    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
+    <td align="center" width="50%"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="420"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/media/dictionary.gif" alt="Dictionary: search 'accel', open the word, hear it and watch the mouth and tongue for each sound" width="420"><br><sub><b>Dictionary</b>: IPA, roots, mouth and tongue</sub></td>

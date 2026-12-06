@@ -21,7 +21,7 @@ import {
   type Step,
 } from '../e2e/support/speech-stubs'
 import { floatCenter, installDesktop, mirror, QUICK_AT } from './support/fake-desktop'
-import { DEMO_URL, installFakeVideo, stubYouTube } from './support/fake-video'
+import { DEMO_CUES, DEMO_URL, installFakeVideo, stubYouTube } from './support/fake-video'
 import { installCursor, pause, Recorder } from './support/recorder'
 import { collapseSidebar, goto, seedGame } from './support/ui'
 
@@ -138,6 +138,47 @@ test('shadowing', async () => {
   await page.getByTestId('result-technical').scrollIntoViewIfNeeded()
   await pause(page, 2400)
   await rec.save('shadowing')
+  await app.close()
+})
+
+test('dictation', async () => {
+  const { app, page } = await launchApp({ audio: 'speech' })
+  await stubYouTube(app)
+  await stubPlayer(app)
+  await goto(page, '#/dictation')
+  await expect(page.getByTestId('shadowing-entry')).toBeVisible()
+  await collapseSidebar(page)
+  await installCursor(page)
+  const rec = new Recorder(page)
+  rec.start()
+  await pause(page, 900)
+  // 1. Paste a YouTube link and load it.
+  await type(page, 'shadowing-url', DEMO_URL)
+  await pause(page, 900)
+  await page.getByTestId('shadowing-load').click()
+  await expect(page.getByTestId('dictation-sheet')).toBeVisible({ timeout: 20_000 })
+  await installFakeVideo(page)
+  await pause(page, 1800)
+  // 2. Some words are hidden at random: type what you hear. The scene knows the sentence, so it
+  // types the right word in each blank, with one slip on the last one.
+  const words = DEMO_CUES[0]!.text.split(/\s+/).map((w) => w.replace(/[^\w']/g, ''))
+  const hidden = await page
+    .getByTestId('dictation-sheet')
+    .locator(':scope > span')
+    .evaluateAll((spans) => spans.map((s, i) => (s.querySelector('input') ? i : -1)).filter((i) => i >= 0))
+  expect(hidden.length).toBeGreaterThan(0)
+  for (const [blank, token] of hidden.entries()) {
+    const answer = words[token]!
+    const typed = blank === hidden.length - 1 ? answer.slice(0, -1) + 'x' : answer
+    await type(page, `dictation-blank-${blank}`, typed)
+    await pause(page, 500)
+  }
+  await pause(page, 600)
+  // 3. Check: each blank is graded and a wrong one shows the answer.
+  await page.getByTestId('dictation-check').click()
+  await expect(page.getByTestId('dictation-score')).toBeVisible()
+  await pause(page, 3200)
+  await rec.save('dictation')
   await app.close()
 })
 

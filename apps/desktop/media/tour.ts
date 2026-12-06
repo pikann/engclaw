@@ -54,6 +54,14 @@ const PARTS: Part[] = [
     speed: 1.8,
   },
   {
+    scene: 'dictation',
+    title: 'Dictation',
+    text: 'Type the words you hear in a YouTube video, then check',
+    from: 1,
+    to: 14,
+    speed: 1.8,
+  },
+  {
     scene: 'game',
     title: 'Pronunciation game',
     text: 'Clear chapters one word at a time and collect stars',
