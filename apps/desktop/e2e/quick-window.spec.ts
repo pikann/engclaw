@@ -44,7 +44,11 @@ test('the quick window is on every Space and above other windows', async () => {
     (window as unknown as { engclaw: { quick: { open(): Promise<null> } } }).engclaw.quick.open(),
   )
   await expect.poll(() => quickInfo(app)).not.toBeNull()
-  expect(await quickInfo(app)).toMatchObject({ allWorkspaces: true, onTop: true })
+  // Spaces are a macOS concept: Electron's setVisibleOnAllWorkspaces is a no-op on Windows and
+  // reports false there, so only the always-on-top part is checked elsewhere.
+  const info = await quickInfo(app)
+  expect(info).toMatchObject({ onTop: true })
+  if (process.platform === 'darwin') expect(info).toMatchObject({ allWorkspaces: true })
   await app.close()
 })
 
