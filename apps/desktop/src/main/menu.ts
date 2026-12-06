@@ -2,6 +2,7 @@ import { app, BrowserWindow, Menu, dialog, type MenuItemConstructorOptions } fro
 import { pickerLocales, localeName, type Locale } from '@engclaw/i18n'
 import { IPC } from '@engclaw/ipc-contract'
 import { t } from './i18n'
+import { checkForUpdatesFromMenu } from './updater'
 
 /** Up to this many languages the menu lists them all; beyond it one item opens the searchable picker. */
 const MENU_LIST_LIMIT = 8
@@ -16,6 +17,7 @@ export function buildMenu(current: Locale, onLanguage: (l: Locale) => void): voi
             label: name,
             submenu: [
               { role: 'about', label: t('menu.about', { name }) },
+              { label: t('menu.checkForUpdates'), click: () => void checkForUpdatesFromMenu() },
               { type: 'separator' },
               { role: 'quit', label: t('menu.quit', { name }) },
             ],
@@ -78,6 +80,16 @@ export function buildMenu(current: Locale, onLanguage: (l: Locale) => void): voi
         { role: 'zoom', label: t('menu.zoom') },
       ],
     },
+    ...(isMac
+      ? []
+      : [
+          {
+            label: t('menu.help'),
+            submenu: [
+              { label: t('menu.checkForUpdates'), click: () => void checkForUpdatesFromMenu() },
+            ],
+          } as MenuItemConstructorOptions,
+        ]),
   ]
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }
