@@ -1366,5 +1366,44 @@
       "login": "Lancer à l’ouverture de session",
       "loginHint": "Démarre dans la zone de notification sans ouvrir la fenêtre."
     }
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "hint": "Les touches fonctionnent quand aucun champ de texte ni dialogue n'a le focus, sauf celles avec Ctrl/⌘.",
+    "scope": {
+      "app": "Partout",
+      "shadowing": "Shadowing",
+      "dictation": "Dictée",
+      "translate": "Traduire"
+    },
+    "action": {
+      "shadow.toggle": "Lecture / Pause",
+      "shadow.back": "Phrase précédente",
+      "shadow.next": "Phrase suivante",
+      "shadow.replay": "Rejouer la phrase",
+      "shadow.speedDown": "Vitesse de lecture −",
+      "shadow.speedUp": "Vitesse de lecture +",
+      "shadow.repeatDown": "Lectures −",
+      "shadow.repeatUp": "Lectures +",
+      "shadow.autoDown": "Continuer automatiquement −",
+      "shadow.autoUp": "Continuer automatiquement +",
+      "shadow.rail": "Transcription",
+      "shadow.record": "Enregistrer mon essai",
+      "shadow.ipa": "API",
+      "shadow.prosody": "Guide de prosodie",
+      "dictation.back": "Phrase précédente",
+      "dictation.next": "Phrase suivante",
+      "dictation.replay": "Rejouer la phrase",
+      "dictation.toggle": "Lecture / Pause",
+      "dictation.check": "Vérifier",
+      "dictation.cycleRepeat": "Lectures",
+      "translate.run": "Traduire",
+      "dictation.backKey": "Phrase précédente",
+      "dictation.nextKey": "Phrase suivante",
+      "dictation.replayKey": "Rejouer la phrase",
+      "dictation.enter": "Vérifier → Phrase suivante",
+      "dictation.nextBlank": "Trou suivant",
+      "app.shortcuts": "Raccourcis clavier"
+    }
   }
 }

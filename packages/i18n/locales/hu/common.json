@@ -1352,5 +1352,44 @@
       "login": "Indítás bejelentkezéskor",
       "loginHint": "A tálcán indul, az ablak megnyitása nélkül."
     }
+  },
+  "shortcuts": {
+    "title": "Billentyűparancsok",
+    "hint": "A billentyűk akkor működnek, ha nincs fókuszban szövegmező vagy párbeszédablak, kivéve a Ctrl/⌘ kombinációkat.",
+    "scope": {
+      "app": "Bárhol",
+      "shadowing": "Shadowing",
+      "dictation": "Tollbamondás",
+      "translate": "Fordítás"
+    },
+    "action": {
+      "shadow.toggle": "Lejátszás / Szünet",
+      "shadow.back": "Előző mondat",
+      "shadow.next": "Következő mondat",
+      "shadow.replay": "Mondat újralejátszása",
+      "shadow.speedDown": "Lejátszási sebesség −",
+      "shadow.speedUp": "Lejátszási sebesség +",
+      "shadow.repeatDown": "Lejátszások −",
+      "shadow.repeatUp": "Lejátszások +",
+      "shadow.autoDown": "Automatikus folytatás −",
+      "shadow.autoUp": "Automatikus folytatás +",
+      "shadow.rail": "Átirat",
+      "shadow.record": "A próbálkozásom felvétele",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prozódiaútmutató",
+      "dictation.back": "Előző mondat",
+      "dictation.next": "Következő mondat",
+      "dictation.replay": "Mondat újralejátszása",
+      "dictation.toggle": "Lejátszás / Szünet",
+      "dictation.check": "Ellenőrzés",
+      "dictation.cycleRepeat": "Lejátszások",
+      "translate.run": "Fordítás",
+      "dictation.backKey": "Előző mondat",
+      "dictation.nextKey": "Következő mondat",
+      "dictation.replayKey": "Mondat újralejátszása",
+      "dictation.enter": "Ellenőrzés → Következő mondat",
+      "dictation.nextBlank": "Következő hézag",
+      "app.shortcuts": "Billentyűparancsok"
+    }
   }
 }

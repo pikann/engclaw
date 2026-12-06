@@ -1380,5 +1380,44 @@
       "login": "Запускати під час входу",
       "loginHint": "Запускається в лотку, не відкриваючи вікно."
     }
+  },
+  "shortcuts": {
+    "title": "Гарячі клавіші",
+    "hint": "Клавіші працюють, коли фокус не в текстовому полі чи діалозі, окрім сполучень із Ctrl/⌘.",
+    "scope": {
+      "app": "Скрізь",
+      "shadowing": "Shadowing",
+      "dictation": "Диктант",
+      "translate": "Переклад"
+    },
+    "action": {
+      "shadow.toggle": "Відтворити / Пауза",
+      "shadow.back": "Попереднє речення",
+      "shadow.next": "Наступне речення",
+      "shadow.replay": "Повторити речення",
+      "shadow.speedDown": "Швидкість відтворення −",
+      "shadow.speedUp": "Швидкість відтворення +",
+      "shadow.repeatDown": "Відтворень −",
+      "shadow.repeatUp": "Відтворень +",
+      "shadow.autoDown": "Продовжувати автоматично −",
+      "shadow.autoUp": "Продовжувати автоматично +",
+      "shadow.rail": "Транскрипція",
+      "shadow.record": "Записати мою спробу",
+      "shadow.ipa": "МФА",
+      "shadow.prosody": "Підказка з просодії",
+      "dictation.back": "Попереднє речення",
+      "dictation.next": "Наступне речення",
+      "dictation.replay": "Повторити речення",
+      "dictation.toggle": "Відтворити / Пауза",
+      "dictation.check": "Перевірити",
+      "dictation.cycleRepeat": "Відтворень",
+      "translate.run": "Перекласти",
+      "dictation.backKey": "Попереднє речення",
+      "dictation.nextKey": "Наступне речення",
+      "dictation.replayKey": "Повторити речення",
+      "dictation.enter": "Перевірити → Наступне речення",
+      "dictation.nextBlank": "Наступний пропуск",
+      "app.shortcuts": "Гарячі клавіші"
+    }
   }
 }

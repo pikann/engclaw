@@ -1352,5 +1352,44 @@
       "login": "உள்நுழையும்போது தொடங்கு",
       "loginHint": "சாளரத்தைத் திறக்காமல் தட்டில் தொடங்கும்."
     }
+  },
+  "shortcuts": {
+    "title": "விசைப்பலகை குறுக்குவழிகள்",
+    "hint": "உரைப் புலம் அல்லது உரையாடல் பெட்டியில் கவனம் இல்லாதபோது விசைகள் செயல்படும்; Ctrl/⌘ விசைகள் விதிவிலக்கு.",
+    "scope": {
+      "app": "எங்கும்",
+      "shadowing": "Shadowing",
+      "dictation": "சொல்வதெழுதுதல்",
+      "translate": "மொழிபெயர்ப்பு"
+    },
+    "action": {
+      "shadow.toggle": "இயக்கு / இடைநிறுத்து",
+      "shadow.back": "முந்தைய வாக்கியம்",
+      "shadow.next": "அடுத்த வாக்கியம்",
+      "shadow.replay": "வாக்கியத்தை மீண்டும் இயக்கு",
+      "shadow.speedDown": "இயக்க வேகம் −",
+      "shadow.speedUp": "இயக்க வேகம் +",
+      "shadow.repeatDown": "இயக்கங்கள் −",
+      "shadow.repeatUp": "இயக்கங்கள் +",
+      "shadow.autoDown": "தானாகத் தொடர் −",
+      "shadow.autoUp": "தானாகத் தொடர் +",
+      "shadow.rail": "படியெடுப்பு",
+      "shadow.record": "என் முயற்சியைப் பதிவுசெய்",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "ஒலிப்பியல் வழிகாட்டி",
+      "dictation.back": "முந்தைய வாக்கியம்",
+      "dictation.next": "அடுத்த வாக்கியம்",
+      "dictation.replay": "வாக்கியத்தை மீண்டும் இயக்கு",
+      "dictation.toggle": "இயக்கு / இடைநிறுத்து",
+      "dictation.check": "சரிபார்",
+      "dictation.cycleRepeat": "இயக்கங்கள்",
+      "translate.run": "மொழிபெயர்",
+      "dictation.backKey": "முந்தைய வாக்கியம்",
+      "dictation.nextKey": "அடுத்த வாக்கியம்",
+      "dictation.replayKey": "வாக்கியத்தை மீண்டும் இயக்கு",
+      "dictation.enter": "சரிபார் → அடுத்த வாக்கியம்",
+      "dictation.nextBlank": "அடுத்த வெற்றிடம்",
+      "app.shortcuts": "விசைப்பலகை குறுக்குவழிகள்"
+    }
   }
 }

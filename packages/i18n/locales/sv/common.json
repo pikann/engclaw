@@ -1352,5 +1352,44 @@
       "login": "Starta vid inloggning",
       "loginHint": "Startar i systemfältet utan att öppna fönstret."
     }
+  },
+  "shortcuts": {
+    "title": "Kortkommandon",
+    "hint": "Tangenterna fungerar när inget textfält eller dialogruta har fokus, utom de med Ctrl/⌘.",
+    "scope": {
+      "app": "Överallt",
+      "shadowing": "Shadowing",
+      "dictation": "Diktamen",
+      "translate": "Översätt"
+    },
+    "action": {
+      "shadow.toggle": "Spela upp / Pausa",
+      "shadow.back": "Föregående mening",
+      "shadow.next": "Nästa mening",
+      "shadow.replay": "Spela upp meningen igen",
+      "shadow.speedDown": "Uppspelningshastighet −",
+      "shadow.speedUp": "Uppspelningshastighet +",
+      "shadow.repeatDown": "Uppspelningar −",
+      "shadow.repeatUp": "Uppspelningar +",
+      "shadow.autoDown": "Fortsätt automatiskt −",
+      "shadow.autoUp": "Fortsätt automatiskt +",
+      "shadow.rail": "Utskrift",
+      "shadow.record": "Spela in mitt försök",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodiguide",
+      "dictation.back": "Föregående mening",
+      "dictation.next": "Nästa mening",
+      "dictation.replay": "Spela upp meningen igen",
+      "dictation.toggle": "Spela upp / Pausa",
+      "dictation.check": "Kontrollera",
+      "dictation.cycleRepeat": "Uppspelningar",
+      "translate.run": "Översätt",
+      "dictation.backKey": "Föregående mening",
+      "dictation.nextKey": "Nästa mening",
+      "dictation.replayKey": "Spela upp meningen igen",
+      "dictation.enter": "Kontrollera → Nästa mening",
+      "dictation.nextBlank": "Nästa lucka",
+      "app.shortcuts": "Kortkommandon"
+    }
   }
 }

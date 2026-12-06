@@ -1344,5 +1344,44 @@
       "login": "Khởi động khi đăng nhập",
       "loginHint": "Chạy trong khay mà không mở cửa sổ."
     }
+  },
+  "shortcuts": {
+    "title": "Phím tắt",
+    "hint": "Các phím hoạt động khi không có ô nhập văn bản hay hộp thoại nào đang được chọn, trừ các phím có Ctrl/⌘.",
+    "scope": {
+      "app": "Mọi nơi",
+      "shadowing": "Nhại giọng",
+      "dictation": "Nghe chép",
+      "translate": "Dịch"
+    },
+    "action": {
+      "shadow.toggle": "Phát / Tạm dừng",
+      "shadow.back": "Câu trước",
+      "shadow.next": "Câu tiếp theo",
+      "shadow.replay": "Phát lại câu",
+      "shadow.speedDown": "Tốc độ phát −",
+      "shadow.speedUp": "Tốc độ phát +",
+      "shadow.repeatDown": "Số lần phát −",
+      "shadow.repeatUp": "Số lần phát +",
+      "shadow.autoDown": "Tự chuyển câu −",
+      "shadow.autoUp": "Tự chuyển câu +",
+      "shadow.rail": "Phụ đề",
+      "shadow.record": "Ghi âm lượt nói",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Hướng dẫn ngữ điệu",
+      "dictation.back": "Câu trước",
+      "dictation.next": "Câu tiếp theo",
+      "dictation.replay": "Phát lại câu",
+      "dictation.toggle": "Phát / Tạm dừng",
+      "dictation.check": "Kiểm tra",
+      "dictation.cycleRepeat": "Số lần phát",
+      "translate.run": "Dịch",
+      "dictation.backKey": "Câu trước",
+      "dictation.nextKey": "Câu tiếp theo",
+      "dictation.replayKey": "Phát lại câu",
+      "dictation.enter": "Kiểm tra → Câu tiếp theo",
+      "dictation.nextBlank": "Ô trống tiếp theo",
+      "app.shortcuts": "Phím tắt"
+    }
   }
 }

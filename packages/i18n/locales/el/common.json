@@ -1352,5 +1352,44 @@
       "login": "Εκκίνηση κατά τη σύνδεση",
       "loginHint": "Ξεκινά στην περιοχή ειδοποιήσεων χωρίς να ανοίγει το παράθυρο."
     }
+  },
+  "shortcuts": {
+    "title": "Συντομεύσεις πληκτρολογίου",
+    "hint": "Τα πλήκτρα λειτουργούν όταν δεν έχει εστίαση πεδίο κειμένου ή διάλογος, εκτός από αυτά με Ctrl/⌘.",
+    "scope": {
+      "app": "Παντού",
+      "shadowing": "Shadowing",
+      "dictation": "Υπαγόρευση",
+      "translate": "Μετάφραση"
+    },
+    "action": {
+      "shadow.toggle": "Αναπαραγωγή / Παύση",
+      "shadow.back": "Προηγούμενη πρόταση",
+      "shadow.next": "Επόμενη πρόταση",
+      "shadow.replay": "Επανάληψη πρότασης",
+      "shadow.speedDown": "Ταχύτητα αναπαραγωγής −",
+      "shadow.speedUp": "Ταχύτητα αναπαραγωγής +",
+      "shadow.repeatDown": "Αναπαραγωγές −",
+      "shadow.repeatUp": "Αναπαραγωγές +",
+      "shadow.autoDown": "Αυτόματη συνέχεια −",
+      "shadow.autoUp": "Αυτόματη συνέχεια +",
+      "shadow.rail": "Απομαγνητοφώνηση",
+      "shadow.record": "Ηχογράφηση της προσπάθειάς μου",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Οδηγός προσωδίας",
+      "dictation.back": "Προηγούμενη πρόταση",
+      "dictation.next": "Επόμενη πρόταση",
+      "dictation.replay": "Επανάληψη πρότασης",
+      "dictation.toggle": "Αναπαραγωγή / Παύση",
+      "dictation.check": "Έλεγχος",
+      "dictation.cycleRepeat": "Αναπαραγωγές",
+      "translate.run": "Μετάφραση",
+      "dictation.backKey": "Προηγούμενη πρόταση",
+      "dictation.nextKey": "Επόμενη πρόταση",
+      "dictation.replayKey": "Επανάληψη πρότασης",
+      "dictation.enter": "Έλεγχος → Επόμενη πρόταση",
+      "dictation.nextBlank": "Επόμενο κενό",
+      "app.shortcuts": "Συντομεύσεις πληκτρολογίου"
+    }
   }
 }

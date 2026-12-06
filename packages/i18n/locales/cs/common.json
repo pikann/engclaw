@@ -1380,5 +1380,44 @@
       "login": "Spouštět po přihlášení",
       "loginHint": "Spustí se v oznamovací oblasti bez otevření okna."
     }
+  },
+  "shortcuts": {
+    "title": "Klávesové zkratky",
+    "hint": "Klávesy fungují, když není aktivní textové pole ani dialog, kromě těch s Ctrl/⌘.",
+    "scope": {
+      "app": "Všude",
+      "shadowing": "Shadowing",
+      "dictation": "Diktát",
+      "translate": "Překlad"
+    },
+    "action": {
+      "shadow.toggle": "Přehrát / Pozastavit",
+      "shadow.back": "Předchozí věta",
+      "shadow.next": "Další věta",
+      "shadow.replay": "Přehrát větu znovu",
+      "shadow.speedDown": "Rychlost přehrávání −",
+      "shadow.speedUp": "Rychlost přehrávání +",
+      "shadow.repeatDown": "Přehrání −",
+      "shadow.repeatUp": "Přehrání +",
+      "shadow.autoDown": "Pokračovat automaticky −",
+      "shadow.autoUp": "Pokračovat automaticky +",
+      "shadow.rail": "Přepis",
+      "shadow.record": "Nahrát můj pokus",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Průvodce prozodií",
+      "dictation.back": "Předchozí věta",
+      "dictation.next": "Další věta",
+      "dictation.replay": "Přehrát větu znovu",
+      "dictation.toggle": "Přehrát / Pozastavit",
+      "dictation.check": "Zkontrolovat",
+      "dictation.cycleRepeat": "Přehrání",
+      "translate.run": "Přeložit",
+      "dictation.backKey": "Předchozí věta",
+      "dictation.nextKey": "Další věta",
+      "dictation.replayKey": "Přehrát větu znovu",
+      "dictation.enter": "Zkontrolovat → Další věta",
+      "dictation.nextBlank": "Další prázdné pole",
+      "app.shortcuts": "Klávesové zkratky"
+    }
   }
 }

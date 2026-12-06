@@ -1352,5 +1352,44 @@
       "login": "Magsimula sa pag-log in",
       "loginHint": "Nagsisimula sa tray nang hindi binubuksan ang window."
     }
+  },
+  "shortcuts": {
+    "title": "Mga shortcut sa keyboard",
+    "hint": "Gumagana ang mga key kapag walang text field o dialog na naka-focus, maliban sa mga may Ctrl/⌘.",
+    "scope": {
+      "app": "Kahit saan",
+      "shadowing": "Shadowing",
+      "dictation": "Diktasyon",
+      "translate": "Isalin"
+    },
+    "action": {
+      "shadow.toggle": "I-play / I-pause",
+      "shadow.back": "Nakaraang pangungusap",
+      "shadow.next": "Susunod na pangungusap",
+      "shadow.replay": "I-replay ang pangungusap",
+      "shadow.speedDown": "Bilis ng pagpapatugtog −",
+      "shadow.speedUp": "Bilis ng pagpapatugtog +",
+      "shadow.repeatDown": "Mga pagpapatugtog −",
+      "shadow.repeatUp": "Mga pagpapatugtog +",
+      "shadow.autoDown": "Awtomatikong magpatuloy −",
+      "shadow.autoUp": "Awtomatikong magpatuloy +",
+      "shadow.rail": "Transcript",
+      "shadow.record": "I-record ang aking pagsubok",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Gabay sa prosody",
+      "dictation.back": "Nakaraang pangungusap",
+      "dictation.next": "Susunod na pangungusap",
+      "dictation.replay": "I-replay ang pangungusap",
+      "dictation.toggle": "I-play / I-pause",
+      "dictation.check": "Suriin",
+      "dictation.cycleRepeat": "Mga pagpapatugtog",
+      "translate.run": "Isalin",
+      "dictation.backKey": "Nakaraang pangungusap",
+      "dictation.nextKey": "Susunod na pangungusap",
+      "dictation.replayKey": "I-replay ang pangungusap",
+      "dictation.enter": "Suriin → Susunod na pangungusap",
+      "dictation.nextBlank": "Susunod na patlang",
+      "app.shortcuts": "Mga shortcut sa keyboard"
+    }
   }
 }

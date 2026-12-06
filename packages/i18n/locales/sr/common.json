@@ -1366,5 +1366,44 @@
       "login": "Покрени при пријави",
       "loginHint": "Покреће се у палети без отварања прозора."
     }
+  },
+  "shortcuts": {
+    "title": "Пречице на тастатури",
+    "hint": "Тастери раде када фокус није у пољу за текст или дијалогу, осим оних са Ctrl/⌘.",
+    "scope": {
+      "app": "Свуда",
+      "shadowing": "Shadowing",
+      "dictation": "Диктат",
+      "translate": "Превод"
+    },
+    "action": {
+      "shadow.toggle": "Пусти / Паузирај",
+      "shadow.back": "Претходна реченица",
+      "shadow.next": "Следећа реченица",
+      "shadow.replay": "Пусти реченицу поново",
+      "shadow.speedDown": "Брзина пуштања −",
+      "shadow.speedUp": "Брзина пуштања +",
+      "shadow.repeatDown": "Пуштања −",
+      "shadow.repeatUp": "Пуштања +",
+      "shadow.autoDown": "Настави аутоматски −",
+      "shadow.autoUp": "Настави аутоматски +",
+      "shadow.rail": "Препис",
+      "shadow.record": "Сними мој покушај",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Водич кроз прозодију",
+      "dictation.back": "Претходна реченица",
+      "dictation.next": "Следећа реченица",
+      "dictation.replay": "Пусти реченицу поново",
+      "dictation.toggle": "Пусти / Паузирај",
+      "dictation.check": "Провери",
+      "dictation.cycleRepeat": "Пуштања",
+      "translate.run": "Преведи",
+      "dictation.backKey": "Претходна реченица",
+      "dictation.nextKey": "Следећа реченица",
+      "dictation.replayKey": "Пусти реченицу поново",
+      "dictation.enter": "Провери → Следећа реченица",
+      "dictation.nextBlank": "Следеће празно поље",
+      "app.shortcuts": "Пречице на тастатури"
+    }
   }
 }

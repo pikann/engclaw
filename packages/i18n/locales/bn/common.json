@@ -1352,5 +1352,44 @@
       "login": "লগ-ইনের সময় চালু করুন",
       "loginHint": "উইন্ডো না খুলে ট্রেতে চালু হয়।"
     }
+  },
+  "shortcuts": {
+    "title": "কীবোর্ড শর্টকাট",
+    "hint": "কোনো টেক্সট ফিল্ড বা ডায়ালগে ফোকাস না থাকলে কীগুলো কাজ করে; Ctrl/⌘ দিয়ে শুরু হওয়াগুলো ছাড়া।",
+    "scope": {
+      "app": "যেকোনো জায়গায়",
+      "shadowing": "Shadowing",
+      "dictation": "শ্রুতিলিখন",
+      "translate": "অনুবাদ"
+    },
+    "action": {
+      "shadow.toggle": "চালান / বিরতি",
+      "shadow.back": "আগের বাক্য",
+      "shadow.next": "পরের বাক্য",
+      "shadow.replay": "বাক্য আবার চালান",
+      "shadow.speedDown": "প্লেব্যাকের গতি −",
+      "shadow.speedUp": "প্লেব্যাকের গতি +",
+      "shadow.repeatDown": "প্লেব্যাক −",
+      "shadow.repeatUp": "প্লেব্যাক +",
+      "shadow.autoDown": "স্বয়ংক্রিয়ভাবে চালিয়ে যান −",
+      "shadow.autoUp": "স্বয়ংক্রিয়ভাবে চালিয়ে যান +",
+      "shadow.rail": "প্রতিলিপি",
+      "shadow.record": "আমার প্রচেষ্টা রেকর্ড করুন",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "প্রসডি গাইড",
+      "dictation.back": "আগের বাক্য",
+      "dictation.next": "পরের বাক্য",
+      "dictation.replay": "বাক্য আবার চালান",
+      "dictation.toggle": "চালান / বিরতি",
+      "dictation.check": "পরীক্ষা",
+      "dictation.cycleRepeat": "প্লেব্যাক",
+      "translate.run": "অনুবাদ করুন",
+      "dictation.backKey": "আগের বাক্য",
+      "dictation.nextKey": "পরের বাক্য",
+      "dictation.replayKey": "বাক্য আবার চালান",
+      "dictation.enter": "পরীক্ষা → পরের বাক্য",
+      "dictation.nextBlank": "পরবর্তী ফাঁকা ঘর",
+      "app.shortcuts": "কীবোর্ড শর্টকাট"
+    }
   }
 }

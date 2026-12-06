@@ -1338,5 +1338,44 @@
       "login": "Mulai saat masuk",
       "loginHint": "Mulai di baki tanpa membuka jendela."
     }
+  },
+  "shortcuts": {
+    "title": "Pintasan keyboard",
+    "hint": "Tombol berfungsi saat tidak ada kolom teks atau dialog yang aktif, kecuali yang memakai Ctrl/⌘.",
+    "scope": {
+      "app": "Di mana saja",
+      "shadowing": "Shadowing",
+      "dictation": "Dikte",
+      "translate": "Terjemahkan"
+    },
+    "action": {
+      "shadow.toggle": "Putar / Jeda",
+      "shadow.back": "Kalimat sebelumnya",
+      "shadow.next": "Kalimat berikutnya",
+      "shadow.replay": "Ulangi kalimat",
+      "shadow.speedDown": "Kecepatan pemutaran −",
+      "shadow.speedUp": "Kecepatan pemutaran +",
+      "shadow.repeatDown": "Pemutaran −",
+      "shadow.repeatUp": "Pemutaran +",
+      "shadow.autoDown": "Lanjut otomatis −",
+      "shadow.autoUp": "Lanjut otomatis +",
+      "shadow.rail": "Transkrip",
+      "shadow.record": "Rekam percobaan saya",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Panduan prosodi",
+      "dictation.back": "Kalimat sebelumnya",
+      "dictation.next": "Kalimat berikutnya",
+      "dictation.replay": "Ulangi kalimat",
+      "dictation.toggle": "Putar / Jeda",
+      "dictation.check": "Periksa",
+      "dictation.cycleRepeat": "Pemutaran",
+      "translate.run": "Terjemahkan",
+      "dictation.backKey": "Kalimat sebelumnya",
+      "dictation.nextKey": "Kalimat berikutnya",
+      "dictation.replayKey": "Ulangi kalimat",
+      "dictation.enter": "Periksa → Kalimat berikutnya",
+      "dictation.nextBlank": "Kolom kosong berikutnya",
+      "app.shortcuts": "Pintasan keyboard"
+    }
   }
 }

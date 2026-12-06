@@ -1366,5 +1366,44 @@
       "login": "Inicia en iniciar la sessió",
       "loginHint": "S’inicia a la safata sense obrir la finestra."
     }
+  },
+  "shortcuts": {
+    "title": "Dreceres de teclat",
+    "hint": "Les tecles funcionen quan cap camp de text ni diàleg té el focus, tret de les de Ctrl/⌘.",
+    "scope": {
+      "app": "A qualsevol lloc",
+      "shadowing": "Shadowing",
+      "dictation": "Dictat",
+      "translate": "Tradueix"
+    },
+    "action": {
+      "shadow.toggle": "Reprodueix / Pausa",
+      "shadow.back": "Frase anterior",
+      "shadow.next": "Frase següent",
+      "shadow.replay": "Reprodueix la frase de nou",
+      "shadow.speedDown": "Velocitat de reproducció −",
+      "shadow.speedUp": "Velocitat de reproducció +",
+      "shadow.repeatDown": "Reproduccions −",
+      "shadow.repeatUp": "Reproduccions +",
+      "shadow.autoDown": "Continua automàticament −",
+      "shadow.autoUp": "Continua automàticament +",
+      "shadow.rail": "Transcripció",
+      "shadow.record": "Enregistra el meu intent",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Guia de prosòdia",
+      "dictation.back": "Frase anterior",
+      "dictation.next": "Frase següent",
+      "dictation.replay": "Reprodueix la frase de nou",
+      "dictation.toggle": "Reprodueix / Pausa",
+      "dictation.check": "Comprova",
+      "dictation.cycleRepeat": "Reproduccions",
+      "translate.run": "Tradueix",
+      "dictation.backKey": "Frase anterior",
+      "dictation.nextKey": "Frase següent",
+      "dictation.replayKey": "Reprodueix la frase de nou",
+      "dictation.enter": "Comprova → Frase següent",
+      "dictation.nextBlank": "Següent espai en blanc",
+      "app.shortcuts": "Dreceres de teclat"
+    }
   }
 }

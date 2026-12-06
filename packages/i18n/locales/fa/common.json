@@ -1352,5 +1352,44 @@
       "login": "اجرا هنگام ورود",
       "loginHint": "بدون باز کردن پنجره در سینی اجرا می‌شود."
     }
+  },
+  "shortcuts": {
+    "title": "میان‌برهای صفحه‌کلید",
+    "hint": "وقتی فوکوس روی فیلد متنی یا گفتگو نیست کلیدها کار می‌کنند، به‌جز کلیدهای Ctrl/⌘.",
+    "scope": {
+      "app": "همه‌جا",
+      "shadowing": "Shadowing",
+      "dictation": "دیکته",
+      "translate": "ترجمه"
+    },
+    "action": {
+      "shadow.toggle": "پخش / مکث",
+      "shadow.back": "جملهٔ قبلی",
+      "shadow.next": "جملهٔ بعدی",
+      "shadow.replay": "پخش دوبارهٔ جمله",
+      "shadow.speedDown": "سرعت پخش −",
+      "shadow.speedUp": "سرعت پخش +",
+      "shadow.repeatDown": "دفعات پخش −",
+      "shadow.repeatUp": "دفعات پخش +",
+      "shadow.autoDown": "ادامهٔ خودکار −",
+      "shadow.autoUp": "ادامهٔ خودکار +",
+      "shadow.rail": "متن پیاده‌شده",
+      "shadow.record": "ضبط تلاش من",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "راهنمای نواخت و آهنگ",
+      "dictation.back": "جملهٔ قبلی",
+      "dictation.next": "جملهٔ بعدی",
+      "dictation.replay": "پخش دوبارهٔ جمله",
+      "dictation.toggle": "پخش / مکث",
+      "dictation.check": "بررسی",
+      "dictation.cycleRepeat": "دفعات پخش",
+      "translate.run": "ترجمه کن",
+      "dictation.backKey": "جملهٔ قبلی",
+      "dictation.nextKey": "جملهٔ بعدی",
+      "dictation.replayKey": "پخش دوبارهٔ جمله",
+      "dictation.enter": "بررسی → جملهٔ بعدی",
+      "dictation.nextBlank": "جای خالی بعدی",
+      "app.shortcuts": "میان‌برهای صفحه‌کلید"
+    }
   }
 }

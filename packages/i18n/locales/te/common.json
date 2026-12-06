@@ -1352,5 +1352,44 @@
       "login": "లాగిన్ అయినప్పుడు ప్రారంభించు",
       "loginHint": "విండో తెరవకుండా ట్రేలో ప్రారంభమవుతుంది."
     }
+  },
+  "shortcuts": {
+    "title": "కీబోర్డ్ షార్ట్‌కట్‌లు",
+    "hint": "టెక్స్ట్ ఫీల్డ్ లేదా డైలాగ్‌పై ఫోకస్ లేనప్పుడు కీలు పనిచేస్తాయి; Ctrl/⌘ కీలు మినహా.",
+    "scope": {
+      "app": "ఎక్కడైనా",
+      "shadowing": "Shadowing",
+      "dictation": "డిక్టేషన్",
+      "translate": "అనువాదం"
+    },
+    "action": {
+      "shadow.toggle": "ప్లే / పాజ్",
+      "shadow.back": "మునుపటి వాక్యం",
+      "shadow.next": "తదుపరి వాక్యం",
+      "shadow.replay": "వాక్యాన్ని మళ్లీ ప్లే చేయి",
+      "shadow.speedDown": "ప్లేబ్యాక్ వేగం −",
+      "shadow.speedUp": "ప్లేబ్యాక్ వేగం +",
+      "shadow.repeatDown": "ప్లేలు −",
+      "shadow.repeatUp": "ప్లేలు +",
+      "shadow.autoDown": "ఆటోమేటిక్‌గా కొనసాగించు −",
+      "shadow.autoUp": "ఆటోమేటిక్‌గా కొనసాగించు +",
+      "shadow.rail": "ట్రాన్స్‌క్రిప్ట్",
+      "shadow.record": "నా ప్రయత్నాన్ని రికార్డ్ చేయి",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "ప్రాసోడీ గైడ్",
+      "dictation.back": "మునుపటి వాక్యం",
+      "dictation.next": "తదుపరి వాక్యం",
+      "dictation.replay": "వాక్యాన్ని మళ్లీ ప్లే చేయి",
+      "dictation.toggle": "ప్లే / పాజ్",
+      "dictation.check": "తనిఖీ చేయి",
+      "dictation.cycleRepeat": "ప్లేలు",
+      "translate.run": "అనువదించు",
+      "dictation.backKey": "మునుపటి వాక్యం",
+      "dictation.nextKey": "తదుపరి వాక్యం",
+      "dictation.replayKey": "వాక్యాన్ని మళ్లీ ప్లే చేయి",
+      "dictation.enter": "తనిఖీ చేయి → తదుపరి వాక్యం",
+      "dictation.nextBlank": "తదుపరి ఖాళీ",
+      "app.shortcuts": "కీబోర్డ్ షార్ట్‌కట్‌లు"
+    }
   }
 }

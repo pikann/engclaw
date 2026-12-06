@@ -1338,5 +1338,44 @@
       "login": "登入時啟動",
       "loginHint": "在系統匣中啟動，不開啟視窗。"
     }
+  },
+  "shortcuts": {
+    "title": "鍵盤快速鍵",
+    "hint": "當沒有文字欄位或對話框取得焦點時按鍵才會生效，帶有 Ctrl/⌘ 的按鍵除外。",
+    "scope": {
+      "app": "任何位置",
+      "shadowing": "跟讀",
+      "dictation": "聽寫",
+      "translate": "翻譯"
+    },
+    "action": {
+      "shadow.toggle": "播放 / 暫停",
+      "shadow.back": "上一句",
+      "shadow.next": "下一句",
+      "shadow.replay": "重播句子",
+      "shadow.speedDown": "播放速度 −",
+      "shadow.speedUp": "播放速度 +",
+      "shadow.repeatDown": "播放次數 −",
+      "shadow.repeatUp": "播放次數 +",
+      "shadow.autoDown": "自動繼續 −",
+      "shadow.autoUp": "自動繼續 +",
+      "shadow.rail": "逐字稿",
+      "shadow.record": "錄製我的嘗試",
+      "shadow.ipa": "國際音標",
+      "shadow.prosody": "韻律指南",
+      "dictation.back": "上一句",
+      "dictation.next": "下一句",
+      "dictation.replay": "重播句子",
+      "dictation.toggle": "播放 / 暫停",
+      "dictation.check": "檢查",
+      "dictation.cycleRepeat": "播放次數",
+      "translate.run": "翻譯",
+      "dictation.backKey": "上一句",
+      "dictation.nextKey": "下一句",
+      "dictation.replayKey": "重播句子",
+      "dictation.enter": "檢查 → 下一句",
+      "dictation.nextBlank": "下一個空格",
+      "app.shortcuts": "鍵盤快速鍵"
+    }
   }
 }

@@ -1380,5 +1380,44 @@
       "login": "Запускать при входе в систему",
       "loginHint": "Запускается в трее, не открывая окно."
     }
+  },
+  "shortcuts": {
+    "title": "Горячие клавиши",
+    "hint": "Клавиши работают, когда фокус не в текстовом поле или диалоге, кроме сочетаний с Ctrl/⌘.",
+    "scope": {
+      "app": "Везде",
+      "shadowing": "Shadowing",
+      "dictation": "Диктант",
+      "translate": "Перевод"
+    },
+    "action": {
+      "shadow.toggle": "Воспроизвести / Пауза",
+      "shadow.back": "Предыдущее предложение",
+      "shadow.next": "Следующее предложение",
+      "shadow.replay": "Повторить предложение",
+      "shadow.speedDown": "Скорость воспроизведения −",
+      "shadow.speedUp": "Скорость воспроизведения +",
+      "shadow.repeatDown": "Воспроизведений −",
+      "shadow.repeatUp": "Воспроизведений +",
+      "shadow.autoDown": "Продолжать автоматически −",
+      "shadow.autoUp": "Продолжать автоматически +",
+      "shadow.rail": "Транскрипция",
+      "shadow.record": "Записать мою попытку",
+      "shadow.ipa": "МФА",
+      "shadow.prosody": "Подсказка по просодии",
+      "dictation.back": "Предыдущее предложение",
+      "dictation.next": "Следующее предложение",
+      "dictation.replay": "Повторить предложение",
+      "dictation.toggle": "Воспроизвести / Пауза",
+      "dictation.check": "Проверить",
+      "dictation.cycleRepeat": "Воспроизведений",
+      "translate.run": "Перевести",
+      "dictation.backKey": "Предыдущее предложение",
+      "dictation.nextKey": "Следующее предложение",
+      "dictation.replayKey": "Повторить предложение",
+      "dictation.enter": "Проверить → Следующее предложение",
+      "dictation.nextBlank": "Следующий пропуск",
+      "app.shortcuts": "Горячие клавиши"
+    }
   }
 }

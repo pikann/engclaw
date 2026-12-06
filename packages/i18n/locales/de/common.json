@@ -1352,5 +1352,44 @@
       "login": "Beim Anmelden starten",
       "loginHint": "Startet im Infobereich, ohne das Fenster zu öffnen."
     }
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "hint": "Die Tasten funktionieren, wenn kein Textfeld und kein Dialog den Fokus hat, außer die mit Strg/⌘.",
+    "scope": {
+      "app": "Überall",
+      "shadowing": "Shadowing",
+      "dictation": "Diktat",
+      "translate": "Übersetzen"
+    },
+    "action": {
+      "shadow.toggle": "Wiedergabe / Pause",
+      "shadow.back": "Vorheriger Satz",
+      "shadow.next": "Nächster Satz",
+      "shadow.replay": "Satz wiederholen",
+      "shadow.speedDown": "Wiedergabegeschwindigkeit −",
+      "shadow.speedUp": "Wiedergabegeschwindigkeit +",
+      "shadow.repeatDown": "Wiedergaben −",
+      "shadow.repeatUp": "Wiedergaben +",
+      "shadow.autoDown": "Automatisch weiter −",
+      "shadow.autoUp": "Automatisch weiter +",
+      "shadow.rail": "Transkript",
+      "shadow.record": "Meinen Versuch aufnehmen",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodie-Hilfe",
+      "dictation.back": "Vorheriger Satz",
+      "dictation.next": "Nächster Satz",
+      "dictation.replay": "Satz wiederholen",
+      "dictation.toggle": "Wiedergabe / Pause",
+      "dictation.check": "Prüfen",
+      "dictation.cycleRepeat": "Wiedergaben",
+      "translate.run": "Übersetzen",
+      "dictation.backKey": "Vorheriger Satz",
+      "dictation.nextKey": "Nächster Satz",
+      "dictation.replayKey": "Satz wiederholen",
+      "dictation.enter": "Prüfen → Nächster Satz",
+      "dictation.nextBlank": "Nächste Lücke",
+      "app.shortcuts": "Tastenkürzel"
+    }
   }
 }

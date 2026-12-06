@@ -1380,5 +1380,44 @@
       "login": "Zaženi ob prijavi",
       "loginHint": "Zažene se v sistemski vrstici, ne da bi odprl okno."
     }
+  },
+  "shortcuts": {
+    "title": "Bližnjice na tipkovnici",
+    "hint": "Tipke delujejo, ko fokus ni v besedilnem polju ali pogovornem oknu, razen tistih s Ctrl/⌘.",
+    "scope": {
+      "app": "Povsod",
+      "shadowing": "Shadowing",
+      "dictation": "Narek",
+      "translate": "Prevod"
+    },
+    "action": {
+      "shadow.toggle": "Predvajaj / Premor",
+      "shadow.back": "Prejšnji stavek",
+      "shadow.next": "Naslednji stavek",
+      "shadow.replay": "Znova predvajaj stavek",
+      "shadow.speedDown": "Hitrost predvajanja −",
+      "shadow.speedUp": "Hitrost predvajanja +",
+      "shadow.repeatDown": "Predvajanja −",
+      "shadow.repeatUp": "Predvajanja +",
+      "shadow.autoDown": "Samodejno nadaljuj −",
+      "shadow.autoUp": "Samodejno nadaljuj +",
+      "shadow.rail": "Prepis",
+      "shadow.record": "Posnemi moj poskus",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Vodnik po prozodiji",
+      "dictation.back": "Prejšnji stavek",
+      "dictation.next": "Naslednji stavek",
+      "dictation.replay": "Znova predvajaj stavek",
+      "dictation.toggle": "Predvajaj / Premor",
+      "dictation.check": "Preveri",
+      "dictation.cycleRepeat": "Predvajanja",
+      "translate.run": "Prevedi",
+      "dictation.backKey": "Prejšnji stavek",
+      "dictation.nextKey": "Naslednji stavek",
+      "dictation.replayKey": "Znova predvajaj stavek",
+      "dictation.enter": "Preveri → Naslednji stavek",
+      "dictation.nextBlank": "Naslednja vrzel",
+      "app.shortcuts": "Bližnjice na tipkovnici"
+    }
   }
 }

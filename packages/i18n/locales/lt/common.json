@@ -1380,5 +1380,44 @@
       "login": "Paleisti prisijungus",
       "loginHint": "Paleidžiama dėkle neatveriant lango."
     }
+  },
+  "shortcuts": {
+    "title": "Sparčiųjų klavišų sąrašas",
+    "hint": "Klavišai veikia, kai fokusas nėra teksto lauke ar dialoge, išskyrus tuos su Ctrl/⌘.",
+    "scope": {
+      "app": "Visur",
+      "shadowing": "Shadowing",
+      "dictation": "Diktantas",
+      "translate": "Vertimas"
+    },
+    "action": {
+      "shadow.toggle": "Groti / Pristabdyti",
+      "shadow.back": "Ankstesnis sakinys",
+      "shadow.next": "Kitas sakinys",
+      "shadow.replay": "Atkurti sakinį dar kartą",
+      "shadow.speedDown": "Atkūrimo greitis −",
+      "shadow.speedUp": "Atkūrimo greitis +",
+      "shadow.repeatDown": "Atkūrimai −",
+      "shadow.repeatUp": "Atkūrimai +",
+      "shadow.autoDown": "Tęsti automatiškai −",
+      "shadow.autoUp": "Tęsti automatiškai +",
+      "shadow.rail": "Nuorašas",
+      "shadow.record": "Įrašyti mano bandymą",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prozodijos vadovas",
+      "dictation.back": "Ankstesnis sakinys",
+      "dictation.next": "Kitas sakinys",
+      "dictation.replay": "Atkurti sakinį dar kartą",
+      "dictation.toggle": "Groti / Pristabdyti",
+      "dictation.check": "Tikrinti",
+      "dictation.cycleRepeat": "Atkūrimai",
+      "translate.run": "Versti",
+      "dictation.backKey": "Ankstesnis sakinys",
+      "dictation.nextKey": "Kitas sakinys",
+      "dictation.replayKey": "Atkurti sakinį dar kartą",
+      "dictation.enter": "Tikrinti → Kitas sakinys",
+      "dictation.nextBlank": "Kitas tuščias laukas",
+      "app.shortcuts": "Sparčiųjų klavišų sąrašas"
+    }
   }
 }

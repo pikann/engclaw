@@ -1366,5 +1366,44 @@
       "login": "Avvia all’accesso",
       "loginHint": "Si avvia nell’area di notifica senza aprire la finestra."
     }
+  },
+  "shortcuts": {
+    "title": "Scorciatoie da tastiera",
+    "hint": "I tasti funzionano quando nessun campo di testo o finestra di dialogo ha il focus, tranne quelli con Ctrl/⌘.",
+    "scope": {
+      "app": "Ovunque",
+      "shadowing": "Shadowing",
+      "dictation": "Dettato",
+      "translate": "Traduci"
+    },
+    "action": {
+      "shadow.toggle": "Riproduci / Pausa",
+      "shadow.back": "Frase precedente",
+      "shadow.next": "Frase successiva",
+      "shadow.replay": "Ripeti la frase",
+      "shadow.speedDown": "Velocità di riproduzione −",
+      "shadow.speedUp": "Velocità di riproduzione +",
+      "shadow.repeatDown": "Riproduzioni −",
+      "shadow.repeatUp": "Riproduzioni +",
+      "shadow.autoDown": "Continua automaticamente −",
+      "shadow.autoUp": "Continua automaticamente +",
+      "shadow.rail": "Trascrizione",
+      "shadow.record": "Registra il mio tentativo",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Guida alla prosodia",
+      "dictation.back": "Frase precedente",
+      "dictation.next": "Frase successiva",
+      "dictation.replay": "Ripeti la frase",
+      "dictation.toggle": "Riproduci / Pausa",
+      "dictation.check": "Controlla",
+      "dictation.cycleRepeat": "Riproduzioni",
+      "translate.run": "Traduci",
+      "dictation.backKey": "Frase precedente",
+      "dictation.nextKey": "Frase successiva",
+      "dictation.replayKey": "Ripeti la frase",
+      "dictation.enter": "Controlla → Frase successiva",
+      "dictation.nextBlank": "Spazio vuoto successivo",
+      "app.shortcuts": "Scorciatoie da tastiera"
+    }
   }
 }

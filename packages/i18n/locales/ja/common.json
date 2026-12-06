@@ -1338,5 +1338,44 @@
       "login": "ログイン時に起動",
       "loginHint": "ウィンドウを開かずにトレイで起動します。"
     }
+  },
+  "shortcuts": {
+    "title": "キーボードショートカット",
+    "hint": "テキスト欄やダイアログにフォーカスがないときに使えます（Ctrl/⌘ を使うキーを除く）。",
+    "scope": {
+      "app": "どこでも",
+      "shadowing": "シャドーイング",
+      "dictation": "ディクテーション",
+      "translate": "翻訳"
+    },
+    "action": {
+      "shadow.toggle": "再生 / 一時停止",
+      "shadow.back": "前の文",
+      "shadow.next": "次の文",
+      "shadow.replay": "文をもう一度再生",
+      "shadow.speedDown": "再生速度 −",
+      "shadow.speedUp": "再生速度 +",
+      "shadow.repeatDown": "再生回数 −",
+      "shadow.repeatUp": "再生回数 +",
+      "shadow.autoDown": "自動で続行 −",
+      "shadow.autoUp": "自動で続行 +",
+      "shadow.rail": "トランスクリプト",
+      "shadow.record": "自分の試行を録音",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "プロソディのガイド",
+      "dictation.back": "前の文",
+      "dictation.next": "次の文",
+      "dictation.replay": "文をもう一度再生",
+      "dictation.toggle": "再生 / 一時停止",
+      "dictation.check": "チェック",
+      "dictation.cycleRepeat": "再生回数",
+      "translate.run": "翻訳",
+      "dictation.backKey": "前の文",
+      "dictation.nextKey": "次の文",
+      "dictation.replayKey": "文をもう一度再生",
+      "dictation.enter": "チェック → 次の文",
+      "dictation.nextBlank": "次の空欄",
+      "app.shortcuts": "キーボードショートカット"
+    }
   }
 }

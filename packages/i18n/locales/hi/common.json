@@ -1352,5 +1352,44 @@
       "login": "लॉग-इन पर शुरू करें",
       "loginHint": "विंडो खोले बिना ट्रे में शुरू होता है।"
     }
+  },
+  "shortcuts": {
+    "title": "कीबोर्ड शॉर्टकट",
+    "hint": "जब कोई टेक्स्ट फ़ील्ड या डायलॉग फ़ोकस में न हो तब कुंजियाँ काम करती हैं, Ctrl/⌘ वाली कुंजियों को छोड़कर।",
+    "scope": {
+      "app": "कहीं भी",
+      "shadowing": "Shadowing",
+      "dictation": "श्रुतलेख",
+      "translate": "अनुवाद"
+    },
+    "action": {
+      "shadow.toggle": "चलाएँ / रोकें",
+      "shadow.back": "पिछला वाक्य",
+      "shadow.next": "अगला वाक्य",
+      "shadow.replay": "वाक्य फिर चलाएँ",
+      "shadow.speedDown": "प्लेबैक गति −",
+      "shadow.speedUp": "प्लेबैक गति +",
+      "shadow.repeatDown": "प्लेबैक −",
+      "shadow.repeatUp": "प्लेबैक +",
+      "shadow.autoDown": "अपने आप आगे बढ़ें −",
+      "shadow.autoUp": "अपने आप आगे बढ़ें +",
+      "shadow.rail": "प्रतिलेख",
+      "shadow.record": "मेरा प्रयास रिकॉर्ड करें",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "प्रोसोडी गाइड",
+      "dictation.back": "पिछला वाक्य",
+      "dictation.next": "अगला वाक्य",
+      "dictation.replay": "वाक्य फिर चलाएँ",
+      "dictation.toggle": "चलाएँ / रोकें",
+      "dictation.check": "जाँचें",
+      "dictation.cycleRepeat": "प्लेबैक",
+      "translate.run": "अनुवाद करें",
+      "dictation.backKey": "पिछला वाक्य",
+      "dictation.nextKey": "अगला वाक्य",
+      "dictation.replayKey": "वाक्य फिर चलाएँ",
+      "dictation.enter": "जाँचें → अगला वाक्य",
+      "dictation.nextBlank": "अगली खाली जगह",
+      "app.shortcuts": "कीबोर्ड शॉर्टकट"
+    }
   }
 }

@@ -1352,5 +1352,44 @@
       "login": "لاگ ان پر شروع کریں",
       "loginHint": "ونڈو کھولے بغیر ٹرے میں شروع ہوتا ہے۔"
     }
+  },
+  "shortcuts": {
+    "title": "کی بورڈ شارٹ کٹس",
+    "hint": "جب کوئی ٹیکسٹ فیلڈ یا ڈائیلاگ فوکس میں نہ ہو تو کیز کام کرتی ہیں، سوائے Ctrl/⌘ والی کیز کے۔",
+    "scope": {
+      "app": "کہیں بھی",
+      "shadowing": "Shadowing",
+      "dictation": "املا",
+      "translate": "ترجمہ"
+    },
+    "action": {
+      "shadow.toggle": "چلائیں / توقف",
+      "shadow.back": "پچھلا جملہ",
+      "shadow.next": "اگلا جملہ",
+      "shadow.replay": "جملہ دوبارہ چلائیں",
+      "shadow.speedDown": "پلے بیک کی رفتار −",
+      "shadow.speedUp": "پلے بیک کی رفتار +",
+      "shadow.repeatDown": "چلانے کی تعداد −",
+      "shadow.repeatUp": "چلانے کی تعداد +",
+      "shadow.autoDown": "خود بخود جاری رکھیں −",
+      "shadow.autoUp": "خود بخود جاری رکھیں +",
+      "shadow.rail": "نقل",
+      "shadow.record": "میری کوشش ریکارڈ کریں",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "لہجہ و آہنگ کی رہنمائی",
+      "dictation.back": "پچھلا جملہ",
+      "dictation.next": "اگلا جملہ",
+      "dictation.replay": "جملہ دوبارہ چلائیں",
+      "dictation.toggle": "چلائیں / توقف",
+      "dictation.check": "جانچیں",
+      "dictation.cycleRepeat": "چلانے کی تعداد",
+      "translate.run": "ترجمہ کریں",
+      "dictation.backKey": "پچھلا جملہ",
+      "dictation.nextKey": "اگلا جملہ",
+      "dictation.replayKey": "جملہ دوبارہ چلائیں",
+      "dictation.enter": "جانچیں → اگلا جملہ",
+      "dictation.nextBlank": "اگلی خالی جگہ",
+      "app.shortcuts": "کی بورڈ شارٹ کٹس"
+    }
   }
 }
