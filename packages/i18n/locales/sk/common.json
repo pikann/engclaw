@@ -726,13 +726,23 @@
       "step": {
         "languages": "Jazyky",
         "models": "Rečové modely",
-        "dictionary": "Slovníky"
+        "dictionary": "Slovníky",
+        "quick": "Rýchly prístup",
+        "provider": "Poskytovateľ AI"
       },
       "back": "Späť",
       "skip": "Zatiaľ preskočiť",
       "notNow": "Teraz nie",
       "continue": "Pokračovať",
       "retry": "Skúsiť znova",
+      "quick": {
+        "title": "Nastaviť rýchly prístup",
+        "body": "Preložte alebo vyhľadajte slovo odkiaľkoľvek pomocou skratky. Neskôr to môžete zmeniť v Nastaveniach."
+      },
+      "provider": {
+        "title": "Pripojiť poskytovateľa AI",
+        "body": "Voliteľné. Poháňa funkcie AI a používa váš vlastný kľúč. Stlačením Uložiť si ponecháte zadané údaje; neskôr ho môžete pridať alebo zmeniť v Nastaveniach."
+      },
       "languages": {
         "title": "Vyberte svoje jazyky",
         "body": "Obidva môžete neskôr zmeniť.",

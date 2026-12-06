@@ -721,13 +721,23 @@
       "step": {
         "languages": "Lingue",
         "models": "Modelli vocali",
-        "dictionary": "Dizionari"
+        "dictionary": "Dizionari",
+        "quick": "Accesso rapido",
+        "provider": "Fornitore di IA"
       },
       "back": "Indietro",
       "skip": "Salta per ora",
       "notNow": "Non ora",
       "continue": "Continua",
       "retry": "Riprova",
+      "quick": {
+        "title": "Configura l’accesso rapido",
+        "body": "Traduci o cerca una parola da qualsiasi punto con una scorciatoia. Puoi modificarlo più tardi nelle Impostazioni."
+      },
+      "provider": {
+        "title": "Collega un fornitore di IA",
+        "body": "Facoltativo. Alimenta le funzioni di IA e usa la tua chiave. Premi Salva per conservare quanto inserito; puoi aggiungerlo o modificarlo più tardi nelle Impostazioni."
+      },
       "languages": {
         "title": "Scegli le tue lingue",
         "body": "Potrai cambiarle entrambe più tardi.",

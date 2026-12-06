@@ -716,13 +716,23 @@
       "step": {
         "languages": "Kielet",
         "models": "Puhemallit",
-        "dictionary": "Sanakirjat"
+        "dictionary": "Sanakirjat",
+        "quick": "Pikakäyttö",
+        "provider": "Tekoälypalvelu"
       },
       "back": "Takaisin",
       "skip": "Ohita toistaiseksi",
       "notNow": "Ei nyt",
       "continue": "Jatka",
       "retry": "Yritä uudelleen",
+      "quick": {
+        "title": "Pikakäytön asetukset",
+        "body": "Käännä tai hae sana mistä tahansa pikanäppäimellä. Voit muuttaa tätä myöhemmin asetuksissa."
+      },
+      "provider": {
+        "title": "Yhdistä tekoälypalvelu",
+        "body": "Valinnainen. Se käyttää tekoälyominaisuuksia ja omaa avaintasi. Paina Tallenna säilyttääksesi syöttämäsi tiedot; voit lisätä tai muuttaa sitä myöhemmin asetuksissa."
+      },
       "languages": {
         "title": "Valitse kielesi",
         "body": "Voit vaihtaa molemmat myöhemmin.",

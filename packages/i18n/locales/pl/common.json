@@ -726,13 +726,23 @@
       "step": {
         "languages": "Języki",
         "models": "Modele mowy",
-        "dictionary": "Słowniki"
+        "dictionary": "Słowniki",
+        "quick": "Szybki dostęp",
+        "provider": "Dostawca AI"
       },
       "back": "Wstecz",
       "skip": "Pomiń na razie",
       "notNow": "Nie teraz",
       "continue": "Dalej",
       "retry": "Spróbuj ponownie",
+      "quick": {
+        "title": "Konfiguracja szybkiego dostępu",
+        "body": "Tłumacz lub wyszukuj słowo skąd chcesz, skrótem klawiszowym. Później zmienisz to w Ustawieniach."
+      },
+      "provider": {
+        "title": "Połącz dostawcę AI",
+        "body": "Opcjonalnie. Zasila funkcje AI i korzysta z Twojego klucza. Naciśnij Zapisz, aby zachować wpisane dane; dodasz lub zmienisz go później w Ustawieniach."
+      },
       "languages": {
         "title": "Wybierz swoje języki",
         "body": "Oba możesz zmienić później.",

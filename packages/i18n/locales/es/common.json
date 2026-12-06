@@ -721,13 +721,23 @@
       "step": {
         "languages": "Idiomas",
         "models": "Modelos de voz",
-        "dictionary": "Diccionarios"
+        "dictionary": "Diccionarios",
+        "quick": "Acceso rápido",
+        "provider": "Proveedor de IA"
       },
       "back": "Atrás",
       "skip": "Omitir por ahora",
       "notNow": "Ahora no",
       "continue": "Continuar",
       "retry": "Intentar de nuevo",
+      "quick": {
+        "title": "Configurar el acceso rápido",
+        "body": "Traduce o busca una palabra desde cualquier lugar con un atajo. Puedes cambiarlo más tarde en Ajustes."
+      },
+      "provider": {
+        "title": "Conectar un proveedor de IA",
+        "body": "Opcional. Impulsa las funciones de IA y usa tu propia clave. Pulsa Guardar para conservar lo que escribas; puedes añadirlo o cambiarlo más tarde en Ajustes."
+      },
       "languages": {
         "title": "Elige tus idiomas",
         "body": "Puedes cambiar ambos más tarde.",

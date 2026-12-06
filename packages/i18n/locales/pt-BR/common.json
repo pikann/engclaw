@@ -721,13 +721,23 @@
       "step": {
         "languages": "Idiomas",
         "models": "Modelos de fala",
-        "dictionary": "Dicionários"
+        "dictionary": "Dicionários",
+        "quick": "Acesso rápido",
+        "provider": "Provedor de IA"
       },
       "back": "Voltar",
       "skip": "Pular por enquanto",
       "notNow": "Agora não",
       "continue": "Continuar",
       "retry": "Tentar de novo",
+      "quick": {
+        "title": "Configurar acesso rápido",
+        "body": "Traduza ou pesquise uma palavra de qualquer lugar com um atalho. Você pode mudar isso depois em Configurações."
+      },
+      "provider": {
+        "title": "Conectar um provedor de IA",
+        "body": "Opcional. Ele alimenta os recursos de IA e usa sua própria chave. Toque em Salvar para manter o que você digitou; você pode adicionar ou alterar depois em Configurações."
+      },
       "languages": {
         "title": "Escolha seus idiomas",
         "body": "Você pode alterar os dois depois.",

@@ -716,13 +716,23 @@
       "step": {
         "languages": "Keeled",
         "models": "Kõnemudelid",
-        "dictionary": "Sõnastikud"
+        "dictionary": "Sõnastikud",
+        "quick": "Kiirjuurdepääs",
+        "provider": "AI pakkuja"
       },
       "back": "Tagasi",
       "skip": "Jäta praegu vahele",
       "notNow": "Mitte praegu",
       "continue": "Jätka",
       "retry": "Proovi uuesti",
+      "quick": {
+        "title": "Kiirjuurdepääsu seadistamine",
+        "body": "Tõlgi või otsi sõna kõikjalt kiirklahvi abil. Seda saab hiljem Seadetes muuta."
+      },
+      "provider": {
+        "title": "Ühenda AI pakkuja",
+        "body": "Valikuline. See toidab AI funktsioone ja kasutab sinu enda võtit. Vajuta Salvesta, et alles jätta sisestatu; lisada või muuta saab hiljem Seadetes."
+      },
       "languages": {
         "title": "Valige oma keeled",
         "body": "Mõlemat saate hiljem muuta.",

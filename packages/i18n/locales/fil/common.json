@@ -716,13 +716,23 @@
       "step": {
         "languages": "Mga wika",
         "models": "Mga modelo ng pagsasalita",
-        "dictionary": "Mga diksyunaryo"
+        "dictionary": "Mga diksyunaryo",
+        "quick": "Mabilisang access",
+        "provider": "AI provider"
       },
       "back": "Bumalik",
       "skip": "Laktawan muna",
       "notNow": "Hindi ngayon",
       "continue": "Magpatuloy",
       "retry": "Subukan muli",
+      "quick": {
+        "title": "I-set up ang mabilis na access",
+        "body": "Isalin o hanapin ang isang salita mula saanman gamit ang shortcut. Maaari mo itong baguhin mamaya sa Settings."
+      },
+      "provider": {
+        "title": "Ikonekta ang AI provider",
+        "body": "Opsyonal. Pinapagana nito ang mga tampok ng AI gamit ang sarili mong key. Pindutin ang I-save para itago ang iyong inilagay; maaari mo itong idagdag o baguhin mamaya sa Settings."
+      },
       "languages": {
         "title": "Piliin ang iyong mga wika",
         "body": "Maaari mong palitan ang pareho mamaya.",

@@ -713,13 +713,23 @@
       "step": {
         "languages": "Ngôn ngữ",
         "models": "Mô hình giọng nói",
-        "dictionary": "Từ điển"
+        "dictionary": "Từ điển",
+        "quick": "Truy cập nhanh",
+        "provider": "Nhà cung cấp AI"
       },
       "back": "Quay lại",
       "skip": "Bỏ qua lúc này",
       "notNow": "Để sau",
       "continue": "Tiếp tục",
       "retry": "Thử lại",
+      "quick": {
+        "title": "Thiết lập truy cập nhanh",
+        "body": "Dịch hoặc tra cứu một từ từ bất cứ đâu bằng phím tắt. Bạn có thể đổi điều này sau trong Cài đặt."
+      },
+      "provider": {
+        "title": "Kết nối nhà cung cấp AI",
+        "body": "Không bắt buộc. Nhà cung cấp này cung cấp các tính năng AI và dùng khóa riêng của bạn. Nhấn Lưu để giữ lại những gì bạn đã nhập; bạn có thể thêm hoặc đổi sau trong Cài đặt."
+      },
       "languages": {
         "title": "Chọn ngôn ngữ",
         "body": "Bạn có thể đổi cả hai sau này.",

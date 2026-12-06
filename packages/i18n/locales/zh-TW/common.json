@@ -711,13 +711,23 @@
       "step": {
         "languages": "語言",
         "models": "語音模型",
-        "dictionary": "字典"
+        "dictionary": "字典",
+        "quick": "快速存取",
+        "provider": "AI 服務供應商"
       },
       "back": "返回",
       "skip": "暫時略過",
       "notNow": "暫不",
       "continue": "繼續",
       "retry": "重試",
+      "quick": {
+        "title": "設定快速存取",
+        "body": "用快捷鍵在任何地方翻譯或查詢單字。稍後可在設定中變更。"
+      },
+      "provider": {
+        "title": "連接 AI 服務供應商",
+        "body": "選用。它為 AI 功能提供支援，並使用您自己的金鑰。點選「儲存」可保留您輸入的內容；稍後可在設定中新增或變更。"
+      },
       "languages": {
         "title": "選擇您的語言",
         "body": "兩項之後都可以變更。",

@@ -721,13 +721,23 @@
       "step": {
         "languages": "Jezici",
         "models": "Govorni modeli",
-        "dictionary": "Rječnici"
+        "dictionary": "Rječnici",
+        "quick": "Brzi pristup",
+        "provider": "AI pružatelj"
       },
       "back": "Natrag",
       "skip": "Preskoči za sada",
       "notNow": "Ne sada",
       "continue": "Nastavi",
       "retry": "Pokušaj ponovno",
+      "quick": {
+        "title": "Postavi brzi pristup",
+        "body": "Prevedi ili potraži riječ odakle god si prečacem. Kasnije to možeš promijeniti u postavkama."
+      },
+      "provider": {
+        "title": "Poveži AI pružatelja",
+        "body": "Neobavezno. Pokreće AI značajke i koristi tvoj vlastiti ključ. Pritisni Spremi da zadržiš uneseno; kasnije možeš dodati ili promijeniti u postavkama."
+      },
       "languages": {
         "title": "Odaberite svoje jezike",
         "body": "Oba možete promijeniti kasnije.",

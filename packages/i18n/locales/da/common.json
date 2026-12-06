@@ -716,13 +716,23 @@
       "step": {
         "languages": "Sprog",
         "models": "Talemodeller",
-        "dictionary": "Ordbøger"
+        "dictionary": "Ordbøger",
+        "quick": "Hurtig adgang",
+        "provider": "AI-udbyder"
       },
       "back": "Tilbage",
       "skip": "Spring over for nu",
       "notNow": "Ikke nu",
       "continue": "Fortsæt",
       "retry": "Prøv igen",
+      "quick": {
+        "title": "Opsæt hurtig adgang",
+        "body": "Oversæt eller slå et ord op hvor som helst med en genvej. Du kan ændre dette senere under Indstillinger."
+      },
+      "provider": {
+        "title": "Forbind en AI-udbyder",
+        "body": "Valgfrit. Den driver AI-funktionerne og bruger din egen nøgle. Tryk på Gem for at beholde det, du indtaster; du kan tilføje eller ændre det senere under Indstillinger."
+      },
       "languages": {
         "title": "Vælg dine sprog",
         "body": "Du kan ændre begge senere.",

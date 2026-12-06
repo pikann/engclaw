@@ -726,13 +726,23 @@
       "step": {
         "languages": "Jazyky",
         "models": "Řečové modely",
-        "dictionary": "Slovníky"
+        "dictionary": "Slovníky",
+        "quick": "Rychlý přístup",
+        "provider": "Poskytovatel AI"
       },
       "back": "Zpět",
       "skip": "Zatím přeskočit",
       "notNow": "Teď ne",
       "continue": "Pokračovat",
       "retry": "Zkusit znovu",
+      "quick": {
+        "title": "Nastavit rychlý přístup",
+        "body": "Přeložte nebo vyhledejte slovo odkudkoli pomocí zkratky. Později to můžete změnit v Nastavení."
+      },
+      "provider": {
+        "title": "Připojit poskytovatele AI",
+        "body": "Volitelné. Pohání funkce AI a používá váš vlastní klíč. Stisknutím Uložit si ponecháte, co jste zadali; později ho můžete přidat nebo změnit v Nastavení."
+      },
       "languages": {
         "title": "Vyberte své jazyky",
         "body": "Oba můžete později změnit.",

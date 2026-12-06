@@ -721,13 +721,23 @@
       "step": {
         "languages": "Limbi",
         "models": "Modele vocale",
-        "dictionary": "Dicționare"
+        "dictionary": "Dicționare",
+        "quick": "Acces rapid",
+        "provider": "Furnizor AI"
       },
       "back": "Înapoi",
       "skip": "Omite deocamdată",
       "notNow": "Nu acum",
       "continue": "Continuă",
       "retry": "Încearcă din nou",
+      "quick": {
+        "title": "Configurează accesul rapid",
+        "body": "Traduce sau caută un cuvânt de oriunde, cu o comandă rapidă. Poți schimba asta mai târziu în Setări."
+      },
+      "provider": {
+        "title": "Conectează un furnizor AI",
+        "body": "Opțional. Alimentează funcțiile AI și folosește cheia ta. Apasă Salvează ca să păstrezi ce ai introdus; îl poți adăuga sau schimba mai târziu în Setări."
+      },
       "languages": {
         "title": "Alegeți-vă limbile",
         "body": "Le puteți schimba pe amândouă mai târziu.",

@@ -726,13 +726,23 @@
       "step": {
         "languages": "Kalbos",
         "models": "Kalbos modeliai",
-        "dictionary": "Žodynai"
+        "dictionary": "Žodynai",
+        "quick": "Greita prieiga",
+        "provider": "DI teikėjas"
       },
       "back": "Atgal",
       "skip": "Kol kas praleisti",
       "notNow": "Ne dabar",
       "continue": "Tęsti",
       "retry": "Bandyti dar kartą",
+      "quick": {
+        "title": "Nustatyti greitąją prieigą",
+        "body": "Išversk arba ieškok žodžio bet kur naudodamas spartųjį klavišą. Vėliau tai galėsi pakeisti nustatymuose."
+      },
+      "provider": {
+        "title": "Prijungti DI teikėją",
+        "body": "Neprivaloma. Jis maitina DI funkcijas ir naudoja tavo raktą. Paspausk Išsaugoti, kad išliktų įvesti duomenys; vėliau nustatymuose gali pridėti arba pakeisti."
+      },
       "languages": {
         "title": "Pasirinkite savo kalbas",
         "body": "Abi galėsite pakeisti vėliau.",

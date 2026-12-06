@@ -1,0 +1,10 @@
+{
+  "common": [
+    "screens.onboarding.step.quick",
+    "screens.onboarding.step.provider",
+    "screens.onboarding.quick.title",
+    "screens.onboarding.quick.body",
+    "screens.onboarding.provider.title",
+    "screens.onboarding.provider.body"
+  ]
+}

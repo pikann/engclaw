@@ -716,13 +716,23 @@
       "step": {
         "languages": "Språk",
         "models": "Talemodeller",
-        "dictionary": "Ordbøker"
+        "dictionary": "Ordbøker",
+        "quick": "Hurtigtilgang",
+        "provider": "KI-leverandør"
       },
       "back": "Tilbake",
       "skip": "Hopp over for nå",
       "notNow": "Ikke nå",
       "continue": "Fortsett",
       "retry": "Prøv igjen",
+      "quick": {
+        "title": "Sett opp hurtigtilgang",
+        "body": "Oversett eller slå opp et ord hvor som helst med en snarvei. Du kan endre dette senere i Innstillinger."
+      },
+      "provider": {
+        "title": "Koble til en KI-leverandør",
+        "body": "Valgfritt. Den driver KI-funksjonene og bruker din egen nøkkel. Trykk Lagre for å beholde det du skriver inn; du kan legge til eller endre det senere i Innstillinger."
+      },
       "languages": {
         "title": "Velg språkene dine",
         "body": "Du kan endre begge senere.",
