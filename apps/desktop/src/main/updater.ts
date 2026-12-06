@@ -24,6 +24,21 @@ export interface UpdateDeps {
   log?: (msg: string) => void
 }
 
+const wired = new WeakSet<object>()
+
+/** Registers the restart prompt and error log once per updater, however many entry points run. */
+function ensureHandlers(deps: Pick<UpdateDeps, 'updater' | 'confirmRestart' | 'log'>): void {
+  const { updater } = deps
+  if (wired.has(updater)) return
+  wired.add(updater)
+  updater.on('update-downloaded', (info) => {
+    void deps.confirmRestart(info.version).then((restart) => {
+      if (restart) updater.quitAndInstall()
+    })
+  })
+  updater.on('error', (err) => deps.log?.(`[updater] ${err.message}`))
+}
+
 /**
  * Checks GitHub Releases once on launch (when the user hasn't opted out), downloads in the
  * background, and offers a restart. Updates replace the app only; models live in userData.
@@ -35,12 +50,7 @@ export async function checkForUpdatesOnLaunch(deps: UpdateDeps): Promise<boolean
   updater.autoInstallOnAppQuit = true
   // Stable installs stay on `latest`; a prerelease build (1.2.0-beta.1) follows the beta channel.
   updater.allowPrerelease = deps.version.includes('-')
-  updater.on('update-downloaded', (info) => {
-    void deps.confirmRestart(info.version).then((restart) => {
-      if (restart) updater.quitAndInstall()
-    })
-  })
-  updater.on('error', (err) => deps.log?.(`[updater] ${err.message}`))
+  ensureHandlers(deps)
   try {
     await updater.checkForUpdates()
   } catch (e) {
@@ -55,8 +65,6 @@ export interface ManualCheckDeps extends Omit<UpdateDeps, 'isEnabled' | 'confirm
   notify: (title: string, message: string) => Promise<void>
 }
 
-const wired = new WeakSet<object>()
-
 /**
  * Menu-driven check ("Check for Updates…"). Works even when the launch check is switched off,
  * tells the user the outcome either way, and reuses the background download + restart prompt.
@@ -70,15 +78,7 @@ export async function checkForUpdatesManually(deps: ManualCheckDeps): Promise<vo
   updater.autoDownload = true
   updater.autoInstallOnAppQuit = true
   updater.allowPrerelease = deps.version.includes('-')
-  if (!wired.has(updater)) {
-    wired.add(updater)
-    updater.on('update-downloaded', (info) => {
-      void deps.confirmRestart(info.version).then((restart) => {
-        if (restart) updater.quitAndInstall()
-      })
-    })
-    updater.on('error', (err) => deps.log?.(`[updater] ${err.message}`))
-  }
+  ensureHandlers(deps)
   try {
     const result = await updater.checkForUpdates()
     if (result?.isUpdateAvailable && result.updateInfo) {

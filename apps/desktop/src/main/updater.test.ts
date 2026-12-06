@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('electron', () => ({ app: {}, dialog: {} }))
 vi.mock('electron-updater', () => ({ default: { autoUpdater: {} } }))
 
-import { checkForUpdatesOnLaunch, type UpdateDeps, type UpdaterLike } from './updater'
+import { checkForUpdatesManually, checkForUpdatesOnLaunch, type UpdateDeps, type UpdaterLike } from './updater'
 
 function fake() {
   const handlers: Record<string, (arg: never) => void> = {}
@@ -74,5 +74,15 @@ describe('checkForUpdatesOnLaunch', () => {
     const log = vi.fn()
     await expect(checkForUpdatesOnLaunch(deps({ updater, log }))).resolves.toBe(true)
     expect(log).toHaveBeenCalled()
+  })
+})
+
+describe('handler wiring', () => {
+  it('registers one update-downloaded handler when the launch and manual checks both run', async () => {
+    const { updater } = fake()
+    await checkForUpdatesOnLaunch(deps({ updater }))
+    await checkForUpdatesManually({ ...deps({ updater }), notify: async () => {} })
+    const calls = vi.mocked(updater.on).mock.calls.filter(([e]) => e === 'update-downloaded')
+    expect(calls).toHaveLength(1)
   })
 })
