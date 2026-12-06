@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ChevronDown,
+  Info,
   List,
   Pause,
   Play,
@@ -31,6 +32,7 @@ import { ClickableText } from '@/components/ui/clickable-text'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -627,7 +629,7 @@ export function ShadowingSession({
                 </div>
               )}
               {!dictation && (
-                <div className="flex items-start gap-2 text-sm">
+                <div className="flex items-center gap-2 text-sm">
                   <Switch
                     id="shadowing-translation"
                     size="sm"
@@ -636,12 +638,26 @@ export function ShadowingSession({
                     checked={showTranslation}
                     onCheckedChange={setShowTranslation}
                   />
-                  <div className="space-y-1">
-                    <Label htmlFor="shadowing-translation">{t('translation.toggle')}</Label>
-                    <p id="shadowing-translation-hint" className="text-muted-foreground text-xs">
-                      {t('translation.providerHint')}
-                    </p>
-                  </div>
+                  <Label htmlFor="shadowing-translation">{t('translation.toggle')}</Label>
+                  <span id="shadowing-translation-hint" className="sr-only">
+                    {t('translation.providerHint')}
+                  </span>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          aria-label={t('translation.providerHint')}
+                          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-full focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                          <Info className="size-4" aria-hidden="true" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-64">
+                        {t('translation.providerHint')}
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 </div>
               )}
               {!dictation && (
