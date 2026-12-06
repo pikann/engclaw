@@ -66,15 +66,15 @@ test('opening it again reuses the window and keeps the main window', async () =>
   await app.close()
 })
 
-test('macOS: opening it leaves the app a regular one in the Dock', async () => {
+// A smoke check only: a headless run never shows the window, so the switch to an accessory app
+// itself is not exercised here. It needs a manual check over a full-screen app on macOS.
+test('macOS: the app is still a regular one in the Dock after opening it', async () => {
   test.skip(process.platform !== 'darwin', 'macOS only')
   const { app, page } = await open()
   await page.evaluate(() =>
     (window as unknown as { engclaw: { quick: { open(): Promise<null> } } }).engclaw.quick.open(),
   )
   await expect.poll(() => quickInfo(app)).not.toBeNull()
-  // The policy is switched for a moment while the window is shown, then given back.
-  await page.waitForTimeout(500)
   expect(await app.evaluate(({ app: a }) => a.dock?.isVisible())).toBe(true)
   await app.close()
 })

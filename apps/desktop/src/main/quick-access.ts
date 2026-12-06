@@ -96,6 +96,8 @@ export class QuickAccess {
   private hover: Hover = CLOSED
   private pointerWatch: ReturnType<typeof setInterval> | undefined
   private quitting = false
+  /** The app is an accessory one only because the quick window is shown over other Spaces. */
+  private accessoryForQuick = false
   private readonly hasTray = trayAvailable()
   private readonly floatingSupport = floatingSupport(process.platform, process.env)
 
@@ -334,6 +336,7 @@ export class QuickAccess {
     })
     win.on('closed', () => {
       if (this.quick === win) this.quick = null
+      this.restorePolicy()
     })
     return win
   }
@@ -370,13 +373,7 @@ export class QuickAccess {
       this.overEverything(win)
       win.show()
       win.focus()
-      if (restore) {
-        setTimeout(() => {
-          if (this.quitting) return
-          app.setActivationPolicy('regular')
-          void app.dock?.show()
-        }, 150)
-      }
+      this.accessoryForQuick = this.accessoryForQuick || restore
     }
     if (win.webContents.isLoading()) win.once('ready-to-show', show)
     else show()
@@ -388,6 +385,17 @@ export class QuickAccess {
     // On Windows, minimising first hands the focus back to the application underneath.
     if (process.platform === 'win32') win.minimize()
     win.hide()
+    this.restorePolicy()
+  }
+
+  /**
+   * Back to a regular app once the quick window is gone, not while it is shown: a fixed delay
+   * could pull it off another application's full-screen Space.
+   */
+  private restorePolicy(): void {
+    if (!this.accessoryForQuick) return
+    this.accessoryForQuick = false
+    if (!this.quitting && this.host.hasMain()) app.setActivationPolicy('regular')
   }
 
   toggle(): void {
