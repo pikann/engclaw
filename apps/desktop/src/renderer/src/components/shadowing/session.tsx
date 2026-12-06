@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ChevronDown,
   Info,
+  Keyboard,
   List,
   Pause,
   Play,
@@ -15,7 +16,12 @@ import {
 } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DictationActions, DictationRail, DictationSheet } from '@/components/shadowing/dictation'
+import {
+  DictationActions,
+  DictationRail,
+  DictationSheet,
+  focusBlank,
+} from '@/components/shadowing/dictation'
 import { ResultSidebar, ResultSidebarBody } from '@/components/result-sidebar'
 import { useModelDownload } from '@/components/download-models'
 import { AttemptPanel } from '@/components/shadowing/attempt-panel'
@@ -47,13 +53,10 @@ import { useShowIpa, useTranscriptIpa } from '@/lib/use-ipa'
 import { usePrefetchProsody, useSegmentProsody, useShowProsody } from '@/lib/use-prosody'
 import { useSegmentAttempt } from '@/lib/use-segment-attempt'
 import { useSentenceLoop } from '@/lib/use-sentence-loop'
-import {
-  DEFAULT_SETTINGS,
-  MAX_AUTO_CONTINUE,
-  MAX_REPEAT,
-  SPEED_OPTIONS,
-  shortcutFor,
-} from '@/lib/sentence-loop'
+import { useShortcuts } from '@/lib/use-shortcuts'
+import { ShortcutHelp } from '@/components/shortcut-help'
+import type { Scope } from '../../../../shared/shortcuts/registry'
+import { DEFAULT_SETTINGS, MAX_AUTO_CONTINUE, MAX_REPEAT, SPEED_OPTIONS } from '@/lib/sentence-loop'
 import { useWordLookup } from '@/lib/word-lookup'
 import { TranscriptDownload } from './transcript-download'
 import { fitDictation, fitStage, formatClock, type Segment } from '@/lib/shadowing'
@@ -61,17 +64,6 @@ import { cn } from '@/lib/utils'
 import { Label } from '@/components/ui/label'
 
 const REPEAT_CYCLE = [1, 3, MAX_REPEAT]
-const DICTATION_SHORTCUTS: Record<
-  string,
-  'check' | 'cycleRepeat' | { type: 'back' | 'next' | 'replay' | 'toggle' }
-> = {
-  arrowleft: { type: 'back' },
-  arrowright: { type: 'next' },
-  r: { type: 'replay' },
-  ' ': { type: 'toggle' },
-  enter: 'check',
-  l: 'cycleRepeat',
-}
 
 const STAGE_GAP = 12
 
@@ -143,6 +135,7 @@ export function ShadowingSession({
   const [railOpen, setRailOpen] = useState(true)
   const [sideTab, setSideTab] = useState<'transcript' | 'attempt'>('attempt')
   const [speedOpen, setSpeedOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const autoOn = settings.autoContinuePct > 0
   const lastAutoPct = useRef(autoOn ? settings.autoContinuePct : DEFAULT_SETTINGS.autoContinuePct)
   if (autoOn) lastAutoPct.current = settings.autoContinuePct
@@ -212,63 +205,71 @@ export function ShadowingSession({
     if (railOpen) itemRefs.current[index]?.scrollIntoView({ block: 'nearest' })
   }, [index, railOpen])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement | null)?.closest('[role="dialog"]')) return
-      if (dictation) {
-        if (!(e.metaKey || e.ctrlKey) || e.altKey) return
-        const cmd = DICTATION_SHORTCUTS[e.key.toLowerCase()]
-        if (!cmd || blocked) return
-        e.preventDefault()
-        if (cmd === 'check') runCheck()
-        else if (cmd === 'cycleRepeat') {
-          const at = REPEAT_CYCLE.indexOf(settings.repeat)
-          setSettings({ repeat: REPEAT_CYCLE[(at + 1) % REPEAT_CYCLE.length]! })
-        } else dispatch(cmd)
-        return
-      }
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      const target = e.target as HTMLElement | null
-      if (target?.closest('input, textarea, select, [contenteditable], [role="radiogroup"]')) return
-      if (e.key.toLowerCase() === 't') {
-        setRailOpen((open) => !open)
-        return
-      }
-      if (e.key.toLowerCase() === 'm') {
-        if (!blocked) toggleRecord()
-        return
-      }
-      if (e.key.toLowerCase() === 'i') {
-        setShowIpa(!showIpa)
-        return
-      }
-      if (e.key.toLowerCase() === 'p' && language === 'en') {
-        setShowProsody(!showProsody)
-        return
-      }
-      if (e.key === ' ' && target?.closest('button, a')) return
-      const cmd = shortcutFor(e.key)
-      if (!cmd || blocked) return
-      e.preventDefault()
-      runShortcut(cmd)
+  const loopKey = (input: { type: 'toggle' | 'back' | 'next' | 'replay' }) => () => {
+    if (blocked) return false
+    dispatch(input)
+    return true
+  }
+  const nudge =
+    (patch: 'speedDown' | 'speedUp' | 'repeatDown' | 'repeatUp' | 'autoDown' | 'autoUp') => () => {
+      if (blocked) return false
+      runShortcut({ type: 'settings', patch })
+      return true
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [
-    blocked,
-    runShortcut,
-    language,
-    showIpa,
-    setShowIpa,
-    showProsody,
-    setShowProsody,
-    toggleRecord,
-    dictation,
-    runCheck,
-    dispatch,
-    settings.repeat,
-    setSettings,
-  ])
+  const checkKey = () => {
+    if (blocked) return false
+    runCheck()
+    return true
+  }
+  const cycleRepeat = () => {
+    if (blocked) return false
+    const at = REPEAT_CYCLE.indexOf(settings.repeat)
+    setSettings({ repeat: REPEAT_CYCLE[(at + 1) % REPEAT_CYCLE.length]! })
+    return true
+  }
+  const openHelp = () => {
+    setHelpOpen(true)
+    return true
+  }
+  const scopes: Scope[] = [dictation ? 'dictation' : 'shadowing', 'app']
+  useShortcuts(scopes, {
+    'shadow.toggle': loopKey({ type: 'toggle' }),
+    'shadow.back': loopKey({ type: 'back' }),
+    'shadow.next': loopKey({ type: 'next' }),
+    'shadow.replay': loopKey({ type: 'replay' }),
+    'shadow.speedDown': nudge('speedDown'),
+    'shadow.speedUp': nudge('speedUp'),
+    'shadow.repeatDown': nudge('repeatDown'),
+    'shadow.repeatUp': nudge('repeatUp'),
+    'shadow.autoDown': nudge('autoDown'),
+    'shadow.autoUp': nudge('autoUp'),
+    'shadow.rail': () => setRailOpen((open) => !open),
+    'shadow.record': () => {
+      if (!blocked) toggleRecord()
+    },
+    'shadow.ipa': () => setShowIpa(!showIpa),
+    'shadow.prosody': () => {
+      if (language === 'en') setShowProsody(!showProsody)
+    },
+    'dictation.back': loopKey({ type: 'back' }),
+    'dictation.next': loopKey({ type: 'next' }),
+    'dictation.replay': loopKey({ type: 'replay' }),
+    'dictation.toggle': loopKey({ type: 'toggle' }),
+    'dictation.check': checkKey,
+    'dictation.cycleRepeat': cycleRepeat,
+    'dictation.backKey': loopKey({ type: 'back' }),
+    'dictation.nextKey': loopKey({ type: 'next' }),
+    'dictation.replayKey': loopKey({ type: 'replay' }),
+    'dictation.enter': () => {
+      if (blocked) return false
+      if (entry?.result) dispatch({ type: 'next' })
+      else runCheck()
+      return true
+    },
+    'dictation.nextBlank': () => focusBlank(),
+    'app.shortcuts': openHelp,
+    'app.shortcutsMod': openHelp,
+  })
 
   return (
     <div data-testid="shadowing-session" className="flex h-full min-h-0 flex-col">
@@ -303,6 +304,17 @@ export function ShadowingSession({
             total: segments.length,
           })}
         </Badge>
+        <Button
+          variant="ghost"
+          size="icon"
+          data-testid="shortcut-help-open"
+          aria-label={t('shortcuts.title')}
+          title={`${t('shortcuts.title')} (?)`}
+          aria-keyshortcuts="?"
+          onClick={() => setHelpOpen(true)}
+        >
+          <Keyboard />
+        </Button>
         <Button
           variant="ghost"
           size="icon"
@@ -815,6 +827,7 @@ export function ShadowingSession({
         )}
       </div>
       {modelDownload.dialog}
+      <ShortcutHelp open={helpOpen} onOpenChange={setHelpOpen} scopes={scopes} />
     </div>
   )
 }
