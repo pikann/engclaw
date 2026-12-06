@@ -1,4 +1,4 @@
-import type { ElectronApplication, Page } from '@playwright/test'
+import { expect, type ElectronApplication, type Page } from '@playwright/test'
 import { cpSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -42,6 +42,19 @@ export async function launchApp(
   const page = await app.firstWindow()
   await page.waitForLoadState('load')
   return { app, page, userData }
+}
+
+/**
+ * The main window, not whichever window opened first: with quick access on, the floating button
+ * and quick window can exist before the main one has rendered, and `firstWindow()` may return them.
+ */
+export async function mainWindow(app: ElectronApplication): Promise<Page> {
+  const isMain = (url: string) => !url.includes('#/floating') && !url.includes('#/quick')
+  let found: Page | undefined
+  await expect
+    .poll(() => (found = app.windows().find((w) => isMain(w.url()))) !== undefined)
+    .toBe(true)
+  return found!
 }
 
 /** Makes the next `getUserMedia` calls fail the way the OS would (denied, no device, busy). */

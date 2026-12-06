@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { electron } from './electron'
+import { mainWindow } from './support/launch'
 
 interface Sent {
   system: string
@@ -96,7 +97,7 @@ async function open({ provider = true, defaults = false } = {}) {
       ...(process.env['CI'] ? ['--no-sandbox'] : []),
     ],
   })
-  const page = await app.firstWindow()
+  const page = await mainWindow(app)
   await expect(page.getByTestId('nav-translate')).toBeVisible()
   if (provider)
     await page.evaluate(
