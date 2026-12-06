@@ -18,7 +18,7 @@ Nothing is downloaded unless you press the button that says how much. If you upg
 
 ![Home with one card per feature](media/home.png)
 
-Home has one card per feature: Practice, Shadowing, Converse, Game, IPA learning, Translate and Dictionary (Mandarin learners see the five that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
+Home has one card per feature: Practice, Shadowing, Dictation, Converse, Game, IPA learning, Translate and Dictionary (Mandarin learners see the six that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
 
 ## First run: download the models
 
@@ -65,11 +65,23 @@ Shadowing means repeating a speaker as closely as you can, in time.
 
 1. Open **Shadowing** and paste a YouTube link. The video needs captions (CC); videos without a transcript cannot be used.
 2. The transcript is split into sentences. Play a sentence, loop it, then record yourself and read your score and the words to fix.
-3. To test listening instead, open **Dictation** in the sidebar and paste a link the same way: sentences are played with some words blanked out, you type what you hear, then press **Check**. A summary lists the words to review and lets you practise them.
+3. To test listening instead, use [Dictation](#dictation).
 4. Turn on **IPA** to show phonetic spelling under the words.
 5. Turn on **Translation** to show the current subtitle in your interface language. The toggle is off by default. When enabled, it sends the displayed subtitle text to the AI provider you configured in **Settings → AI provider**.
 
 Recent videos are listed so you can come back to them. Shadowing needs an internet connection and relies on YouTube; see the YouTube note in the [README](../README.md#youtube).
+
+## Dictation
+
+**Dictation** (in the sidebar) trains your ears on a YouTube video. It uses the same kind of link and captions as Shadowing, and needs an internet connection.
+
+1. Open **Dictation** and paste a YouTube link. The video needs captions (CC).
+2. Each sentence plays with some of its words blanked out. Listen, then type each missing word. **Space** moves to the next blank.
+3. Press **Check** (or **Ctrl/⌘+Enter**). Each blank is marked correct, almost (the correct spelling is shown) or wrong (the answer is shown).
+4. Move on to the next sentence, or press **Retry sentence** to try it again. **New blanks** hides a different set of words.
+5. The **Hide** menu sets how many words are blanked (10% to 100%). **Plays** sets how many times a sentence plays automatically, and **Auto-advance after check** moves on when you got it right.
+
+The sentence list shows your score for each sentence, and **Words to review** collects the words you missed. Press **?** to see the keyboard shortcuts.
 
 ## Pronunciation game
 
@@ -193,7 +205,8 @@ Use **Learning language** in the top bar to select **English** or **Chinese (Chi
 | Dictionary                 | English definitions, IPA, roots and families | Offline CC-CEDICT; search simplified/traditional characters, pinyin with or without tones, or English definitions; display simplified Chinese, pinyin and English meanings |
 | Practice                   | Existing phone-level scoring                 | Record or import audio; recognize Mandarin and compare characters against your sentence; free speaking uses Mandarin transcription                                         |
 | Hear reference             | Kokoro                                       | Bundled espeak-ng Mandarin voice (basic synthetic speech)                                                                                                                  |
-| Shadowing                  | English captions, IPA                        | Mandarin captions (`zh`, `zh-CN`, `zh-Hans`, `cmn`), pinyin, Chinese word lookup, dictation and recording                                                                  |
+| Shadowing                  | English captions, IPA                        | Mandarin captions (`zh`, `zh-CN`, `zh-Hans`, `cmn`), pinyin, Chinese word lookup and recording                                                                  |
+| Dictation                  | English captions                             | Mandarin captions                                                                                                                                               |
 | Converse                   | English speaking partner                     | Mandarin speaking partner with simplified Chinese replies, Mandarin transcription and speech; requires your AI provider                                                    |
 | History                    | English attempts                             | Mandarin attempts, stored separately by language                                                                                                                           |
 | Game, roots and flashcards | Existing English corpus                      | Not yet available; English content is not shown as Mandarin material                                                                                                       |

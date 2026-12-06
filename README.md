@@ -33,7 +33,7 @@
 **Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
 
 <p align="center">
-  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
+  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, dictation, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
 </p>
 
 ## Why Engclaw
@@ -50,7 +50,8 @@
 | Feature                | What you can do                                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | **Practice**           | Read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.                           |
-| **Shadowing**          | Repeat sentences from a YouTube video with a transcript, or test yourself with dictation.                            |
+| **Dictation**          | Type the words blanked out of a YouTube video's sentences, then check and review.                                    |
+| **Shadowing**          | Repeat sentences from a YouTube video with a transcript and get a score for each one.                                |
 | **Pronunciation game** | Pass chapters one word at a time and collect stars.                                                                  |
 | **IPA learning**       | Learn English sounds one by one, by ear and by voice.                                                                |
 | **Dictionary**         | Look up words with IPA, roots and word families, and study them as flashcards.                                       |
@@ -70,6 +71,9 @@
 <table>
   <tr>
     <td align="center" colspan="2"><img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760"><br><sub><b>Practice</b>: read aloud, see what to fix</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/media/dictation.gif" alt="Dictation: paste a YouTube link, type the words blanked out of a sentence, press Check and see each blank graded, with the correct spelling shown for a near miss" width="760"><br><sub><b>Dictation</b>: type what you hear, then check</sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
