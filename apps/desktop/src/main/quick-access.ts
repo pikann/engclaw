@@ -104,6 +104,11 @@ export class QuickAccess {
   constructor(private readonly host: QuickAccessHost) {
     app.on('before-quit', () => (this.quitting = true))
     app.on('will-quit', () => globalShortcut.unregisterAll())
+    // A pinned quick window stays up, so the app must not stay an accessory one while the user
+    // works in another window of it.
+    app.on('browser-window-focus', (_event, focused) => {
+      if (focused !== this.quick) this.restorePolicy()
+    })
     const replace = (): void => this.placeFloating()
     screen.on('display-added', replace)
     screen.on('display-removed', replace)
