@@ -1352,5 +1352,44 @@
       "login": "Starten bij aanmelden",
       "loginHint": "Start in het systeemvak zonder het venster te openen."
     }
+  },
+  "shortcuts": {
+    "title": "Sneltoetsen",
+    "hint": "De toetsen werken als geen tekstveld of dialoogvenster de focus heeft, behalve die met Ctrl/⌘.",
+    "scope": {
+      "app": "Overal",
+      "shadowing": "Shadowing",
+      "dictation": "Dictee",
+      "translate": "Vertalen"
+    },
+    "action": {
+      "shadow.toggle": "Afspelen / Pauzeren",
+      "shadow.back": "Vorige zin",
+      "shadow.next": "Volgende zin",
+      "shadow.replay": "Zin opnieuw afspelen",
+      "shadow.speedDown": "Afspeelsnelheid −",
+      "shadow.speedUp": "Afspeelsnelheid +",
+      "shadow.repeatDown": "Keer afspelen −",
+      "shadow.repeatUp": "Keer afspelen +",
+      "shadow.autoDown": "Automatisch doorgaan −",
+      "shadow.autoUp": "Automatisch doorgaan +",
+      "shadow.rail": "Transcript",
+      "shadow.record": "Mijn poging opnemen",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodiegids",
+      "dictation.back": "Vorige zin",
+      "dictation.next": "Volgende zin",
+      "dictation.replay": "Zin opnieuw afspelen",
+      "dictation.toggle": "Afspelen / Pauzeren",
+      "dictation.check": "Controleren",
+      "dictation.cycleRepeat": "Keer afspelen",
+      "translate.run": "Vertalen",
+      "dictation.backKey": "Vorige zin",
+      "dictation.nextKey": "Volgende zin",
+      "dictation.replayKey": "Zin opnieuw afspelen",
+      "dictation.enter": "Controleren → Volgende zin",
+      "dictation.nextBlank": "Volgende open plek",
+      "app.shortcuts": "Sneltoetsen"
+    }
   }
 }

@@ -1352,5 +1352,44 @@
       "login": "Oturum açınca başlat",
       "loginHint": "Pencere açmadan tepside başlar."
     }
+  },
+  "shortcuts": {
+    "title": "Klavye kısayolları",
+    "hint": "Tuşlar, hiçbir metin alanı veya iletişim kutusu odakta değilken çalışır; Ctrl/⌘ tuşları hariç.",
+    "scope": {
+      "app": "Her yerde",
+      "shadowing": "Shadowing",
+      "dictation": "Dikte",
+      "translate": "Çeviri"
+    },
+    "action": {
+      "shadow.toggle": "Oynat / Duraklat",
+      "shadow.back": "Önceki cümle",
+      "shadow.next": "Sonraki cümle",
+      "shadow.replay": "Cümleyi yeniden oynat",
+      "shadow.speedDown": "Oynatma hızı −",
+      "shadow.speedUp": "Oynatma hızı +",
+      "shadow.repeatDown": "Oynatma −",
+      "shadow.repeatUp": "Oynatma +",
+      "shadow.autoDown": "Otomatik devam −",
+      "shadow.autoUp": "Otomatik devam +",
+      "shadow.rail": "Döküm",
+      "shadow.record": "Denememi kaydet",
+      "shadow.ipa": "UFA",
+      "shadow.prosody": "Ezgi rehberi",
+      "dictation.back": "Önceki cümle",
+      "dictation.next": "Sonraki cümle",
+      "dictation.replay": "Cümleyi yeniden oynat",
+      "dictation.toggle": "Oynat / Duraklat",
+      "dictation.check": "Kontrol et",
+      "dictation.cycleRepeat": "Oynatma",
+      "translate.run": "Çevir",
+      "dictation.backKey": "Önceki cümle",
+      "dictation.nextKey": "Sonraki cümle",
+      "dictation.replayKey": "Cümleyi yeniden oynat",
+      "dictation.enter": "Kontrol et → Sonraki cümle",
+      "dictation.nextBlank": "Sonraki boşluk",
+      "app.shortcuts": "Klavye kısayolları"
+    }
   }
 }

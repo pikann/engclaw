@@ -1366,5 +1366,44 @@
       "login": "Palaist pierakstoties",
       "loginHint": "Palaižas teknē, neatverot logu."
     }
+  },
+  "shortcuts": {
+    "title": "Īsinājumtaustiņi",
+    "hint": "Taustiņi darbojas, ja fokuss nav teksta laukā vai dialoglodziņā, izņemot tos ar Ctrl/⌘.",
+    "scope": {
+      "app": "Visur",
+      "shadowing": "Shadowing",
+      "dictation": "Diktāts",
+      "translate": "Tulkošana"
+    },
+    "action": {
+      "shadow.toggle": "Atskaņot / Pauzēt",
+      "shadow.back": "Iepriekšējais teikums",
+      "shadow.next": "Nākamais teikums",
+      "shadow.replay": "Atskaņot teikumu vēlreiz",
+      "shadow.speedDown": "Atskaņošanas ātrums −",
+      "shadow.speedUp": "Atskaņošanas ātrums +",
+      "shadow.repeatDown": "Atskaņojumi −",
+      "shadow.repeatUp": "Atskaņojumi +",
+      "shadow.autoDown": "Turpināt automātiski −",
+      "shadow.autoUp": "Turpināt automātiski +",
+      "shadow.rail": "Atšifrējums",
+      "shadow.record": "Ierakstīt manu mēģinājumu",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodijas ceļvedis",
+      "dictation.back": "Iepriekšējais teikums",
+      "dictation.next": "Nākamais teikums",
+      "dictation.replay": "Atskaņot teikumu vēlreiz",
+      "dictation.toggle": "Atskaņot / Pauzēt",
+      "dictation.check": "Pārbaudīt",
+      "dictation.cycleRepeat": "Atskaņojumi",
+      "translate.run": "Tulkot",
+      "dictation.backKey": "Iepriekšējais teikums",
+      "dictation.nextKey": "Nākamais teikums",
+      "dictation.replayKey": "Atskaņot teikumu vēlreiz",
+      "dictation.enter": "Pārbaudīt → Nākamais teikums",
+      "dictation.nextBlank": "Nākamā tukšā vieta",
+      "app.shortcuts": "Īsinājumtaustiņi"
+    }
   }
 }

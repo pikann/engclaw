@@ -1338,5 +1338,44 @@
       "login": "登录时启动",
       "loginHint": "在托盘中启动，不打开窗口。"
     }
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "hint": "当没有文本框或对话框获得焦点时按键才生效，带 Ctrl/⌘ 的按键除外。",
+    "scope": {
+      "app": "任何位置",
+      "shadowing": "跟读",
+      "dictation": "听写",
+      "translate": "翻译"
+    },
+    "action": {
+      "shadow.toggle": "播放 / 暂停",
+      "shadow.back": "上一句",
+      "shadow.next": "下一句",
+      "shadow.replay": "重播句子",
+      "shadow.speedDown": "播放速度 −",
+      "shadow.speedUp": "播放速度 +",
+      "shadow.repeatDown": "播放次数 −",
+      "shadow.repeatUp": "播放次数 +",
+      "shadow.autoDown": "自动继续 −",
+      "shadow.autoUp": "自动继续 +",
+      "shadow.rail": "文字稿",
+      "shadow.record": "录制我的尝试",
+      "shadow.ipa": "国际音标",
+      "shadow.prosody": "韵律指南",
+      "dictation.back": "上一句",
+      "dictation.next": "下一句",
+      "dictation.replay": "重播句子",
+      "dictation.toggle": "播放 / 暂停",
+      "dictation.check": "检查",
+      "dictation.cycleRepeat": "播放次数",
+      "translate.run": "翻译",
+      "dictation.backKey": "上一句",
+      "dictation.nextKey": "下一句",
+      "dictation.replayKey": "重播句子",
+      "dictation.enter": "检查 → 下一句",
+      "dictation.nextBlank": "下一个空格",
+      "app.shortcuts": "键盘快捷键"
+    }
   }
 }

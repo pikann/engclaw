@@ -1366,5 +1366,44 @@
       "login": "Iniciar ao iniciar sessão",
       "loginHint": "Arranca no tabuleiro sem abrir a janela."
     }
+  },
+  "shortcuts": {
+    "title": "Atalhos de teclado",
+    "hint": "As teclas funcionam quando nenhum campo de texto ou diálogo tem o foco, exceto as com Ctrl/⌘.",
+    "scope": {
+      "app": "Em qualquer lugar",
+      "shadowing": "Shadowing",
+      "dictation": "Ditado",
+      "translate": "Traduzir"
+    },
+    "action": {
+      "shadow.toggle": "Reproduzir / Pausar",
+      "shadow.back": "Frase anterior",
+      "shadow.next": "Frase seguinte",
+      "shadow.replay": "Reproduzir a frase novamente",
+      "shadow.speedDown": "Velocidade de reprodução −",
+      "shadow.speedUp": "Velocidade de reprodução +",
+      "shadow.repeatDown": "Reproduções −",
+      "shadow.repeatUp": "Reproduções +",
+      "shadow.autoDown": "Continuar automaticamente −",
+      "shadow.autoUp": "Continuar automaticamente +",
+      "shadow.rail": "Transcrição",
+      "shadow.record": "Gravar a minha tentativa",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Guia de prosódia",
+      "dictation.back": "Frase anterior",
+      "dictation.next": "Frase seguinte",
+      "dictation.replay": "Reproduzir a frase novamente",
+      "dictation.toggle": "Reproduzir / Pausar",
+      "dictation.check": "Verificar",
+      "dictation.cycleRepeat": "Reproduções",
+      "translate.run": "Traduzir",
+      "dictation.backKey": "Frase anterior",
+      "dictation.nextKey": "Frase seguinte",
+      "dictation.replayKey": "Reproduzir a frase novamente",
+      "dictation.enter": "Verificar → Frase seguinte",
+      "dictation.nextBlank": "Próxima lacuna",
+      "app.shortcuts": "Atalhos de teclado"
+    }
   }
 }

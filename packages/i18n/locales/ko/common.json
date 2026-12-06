@@ -1338,5 +1338,44 @@
       "login": "로그인할 때 시작",
       "loginHint": "창을 열지 않고 트레이에서 시작합니다."
     }
+  },
+  "shortcuts": {
+    "title": "키보드 단축키",
+    "hint": "텍스트 입력란이나 대화상자에 포커스가 없을 때 키가 동작합니다. Ctrl/⌘ 키는 예외입니다.",
+    "scope": {
+      "app": "어디서나",
+      "shadowing": "쉐도잉",
+      "dictation": "받아쓰기",
+      "translate": "번역"
+    },
+    "action": {
+      "shadow.toggle": "재생 / 일시 정지",
+      "shadow.back": "이전 문장",
+      "shadow.next": "다음 문장",
+      "shadow.replay": "문장 다시 재생",
+      "shadow.speedDown": "재생 속도 −",
+      "shadow.speedUp": "재생 속도 +",
+      "shadow.repeatDown": "재생 횟수 −",
+      "shadow.repeatUp": "재생 횟수 +",
+      "shadow.autoDown": "자동으로 계속 −",
+      "shadow.autoUp": "자동으로 계속 +",
+      "shadow.rail": "스크립트",
+      "shadow.record": "내 시도 녹음",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "운율 안내",
+      "dictation.back": "이전 문장",
+      "dictation.next": "다음 문장",
+      "dictation.replay": "문장 다시 재생",
+      "dictation.toggle": "재생 / 일시 정지",
+      "dictation.check": "확인",
+      "dictation.cycleRepeat": "재생 횟수",
+      "translate.run": "번역",
+      "dictation.backKey": "이전 문장",
+      "dictation.nextKey": "다음 문장",
+      "dictation.replayKey": "문장 다시 재생",
+      "dictation.enter": "확인 → 다음 문장",
+      "dictation.nextBlank": "다음 빈칸",
+      "app.shortcuts": "키보드 단축키"
+    }
   }
 }

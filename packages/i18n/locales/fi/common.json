@@ -1352,5 +1352,44 @@
       "login": "Käynnistä kirjautuessa",
       "loginHint": "Käynnistyy ilmoitusalueelle avaamatta ikkunaa."
     }
+  },
+  "shortcuts": {
+    "title": "Pikanäppäimet",
+    "hint": "Näppäimet toimivat, kun tekstikenttä tai valintaikkuna ei ole aktiivinen; Ctrl/⌘-näppäimet toimivat aina.",
+    "scope": {
+      "app": "Kaikkialla",
+      "shadowing": "Shadowing",
+      "dictation": "Sanelu",
+      "translate": "Käännä"
+    },
+    "action": {
+      "shadow.toggle": "Toista / Tauko",
+      "shadow.back": "Edellinen lause",
+      "shadow.next": "Seuraava lause",
+      "shadow.replay": "Toista lause uudelleen",
+      "shadow.speedDown": "Toistonopeus −",
+      "shadow.speedUp": "Toistonopeus +",
+      "shadow.repeatDown": "Toistot −",
+      "shadow.repeatUp": "Toistot +",
+      "shadow.autoDown": "Jatka automaattisesti −",
+      "shadow.autoUp": "Jatka automaattisesti +",
+      "shadow.rail": "Litteraatti",
+      "shadow.record": "Nauhoita yritykseni",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodiaopas",
+      "dictation.back": "Edellinen lause",
+      "dictation.next": "Seuraava lause",
+      "dictation.replay": "Toista lause uudelleen",
+      "dictation.toggle": "Toista / Tauko",
+      "dictation.check": "Tarkista",
+      "dictation.cycleRepeat": "Toistot",
+      "translate.run": "Käännä",
+      "dictation.backKey": "Edellinen lause",
+      "dictation.nextKey": "Seuraava lause",
+      "dictation.replayKey": "Toista lause uudelleen",
+      "dictation.enter": "Tarkista → Seuraava lause",
+      "dictation.nextBlank": "Seuraava aukko",
+      "app.shortcuts": "Pikanäppäimet"
+    }
   }
 }

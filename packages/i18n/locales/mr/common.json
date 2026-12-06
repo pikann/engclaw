@@ -1352,5 +1352,44 @@
       "login": "लॉग-इन झाल्यावर सुरू करा",
       "loginHint": "विंडो न उघडता ट्रेमध्ये सुरू होते."
     }
+  },
+  "shortcuts": {
+    "title": "कीबोर्ड शॉर्टकट",
+    "hint": "मजकूर फील्ड किंवा डायलॉगवर फोकस नसताना कळा काम करतात; Ctrl/⌘ असलेल्या कळा वगळता.",
+    "scope": {
+      "app": "कुठेही",
+      "shadowing": "Shadowing",
+      "dictation": "श्रुतलेखन",
+      "translate": "भाषांतर"
+    },
+    "action": {
+      "shadow.toggle": "प्ले करा / थांबवा",
+      "shadow.back": "मागील वाक्य",
+      "shadow.next": "पुढील वाक्य",
+      "shadow.replay": "वाक्य पुन्हा प्ले करा",
+      "shadow.speedDown": "प्लेबॅकचा वेग −",
+      "shadow.speedUp": "प्लेबॅकचा वेग +",
+      "shadow.repeatDown": "प्लेबॅक −",
+      "shadow.repeatUp": "प्लेबॅक +",
+      "shadow.autoDown": "आपोआप पुढे जा −",
+      "shadow.autoUp": "आपोआप पुढे जा +",
+      "shadow.rail": "प्रतिलेख",
+      "shadow.record": "माझा प्रयत्न रेकॉर्ड करा",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "प्रॉसॉडी मार्गदर्शक",
+      "dictation.back": "मागील वाक्य",
+      "dictation.next": "पुढील वाक्य",
+      "dictation.replay": "वाक्य पुन्हा प्ले करा",
+      "dictation.toggle": "प्ले करा / थांबवा",
+      "dictation.check": "तपासा",
+      "dictation.cycleRepeat": "प्लेबॅक",
+      "translate.run": "भाषांतर करा",
+      "dictation.backKey": "मागील वाक्य",
+      "dictation.nextKey": "पुढील वाक्य",
+      "dictation.replayKey": "वाक्य पुन्हा प्ले करा",
+      "dictation.enter": "तपासा → पुढील वाक्य",
+      "dictation.nextBlank": "पुढील रिकामी जागा",
+      "app.shortcuts": "कीबोर्ड शॉर्टकट"
+    }
   }
 }

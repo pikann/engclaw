@@ -1352,5 +1352,44 @@
       "login": "Start ved innlogging",
       "loginHint": "Starter i statusfeltet uten å åpne vinduet."
     }
+  },
+  "shortcuts": {
+    "title": "Tastatursnarveier",
+    "hint": "Tastene fungerer når ingen tekstfelt eller dialog har fokus, bortsett fra de med Ctrl/⌘.",
+    "scope": {
+      "app": "Overalt",
+      "shadowing": "Shadowing",
+      "dictation": "Diktat",
+      "translate": "Oversett"
+    },
+    "action": {
+      "shadow.toggle": "Spill av / Pause",
+      "shadow.back": "Forrige setning",
+      "shadow.next": "Neste setning",
+      "shadow.replay": "Spill av setningen igjen",
+      "shadow.speedDown": "Avspillingshastighet −",
+      "shadow.speedUp": "Avspillingshastighet +",
+      "shadow.repeatDown": "Avspillinger −",
+      "shadow.repeatUp": "Avspillinger +",
+      "shadow.autoDown": "Fortsett automatisk −",
+      "shadow.autoUp": "Fortsett automatisk +",
+      "shadow.rail": "Utskrift",
+      "shadow.record": "Ta opp forsøket mitt",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodiguide",
+      "dictation.back": "Forrige setning",
+      "dictation.next": "Neste setning",
+      "dictation.replay": "Spill av setningen igjen",
+      "dictation.toggle": "Spill av / Pause",
+      "dictation.check": "Sjekk",
+      "dictation.cycleRepeat": "Avspillinger",
+      "translate.run": "Oversett",
+      "dictation.backKey": "Forrige setning",
+      "dictation.nextKey": "Neste setning",
+      "dictation.replayKey": "Spill av setningen igjen",
+      "dictation.enter": "Sjekk → Neste setning",
+      "dictation.nextBlank": "Neste tomme felt",
+      "app.shortcuts": "Tastatursnarveier"
+    }
   }
 }

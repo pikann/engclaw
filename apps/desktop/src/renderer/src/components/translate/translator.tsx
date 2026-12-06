@@ -21,6 +21,7 @@ import { useLlmStatus } from '@/lib/use-llm-status'
 import { translateSession } from '@/lib/use-translate-session'
 import { useWordLookup } from '@/lib/word-lookup'
 import { cn } from '@/lib/utils'
+import { resolve } from '../../../../shared/shortcuts/resolve'
 
 function LanguageButton({
   title,
@@ -158,7 +159,7 @@ export function Translator({
     <div
       className="@container space-y-3"
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        if (resolve(['translate'], e.nativeEvent)?.id === 'translate.run') {
           e.preventDefault()
           run()
         }

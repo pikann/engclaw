@@ -1352,5 +1352,44 @@
       "login": "Start ved login",
       "loginHint": "Starter i bakken uden at åbne vinduet."
     }
+  },
+  "shortcuts": {
+    "title": "Tastaturgenveje",
+    "hint": "Tasterne virker, når intet tekstfelt eller dialogvindue har fokus, bortset fra dem med Ctrl/⌘.",
+    "scope": {
+      "app": "Overalt",
+      "shadowing": "Shadowing",
+      "dictation": "Diktat",
+      "translate": "Oversæt"
+    },
+    "action": {
+      "shadow.toggle": "Afspil / Pause",
+      "shadow.back": "Forrige sætning",
+      "shadow.next": "Næste sætning",
+      "shadow.replay": "Afspil sætningen igen",
+      "shadow.speedDown": "Afspilningshastighed −",
+      "shadow.speedUp": "Afspilningshastighed +",
+      "shadow.repeatDown": "Afspilninger −",
+      "shadow.repeatUp": "Afspilninger +",
+      "shadow.autoDown": "Fortsæt automatisk −",
+      "shadow.autoUp": "Fortsæt automatisk +",
+      "shadow.rail": "Udskrift",
+      "shadow.record": "Optag mit forsøg",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosodiguide",
+      "dictation.back": "Forrige sætning",
+      "dictation.next": "Næste sætning",
+      "dictation.replay": "Afspil sætningen igen",
+      "dictation.toggle": "Afspil / Pause",
+      "dictation.check": "Tjek",
+      "dictation.cycleRepeat": "Afspilninger",
+      "translate.run": "Oversæt",
+      "dictation.backKey": "Forrige sætning",
+      "dictation.nextKey": "Næste sætning",
+      "dictation.replayKey": "Afspil sætningen igen",
+      "dictation.enter": "Tjek → Næste sætning",
+      "dictation.nextBlank": "Næste tomme felt",
+      "app.shortcuts": "Tastaturgenveje"
+    }
   }
 }

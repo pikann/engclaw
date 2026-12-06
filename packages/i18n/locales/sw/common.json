@@ -1352,5 +1352,44 @@
       "login": "Anza wakati wa kuingia",
       "loginHint": "Huanza kwenye trei bila kufungua dirisha."
     }
+  },
+  "shortcuts": {
+    "title": "Njia za mkato za kibodi",
+    "hint": "Vitufe hufanya kazi wakati hakuna sehemu ya maandishi au kisanduku cha mazungumzo kilicholengwa, isipokuwa vya Ctrl/⌘.",
+    "scope": {
+      "app": "Popote",
+      "shadowing": "Shadowing",
+      "dictation": "Dikteshini",
+      "translate": "Tafsiri"
+    },
+    "action": {
+      "shadow.toggle": "Cheza / Sitisha",
+      "shadow.back": "Sentensi iliyotangulia",
+      "shadow.next": "Sentensi inayofuata",
+      "shadow.replay": "Cheza sentensi tena",
+      "shadow.speedDown": "Kasi ya uchezaji −",
+      "shadow.speedUp": "Kasi ya uchezaji +",
+      "shadow.repeatDown": "Michezo −",
+      "shadow.repeatUp": "Michezo +",
+      "shadow.autoDown": "Endelea kiotomatiki −",
+      "shadow.autoUp": "Endelea kiotomatiki +",
+      "shadow.rail": "Nakala",
+      "shadow.record": "Rekodi jaribio langu",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Mwongozo wa prosodi",
+      "dictation.back": "Sentensi iliyotangulia",
+      "dictation.next": "Sentensi inayofuata",
+      "dictation.replay": "Cheza sentensi tena",
+      "dictation.toggle": "Cheza / Sitisha",
+      "dictation.check": "Hakiki",
+      "dictation.cycleRepeat": "Michezo",
+      "translate.run": "Tafsiri",
+      "dictation.backKey": "Sentensi iliyotangulia",
+      "dictation.nextKey": "Sentensi inayofuata",
+      "dictation.replayKey": "Cheza sentensi tena",
+      "dictation.enter": "Hakiki → Sentensi inayofuata",
+      "dictation.nextBlank": "Nafasi tupu inayofuata",
+      "app.shortcuts": "Njia za mkato za kibodi"
+    }
   }
 }

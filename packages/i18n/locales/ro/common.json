@@ -1366,5 +1366,44 @@
       "login": "Pornește la autentificare",
       "loginHint": "Pornește în zona de notificare fără să deschidă fereastra."
     }
+  },
+  "shortcuts": {
+    "title": "Comenzi rapide de la tastatură",
+    "hint": "Tastele funcționează când niciun câmp de text sau dialog nu are focusul, cu excepția celor cu Ctrl/⌘.",
+    "scope": {
+      "app": "Oriunde",
+      "shadowing": "Shadowing",
+      "dictation": "Dictare",
+      "translate": "Traducere"
+    },
+    "action": {
+      "shadow.toggle": "Redă / Pauză",
+      "shadow.back": "Propoziția anterioară",
+      "shadow.next": "Propoziția următoare",
+      "shadow.replay": "Redă propoziția din nou",
+      "shadow.speedDown": "Viteza de redare −",
+      "shadow.speedUp": "Viteza de redare +",
+      "shadow.repeatDown": "Redări −",
+      "shadow.repeatUp": "Redări +",
+      "shadow.autoDown": "Continuă automat −",
+      "shadow.autoUp": "Continuă automat +",
+      "shadow.rail": "Transcriere",
+      "shadow.record": "Înregistrează încercarea mea",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Ghid de prozodie",
+      "dictation.back": "Propoziția anterioară",
+      "dictation.next": "Propoziția următoare",
+      "dictation.replay": "Redă propoziția din nou",
+      "dictation.toggle": "Redă / Pauză",
+      "dictation.check": "Verifică",
+      "dictation.cycleRepeat": "Redări",
+      "translate.run": "Tradu",
+      "dictation.backKey": "Propoziția anterioară",
+      "dictation.nextKey": "Propoziția următoare",
+      "dictation.replayKey": "Redă propoziția din nou",
+      "dictation.enter": "Verifică → Propoziția următoare",
+      "dictation.nextBlank": "Următorul spațiu gol",
+      "app.shortcuts": "Comenzi rapide de la tastatură"
+    }
   }
 }

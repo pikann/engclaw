@@ -1338,5 +1338,44 @@
       "login": "Mula semasa log masuk",
       "loginHint": "Bermula di dulang tanpa membuka tetingkap."
     }
+  },
+  "shortcuts": {
+    "title": "Pintasan papan kekunci",
+    "hint": "Kekunci berfungsi apabila tiada medan teks atau dialog yang difokus, kecuali yang menggunakan Ctrl/⌘.",
+    "scope": {
+      "app": "Di mana-mana",
+      "shadowing": "Shadowing",
+      "dictation": "Dikte",
+      "translate": "Terjemah"
+    },
+    "action": {
+      "shadow.toggle": "Main / Jeda",
+      "shadow.back": "Ayat sebelumnya",
+      "shadow.next": "Ayat seterusnya",
+      "shadow.replay": "Main semula ayat",
+      "shadow.speedDown": "Kelajuan main −",
+      "shadow.speedUp": "Kelajuan main +",
+      "shadow.repeatDown": "Main semula −",
+      "shadow.repeatUp": "Main semula +",
+      "shadow.autoDown": "Teruskan secara automatik −",
+      "shadow.autoUp": "Teruskan secara automatik +",
+      "shadow.rail": "Transkrip",
+      "shadow.record": "Rakam percubaan saya",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Panduan prosodi",
+      "dictation.back": "Ayat sebelumnya",
+      "dictation.next": "Ayat seterusnya",
+      "dictation.replay": "Main semula ayat",
+      "dictation.toggle": "Main / Jeda",
+      "dictation.check": "Semak",
+      "dictation.cycleRepeat": "Main semula",
+      "translate.run": "Terjemah",
+      "dictation.backKey": "Ayat sebelumnya",
+      "dictation.nextKey": "Ayat seterusnya",
+      "dictation.replayKey": "Main semula ayat",
+      "dictation.enter": "Semak → Ayat seterusnya",
+      "dictation.nextBlank": "Ruang kosong seterusnya",
+      "app.shortcuts": "Pintasan papan kekunci"
+    }
   }
 }

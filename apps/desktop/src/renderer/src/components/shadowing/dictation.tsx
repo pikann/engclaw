@@ -1,4 +1,5 @@
 import { AlertTriangle, Check, Circle, CircleDot, Minus, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pane } from '@/components/screens/shell'
 import { Badge } from '@/components/ui/badge'
@@ -27,6 +28,20 @@ import { cn } from '@/lib/utils'
 const GRADE_ICON = { correct: Check, near: Minus, wrong: X } as const
 const GRADE_STATUS = { correct: 'ok', near: 'near', wrong: 'wrong' } as const
 
+const BLANKS = '[data-testid="dictation-sheet"] input'
+
+/**
+ * Moves the cursor to a blank. `after` is the blank just left (the next one gets the focus; false
+ * on the last one), or omitted to start from the first still empty blank.
+ */
+export function focusBlank(after?: number): boolean {
+  const inputs = [...document.querySelectorAll<HTMLInputElement>(BLANKS)]
+  const target =
+    after === undefined ? (inputs.find((i) => i.value === '') ?? inputs[0]) : inputs[after + 1]
+  target?.focus()
+  return !!target
+}
+
 /** The sentence with its hidden words as inputs (IA doc §4.3). Typed answers survive replays. */
 export function DictationSheet({
   segment,
@@ -46,6 +61,18 @@ export function DictationSheet({
   const { result } = entry
   const last = entry.blanks.length - 1
   const long = segment.end - segment.start > 15
+
+  // Checking ends typing: drop the cursor out of the blank so the bare keys (→ next sentence,
+  // Enter) work at once, and put it back in the first blank when the sentence is retried.
+  const checked = !!result
+  const wasChecked = useRef(false)
+  useEffect(() => {
+    const active = document.activeElement as HTMLElement | null
+    if (checked) {
+      if (active?.matches(BLANKS)) active.blur()
+    } else if (wasChecked.current) focusBlank()
+    wasChecked.current = checked
+  }, [checked])
 
   return (
     <div className="flex min-h-full flex-col items-center justify-center gap-1">
@@ -91,6 +118,12 @@ export function DictationSheet({
                   )}
                   onChange={(e) => onAnswer(blank, e.currentTarget.value)}
                   onKeyDown={(e) => {
+                    // A blank holds one word, so Space moves on instead of typing a space.
+                    if (e.key === ' ' && !e.nativeEvent.isComposing && !e.ctrlKey && !e.metaKey) {
+                      e.preventDefault()
+                      focusBlank(blank)
+                      return
+                    }
                     if (e.key === 'Enter' && blank === last && !e.nativeEvent.isComposing) {
                       e.preventDefault()
                       onCheck()

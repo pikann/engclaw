@@ -1338,5 +1338,44 @@
       "login": "เริ่มเมื่อเข้าสู่ระบบ",
       "loginHint": "เริ่มทำงานในถาดระบบโดยไม่เปิดหน้าต่าง"
     }
+  },
+  "shortcuts": {
+    "title": "แป้นพิมพ์ลัด",
+    "hint": "ปุ่มทำงานเมื่อไม่มีช่องข้อความหรือกล่องโต้ตอบที่โฟกัสอยู่ ยกเว้นปุ่มที่ใช้ Ctrl/⌘",
+    "scope": {
+      "app": "ทุกที่",
+      "shadowing": "Shadowing",
+      "dictation": "เขียนตามคำบอก",
+      "translate": "แปลภาษา"
+    },
+    "action": {
+      "shadow.toggle": "เล่น / หยุดชั่วคราว",
+      "shadow.back": "ประโยคก่อนหน้า",
+      "shadow.next": "ประโยคถัดไป",
+      "shadow.replay": "เล่นประโยคอีกครั้ง",
+      "shadow.speedDown": "ความเร็วการเล่น −",
+      "shadow.speedUp": "ความเร็วการเล่น +",
+      "shadow.repeatDown": "จำนวนครั้งที่เล่น −",
+      "shadow.repeatUp": "จำนวนครั้งที่เล่น +",
+      "shadow.autoDown": "ไปต่ออัตโนมัติ −",
+      "shadow.autoUp": "ไปต่ออัตโนมัติ +",
+      "shadow.rail": "คำถอดเสียง",
+      "shadow.record": "บันทึกความพยายามของฉัน",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "คู่มือการเน้นเสียง",
+      "dictation.back": "ประโยคก่อนหน้า",
+      "dictation.next": "ประโยคถัดไป",
+      "dictation.replay": "เล่นประโยคอีกครั้ง",
+      "dictation.toggle": "เล่น / หยุดชั่วคราว",
+      "dictation.check": "ตรวจ",
+      "dictation.cycleRepeat": "จำนวนครั้งที่เล่น",
+      "translate.run": "แปล",
+      "dictation.backKey": "ประโยคก่อนหน้า",
+      "dictation.nextKey": "ประโยคถัดไป",
+      "dictation.replayKey": "เล่นประโยคอีกครั้ง",
+      "dictation.enter": "ตรวจ → ประโยคถัดไป",
+      "dictation.nextBlank": "ช่องว่างถัดไป",
+      "app.shortcuts": "แป้นพิมพ์ลัด"
+    }
   }
 }

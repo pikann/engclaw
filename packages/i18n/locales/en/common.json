@@ -1358,5 +1358,44 @@
       "login": "Start at login",
       "loginHint": "Starts in the tray without opening the window."
     }
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "hint": "Keys work when no text field or dialog has the focus, except the Ctrl/⌘ ones.",
+    "scope": {
+      "app": "Anywhere",
+      "shadowing": "Shadowing",
+      "dictation": "Dictation",
+      "translate": "Translate"
+    },
+    "action": {
+      "shadow.toggle": "Play / Pause",
+      "shadow.back": "Previous sentence",
+      "shadow.next": "Next sentence",
+      "shadow.replay": "Replay sentence",
+      "shadow.speedDown": "Playback speed −",
+      "shadow.speedUp": "Playback speed +",
+      "shadow.repeatDown": "Plays −",
+      "shadow.repeatUp": "Plays +",
+      "shadow.autoDown": "Auto-continue −",
+      "shadow.autoUp": "Auto-continue +",
+      "shadow.rail": "Transcript",
+      "shadow.record": "Record my attempt",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosody guide",
+      "dictation.back": "Previous sentence",
+      "dictation.next": "Next sentence",
+      "dictation.replay": "Replay sentence",
+      "dictation.toggle": "Play / Pause",
+      "dictation.check": "Check",
+      "dictation.cycleRepeat": "Plays",
+      "translate.run": "Translate",
+      "dictation.backKey": "Previous sentence",
+      "dictation.nextKey": "Next sentence",
+      "dictation.replayKey": "Replay sentence",
+      "dictation.enter": "Check → Next sentence",
+      "dictation.nextBlank": "Next blank",
+      "app.shortcuts": "Keyboard shortcuts"
+    }
   }
 }

@@ -1352,5 +1352,44 @@
       "login": "Стартиране при влизане",
       "loginHint": "Стартира в системната област, без да отваря прозореца."
     }
+  },
+  "shortcuts": {
+    "title": "Клавишни комбинации",
+    "hint": "Клавишите работят, когато фокусът не е в текстово поле или диалог, освен тези с Ctrl/⌘.",
+    "scope": {
+      "app": "Навсякъде",
+      "shadowing": "Shadowing",
+      "dictation": "Диктовка",
+      "translate": "Превод"
+    },
+    "action": {
+      "shadow.toggle": "Пусни / Пауза",
+      "shadow.back": "Предишно изречение",
+      "shadow.next": "Следващо изречение",
+      "shadow.replay": "Пусни изречението отново",
+      "shadow.speedDown": "Скорост на възпроизвеждане −",
+      "shadow.speedUp": "Скорост на възпроизвеждане +",
+      "shadow.repeatDown": "Възпроизвеждания −",
+      "shadow.repeatUp": "Възпроизвеждания +",
+      "shadow.autoDown": "Продължавай автоматично −",
+      "shadow.autoUp": "Продължавай автоматично +",
+      "shadow.rail": "Препис",
+      "shadow.record": "Запиши опита ми",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Ръководство по просодия",
+      "dictation.back": "Предишно изречение",
+      "dictation.next": "Следващо изречение",
+      "dictation.replay": "Пусни изречението отново",
+      "dictation.toggle": "Пусни / Пауза",
+      "dictation.check": "Провери",
+      "dictation.cycleRepeat": "Възпроизвеждания",
+      "translate.run": "Преведи",
+      "dictation.backKey": "Предишно изречение",
+      "dictation.nextKey": "Следващо изречение",
+      "dictation.replayKey": "Пусни изречението отново",
+      "dictation.enter": "Провери → Следващо изречение",
+      "dictation.nextBlank": "Следващо празно поле",
+      "app.shortcuts": "Клавишни комбинации"
+    }
   }
 }

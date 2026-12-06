@@ -1380,5 +1380,44 @@
       "login": "Uruchamiaj po zalogowaniu",
       "loginHint": "Uruchamia się w zasobniku bez otwierania okna."
     }
+  },
+  "shortcuts": {
+    "title": "Skróty klawiszowe",
+    "hint": "Klawisze działają, gdy fokus nie jest w polu tekstowym ani oknie dialogowym, poza tymi z Ctrl/⌘.",
+    "scope": {
+      "app": "Wszędzie",
+      "shadowing": "Shadowing",
+      "dictation": "Dyktando",
+      "translate": "Tłumacz"
+    },
+    "action": {
+      "shadow.toggle": "Odtwórz / Pauza",
+      "shadow.back": "Poprzednie zdanie",
+      "shadow.next": "Następne zdanie",
+      "shadow.replay": "Powtórz zdanie",
+      "shadow.speedDown": "Szybkość odtwarzania −",
+      "shadow.speedUp": "Szybkość odtwarzania +",
+      "shadow.repeatDown": "Odtworzenia −",
+      "shadow.repeatUp": "Odtworzenia +",
+      "shadow.autoDown": "Automatyczne kontynuowanie −",
+      "shadow.autoUp": "Automatyczne kontynuowanie +",
+      "shadow.rail": "Transkrypcja",
+      "shadow.record": "Nagraj moją próbę",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Przewodnik po prozodii",
+      "dictation.back": "Poprzednie zdanie",
+      "dictation.next": "Następne zdanie",
+      "dictation.replay": "Powtórz zdanie",
+      "dictation.toggle": "Odtwórz / Pauza",
+      "dictation.check": "Sprawdź",
+      "dictation.cycleRepeat": "Odtworzenia",
+      "translate.run": "Tłumacz",
+      "dictation.backKey": "Poprzednie zdanie",
+      "dictation.nextKey": "Następne zdanie",
+      "dictation.replayKey": "Powtórz zdanie",
+      "dictation.enter": "Sprawdź → Następne zdanie",
+      "dictation.nextBlank": "Następna luka",
+      "app.shortcuts": "Skróty klawiszowe"
+    }
   }
 }

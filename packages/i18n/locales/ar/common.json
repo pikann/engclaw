@@ -1408,5 +1408,44 @@
       "login": "التشغيل عند تسجيل الدخول",
       "loginHint": "يبدأ في علبة النظام دون فتح النافذة."
     }
+  },
+  "shortcuts": {
+    "title": "اختصارات لوحة المفاتيح",
+    "hint": "تعمل المفاتيح عندما لا يكون التركيز على حقل نص أو مربع حوار، باستثناء مفاتيح Ctrl/⌘.",
+    "scope": {
+      "app": "في أي مكان",
+      "shadowing": "Shadowing",
+      "dictation": "إملاء",
+      "translate": "الترجمة"
+    },
+    "action": {
+      "shadow.toggle": "تشغيل / إيقاف مؤقت",
+      "shadow.back": "الجملة السابقة",
+      "shadow.next": "الجملة التالية",
+      "shadow.replay": "أعد تشغيل الجملة",
+      "shadow.speedDown": "سرعة التشغيل −",
+      "shadow.speedUp": "سرعة التشغيل +",
+      "shadow.repeatDown": "مرات التشغيل −",
+      "shadow.repeatUp": "مرات التشغيل +",
+      "shadow.autoDown": "المتابعة تلقائيًا −",
+      "shadow.autoUp": "المتابعة تلقائيًا +",
+      "shadow.rail": "النص المفرَّغ",
+      "shadow.record": "سجّل محاولتي",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "دليل النبر والإيقاع",
+      "dictation.back": "الجملة السابقة",
+      "dictation.next": "الجملة التالية",
+      "dictation.replay": "أعد تشغيل الجملة",
+      "dictation.toggle": "تشغيل / إيقاف مؤقت",
+      "dictation.check": "تحقق",
+      "dictation.cycleRepeat": "مرات التشغيل",
+      "translate.run": "ترجم",
+      "dictation.backKey": "الجملة السابقة",
+      "dictation.nextKey": "الجملة التالية",
+      "dictation.replayKey": "أعد تشغيل الجملة",
+      "dictation.enter": "تحقق → الجملة التالية",
+      "dictation.nextBlank": "الفراغ التالي",
+      "app.shortcuts": "اختصارات لوحة المفاتيح"
+    }
   }
 }

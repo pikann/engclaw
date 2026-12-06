@@ -1366,5 +1366,44 @@
       "login": "הפעלה בכניסה למערכת",
       "loginHint": "מופעל במגש בלי לפתוח את החלון."
     }
+  },
+  "shortcuts": {
+    "title": "קיצורי מקלדת",
+    "hint": "המקשים פועלים כשאין שדה טקסט או תיבת דו-שיח בפוקוס, פרט למקשים עם Ctrl/⌘.",
+    "scope": {
+      "app": "בכל מקום",
+      "shadowing": "Shadowing",
+      "dictation": "הכתבה",
+      "translate": "תרגום"
+    },
+    "action": {
+      "shadow.toggle": "ניגון / השהיה",
+      "shadow.back": "המשפט הקודם",
+      "shadow.next": "המשפט הבא",
+      "shadow.replay": "השמעת המשפט שוב",
+      "shadow.speedDown": "מהירות ניגון −",
+      "shadow.speedUp": "מהירות ניגון +",
+      "shadow.repeatDown": "השמעות −",
+      "shadow.repeatUp": "השמעות +",
+      "shadow.autoDown": "המשך אוטומטי −",
+      "shadow.autoUp": "המשך אוטומטי +",
+      "shadow.rail": "תמליל",
+      "shadow.record": "הקלטת הניסיון שלי",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "מדריך פרוזודיה",
+      "dictation.back": "המשפט הקודם",
+      "dictation.next": "המשפט הבא",
+      "dictation.replay": "השמעת המשפט שוב",
+      "dictation.toggle": "ניגון / השהיה",
+      "dictation.check": "בדיקה",
+      "dictation.cycleRepeat": "השמעות",
+      "translate.run": "תרגום",
+      "dictation.backKey": "המשפט הקודם",
+      "dictation.nextKey": "המשפט הבא",
+      "dictation.replayKey": "השמעת המשפט שוב",
+      "dictation.enter": "בדיקה → המשפט הבא",
+      "dictation.nextBlank": "החסר הבא",
+      "app.shortcuts": "קיצורי מקלדת"
+    }
   }
 }

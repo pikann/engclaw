@@ -1352,5 +1352,44 @@
       "login": "Käivita sisselogimisel",
       "loginHint": "Käivitub salves akent avamata."
     }
+  },
+  "shortcuts": {
+    "title": "Klaviatuuri otseteed",
+    "hint": "Klahvid töötavad, kui fookuses pole tekstivälja ega dialoogi; erandiks on Ctrl/⌘ kombinatsioonid.",
+    "scope": {
+      "app": "Kõikjal",
+      "shadowing": "Shadowing",
+      "dictation": "Diktaat",
+      "translate": "Tõlkimine"
+    },
+    "action": {
+      "shadow.toggle": "Esita / Peata",
+      "shadow.back": "Eelmine lause",
+      "shadow.next": "Järgmine lause",
+      "shadow.replay": "Esita lause uuesti",
+      "shadow.speedDown": "Esituskiirus −",
+      "shadow.speedUp": "Esituskiirus +",
+      "shadow.repeatDown": "Esitused −",
+      "shadow.repeatUp": "Esitused +",
+      "shadow.autoDown": "Jätka automaatselt −",
+      "shadow.autoUp": "Jätka automaatselt +",
+      "shadow.rail": "Ärakiri",
+      "shadow.record": "Salvesta minu katse",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Prosoodiajuhend",
+      "dictation.back": "Eelmine lause",
+      "dictation.next": "Järgmine lause",
+      "dictation.replay": "Esita lause uuesti",
+      "dictation.toggle": "Esita / Peata",
+      "dictation.check": "Kontrolli",
+      "dictation.cycleRepeat": "Esitused",
+      "translate.run": "Tõlgi",
+      "dictation.backKey": "Eelmine lause",
+      "dictation.nextKey": "Järgmine lause",
+      "dictation.replayKey": "Esita lause uuesti",
+      "dictation.enter": "Kontrolli → Järgmine lause",
+      "dictation.nextBlank": "Järgmine tühik",
+      "app.shortcuts": "Klaviatuuri otseteed"
+    }
   }
 }

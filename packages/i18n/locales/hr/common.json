@@ -1366,5 +1366,44 @@
       "login": "Pokreni pri prijavi",
       "loginHint": "Pokreće se u paleti bez otvaranja prozora."
     }
+  },
+  "shortcuts": {
+    "title": "Tipkovnički prečaci",
+    "hint": "Tipke rade kada fokus nije u tekstnom polju ili dijalogu, osim onih s Ctrl/⌘.",
+    "scope": {
+      "app": "Svugdje",
+      "shadowing": "Shadowing",
+      "dictation": "Diktat",
+      "translate": "Prijevod"
+    },
+    "action": {
+      "shadow.toggle": "Reproduciraj / Pauziraj",
+      "shadow.back": "Prethodna rečenica",
+      "shadow.next": "Sljedeća rečenica",
+      "shadow.replay": "Reproduciraj rečenicu ponovno",
+      "shadow.speedDown": "Brzina reprodukcije −",
+      "shadow.speedUp": "Brzina reprodukcije +",
+      "shadow.repeatDown": "Reprodukcije −",
+      "shadow.repeatUp": "Reprodukcije +",
+      "shadow.autoDown": "Nastavi automatski −",
+      "shadow.autoUp": "Nastavi automatski +",
+      "shadow.rail": "Prijepis",
+      "shadow.record": "Snimi moj pokušaj",
+      "shadow.ipa": "IPA",
+      "shadow.prosody": "Vodič kroz prozodiju",
+      "dictation.back": "Prethodna rečenica",
+      "dictation.next": "Sljedeća rečenica",
+      "dictation.replay": "Reproduciraj rečenicu ponovno",
+      "dictation.toggle": "Reproduciraj / Pauziraj",
+      "dictation.check": "Provjeri",
+      "dictation.cycleRepeat": "Reprodukcije",
+      "translate.run": "Prevedi",
+      "dictation.backKey": "Prethodna rečenica",
+      "dictation.nextKey": "Sljedeća rečenica",
+      "dictation.replayKey": "Reproduciraj rečenicu ponovno",
+      "dictation.enter": "Provjeri → Sljedeća rečenica",
+      "dictation.nextBlank": "Sljedeće prazno polje",
+      "app.shortcuts": "Tipkovnički prečaci"
+    }
   }
 }
