@@ -96,9 +96,9 @@ for (const [text, dir] of VARIANTS) {
 test('Home offers every feature, and only what works for Mandarin learners', async () => {
   const { app, page } = await open()
   const frame = (id: string) => page.getByTestId(`frame-launcher-${id}`)
-  await expect(frame('ready').locator('a[data-testid^="launcher-"]')).toHaveCount(7)
+  await expect(frame('ready').locator('a[data-testid^="launcher-"]')).toHaveCount(8)
   await expect(frame('ready').locator('[data-testid^="launcher-notice-"]')).toHaveCount(0)
-  await expect(frame('mandarin').locator('a[data-testid^="launcher-"]')).toHaveCount(5)
+  await expect(frame('mandarin').locator('a[data-testid^="launcher-"]')).toHaveCount(6)
   await expect(frame('mandarin').getByTestId('launcher-game')).toHaveCount(0)
   for (const state of ['missing', 'update', 'downloading', 'offline'])
     await expect(frame(state).getByTestId(`launcher-notice-${state}`)).toBeVisible()
