@@ -718,13 +718,23 @@
       "step": {
         "languages": "Languages",
         "models": "Speech models",
-        "dictionary": "Dictionaries"
+        "dictionary": "Dictionaries",
+        "quick": "Quick access",
+        "provider": "AI provider"
       },
       "back": "Back",
       "skip": "Skip for now",
       "notNow": "Not now",
       "continue": "Continue",
       "retry": "Try again",
+      "quick": {
+        "title": "Set up quick access",
+        "body": "Translate or look up a word from anywhere with a shortcut. You can change this later in Settings."
+      },
+      "provider": {
+        "title": "Connect an AI provider",
+        "body": "Optional. It powers the AI features and uses your own key. Press Save to keep what you enter; you can add or change it later in Settings."
+      },
       "languages": {
         "title": "Choose your languages",
         "body": "You can change both later.",

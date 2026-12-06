@@ -1,7 +1,13 @@
 import type { ModelStatus, OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
 
 /** The steps of setup, in order. */
-export const ONBOARDING_STEPS: readonly OnboardingStepId[] = ['languages', 'models', 'dictionary']
+export const ONBOARDING_STEPS: readonly OnboardingStepId[] = [
+  'languages',
+  'models',
+  'dictionary',
+  'quick',
+  'provider',
+]
 
 /**
  * What to show: everything for a new profile. Someone upgrading sees only the steps with

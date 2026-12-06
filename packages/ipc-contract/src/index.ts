@@ -1330,7 +1330,7 @@ export type StarPromptState = z.infer<typeof StarPromptState>
 export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
-export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary'])
+export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary', 'quick', 'provider'])
 export type OnboardingStepId = z.infer<typeof OnboardingStepId>
 
 /** First-run setup. A new profile sees every step; an upgraded one only what needs action. */

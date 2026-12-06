@@ -27,7 +27,7 @@ export interface StepProps {
   onDismiss: () => void
 }
 
-function SkipButton({ upgrade, onNext, onDismiss }: StepProps) {
+export function SkipButton({ upgrade, onNext, onDismiss }: StepProps) {
   const { t } = useTranslation()
   return (
     <Button variant="outline" data-testid="onboarding-skip" onClick={upgrade ? onDismiss : onNext}>
@@ -36,7 +36,7 @@ function SkipButton({ upgrade, onNext, onDismiss }: StepProps) {
   )
 }
 
-function ContinueButton({ onNext }: Pick<StepProps, 'onNext'>) {
+export function ContinueButton({ onNext }: Pick<StepProps, 'onNext'>) {
   const { t } = useTranslation()
   return (
     <Button data-testid="onboarding-continue" onClick={onNext}>

@@ -48,7 +48,13 @@ export type DictionaryState =
   | 'ready'
 export type DoneState = 'done' | 'downloading' | 'skipped'
 
-const ALL_STEPS: readonly OnboardingStepId[] = ['languages', 'models', 'dictionary']
+const ALL_STEPS: readonly OnboardingStepId[] = [
+  'languages',
+  'models',
+  'dictionary',
+  'quick',
+  'provider',
+]
 
 function Tone({
   tone,

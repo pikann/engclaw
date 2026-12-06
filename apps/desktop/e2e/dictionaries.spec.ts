@@ -392,6 +392,8 @@ test('setup offers the dictionaries, imports one as default and can be skipped',
     await page.screenshot({ path: join(process.env['E2E_SHOTS'], 'setup-dictionaries.png') })
   }
   await page.getByTestId('onboarding-continue').click()
+  // Quick access and the AI provider come before the summary.
+  for (let step = 0; step < 2; step++) await page.getByTestId('onboarding-skip').click()
   await expect(page.getByTestId('onboarding-summary-dictionary')).toContainText('Engclaw English')
   await app.close()
 })

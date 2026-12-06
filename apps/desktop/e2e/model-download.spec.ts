@@ -353,7 +353,8 @@ test('setup downloads only when asked, pauses, resumes and carries on in the bac
     await expect(page.getByTestId('onboarding-pause')).toBeVisible()
 
     await page.getByTestId('onboarding-continue').click()
-    await page.getByTestId('onboarding-skip').click()
+    // Dictionaries, quick access and the AI provider come before the summary.
+    for (let step = 0; step < 3; step++) await page.getByTestId('onboarding-skip').click()
     await expect(page.getByTestId('onboarding-summary-models')).toContainText('background')
     await expect(page.getByTestId('onboarding-summary-progress')).toBeVisible()
     await page.getByTestId('onboarding-home').click()

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import type { OnboardingState, OnboardingStepId } from '@engclaw/ipc-contract'
 import { DictionaryStep } from '@/components/onboarding/dictionary-step'
 import { ModelsStep } from '@/components/onboarding/models-step'
+import { ProviderStep, QuickAccessStep } from '@/components/onboarding/settings-steps'
 import { isForReader } from '@/lib/dictionary-packs'
 import { DoneScreen, LanguagesStep, type StepProps } from '@/components/onboarding/onboarding-steps'
 import { LearningLanguageProvider } from '@/lib/learning-language'
@@ -19,6 +20,8 @@ const SCREENS: Record<OnboardingStepId, ComponentType<StepProps>> = {
   languages: LanguagesStep,
   models: ModelsStep,
   dictionary: DictionaryStep,
+  quick: QuickAccessStep,
+  provider: ProviderStep,
 }
 
 interface Plan {
