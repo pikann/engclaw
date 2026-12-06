@@ -359,8 +359,24 @@ export class QuickAccess {
       if (win.isDestroyed()) return
       win.setBounds(bounds)
       if (this.host.headless) return
+      // macOS only lets a panel over another application's full-screen or own Space while the app
+      // is an accessory one. With the main window open it is a regular app, so the panel would
+      // show on the wrong Space or not at all: be an accessory app just for the showing.
+      // Not needed, and so no Dock flicker, while one of our own windows has the focus: the panel
+      // then opens on the Space the user is already on.
+      const ownFocus = BrowserWindow.getAllWindows().some((w) => w !== win && w.isFocused())
+      const restore = process.platform === 'darwin' && this.host.hasMain() && !ownFocus
+      if (restore) app.setActivationPolicy('accessory')
+      this.overEverything(win)
       win.show()
       win.focus()
+      if (restore) {
+        setTimeout(() => {
+          if (this.quitting) return
+          app.setActivationPolicy('regular')
+          void app.dock?.show()
+        }, 150)
+      }
     }
     if (win.webContents.isLoading()) win.once('ready-to-show', show)
     else show()
