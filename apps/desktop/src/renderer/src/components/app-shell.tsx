@@ -19,6 +19,7 @@ const TITLES: Record<string, NavKey> = {
   '/': 'home',
   '/practice': 'practice',
   '/shadowing': 'shadowing',
+  '/dictation': 'dictation',
   '/converse': 'converse',
   '/game': 'game',
   '/sounds': 'sounds',
@@ -90,6 +91,7 @@ function LearningAppLayout() {
   const onPractice = pathname === '/practice'
   const fullBleed =
     pathname === '/shadowing' ||
+    pathname === '/dictation' ||
     pathname === '/converse' ||
     pathname === '/dictionary' ||
     pathname === '/translate' ||

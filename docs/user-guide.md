@@ -65,7 +65,7 @@ Shadowing means repeating a speaker as closely as you can, in time.
 
 1. Open **Shadowing** and paste a YouTube link. The video needs captions (CC); videos without a transcript cannot be used.
 2. The transcript is split into sentences. Play a sentence, loop it, then record yourself and read your score and the words to fix.
-3. Switch the **Mode** to **Dictation** to test listening instead: sentences are played with some words blanked out, you type what you hear, then press **Check**. A summary lists the words to review and lets you practise them.
+3. To test listening instead, open **Dictation** in the sidebar and paste a link the same way: sentences are played with some words blanked out, you type what you hear, then press **Check**. A summary lists the words to review and lets you practise them.
 4. Turn on **IPA** to show phonetic spelling under the words.
 5. Turn on **Translation** to show the current subtitle in your interface language. The toggle is off by default. When enabled, it sends the displayed subtitle text to the AI provider you configured in **Settings → AI provider**.
 

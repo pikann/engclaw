@@ -33,8 +33,13 @@ describe('blankCount', () => {
   })
 
   it('hides one word only in a segment with fewer than three words', () => {
-    expect(blankCount(2, 100)).toBe(1)
+    expect(blankCount(2, 70)).toBe(1)
     expect(blankCount(1, 50)).toBe(1)
+  })
+
+  it('hides every word at 100%, even in a short segment', () => {
+    expect(blankCount(2, 100)).toBe(2)
+    expect(blankCount(1, 100)).toBe(1)
   })
 
   it('never hides every word of a longer sentence away unless asked for 100%', () => {

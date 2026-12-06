@@ -44,7 +44,8 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'practice', element: null },
-      { path: 'shadowing', element: <ShadowingPage /> },
+      { path: 'shadowing', element: <ShadowingPage key="shadowing" /> },
+      { path: 'dictation', element: <ShadowingPage key="dictation" mode="dictation" /> },
       { path: 'converse', element: <ConversePage /> },
       { path: 'translate', element: <TranslatePage /> },
       { path: 'dictionary', element: <DictionaryPage /> },

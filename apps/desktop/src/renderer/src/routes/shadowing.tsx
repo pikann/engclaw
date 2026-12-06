@@ -33,7 +33,7 @@ const generatedSegments = (cues: TranscriptCue[]): Segment[] =>
   cues.map((cue, index) => ({ index, start: cue.start, end: cue.start + cue.dur, text: cue.text }))
 const watchUrl = (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`
 
-export function ShadowingPage() {
+export function ShadowingPage({ mode = 'shadowing' }: { mode?: 'shadowing' | 'dictation' }) {
   const language = useLearningLanguage()
   const { t } = useTranslation()
   const [url, setUrl] = useState('')
@@ -188,6 +188,7 @@ export function ShadowingPage() {
         title={session.title}
         segments={session.segments}
         generated={session.generated}
+        mode={mode}
         onBack={() => setSession(null)}
       />
     )

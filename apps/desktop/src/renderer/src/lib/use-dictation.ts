@@ -24,8 +24,8 @@ export function useDictation(segments: readonly Segment[], percent: number) {
   const seed = useRef(Math.floor(Math.random() * 2 ** 31))
 
   const freshBlanks = useCallback(
-    (index: number): DictationEntry => {
-      const blanks = makeBlanks(segments[index]?.text ?? '', percent, seededRandom(seed.current++))
+    (index: number, hide = percent): DictationEntry => {
+      const blanks = makeBlanks(segments[index]?.text ?? '', hide, seededRandom(seed.current++))
       return { blanks, answers: blanks.map(() => ''), result: null }
     },
     [segments, percent],
@@ -83,6 +83,18 @@ export function useDictation(segments: readonly Segment[], percent: number) {
     [update, freshBlanks],
   )
 
+  /** Hide a different share of words: redraw every segment not yet checked, keep the results. */
+  const applyPercent = useCallback(
+    (index: number, hide: number) => {
+      const next = new Map<number, DictationEntry>()
+      for (const [i, e] of entriesRef.current) if (e.result) next.set(i, e)
+      if (!next.has(index)) next.set(index, freshBlanks(index, hide))
+      entriesRef.current = next
+      setEntries(next)
+    },
+    [freshBlanks],
+  )
+
   const retry = useCallback(
     (index: number) =>
       update(index, (e) => {
@@ -100,5 +112,16 @@ export function useDictation(segments: readonly Segment[], percent: number) {
   const score = useMemo(() => sessionScore(results), [results])
   const review = useMemo(() => reviewList(results), [results])
 
-  return { entries, ensure, setAnswer, check, newBlanks, retry, results, score, review }
+  return {
+    entries,
+    ensure,
+    setAnswer,
+    check,
+    newBlanks,
+    applyPercent,
+    retry,
+    results,
+    score,
+    review,
+  }
 }

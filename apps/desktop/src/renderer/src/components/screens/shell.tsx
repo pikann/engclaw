@@ -2,6 +2,7 @@ import {
   BookOpen,
   Gamepad2,
   History,
+  Headphones,
   Home,
   Languages,
   type LucideIcon,
@@ -37,6 +38,7 @@ export type NavKey =
   | 'home'
   | 'practice'
   | 'shadowing'
+  | 'dictation'
   | 'converse'
   | 'game'
   | 'sounds'
@@ -49,6 +51,7 @@ const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'home', icon: Home },
   { key: 'practice', icon: Mic },
   { key: 'shadowing', icon: Play },
+  { key: 'dictation', icon: Headphones },
   { key: 'converse', icon: MessageCircle },
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
@@ -61,6 +64,7 @@ const ROUTES: Record<Exclude<NavKey, 'settings'>, string> = {
   home: '/',
   practice: '/practice',
   shadowing: '/shadowing',
+  dictation: '/dictation',
   converse: '/converse',
   game: '/game',
   sounds: '/sounds',
