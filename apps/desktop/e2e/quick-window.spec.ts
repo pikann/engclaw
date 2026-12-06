@@ -3,6 +3,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { electron } from './electron'
+import { mainWindow } from './support/launch'
 
 // The quick translate window must open from any Space, including over another app's full-screen
 // one. A headless run never shows windows, so this covers how the window is set up and that
@@ -19,7 +20,7 @@ async function open() {
       ...(process.env['CI'] ? ['--no-sandbox'] : []),
     ],
   })
-  const page = await app.firstWindow()
+  const page = await mainWindow(app)
   await expect(page.getByTestId('nav-home')).toBeVisible()
   return { app, page }
 }
