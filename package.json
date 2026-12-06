@@ -19,6 +19,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "bun run --filter '*' typecheck",
+    "i18n:check": "bun scripts/i18n-check.ts && bun scripts/i18n-report.ts --min 90",
     "vad": "bun scripts/vad/fetch.mjs",
     "pitch": "bun scripts/pitch/fetch.mjs",
     "voice": "bun scripts/voice/fetch.mjs",
