@@ -9,7 +9,10 @@ export interface UpdaterLike {
   allowPrerelease: boolean
   on(event: 'update-downloaded', cb: (info: { version: string }) => void): unknown
   on(event: 'error', cb: (err: Error) => void): unknown
-  checkForUpdates(): Promise<{ isUpdateAvailable?: boolean; updateInfo?: { version: string } } | null>
+  checkForUpdates(): Promise<{
+    isUpdateAvailable?: boolean
+    updateInfo?: { version: string }
+  } | null>
   quitAndInstall(): void
 }
 
