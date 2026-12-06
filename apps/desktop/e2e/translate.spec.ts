@@ -396,6 +396,9 @@ test('quick access: on by default, quick window, floating button, running withou
   await quick.getByTestId('dictionary-search').press('Enter')
   await expect(quick.getByTestId('quick-dictionary').getByTestId('word-page')).toBeVisible()
   expect(sent.length).toBe(requests)
+  // Words can be added to the deck from here, though not practised.
+  await expect(quick.getByTestId('deck-toggle')).toBeVisible()
+  await expect(quick.getByTestId('send-practice')).toHaveCount(0)
   expect(await serious(quick)).toEqual([])
   await shot(quick, 'quick-word')
 

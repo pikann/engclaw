@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { formatIpa } from '@/lib/dictionary'
 import { dictionaryChoices } from '@/lib/dictionary-choices'
-import { useForeignWords, useLearningLanguage } from '@/lib/learning-language'
+import { useCanAddCards, useForeignWords, useLearningLanguage } from '@/lib/learning-language'
 
 type Props = WordPageProps & {
   /** The word as it was asked for; null while nothing is chosen. */
@@ -35,6 +35,7 @@ function Heading({
   const { t } = useTranslation()
   const learning = useLearningLanguage()
   const foreign = useForeignWords()
+  const canAddCards = useCanAddCards()
   return (
     <header className="space-y-2">
       <h2 lang={learning === 'zh' ? 'zh-CN' : 'en'} className="text-2xl font-semibold break-words">
@@ -63,7 +64,7 @@ function Heading({
             {t('dict.sendPractice')}
           </Button>
         )}
-        {!foreign && entry && entry.language !== 'zh' && <DeckToggle word={entry.word} />}
+        {canAddCards && entry && entry.language !== 'zh' && <DeckToggle word={entry.word} />}
       </div>
     </header>
   )
