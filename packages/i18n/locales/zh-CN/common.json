@@ -711,13 +711,23 @@
       "step": {
         "languages": "语言",
         "models": "语音模型",
-        "dictionary": "词典"
+        "dictionary": "词典",
+        "quick": "快速访问",
+        "provider": "AI 服务商"
       },
       "back": "返回",
       "skip": "暂时跳过",
       "notNow": "暂不",
       "continue": "继续",
       "retry": "重试",
+      "quick": {
+        "title": "设置快速访问",
+        "body": "用快捷键在任何地方翻译或查询单词。稍后可在设置中更改。"
+      },
+      "provider": {
+        "title": "连接 AI 服务商",
+        "body": "可选。它为 AI 功能提供支持，并使用您自己的密钥。点击“保存”可保留您输入的内容；稍后可在设置中添加或更改。"
+      },
       "languages": {
         "title": "选择您的语言",
         "body": "两项以后都可以更改。",

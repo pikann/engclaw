@@ -716,13 +716,23 @@
       "step": {
         "languages": "Nyelvek",
         "models": "Beszédmodellek",
-        "dictionary": "Szótárak"
+        "dictionary": "Szótárak",
+        "quick": "Gyorselérés",
+        "provider": "AI-szolgáltató"
       },
       "back": "Vissza",
       "skip": "Kihagyás egyelőre",
       "notNow": "Most nem",
       "continue": "Tovább",
       "retry": "Újra",
+      "quick": {
+        "title": "Gyors elérés beállítása",
+        "body": "Fordítson vagy keressen szót bárhonnan egy billentyűparanccsal. Ezt később a Beállításokban módosíthatja."
+      },
+      "provider": {
+        "title": "AI-szolgáltató csatlakoztatása",
+        "body": "Opcionális. Ez hajtja a MI-funkciókat, és a saját kulcsát használja. A Mentés gombbal megőrizheti a megadottakat; később a Beállításokban hozzáadhatja vagy módosíthatja."
+      },
       "languages": {
         "title": "Válassza ki a nyelveit",
         "body": "Mindkettőt később is módosíthatja.",

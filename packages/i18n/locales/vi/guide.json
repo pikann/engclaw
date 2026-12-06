@@ -107,6 +107,7 @@
       "z": "Giữ lưỡi gần lợi sau răng và cho hơi thoát ra, có rung dây thanh."
     },
     "initials": {
+      "none": "Vào thẳng vần.",
       "b": "Khép hai môi như khi nói “p”, rồi mở môi với rất ít hơi.",
       "p": "Giống “p”, nhưng bật hơi rõ. Đặt tay trước miệng để cảm nhận.",
       "m": "Gần “m” tiếng Việt. Khép môi, cho hơi qua mũi rồi mở sang vần.",
@@ -129,8 +130,7 @@
       "c": "Đặt lưỡi như z rồi bật hơi rõ.",
       "s": "Gần “x” trong “xa”. Đầu lưỡi gần răng trên, hơi thoát liên tục.",
       "y": "Chữ y giúp viết âm đầu vần. Lướt từ i, hoặc từ ü tròn môi trong yu.",
-      "w": "Chữ w giúp viết âm đầu vần. Lướt nhanh từ u tròn môi sang nguyên âm sau.",
-      "none": "Vào thẳng vần."
+      "w": "Chữ w giúp viết âm đầu vần. Lướt nhanh từ u tròn môi sang nguyên âm sau."
     },
     "finals": {
       "a": "Mở miệng như “a”.",
@@ -165,8 +165,8 @@
       "uan": "Lướt u → a → n, gần “oan”.",
       "uang": "Lướt u → a → ng, gần “oang”.",
       "ui": "Viết gọn của uei. Lướt u → ê → i.",
-      "ueng": "Lướt u → ơ → ng trong một nhịp, khép ng ở phía sau miệng.",
       "un": "Viết gọn của uen. Lướt từ u rồi khép bằng n.",
+      "ueng": "Lướt u → ơ → ng trong một nhịp, khép ng ở phía sau miệng.",
       "üe": "Bắt đầu bằng ü tròn môi rồi lướt sang ê.",
       "üan": "Bắt đầu bằng ü tròn môi, lướt sang e rồi khép bằng n.",
       "ün": "Giữ ü tròn môi rồi khép bằng n."

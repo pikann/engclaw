@@ -716,13 +716,23 @@
       "step": {
         "languages": "Lugha",
         "models": "Miundo ya usemi",
-        "dictionary": "Kamusi"
+        "dictionary": "Kamusi",
+        "quick": "Ufikiaji wa haraka",
+        "provider": "Mtoa huduma wa AI"
       },
       "back": "Rudi",
       "skip": "Ruka kwa sasa",
       "notNow": "Si sasa",
       "continue": "Endelea",
       "retry": "Jaribu tena",
+      "quick": {
+        "title": "Weka ufikiaji wa haraka",
+        "body": "Tafsiri au tafuta neno popote kwa njia ya mkato. Unaweza kubadilisha hili baadaye katika Mipangilio."
+      },
+      "provider": {
+        "title": "Unganisha mtoa huduma wa AI",
+        "body": "Si lazima. Huendesha vipengele vya AI na hutumia ufunguo wako mwenyewe. Bonyeza Hifadhi ili kuweka ulichoandika; unaweza kuongeza au kubadilisha baadaye katika Mipangilio."
+      },
       "languages": {
         "title": "Chagua lugha zako",
         "body": "Unaweza kubadilisha zote mbili baadaye.",

@@ -726,13 +726,23 @@
       "step": {
         "languages": "Jeziki",
         "models": "Govorni modeli",
-        "dictionary": "Slovarji"
+        "dictionary": "Slovarji",
+        "quick": "Hitri dostop",
+        "provider": "Ponudnik UI"
       },
       "back": "Nazaj",
       "skip": "Za zdaj preskoči",
       "notNow": "Ne zdaj",
       "continue": "Nadaljuj",
       "retry": "Poskusi znova",
+      "quick": {
+        "title": "Nastavi hiter dostop",
+        "body": "Prevedi ali poišči besedo od koder koli z bližnjico. To lahko pozneje spremeniš v nastavitvah."
+      },
+      "provider": {
+        "title": "Poveži ponudnika UI",
+        "body": "Neobvezno. Poganja funkcije UI in uporablja tvoj ključ. Pritisni Shrani, da ohraniš vneseno; pozneje lahko dodaš ali spremeniš v nastavitvah."
+      },
       "languages": {
         "title": "Izberite svoja jezika",
         "body": "Oba lahko spremenite pozneje.",

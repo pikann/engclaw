@@ -16,6 +16,8 @@ jobs:
       - name: License check
         run: bun run license:check
       - run: bun run typecheck
+      - name: Check the i18n files are in step with English
+        run: bun run i18n:check
       - name: Fetch the speech detector model
         run: bun run vad
       - name: Fetch the pitch model

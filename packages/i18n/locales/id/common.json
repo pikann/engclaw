@@ -711,13 +711,23 @@
       "step": {
         "languages": "Bahasa",
         "models": "Model ucapan",
-        "dictionary": "Kamus"
+        "dictionary": "Kamus",
+        "quick": "Akses cepat",
+        "provider": "Penyedia AI"
       },
       "back": "Kembali",
       "skip": "Lewati dulu",
       "notNow": "Nanti saja",
       "continue": "Lanjutkan",
       "retry": "Coba lagi",
+      "quick": {
+        "title": "Atur akses cepat",
+        "body": "Terjemahkan atau cari kata dari mana saja dengan pintasan. Anda dapat mengubahnya nanti di Pengaturan."
+      },
+      "provider": {
+        "title": "Hubungkan penyedia AI",
+        "body": "Opsional. Penyedia ini menjalankan fitur AI dan memakai kunci Anda sendiri. Tekan Simpan untuk menyimpan yang Anda masukkan; Anda dapat menambah atau mengubahnya nanti di Pengaturan."
+      },
       "languages": {
         "title": "Pilih bahasa Anda",
         "body": "Keduanya dapat diubah nanti.",

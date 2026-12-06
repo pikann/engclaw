@@ -721,13 +721,23 @@
       "step": {
         "languages": "Llengües",
         "models": "Models de veu",
-        "dictionary": "Diccionaris"
+        "dictionary": "Diccionaris",
+        "quick": "Accés ràpid",
+        "provider": "Proveïdor d’IA"
       },
       "back": "Enrere",
       "skip": "Omet per ara",
       "notNow": "Ara no",
       "continue": "Continua",
       "retry": "Torna-ho a provar",
+      "quick": {
+        "title": "Configura l’accés ràpid",
+        "body": "Tradueix o cerca una paraula des de qualsevol lloc amb una drecera. Ho podràs canviar més tard a Configuració."
+      },
+      "provider": {
+        "title": "Connecta un proveïdor d’IA",
+        "body": "Opcional. Alimenta les funcions d’IA i fa servir la teva pròpia clau. Prem Desa per mantenir el que has escrit; ho pots afegir o canviar més tard a Configuració."
+      },
       "languages": {
         "title": "Trieu les vostres llengües",
         "body": "Podreu canviar-les totes dues més endavant.",

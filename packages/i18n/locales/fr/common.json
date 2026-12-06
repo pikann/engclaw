@@ -721,13 +721,23 @@
       "step": {
         "languages": "Langues",
         "models": "Modèles vocaux",
-        "dictionary": "Dictionnaires"
+        "dictionary": "Dictionnaires",
+        "quick": "Accès rapide",
+        "provider": "Fournisseur d’IA"
       },
       "back": "Retour",
       "skip": "Passer pour l’instant",
       "notNow": "Pas maintenant",
       "continue": "Continuer",
       "retry": "Réessayer",
+      "quick": {
+        "title": "Configurer l’accès rapide",
+        "body": "Traduisez ou recherchez un mot de n’importe où avec un raccourci. Vous pourrez le modifier plus tard dans les Réglages."
+      },
+      "provider": {
+        "title": "Connecter un fournisseur d’IA",
+        "body": "Facultatif. Il alimente les fonctions d’IA et utilise votre propre clé. Appuyez sur Enregistrer pour conserver ce que vous saisissez ; vous pourrez l’ajouter ou le modifier plus tard dans les Réglages."
+      },
       "languages": {
         "title": "Choisissez vos langues",
         "body": "Vous pourrez modifier les deux plus tard.",

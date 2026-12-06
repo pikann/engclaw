@@ -716,13 +716,23 @@
       "step": {
         "languages": "Diller",
         "models": "Konuşma modelleri",
-        "dictionary": "Sözlükler"
+        "dictionary": "Sözlükler",
+        "quick": "Hızlı erişim",
+        "provider": "Yapay zekâ sağlayıcısı"
       },
       "back": "Geri",
       "skip": "Şimdilik atla",
       "notNow": "Şimdi değil",
       "continue": "Devam",
       "retry": "Yeniden dene",
+      "quick": {
+        "title": "Hızlı erişimi ayarla",
+        "body": "Bir kısayolla her yerden kelime çevirin veya arayın. Bunu daha sonra Ayarlar'dan değiştirebilirsiniz."
+      },
+      "provider": {
+        "title": "Bir yapay zekâ sağlayıcısı bağla",
+        "body": "İsteğe bağlı. Yapay zekâ özelliklerini çalıştırır ve kendi anahtarınızı kullanır. Girdiklerinizi korumak için Kaydet'e basın; daha sonra Ayarlar'dan ekleyebilir veya değiştirebilirsiniz."
+      },
       "languages": {
         "title": "Dillerinizi seçin",
         "body": "İkisini de sonra değiştirebilirsiniz.",

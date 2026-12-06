@@ -716,13 +716,23 @@
       "step": {
         "languages": "Sprachen",
         "models": "Sprachmodelle",
-        "dictionary": "Wörterbücher"
+        "dictionary": "Wörterbücher",
+        "quick": "Schnellzugriff",
+        "provider": "KI-Anbieter"
       },
       "back": "Zurück",
       "skip": "Vorerst überspringen",
       "notNow": "Jetzt nicht",
       "continue": "Weiter",
       "retry": "Erneut versuchen",
+      "quick": {
+        "title": "Schnellzugriff einrichten",
+        "body": "Übersetze oder schlage ein Wort von überall mit einer Tastenkombination nach. Du kannst das später in den Einstellungen ändern."
+      },
+      "provider": {
+        "title": "KI-Anbieter verbinden",
+        "body": "Optional. Er betreibt die KI-Funktionen und nutzt deinen eigenen Schlüssel. Mit „Speichern“ behältst du deine Eingaben; du kannst ihn später in den Einstellungen hinzufügen oder ändern."
+      },
       "languages": {
         "title": "Wähle deine Sprachen",
         "body": "Du kannst beides später ändern.",

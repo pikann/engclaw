@@ -25,7 +25,7 @@ test('Home and the dictionary step of setup', async () => {
   // Let the button's colour finish changing.
   await page.waitForTimeout(500)
   await page.screenshot({ path: join(OUT, 'setup.png'), scale: 'css' })
-  await page.getByTestId('onboarding-skip').click()
+  for (let step = 0; step < 3; step++) await page.getByTestId('onboarding-skip').click()
   await page.getByTestId('onboarding-home').click()
   await expect(page.getByTestId('home')).toBeVisible()
   await page.screenshot({ path: join(OUT, 'home.png'), scale: 'css' })

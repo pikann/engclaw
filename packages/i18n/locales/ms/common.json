@@ -711,13 +711,23 @@
       "step": {
         "languages": "Bahasa",
         "models": "Model pertuturan",
-        "dictionary": "Kamus"
+        "dictionary": "Kamus",
+        "quick": "Akses pantas",
+        "provider": "Pembekal AI"
       },
       "back": "Kembali",
       "skip": "Langkau buat masa ini",
       "notNow": "Bukan sekarang",
       "continue": "Teruskan",
       "retry": "Cuba lagi",
+      "quick": {
+        "title": "Sediakan akses pantas",
+        "body": "Terjemah atau cari perkataan dari mana-mana dengan pintasan. Anda boleh menukarnya kemudian dalam Tetapan."
+      },
+      "provider": {
+        "title": "Sambungkan pembekal AI",
+        "body": "Pilihan. Ia menggerakkan ciri AI dan menggunakan kunci anda sendiri. Tekan Simpan untuk mengekalkan apa yang dimasukkan; anda boleh menambah atau menukarnya kemudian dalam Tetapan."
+      },
       "languages": {
         "title": "Pilih bahasa anda",
         "body": "Anda boleh menukar kedua-duanya kemudian.",

@@ -716,13 +716,23 @@
       "step": {
         "languages": "Talen",
         "models": "Spraakmodellen",
-        "dictionary": "Woordenboeken"
+        "dictionary": "Woordenboeken",
+        "quick": "Snelle toegang",
+        "provider": "AI-aanbieder"
       },
       "back": "Terug",
       "skip": "Nu overslaan",
       "notNow": "Niet nu",
       "continue": "Doorgaan",
       "retry": "Opnieuw proberen",
+      "quick": {
+        "title": "Snelle toegang instellen",
+        "body": "Vertaal of zoek een woord vanaf elke plek met een sneltoets. Je kunt dit later wijzigen in Instellingen."
+      },
+      "provider": {
+        "title": "Een AI-aanbieder koppelen",
+        "body": "Optioneel. Hij voedt de AI-functies en gebruikt je eigen sleutel. Tik op Opslaan om wat je invult te bewaren; je kunt het later toevoegen of wijzigen in Instellingen."
+      },
       "languages": {
         "title": "Kies je talen",
         "body": "Je kunt beide later wijzigen.",

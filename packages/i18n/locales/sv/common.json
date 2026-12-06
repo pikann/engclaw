@@ -716,13 +716,23 @@
       "step": {
         "languages": "Språk",
         "models": "Talmodeller",
-        "dictionary": "Ordböcker"
+        "dictionary": "Ordböcker",
+        "quick": "Snabbåtkomst",
+        "provider": "AI-leverantör"
       },
       "back": "Tillbaka",
       "skip": "Hoppa över just nu",
       "notNow": "Inte nu",
       "continue": "Fortsätt",
       "retry": "Försök igen",
+      "quick": {
+        "title": "Ställ in snabbåtkomst",
+        "body": "Översätt eller slå upp ett ord varifrån som helst med en genväg. Du kan ändra detta senare i Inställningar."
+      },
+      "provider": {
+        "title": "Anslut en AI-leverantör",
+        "body": "Valfritt. Den driver AI-funktionerna och använder din egen nyckel. Tryck på Spara för att behålla det du angett; du kan lägga till eller ändra det senare i Inställningar."
+      },
       "languages": {
         "title": "Välj dina språk",
         "body": "Du kan ändra båda senare.",
