@@ -9,7 +9,7 @@ export interface UpdaterLike {
   allowPrerelease: boolean
   on(event: 'update-downloaded', cb: (info: { version: string }) => void): unknown
   on(event: 'error', cb: (err: Error) => void): unknown
-  checkForUpdates(): Promise<unknown>
+  checkForUpdates(): Promise<{ isUpdateAvailable?: boolean; updateInfo?: { version: string } } | null>
   quitAndInstall(): void
 }
 
@@ -49,6 +49,80 @@ export async function checkForUpdatesOnLaunch(deps: UpdateDeps): Promise<boolean
   return true
 }
 
+export interface ManualCheckDeps extends Omit<UpdateDeps, 'isEnabled' | 'confirmRestart'> {
+  confirmRestart: (version: string) => Promise<boolean>
+  /** Shows a simple message box (title, message). */
+  notify: (title: string, message: string) => Promise<void>
+}
+
+const wired = new WeakSet<object>()
+
+/**
+ * Menu-driven check ("Check for Updates…"). Works even when the launch check is switched off,
+ * tells the user the outcome either way, and reuses the background download + restart prompt.
+ */
+export async function checkForUpdatesManually(deps: ManualCheckDeps): Promise<void> {
+  const { updater } = deps
+  if (!deps.isPackaged) {
+    await deps.notify(t('dialog.updateCheckTitle'), t('dialog.updateUnavailable'))
+    return
+  }
+  updater.autoDownload = true
+  updater.autoInstallOnAppQuit = true
+  updater.allowPrerelease = deps.version.includes('-')
+  if (!wired.has(updater)) {
+    wired.add(updater)
+    updater.on('update-downloaded', (info) => {
+      void deps.confirmRestart(info.version).then((restart) => {
+        if (restart) updater.quitAndInstall()
+      })
+    })
+    updater.on('error', (err) => deps.log?.(`[updater] ${err.message}`))
+  }
+  try {
+    const result = await updater.checkForUpdates()
+    if (result?.isUpdateAvailable && result.updateInfo) {
+      await deps.notify(
+        t('dialog.updateCheckTitle'),
+        t('dialog.updateDownloading', { version: result.updateInfo.version }),
+      )
+    } else {
+      await deps.notify(
+        t('dialog.updateCheckTitle'),
+        t('dialog.upToDate', { version: deps.version }),
+      )
+    }
+  } catch (e) {
+    deps.log?.(`[updater] ${String(e)}`)
+    await deps.notify(t('dialog.updateCheckTitle'), t('dialog.updateCheckFailed'))
+  }
+}
+
+const confirmRestart = async (version: string): Promise<boolean> => {
+  const { response } = await dialog.showMessageBox({
+    type: 'info',
+    title: t('dialog.updateReadyTitle'),
+    message: t('dialog.updateReadyMessage', { version }),
+    buttons: [t('dialog.restart'), t('dialog.later')],
+    defaultId: 0,
+    cancelId: 1,
+  })
+  return response === 0
+}
+
+export function checkForUpdatesFromMenu(): Promise<void> {
+  return checkForUpdatesManually({
+    updater: electronUpdater.autoUpdater,
+    isPackaged: app.isPackaged,
+    version: app.getVersion(),
+    log: console.log,
+    confirmRestart,
+    notify: async (title, message) => {
+      await dialog.showMessageBox({ type: 'info', title, message, buttons: [t('dialog.ok')] })
+    },
+  })
+}
+
 export function startAutoUpdate(isEnabled: () => boolean): void {
   void checkForUpdatesOnLaunch({
     updater: electronUpdater.autoUpdater,
@@ -56,16 +130,6 @@ export function startAutoUpdate(isEnabled: () => boolean): void {
     isEnabled,
     version: app.getVersion(),
     log: console.log,
-    confirmRestart: async (version) => {
-      const { response } = await dialog.showMessageBox({
-        type: 'info',
-        title: t('dialog.updateReadyTitle'),
-        message: t('dialog.updateReadyMessage', { version }),
-        buttons: [t('dialog.restart'), t('dialog.later')],
-        defaultId: 0,
-        cancelId: 1,
-      })
-      return response === 0
-    },
+    confirmRestart,
   })
 }
