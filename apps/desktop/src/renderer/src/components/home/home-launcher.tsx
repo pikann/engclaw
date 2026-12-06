@@ -3,6 +3,7 @@ import {
   BookOpen,
   Download,
   Gamepad2,
+  Headphones,
   Languages,
   type LucideIcon,
   MessageCircle,
@@ -22,7 +23,14 @@ import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export type LauncherFeature =
-  'practice' | 'shadowing' | 'converse' | 'game' | 'sounds' | 'translate' | 'dictionary'
+  | 'practice'
+  | 'shadowing'
+  | 'dictation'
+  | 'converse'
+  | 'game'
+  | 'sounds'
+  | 'translate'
+  | 'dictionary'
 
 /** The one thing that needs the user's attention; offline wins over the model notices. */
 export type LauncherNotice =
@@ -35,6 +43,7 @@ export type LauncherNotice =
 const FEATURES: { key: LauncherFeature; icon: LucideIcon }[] = [
   { key: 'practice', icon: Mic },
   { key: 'shadowing', icon: Play },
+  { key: 'dictation', icon: Headphones },
   { key: 'converse', icon: MessageCircle },
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
@@ -43,7 +52,7 @@ const FEATURES: { key: LauncherFeature; icon: LucideIcon }[] = [
 ]
 
 const ENGLISH_ONLY: readonly LauncherFeature[] = ['game', 'sounds']
-const NEEDS_INTERNET: readonly LauncherFeature[] = ['shadowing', 'converse']
+const NEEDS_INTERNET: readonly LauncherFeature[] = ['shadowing', 'dictation', 'converse']
 const NEEDS_PROVIDER: readonly LauncherFeature[] = ['converse', 'translate']
 
 export interface LauncherData {
@@ -104,7 +113,7 @@ export function HomeLauncher({
   const { t } = useTranslation()
   const headingId = useId()
   const features = FEATURES.filter((f) => data.learning === 'en' || !ENGLISH_ONLY.includes(f.key))
-  // Seven cards sit four to a row, so each is tighter to keep Home from scrolling.
+  // Seven or more cards sit four to a row, so each is tighter to keep Home from scrolling.
   const dense = features.length > 6
   return (
     <div
@@ -120,7 +129,7 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
-          // Seven cards would need a third row at the minimum window size (ENGC-223).
+          // Seven or more cards would need a third row at the minimum window size (ENGC-223).
           dense && '@3xl:grid-cols-4',
         )}
       >

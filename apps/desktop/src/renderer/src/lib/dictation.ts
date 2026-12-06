@@ -27,9 +27,13 @@ export function tokenizeSentence(text: string): Token[] {
 export const DEFAULT_BLANK_PERCENT = 30
 export const BLANK_PERCENT_OPTIONS = [10, 20, 30, 50, 70, 100] as const
 
-/** How many words to hide: the ratio of the words, at least one, and one only for short segments. */
+/**
+ * How many words to hide: the ratio of the words, at least one, and one only for short segments.
+ * 100% hides every word, whatever the length.
+ */
 export function blankCount(words: number, percent: number): number {
   if (words <= 0) return 0
+  if (percent >= 100) return words
   if (words < 3) return 1
   return Math.min(words, Math.max(1, Math.round((words * percent) / 100)))
 }

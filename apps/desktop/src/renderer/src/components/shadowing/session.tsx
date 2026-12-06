@@ -104,17 +104,19 @@ export function ShadowingSession({
   segments,
   onBack,
   generated = false,
+  mode,
 }: {
   videoId: string
   title: string
   segments: readonly Segment[]
   onBack: () => void
   generated?: boolean
+  /** Which sidebar page opened the session; the page decides, there is no in-session switch. */
+  mode: 'shadowing' | 'dictation'
 }) {
   const language = useLearningLanguage()
   const { t } = useTranslation()
   const lookup = useWordLookup()
-  const [mode, setMode] = useState<'shadowing' | 'dictation'>('shadowing')
   const dictation = mode === 'dictation'
   const {
     state,
@@ -301,24 +303,6 @@ export function ShadowingSession({
             total: segments.length,
           })}
         </Badge>
-        <div
-          role="group"
-          aria-label={t('screens.shadowing.modeLabel')}
-          className="flex shrink-0 items-center gap-1"
-        >
-          {(['shadowing', 'dictation'] as const).map((m) => (
-            <Button
-              key={m}
-              size="sm"
-              variant={mode === m ? 'secondary' : 'ghost'}
-              aria-pressed={mode === m}
-              data-testid={`mode-${m}`}
-              onClick={() => setMode(m)}
-            >
-              {t(`screens.shadowing.mode.${m}`)}
-            </Button>
-          ))}
-        </div>
         <Button
           variant="ghost"
           size="icon"
@@ -701,7 +685,10 @@ export function ShadowingSession({
                 <DictationActions
                   checked={!!entry.result}
                   percent={percent}
-                  onPercent={setPercent}
+                  onPercent={(next) => {
+                    setPercent(next)
+                    dict.applyPercent(index, next)
+                  }}
                   onCheck={runCheck}
                   onNewBlanks={() => dict.newBlanks(index)}
                   onRetry={() => dict.retry(index)}
