@@ -96,12 +96,19 @@ export class QuickAccess {
   private hover: Hover = CLOSED
   private pointerWatch: ReturnType<typeof setInterval> | undefined
   private quitting = false
+  /** The app is an accessory one only because the quick window is shown over other Spaces. */
+  private accessoryForQuick = false
   private readonly hasTray = trayAvailable()
   private readonly floatingSupport = floatingSupport(process.platform, process.env)
 
   constructor(private readonly host: QuickAccessHost) {
     app.on('before-quit', () => (this.quitting = true))
     app.on('will-quit', () => globalShortcut.unregisterAll())
+    // A pinned quick window stays up, so the app must not stay an accessory one while the user
+    // works in another window of it.
+    app.on('browser-window-focus', (_event, focused) => {
+      if (focused !== this.quick) this.restorePolicy()
+    })
     const replace = (): void => this.placeFloating()
     screen.on('display-added', replace)
     screen.on('display-removed', replace)
@@ -334,6 +341,7 @@ export class QuickAccess {
     })
     win.on('closed', () => {
       if (this.quick === win) this.quick = null
+      this.restorePolicy()
     })
     return win
   }
@@ -359,8 +367,18 @@ export class QuickAccess {
       if (win.isDestroyed()) return
       win.setBounds(bounds)
       if (this.host.headless) return
+      // macOS only lets a panel over another application's full-screen or own Space while the app
+      // is an accessory one. With the main window open it is a regular app, so the panel would
+      // show on the wrong Space or not at all: be an accessory app just for the showing.
+      // Not needed, and so no Dock flicker, while one of our own windows has the focus: the panel
+      // then opens on the Space the user is already on.
+      const ownFocus = BrowserWindow.getAllWindows().some((w) => w !== win && w.isFocused())
+      const restore = process.platform === 'darwin' && this.host.hasMain() && !ownFocus
+      if (restore) app.setActivationPolicy('accessory')
+      this.overEverything(win)
       win.show()
       win.focus()
+      this.accessoryForQuick = this.accessoryForQuick || restore
     }
     if (win.webContents.isLoading()) win.once('ready-to-show', show)
     else show()
@@ -372,6 +390,17 @@ export class QuickAccess {
     // On Windows, minimising first hands the focus back to the application underneath.
     if (process.platform === 'win32') win.minimize()
     win.hide()
+    this.restorePolicy()
+  }
+
+  /**
+   * Back to a regular app once the quick window is gone, not while it is shown: a fixed delay
+   * could pull it off another application's full-screen Space.
+   */
+  private restorePolicy(): void {
+    if (!this.accessoryForQuick) return
+    this.accessoryForQuick = false
+    if (!this.quitting && this.host.hasMain()) app.setActivationPolicy('regular')
   }
 
   toggle(): void {
