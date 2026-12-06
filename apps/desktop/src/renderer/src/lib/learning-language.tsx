@@ -17,8 +17,12 @@ const Context = createContext<{ language: LearningLanguage }>({ language: 'en' }
 export const useLearningLanguage = () => useContext(Context).language
 
 const ForeignContext = createContext(false)
-/** True while showing words of a language other than the one being learned: no practice, no cards. */
+/** True while showing words of another language, or in the look-only quick window: no practice. */
 export const useForeignWords = () => useContext(ForeignContext)
+
+const CardsContext = createContext(true)
+/** False for words of another language; flashcards stay available in the look-only quick window. */
+export const useCanAddCards = () => useContext(CardsContext)
 
 /** Makes the dictionary below follow the language of a word instead of the learning language. */
 export function LookupLanguage({
@@ -27,15 +31,18 @@ export function LookupLanguage({
   children,
 }: {
   language: LearningLanguage
-  /** No practice or flashcards even in the learned language (the quick window). */
+  /** No practice even in the learned language (the quick window); flashcards can still be added. */
   lookOnly?: boolean
   children: ReactNode
 }) {
   const own = useLearningLanguage()
-  const foreign = useContext(ForeignContext) || lookOnly || language !== own
+  const otherLanguage = useContext(ForeignContext) || language !== own
+  const foreign = otherLanguage || !!lookOnly
   return (
     <ForeignContext.Provider value={foreign}>
-      <Context.Provider value={{ language }}>{children}</Context.Provider>
+      <CardsContext.Provider value={!otherLanguage}>
+        <Context.Provider value={{ language }}>{children}</Context.Provider>
+      </CardsContext.Provider>
     </ForeignContext.Provider>
   )
 }

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ExternalLink, Mic, Sparkles, Volume2 } from 'lucide-react'
 import type { DictionaryWord } from '@engclaw/ipc-contract'
 import { DeckToggle } from '@/components/dictionary/deck-controls'
-import { useForeignWords } from '@/lib/learning-language'
+import { useCanAddCards, useForeignWords } from '@/lib/learning-language'
 import { WordArticulation } from '@/components/dictionary/word-articulation'
 import { HearReference } from '@/components/hear-reference'
 import { Button } from '@/components/ui/button'
@@ -359,6 +359,7 @@ function EnglishWord({
 }: Omit<WordPageProps, 'state'> & { word: DictionaryWord }) {
   const { t } = useTranslation()
   const foreign = useForeignWords()
+  const canAddCards = useCanAddCards()
   const ipa = word.pronunciations[0]
   const sounds = useMemo(() => ipaPhones(ipa ?? ''), [ipa])
   const art = useWordArticulation(word.word, sounds)
@@ -405,7 +406,7 @@ function EnglishWord({
               {t('dict.sendPractice')}
             </Button>
           )}
-          {!foreign && <DeckToggle word={word.word} />}
+          {canAddCards && <DeckToggle word={word.word} />}
         </div>
       </header>
 
