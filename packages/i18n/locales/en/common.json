@@ -955,6 +955,7 @@
       "tab": {
         "review": "Review",
         "quiz": "Quiz",
+        "speak": "Speak",
         "cards": "Cards",
         "play": "Play",
         "stats": "Stats"
@@ -1082,6 +1083,36 @@
         "complete": "Card passed",
         "next": "Next card",
         "last": "This is the last card in the set."
+      },
+      "speak": {
+        "start": "Start speaking",
+        "count_one": "{{count}} card to practise",
+        "count_other": "{{count}} cards to practise",
+        "title": "{{set}} · Speak · card {{n}} of {{total}}",
+        "summaryTitle": "{{set}} · Speak",
+        "cardsLabel": "Cards in this run",
+        "dot": {
+          "passed": "Card {{n}}: clear",
+          "weak": "Card {{n}}: needs practice",
+          "pending": "Card {{n}}: not said yet"
+        },
+        "previous": "Previous",
+        "next": "Next card",
+        "finish": "Finish",
+        "leave": "Leave speaking practice",
+        "back": "Back to Flashcards",
+        "hint": "Record yourself saying the card. The full result of your attempt appears here.",
+        "clear": "Clear",
+        "weak": "Needs practice",
+        "unavailable": "Pronunciation can be checked for English and Chinese cards. There are none here.",
+        "skipped_one": "{{count}} card is left out: its language can't be checked yet.",
+        "skipped_other": "{{count}} cards are left out: their language can't be checked yet.",
+        "doneTitle": "Run finished",
+        "practised": "Cards practised",
+        "notSaid": "Not said",
+        "allPassed": "Every card you practised was clear.",
+        "againWeak": "Practise these again",
+        "againAll": "Start over"
       },
       "stats": {
         "title": "Progress",

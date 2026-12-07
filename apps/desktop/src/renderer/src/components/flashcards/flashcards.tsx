@@ -16,6 +16,7 @@ import { CardExamples } from '@/components/flashcards/card-examples'
 import { useDeckApi } from '@/components/flashcards/deck-api'
 import { CardList, DeleteSetDialog, SetDialog, SetList } from '@/components/flashcards/sets'
 import { SetPlay } from '@/components/flashcards/set-play'
+import { SetSpeak } from '@/components/flashcards/set-speak'
 import { useSetName } from '@/components/flashcards/use-set-name'
 import { HearReference } from '@/components/hear-reference'
 import { Pane, useLayout } from '@/components/screens/shell'
@@ -518,17 +519,17 @@ function StatsPane({
   )
 }
 
-export type FlashcardsTab = 'review' | 'quiz' | 'cards' | 'play' | 'stats'
+export type FlashcardsTab = 'review' | 'quiz' | 'speak' | 'cards' | 'play' | 'stats'
 type Tab = FlashcardsTab
 /** Play is per set: "All cards" has no game. */
 const tabsFor = (setId: number | null): Tab[] =>
   setId === null
-    ? ['review', 'quiz', 'cards', 'stats']
-    : ['review', 'quiz', 'cards', 'play', 'stats']
+    ? ['review', 'quiz', 'speak', 'cards', 'stats']
+    : ['review', 'quiz', 'speak', 'cards', 'play', 'stats']
 
 /**
  * Flashcards page (IA §5, ENGC-270/271): sets on the left; the chosen set (or all cards) on the
- * right, with Review, Quiz, Cards and Stats.
+ * right, with Review, Quiz, Speak (ENGC-277), Cards and Stats.
  */
 export function Flashcards({
   setId,
@@ -720,6 +721,9 @@ export function Flashcards({
               ) : (
                 <QuizPane setId={setId} onAnswered={refresh} />
               )}
+            </TabsContent>
+            <TabsContent value="speak">
+              <SetSpeak setId={setId} version={version} />
             </TabsContent>
             <TabsContent value="cards">
               <CardList

@@ -143,6 +143,8 @@ Speex (`.spx`) sounds are kept but cannot be played.
 
 **Play** (English cards). Every set has a pronunciation game: each English card is a chapter of the Game, said five times to pass, with up to three stars. The tab shows how many cards you have passed, and **Start playing** or **Keep playing** takes you to the next card. Cards in other languages are skipped. If you turn on **Count game passes as reviews** in **Settings → General**, passing a card also counts as a review graded Good.
 
+**Speak** (English and Chinese cards). Practise saying the cards of a set, or of all cards. The Speak tab lists them; **Start speaking**, or pick a card to start from. Each card opens on a screen like a Game chapter: the card with its sounds, meaning, **Hear the reference**, mouth and tongue and examples on the left, and after you record, the full result on the right: score, accuracy, each word, the sounds and the pitch. Record as often as you like; the dots at the top show which cards were clear and which need practice, and a dot opens its card. **Next card** and **Previous** move through the set. At the end you see the average score and every card's last result, with **Practise these again** for the cards that need practice. Speak keeps your attempts in History, but does not count as a review and does not change your game stars. Cards in other languages are left out, and the tab says how many.
+
 **What is sent:** for examples, the card's text, kind, language and meaning; for a new set, your description, level, size and kinds, plus the cards already suggested so they are not repeated. Your cards and reviews otherwise stay on your computer.
 
 ## Translate (optional)

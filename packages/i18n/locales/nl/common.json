@@ -953,6 +953,7 @@
       "tab": {
         "review": "Herhalen",
         "quiz": "Quiz",
+        "speak": "Spreken",
         "cards": "Kaarten",
         "play": "Spelen",
         "stats": "Statistieken"
@@ -1080,6 +1081,36 @@
         "complete": "Kaart gehaald",
         "next": "Volgende kaart",
         "last": "Dit is de laatste kaart in de set."
+      },
+      "speak": {
+        "start": "Begin met spreken",
+        "count_one": "{{count}} kaart om te oefenen",
+        "count_other": "{{count}} kaarten om te oefenen",
+        "title": "{{set}} · Spreken · Kaart {{n}} van {{total}}",
+        "summaryTitle": "{{set}} · Spreken",
+        "cardsLabel": "Kaarten in deze ronde",
+        "dot": {
+          "passed": "Kaart {{n}}: duidelijk",
+          "weak": "Kaart {{n}}: nog oefenen",
+          "pending": "Kaart {{n}}: nog niet gezegd"
+        },
+        "previous": "Vorige",
+        "next": "Volgende kaart",
+        "finish": "Afronden",
+        "leave": "Spreekoefening verlaten",
+        "back": "Terug naar Kaarten",
+        "hint": "Neem jezelf op terwijl je de kaart zegt. Het volledige resultaat van je poging verschijnt hier.",
+        "clear": "Duidelijk",
+        "weak": "Nog oefenen",
+        "unavailable": "Uitspraak kan worden gecontroleerd voor Engelse en Chinese kaarten. Die zijn hier niet.",
+        "skipped_one": "{{count}} kaart overgeslagen: de taal ervan kan nog niet worden gecontroleerd.",
+        "skipped_other": "{{count}} kaarten overgeslagen: hun taal kan nog niet worden gecontroleerd.",
+        "doneTitle": "Ronde klaar",
+        "practised": "Geoefende kaarten",
+        "notSaid": "Niet gezegd",
+        "allPassed": "Alle kaarten die je hebt geoefend, waren duidelijk.",
+        "againWeak": "Deze opnieuw oefenen",
+        "againAll": "Opnieuw beginnen"
       },
       "stats": {
         "title": "Voortgang",

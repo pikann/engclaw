@@ -971,6 +971,7 @@
       "tab": {
         "review": "Powtórka",
         "quiz": "Quiz",
+        "speak": "Mówienie",
         "cards": "Fiszki",
         "play": "Graj",
         "stats": "Statystyki"
@@ -1124,6 +1125,40 @@
         "complete": "Fiszka zaliczona",
         "next": "Następna fiszka",
         "last": "To ostatnia fiszka w zestawie."
+      },
+      "speak": {
+        "start": "Zacznij mówić",
+        "count_one": "{{count}} fiszka do ćwiczenia",
+        "count_few": "{{count}} fiszki do ćwiczenia",
+        "count_many": "{{count}} fiszek do ćwiczenia",
+        "count_other": "{{count}} fiszki do ćwiczenia",
+        "title": "{{set}} · Mówienie · Fiszka {{n}} z {{total}}",
+        "summaryTitle": "{{set}} · Mówienie",
+        "cardsLabel": "Fiszki w tej rundzie",
+        "dot": {
+          "passed": "Fiszka {{n}}: wyraźnie",
+          "weak": "Fiszka {{n}}: do poćwiczenia",
+          "pending": "Fiszka {{n}}: jeszcze niewypowiedziana"
+        },
+        "previous": "Poprzednia",
+        "next": "Następna fiszka",
+        "finish": "Zakończ",
+        "leave": "Zakończ ćwiczenie mówienia",
+        "back": "Wróć do Fiszek",
+        "hint": "Nagraj się, wypowiadając fiszkę. Tutaj pojawi się pełny wynik próby.",
+        "clear": "Wyraźnie",
+        "weak": "Do poćwiczenia",
+        "unavailable": "Wymowę można sprawdzać dla fiszek po angielsku i chińsku. Tutaj nie ma takich.",
+        "skipped_one": "Pominięto {{count}} fiszkę: jej języka nie można jeszcze sprawdzić.",
+        "skipped_few": "Pominięto {{count}} fiszki: ich języka nie można jeszcze sprawdzić.",
+        "skipped_many": "Pominięto {{count}} fiszek: ich języka nie można jeszcze sprawdzić.",
+        "skipped_other": "Pominięto {{count}} fiszki: ich języka nie można jeszcze sprawdzić.",
+        "doneTitle": "Runda zakończona",
+        "practised": "Przećwiczone fiszki",
+        "notSaid": "Niewypowiedziana",
+        "allPassed": "Wszystkie przećwiczone fiszki brzmiały wyraźnie.",
+        "againWeak": "Poćwicz te ponownie",
+        "againAll": "Zacznij od nowa"
       },
       "stats": {
         "title": "Postęp",

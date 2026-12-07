@@ -953,6 +953,7 @@
       "tab": {
         "review": "Kertaa",
         "quiz": "Testi",
+        "speak": "Puhu",
         "cards": "Kortit",
         "play": "Pelaa",
         "stats": "Tilastot"
@@ -1080,6 +1081,36 @@
         "complete": "Kortti läpäisty",
         "next": "Seuraava kortti",
         "last": "Tämä on kokoelman viimeinen kortti."
+      },
+      "speak": {
+        "start": "Aloita puhuminen",
+        "count_one": "{{count}} harjoiteltava kortti",
+        "count_other": "{{count}} harjoiteltavaa korttia",
+        "title": "{{set}} · Puhu · Kortti {{n}}/{{total}}",
+        "summaryTitle": "{{set}} · Puhu",
+        "cardsLabel": "Tämän kierroksen kortit",
+        "dot": {
+          "passed": "Kortti {{n}}: selkeä",
+          "weak": "Kortti {{n}}: vaatii harjoitusta",
+          "pending": "Kortti {{n}}: ei vielä sanottu"
+        },
+        "previous": "Edellinen",
+        "next": "Seuraava kortti",
+        "finish": "Lopeta",
+        "leave": "Poistu puheharjoituksesta",
+        "back": "Takaisin kortteihin",
+        "hint": "Nauhoita itsesi sanomassa kortti. Yrityksesi koko tulos näkyy tässä.",
+        "clear": "Selkeä",
+        "weak": "Vaatii harjoitusta",
+        "unavailable": "Ääntämisen voi tarkistaa englannin- ja kiinankielisistä korteista. Täällä ei ole niitä.",
+        "skipped_one": "{{count}} kortti jätettiin pois: sen kieltä ei voi vielä tarkistaa.",
+        "skipped_other": "{{count}} korttia jätettiin pois: niiden kieltä ei voi vielä tarkistaa.",
+        "doneTitle": "Kierros valmis",
+        "practised": "Harjoitellut kortit",
+        "notSaid": "Ei sanottu",
+        "allPassed": "Kaikki harjoittelemasi kortit olivat selkeitä.",
+        "againWeak": "Harjoittele näitä uudelleen",
+        "againAll": "Aloita alusta"
       },
       "stats": {
         "title": "Edistyminen",

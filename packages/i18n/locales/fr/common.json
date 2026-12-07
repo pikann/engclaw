@@ -962,6 +962,7 @@
       "tab": {
         "review": "Réviser",
         "quiz": "Quiz",
+        "speak": "Parler",
         "cards": "Cartes",
         "play": "Jouer",
         "stats": "Statistiques"
@@ -1102,6 +1103,38 @@
         "complete": "Carte réussie",
         "next": "Carte suivante",
         "last": "C’est la dernière carte de l’ensemble."
+      },
+      "speak": {
+        "start": "Commencer à parler",
+        "count_one": "{{count}} carte à travailler",
+        "count_many": "{{count}} cartes à travailler",
+        "count_other": "{{count}} cartes à travailler",
+        "title": "{{set}} · Parler · Carte {{n}} sur {{total}}",
+        "summaryTitle": "{{set}} · Parler",
+        "cardsLabel": "Cartes de cette série",
+        "dot": {
+          "passed": "Carte {{n}} : claire",
+          "weak": "Carte {{n}} : à travailler",
+          "pending": "Carte {{n}} : pas encore dite"
+        },
+        "previous": "Précédente",
+        "next": "Carte suivante",
+        "finish": "Terminer",
+        "leave": "Quitter l’entraînement oral",
+        "back": "Retour aux cartes",
+        "hint": "Enregistrez-vous en disant la carte. Le résultat complet de votre essai s’affiche ici.",
+        "clear": "Clair",
+        "weak": "À travailler",
+        "unavailable": "La prononciation peut être vérifiée pour les cartes en anglais et en chinois. Il n’y en a aucune ici.",
+        "skipped_one": "{{count}} carte est laissée de côté : sa langue ne peut pas encore être vérifiée.",
+        "skipped_many": "{{count}} cartes sont laissées de côté : leur langue ne peut pas encore être vérifiée.",
+        "skipped_other": "{{count}} cartes sont laissées de côté : leur langue ne peut pas encore être vérifiée.",
+        "doneTitle": "Série terminée",
+        "practised": "Cartes travaillées",
+        "notSaid": "Pas dite",
+        "allPassed": "Toutes les cartes travaillées étaient claires.",
+        "againWeak": "Retravailler celles-ci",
+        "againAll": "Recommencer"
       },
       "stats": {
         "title": "Progression",

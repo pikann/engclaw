@@ -962,6 +962,7 @@
       "tab": {
         "review": "Repasar",
         "quiz": "Prueba",
+        "speak": "Hablar",
         "cards": "Tarjetas",
         "play": "Jugar",
         "stats": "Estadísticas"
@@ -1102,6 +1103,38 @@
         "complete": "Tarjeta superada",
         "next": "Siguiente tarjeta",
         "last": "Esta es la última tarjeta del conjunto."
+      },
+      "speak": {
+        "start": "Empezar a hablar",
+        "count_one": "{{count}} tarjeta para practicar",
+        "count_many": "{{count}} tarjetas para practicar",
+        "count_other": "{{count}} tarjetas para practicar",
+        "title": "{{set}} · Hablar · Tarjeta {{n}} de {{total}}",
+        "summaryTitle": "{{set}} · Hablar",
+        "cardsLabel": "Tarjetas de esta ronda",
+        "dot": {
+          "passed": "Tarjeta {{n}}: clara",
+          "weak": "Tarjeta {{n}}: hay que practicar",
+          "pending": "Tarjeta {{n}}: aún sin decir"
+        },
+        "previous": "Anterior",
+        "next": "Siguiente tarjeta",
+        "finish": "Terminar",
+        "leave": "Salir de la práctica oral",
+        "back": "Volver a Tarjetas",
+        "hint": "Grábate diciendo la tarjeta. Aquí aparece el resultado completo de tu intento.",
+        "clear": "Claro",
+        "weak": "Hay que practicar",
+        "unavailable": "La pronunciación se puede comprobar en tarjetas en inglés y chino. Aquí no hay ninguna.",
+        "skipped_one": "{{count}} tarjeta se omite: aún no se puede comprobar su idioma.",
+        "skipped_many": "{{count}} tarjetas se omiten: aún no se puede comprobar su idioma.",
+        "skipped_other": "{{count}} tarjetas se omiten: aún no se puede comprobar su idioma.",
+        "doneTitle": "Ronda terminada",
+        "practised": "Tarjetas practicadas",
+        "notSaid": "Sin decir",
+        "allPassed": "Todas las tarjetas que practicaste sonaron claras.",
+        "againWeak": "Practicar estas de nuevo",
+        "againAll": "Empezar de nuevo"
       },
       "stats": {
         "title": "Progreso",

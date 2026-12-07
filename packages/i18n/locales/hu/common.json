@@ -953,6 +953,7 @@
       "tab": {
         "review": "Ismétlés",
         "quiz": "Kvíz",
+        "speak": "Beszéd",
         "cards": "Kártyák",
         "play": "Játék",
         "stats": "Statisztika"
@@ -1080,6 +1081,36 @@
         "complete": "Kártya teljesítve",
         "next": "Következő kártya",
         "last": "Ez a gyűjtemény utolsó kártyája."
+      },
+      "speak": {
+        "start": "Beszéd indítása",
+        "count_one": "{{count}} gyakorlandó kártya",
+        "count_other": "{{count}} gyakorlandó kártya",
+        "title": "{{set}} · Beszéd · {{n}}. kártya / {{total}}",
+        "summaryTitle": "{{set}} · Beszéd",
+        "cardsLabel": "A kör kártyái",
+        "dot": {
+          "passed": "{{n}}. kártya: tiszta",
+          "weak": "{{n}}. kártya: gyakorolni kell",
+          "pending": "{{n}}. kártya: még nem mondta ki"
+        },
+        "previous": "Előző",
+        "next": "Következő kártya",
+        "finish": "Befejezés",
+        "leave": "Kilépés a beszédgyakorlásból",
+        "back": "Vissza a Kártyákhoz",
+        "hint": "Vegye fel magát, miközben kimondja a kártyát. A próbálkozás teljes eredménye itt jelenik meg.",
+        "clear": "Tiszta",
+        "weak": "Gyakorolni kell",
+        "unavailable": "A kiejtés angol és kínai kártyáknál ellenőrizhető. Itt nincs ilyen.",
+        "skipped_one": "{{count}} kártya kimaradt: a nyelve még nem ellenőrizhető.",
+        "skipped_other": "{{count}} kártya kimaradt: a nyelvük még nem ellenőrizhető.",
+        "doneTitle": "A kör véget ért",
+        "practised": "Gyakorolt kártyák",
+        "notSaid": "Nem mondta ki",
+        "allPassed": "Minden gyakorolt kártya tisztán hangzott.",
+        "againWeak": "Ezek újbóli gyakorlása",
+        "againAll": "Újrakezdés"
       },
       "stats": {
         "title": "Haladás",

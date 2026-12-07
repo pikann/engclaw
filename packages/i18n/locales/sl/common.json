@@ -971,6 +971,7 @@
       "tab": {
         "review": "Ponavljanje",
         "quiz": "Kviz",
+        "speak": "Govor",
         "cards": "Kartice",
         "play": "Igraj",
         "stats": "Statistika"
@@ -1124,6 +1125,40 @@
         "complete": "Kartica opravljena",
         "next": "Naslednja kartica",
         "last": "To je zadnja kartica v zbirki."
+      },
+      "speak": {
+        "start": "Začni govoriti",
+        "count_one": "{{count}} kartica za vajo",
+        "count_two": "{{count}} kartici za vajo",
+        "count_few": "{{count}} kartice za vajo",
+        "count_other": "{{count}} kartic za vajo",
+        "title": "{{set}} · Govor · Kartica {{n}} od {{total}}",
+        "summaryTitle": "{{set}} · Govor",
+        "cardsLabel": "Kartice v tem krogu",
+        "dot": {
+          "passed": "Kartica {{n}}: jasno",
+          "weak": "Kartica {{n}}: potrebno vaje",
+          "pending": "Kartica {{n}}: še ni izgovorjena"
+        },
+        "previous": "Prejšnja",
+        "next": "Naslednja kartica",
+        "finish": "Končaj",
+        "leave": "Zapusti vajo govora",
+        "back": "Nazaj na Kartice",
+        "hint": "Posnemite se, ko izgovarjate kartico. Tukaj se prikaže celoten rezultat poskusa.",
+        "clear": "Jasno",
+        "weak": "Potrebno vaje",
+        "unavailable": "Izgovorjavo je mogoče preveriti pri karticah v angleščini in kitajščini. Tukaj jih ni.",
+        "skipped_one": "{{count}} kartica je izpuščena: njenega jezika še ni mogoče preveriti.",
+        "skipped_two": "{{count}} kartici sta izpuščeni: njunega jezika še ni mogoče preveriti.",
+        "skipped_few": "{{count}} kartice so izpuščene: njihovega jezika še ni mogoče preveriti.",
+        "skipped_other": "{{count}} kartic je izpuščenih: njihovega jezika še ni mogoče preveriti.",
+        "doneTitle": "Krog je končan",
+        "practised": "Vadene kartice",
+        "notSaid": "Ni izgovorjena",
+        "allPassed": "Vse kartice, ki ste jih vadili, so bile jasne.",
+        "againWeak": "Ponovno vadi te",
+        "againAll": "Začni znova"
       },
       "stats": {
         "title": "Napredek",

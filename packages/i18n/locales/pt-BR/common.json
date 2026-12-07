@@ -962,6 +962,7 @@
       "tab": {
         "review": "Revisar",
         "quiz": "Teste",
+        "speak": "Falar",
         "cards": "Cartões",
         "play": "Jogar",
         "stats": "Estatísticas"
@@ -1102,6 +1103,38 @@
         "complete": "Cartão passado",
         "next": "Próximo cartão",
         "last": "Este é o último cartão do conjunto."
+      },
+      "speak": {
+        "start": "Começar a falar",
+        "count_one": "{{count}} cartão para praticar",
+        "count_many": "{{count}} cartões para praticar",
+        "count_other": "{{count}} cartões para praticar",
+        "title": "{{set}} · Falar · Cartão {{n}} de {{total}}",
+        "summaryTitle": "{{set}} · Falar",
+        "cardsLabel": "Cartões desta rodada",
+        "dot": {
+          "passed": "Cartão {{n}}: claro",
+          "weak": "Cartão {{n}}: precisa praticar",
+          "pending": "Cartão {{n}}: ainda não falado"
+        },
+        "previous": "Anterior",
+        "next": "Próximo cartão",
+        "finish": "Concluir",
+        "leave": "Sair da prática de fala",
+        "back": "Voltar para Cartões",
+        "hint": "Grave-se falando o cartão. O resultado completo da tentativa aparece aqui.",
+        "clear": "Claro",
+        "weak": "Precisa praticar",
+        "unavailable": "A pronúncia pode ser verificada em cartões em inglês e chinês. Não há nenhum aqui.",
+        "skipped_one": "{{count}} cartão ficou de fora: o idioma dele ainda não pode ser verificado.",
+        "skipped_many": "{{count}} cartões ficaram de fora: o idioma deles ainda não pode ser verificado.",
+        "skipped_other": "{{count}} cartões ficaram de fora: o idioma deles ainda não pode ser verificado.",
+        "doneTitle": "Rodada concluída",
+        "practised": "Cartões praticados",
+        "notSaid": "Não falado",
+        "allPassed": "Todos os cartões que você praticou ficaram claros.",
+        "againWeak": "Praticar estes de novo",
+        "againAll": "Recomeçar"
       },
       "stats": {
         "title": "Progresso",

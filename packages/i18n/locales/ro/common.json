@@ -962,6 +962,7 @@
       "tab": {
         "review": "Recapitulare",
         "quiz": "Test",
+        "speak": "Vorbire",
         "cards": "Carduri",
         "play": "Joc",
         "stats": "Statistici"
@@ -1102,6 +1103,38 @@
         "complete": "Card trecut",
         "next": "Cardul următor",
         "last": "Acesta este ultimul card din set."
+      },
+      "speak": {
+        "start": "Începeți să vorbiți",
+        "count_one": "{{count}} card de exersat",
+        "count_few": "{{count}} carduri de exersat",
+        "count_other": "{{count}} de carduri de exersat",
+        "title": "{{set}} · Vorbire · Cardul {{n}} din {{total}}",
+        "summaryTitle": "{{set}} · Vorbire",
+        "cardsLabel": "Cardurile acestei runde",
+        "dot": {
+          "passed": "Cardul {{n}}: clar",
+          "weak": "Cardul {{n}}: mai trebuie exersat",
+          "pending": "Cardul {{n}}: încă nespus"
+        },
+        "previous": "Anteriorul",
+        "next": "Cardul următor",
+        "finish": "Încheiați",
+        "leave": "Ieșiți din exersarea vorbirii",
+        "back": "Înapoi la Carduri",
+        "hint": "Înregistrați-vă spunând cardul. Rezultatul complet al încercării apare aici.",
+        "clear": "Clar",
+        "weak": "Mai trebuie exersat",
+        "unavailable": "Pronunția poate fi verificată pentru cardurile în engleză și chineză. Aici nu există.",
+        "skipped_one": "{{count}} card este omis: limba lui nu poate fi verificată încă.",
+        "skipped_few": "{{count}} carduri sunt omise: limba lor nu poate fi verificată încă.",
+        "skipped_other": "{{count}} de carduri sunt omise: limba lor nu poate fi verificată încă.",
+        "doneTitle": "Runda s-a încheiat",
+        "practised": "Carduri exersate",
+        "notSaid": "Nespus",
+        "allPassed": "Toate cardurile exersate au fost clare.",
+        "againWeak": "Exersați-le din nou",
+        "againAll": "Începeți din nou"
       },
       "stats": {
         "title": "Progres",

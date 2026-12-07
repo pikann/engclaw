@@ -962,6 +962,7 @@
       "tab": {
         "review": "Repàs",
         "quiz": "Prova",
+        "speak": "Parla",
         "cards": "Targetes",
         "play": "Juga",
         "stats": "Estadístiques"
@@ -1102,6 +1103,38 @@
         "complete": "Targeta superada",
         "next": "Targeta següent",
         "last": "Aquesta és l'última targeta del conjunt."
+      },
+      "speak": {
+        "start": "Comença a parlar",
+        "count_one": "{{count}} targeta per practicar",
+        "count_many": "{{count}} targetes per practicar",
+        "count_other": "{{count}} targetes per practicar",
+        "title": "{{set}} · Parla · Targeta {{n}} de {{total}}",
+        "summaryTitle": "{{set}} · Parla",
+        "cardsLabel": "Targetes d'aquesta ronda",
+        "dot": {
+          "passed": "Targeta {{n}}: clara",
+          "weak": "Targeta {{n}}: cal practicar",
+          "pending": "Targeta {{n}}: encara no dita"
+        },
+        "previous": "Anterior",
+        "next": "Targeta següent",
+        "finish": "Acaba",
+        "leave": "Surt de la pràctica oral",
+        "back": "Torna a Targetes",
+        "hint": "Enregistreu-vos dient la targeta. Aquí apareix el resultat complet de l'intent.",
+        "clear": "Clar",
+        "weak": "Cal practicar",
+        "unavailable": "La pronunciació es pot comprovar en targetes en anglès i xinès. Aquí no n'hi ha cap.",
+        "skipped_one": "{{count}} targeta queda fora: encara no se'n pot comprovar l'idioma.",
+        "skipped_many": "{{count}} targetes queden fora: encara no se'n pot comprovar l'idioma.",
+        "skipped_other": "{{count}} targetes queden fora: encara no se'n pot comprovar l'idioma.",
+        "doneTitle": "Ronda acabada",
+        "practised": "Targetes practicades",
+        "notSaid": "No dita",
+        "allPassed": "Totes les targetes que heu practicat eren clares.",
+        "againWeak": "Practica aquestes de nou",
+        "againAll": "Torna a començar"
       },
       "stats": {
         "title": "Progrés",

@@ -11,6 +11,7 @@ import { ComingSoon, Home } from '@/routes/home'
 import { ConversePage } from '@/routes/converse'
 import { DictionaryPage } from '@/routes/dictionary'
 import { FlashcardPlayPage } from '@/routes/flashcard-play'
+import { FlashcardSpeakPage } from '@/routes/flashcard-speak'
 import { FlashcardsPage } from '@/routes/flashcards'
 import { GameChapterPage } from '@/routes/game-chapter'
 import { GameMapPage } from '@/routes/game-map'
@@ -53,6 +54,7 @@ const router = createHashRouter([
       { path: 'dictionary', element: <DictionaryPage /> },
       { path: 'flashcards', element: <FlashcardsPage /> },
       { path: 'flashcards/:setId/play/:cardId', element: <FlashcardPlayPage /> },
+      { path: 'flashcards/speak', element: <FlashcardSpeakPage /> },
       {
         path: 'game',
         element: (

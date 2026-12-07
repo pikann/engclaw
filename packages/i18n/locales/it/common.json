@@ -962,6 +962,7 @@
       "tab": {
         "review": "Ripassa",
         "quiz": "Quiz",
+        "speak": "Parla",
         "cards": "Schede",
         "play": "Gioca",
         "stats": "Statistiche"
@@ -1102,6 +1103,38 @@
         "complete": "Scheda superata",
         "next": "Scheda successiva",
         "last": "Questa è l’ultima scheda della raccolta."
+      },
+      "speak": {
+        "start": "Inizia a parlare",
+        "count_one": "{{count}} scheda da esercitare",
+        "count_many": "{{count}} schede da esercitare",
+        "count_other": "{{count}} schede da esercitare",
+        "title": "{{set}} · Parla · Scheda {{n}} di {{total}}",
+        "summaryTitle": "{{set}} · Parla",
+        "cardsLabel": "Schede di questo giro",
+        "dot": {
+          "passed": "Scheda {{n}}: chiara",
+          "weak": "Scheda {{n}}: da esercitare",
+          "pending": "Scheda {{n}}: non ancora detta"
+        },
+        "previous": "Precedente",
+        "next": "Scheda successiva",
+        "finish": "Fine",
+        "leave": "Esci dall'esercizio di pronuncia",
+        "back": "Torna a Schede",
+        "hint": "Registrati mentre dici la scheda. Qui compare il risultato completo del tentativo.",
+        "clear": "Chiaro",
+        "weak": "Da esercitare",
+        "unavailable": "La pronuncia si può verificare per le schede in inglese e cinese. Qui non ce ne sono.",
+        "skipped_one": "{{count}} scheda esclusa: la sua lingua non si può ancora verificare.",
+        "skipped_many": "{{count}} schede escluse: la loro lingua non si può ancora verificare.",
+        "skipped_other": "{{count}} schede escluse: la loro lingua non si può ancora verificare.",
+        "doneTitle": "Giro completato",
+        "practised": "Schede esercitate",
+        "notSaid": "Non detta",
+        "allPassed": "Tutte le schede esercitate erano chiare.",
+        "againWeak": "Esercitati di nuovo su queste",
+        "againAll": "Ricomincia"
       },
       "stats": {
         "title": "Progressi",
