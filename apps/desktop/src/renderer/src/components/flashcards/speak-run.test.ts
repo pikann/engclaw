@@ -16,12 +16,14 @@ describe('speakable cards', () => {
       { id: 1, text: 'hello', language: 'en' },
       { id: 2, text: 'bonjour', language: 'fr' },
       { id: 3, text: '你好', language: 'zh' },
+      // Chinese in pinyin is checked syllable by syllable, as the analysis does.
       { id: 4, text: 'ni hao', language: 'zh' },
     ]
     const { cards: kept, skipped } = splitSpeakable(cards)
-    expect(kept.map((c) => c.id)).toEqual([1, 3])
-    expect(skipped).toBe(2)
+    expect(kept.map((c) => c.id)).toEqual([1, 3, 4])
+    expect(skipped).toBe(1)
     expect(speakable({ text: '…', language: 'en' })).toBe(false)
+    expect(speakable({ text: '…', language: 'zh' })).toBe(false)
   })
 })
 

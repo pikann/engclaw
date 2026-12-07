@@ -419,36 +419,39 @@ function SpeakCard({
         className="border-t lg:w-112 lg:shrink-0 lg:border-t-0"
       >
         <ResultSidebarBody>
-          <div className="space-y-4 pt-4">
-            {latest ? (
-              <div className="space-y-4" data-testid="speak-feedback">
-                <div className="flex flex-wrap items-center gap-3">
-                  <AttemptFeedbackChip
-                    correct={latest.passed}
-                    text={t(latest.passed ? 'dict.deck.speak.clear' : 'dict.deck.speak.weak')}
+          {/* The result's own players speak the card's language, not the profile's. */}
+          <LookupLanguage language={language}>
+            <div className="space-y-4 pt-4">
+              {latest ? (
+                <div className="space-y-4" data-testid="speak-feedback">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <AttemptFeedbackChip
+                      correct={latest.passed}
+                      text={t(latest.passed ? 'dict.deck.speak.clear' : 'dict.deck.speak.weak')}
+                    />
+                    <span className="text-sm tabular-nums" data-testid="speak-score">
+                      {t('screens.game.lastAttempt', {
+                        score: Math.round(latest.take.result.score),
+                      })}
+                    </span>
+                  </div>
+                  <PronunciationResultSections
+                    result={latest.take.result}
+                    text={card.text}
+                    onPlay={() => take.replay(latest.take.samples)}
+                    onRetry={() => void take.start()}
+                    testId="speak-details"
                   />
-                  <span className="text-sm tabular-nums" data-testid="speak-score">
-                    {t('screens.game.lastAttempt', {
-                      score: Math.round(latest.take.result.score),
-                    })}
-                  </span>
                 </div>
-                <PronunciationResultSections
-                  result={latest.take.result}
-                  text={card.text}
-                  onPlay={() => take.replay(latest.take.samples)}
-                  onRetry={() => void take.start()}
-                  testId="speak-details"
-                />
-              </div>
-            ) : (
-              !analyzing && (
-                <p className="text-muted-foreground rounded-xl border border-dashed p-8 text-center text-sm">
-                  {t('dict.deck.speak.hint')}
-                </p>
-              )
-            )}
-          </div>
+              ) : (
+                !analyzing && (
+                  <p className="text-muted-foreground rounded-xl border border-dashed p-8 text-center text-sm">
+                    {t('dict.deck.speak.hint')}
+                  </p>
+                )
+              )}
+            </div>
+          </LookupLanguage>
         </ResultSidebarBody>
       </ResultSidebar>
       <ModelDownloadDialog

@@ -1,7 +1,7 @@
 import type { PronunciationResult } from '@engclaw/ipc-contract'
-import { opcodes } from '@engclaw/pronounce/src/levenshtein'
 import { splitWords } from '@engclaw/pronounce/src/compare'
 import { isWrongPhone, recognizeWords } from '@/lib/result'
+import { hasHanzi, mandarinGuide } from '@/lib/mandarin-pronunciation'
 
 /** Languages a single word or phrase can be recorded and checked in. */
 export type CheckLanguage = 'en' | 'zh'
@@ -9,11 +9,17 @@ export type CheckLanguage = 'en' | 'zh'
 export const isCheckLanguage = (language: string): language is CheckLanguage =>
   language === 'en' || language === 'zh'
 
+const HAN = /\p{Script=Han}/u
 const hanzi = (text: string): string[] => Array.from(text.match(/\p{Script=Han}/gu) ?? [])
 
-/** The parts of `text` that are checked one by one: English words, or Chinese characters. */
-export const checkedParts = (text: string, language: CheckLanguage): string[] =>
-  language === 'zh' ? hanzi(text) : splitWords(text)
+/**
+ * The parts of `text` that are checked one by one: English words, or Chinese characters, or, for
+ * Chinese written only in pinyin, its syllables, as the Mandarin analysis compares them.
+ */
+export const checkedParts = (text: string, language: CheckLanguage): string[] => {
+  if (language === 'en') return splitWords(text)
+  return hasHanzi(text) ? hanzi(text) : mandarinGuide(text).map((s) => s.marked)
+}
 
 export interface WordCheck {
   /** Words (English) or characters (Chinese) heard as expected. */
@@ -32,17 +38,23 @@ export function checkWord(
   result: Pick<PronunciationResult, 'transcribe' | 'differences'>,
 ): WordCheck {
   const expected = checkedParts(text, language)
+  const { errors } = result.differences
   let recognized: number
   if (language === 'zh') {
-    recognized = 0
-    for (const [tag, i1, i2] of opcodes(expected, hanzi(result.transcribe)))
-      if (tag === 'equal') recognized += i2 - i1
+    // The analysis already lined the text up with what was heard, Traditional and Simplified
+    // written alike, so its missed or wrong characters (or syllables) are what failed.
+    const byCharacter = hasHanzi(text)
+    const missed = errors.filter((e) => e.word && (!byCharacter || HAN.test(e.word))).length
+    recognized = Math.max(0, expected.length - missed)
   } else {
     recognized = recognizeWords(expected, result.transcribe).filter((w) => w.matched).length
   }
-  const unclearSound = result.differences.errors[0]?.phones.find(
-    (phone) => phone.expected && phone.expected !== phone.heard && isWrongPhone(phone.confidence),
-  )?.expected
+  // Any flagged word can hold the wrong sound, not only the first.
+  const unclearSound = errors
+    .flatMap((e) => e.phones)
+    .find(
+      (phone) => phone.expected && phone.expected !== phone.heard && isWrongPhone(phone.confidence),
+    )?.expected
   return {
     recognized,
     total: expected.length,

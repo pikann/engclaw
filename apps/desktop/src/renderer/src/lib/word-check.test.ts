@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { checkedParts, checkWord } from '@/lib/word-check'
+import { mandarinResult } from '../../../utility/mandarin'
 
 const result = (
   transcribe: string,
@@ -58,14 +59,57 @@ describe('checkWord', () => {
   })
 
   it('checks Chinese character by character', () => {
-    expect(checkWord('你好', 'zh', result('你好。'))).toEqual({
+    expect(checkWord('你好', 'zh', mandarinResult('你好', '你好。'))).toEqual({
       recognized: 2,
       total: 2,
       passed: true,
     })
-    expect(checkWord('谢谢你', 'zh', result('谢谢'))).toMatchObject({
+    expect(checkWord('谢谢你', 'zh', mandarinResult('谢谢你', '谢谢'))).toMatchObject({
       recognized: 2,
       total: 3,
+      passed: false,
+    })
+  })
+
+  it('treats Traditional and Simplified characters alike, as the result does', () => {
+    expect(checkWord('謝謝', 'zh', mandarinResult('謝謝', '谢谢'))).toEqual({
+      recognized: 2,
+      total: 2,
+      passed: true,
+    })
+    expect(checkWord('谢谢', 'zh', mandarinResult('谢谢', '謝謝'))).toMatchObject({ passed: true })
+  })
+
+  it('checks Chinese written in pinyin syllable by syllable', () => {
+    expect(checkedParts('nǐ hǎo', 'zh')).toEqual(['nǐ', 'hǎo'])
+    expect(checkWord('nǐ hǎo', 'zh', mandarinResult('nǐ hǎo', '你好'))).toMatchObject({
+      total: 2,
+      passed: true,
+    })
+  })
+
+  it('finds a wrong sound in any flagged word, not only the first', () => {
+    const error = (phones: { expected: string; heard: string; confidence: number }[]) => ({
+      position: 0,
+      word: 'x',
+      expected: '',
+      actual: '',
+      actual_word: '',
+      phone_distance: 1,
+      confidence: 1,
+      phones,
+    })
+    const flagged = {
+      transcribe: 'think the',
+      differences: {
+        errors: [
+          error([{ expected: 'ə', heard: 'i', confidence: 0.1 }]),
+          error([{ expected: 'θ', heard: 's', confidence: 0.95 }]),
+        ],
+      },
+    } as unknown as Parameters<typeof checkWord>[2]
+    expect(checkWord('think the', 'en', flagged)).toMatchObject({
+      unclearSound: 'θ',
       passed: false,
     })
   })
@@ -73,6 +117,6 @@ describe('checkWord', () => {
   it('never passes text with nothing to check', () => {
     expect(checkedParts('…', 'en')).toEqual([])
     expect(checkWord('…', 'en', result('…')).passed).toBe(false)
-    expect(checkedParts('ni hao', 'zh')).toEqual([])
+    expect(checkedParts('…', 'zh')).toEqual([])
   })
 })
