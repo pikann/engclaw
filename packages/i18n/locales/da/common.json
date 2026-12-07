@@ -953,6 +953,7 @@
       "tab": {
         "review": "Gennemgå",
         "quiz": "Quiz",
+        "speak": "Tal",
         "cards": "Kort",
         "play": "Spil",
         "stats": "Statistik"
@@ -1080,6 +1081,36 @@
         "complete": "Kortet er bestået",
         "next": "Næste kort",
         "last": "Dette er det sidste kort i samlingen."
+      },
+      "speak": {
+        "start": "Begynd at tale",
+        "count_one": "{{count}} kort at øve",
+        "count_other": "{{count}} kort at øve",
+        "title": "{{set}} · Tal · Kort {{n}} af {{total}}",
+        "summaryTitle": "{{set}} · Tal",
+        "cardsLabel": "Kort i denne runde",
+        "dot": {
+          "passed": "Kort {{n}}: tydeligt",
+          "weak": "Kort {{n}}: kræver øvelse",
+          "pending": "Kort {{n}}: ikke sagt endnu"
+        },
+        "previous": "Forrige",
+        "next": "Næste kort",
+        "finish": "Afslut",
+        "leave": "Forlad taleøvelsen",
+        "back": "Tilbage til Kort",
+        "hint": "Optag dig selv, mens du siger kortet. Det fulde resultat af dit forsøg vises her.",
+        "clear": "Tydeligt",
+        "weak": "Kræver øvelse",
+        "unavailable": "Udtale kan tjekkes for engelske og kinesiske kort. Der er ingen her.",
+        "skipped_one": "{{count}} kort er udeladt: dets sprog kan ikke tjekkes endnu.",
+        "skipped_other": "{{count}} kort er udeladt: deres sprog kan ikke tjekkes endnu.",
+        "doneTitle": "Runden er slut",
+        "practised": "Øvede kort",
+        "notSaid": "Ikke sagt",
+        "allPassed": "Alle de kort, du øvede, var tydelige.",
+        "againWeak": "Øv disse igen",
+        "againAll": "Start forfra"
       },
       "stats": {
         "title": "Fremskridt",

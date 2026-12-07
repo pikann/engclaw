@@ -971,6 +971,7 @@
       "tab": {
         "review": "Opakovanie",
         "quiz": "Kvíz",
+        "speak": "Hovorenie",
         "cards": "Karty",
         "play": "Hrať",
         "stats": "Štatistiky"
@@ -1124,6 +1125,40 @@
         "complete": "Karta splnená",
         "next": "Ďalšia karta",
         "last": "Toto je posledná karta v sade."
+      },
+      "speak": {
+        "start": "Začať hovoriť",
+        "count_one": "{{count}} karta na precvičenie",
+        "count_few": "{{count}} karty na precvičenie",
+        "count_many": "{{count}} karty na precvičenie",
+        "count_other": "{{count}} kariet na precvičenie",
+        "title": "{{set}} · Hovorenie · Karta {{n}} z {{total}}",
+        "summaryTitle": "{{set}} · Hovorenie",
+        "cardsLabel": "Karty v tomto kole",
+        "dot": {
+          "passed": "Karta {{n}}: zreteľné",
+          "weak": "Karta {{n}}: treba precvičiť",
+          "pending": "Karta {{n}}: ešte nevyslovená"
+        },
+        "previous": "Predchádzajúca",
+        "next": "Ďalšia karta",
+        "finish": "Dokončiť",
+        "leave": "Opustiť precvičovanie hovorenia",
+        "back": "Späť na Karty",
+        "hint": "Nahrajte sa pri vyslovovaní karty. Celý výsledok pokusu sa zobrazí tu.",
+        "clear": "Zreteľné",
+        "weak": "Treba precvičiť",
+        "unavailable": "Výslovnosť sa dá kontrolovať pri anglických a čínskych kartách. Tu žiadne nie sú.",
+        "skipped_one": "{{count}} karta je vynechaná: jej jazyk sa zatiaľ nedá kontrolovať.",
+        "skipped_few": "{{count}} karty sú vynechané: ich jazyk sa zatiaľ nedá kontrolovať.",
+        "skipped_many": "{{count}} karty je vynechaných: ich jazyk sa zatiaľ nedá kontrolovať.",
+        "skipped_other": "{{count}} kariet je vynechaných: ich jazyk sa zatiaľ nedá kontrolovať.",
+        "doneTitle": "Kolo dokončené",
+        "practised": "Precvičené karty",
+        "notSaid": "Nevyslovená",
+        "allPassed": "Všetky precvičené karty boli zreteľné.",
+        "againWeak": "Precvičiť tieto znova",
+        "againAll": "Začať odznova"
       },
       "stats": {
         "title": "Postup",

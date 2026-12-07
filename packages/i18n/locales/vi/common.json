@@ -946,6 +946,7 @@
       "tab": {
         "review": "Ôn tập",
         "quiz": "Câu đố",
+        "speak": "Luyện nói",
         "cards": "Thẻ",
         "play": "Chơi",
         "stats": "Thống kê"
@@ -1060,6 +1061,34 @@
         "complete": "Đã qua thẻ",
         "next": "Thẻ tiếp theo",
         "last": "Đây là thẻ cuối cùng trong bộ."
+      },
+      "speak": {
+        "start": "Bắt đầu luyện nói",
+        "count_other": "{{count}} thẻ để luyện",
+        "title": "{{set}} · Luyện nói · Thẻ {{n}} / {{total}}",
+        "summaryTitle": "{{set}} · Luyện nói",
+        "cardsLabel": "Các thẻ trong lượt này",
+        "dot": {
+          "passed": "Thẻ {{n}}: rõ",
+          "weak": "Thẻ {{n}}: cần luyện thêm",
+          "pending": "Thẻ {{n}}: chưa nói"
+        },
+        "previous": "Trước",
+        "next": "Thẻ tiếp theo",
+        "finish": "Kết thúc",
+        "leave": "Thoát luyện nói",
+        "back": "Quay lại Thẻ ghi nhớ",
+        "hint": "Hãy thu âm khi bạn nói thẻ này. Kết quả đầy đủ của lần thử sẽ hiện ở đây.",
+        "clear": "Rõ",
+        "weak": "Cần luyện thêm",
+        "unavailable": "Có thể kiểm tra phát âm cho thẻ tiếng Anh và tiếng Trung. Ở đây không có thẻ nào như vậy.",
+        "skipped_other": "Đã bỏ qua {{count}} thẻ: chưa thể kiểm tra ngôn ngữ của các thẻ này.",
+        "doneTitle": "Đã xong lượt luyện",
+        "practised": "Thẻ đã luyện",
+        "notSaid": "Chưa nói",
+        "allPassed": "Mọi thẻ bạn luyện đều phát âm rõ.",
+        "againWeak": "Luyện lại những thẻ này",
+        "againAll": "Bắt đầu lại"
       },
       "stats": {
         "title": "Tiến độ",

@@ -953,6 +953,7 @@
       "tab": {
         "review": "Rudia",
         "quiz": "Jaribio",
+        "speak": "Ongea",
         "cards": "Kadi",
         "play": "Cheza",
         "stats": "Takwimu"
@@ -1080,6 +1081,36 @@
         "complete": "Kadi imepita",
         "next": "Kadi inayofuata",
         "last": "Hii ndiyo kadi ya mwisho kwenye kundi."
+      },
+      "speak": {
+        "start": "Anza kuongea",
+        "count_one": "Kadi {{count}} ya kufanyia mazoezi",
+        "count_other": "Kadi {{count}} za kufanyia mazoezi",
+        "title": "{{set}} · Ongea · Kadi {{n}} kati ya {{total}}",
+        "summaryTitle": "{{set}} · Ongea",
+        "cardsLabel": "Kadi za mzunguko huu",
+        "dot": {
+          "passed": "Kadi {{n}}: wazi",
+          "weak": "Kadi {{n}}: inahitaji mazoezi",
+          "pending": "Kadi {{n}}: bado haijasemwa"
+        },
+        "previous": "Iliyotangulia",
+        "next": "Kadi inayofuata",
+        "finish": "Maliza",
+        "leave": "Ondoka kwenye mazoezi ya kuongea",
+        "back": "Rudi kwenye Kadi",
+        "hint": "Jirekodi ukisema kadi. Matokeo kamili ya jaribio lako yanaonekana hapa.",
+        "clear": "Wazi",
+        "weak": "Inahitaji mazoezi",
+        "unavailable": "Matamshi yanaweza kukaguliwa kwa kadi za Kiingereza na Kichina. Hakuna kadi kama hizo hapa.",
+        "skipped_one": "Kadi {{count}} imeachwa: lugha yake bado haiwezi kukaguliwa.",
+        "skipped_other": "Kadi {{count}} zimeachwa: lugha yake bado haiwezi kukaguliwa.",
+        "doneTitle": "Mzunguko umekamilika",
+        "practised": "Kadi ulizofanyia mazoezi",
+        "notSaid": "Haijasemwa",
+        "allPassed": "Kadi zote ulizofanyia mazoezi zilikuwa wazi.",
+        "againWeak": "Fanya mazoezi ya hizi tena",
+        "againAll": "Anza upya"
       },
       "stats": {
         "title": "Maendeleo",

@@ -962,6 +962,7 @@
       "tab": {
         "review": "Atkārtošana",
         "quiz": "Tests",
+        "speak": "Runāt",
         "cards": "Kartītes",
         "play": "Spēlēt",
         "stats": "Statistika"
@@ -1102,6 +1103,38 @@
         "complete": "Kartīte iziet",
         "next": "Nākamā kartīte",
         "last": "Šī ir kopas pēdējā kartīte."
+      },
+      "speak": {
+        "start": "Sākt runāt",
+        "count_zero": "{{count}} kartīšu vingrināšanai",
+        "count_one": "{{count}} kartīte vingrināšanai",
+        "count_other": "{{count}} kartītes vingrināšanai",
+        "title": "{{set}} · Runāt · Kartīte {{n}} no {{total}}",
+        "summaryTitle": "{{set}} · Runāt",
+        "cardsLabel": "Šīs kārtas kartītes",
+        "dot": {
+          "passed": "Kartīte {{n}}: skaidri",
+          "weak": "Kartīte {{n}}: jāvingrinās",
+          "pending": "Kartīte {{n}}: vēl nav izrunāta"
+        },
+        "previous": "Iepriekšējā",
+        "next": "Nākamā kartīte",
+        "finish": "Beigt",
+        "leave": "Iziet no runāšanas vingrinājuma",
+        "back": "Atpakaļ uz Kartītēm",
+        "hint": "Ierakstiet sevi, izrunājot kartīti. Pilns mēģinājuma rezultāts parādās šeit.",
+        "clear": "Skaidri",
+        "weak": "Jāvingrinās",
+        "unavailable": "Izrunu var pārbaudīt angļu un ķīniešu valodas kartītēm. Šeit tādu nav.",
+        "skipped_zero": "{{count}} kartīšu izlaistas: to valodu vēl nevar pārbaudīt.",
+        "skipped_one": "{{count}} kartīte izlaista: tās valodu vēl nevar pārbaudīt.",
+        "skipped_other": "{{count}} kartītes izlaistas: to valodu vēl nevar pārbaudīt.",
+        "doneTitle": "Kārta pabeigta",
+        "practised": "Vingrinātās kartītes",
+        "notSaid": "Nav izrunāta",
+        "allPassed": "Visas vingrinātās kartītes bija skaidras.",
+        "againWeak": "Vingrināt šīs vēlreiz",
+        "againAll": "Sākt no jauna"
       },
       "stats": {
         "title": "Progress",

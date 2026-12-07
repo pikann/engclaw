@@ -953,6 +953,7 @@
       "tab": {
         "review": "Kordamine",
         "quiz": "Test",
+        "speak": "Räägi",
         "cards": "Kaardid",
         "play": "Mängi",
         "stats": "Statistika"
@@ -1080,6 +1081,36 @@
         "complete": "Kaart läbitud",
         "next": "Järgmine kaart",
         "last": "See on kogu viimane kaart."
+      },
+      "speak": {
+        "start": "Alusta rääkimist",
+        "count_one": "{{count}} kaart harjutamiseks",
+        "count_other": "{{count}} kaarti harjutamiseks",
+        "title": "{{set}} · Räägi · Kaart {{n}} / {{total}}",
+        "summaryTitle": "{{set}} · Räägi",
+        "cardsLabel": "Selle vooru kaardid",
+        "dot": {
+          "passed": "Kaart {{n}}: selge",
+          "weak": "Kaart {{n}}: vajab harjutamist",
+          "pending": "Kaart {{n}}: veel ütlemata"
+        },
+        "previous": "Eelmine",
+        "next": "Järgmine kaart",
+        "finish": "Lõpeta",
+        "leave": "Lahku rääkimisharjutusest",
+        "back": "Tagasi kaartide juurde",
+        "hint": "Salvestage end kaarti öeldes. Teie katse täielik tulemus kuvatakse siin.",
+        "clear": "Selge",
+        "weak": "Vajab harjutamist",
+        "unavailable": "Hääldust saab kontrollida inglise ja hiina keele kaartidel. Siin selliseid pole.",
+        "skipped_one": "{{count}} kaart jäeti välja: selle keelt ei saa veel kontrollida.",
+        "skipped_other": "{{count}} kaarti jäeti välja: nende keelt ei saa veel kontrollida.",
+        "doneTitle": "Voor on läbi",
+        "practised": "Harjutatud kaardid",
+        "notSaid": "Ütlemata",
+        "allPassed": "Kõik harjutatud kaardid olid selged.",
+        "againWeak": "Harjuta neid uuesti",
+        "againAll": "Alusta otsast"
       },
       "stats": {
         "title": "Edenemine",

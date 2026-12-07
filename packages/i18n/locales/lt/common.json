@@ -971,6 +971,7 @@
       "tab": {
         "review": "Kartojimas",
         "quiz": "Testas",
+        "speak": "Kalbėti",
         "cards": "Kortelės",
         "play": "Žaisti",
         "stats": "Statistika"
@@ -1124,6 +1125,40 @@
         "complete": "Kortelė įveikta",
         "next": "Kita kortelė",
         "last": "Tai paskutinė rinkinio kortelė."
+      },
+      "speak": {
+        "start": "Pradėti kalbėti",
+        "count_one": "{{count}} kortelė praktikuoti",
+        "count_few": "{{count}} kortelės praktikuoti",
+        "count_many": "{{count}} kortelės praktikuoti",
+        "count_other": "{{count}} kortelių praktikuoti",
+        "title": "{{set}} · Kalbėti · Kortelė {{n}} iš {{total}}",
+        "summaryTitle": "{{set}} · Kalbėti",
+        "cardsLabel": "Šio rato kortelės",
+        "dot": {
+          "passed": "Kortelė {{n}}: aiškiai",
+          "weak": "Kortelė {{n}}: reikia praktikos",
+          "pending": "Kortelė {{n}}: dar nepasakyta"
+        },
+        "previous": "Ankstesnė",
+        "next": "Kita kortelė",
+        "finish": "Baigti",
+        "leave": "Išeiti iš kalbėjimo praktikos",
+        "back": "Atgal į Korteles",
+        "hint": "Įrašykite save sakydami kortelę. Visas bandymo rezultatas rodomas čia.",
+        "clear": "Aiškiai",
+        "weak": "Reikia praktikos",
+        "unavailable": "Tarimą galima tikrinti anglų ir kinų kalbų kortelėse. Čia tokių nėra.",
+        "skipped_one": "Praleista {{count}} kortelė: jos kalbos dar negalima patikrinti.",
+        "skipped_few": "Praleistos {{count}} kortelės: jų kalbos dar negalima patikrinti.",
+        "skipped_many": "Praleista {{count}} kortelės: jų kalbos dar negalima patikrinti.",
+        "skipped_other": "Praleista {{count}} kortelių: jų kalbos dar negalima patikrinti.",
+        "doneTitle": "Ratas baigtas",
+        "practised": "Praktikuotos kortelės",
+        "notSaid": "Nepasakyta",
+        "allPassed": "Visos praktikuotos kortelės buvo aiškios.",
+        "againWeak": "Praktikuoti šias dar kartą",
+        "againAll": "Pradėti iš naujo"
       },
       "stats": {
         "title": "Pažanga",

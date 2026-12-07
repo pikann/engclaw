@@ -358,10 +358,13 @@ const ERROR_KEYS: Record<ShownError, string> = {
 
 export function ErrorState({
   code,
+  detail,
   onRetry,
   onSettings,
 }: {
   code: ShownError
+  /** The provider's own words, shown as they came. */
+  detail?: string | undefined
   onRetry: () => void
   onSettings: () => void
 }) {
@@ -378,6 +381,14 @@ export function ErrorState({
         {t(`translator.error.${key}Title`)}
       </p>
       <p>{t(`translator.error.${key}Body`)}</p>
+      {detail && (
+        <p
+          data-testid="translate-error-detail"
+          className="text-muted-foreground font-mono text-xs break-words"
+        >
+          {detail}
+        </p>
+      )}
       <div className="flex flex-wrap gap-2">
         {code !== 'TOO_LONG' && (
           <Button size="sm" onClick={onRetry}>

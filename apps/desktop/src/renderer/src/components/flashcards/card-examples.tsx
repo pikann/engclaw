@@ -1,34 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Loader2, Plus, Sparkles, Trash2 } from 'lucide-react'
-import {
-  DECK_EXAMPLES_MAX,
-  type DeckCard,
-  type DeckExample,
-  type DeckExamplesErrorCode,
-} from '@engclaw/ipc-contract'
+import { Loader2, Plus, Sparkles } from 'lucide-react'
+import { DECK_EXAMPLES_MAX, type DeckCard, type DeckExample } from '@engclaw/ipc-contract'
 import { useDeckApi } from '@/components/flashcards/deck-api'
-import { HearReference } from '@/components/hear-reference'
+import { ExampleError, ExampleList, type ExampleFailure } from '@/components/example-list'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { exampleParts } from '@/lib/deck'
 
-type Failure = Exclude<DeckExamplesErrorCode, 'CANCELLED'> | 'SAVE'
-
-const ERRORS: Record<Failure, string> = {
-  NO_PROVIDER: 'dict.deck.ai.noProvider',
-  UNAUTHORIZED: 'translation.unauthorized',
-  RATE_LIMIT: 'translation.rateLimit',
-  QUOTA: 'translator.error.quotaBody',
-  TIMEOUT: 'translation.timeout',
-  FAILED: 'translator.error.failedBody',
-  BAD_OUTPUT: 'dict.deck.ai.badOutput',
-  NOT_FOUND: 'dict.deck.ai.notFound',
-  SAVE: 'dict.deck.failed',
-}
-/** Errors the provider settings can fix. */
-const SETTINGS: Failure[] = ['NO_PROVIDER', 'UNAUTHORIZED', 'QUOTA']
+type Failure = ExampleFailure
 
 let requests = 0
 
@@ -141,53 +120,14 @@ export function CardExamples({
           </Button>
         )}
       </div>
-      {error && (
-        <p role="alert" className="text-destructive flex flex-wrap items-center gap-2 text-sm">
-          {t(ERRORS[error])}
-          {SETTINGS.includes(error) && (
-            <Link className="text-primary underline" to="/settings?tab=agent">
-              {t('translation.configure')}
-            </Link>
-          )}
-        </p>
-      )}
-      {card.examples.length > 0 && (
-        <ul className="space-y-2 text-sm" data-testid="flashcard-examples">
-          {card.examples.map((ex, i) => (
-            <li key={`${i}-${ex.text}`} className="flex items-start gap-2" data-testid="example">
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <p lang={card.language} className="wrap-break-word">
-                  {exampleParts(ex.text, ex.highlight, card.text).map((part, j) =>
-                    part.mark ? (
-                      <mark
-                        key={j}
-                        className="bg-primary-soft text-foreground rounded-sm px-0.5 font-medium"
-                      >
-                        {part.text}
-                      </mark>
-                    ) : (
-                      <span key={j}>{part.text}</span>
-                    ),
-                  )}
-                </p>
-                {ex.translation && <p className="text-muted-foreground">{ex.translation}</p>}
-                {ex.note && <p className="text-muted-foreground text-xs italic">{ex.note}</p>}
-              </div>
-              <HearReference text={ex.text} variant="ghost" testId="example-hear" />
-              <Button
-                type="button"
-                size="icon-xs"
-                variant="ghost"
-                aria-label={t('dict.deck.ai.delete', { text: ex.text })}
-                data-testid="example-delete"
-                onClick={() => void save(card.examples.filter((_, j) => j !== i))}
-              >
-                <Trash2 />
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
+      {error && <ExampleError error={error} />}
+      <ExampleList
+        examples={card.examples}
+        language={card.language}
+        word={card.text}
+        testId="flashcard-examples"
+        onDelete={(i) => void save(card.examples.filter((_, j) => j !== i))}
+      />
       {editable && !full && (
         <div className="flex gap-2">
           <label htmlFor={inputId} className="sr-only">

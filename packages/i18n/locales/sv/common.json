@@ -953,6 +953,7 @@
       "tab": {
         "review": "Repetera",
         "quiz": "Förhör",
+        "speak": "Tala",
         "cards": "Kort",
         "play": "Spela",
         "stats": "Statistik"
@@ -1080,6 +1081,36 @@
         "complete": "Kortet klarat",
         "next": "Nästa kort",
         "last": "Det här är sista kortet i samlingen."
+      },
+      "speak": {
+        "start": "Börja tala",
+        "count_one": "{{count}} kort att öva",
+        "count_other": "{{count}} kort att öva",
+        "title": "{{set}} · Tala · Kort {{n}} av {{total}}",
+        "summaryTitle": "{{set}} · Tala",
+        "cardsLabel": "Kort i den här omgången",
+        "dot": {
+          "passed": "Kort {{n}}: tydligt",
+          "weak": "Kort {{n}}: behöver övas",
+          "pending": "Kort {{n}}: inte sagt än"
+        },
+        "previous": "Föregående",
+        "next": "Nästa kort",
+        "finish": "Avsluta",
+        "leave": "Lämna talövningen",
+        "back": "Tillbaka till Kort",
+        "hint": "Spela in dig själv när du säger kortet. Hela resultatet av ditt försök visas här.",
+        "clear": "Tydligt",
+        "weak": "Behöver övas",
+        "unavailable": "Uttal kan kontrolleras för engelska och kinesiska kort. Det finns inga här.",
+        "skipped_one": "{{count}} kort utelämnas: dess språk kan inte kontrolleras än.",
+        "skipped_other": "{{count}} kort utelämnas: deras språk kan inte kontrolleras än.",
+        "doneTitle": "Omgången är klar",
+        "practised": "Övade kort",
+        "notSaid": "Inte sagt",
+        "allPassed": "Alla kort du övade var tydliga.",
+        "againWeak": "Öva på dessa igen",
+        "againAll": "Börja om"
       },
       "stats": {
         "title": "Framsteg",

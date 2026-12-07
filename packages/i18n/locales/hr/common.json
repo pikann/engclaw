@@ -962,6 +962,7 @@
       "tab": {
         "review": "Ponavljanje",
         "quiz": "Kviz",
+        "speak": "Govor",
         "cards": "Kartice",
         "play": "Igraj",
         "stats": "Statistika"
@@ -1102,6 +1103,38 @@
         "complete": "Kartica prođena",
         "next": "Sljedeća kartica",
         "last": "Ovo je posljednja kartica u skupu."
+      },
+      "speak": {
+        "start": "Počni govoriti",
+        "count_one": "{{count}} kartica za vježbu",
+        "count_few": "{{count}} kartice za vježbu",
+        "count_other": "{{count}} kartica za vježbu",
+        "title": "{{set}} · Govor · Kartica {{n}} od {{total}}",
+        "summaryTitle": "{{set}} · Govor",
+        "cardsLabel": "Kartice u ovom krugu",
+        "dot": {
+          "passed": "Kartica {{n}}: jasno",
+          "weak": "Kartica {{n}}: treba vježbati",
+          "pending": "Kartica {{n}}: još nije izgovorena"
+        },
+        "previous": "Prethodna",
+        "next": "Sljedeća kartica",
+        "finish": "Završi",
+        "leave": "Izađi iz vježbe govora",
+        "back": "Natrag na Kartice",
+        "hint": "Snimite se dok izgovarate karticu. Ovdje se prikazuje cijeli rezultat pokušaja.",
+        "clear": "Jasno",
+        "weak": "Treba vježbati",
+        "unavailable": "Izgovor se može provjeriti za kartice na engleskom i kineskom. Ovdje ih nema.",
+        "skipped_one": "{{count}} kartica je izostavljena: njezin se jezik još ne može provjeriti.",
+        "skipped_few": "{{count}} kartice su izostavljene: njihov se jezik još ne može provjeriti.",
+        "skipped_other": "{{count}} kartica je izostavljeno: njihov se jezik još ne može provjeriti.",
+        "doneTitle": "Krug je završen",
+        "practised": "Uvježbane kartice",
+        "notSaid": "Nije izgovorena",
+        "allPassed": "Sve kartice koje ste vježbali bile su jasne.",
+        "againWeak": "Vježbaj ove ponovno",
+        "againAll": "Počni ispočetka"
       },
       "stats": {
         "title": "Napredak",

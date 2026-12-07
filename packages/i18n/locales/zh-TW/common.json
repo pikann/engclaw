@@ -944,6 +944,7 @@
       "tab": {
         "review": "複習",
         "quiz": "測驗",
+        "speak": "口說",
         "cards": "卡片",
         "play": "遊戲",
         "stats": "統計"
@@ -1058,6 +1059,34 @@
         "complete": "卡片已通過",
         "next": "下一張卡片",
         "last": "這是卡片集中的最後一張卡片。"
+      },
+      "speak": {
+        "start": "開始口說練習",
+        "count_other": "待練習卡片 {{count}} 張",
+        "title": "{{set}} · 口說 · 第 {{n}} 張，共 {{total}} 張",
+        "summaryTitle": "{{set}} · 口說",
+        "cardsLabel": "本輪卡片",
+        "dot": {
+          "passed": "第 {{n}} 張：清晰",
+          "weak": "第 {{n}} 張：需要練習",
+          "pending": "第 {{n}} 張：尚未朗讀"
+        },
+        "previous": "上一張",
+        "next": "下一張卡片",
+        "finish": "完成",
+        "leave": "離開口說練習",
+        "back": "返回卡片",
+        "hint": "朗讀卡片並錄音。你這次嘗試的完整結果會顯示在這裡。",
+        "clear": "清晰",
+        "weak": "需要練習",
+        "unavailable": "發音檢查適用於英文和中文卡片。這裡沒有此類卡片。",
+        "skipped_other": "已略過 {{count}} 張卡片：暫時無法檢查其語言。",
+        "doneTitle": "本輪結束",
+        "practised": "已練習卡片",
+        "notSaid": "未朗讀",
+        "allPassed": "你練習的所有卡片都很清晰。",
+        "againWeak": "再練這些",
+        "againAll": "重新開始"
       },
       "stats": {
         "title": "進度",

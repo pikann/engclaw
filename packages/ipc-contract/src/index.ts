@@ -1655,6 +1655,8 @@ export const TranslateErrorCode = z.enum([
   'FAILED',
 ])
 export type TranslateErrorCode = z.infer<typeof TranslateErrorCode>
+/** What the provider said when a call failed in a way the codes cannot name, e.g. "HTTP 404: model not found". */
+const FailureDetail = z.string().max(400).optional()
 export const TranslateResult = z.discriminatedUnion('ok', [
   z.object({
     ok: z.literal(true),
@@ -1664,7 +1666,7 @@ export const TranslateResult = z.discriminatedUnion('ok', [
     sameLanguage: z.boolean(),
     result: TranslateOutput,
   }),
-  z.object({ ok: z.literal(false), code: TranslateErrorCode }),
+  z.object({ ok: z.literal(false), code: TranslateErrorCode, detail: FailureDetail }),
 ])
 export type TranslateResult = z.infer<typeof TranslateResult>
 
@@ -1755,7 +1757,7 @@ export const TextAnalysisSuccess = z.object({
 export type TextAnalysisSuccess = z.infer<typeof TextAnalysisSuccess>
 export const TextAnalysisResult = z.discriminatedUnion('ok', [
   TextAnalysisSuccess,
-  z.object({ ok: z.literal(false), code: TextAnalysisErrorCode }),
+  z.object({ ok: z.literal(false), code: TextAnalysisErrorCode, detail: FailureDetail }),
 ])
 export type TextAnalysisResult = z.infer<typeof TextAnalysisResult>
 
@@ -1786,6 +1788,25 @@ export const DeckExamplesResult = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(false), code: DeckExamplesErrorCode }),
 ])
 export type DeckExamplesResult = z.infer<typeof DeckExamplesResult>
+
+/** AI example sentences for a dictionary word; nothing is saved. */
+export const DictionaryExamplesRequest = z
+  .object({
+    requestId: RequestId,
+    word: z.string().trim().min(1).max(100),
+    language: LearningLanguage,
+    /** The senses the sentences should use, from the dictionary. */
+    meaning: z.string().trim().max(1000).optional(),
+  })
+  .strict()
+export type DictionaryExamplesRequest = z.infer<typeof DictionaryExamplesRequest>
+export const DictionaryExamplesErrorCode = DeckExamplesErrorCode.exclude(['NOT_FOUND'])
+export type DictionaryExamplesErrorCode = z.infer<typeof DictionaryExamplesErrorCode>
+export const DictionaryExamplesResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), examples: z.array(DeckExample) }),
+  z.object({ ok: z.literal(false), code: DictionaryExamplesErrorCode }),
+])
+export type DictionaryExamplesResult = z.infer<typeof DictionaryExamplesResult>
 
 /** A set written by AI from a topic (ENGC-274): sizes the form offers, and the most it keeps. */
 export const DECK_AI_SET_SIZES = [10, 20, 30] as const
@@ -2079,6 +2100,8 @@ export const IPC = {
   deckCardFind: 'deck:cardFind',
   deckExamples: 'deck:examples',
   deckExamplesCancel: 'deck:examplesCancel',
+  dictionaryExamples: 'dictionary:examples',
+  dictionaryExamplesCancel: 'dictionary:examplesCancel',
   deckSetGenerate: 'deck:setGenerate',
   deckSetGenerateCancel: 'deck:setGenerateCancel',
   deckSetFromItems: 'deck:setFromItems',
@@ -2313,6 +2336,11 @@ export const invokeChannels = {
   [IPC.deckCardFind]: { request: DeckCardFindRequest, response: DeckCard.nullable() },
   [IPC.deckExamples]: { request: DeckExamplesRequest, response: DeckExamplesResult },
   [IPC.deckExamplesCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.dictionaryExamples]: {
+    request: DictionaryExamplesRequest,
+    response: DictionaryExamplesResult,
+  },
+  [IPC.dictionaryExamplesCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.deckSetGenerate]: { request: DeckSetGenerateRequest, response: DeckSetGenerateResult },
   [IPC.deckSetGenerateCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.deckSetFromItems]: { request: DeckSetFromItemsRequest, response: DeckSetFromItemsResult },
@@ -2456,6 +2484,9 @@ export interface EngclawApi {
     configure(req: DictionaryConfigureRequest): Promise<InstalledDictionary[]>
     remove(req: z.infer<typeof DictionaryRemoveRequest>): Promise<InstalledDictionary[]>
     lookup(req: z.infer<typeof DictionaryLookupRequest>): Promise<DictionaryLookupResult>
+    /** AI example sentences for a word, written fresh each time; nothing is saved. */
+    examples(req: DictionaryExamplesRequest): Promise<DictionaryExamplesResult>
+    cancelExamples(requestId: string): Promise<null>
     /** A picture, sound or style sheet an installed dictionary carries. */
     resource(req: z.infer<typeof DictionaryResourceRequest>): Promise<DictionaryResource | null>
     /** The ready-made dictionaries on offer for a learning language. */

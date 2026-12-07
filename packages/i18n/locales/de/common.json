@@ -953,6 +953,7 @@
       "tab": {
         "review": "Wiederholen",
         "quiz": "Quiz",
+        "speak": "Sprechen",
         "cards": "Karten",
         "play": "Spielen",
         "stats": "Statistik"
@@ -1080,6 +1081,36 @@
         "complete": "Karte bestanden",
         "next": "Nächste Karte",
         "last": "Das ist die letzte Karte im Set."
+      },
+      "speak": {
+        "start": "Sprechen starten",
+        "count_one": "{{count}} Karte zum Üben",
+        "count_other": "{{count}} Karten zum Üben",
+        "title": "{{set}} · Sprechen · Karte {{n}} von {{total}}",
+        "summaryTitle": "{{set}} · Sprechen",
+        "cardsLabel": "Karten in diesem Durchgang",
+        "dot": {
+          "passed": "Karte {{n}}: deutlich",
+          "weak": "Karte {{n}}: noch üben",
+          "pending": "Karte {{n}}: noch nicht gesprochen"
+        },
+        "previous": "Zurück",
+        "next": "Nächste Karte",
+        "finish": "Beenden",
+        "leave": "Sprechübung verlassen",
+        "back": "Zurück zu den Karteikarten",
+        "hint": "Nimm dich auf, während du die Karte sprichst. Hier erscheint das vollständige Ergebnis deines Versuchs.",
+        "clear": "Deutlich",
+        "weak": "Noch üben",
+        "unavailable": "Die Aussprache lässt sich bei englischen und chinesischen Karten prüfen. Hier gibt es keine.",
+        "skipped_one": "{{count}} Karte ausgelassen: Ihre Sprache kann noch nicht geprüft werden.",
+        "skipped_other": "{{count}} Karten ausgelassen: Ihre Sprache kann noch nicht geprüft werden.",
+        "doneTitle": "Durchgang beendet",
+        "practised": "Geübte Karten",
+        "notSaid": "Nicht gesprochen",
+        "allPassed": "Alle geübten Karten waren deutlich.",
+        "againWeak": "Diese noch einmal üben",
+        "againAll": "Von vorn beginnen"
       },
       "stats": {
         "title": "Fortschritt",

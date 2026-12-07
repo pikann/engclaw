@@ -971,6 +971,7 @@
       "tab": {
         "review": "Opakování",
         "quiz": "Kvíz",
+        "speak": "Mluvení",
         "cards": "Karty",
         "play": "Hrát",
         "stats": "Statistiky"
@@ -1124,6 +1125,40 @@
         "complete": "Karta splněna",
         "next": "Další karta",
         "last": "Toto je poslední karta v sadě."
+      },
+      "speak": {
+        "start": "Začít mluvit",
+        "count_one": "{{count}} karta k procvičení",
+        "count_few": "{{count}} karty k procvičení",
+        "count_many": "{{count}} karty k procvičení",
+        "count_other": "{{count}} karet k procvičení",
+        "title": "{{set}} · Mluvení · Karta {{n}} z {{total}}",
+        "summaryTitle": "{{set}} · Mluvení",
+        "cardsLabel": "Karty v tomto kole",
+        "dot": {
+          "passed": "Karta {{n}}: srozumitelné",
+          "weak": "Karta {{n}}: potřebuje procvičit",
+          "pending": "Karta {{n}}: ještě neřečeno"
+        },
+        "previous": "Předchozí",
+        "next": "Další karta",
+        "finish": "Dokončit",
+        "leave": "Opustit procvičování mluvení",
+        "back": "Zpět na Karty",
+        "hint": "Nahrajte se, jak kartu vyslovujete. Celý výsledek pokusu se zobrazí zde.",
+        "clear": "Srozumitelné",
+        "weak": "Potřebuje procvičit",
+        "unavailable": "Výslovnost lze kontrolovat u anglických a čínských karet. Tady žádné nejsou.",
+        "skipped_one": "{{count}} karta je vynechána: její jazyk zatím nelze kontrolovat.",
+        "skipped_few": "{{count}} karty jsou vynechány: jejich jazyk zatím nelze kontrolovat.",
+        "skipped_many": "{{count}} karty je vynecháno: jejich jazyk zatím nelze kontrolovat.",
+        "skipped_other": "{{count}} karet je vynecháno: jejich jazyk zatím nelze kontrolovat.",
+        "doneTitle": "Kolo dokončeno",
+        "practised": "Procvičené karty",
+        "notSaid": "Neřečeno",
+        "allPassed": "Všechny procvičené karty byly srozumitelné.",
+        "againWeak": "Procvičit tyto znovu",
+        "againAll": "Začít znovu"
       },
       "stats": {
         "title": "Postup",

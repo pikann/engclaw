@@ -10,7 +10,7 @@ const toId = (raw: string | null): number | null => {
 
 /**
  * Flashcards (ENGC-270/271): its own page, outside the Dictionary. `?set=<id>` opens one set (all
- * cards otherwise), and `&tab=play` its game. `?drill=<rootId>` drills the words of one English root; root drills only exist
+ * cards otherwise), `&tab=play` its game and `&tab=speak` its speaking practice. `?drill=<rootId>` drills the words of one English root; root drills only exist
  * for English, so other learners get an explanation.
  */
 export function FlashcardsPage() {
@@ -18,9 +18,10 @@ export function FlashcardsPage() {
   const [params, setParams] = useSearchParams()
   const drillRootId = toId(params.get('drill'))
   const setId = toId(params.get('set'))
-  // Coming back from a set's game opens its Play tab.
+  // Coming back from a set's game or speaking practice opens that tab.
+  const tab = params.get('tab')
   const initialTab: FlashcardsTab =
-    setId !== null && params.get('tab') === 'play' ? 'play' : 'review'
+    setId !== null && tab === 'play' ? 'play' : tab === 'speak' ? 'speak' : 'review'
   const update = useCallback(
     (next: Record<string, string | null>) =>
       setParams(

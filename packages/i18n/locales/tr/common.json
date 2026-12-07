@@ -953,6 +953,7 @@
       "tab": {
         "review": "Tekrar",
         "quiz": "Sınav",
+        "speak": "Konuş",
         "cards": "Kartlar",
         "play": "Oyna",
         "stats": "İstatistikler"
@@ -1080,6 +1081,36 @@
         "complete": "Kart geçildi",
         "next": "Sonraki kart",
         "last": "Bu, setteki son kart."
+      },
+      "speak": {
+        "start": "Konuşmaya başla",
+        "count_one": "Çalışılacak {{count}} kart",
+        "count_other": "Çalışılacak {{count}} kart",
+        "title": "{{set}} · Konuş · Kart {{n}} / {{total}}",
+        "summaryTitle": "{{set}} · Konuş",
+        "cardsLabel": "Bu turdaki kartlar",
+        "dot": {
+          "passed": "Kart {{n}}: net",
+          "weak": "Kart {{n}}: pratik gerekli",
+          "pending": "Kart {{n}}: henüz söylenmedi"
+        },
+        "previous": "Önceki",
+        "next": "Sonraki kart",
+        "finish": "Bitir",
+        "leave": "Konuşma pratiğinden çık",
+        "back": "Kartlar'a dön",
+        "hint": "Kartı söylerken kendinizi kaydedin. Denemenizin tam sonucu burada görünür.",
+        "clear": "Net",
+        "weak": "Pratik gerekli",
+        "unavailable": "Telaffuz, İngilizce ve Çince kartlarda kontrol edilebilir. Burada böyle kart yok.",
+        "skipped_one": "{{count}} kart dışarıda bırakıldı: dili henüz kontrol edilemiyor.",
+        "skipped_other": "{{count}} kart dışarıda bırakıldı: dilleri henüz kontrol edilemiyor.",
+        "doneTitle": "Tur bitti",
+        "practised": "Çalışılan kartlar",
+        "notSaid": "Söylenmedi",
+        "allPassed": "Çalıştığınız tüm kartlar netti.",
+        "againWeak": "Bunları yeniden çalış",
+        "againAll": "Baştan başla"
       },
       "stats": {
         "title": "İlerleme",

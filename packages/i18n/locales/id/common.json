@@ -944,6 +944,7 @@
       "tab": {
         "review": "Ulas",
         "quiz": "Kuis",
+        "speak": "Bicara",
         "cards": "Kartu",
         "play": "Main",
         "stats": "Statistik"
@@ -1058,6 +1059,34 @@
         "complete": "Kartu lolos",
         "next": "Kartu berikutnya",
         "last": "Ini kartu terakhir di set."
+      },
+      "speak": {
+        "start": "Mulai bicara",
+        "count_other": "{{count}} kartu untuk dilatih",
+        "title": "{{set}} · Bicara · Kartu {{n}} dari {{total}}",
+        "summaryTitle": "{{set}} · Bicara",
+        "cardsLabel": "Kartu di putaran ini",
+        "dot": {
+          "passed": "Kartu {{n}}: jelas",
+          "weak": "Kartu {{n}}: perlu latihan",
+          "pending": "Kartu {{n}}: belum diucapkan"
+        },
+        "previous": "Sebelumnya",
+        "next": "Kartu berikutnya",
+        "finish": "Selesai",
+        "leave": "Tinggalkan latihan bicara",
+        "back": "Kembali ke Kartu",
+        "hint": "Rekam diri Anda saat mengucapkan kartu. Hasil lengkap percobaan Anda muncul di sini.",
+        "clear": "Jelas",
+        "weak": "Perlu latihan",
+        "unavailable": "Pengucapan dapat diperiksa untuk kartu bahasa Inggris dan Mandarin. Tidak ada kartu seperti itu di sini.",
+        "skipped_other": "{{count}} kartu dilewati: bahasanya belum dapat diperiksa.",
+        "doneTitle": "Putaran selesai",
+        "practised": "Kartu yang dilatih",
+        "notSaid": "Belum diucapkan",
+        "allPassed": "Semua kartu yang Anda latih terdengar jelas.",
+        "againWeak": "Latih ini lagi",
+        "againAll": "Mulai lagi"
       },
       "stats": {
         "title": "Kemajuan",

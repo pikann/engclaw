@@ -944,6 +944,7 @@
       "tab": {
         "review": "Ulang kaji",
         "quiz": "Kuiz",
+        "speak": "Bertutur",
         "cards": "Kad",
         "play": "Main",
         "stats": "Statistik"
@@ -1058,6 +1059,34 @@
         "complete": "Kad lulus",
         "next": "Kad seterusnya",
         "last": "Ini kad terakhir dalam set."
+      },
+      "speak": {
+        "start": "Mula bertutur",
+        "count_other": "{{count}} kad untuk dilatih",
+        "title": "{{set}} · Bertutur · Kad {{n}} daripada {{total}}",
+        "summaryTitle": "{{set}} · Bertutur",
+        "cardsLabel": "Kad dalam pusingan ini",
+        "dot": {
+          "passed": "Kad {{n}}: jelas",
+          "weak": "Kad {{n}}: perlu latihan",
+          "pending": "Kad {{n}}: belum disebut"
+        },
+        "previous": "Sebelumnya",
+        "next": "Kad seterusnya",
+        "finish": "Selesai",
+        "leave": "Tinggalkan latihan bertutur",
+        "back": "Kembali ke Kad",
+        "hint": "Rakam diri anda menyebut kad itu. Keputusan penuh cubaan anda dipaparkan di sini.",
+        "clear": "Jelas",
+        "weak": "Perlu latihan",
+        "unavailable": "Sebutan boleh disemak untuk kad bahasa Inggeris dan Cina. Tiada kad sedemikian di sini.",
+        "skipped_other": "{{count}} kad ditinggalkan: bahasanya belum boleh disemak.",
+        "doneTitle": "Pusingan tamat",
+        "practised": "Kad yang dilatih",
+        "notSaid": "Belum disebut",
+        "allPassed": "Semua kad yang anda latih adalah jelas.",
+        "againWeak": "Latih kad ini sekali lagi",
+        "againAll": "Mula semula"
       },
       "stats": {
         "title": "Kemajuan",

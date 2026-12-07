@@ -334,6 +334,34 @@ test('AI examples: no provider, write, highlight, keep own examples on rewrite, 
   await app.close()
 })
 
+test('dictionary words: AI examples on request, not saved', async () => {
+  const app = await launch()
+  const page = await app.firstWindow()
+  await page.getByTestId('nav-dictionary').click()
+  await page.getByTestId('dictionary-search').fill('accel')
+  await expect(
+    page.getByTestId('dictionary-results').getByRole('option', { name: 'accelerate', exact: true }),
+  ).toBeVisible()
+  await page.getByTestId('dictionary-search').press('Enter')
+  await expect(page.getByRole('heading', { name: 'accelerate', level: 2 })).toBeVisible()
+  const section = page.getByTestId('dict-examples')
+  await expect(section.getByTestId('example')).toHaveCount(0)
+
+  await section.getByTestId('dict-examples-write').click()
+  await expect(section.getByRole('alert')).toContainText('Set up an AI provider')
+
+  await useProvider(page)
+  await section.getByTestId('dict-examples-write').click()
+  await expect(section.getByTestId('example')).toHaveCount(2)
+  await expect(section.getByTestId('example').first()).toContainText('Informal.')
+  await expect(section.getByTestId('example-hear').first()).toBeVisible()
+  // Nothing to delete: these are not saved anywhere.
+  await expect(section.getByTestId('example-delete')).toHaveCount(0)
+  await expect(section.getByTestId('dict-examples-write')).toHaveText('Write new examples')
+  if (process.env['SHOT']) await section.screenshot({ path: process.env['SHOT'] })
+  await app.close()
+})
+
 async function useProvider(page: Page) {
   await page.evaluate(
     (url) =>

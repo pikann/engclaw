@@ -953,6 +953,7 @@
       "tab": {
         "review": "Review",
         "quiz": "Quiz",
+        "speak": "Magsalita",
         "cards": "Mga card",
         "play": "Maglaro",
         "stats": "Stats"
@@ -1080,6 +1081,36 @@
         "complete": "Naipasa ang card",
         "next": "Susunod na card",
         "last": "Ito ang huling card sa set."
+      },
+      "speak": {
+        "start": "Magsimulang magsalita",
+        "count_one": "{{count}} card na sasanayin",
+        "count_other": "{{count}} card na sasanayin",
+        "title": "{{set}} · Magsalita · Card {{n}} sa {{total}}",
+        "summaryTitle": "{{set}} · Magsalita",
+        "cardsLabel": "Mga card sa round na ito",
+        "dot": {
+          "passed": "Card {{n}}: malinaw",
+          "weak": "Card {{n}}: kailangan pang sanayin",
+          "pending": "Card {{n}}: hindi pa nasasabi"
+        },
+        "previous": "Nakaraan",
+        "next": "Susunod na card",
+        "finish": "Tapusin",
+        "leave": "Umalis sa pagsasanay sa pagsasalita",
+        "back": "Bumalik sa Mga card",
+        "hint": "I-record ang sarili habang sinasabi ang card. Lalabas dito ang buong resulta ng iyong subok.",
+        "clear": "Malinaw",
+        "weak": "Kailangan pang sanayin",
+        "unavailable": "Masusuri ang pagbigkas ng mga card sa English at Chinese. Wala ang mga iyon dito.",
+        "skipped_one": "{{count}} card ang hindi isinama: hindi pa masusuri ang wika nito.",
+        "skipped_other": "{{count}} card ang hindi isinama: hindi pa masusuri ang wika ng mga ito.",
+        "doneTitle": "Tapos na ang round",
+        "practised": "Mga card na sinanay",
+        "notSaid": "Hindi nasabi",
+        "allPassed": "Malinaw ang lahat ng card na sinanay mo.",
+        "againWeak": "Sanayin muli ang mga ito",
+        "againAll": "Magsimula ulit"
       },
       "stats": {
         "title": "Progreso",

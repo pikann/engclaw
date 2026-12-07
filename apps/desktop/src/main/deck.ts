@@ -116,6 +116,18 @@ export function registerDeckHandlers(
     ai?.writer.cancel(requestId)
     return null
   })
+  handle(IPC.dictionaryExamples, async ({ requestId, word, language, meaning }) => {
+    if (!ai) return { ok: false, code: 'NO_PROVIDER' }
+    return ai.writer.run({
+      requestId,
+      card: { text: word, kind: 'word', language, meaning: meaning ?? null },
+      appLanguage: ai.appLanguage(),
+    })
+  })
+  handle(IPC.dictionaryExamplesCancel, ({ requestId }) => {
+    ai?.writer.cancel(requestId)
+    return null
+  })
   handle(IPC.deckSetGenerate, (request) =>
     ai
       ? ai.setWriter.run({

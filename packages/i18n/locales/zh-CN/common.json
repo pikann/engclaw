@@ -944,6 +944,7 @@
       "tab": {
         "review": "复习",
         "quiz": "测验",
+        "speak": "口语",
         "cards": "卡片",
         "play": "游戏",
         "stats": "统计"
@@ -1058,6 +1059,34 @@
         "complete": "卡片已通过",
         "next": "下一张卡片",
         "last": "这是卡片集中的最后一张卡片。"
+      },
+      "speak": {
+        "start": "开始口语练习",
+        "count_other": "待练习卡片 {{count}} 张",
+        "title": "{{set}} · 口语 · 第 {{n}} 张，共 {{total}} 张",
+        "summaryTitle": "{{set}} · 口语",
+        "cardsLabel": "本轮卡片",
+        "dot": {
+          "passed": "第 {{n}} 张：清晰",
+          "weak": "第 {{n}} 张：需要练习",
+          "pending": "第 {{n}} 张：尚未朗读"
+        },
+        "previous": "上一张",
+        "next": "下一张卡片",
+        "finish": "完成",
+        "leave": "退出口语练习",
+        "back": "返回卡片",
+        "hint": "朗读卡片并录音。你这次尝试的完整结果会显示在这里。",
+        "clear": "清晰",
+        "weak": "需要练习",
+        "unavailable": "发音检查适用于英语和中文卡片。这里没有此类卡片。",
+        "skipped_other": "已跳过 {{count}} 张卡片：暂时无法检查其语言。",
+        "doneTitle": "本轮结束",
+        "practised": "已练习卡片",
+        "notSaid": "未朗读",
+        "allPassed": "你练习的所有卡片都很清晰。",
+        "againWeak": "再练这些",
+        "againAll": "重新开始"
       },
       "stats": {
         "title": "进度",

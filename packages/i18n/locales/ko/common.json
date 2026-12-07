@@ -944,6 +944,7 @@
       "tab": {
         "review": "복습",
         "quiz": "퀴즈",
+        "speak": "말하기",
         "cards": "카드",
         "play": "게임",
         "stats": "통계"
@@ -1058,6 +1059,34 @@
         "complete": "카드 통과",
         "next": "다음 카드",
         "last": "세트의 마지막 카드입니다."
+      },
+      "speak": {
+        "start": "말하기 시작",
+        "count_other": "연습할 카드 {{count}}개",
+        "title": "{{set}} · 말하기 · 카드 {{n}} / {{total}}",
+        "summaryTitle": "{{set}} · 말하기",
+        "cardsLabel": "이번 라운드의 카드",
+        "dot": {
+          "passed": "카드 {{n}}: 명확함",
+          "weak": "카드 {{n}}: 연습 필요",
+          "pending": "카드 {{n}}: 아직 말하지 않음"
+        },
+        "previous": "이전",
+        "next": "다음 카드",
+        "finish": "마치기",
+        "leave": "말하기 연습 나가기",
+        "back": "카드로 돌아가기",
+        "hint": "카드를 말하며 녹음하세요. 시도의 전체 결과가 여기에 표시됩니다.",
+        "clear": "명확함",
+        "weak": "연습 필요",
+        "unavailable": "영어와 중국어 카드의 발음을 확인할 수 있습니다. 여기에는 해당 카드가 없습니다.",
+        "skipped_other": "카드 {{count}}개를 제외했습니다: 아직 해당 언어를 확인할 수 없습니다.",
+        "doneTitle": "라운드 완료",
+        "practised": "연습한 카드",
+        "notSaid": "말하지 않음",
+        "allPassed": "연습한 카드가 모두 명확했습니다.",
+        "againWeak": "이 카드들 다시 연습",
+        "againAll": "처음부터 다시"
       },
       "stats": {
         "title": "진행 상황",

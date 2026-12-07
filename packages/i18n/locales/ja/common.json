@@ -944,6 +944,7 @@
       "tab": {
         "review": "復習",
         "quiz": "クイズ",
+        "speak": "発音",
         "cards": "カード",
         "play": "プレイ",
         "stats": "統計"
@@ -1058,6 +1059,34 @@
         "complete": "カードをクリア",
         "next": "次のカード",
         "last": "これがセットの最後のカードです。"
+      },
+      "speak": {
+        "start": "発音を始める",
+        "count_other": "練習するカード {{count}} 枚",
+        "title": "{{set}} · 発音 · カード {{n}} / {{total}}",
+        "summaryTitle": "{{set}} · 発音",
+        "cardsLabel": "このラウンドのカード",
+        "dot": {
+          "passed": "カード {{n}}: 明瞭",
+          "weak": "カード {{n}}: 要練習",
+          "pending": "カード {{n}}: まだ発音していません"
+        },
+        "previous": "前へ",
+        "next": "次のカード",
+        "finish": "終了",
+        "leave": "発音練習を終了",
+        "back": "カードに戻る",
+        "hint": "カードを読み上げて録音してください。結果の詳細がここに表示されます。",
+        "clear": "明瞭",
+        "weak": "要練習",
+        "unavailable": "発音チェックは英語と中国語のカードで使えます。ここには該当するカードがありません。",
+        "skipped_other": "{{count}} 枚のカードを除外しました: まだその言語はチェックできません。",
+        "doneTitle": "ラウンド終了",
+        "practised": "練習したカード",
+        "notSaid": "未発音",
+        "allPassed": "練習したカードはすべて明瞭でした。",
+        "againWeak": "これらをもう一度練習",
+        "againAll": "最初からやり直す"
       },
       "stats": {
         "title": "進捗",
