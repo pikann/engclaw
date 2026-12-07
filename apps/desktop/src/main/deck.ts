@@ -3,16 +3,31 @@ import type Database from 'better-sqlite3'
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { findWordId, getWord, rootFamilyWords, rootMastery } from '@engclaw/dictionary'
-import { IPC, type LearningFileResult, type TextFileResult } from '@engclaw/ipc-contract'
+import {
+  IPC,
+  type DeckCard,
+  type LearningFileResult,
+  type TextFileResult,
+} from '@engclaw/ipc-contract'
 import { buildQuiz } from './deck-quiz'
 import { t } from './i18n'
 import { handle } from './ipc'
+import { mergeExamples, type ExampleWriter } from './llm/flashcard-examples'
+import type { SetWriter } from './llm/flashcard-set'
 import type { Store } from './store'
 
 const QUIZ_LENGTH = 10
 
+/** Cards the English dictionary knows about: word cards in English. */
+const englishWords = (cards: DeckCard[]): DeckCard[] =>
+  cards.filter((c) => c.kind === 'word' && c.language === 'en')
+
 /** Registers the flashcard channels on top of the app store and the read-only dictionary. */
-export function registerDeckHandlers(store: Store, dictionary: () => Database.Database): void {
+export function registerDeckHandlers(
+  store: Store,
+  dictionary: () => Database.Database,
+  ai?: { writer: ExampleWriter; setWriter: SetWriter; appLanguage: () => string },
+): void {
   const limits = () => {
     const s = store.settings.get()
     return { newPerDay: s.newCardsPerDay, reviewsPerDay: s.reviewsPerDay }
@@ -24,41 +39,127 @@ export function registerDeckHandlers(store: Store, dictionary: () => Database.Da
     const db = dictionary()
     const words = 'rootId' in req ? rootFamilyWords(db, req.rootId) : req.words
     const known = words.filter((w) => findWordId(db, w) !== null)
-    const res = store.deck.add(known)
+    const res = store.deck.add(known, req.setId)
     return { added: res.added, skipped: res.skipped + (words.length - known.length) }
   })
   handle(IPC.deckRemove, ({ word }) => store.deck.remove(word))
   handle(IPC.deckHas, ({ words }) => store.deck.has(words))
 
   handle(IPC.deckNext, (req) => {
-    const words = familyWords(req?.rootId)
-    const card = store.deck.next(limits(), words)
+    const scope = { words: familyWords(req?.rootId), setId: req?.setId, drill: req?.drill }
+    const card = store.deck.next(limits(), scope)
     if (!card) return null
     const db = dictionary()
-    const id = findWordId(db, card.word)
+    const id = card.kind === 'word' && card.language === 'en' ? findWordId(db, card.text) : null
     const entry = id === null ? null : getWord(db, id)
-    if (!entry) return null
-    return { card, entry, remaining: store.deck.remaining(limits(), words) }
+    return { card, entry, remaining: store.deck.remaining(limits(), scope) }
   })
-  handle(IPC.deckReview, ({ word, grade }) => store.deck.review(word, grade))
+  handle(IPC.deckReview, ({ id, grade }) => store.deck.review(id, grade))
 
-  handle(IPC.deckStats, () => {
-    const counts = store.deck.stats()
-    const words = store.deck.cards().map((c) => c.word)
+  handle(IPC.deckStats, (req) => {
+    const counts = store.deck.stats(req?.setId)
+    const words = englishWords(store.deck.cards(req?.setId)).map((c) => c.text)
     return { ...counts, roots: rootMastery(dictionary(), words, store.deck.matureWords()) }
   })
 
   handle(IPC.deckQuiz, (req) =>
     buildQuiz(
       dictionary(),
-      store.deck.cards().map((c) => c.word),
+      store.deck.cards(req?.setId),
       req?.count ?? QUIZ_LENGTH,
+      Math.random,
+      store.deck.cards(),
     ),
   )
-  handle(IPC.deckQuizAnswer, ({ word, correct }) => {
-    store.deck.recordQuiz(word, correct)
+  handle(IPC.deckQuizAnswer, ({ id, correct }) => {
+    store.deck.recordQuiz(id, correct)
     return null
   })
+
+  handle(IPC.deckSets, () => store.deck.sets())
+  handle(IPC.deckSetCreate, (req) => store.deck.createSet(req))
+  handle(IPC.deckSetUpdate, ({ id, name, description }) =>
+    store.deck.renameSet(id, name, description),
+  )
+  handle(IPC.deckSetOrphans, ({ id }) => store.deck.orphansOf(id))
+  handle(IPC.deckSetDelete, ({ id, deleteOrphans }) => store.deck.deleteSet(id, { deleteOrphans }))
+  handle(IPC.deckCards, (req) => store.deck.cards(req?.setId))
+  handle(IPC.deckCardsMove, ({ ids, from, to }) => store.deck.moveCards(ids, from, to))
+  handle(IPC.deckCardsCopy, ({ ids, setId }) => store.deck.addToSet(ids, setId))
+  handle(IPC.deckCardRemove, ({ id, setId, deleteIfLast }) => {
+    if (setId === undefined) return store.deck.deleteCard(id) ? 'deleted' : 'absent'
+    return store.deck.removeFromSet(id, setId, { deleteIfLast })
+  })
+  handle(IPC.deckCardAdd, ({ language, ...card }) =>
+    store.deck.addCard({ ...card, language: language ?? store.settings.get().learningLanguage }),
+  )
+  handle(IPC.deckCardUpdate, ({ id, ...patch }) => store.deck.updateCard(id, patch))
+  handle(IPC.deckExamples, async ({ requestId, cardId, count, context }) => {
+    const card = store.deck.card(cardId)
+    if (!card) return { ok: false, code: 'NOT_FOUND' }
+    if (!ai) return { ok: false, code: 'NO_PROVIDER' }
+    const result = await ai.writer.run({
+      requestId,
+      card,
+      appLanguage: ai.appLanguage(),
+      count,
+      context,
+    })
+    if (!result.ok) return result
+    // The card may have changed (or gone) while the model was writing.
+    const now = store.deck.card(cardId)
+    if (!now) return { ok: false, code: 'NOT_FOUND' }
+    const examples = mergeExamples(now.examples, result.examples)
+    return { ok: true, card: store.deck.updateCard(cardId, { examples }) }
+  })
+  handle(IPC.deckExamplesCancel, ({ requestId }) => {
+    ai?.writer.cancel(requestId)
+    return null
+  })
+  handle(IPC.deckSetGenerate, (request) =>
+    ai
+      ? ai.setWriter.run({
+          ...request,
+          appLanguage: ai.appLanguage(),
+          learning: store.settings.get().learningLanguage,
+        })
+      : { ok: false, code: 'NO_PROVIDER' },
+  )
+  handle(IPC.deckSetGenerateCancel, ({ requestId }) => {
+    ai?.setWriter.cancel(requestId)
+    return null
+  })
+  handle(IPC.deckSetFromItems, ({ name, description, items }) => {
+    const language = store.settings.get().learningLanguage
+    return store.deck.createSetWithCards(
+      { name, description, source: 'ai' },
+      items.map((item) => ({
+        text: item.text,
+        kind: item.kind,
+        language,
+        meaning: item.meaning,
+        examples: item.example
+          ? [
+              {
+                text: item.example,
+                translation: item.exampleTranslation,
+                source: 'ai' as const,
+              },
+            ]
+          : [],
+      })),
+    )
+  })
+  handle(IPC.deckGameProgress, ({ setId }) => store.deck.gameProgress(setId))
+  handle(IPC.deckGameRecord, ({ setId, cardId, ...result }) => {
+    const recorded = store.deck.recordGame(setId, cardId, result)
+    const reviewed = store.settings.get().gamePassReviews
+    if (reviewed) store.deck.review(cardId, 'good')
+    return { ...recorded, reviewed }
+  })
+  handle(IPC.deckCardFind, ({ text, kind, language }) =>
+    store.deck.findCard(text, kind, language ?? store.settings.get().learningLanguage),
+  )
 
   const parent = (e: Electron.IpcMainInvokeEvent) => BrowserWindow.fromWebContents(e.sender)
   const filters = (): Electron.FileFilter[] => [{ name: 'JSON', extensions: ['json'] }]
@@ -67,7 +168,7 @@ export function registerDeckHandlers(store: Store, dictionary: () => Database.Da
     const win = parent(event)
     const options: Electron.SaveDialogOptions = {
       title: t('dialog.exportLearning'),
-      defaultPath: join(app.getPath('documents'), 'engclaw-learning-v1.json'),
+      defaultPath: join(app.getPath('documents'), 'engclaw-learning-v2.json'),
       filters: filters(),
     }
     const res = win

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useModelDownload } from '@/components/download-models'
 import { HomeLauncher } from '@/components/home/home-launcher'
@@ -16,6 +16,17 @@ export function Home() {
   const online = useOnline()
   const provider = useLlmStatus()
   const download = useModelDownload(() => void refresh())
+  const [flashcardsDue, setFlashcardsDue] = useState<number | null>(null)
+  useEffect(() => {
+    let live = true
+    window.engclaw.deck.stats().then(
+      (s) => live && setFlashcardsDue(s.dueToday),
+      () => undefined,
+    )
+    return () => {
+      live = false
+    }
+  }, [])
 
   // A run that started or ended elsewhere changes what is installed.
   const { run, finished } = queue
@@ -32,6 +43,7 @@ export function Home() {
           // Unknown yet is not "none": no label flashes while the status is read.
           noProvider: provider?.kind === 'none',
           notice: homeNotice(models, progress, queue, online),
+          flashcardsDue,
         }}
         onDownload={download.open}
       />

@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Hány új szó kerül bemutatásra minden tanulónapon (a nap 4:00-kor kezdődik).",
     "reviewsPerDay": "Kártyaismétlések naponta",
     "reviewsPerDayHint": "A már ismert szavak ismétléseinek felső határa.",
+    "gamePassReviews": "A játékban teljesített kártyák ismétlésnek számítanak",
+    "gamePassReviewsHint": "Ha egy gyűjtemény kiejtési játékában teljesít egy kártyát, az „Jó” ismétlésnek is számít.",
     "llm": {
       "title": "MI-szolgáltató",
       "intro": "A kiválasztott szolgáltató megkapja a beszélgetés szövegét és a rövid kiejtési összefoglalókat. Ha bekapcsolja a Shadowing-fordítást, a feliratokat is megkapja. A hang ezen az eszközön marad.",
@@ -399,6 +401,7 @@
       "game": "Játék",
       "sounds": "IPA tanulása",
       "dictionary": "Szótár",
+      "flashcards": "Kártyák",
       "history": "Előzmények",
       "models": "Modellek",
       "settings": "Beállítások",
@@ -699,6 +702,7 @@
         "sounds": "Tanulja meg az angol hangokat egyenként.",
         "dictionary": "Keressen szavakat, és ismételje át a kártyáit.",
         "dictionaryZh": "Keressen kínai szavakat és pinjint.",
+        "flashcards": "Ismételjen szavakat, kifejezéseket és idiómákat gyűjteményenként.",
         "translate": "Fordítson vagy javítson a saját MI-szolgáltatójával."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "A paklija üres. Adjon hozzá szavakat egy szó- vagy gyökoldalról.",
       "drilling": "Egy gyök gyakorlása",
       "drillExit": "Vissza az összes kártyához",
+      "drillEnglishOnly": "A gyökök szerinti gyakorlás csak angol szavakhoz érhető el. Az összes kártyája látható.",
       "parts": "Szórészek",
       "card": "Kártya",
+      "pickSet": "Válasszon gyűjteményt",
+      "addsTo": "Hozzáadás ide: „{{set}}”",
+      "examples": "Példák",
+      "kind": {
+        "word": "Szó",
+        "phrase": "Kifejezés",
+        "idiom": "Idióma"
+      },
+      "tab": {
+        "review": "Ismétlés",
+        "quiz": "Kvíz",
+        "cards": "Kártyák",
+        "play": "Játék",
+        "stats": "Statisztika"
+      },
+      "sets": {
+        "title": "Gyűjtemények",
+        "allCards": "Összes kártya",
+        "defaultName": "Saját szavaim",
+        "cardCount_one": "{{count}} kártya",
+        "cardCount_other": "{{count}} kártya",
+        "summary": "{{cards}} · {{mastery}} elsajátítva",
+        "new": "Új gyűjtemény",
+        "newTitle": "Új gyűjtemény",
+        "newHint": "Adjon nevet a gyűjteménynek, és ha szeretné, leírást is.",
+        "renameTitle": "Gyűjtemény átnevezése",
+        "name": "Név",
+        "description": "Leírás (nem kötelező)",
+        "create": "Gyűjtemény létrehozása",
+        "save": "Mentés",
+        "cancel": "Mégse",
+        "rename": "Átnevezés",
+        "delete": "Gyűjtemény törlése",
+        "deleteTitle": "Törli ezt: „{{name}}”?",
+        "deleteNoCards": "A gyűjtemény minden kártyája egy másikban is megvan, így egy kártya sem törlődik.",
+        "deleteBody_one": "{{count}} kártya nincs más gyűjteményben. Törölje azt is, vagy tartsa meg itt: „{{set}}”.",
+        "deleteBody_other": "{{count}} kártya nincs más gyűjteményben. Törölje azokat is, vagy tartsa meg őket itt: „{{set}}”.",
+        "deleteKeep": "Kártyák megtartása itt: „{{set}}”",
+        "deleteWithCards_one": "A gyűjtemény és {{count}} kártya törlése",
+        "deleteWithCards_other": "A gyűjtemény és {{count}} kártya törlése",
+        "empty": "Ebben a gyűjteményben még nincs kártya. Adjon hozzá szavakat a Szótárból, vagy kifejezéseket és idiómákat a Fordításból.",
+        "search": "Kártyák keresése",
+        "kindFilter": "Kártyatípus",
+        "kindAll": "Minden típus",
+        "actions": "Kijelölt kártyák",
+        "selectAll": "Összes kijelölése",
+        "selected_one": "{{count}} kijelölve",
+        "selected_other": "{{count}} kijelölve",
+        "moveTo": "Áthelyezés ide",
+        "copyTo": "Másolás ide",
+        "removeFromSet": "Eltávolítás a gyűjteményből",
+        "deleteCards": "Törlés",
+        "moved_one": "{{count}} kártya áthelyezve ide: „{{set}}”.",
+        "moved_other": "{{count}} kártya áthelyezve ide: „{{set}}”.",
+        "copied_one": "{{count}} kártya átmásolva ide: „{{set}}”.",
+        "copied_other": "{{count}} kártya átmásolva ide: „{{set}}”.",
+        "removed_one": "{{count}} kártya eltávolítva ebből a gyűjteményből.",
+        "removed_other": "{{count}} kártya eltávolítva ebből a gyűjteményből.",
+        "deleted_one": "{{count}} kártya törölve.",
+        "deleted_other": "{{count}} kártya törölve.",
+        "noMatch": "Nincs egyező kártya.",
+        "lastTitle_one": "{{count}} kártya nincs más gyűjteményben",
+        "lastTitle_other": "{{count}} kártya nincs más gyűjteményben",
+        "deleteCardsTitle_one": "Töröl {{count}} kártyát?",
+        "deleteCardsTitle_other": "Töröl {{count}} kártyát?",
+        "deleteCardsBody": "A törölt kártyák minden gyűjteményből eltűnnek. A korábbi ismétlések továbbra is szerepelnek a statisztikában.",
+        "keepCards": "Megtartás",
+        "deleteCardsConfirm_one": "{{count}} kártya törlése",
+        "deleteCardsConfirm_other": "{{count}} kártya törlése"
+      },
+      "cardForm": {
+        "newTitle": "Új kártya",
+        "editTitle": "Kártya szerkesztése",
+        "hint": "Egy szó, kifejezés vagy idióma, a jelentésével és egy jegyzettel.",
+        "text": "Szó, kifejezés vagy idióma",
+        "kind": "Típus",
+        "set": "Gyűjtemény",
+        "meaning": "Jelentés",
+        "note": "Jegyzet (nem kötelező)",
+        "tooLong": "Egy kártya legfeljebb {{max}} karakteres lehet. Mentsen rövidebb kifejezést.",
+        "alreadyInSet": "Ez a kártya már szerepel abban a gyűjteményben.",
+        "duplicate": "„{{text}}” már kártya ({{sets}}). Inkább azt a kártyát adja hozzá ehhez: „{{set}}”? Az ismétlési előzményei megmaradnak.",
+        "addExisting": "Hozzáadás ide: „{{set}}”",
+        "add": "Kártya hozzáadása",
+        "addToFlashcards": "Hozzáadás a kártyákhoz",
+        "added": "Hozzáadva a kártyákhoz",
+        "editLabel": "„{{text}}” szerkesztése"
+      },
+      "ai": {
+        "write": "Példák írása MI-vel",
+        "rewrite": "Új példák írása",
+        "writing": "Példák írása…",
+        "noProvider": "Állítson be MI-szolgáltatót a példák írásához.",
+        "badOutput": "A példákat nem sikerült beolvasni. Próbálja újra.",
+        "notFound": "Ez a kártya törölve lett.",
+        "delete": "A(z) „{{text}}” példa törlése",
+        "ownLabel": "Saját példamondat",
+        "add": "Hozzáadás"
+      },
+      "aiSet": {
+        "open": "Új gyűjtemény MI-vel",
+        "title": "Új gyűjtemény MI-vel",
+        "hint": "Írja le, mit szeretne tanulni, és az MI szavakat, kifejezéseket és idiómákat javasol. Semmi sem mentődik, amíg létre nem hozza a gyűjteményt.",
+        "topic": "Mit szeretne tanulni?",
+        "topicPlaceholder": "Például: állásinterjú szoftverfejlesztőként",
+        "level": "Szint",
+        "levels": {
+          "beginner": "Kezdő",
+          "intermediate": "Középhaladó",
+          "advanced": "Haladó"
+        },
+        "size": "Méret",
+        "mix": "Tartalmazza",
+        "write": "Kártyák javaslása",
+        "writing": "Kártyák javaslása…",
+        "chosen_one": "{{count}}/{{total}} kiválasztva",
+        "chosen_other": "{{count}}/{{total}} kiválasztva",
+        "more": "Több javaslat",
+        "meaningOf": "„{{text}}” jelentése",
+        "create_one": "Gyűjtemény létrehozása {{count}} kártyával",
+        "create_other": "Gyűjtemény létrehozása {{count}} kártyával",
+        "noProvider": "Állítson be MI-szolgáltatót a gyűjtemények MI-vel való létrehozásához.",
+        "badOutput": "A javaslatokat nem sikerült beolvasni. Próbálja újra.",
+        "refused": "Az MI-szolgáltató nem hozott létre gyűjteményt erről a témáról. Próbáljon másik témát."
+      },
+      "play": {
+        "summary": "{{passed}}/{{total}} kártya teljesítve a kiejtési játékban",
+        "start": "Játék indítása",
+        "continue": "Játék folytatása",
+        "notYet": "Még nincs teljesítve",
+        "unavailable": "A kiejtési játék egyelőre csak angol kártyákhoz érhető el.",
+        "someUnavailable": "A más nyelvű kártyák kimaradnak: a játék egyelőre csak angolul érhető el.",
+        "missing": "Ez a kártya már nincs a gyűjteményben.",
+        "back": "Vissza a gyűjteményhez",
+        "title": "{{set}} · {{n}}/{{total}}. kártya",
+        "complete": "Kártya teljesítve",
+        "next": "Következő kártya",
+        "last": "Ez a gyűjtemény utolsó kártyája."
+      },
       "stats": {
         "title": "Haladás",
         "total": "Kártyák",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Az MI-szolgáltató túl sokáig válaszolt",
       "timeoutBody": "Semmi nem veszett el. Próbálja újra.",
       "failedTitle": "Ez nem sikerült",
-      "failedBody": "Az MI-szolgáltató nem tudott válaszolni. Próbálja újra."
+      "failedBody": "Az MI-szolgáltató nem tudott válaszolni. Próbálja újra.",
+      "tooLongTitle": "A szöveg túl hosszú az elemzéshez",
+      "tooLongBody": "Egyszerre legfeljebb 2000 karaktert elemezzen. Rövidítse a szöveget, vagy elemezze részenként.",
+      "badOutputTitle": "Az elemzést nem sikerült beolvasni",
+      "badOutputBody": "Az MI-szolgáltató válasza nem a várt formában érkezett. Próbálja újra, vagy használjon rövidebb szöveget."
     },
     "history": {
       "title": "Előzmények",
@@ -1319,7 +1467,8 @@
       "clear": "Összes törlése",
       "deleteOf": "Törlés: {{text}}",
       "correction": "Javítás",
-      "close": "Bezárás"
+      "close": "Bezárás",
+      "analysis": "Elemzés"
     },
     "quick": {
       "title": "Gyorsfordítás",
@@ -1329,7 +1478,8 @@
       "back": "Vissza",
       "openDictionary": "Megnyitás a szótárban",
       "hint": "Az Esc bezárja",
-      "floating": "Gyorsfordítás"
+      "floating": "Gyorsfordítás",
+      "analyze": "Elemzés"
     },
     "access": {
       "title": "Gyorselérés",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Kis gomb a képernyő szélén, a többi ablak fölött.",
       "floatingUnsupported": "Waylanden nem érhető el: az ablakokat nem lehet elhelyezni vagy felül tartani.",
       "login": "Indítás bejelentkezéskor",
-      "loginHint": "A tálcán indul, az ablak megnyitása nélkül."
+      "loginHint": "A tálcán indul, az ablak megnyitása nélkül.",
+      "defaultAction": "A gyorsablak ezzel nyílik meg",
+      "defaultActionHint": "Mit csinál a gyorsablak a szövegével, amikor üresen nyílik meg."
+    },
+    "analysis": {
+      "run": "Elemzés",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Elemezzen egy mondatot vagy bekezdést",
+      "emptyBody": "Nézze meg a nyelvtant, az idiómákat, a phrasal verbeket, a hasznos kifejezéseket, a nehéz szavakat és a szövegkörnyezetet.",
+      "tooLong": "Az elemzés legfeljebb {{max}} karaktert fogad.",
+      "ready": "Az elemzés kész.",
+      "overview": "Áttekintés",
+      "register": "Regiszter: {{value}}",
+      "tone": "Hangnem: {{value}}",
+      "summary": "A bekezdés összefoglalója",
+      "sentences": "Mondatok",
+      "sentence": "{{n}}. mondat",
+      "section": {
+        "grammar": "Nyelvtan",
+        "idioms": "Idiómák és phrasal verbek",
+        "phrases": "Kifejezések és kollokációk",
+        "vocabulary": "Szókincs",
+        "context": "Kontextus és kultúra"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Szó szerint: {{literal}}",
+      "nothing": "Ebben a mondatban nincs kiemelendő.",
+      "showItem": "Magyarázat megjelenítése",
+      "hear": "Meghallgatás",
+      "hearSentence": "A mondat meghallgatása",
+      "hearAll": "A teljes szöveg meghallgatása",
+      "ask": "Kérdezze az ügynököt"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Mondat újralejátszása",
       "dictation.enter": "Ellenőrzés → Következő mondat",
       "dictation.nextBlank": "Következő hézag",
-      "app.shortcuts": "Billentyűparancsok"
+      "app.shortcuts": "Billentyűparancsok",
+      "translate.analyze": "Elemzés"
     }
   }
 }

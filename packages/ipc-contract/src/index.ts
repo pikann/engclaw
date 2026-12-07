@@ -485,6 +485,8 @@ export const HistoryAttempt = z.object({
   /** Set for shadowing attempts: the YouTube video and the sentence's index in its transcript. */
   videoId: z.string().min(1).max(32).nullish(),
   segmentIndex: z.number().int().nonnegative().nullish(),
+  /** Set for attempts in a flashcard set's game (ENGC-275). */
+  setId: z.number().int().positive().nullish(),
 })
 export type HistoryAttempt = z.infer<typeof HistoryAttempt>
 export const HistorySaveRequest = HistoryAttempt.omit({ id: true, createdAt: true, hasAudio: true })
@@ -1199,8 +1201,29 @@ export type DictionaryImportProgress = z.infer<typeof DictionaryImportProgress>
 export const DeckGrade = z.enum(['again', 'hard', 'good', 'easy'])
 export type DeckGrade = z.infer<typeof DeckGrade>
 const DeckWord = z.string().min(1).max(100)
-export const DeckCard = z.object({
-  word: z.string(),
+const DeckId = z.number().int().min(1)
+export const DeckCardKind = z.enum(['word', 'phrase', 'idiom'])
+export type DeckCardKind = z.infer<typeof DeckCardKind>
+/** The longest card text: a phrase or idiom, not a paragraph. */
+export const DECK_TEXT_MAX = 120
+/** Card text: a dictionary word, a phrase or an idiom. */
+export const DeckText = z.string().trim().min(1).max(DECK_TEXT_MAX)
+/** Where an example sentence came from: AI ones are the ones "Regenerate" replaces. */
+export const DeckExampleSource = z.enum(['ai', 'user', 'dictionary'])
+export type DeckExampleSource = z.infer<typeof DeckExampleSource>
+export const DeckExample = z.object({
+  text: z.string().min(1).max(500),
+  /** In the app language; null when none was made. */
+  translation: z.string().max(500).nullable(),
+  /** A usage note in the app language: register, a common mistake. */
+  note: z.string().max(300).optional(),
+  /** Missing on examples saved before ENGC-273, which the user or a screen gave. */
+  source: DeckExampleSource.optional(),
+  /** The words of `text` that use the card, as they appear there ("broke the ice"). */
+  highlight: z.string().max(200).optional(),
+})
+export type DeckExample = z.infer<typeof DeckExample>
+const DeckSchedule = {
   ease: z.number(),
   interval: z.number().int(),
   repetitions: z.number().int(),
@@ -1208,25 +1231,139 @@ export const DeckCard = z.object({
   due: z.number().int(),
   addedAt: z.number(),
   lastReviewedAt: z.number().nullable(),
+}
+export const DeckCard = z.object({
+  id: z.number().int(),
+  text: z.string(),
+  kind: DeckCardKind,
+  /** Learning language of the card, e.g. "en". */
+  language: z.string(),
+  /** Own content; a dictionary word without it shows its dictionary entry. */
+  meaning: z.string().nullable(),
+  note: z.string().nullable(),
+  ipa: z.string().nullable(),
+  examples: z.array(DeckExample),
+  /** Sets the card belongs to; SM-2 state is shared across them. */
+  setIds: z.array(z.number().int()),
+  ...DeckSchedule,
 })
 export type DeckCard = z.infer<typeof DeckCard>
+export const DeckSetSource = z.enum(['manual', 'ai'])
+export const DeckSet = z.object({
+  id: z.number().int(),
+  name: z.string(),
+  description: z.string(),
+  source: DeckSetSource,
+  /** The set dictionary words go into ("My words"); it cannot be deleted. */
+  isDefault: z.boolean(),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+  cards: z.number().int(),
+  /** Reviews due today and cards never studied, ignoring daily limits. */
+  due: z.number().int(),
+  fresh: z.number().int(),
+  /** Cards whose interval reached the mature threshold. */
+  mature: z.number().int(),
+})
+export type DeckSet = z.infer<typeof DeckSet>
+const DeckSetName = z.string().trim().min(1).max(100)
+const DeckSetDescription = z.string().trim().max(500)
+export const DeckSetCreateRequest = z
+  .object({ name: DeckSetName, description: DeckSetDescription.optional() })
+  .strict()
+export const DeckSetUpdateRequest = z
+  .object({ id: DeckId, name: DeckSetName, description: DeckSetDescription.optional() })
+  .strict()
+export const DeckSetIdRequest = z.object({ id: DeckId }).strict()
+export const DeckSetDeleteRequest = z
+  .object({
+    id: DeckId,
+    /** Cards in no other set: delete them (true) or move them to the default set (false). */
+    deleteOrphans: z.boolean(),
+  })
+  .strict()
+export const DeckSetDeleteResult = z.object({ deleted: z.number().int(), moved: z.number().int() })
+export const DeckCardsRequest = z.object({ setId: DeckId.optional() }).strict()
+const DeckIds = z.array(DeckId).min(1).max(2000)
+export const DeckCardsMoveRequest = z.object({ ids: DeckIds, from: DeckId, to: DeckId }).strict()
+export const DeckCardsCopyRequest = z.object({ ids: DeckIds, setId: DeckId }).strict()
+export const DeckCardRemoveRequest = z
+  .object({
+    id: DeckId,
+    /** The set to take it out of; without one the card is deleted from every set. */
+    setId: DeckId.optional(),
+    /** Delete the card when this is its last set instead of answering `last`. */
+    deleteIfLast: z.boolean().optional(),
+  })
+  .strict()
+/** `last`: the card is in no other set, so nothing changed; ask before deleting it. */
+export const DeckCardRemoveResult = z.enum(['removed', 'deleted', 'last', 'absent'])
+const CardContent = {
+  meaning: z.string().trim().max(1000).nullable().optional(),
+  note: z.string().trim().max(1000).nullable().optional(),
+  ipa: z.string().trim().max(200).nullable().optional(),
+  examples: z.array(DeckExample).max(10).optional(),
+}
+export const DeckCardAddRequest = z
+  .object({
+    text: DeckText,
+    kind: DeckCardKind,
+    /** Defaults to the learning language. */
+    language: z.string().min(2).max(20).optional(),
+    ...CardContent,
+    /** Defaults to the default set. */
+    setId: DeckId.optional(),
+  })
+  .strict()
+export const DeckCardAddResult = z.object({ card: DeckCard, created: z.boolean() })
+export const DeckCardFindRequest = z
+  .object({ text: DeckText, kind: DeckCardKind, language: z.string().min(2).max(20).optional() })
+  .strict()
+/** A card's best result in its set's pronunciation game (ENGC-275). */
+export const DeckGameEntry = GameProgressEntry.omit({ order: true }).extend({ cardId: DeckId })
+export type DeckGameEntry = z.infer<typeof DeckGameEntry>
+export const DeckGameProgressRequest = z.object({ setId: DeckId }).strict()
+export const DeckGameRecordRequest = GameRecordRequest.omit({ order: true })
+  .extend({ setId: DeckId, cardId: DeckId })
+  .strict()
+export type DeckGameRecordRequest = z.infer<typeof DeckGameRecordRequest>
+export const DeckGameRecordResult = z.object({
+  progress: DeckGameEntry,
+  previous: DeckGameEntry.nullable(),
+  improved: z.boolean(),
+  /** The pass also counted as a "Good" review (a setting, off by default). */
+  reviewed: z.boolean(),
+})
+export type DeckGameRecordResult = z.infer<typeof DeckGameRecordResult>
+export const DeckCardUpdateRequest = z
+  .object({ id: DeckId, text: DeckText.optional(), kind: DeckCardKind.optional(), ...CardContent })
+  .strict()
 export const DeckAddRequest = z.union([
-  z.object({ words: z.array(DeckWord).min(1).max(500) }).strict(),
-  z.object({ rootId: z.number().int().min(0) }).strict(),
+  z.object({ words: z.array(DeckWord).min(1).max(500), setId: DeckId.optional() }).strict(),
+  z.object({ rootId: z.number().int().min(0), setId: DeckId.optional() }).strict(),
 ])
 export const DeckAddResult = z.object({ added: z.number().int(), skipped: z.number().int() })
 export const DeckWordRequest = z.object({ word: DeckWord }).strict()
 export const DeckHasRequest = z.object({ words: z.array(DeckWord).max(500) }).strict()
-export const DeckNextRequest = z.object({ rootId: z.number().int().min(0).optional() }).strict()
+export const DeckNextRequest = z
+  .object({
+    rootId: z.number().int().min(0).optional(),
+    /** Study one set; daily limits still apply across every set unless `drill` is set. */
+    setId: DeckId.optional(),
+    drill: z.boolean().optional(),
+  })
+  .strict()
 export const DeckSession = z
   .object({
     card: DeckCard,
-    entry: DictionaryWord,
+    /** The dictionary entry of a word card; null for phrases, idioms and unknown words. */
+    entry: DictionaryWord.nullable(),
     remaining: z.object({ new: z.number().int(), due: z.number().int() }),
   })
   .nullable()
 export type DeckSession = z.infer<typeof DeckSession>
-export const DeckReviewRequest = z.object({ word: DeckWord, grade: DeckGrade }).strict()
+export const DeckReviewRequest = z.object({ id: DeckId, grade: DeckGrade }).strict()
+export const DeckStatsRequest = z.object({ setId: DeckId.optional() }).strict()
 export const DeckStats = z.object({
   total: z.number().int(),
   dueToday: z.number().int(),
@@ -1252,22 +1389,23 @@ export const DeckStats = z.object({
 })
 export type DeckStats = z.infer<typeof DeckStats>
 export const DeckQuizRequest = z
-  .object({ count: z.number().int().min(1).max(50).optional() })
+  .object({ count: z.number().int().min(1).max(50).optional(), setId: DeckId.optional() })
   .strict()
 export const DeckQuizQuestion = z.object({
+  cardId: z.number().int(),
   word: z.string(),
   ipa: z.string().nullable(),
   options: z.array(z.string()).min(2).max(6),
   answer: z.number().int().min(0),
 })
 export type DeckQuizQuestion = z.infer<typeof DeckQuizQuestion>
-export const DeckQuizAnswer = z.object({ word: DeckWord, correct: z.boolean() }).strict()
-/** The on-disk learning export (`engclaw-learning-v1.json`). */
-export const LearningExport = z.object({
+export const DeckQuizAnswer = z.object({ id: DeckId, correct: z.boolean() }).strict()
+/** Version 1 of the learning export: dictionary words only, no sets. Still importable. */
+export const LearningExportV1 = z.object({
   format: z.literal('engclaw-learning'),
   version: z.literal(1),
   exportedAt: z.number(),
-  cards: z.array(DeckCard),
+  cards: z.array(z.object({ word: z.string(), ...DeckSchedule })),
   reviews: z.array(
     z.object({
       word: DeckWord,
@@ -1278,7 +1416,46 @@ export const LearningExport = z.object({
     }),
   ),
 })
-export type LearningExportFile = z.infer<typeof LearningExport>
+export type LearningExportV1File = z.infer<typeof LearningExportV1>
+const ExportCardKey = { text: DeckText, kind: DeckCardKind, language: z.string().min(1).max(20) }
+/** The on-disk learning export (`engclaw-learning-v2.json`): sets, cards and the review log. */
+export const LearningExportV2 = z.object({
+  format: z.literal('engclaw-learning'),
+  version: z.literal(2),
+  exportedAt: z.number(),
+  sets: z.array(
+    z.object({
+      /** Only used to link cards to sets inside the file. */
+      key: z.number().int(),
+      name: z.string().min(1).max(100),
+      description: z.string().max(500),
+      source: DeckSetSource,
+      isDefault: z.boolean(),
+    }),
+  ),
+  cards: z.array(
+    z.object({
+      ...ExportCardKey,
+      meaning: z.string().max(1000).nullable(),
+      note: z.string().max(1000).nullable(),
+      ipa: z.string().max(200).nullable(),
+      examples: z.array(DeckExample).max(10),
+      sets: z.array(z.number().int()),
+      ...DeckSchedule,
+    }),
+  ),
+  reviews: z.array(
+    z.object({
+      ...ExportCardKey,
+      reviewedAt: z.number(),
+      grade: z.number().int().min(1).max(5),
+      prevInterval: z.number().int(),
+      isNew: z.boolean(),
+    }),
+  ),
+})
+export type LearningExportFile = z.infer<typeof LearningExportV2>
+export const LearningExport = z.discriminatedUnion('version', [LearningExportV1, LearningExportV2])
 export const LearningFileResult = z.discriminatedUnion('status', [
   z.object({ status: z.literal('cancelled') }),
   z.object({ status: z.literal('error'), message: z.string() }),
@@ -1363,6 +1540,8 @@ export const AppSettings = z.object({
   newCardsPerDay: z.number().int().min(0).max(200).default(20),
   /** Flashcards: reviews of already-learned cards per study day. */
   reviewsPerDay: z.number().int().min(0).max(2000).default(200),
+  /** Passing a card in a set's pronunciation game also counts as a "Good" review (ENGC-275). */
+  gamePassReviews: z.boolean().default(false),
   /** Dictionary: fetch and show a Wikimedia illustration for concrete words. */
   wordImages: z.boolean().default(true),
   /** Converse: show the live transcript of the conversation while it is spoken. */
@@ -1579,6 +1758,95 @@ export const TextAnalysisResult = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(false), code: TextAnalysisErrorCode }),
 ])
 export type TextAnalysisResult = z.infer<typeof TextAnalysisResult>
+
+/** Most examples a card keeps, whatever their source. */
+export const DECK_EXAMPLES_MAX = 10
+export const DeckExamplesRequest = z
+  .object({
+    requestId: RequestId,
+    cardId: DeckId,
+    /** How many to write; 3 when omitted. */
+    count: z.number().int().min(1).max(5).optional(),
+    /** Optional background for the sentences: a topic, a situation. */
+    context: z.string().trim().max(300).optional(),
+  })
+  .strict()
+export type DeckExamplesRequest = z.infer<typeof DeckExamplesRequest>
+export const DeckExamplesErrorCode = z.enum([
+  ...TranslateErrorCode.options,
+  /** The reply could not be read, even after one retry. */
+  'BAD_OUTPUT',
+  /** The card no longer exists. */
+  'NOT_FOUND',
+])
+export type DeckExamplesErrorCode = z.infer<typeof DeckExamplesErrorCode>
+export const DeckExamplesResult = z.discriminatedUnion('ok', [
+  /** The card with its AI examples replaced by the new ones. */
+  z.object({ ok: z.literal(true), card: DeckCard }),
+  z.object({ ok: z.literal(false), code: DeckExamplesErrorCode }),
+])
+export type DeckExamplesResult = z.infer<typeof DeckExamplesResult>
+
+/** A set written by AI from a topic (ENGC-274): sizes the form offers, and the most it keeps. */
+export const DECK_AI_SET_SIZES = [10, 20, 30] as const
+export const DECK_AI_SET_MAX = 50
+export const DeckSetLevel = z.enum(['beginner', 'intermediate', 'advanced'])
+export type DeckSetLevel = z.infer<typeof DeckSetLevel>
+export const DeckSetGenerateRequest = z
+  .object({
+    requestId: RequestId,
+    /** What the user wants to learn, in their words. */
+    topic: z.string().trim().min(1).max(500),
+    level: DeckSetLevel,
+    count: z.number().int().min(1).max(DECK_AI_SET_MAX),
+    kinds: z.array(DeckCardKind).min(1).max(3),
+    /** Cards already suggested, for "Make more": the reply leaves them out. */
+    avoid: z.array(DeckText).max(DECK_AI_SET_MAX).optional(),
+  })
+  .strict()
+export type DeckSetGenerateRequest = z.infer<typeof DeckSetGenerateRequest>
+export const DeckSetItem = z.object({
+  text: DeckText,
+  kind: DeckCardKind,
+  /** In the app language. */
+  meaning: z.string().trim().min(1).max(500),
+  example: z.string().trim().max(500).nullable(),
+  exampleTranslation: z.string().trim().max(500).nullable(),
+})
+export type DeckSetItem = z.infer<typeof DeckSetItem>
+export const DeckSetGenerateErrorCode = z.enum([
+  ...TranslateErrorCode.options,
+  'BAD_OUTPUT',
+  /** The provider would not make a set for this topic. */
+  'REFUSED',
+])
+export type DeckSetGenerateErrorCode = z.infer<typeof DeckSetGenerateErrorCode>
+export const DeckSetGenerateResult = z.discriminatedUnion('ok', [
+  z.object({
+    ok: z.literal(true),
+    items: z.array(DeckSetItem),
+    /** Suggested set name and description, in the app language. */
+    name: z.string(),
+    description: z.string(),
+  }),
+  z.object({ ok: z.literal(false), code: DeckSetGenerateErrorCode }),
+])
+export type DeckSetGenerateResult = z.infer<typeof DeckSetGenerateResult>
+export const DeckSetFromItemsRequest = z
+  .object({
+    name: DeckSetName,
+    description: DeckSetDescription.optional(),
+    items: z.array(DeckSetItem).min(1).max(DECK_AI_SET_MAX),
+  })
+  .strict()
+export type DeckSetFromItemsRequest = z.infer<typeof DeckSetFromItemsRequest>
+export const DeckSetFromItemsResult = z.object({
+  set: DeckSet,
+  /** New cards, and cards the deck already had that joined the set. */
+  created: z.number().int(),
+  linked: z.number().int(),
+})
+export type DeckSetFromItemsResult = z.infer<typeof DeckSetFromItemsResult>
 
 /** A successful translation or correction, as kept in history. */
 const TranslationHistoryFields = {
@@ -1797,6 +2065,25 @@ export const IPC = {
   deckExport: 'deck:export',
   transcriptExport: 'transcript:export',
   deckImport: 'deck:import',
+  deckSets: 'deck:sets',
+  deckSetCreate: 'deck:setCreate',
+  deckSetUpdate: 'deck:setUpdate',
+  deckSetOrphans: 'deck:setOrphans',
+  deckSetDelete: 'deck:setDelete',
+  deckCards: 'deck:cards',
+  deckCardsMove: 'deck:cardsMove',
+  deckCardsCopy: 'deck:cardsCopy',
+  deckCardRemove: 'deck:cardRemove',
+  deckCardAdd: 'deck:cardAdd',
+  deckCardUpdate: 'deck:cardUpdate',
+  deckCardFind: 'deck:cardFind',
+  deckExamples: 'deck:examples',
+  deckExamplesCancel: 'deck:examplesCancel',
+  deckSetGenerate: 'deck:setGenerate',
+  deckSetGenerateCancel: 'deck:setGenerateCancel',
+  deckSetFromItems: 'deck:setFromItems',
+  deckGameProgress: 'deck:gameProgress',
+  deckGameRecord: 'deck:gameRecord',
   inferenceAnalyze: 'inference:analyze',
   inferenceTranscribe: 'inference:transcribe',
   inferenceIntonation: 'inference:intonation',
@@ -2000,12 +2287,37 @@ export const invokeChannels = {
   /** Next card to study (due first, then new within the daily limits), optionally for one root only. */
   [IPC.deckNext]: { request: DeckNextRequest.optional(), response: DeckSession },
   [IPC.deckReview]: { request: DeckReviewRequest, response: DeckCard },
-  [IPC.deckStats]: { request: noArgs, response: DeckStats },
+  [IPC.deckStats]: { request: DeckStatsRequest.optional(), response: DeckStats },
   /** Word-to-definition multiple choice over deck words; never changes schedules. */
   [IPC.deckQuiz]: { request: DeckQuizRequest.optional(), response: z.array(DeckQuizQuestion) },
   [IPC.deckQuizAnswer]: { request: DeckQuizAnswer, response: z.null() },
   [IPC.deckExport]: { request: noArgs, response: LearningFileResult },
   [IPC.deckImport]: { request: noArgs, response: LearningFileResult },
+  /** Every set with its counts, the default set first. */
+  [IPC.deckSets]: { request: noArgs, response: z.array(DeckSet) },
+  [IPC.deckSetCreate]: { request: DeckSetCreateRequest, response: DeckSet },
+  [IPC.deckSetUpdate]: { request: DeckSetUpdateRequest, response: DeckSet },
+  /** How many cards are in this set and no other, for the delete confirmation. */
+  [IPC.deckSetOrphans]: { request: DeckSetIdRequest, response: z.number().int() },
+  /** The default set cannot be deleted. */
+  [IPC.deckSetDelete]: { request: DeckSetDeleteRequest, response: DeckSetDeleteResult },
+  /** Cards of one set, or of the whole deck. */
+  [IPC.deckCards]: { request: DeckCardsRequest.optional(), response: z.array(DeckCard) },
+  [IPC.deckCardsMove]: { request: DeckCardsMoveRequest, response: z.number().int() },
+  [IPC.deckCardsCopy]: { request: DeckCardsCopyRequest, response: z.number().int() },
+  [IPC.deckCardRemove]: { request: DeckCardRemoveRequest, response: DeckCardRemoveResult },
+  /** Adds a word, phrase or idiom card; an existing identical card joins the set instead. */
+  [IPC.deckCardAdd]: { request: DeckCardAddRequest, response: DeckCardAddResult },
+  [IPC.deckCardUpdate]: { request: DeckCardUpdateRequest, response: DeckCard },
+  /** The card with this text and kind (spaces collapsed) in a language, if there is one. */
+  [IPC.deckCardFind]: { request: DeckCardFindRequest, response: DeckCard.nullable() },
+  [IPC.deckExamples]: { request: DeckExamplesRequest, response: DeckExamplesResult },
+  [IPC.deckExamplesCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.deckSetGenerate]: { request: DeckSetGenerateRequest, response: DeckSetGenerateResult },
+  [IPC.deckSetGenerateCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.deckSetFromItems]: { request: DeckSetFromItemsRequest, response: DeckSetFromItemsResult },
+  [IPC.deckGameProgress]: { request: DeckGameProgressRequest, response: z.array(DeckGameEntry) },
+  [IPC.deckGameRecord]: { request: DeckGameRecordRequest, response: DeckGameRecordResult },
   /** Opens a save dialog and writes the transcript text as UTF-8. */
   [IPC.transcriptExport]: { request: TranscriptExportRequest, response: TextFileResult },
   [IPC.inferenceAnalyze]: {
@@ -2215,11 +2527,38 @@ export interface EngclawApi {
     has(req: z.infer<typeof DeckHasRequest>): Promise<string[]>
     next(req?: z.infer<typeof DeckNextRequest>): Promise<DeckSession>
     review(req: z.infer<typeof DeckReviewRequest>): Promise<DeckCard>
-    stats(): Promise<DeckStats>
+    stats(req?: z.infer<typeof DeckStatsRequest>): Promise<DeckStats>
     quiz(req?: z.infer<typeof DeckQuizRequest>): Promise<DeckQuizQuestion[]>
     quizAnswer(req: z.infer<typeof DeckQuizAnswer>): Promise<null>
     export(): Promise<LearningFileResult>
     import(): Promise<LearningFileResult>
+    sets(): Promise<DeckSet[]>
+    createSet(req: z.infer<typeof DeckSetCreateRequest>): Promise<DeckSet>
+    updateSet(req: z.infer<typeof DeckSetUpdateRequest>): Promise<DeckSet>
+    setOrphans(req: z.infer<typeof DeckSetIdRequest>): Promise<number>
+    deleteSet(
+      req: z.infer<typeof DeckSetDeleteRequest>,
+    ): Promise<z.infer<typeof DeckSetDeleteResult>>
+    cards(req?: z.infer<typeof DeckCardsRequest>): Promise<DeckCard[]>
+    moveCards(req: z.infer<typeof DeckCardsMoveRequest>): Promise<number>
+    copyCards(req: z.infer<typeof DeckCardsCopyRequest>): Promise<number>
+    removeCard(
+      req: z.infer<typeof DeckCardRemoveRequest>,
+    ): Promise<z.infer<typeof DeckCardRemoveResult>>
+    addCard(req: z.infer<typeof DeckCardAddRequest>): Promise<z.infer<typeof DeckCardAddResult>>
+    updateCard(req: z.infer<typeof DeckCardUpdateRequest>): Promise<DeckCard>
+    findCard(req: z.infer<typeof DeckCardFindRequest>): Promise<DeckCard | null>
+    /** Writes AI example sentences for a card, replacing its earlier AI ones (ENGC-273). */
+    generateExamples(req: DeckExamplesRequest): Promise<DeckExamplesResult>
+    cancelExamples(requestId: string): Promise<null>
+    /** Suggests cards for a topic (ENGC-274); nothing is saved. */
+    generateSet(req: DeckSetGenerateRequest): Promise<DeckSetGenerateResult>
+    cancelGenerateSet(requestId: string): Promise<null>
+    /** Creates an AI set with the chosen suggestions; cards the deck has are linked, not copied. */
+    createSetFromItems(req: DeckSetFromItemsRequest): Promise<DeckSetFromItemsResult>
+    /** A set's pronunciation game (ENGC-275): best results, and recording a passed card. */
+    gameProgress(req: z.infer<typeof DeckGameProgressRequest>): Promise<DeckGameEntry[]>
+    recordGame(req: DeckGameRecordRequest): Promise<DeckGameRecordResult>
   }
   transcript: {
     export(req: z.infer<typeof TranscriptExportRequest>): Promise<TextFileResult>

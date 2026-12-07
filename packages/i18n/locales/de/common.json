@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Wie viele neue Wörter pro Lerntag eingeführt werden (ein Tag beginnt um 4 Uhr).",
     "reviewsPerDay": "Karteikarten-Wiederholungen pro Tag",
     "reviewsPerDayHint": "Obergrenze für die Wiederholung von Wörtern, die du schon kennst.",
+    "gamePassReviews": "Spieldurchgänge als Wiederholung zählen",
+    "gamePassReviewsHint": "Wenn du eine Karte im Aussprachespiel eines Sets bestehst, zählt das auch als Kartenwiederholung mit „Gut“.",
     "llm": {
       "title": "KI-Anbieter",
       "intro": "Der gewählte Anbieter erhält den Gesprächstext und kurze Aussprachezusammenfassungen. Wenn du die Shadowing-Übersetzung aktivierst, erhält er auch den Untertiteltext. Audio bleibt auf diesem Gerät.",
@@ -399,6 +401,7 @@
       "game": "Spiel",
       "sounds": "IPA lernen",
       "dictionary": "Wörterbuch",
+      "flashcards": "Karteikarten",
       "history": "Verlauf",
       "models": "Modelle",
       "settings": "Einstellungen",
@@ -699,6 +702,7 @@
         "sounds": "Lerne die Laute des Englischen einzeln kennen.",
         "dictionary": "Schlage Wörter nach und wiederhole deine Karteikarten.",
         "dictionaryZh": "Schlage chinesische Wörter und Pinyin nach.",
+        "flashcards": "Wörter, Wendungen und Redewendungen in Sets wiederholen.",
         "translate": "Mit deinem KI-Anbieter übersetzen oder korrigieren."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Dein Stapel ist leer. Füge Wörter von einer Wort- oder Wurzelseite hinzu.",
       "drilling": "Eine Wurzel wird geübt",
       "drillExit": "Zurück zu allen Karten",
+      "drillEnglishOnly": "Wurzeltraining gibt es nur für englische Wörter. Stattdessen werden alle deine Karten angezeigt.",
       "parts": "Wortbestandteile",
       "card": "Karteikarte",
+      "pickSet": "Set wählen",
+      "addsTo": "Fügt zu „{{set}}“ hinzu",
+      "examples": "Beispiele",
+      "kind": {
+        "word": "Wort",
+        "phrase": "Wendung",
+        "idiom": "Redewendung"
+      },
+      "tab": {
+        "review": "Wiederholen",
+        "quiz": "Quiz",
+        "cards": "Karten",
+        "play": "Spielen",
+        "stats": "Statistik"
+      },
+      "sets": {
+        "title": "Sets",
+        "allCards": "Alle Karten",
+        "defaultName": "Meine Wörter",
+        "cardCount_one": "{{count}} Karte",
+        "cardCount_other": "{{count}} Karten",
+        "summary": "{{cards}} · {{mastery}} gefestigt",
+        "new": "Neues Set",
+        "newTitle": "Neues Set",
+        "newHint": "Gib dem Set einen Namen und, wenn du möchtest, eine Beschreibung.",
+        "renameTitle": "Set umbenennen",
+        "name": "Name",
+        "description": "Beschreibung (optional)",
+        "create": "Set erstellen",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "rename": "Umbenennen",
+        "delete": "Set löschen",
+        "deleteTitle": "„{{name}}“ löschen?",
+        "deleteNoCards": "Jede Karte in diesem Set ist auch in einem anderen Set, daher wird keine Karte gelöscht.",
+        "deleteBody_one": "{{count}} Karte ist in keinem anderen Set. Lösche sie mit oder behalte sie in „{{set}}“.",
+        "deleteBody_other": "{{count}} Karten sind in keinem anderen Set. Lösche sie mit oder behalte sie in „{{set}}“.",
+        "deleteKeep": "Karten in „{{set}}“ behalten",
+        "deleteWithCards_one": "Set und {{count}} Karte löschen",
+        "deleteWithCards_other": "Set und {{count}} Karten löschen",
+        "empty": "Dieses Set hat noch keine Karten. Füge Wörter aus dem Wörterbuch oder Wendungen und Redewendungen aus Übersetzen hinzu.",
+        "search": "Karten suchen",
+        "kindFilter": "Kartenart",
+        "kindAll": "Alle Arten",
+        "actions": "Ausgewählte Karten",
+        "selectAll": "Alle auswählen",
+        "selected_one": "{{count}} ausgewählt",
+        "selected_other": "{{count}} ausgewählt",
+        "moveTo": "Verschieben nach",
+        "copyTo": "Kopieren nach",
+        "removeFromSet": "Aus Set entfernen",
+        "deleteCards": "Löschen",
+        "moved_one": "{{count}} Karte nach „{{set}}“ verschoben.",
+        "moved_other": "{{count}} Karten nach „{{set}}“ verschoben.",
+        "copied_one": "{{count}} Karte nach „{{set}}“ kopiert.",
+        "copied_other": "{{count}} Karten nach „{{set}}“ kopiert.",
+        "removed_one": "{{count}} Karte aus diesem Set entfernt.",
+        "removed_other": "{{count}} Karten aus diesem Set entfernt.",
+        "deleted_one": "{{count}} Karte gelöscht.",
+        "deleted_other": "{{count}} Karten gelöscht.",
+        "noMatch": "Keine Karten gefunden.",
+        "lastTitle_one": "{{count}} Karte ist in keinem anderen Set",
+        "lastTitle_other": "{{count}} Karten sind in keinem anderen Set",
+        "deleteCardsTitle_one": "{{count}} Karte löschen?",
+        "deleteCardsTitle_other": "{{count}} Karten löschen?",
+        "deleteCardsBody": "Gelöschte Karten verlassen jedes Set. Ihre bisherigen Wiederholungen zählen weiter in deiner Statistik.",
+        "keepCards": "Behalten",
+        "deleteCardsConfirm_one": "{{count}} Karte löschen",
+        "deleteCardsConfirm_other": "{{count}} Karten löschen"
+      },
+      "cardForm": {
+        "newTitle": "Neue Karte",
+        "editTitle": "Karte bearbeiten",
+        "hint": "Ein Wort, eine Wendung oder Redewendung, mit Bedeutung und Notiz.",
+        "text": "Wort, Wendung oder Redewendung",
+        "kind": "Art",
+        "set": "Set",
+        "meaning": "Bedeutung",
+        "note": "Notiz (optional)",
+        "tooLong": "Eine Karte darf höchstens {{max}} Zeichen haben. Speichere eine kürzere Wendung.",
+        "alreadyInSet": "Diese Karte ist schon in diesem Set.",
+        "duplicate": "„{{text}}“ ist schon eine Karte (in {{sets}}). Diese Karte stattdessen zu „{{set}}“ hinzufügen? Ihr Wiederholungsverlauf bleibt erhalten.",
+        "addExisting": "Zu „{{set}}“ hinzufügen",
+        "add": "Karte hinzufügen",
+        "addToFlashcards": "Zu den Karteikarten",
+        "added": "Zu den Karteikarten hinzugefügt",
+        "editLabel": "„{{text}}“ bearbeiten"
+      },
+      "ai": {
+        "write": "Beispiele mit KI schreiben",
+        "rewrite": "Neue Beispiele schreiben",
+        "writing": "Beispiele werden geschrieben …",
+        "noProvider": "Richte einen KI-Anbieter ein, um Beispiele schreiben zu lassen.",
+        "badOutput": "Die Beispiele konnten nicht gelesen werden. Versuch es noch einmal.",
+        "notFound": "Diese Karte wurde gelöscht.",
+        "delete": "Beispiel „{{text}}“ löschen",
+        "ownLabel": "Dein eigener Beispielsatz",
+        "add": "Hinzufügen"
+      },
+      "aiSet": {
+        "open": "Neues Set mit KI",
+        "title": "Neues Set mit KI",
+        "hint": "Beschreibe, was du lernen möchtest, und die KI schlägt passende Wörter, Wendungen und Redewendungen vor. Gespeichert wird erst, wenn du das Set erstellst.",
+        "topic": "Was möchtest du lernen?",
+        "topicPlaceholder": "Zum Beispiel: ein Vorstellungsgespräch als Softwareentwickler",
+        "level": "Niveau",
+        "levels": {
+          "beginner": "Anfänger",
+          "intermediate": "Mittelstufe",
+          "advanced": "Fortgeschritten"
+        },
+        "size": "Größe",
+        "mix": "Einbeziehen",
+        "write": "Karten vorschlagen",
+        "writing": "Karten werden vorgeschlagen …",
+        "chosen_one": "{{count}} von {{total}} ausgewählt",
+        "chosen_other": "{{count}} von {{total}} ausgewählt",
+        "more": "Mehr vorschlagen",
+        "meaningOf": "Bedeutung von „{{text}}“",
+        "create_one": "Set mit {{count}} Karte erstellen",
+        "create_other": "Set mit {{count}} Karten erstellen",
+        "noProvider": "Richte einen KI-Anbieter ein, um Sets mit KI zu erstellen.",
+        "badOutput": "Die Vorschläge konnten nicht gelesen werden. Versuch es noch einmal.",
+        "refused": "Der KI-Anbieter erstellt kein Set zu diesem Thema. Versuch ein anderes Thema."
+      },
+      "play": {
+        "summary": "{{passed}} von {{total}} Karten im Aussprachespiel bestanden",
+        "start": "Spiel starten",
+        "continue": "Weiterspielen",
+        "notYet": "Noch nicht bestanden",
+        "unavailable": "Das Aussprachespiel gibt es bisher nur für englische Karten.",
+        "someUnavailable": "Karten in anderen Sprachen werden ausgelassen: Das Spiel gibt es bisher nur für Englisch.",
+        "missing": "Diese Karte ist nicht mehr im Set.",
+        "back": "Zurück zum Set",
+        "title": "{{set}} · Karte {{n}} von {{total}}",
+        "complete": "Karte bestanden",
+        "next": "Nächste Karte",
+        "last": "Das ist die letzte Karte im Set."
+      },
       "stats": {
         "title": "Fortschritt",
         "total": "Karten",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Der KI-Anbieter hat zu lange gebraucht",
       "timeoutBody": "Nichts ist verloren gegangen. Versuche es erneut.",
       "failedTitle": "Das hat nicht geklappt",
-      "failedBody": "Der KI-Anbieter konnte nicht antworten. Versuche es erneut."
+      "failedBody": "Der KI-Anbieter konnte nicht antworten. Versuche es erneut.",
+      "tooLongTitle": "Der Text ist zu lang für eine Analyse",
+      "tooLongBody": "Analysiere höchstens 2.000 Zeichen auf einmal. Kürze den Text oder analysiere ihn in Teilen.",
+      "badOutputTitle": "Die Analyse konnte nicht gelesen werden",
+      "badOutputBody": "Die Antwort des KI-Anbieters hatte nicht die erwartete Form. Versuch es noch einmal oder mit einem kürzeren Text."
     },
     "history": {
       "title": "Verlauf",
@@ -1319,7 +1467,8 @@
       "clear": "Alle löschen",
       "deleteOf": "Löschen: {{text}}",
       "correction": "Korrektur",
-      "close": "Schließen"
+      "close": "Schließen",
+      "analysis": "Analyse"
     },
     "quick": {
       "title": "Schnellübersetzung",
@@ -1329,7 +1478,8 @@
       "back": "Zurück",
       "openDictionary": "Im Wörterbuch öffnen",
       "hint": "Esc schließt",
-      "floating": "Schnellübersetzung"
+      "floating": "Schnellübersetzung",
+      "analyze": "Analysieren"
     },
     "access": {
       "title": "Schnellzugriff",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Eine kleine Schaltfläche am Bildschirmrand, über anderen Fenstern.",
       "floatingUnsupported": "Unter Wayland nicht verfügbar: Fenster lassen sich nicht platzieren oder im Vordergrund halten.",
       "login": "Beim Anmelden starten",
-      "loginHint": "Startet im Infobereich, ohne das Fenster zu öffnen."
+      "loginHint": "Startet im Infobereich, ohne das Fenster zu öffnen.",
+      "defaultAction": "Schnellfenster öffnet mit",
+      "defaultActionHint": "Was das Schnellfenster mit deinem Text macht, wenn es leer geöffnet wird."
+    },
+    "analysis": {
+      "run": "Analysieren",
+      "shortcutHint": "Strg/⌘ I",
+      "emptyTitle": "Einen Satz oder Absatz analysieren",
+      "emptyBody": "Sieh dir Grammatik, Redewendungen, Phrasal Verbs, nützliche Wendungen, schwierigere Wörter und den Verwendungskontext an.",
+      "tooLong": "Die Analyse nimmt bis zu {{max}} Zeichen.",
+      "ready": "Analyse fertig.",
+      "overview": "Überblick",
+      "register": "Register: {{value}}",
+      "tone": "Ton: {{value}}",
+      "summary": "Zusammenfassung des Absatzes",
+      "sentences": "Sätze",
+      "sentence": "Satz {{n}}",
+      "section": {
+        "grammar": "Grammatik",
+        "idioms": "Redewendungen & Phrasal Verbs",
+        "phrases": "Wendungen & Kollokationen",
+        "vocabulary": "Wortschatz",
+        "context": "Kontext & Kultur"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal Verb"
+      },
+      "literal": "Wörtlich: {{literal}}",
+      "nothing": "In diesem Satz gibt es nichts Besonderes.",
+      "showItem": "Erklärung anzeigen",
+      "hear": "Anhören",
+      "hearSentence": "Satz anhören",
+      "hearAll": "Ganzen Text anhören",
+      "ask": "Den Agenten fragen"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Satz wiederholen",
       "dictation.enter": "Prüfen → Nächster Satz",
       "dictation.nextBlank": "Nächste Lücke",
-      "app.shortcuts": "Tastenkürzel"
+      "app.shortcuts": "Tastenkürzel",
+      "translate.analyze": "Analysieren"
     }
   }
 }

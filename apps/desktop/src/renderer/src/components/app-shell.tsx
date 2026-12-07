@@ -25,6 +25,7 @@ const TITLES: Record<string, NavKey> = {
   '/sounds': 'sounds',
   '/translate': 'translate',
   '/dictionary': 'dictionary',
+  '/flashcards': 'flashcards',
   '/history': 'history',
   '/settings': 'settings',
 }
@@ -86,7 +87,7 @@ function LearningAppLayout() {
   const llm = useLlmStatus(pathname)
   const provider = !llm || llm.kind === 'none' ? null : (llm.model ?? llm.baseUrl)
   // Nested routes (a chapter) belong to the sidebar entry above them.
-  const section = pathname.replace(/^(\/(?:game|sounds))\/.*$/, '$1')
+  const section = pathname.replace(/^(\/(?:game|sounds|flashcards))\/.*$/, '$1')
   const active = TITLES[section] ?? 'home'
   const onPractice = pathname === '/practice'
   const fullBleed =
@@ -94,6 +95,7 @@ function LearningAppLayout() {
     pathname === '/dictation' ||
     pathname === '/converse' ||
     pathname === '/dictionary' ||
+    section === '/flashcards' ||
     pathname === '/translate' ||
     section === '/sounds' ||
     pathname.startsWith('/game/chapter/')

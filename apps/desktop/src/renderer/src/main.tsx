@@ -10,6 +10,8 @@ import { OnboardingGate } from '@/components/onboarding/onboarding-gate'
 import { ComingSoon, Home } from '@/routes/home'
 import { ConversePage } from '@/routes/converse'
 import { DictionaryPage } from '@/routes/dictionary'
+import { FlashcardPlayPage } from '@/routes/flashcard-play'
+import { FlashcardsPage } from '@/routes/flashcards'
 import { GameChapterPage } from '@/routes/game-chapter'
 import { GameMapPage } from '@/routes/game-map'
 import { HistoryPage } from '@/routes/history'
@@ -49,6 +51,8 @@ const router = createHashRouter([
       { path: 'converse', element: <ConversePage /> },
       { path: 'translate', element: <TranslatePage /> },
       { path: 'dictionary', element: <DictionaryPage /> },
+      { path: 'flashcards', element: <FlashcardsPage /> },
+      { path: 'flashcards/:setId/play/:cardId', element: <FlashcardPlayPage /> },
       {
         path: 'game',
         element: (
@@ -130,6 +134,12 @@ const router = createHashRouter([
           path: '/screens/coaching',
           lazy: async () => ({
             Component: (await import('@/routes/screens-coaching')).ScreensCoaching,
+          }),
+        },
+        {
+          path: '/screens/flashcards',
+          lazy: async () => ({
+            Component: (await import('@/routes/screens-flashcards')).ScreensFlashcards,
           }),
         },
         {

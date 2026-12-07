@@ -144,6 +144,7 @@ export function SettingsPanel() {
   const imagesId = useId()
   const newCardsId = useId()
   const reviewsId = useId()
+  const gameReviewsId = useId()
 
   return (
     <div data-testid="settings-panel" className="space-y-8">
@@ -330,6 +331,18 @@ export function SettingsPanel() {
                       key={settings.reviewsPerDay}
                       defaultValue={settings.reviewsPerDay}
                       onBlur={(e) => void setLimit('reviewsPerDay', e.currentTarget.value)}
+                    />
+                  </SettingRow>
+                  <SettingRow
+                    label={t('settings.gamePassReviews')}
+                    hint={t('settings.gamePassReviewsHint')}
+                    labelId={gameReviewsId}
+                  >
+                    <Switch
+                      data-testid="setting-game-pass-reviews"
+                      aria-labelledby={gameReviewsId}
+                      checked={settings.gamePassReviews}
+                      onCheckedChange={(v) => void toggle('gamePassReviews', v)}
                     />
                   </SettingRow>
                 </>

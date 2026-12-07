@@ -272,8 +272,16 @@ test('learning aids: word lookup keeps the run, example audio plays, ask slot re
   await attempt(page)
   await expect(page.getByTestId('game-count')).toHaveText('1/5')
 
+  // Where the slot sits relative to the target: closing the lookup may scroll the column.
   const slot = page.getByTestId('ask-slot')
-  const before = await slot.boundingBox()
+  const place = async () => {
+    const [box, target] = [
+      await slot.boundingBox(),
+      await page.getByTestId('game-target').boundingBox(),
+    ]
+    return { ...box!, y: box!.y - target!.y }
+  }
+  const before = await place()
   await page.getByTestId('game-target').locator('[data-word]').first().click()
   await expect(page.getByTestId('dictionary-dialog')).toBeVisible()
   await page.keyboard.press('Escape')
@@ -287,7 +295,7 @@ test('learning aids: word lookup keeps the run, example audio plays, ask slot re
     )
     .toBeGreaterThanOrEqual(1)
 
-  const after = await slot.boundingBox()
+  const after = await place()
   expect(after).toEqual(before)
   await app.close()
 })

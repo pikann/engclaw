@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Hoeveel nieuwe woorden er per studiedag worden geïntroduceerd (een dag begint om 4 uur 's nachts).",
     "reviewsPerDay": "Kaartherhalingen per dag",
     "reviewsPerDayHint": "Bovengrens voor herhalingen van woorden die je al kent.",
+    "gamePassReviews": "Geslaagde kaarten in het spel tellen als herhaling",
+    "gamePassReviewsHint": "Een kaart halen in het uitspraakspel van een set telt ook als een herhaling met ‘Goed’.",
     "llm": {
       "title": "AI-aanbieder",
       "intro": "Je gekozen aanbieder ontvangt gesprekstekst en korte uitspraaksamenvattingen. Als je Shadowing-vertaling aanzet, ontvangt hij ook ondertiteltekst. Audio blijft op dit apparaat.",
@@ -399,6 +401,7 @@
       "game": "Spel",
       "sounds": "IPA leren",
       "dictionary": "Woordenboek",
+      "flashcards": "Kaarten",
       "history": "Geschiedenis",
       "models": "Modellen",
       "settings": "Instellingen",
@@ -699,6 +702,7 @@
         "sounds": "Leer de klanken van het Engels één voor één.",
         "dictionary": "Zoek woorden op en herhaal je kaarten.",
         "dictionaryZh": "Zoek Chinese woorden en pinyin op.",
+        "flashcards": "Herhaal woorden, uitdrukkingen en idiomen per set.",
         "translate": "Vertaal of verbeter met je AI-aanbieder."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Je stapel is leeg. Voeg woorden toe vanaf een woord- of wortelpagina.",
       "drilling": "Eén wortel oefenen",
       "drillExit": "Terug naar alle kaarten",
+      "drillEnglishOnly": "Oefenen per stam bestaat alleen voor Engelse woorden. Al je kaarten worden getoond.",
       "parts": "Woorddelen",
       "card": "Kaart",
+      "pickSet": "Kies een set",
+      "addsTo": "Voegt toe aan ‘{{set}}’",
+      "examples": "Voorbeelden",
+      "kind": {
+        "word": "Woord",
+        "phrase": "Uitdrukking",
+        "idiom": "Idioom"
+      },
+      "tab": {
+        "review": "Herhalen",
+        "quiz": "Quiz",
+        "cards": "Kaarten",
+        "play": "Spelen",
+        "stats": "Statistieken"
+      },
+      "sets": {
+        "title": "Sets",
+        "allCards": "Alle kaarten",
+        "defaultName": "Mijn woorden",
+        "cardCount_one": "{{count}} kaart",
+        "cardCount_other": "{{count}} kaarten",
+        "summary": "{{cards}} · {{mastery}} beheerst",
+        "new": "Nieuwe set",
+        "newTitle": "Nieuwe set",
+        "newHint": "Geef de set een naam en eventueel een beschrijving.",
+        "renameTitle": "Set hernoemen",
+        "name": "Naam",
+        "description": "Beschrijving (optioneel)",
+        "create": "Set maken",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "rename": "Hernoemen",
+        "delete": "Set verwijderen",
+        "deleteTitle": "‘{{name}}’ verwijderen?",
+        "deleteNoCards": "Elke kaart in deze set zit ook in een andere set, dus er worden geen kaarten verwijderd.",
+        "deleteBody_one": "{{count}} kaart zit in geen andere set. Verwijder die ook, of bewaar hem in ‘{{set}}’.",
+        "deleteBody_other": "{{count}} kaarten zitten in geen andere set. Verwijder ze ook, of bewaar ze in ‘{{set}}’.",
+        "deleteKeep": "Kaarten bewaren in ‘{{set}}’",
+        "deleteWithCards_one": "Set en {{count}} kaart verwijderen",
+        "deleteWithCards_other": "Set en {{count}} kaarten verwijderen",
+        "empty": "Deze set heeft nog geen kaarten. Voeg woorden toe vanuit het Woordenboek, of uitdrukkingen en idiomen vanuit Vertalen.",
+        "search": "Kaarten zoeken",
+        "kindFilter": "Soort kaart",
+        "kindAll": "Alle soorten",
+        "actions": "Geselecteerde kaarten",
+        "selectAll": "Alles selecteren",
+        "selected_one": "{{count}} geselecteerd",
+        "selected_other": "{{count}} geselecteerd",
+        "moveTo": "Verplaatsen naar",
+        "copyTo": "Kopiëren naar",
+        "removeFromSet": "Uit set halen",
+        "deleteCards": "Verwijderen",
+        "moved_one": "{{count}} kaart verplaatst naar ‘{{set}}’.",
+        "moved_other": "{{count}} kaarten verplaatst naar ‘{{set}}’.",
+        "copied_one": "{{count}} kaart gekopieerd naar ‘{{set}}’.",
+        "copied_other": "{{count}} kaarten gekopieerd naar ‘{{set}}’.",
+        "removed_one": "{{count}} kaart uit deze set gehaald.",
+        "removed_other": "{{count}} kaarten uit deze set gehaald.",
+        "deleted_one": "{{count}} kaart verwijderd.",
+        "deleted_other": "{{count}} kaarten verwijderd.",
+        "noMatch": "Geen kaarten gevonden.",
+        "lastTitle_one": "{{count}} kaart zit in geen andere set",
+        "lastTitle_other": "{{count}} kaarten zitten in geen andere set",
+        "deleteCardsTitle_one": "{{count}} kaart verwijderen?",
+        "deleteCardsTitle_other": "{{count}} kaarten verwijderen?",
+        "deleteCardsBody": "Verwijderde kaarten verdwijnen uit elke set. Eerdere herhalingen blijven meetellen in je statistieken.",
+        "keepCards": "Behouden",
+        "deleteCardsConfirm_one": "{{count}} kaart verwijderen",
+        "deleteCardsConfirm_other": "{{count}} kaarten verwijderen"
+      },
+      "cardForm": {
+        "newTitle": "Nieuwe kaart",
+        "editTitle": "Kaart bewerken",
+        "hint": "Een woord, uitdrukking of idioom, met betekenis en een notitie.",
+        "text": "Woord, uitdrukking of idioom",
+        "kind": "Soort",
+        "set": "Set",
+        "meaning": "Betekenis",
+        "note": "Notitie (optioneel)",
+        "tooLong": "Een kaart mag hoogstens {{max}} tekens bevatten. Bewaar een kortere uitdrukking.",
+        "alreadyInSet": "Deze kaart zit al in die set.",
+        "duplicate": "‘{{text}}’ is al een kaart (in {{sets}}). Die kaart in plaats daarvan aan ‘{{set}}’ toevoegen? De herhaalgeschiedenis blijft behouden.",
+        "addExisting": "Toevoegen aan ‘{{set}}’",
+        "add": "Kaart toevoegen",
+        "addToFlashcards": "Aan kaarten toevoegen",
+        "added": "Aan kaarten toegevoegd",
+        "editLabel": "‘{{text}}’ bewerken"
+      },
+      "ai": {
+        "write": "Voorbeelden schrijven met AI",
+        "rewrite": "Nieuwe voorbeelden schrijven",
+        "writing": "Voorbeelden schrijven…",
+        "noProvider": "Stel een AI-provider in om voorbeelden te schrijven.",
+        "badOutput": "De voorbeelden konden niet worden gelezen. Probeer het opnieuw.",
+        "notFound": "Deze kaart is verwijderd.",
+        "delete": "Voorbeeld ‘{{text}}’ verwijderen",
+        "ownLabel": "Je eigen voorbeeldzin",
+        "add": "Toevoegen"
+      },
+      "aiSet": {
+        "open": "Nieuwe set met AI",
+        "title": "Nieuwe set met AI",
+        "hint": "Beschrijf wat je wilt leren en de AI stelt woorden, uitdrukkingen en idiomen voor. Er wordt niets opgeslagen tot je de set maakt.",
+        "topic": "Wat wil je leren?",
+        "topicPlaceholder": "Bijvoorbeeld: een sollicitatiegesprek als softwareontwikkelaar",
+        "level": "Niveau",
+        "levels": {
+          "beginner": "Beginner",
+          "intermediate": "Gemiddeld",
+          "advanced": "Gevorderd"
+        },
+        "size": "Grootte",
+        "mix": "Opnemen",
+        "write": "Kaarten voorstellen",
+        "writing": "Kaarten voorstellen…",
+        "chosen_one": "{{count}} van {{total}} gekozen",
+        "chosen_other": "{{count}} van {{total}} gekozen",
+        "more": "Meer voorstellen",
+        "meaningOf": "Betekenis van ‘{{text}}’",
+        "create_one": "Set maken met {{count}} kaart",
+        "create_other": "Set maken met {{count}} kaarten",
+        "noProvider": "Stel een AI-provider in om sets met AI te maken.",
+        "badOutput": "De voorstellen konden niet worden gelezen. Probeer het opnieuw.",
+        "refused": "De AI-provider wilde geen set over dit onderwerp maken. Probeer een ander onderwerp."
+      },
+      "play": {
+        "summary": "{{passed}} van {{total}} kaarten gehaald in het uitspraakspel",
+        "start": "Beginnen met spelen",
+        "continue": "Verder spelen",
+        "notYet": "Nog niet gehaald",
+        "unavailable": "Het uitspraakspel is voorlopig alleen beschikbaar voor Engelse kaarten.",
+        "someUnavailable": "Kaarten in andere talen worden overgeslagen: het spel is voorlopig alleen in het Engels.",
+        "missing": "Deze kaart zit niet meer in de set.",
+        "back": "Terug naar de set",
+        "title": "{{set}} · kaart {{n}} van {{total}}",
+        "complete": "Kaart gehaald",
+        "next": "Volgende kaart",
+        "last": "Dit is de laatste kaart in de set."
+      },
       "stats": {
         "title": "Voortgang",
         "total": "Kaarten",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "De AI-aanbieder deed er te lang over",
       "timeoutBody": "Er is niets verloren. Probeer opnieuw.",
       "failedTitle": "Dat is niet gelukt",
-      "failedBody": "De AI-aanbieder kon niet antwoorden. Probeer opnieuw."
+      "failedBody": "De AI-aanbieder kon niet antwoorden. Probeer opnieuw.",
+      "tooLongTitle": "De tekst is te lang om te analyseren",
+      "tooLongBody": "Analyseer hoogstens 2000 tekens tegelijk. Maak de tekst korter of analyseer hem in delen.",
+      "badOutputTitle": "De analyse kon niet worden gelezen",
+      "badOutputBody": "Het antwoord van de AI-provider had niet de verwachte vorm. Probeer het opnieuw of gebruik een kortere tekst."
     },
     "history": {
       "title": "Geschiedenis",
@@ -1319,7 +1467,8 @@
       "clear": "Alles wissen",
       "deleteOf": "Verwijderen: {{text}}",
       "correction": "Verbetering",
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "analysis": "Analyse"
     },
     "quick": {
       "title": "Snel vertalen",
@@ -1329,7 +1478,8 @@
       "back": "Terug",
       "openDictionary": "Openen in woordenboek",
       "hint": "Esc sluit",
-      "floating": "Snel vertalen"
+      "floating": "Snel vertalen",
+      "analyze": "Analyseren"
     },
     "access": {
       "title": "Snelle toegang",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Een kleine knop aan de schermrand, boven andere vensters.",
       "floatingUnsupported": "Niet beschikbaar op Wayland: vensters kunnen niet worden geplaatst of bovenop gehouden.",
       "login": "Starten bij aanmelden",
-      "loginHint": "Start in het systeemvak zonder het venster te openen."
+      "loginHint": "Start in het systeemvak zonder het venster te openen.",
+      "defaultAction": "Snelvenster opent op",
+      "defaultActionHint": "Wat het snelvenster met je tekst doet als het leeg opent."
+    },
+    "analysis": {
+      "run": "Analyseren",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analyseer een zin of alinea",
+      "emptyBody": "Bekijk de grammatica, idiomen, phrasal verbs, handige uitdrukkingen, moeilijke woorden en de context.",
+      "tooLong": "Analyse werkt met hoogstens {{max}} tekens.",
+      "ready": "Analyse klaar.",
+      "overview": "Overzicht",
+      "register": "Register: {{value}}",
+      "tone": "Toon: {{value}}",
+      "summary": "Samenvatting van de alinea",
+      "sentences": "Zinnen",
+      "sentence": "Zin {{n}}",
+      "section": {
+        "grammar": "Grammatica",
+        "idioms": "Idiomen en phrasal verbs",
+        "phrases": "Uitdrukkingen en collocaties",
+        "vocabulary": "Woordenschat",
+        "context": "Context en cultuur"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Letterlijk: {{literal}}",
+      "nothing": "Niets bijzonders in deze zin.",
+      "showItem": "Uitleg tonen",
+      "hear": "Beluisteren",
+      "hearSentence": "Zin beluisteren",
+      "hearAll": "Hele tekst beluisteren",
+      "ask": "Vraag de agent"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Zin opnieuw afspelen",
       "dictation.enter": "Controleren → Volgende zin",
       "dictation.nextBlank": "Volgende open plek",
-      "app.shortcuts": "Sneltoetsen"
+      "app.shortcuts": "Sneltoetsen",
+      "translate.analyze": "Analyseren"
     }
   }
 }

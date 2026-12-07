@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Ilang bagong salita ang ipinakikilala sa bawat araw ng pag-aaral (nagsisimula ang araw nang 4:00 AM).",
     "reviewsPerDay": "Pagrerepaso ng card kada araw",
     "reviewsPerDayHint": "Pinakamataas na limitasyon ng pagrerepaso para sa mga salitang alam mo na.",
+    "gamePassReviews": "Ibilang na review ang mga naipasa sa laro",
+    "gamePassReviewsHint": "Ang pagpasa sa isang card sa pronunciation game ng isang set ay binibilang ding review na \"Mabuti\".",
     "llm": {
       "title": "AI provider",
       "intro": "Tinatanggap ng piniling provider ang teksto ng pag-uusap at maiikling buod ng pagbigkas. Kung io-on mo ang pagsasalin sa Shadowing, tinatanggap din nito ang mga caption. Nananatili sa device na ito ang audio.",
@@ -399,6 +401,7 @@
       "game": "Laro",
       "sounds": "Matuto ng IPA",
       "dictionary": "Diksyunaryo",
+      "flashcards": "Mga card",
       "history": "Kasaysayan",
       "models": "Mga modelo",
       "settings": "Mga setting",
@@ -699,6 +702,7 @@
         "sounds": "Pag-aralan ang mga tunog ng Ingles nang isa-isa.",
         "dictionary": "Maghanap ng mga salita at repasuhin ang iyong mga card.",
         "dictionaryZh": "Maghanap ng mga salitang Tsino at pinyin.",
+        "flashcards": "Mag-review ng mga salita, parirala at idyoma ayon sa set.",
         "translate": "Isalin o iwasto gamit ang iyong AI provider."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Walang laman ang iyong deck. Magdagdag ng mga salita mula sa pahina ng salita o ugat.",
       "drilling": "Nagsasanay sa isang ugat",
       "drillExit": "Bumalik sa lahat ng card",
+      "drillEnglishOnly": "Ang pagsasanay ayon sa ugat ay para lang sa mga salitang Ingles. Ipinapakita ang lahat ng card mo.",
       "parts": "Mga bahagi ng salita",
       "card": "Card",
+      "pickSet": "Pumili ng set",
+      "addsTo": "Idadagdag sa \"{{set}}\"",
+      "examples": "Mga halimbawa",
+      "kind": {
+        "word": "Salita",
+        "phrase": "Parirala",
+        "idiom": "Idyoma"
+      },
+      "tab": {
+        "review": "Review",
+        "quiz": "Quiz",
+        "cards": "Mga card",
+        "play": "Maglaro",
+        "stats": "Stats"
+      },
+      "sets": {
+        "title": "Mga set",
+        "allCards": "Lahat ng card",
+        "defaultName": "Mga salita ko",
+        "cardCount_one": "{{count}} card",
+        "cardCount_other": "{{count}} card",
+        "summary": "{{cards}} · {{mastery}} kabisado",
+        "new": "Bagong set",
+        "newTitle": "Bagong set",
+        "newHint": "Bigyan ng pangalan ang set at, kung gusto mo, ng paglalarawan.",
+        "renameTitle": "Palitan ang pangalan ng set",
+        "name": "Pangalan",
+        "description": "Paglalarawan (opsyonal)",
+        "create": "Gumawa ng set",
+        "save": "I-save",
+        "cancel": "Kanselahin",
+        "rename": "Palitan ang pangalan",
+        "delete": "I-delete ang set",
+        "deleteTitle": "I-delete ang \"{{name}}\"?",
+        "deleteNoCards": "Nasa ibang set din ang bawat card sa set na ito, kaya walang card na made-delete.",
+        "deleteBody_one": "{{count}} card ang wala sa ibang set. I-delete din ito, o itago sa \"{{set}}\".",
+        "deleteBody_other": "{{count}} card ang wala sa ibang set. I-delete din ang mga ito, o itago sa \"{{set}}\".",
+        "deleteKeep": "Itago ang mga card sa \"{{set}}\"",
+        "deleteWithCards_one": "I-delete ang set at {{count}} card",
+        "deleteWithCards_other": "I-delete ang set at {{count}} card",
+        "empty": "Wala pang card ang set na ito. Magdagdag ng mga salita mula sa Diksiyonaryo, o ng mga parirala at idyoma mula sa Isalin.",
+        "search": "Maghanap ng card",
+        "kindFilter": "Uri ng card",
+        "kindAll": "Lahat ng uri",
+        "actions": "Mga napiling card",
+        "selectAll": "Piliin lahat",
+        "selected_one": "{{count}} ang napili",
+        "selected_other": "{{count}} ang napili",
+        "moveTo": "Ilipat sa",
+        "copyTo": "Kopyahin sa",
+        "removeFromSet": "Alisin sa set",
+        "deleteCards": "I-delete",
+        "moved_one": "Nailipat ang {{count}} card sa \"{{set}}\".",
+        "moved_other": "Nailipat ang {{count}} card sa \"{{set}}\".",
+        "copied_one": "Nakopya ang {{count}} card sa \"{{set}}\".",
+        "copied_other": "Nakopya ang {{count}} card sa \"{{set}}\".",
+        "removed_one": "Naalis ang {{count}} card sa set na ito.",
+        "removed_other": "Naalis ang {{count}} card sa set na ito.",
+        "deleted_one": "Na-delete ang {{count}} card.",
+        "deleted_other": "Na-delete ang {{count}} card.",
+        "noMatch": "Walang tugmang card.",
+        "lastTitle_one": "{{count}} card ang wala sa ibang set",
+        "lastTitle_other": "{{count}} card ang wala sa ibang set",
+        "deleteCardsTitle_one": "I-delete ang {{count}} card?",
+        "deleteCardsTitle_other": "I-delete ang {{count}} card?",
+        "deleteCardsBody": "Nawawala sa lahat ng set ang mga na-delete na card. Binibilang pa rin sa stats mo ang mga dating review.",
+        "keepCards": "Itago",
+        "deleteCardsConfirm_one": "I-delete ang {{count}} card",
+        "deleteCardsConfirm_other": "I-delete ang {{count}} card"
+      },
+      "cardForm": {
+        "newTitle": "Bagong card",
+        "editTitle": "I-edit ang card",
+        "hint": "Isang salita, parirala o idyoma, kasama ang kahulugan at tala.",
+        "text": "Salita, parirala o idyoma",
+        "kind": "Uri",
+        "set": "Set",
+        "meaning": "Kahulugan",
+        "note": "Tala (opsyonal)",
+        "tooLong": "Hanggang {{max}} character lang ang isang card. Mag-save ng mas maikling ekspresyon.",
+        "alreadyInSet": "Nasa set na iyon na ang card na ito.",
+        "duplicate": "Card na ang \"{{text}}\" (sa {{sets}}). Idagdag na lang ang card na iyon sa \"{{set}}\"? Mananatili ang history ng review nito.",
+        "addExisting": "Idagdag sa \"{{set}}\"",
+        "add": "Magdagdag ng card",
+        "addToFlashcards": "Idagdag sa mga card",
+        "added": "Naidagdag sa mga card",
+        "editLabel": "I-edit ang \"{{text}}\""
+      },
+      "ai": {
+        "write": "Sumulat ng mga halimbawa gamit ang AI",
+        "rewrite": "Sumulat ng mga bagong halimbawa",
+        "writing": "Sinusulat ang mga halimbawa…",
+        "noProvider": "Mag-set up ng AI provider para makasulat ng mga halimbawa.",
+        "badOutput": "Hindi mabasa ang mga halimbawa. Subukan ulit.",
+        "notFound": "Na-delete na ang card na ito.",
+        "delete": "I-delete ang halimbawang \"{{text}}\"",
+        "ownLabel": "Sarili mong halimbawang pangungusap",
+        "add": "Idagdag"
+      },
+      "aiSet": {
+        "open": "Bagong set gamit ang AI",
+        "title": "Bagong set gamit ang AI",
+        "hint": "Ilarawan ang gusto mong matutunan at magmumungkahi ang AI ng mga salita, parirala at idyoma. Walang mase-save hangga't hindi mo nagagawa ang set.",
+        "topic": "Ano ang gusto mong matutunan?",
+        "topicPlaceholder": "Halimbawa: job interview bilang software developer",
+        "level": "Antas",
+        "levels": {
+          "beginner": "Baguhan",
+          "intermediate": "Katamtaman",
+          "advanced": "Advanced"
+        },
+        "size": "Laki",
+        "mix": "Isama",
+        "write": "Magmungkahi ng card",
+        "writing": "Nagmumungkahi ng mga card…",
+        "chosen_one": "{{count}} sa {{total}} ang napili",
+        "chosen_other": "{{count}} sa {{total}} ang napili",
+        "more": "Magmungkahi pa",
+        "meaningOf": "Kahulugan ng \"{{text}}\"",
+        "create_one": "Gumawa ng set na may {{count}} card",
+        "create_other": "Gumawa ng set na may {{count}} card",
+        "noProvider": "Mag-set up ng AI provider para makagawa ng mga set gamit ang AI.",
+        "badOutput": "Hindi mabasa ang mga mungkahi. Subukan ulit.",
+        "refused": "Ayaw gumawa ng AI provider ng set tungkol sa paksang ito. Sumubok ng ibang paksa."
+      },
+      "play": {
+        "summary": "{{passed}} sa {{total}} card ang naipasa sa pronunciation game",
+        "start": "Magsimulang maglaro",
+        "continue": "Ituloy ang paglalaro",
+        "notYet": "Hindi pa naipapasa",
+        "unavailable": "Sa ngayon, para lang sa mga card na Ingles ang pronunciation game.",
+        "someUnavailable": "Nilalaktawan ang mga card sa ibang wika: sa ngayon, Ingles lang ang laro.",
+        "missing": "Wala na sa set ang card na ito.",
+        "back": "Bumalik sa set",
+        "title": "{{set}} · card {{n}} sa {{total}}",
+        "complete": "Naipasa ang card",
+        "next": "Susunod na card",
+        "last": "Ito ang huling card sa set."
+      },
       "stats": {
         "title": "Progreso",
         "total": "Mga card",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Masyadong natagalan ang AI provider",
       "timeoutBody": "Walang nawala. Subukan ulit.",
       "failedTitle": "Hindi gumana",
-      "failedBody": "Hindi nakasagot ang AI provider. Subukan ulit."
+      "failedBody": "Hindi nakasagot ang AI provider. Subukan ulit.",
+      "tooLongTitle": "Masyadong mahaba ang text para suriin",
+      "tooLongBody": "Hanggang 2,000 character lang ang suriin bawat beses. Paikliin ang text o suriin ito nang paisa-isang bahagi.",
+      "badOutputTitle": "Hindi mabasa ang pagsusuri",
+      "badOutputBody": "Hindi nasa inaasahang anyo ang sagot ng AI provider. Subukan ulit o gumamit ng mas maikling text."
     },
     "history": {
       "title": "Kasaysayan",
@@ -1319,7 +1467,8 @@
       "clear": "Burahin lahat",
       "deleteOf": "Burahin: {{text}}",
       "correction": "Pagwawasto",
-      "close": "Isara"
+      "close": "Isara",
+      "analysis": "Pagsusuri"
     },
     "quick": {
       "title": "Mabilisang salin",
@@ -1329,7 +1478,8 @@
       "back": "Bumalik",
       "openDictionary": "Buksan sa diksyunaryo",
       "hint": "Esc para isara",
-      "floating": "Mabilisang salin"
+      "floating": "Mabilisang salin",
+      "analyze": "Suriin"
     },
     "access": {
       "title": "Mabilisang access",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Maliit na button sa gilid ng screen, nasa ibabaw ng ibang window.",
       "floatingUnsupported": "Hindi available sa Wayland: hindi mailalagay o mapapanatili sa ibabaw ang mga window.",
       "login": "Magsimula sa pag-log in",
-      "loginHint": "Nagsisimula sa tray nang hindi binubuksan ang window."
+      "loginHint": "Nagsisimula sa tray nang hindi binubuksan ang window.",
+      "defaultAction": "Bubukas ang quick window sa",
+      "defaultActionHint": "Ang ginagawa ng quick window sa text mo kapag bumukas itong walang laman."
+    },
+    "analysis": {
+      "run": "Suriin",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Suriin ang isang pangungusap o talata",
+      "emptyBody": "Tingnan ang grammar, mga idyoma, phrasal verb, mga kapaki-pakinabang na ekspresyon, mahihirap na salita at konteksto ng paggamit.",
+      "tooLong": "Hanggang {{max}} character ang tinatanggap ng pagsusuri.",
+      "ready": "Handa na ang pagsusuri.",
+      "overview": "Pangkalahatang-tanaw",
+      "register": "Register: {{value}}",
+      "tone": "Tono: {{value}}",
+      "summary": "Buod ng talata",
+      "sentences": "Mga pangungusap",
+      "sentence": "Pangungusap {{n}}",
+      "section": {
+        "grammar": "Grammar",
+        "idioms": "Mga idyoma at phrasal verb",
+        "phrases": "Mga ekspresyon at collocation",
+        "vocabulary": "Bokabularyo",
+        "context": "Konteksto at kultura"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Literal: {{literal}}",
+      "nothing": "Walang dapat pansinin sa pangungusap na ito.",
+      "showItem": "Ipakita ang paliwanag",
+      "hear": "Pakinggan",
+      "hearSentence": "Pakinggan ang pangungusap",
+      "hearAll": "Pakinggan ang buong text",
+      "ask": "Tanungin ang Agent"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "I-replay ang pangungusap",
       "dictation.enter": "Suriin → Susunod na pangungusap",
       "dictation.nextBlank": "Susunod na patlang",
-      "app.shortcuts": "Mga shortcut sa keyboard"
+      "app.shortcuts": "Mga shortcut sa keyboard",
+      "translate.analyze": "Suriin"
     }
   }
 }

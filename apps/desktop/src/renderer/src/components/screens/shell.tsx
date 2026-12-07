@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Layers,
   Gamepad2,
   History,
   Headphones,
@@ -44,6 +45,7 @@ export type NavKey =
   | 'sounds'
   | 'translate'
   | 'dictionary'
+  | 'flashcards'
   | 'history'
   | 'settings'
 
@@ -57,6 +59,7 @@ const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'sounds', icon: Speech },
   { key: 'translate', icon: Languages },
   { key: 'dictionary', icon: BookOpen },
+  { key: 'flashcards', icon: Layers },
   { key: 'history', icon: History },
 ]
 
@@ -70,6 +73,7 @@ const ROUTES: Record<Exclude<NavKey, 'settings'>, string> = {
   sounds: '/sounds',
   translate: '/translate',
   dictionary: '/dictionary',
+  flashcards: '/flashcards',
   history: '/history',
 }
 

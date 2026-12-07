@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Hvor mange nye ord der introduceres hver studiedag (en dag starter kl. 04.00).",
     "reviewsPerDay": "Kortgennemgange om dagen",
     "reviewsPerDayHint": "Øvre grænse for gennemgange af ord, du allerede kan.",
+    "gamePassReviews": "Tæl beståede kort i spillet som gennemgange",
+    "gamePassReviewsHint": "Når du består et kort i en samlings udtalespil, tæller det også som en “God”-gennemgang.",
     "llm": {
       "title": "AI-udbyder",
       "intro": "Den udbyder, du vælger, modtager samtaletekst og korte udtaleresuméer. Hvis du slår Shadowing-oversættelse til, modtager den også undertekster. Lyd bliver på denne enhed.",
@@ -399,6 +401,7 @@
       "game": "Spil",
       "sounds": "Lær IPA",
       "dictionary": "Ordbog",
+      "flashcards": "Kort",
       "history": "Historik",
       "models": "Modeller",
       "settings": "Indstillinger",
@@ -699,6 +702,7 @@
         "sounds": "Lær engelskens lyde én ad gangen.",
         "dictionary": "Slå ord op, og gennemgå dine kort.",
         "dictionaryZh": "Slå kinesiske ord og pinyin op.",
+        "flashcards": "Gennemgå ord, udtryk og idiomer i samlinger.",
         "translate": "Oversæt eller ret med din AI-udbyder."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Din bunke er tom. Føj ord til fra en ordside eller en rodside.",
       "drilling": "Øver én rod",
       "drillExit": "Tilbage til alle kort",
+      "drillEnglishOnly": "Øvelse efter rod findes kun for engelske ord. Alle dine kort vises.",
       "parts": "Orddele",
       "card": "Kort",
+      "pickSet": "Vælg en samling",
+      "addsTo": "Tilføjes til “{{set}}”",
+      "examples": "Eksempler",
+      "kind": {
+        "word": "Ord",
+        "phrase": "Udtryk",
+        "idiom": "Idiom"
+      },
+      "tab": {
+        "review": "Gennemgå",
+        "quiz": "Quiz",
+        "cards": "Kort",
+        "play": "Spil",
+        "stats": "Statistik"
+      },
+      "sets": {
+        "title": "Samlinger",
+        "allCards": "Alle kort",
+        "defaultName": "Mine ord",
+        "cardCount_one": "{{count}} kort",
+        "cardCount_other": "{{count}} kort",
+        "summary": "{{cards}} · {{mastery}} mestret",
+        "new": "Ny samling",
+        "newTitle": "Ny samling",
+        "newHint": "Giv samlingen et navn og eventuelt en beskrivelse.",
+        "renameTitle": "Omdøb samling",
+        "name": "Navn",
+        "description": "Beskrivelse (valgfri)",
+        "create": "Opret samling",
+        "save": "Gem",
+        "cancel": "Annuller",
+        "rename": "Omdøb",
+        "delete": "Slet samling",
+        "deleteTitle": "Slet “{{name}}”?",
+        "deleteNoCards": "Alle kort i denne samling findes også i en anden, så ingen kort slettes.",
+        "deleteBody_one": "{{count}} kort findes ikke i nogen anden samling. Slet det også, eller behold det i “{{set}}”.",
+        "deleteBody_other": "{{count}} kort findes ikke i nogen anden samling. Slet dem også, eller behold dem i “{{set}}”.",
+        "deleteKeep": "Behold kortene i “{{set}}”",
+        "deleteWithCards_one": "Slet samlingen og {{count}} kort",
+        "deleteWithCards_other": "Slet samlingen og {{count}} kort",
+        "empty": "Denne samling har ingen kort endnu. Tilføj ord fra Ordbogen, eller udtryk og idiomer fra Oversæt.",
+        "search": "Søg i kort",
+        "kindFilter": "Korttype",
+        "kindAll": "Alle typer",
+        "actions": "Valgte kort",
+        "selectAll": "Vælg alle",
+        "selected_one": "{{count}} valgt",
+        "selected_other": "{{count}} valgt",
+        "moveTo": "Flyt til",
+        "copyTo": "Kopiér til",
+        "removeFromSet": "Fjern fra samlingen",
+        "deleteCards": "Slet",
+        "moved_one": "{{count}} kort flyttet til “{{set}}”.",
+        "moved_other": "{{count}} kort flyttet til “{{set}}”.",
+        "copied_one": "{{count}} kort kopieret til “{{set}}”.",
+        "copied_other": "{{count}} kort kopieret til “{{set}}”.",
+        "removed_one": "{{count}} kort fjernet fra denne samling.",
+        "removed_other": "{{count}} kort fjernet fra denne samling.",
+        "deleted_one": "{{count}} kort slettet.",
+        "deleted_other": "{{count}} kort slettet.",
+        "noMatch": "Ingen kort matcher.",
+        "lastTitle_one": "{{count}} kort findes ikke i nogen anden samling",
+        "lastTitle_other": "{{count}} kort findes ikke i nogen anden samling",
+        "deleteCardsTitle_one": "Slet {{count}} kort?",
+        "deleteCardsTitle_other": "Slet {{count}} kort?",
+        "deleteCardsBody": "Slettede kort forsvinder fra alle samlinger. Tidligere gennemgange tæller stadig med i din statistik.",
+        "keepCards": "Behold",
+        "deleteCardsConfirm_one": "Slet {{count}} kort",
+        "deleteCardsConfirm_other": "Slet {{count}} kort"
+      },
+      "cardForm": {
+        "newTitle": "Nyt kort",
+        "editTitle": "Rediger kort",
+        "hint": "Et ord, udtryk eller idiom med betydning og en note.",
+        "text": "Ord, udtryk eller idiom",
+        "kind": "Type",
+        "set": "Samling",
+        "meaning": "Betydning",
+        "note": "Note (valgfri)",
+        "tooLong": "Et kort må højst have {{max}} tegn. Gem et kortere udtryk.",
+        "alreadyInSet": "Kortet er allerede i den samling.",
+        "duplicate": "“{{text}}” er allerede et kort (i {{sets}}). Tilføj det kort til “{{set}}” i stedet? Dets gennemgangshistorik bevares.",
+        "addExisting": "Tilføj til “{{set}}”",
+        "add": "Tilføj kort",
+        "addToFlashcards": "Føj til kort",
+        "added": "Føjet til kort",
+        "editLabel": "Rediger “{{text}}”"
+      },
+      "ai": {
+        "write": "Skriv eksempler med AI",
+        "rewrite": "Skriv nye eksempler",
+        "writing": "Skriver eksempler…",
+        "noProvider": "Konfigurer en AI-udbyder for at skrive eksempler.",
+        "badOutput": "Eksemplerne kunne ikke læses. Prøv igen.",
+        "notFound": "Kortet er slettet.",
+        "delete": "Slet eksemplet “{{text}}”",
+        "ownLabel": "Din egen eksempelsætning",
+        "add": "Tilføj"
+      },
+      "aiSet": {
+        "open": "Ny samling med AI",
+        "title": "Ny samling med AI",
+        "hint": "Beskriv, hvad du vil lære, så foreslår AI ord, udtryk og idiomer. Intet gemmes, før du opretter samlingen.",
+        "topic": "Hvad vil du lære?",
+        "topicPlaceholder": "For eksempel: en jobsamtale som softwareudvikler",
+        "level": "Niveau",
+        "levels": {
+          "beginner": "Begynder",
+          "intermediate": "Mellem",
+          "advanced": "Øvet"
+        },
+        "size": "Størrelse",
+        "mix": "Medtag",
+        "write": "Foreslå kort",
+        "writing": "Foreslår kort…",
+        "chosen_one": "{{count}} af {{total}} valgt",
+        "chosen_other": "{{count}} af {{total}} valgt",
+        "more": "Foreslå flere",
+        "meaningOf": "Betydningen af “{{text}}”",
+        "create_one": "Opret samling med {{count}} kort",
+        "create_other": "Opret samling med {{count}} kort",
+        "noProvider": "Konfigurer en AI-udbyder for at oprette samlinger med AI.",
+        "badOutput": "Forslagene kunne ikke læses. Prøv igen.",
+        "refused": "AI-udbyderen ville ikke oprette en samling om dette emne. Prøv et andet emne."
+      },
+      "play": {
+        "summary": "{{passed}} af {{total}} kort bestået i udtalespillet",
+        "start": "Begynd at spille",
+        "continue": "Spil videre",
+        "notYet": "Ikke bestået endnu",
+        "unavailable": "Udtalespillet findes indtil videre kun for engelske kort.",
+        "someUnavailable": "Kort på andre sprog springes over: spillet findes indtil videre kun på engelsk.",
+        "missing": "Kortet er ikke længere i samlingen.",
+        "back": "Tilbage til samlingen",
+        "title": "{{set}} · kort {{n}} af {{total}}",
+        "complete": "Kortet er bestået",
+        "next": "Næste kort",
+        "last": "Dette er det sidste kort i samlingen."
+      },
       "stats": {
         "title": "Fremskridt",
         "total": "Kort",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "AI-udbyderen var for længe om det",
       "timeoutBody": "Intet gik tabt. Prøv igen.",
       "failedTitle": "Det virkede ikke",
-      "failedBody": "AI-udbyderen kunne ikke svare. Prøv igen."
+      "failedBody": "AI-udbyderen kunne ikke svare. Prøv igen.",
+      "tooLongTitle": "Teksten er for lang til at analysere",
+      "tooLongBody": "Analysér højst 2.000 tegn ad gangen. Gør teksten kortere, eller analysér den i dele.",
+      "badOutputTitle": "Analysen kunne ikke læses",
+      "badOutputBody": "Svaret fra AI-udbyderen havde ikke den forventede form. Prøv igen, eller brug en kortere tekst."
     },
     "history": {
       "title": "Historik",
@@ -1319,7 +1467,8 @@
       "clear": "Ryd alt",
       "deleteOf": "Slet: {{text}}",
       "correction": "Rettelse",
-      "close": "Luk"
+      "close": "Luk",
+      "analysis": "Analyse"
     },
     "quick": {
       "title": "Hurtig oversættelse",
@@ -1329,7 +1478,8 @@
       "back": "Tilbage",
       "openDictionary": "Åbn i ordbogen",
       "hint": "Esc lukker",
-      "floating": "Hurtig oversættelse"
+      "floating": "Hurtig oversættelse",
+      "analyze": "Analysér"
     },
     "access": {
       "title": "Hurtig adgang",
@@ -1350,7 +1500,40 @@
       "floatingHint": "En lille knap ved skærmkanten, over andre vinduer.",
       "floatingUnsupported": "Ikke tilgængelig på Wayland: vinduer kan ikke placeres eller holdes øverst.",
       "login": "Start ved login",
-      "loginHint": "Starter i bakken uden at åbne vinduet."
+      "loginHint": "Starter i bakken uden at åbne vinduet.",
+      "defaultAction": "Hurtigvinduet åbner på",
+      "defaultActionHint": "Hvad hurtigvinduet gør med din tekst, når det åbner tomt."
+    },
+    "analysis": {
+      "run": "Analysér",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analysér en sætning eller et afsnit",
+      "emptyBody": "Se grammatik, idiomer, phrasal verbs, nyttige udtryk, svære ord og sammenhængen.",
+      "tooLong": "Analysen tager højst {{max}} tegn.",
+      "ready": "Analysen er klar.",
+      "overview": "Overblik",
+      "register": "Stilniveau: {{value}}",
+      "tone": "Tone: {{value}}",
+      "summary": "Resumé af afsnittet",
+      "sentences": "Sætninger",
+      "sentence": "Sætning {{n}}",
+      "section": {
+        "grammar": "Grammatik",
+        "idioms": "Idiomer og phrasal verbs",
+        "phrases": "Udtryk og kollokationer",
+        "vocabulary": "Ordforråd",
+        "context": "Sammenhæng og kultur"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Ordret: {{literal}}",
+      "nothing": "Intet at bemærke i denne sætning.",
+      "showItem": "Vis forklaringen",
+      "hear": "Lyt",
+      "hearSentence": "Lyt til sætningen",
+      "hearAll": "Lyt til hele teksten",
+      "ask": "Spørg agenten"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Afspil sætningen igen",
       "dictation.enter": "Tjek → Næste sætning",
       "dictation.nextBlank": "Næste tomme felt",
-      "app.shortcuts": "Tastaturgenveje"
+      "app.shortcuts": "Tastaturgenveje",
+      "translate.analyze": "Analysér"
     }
   }
 }

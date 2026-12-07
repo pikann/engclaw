@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router'
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { AnalysisItem, TextAnalysisSuccess } from '@engclaw/ipc-contract'
 import { i18nOptions } from '@engclaw/i18n'
-import { AnalysisView, pieces, sectionsOf } from './analysis-view'
+import { AnalysisView, cardDraftOf, pieces, sectionsOf } from './analysis-view'
 
 let i18n: ReturnType<typeof createInstance>
 beforeAll(async () => {
@@ -99,6 +99,8 @@ describe('AnalysisView', () => {
     expect(html).not.toContain('Vocabulary')
     expect(html).toContain('Ask the agent')
     expect(html).not.toContain('<details')
+    // The phrasal verb can be saved as a flashcard; grammar and context notes cannot.
+    expect(html.match(/data-testid="add-card"/g)).toHaveLength(1)
   })
 
   it('shows a paragraph as sentences to open, with its summary', () => {
@@ -113,5 +115,33 @@ describe('AnalysisView', () => {
     const html = render(reply(2), true)
     expect(html).not.toContain('Ask the agent')
     expect(html).not.toContain('<details open=""')
+  })
+})
+
+describe('cardDraftOf', () => {
+  it('turns idioms, phrases and words into cards with their meaning and example', () => {
+    expect(
+      cardDraftOf({ ...off, explanation: 'cancel', example: 'They called the match off.' }, 'en'),
+    ).toEqual({
+      text: 'called it off',
+      kind: 'phrase',
+      language: 'en',
+      meaning: 'cancel',
+      note: 'call off',
+      examples: [{ text: 'They called the match off.', translation: null, source: 'ai' }],
+    })
+    expect(
+      cardDraftOf(item({ kind: 'idiom', text: 'break a leg', title: 'Break a leg' }, 0), 'en'),
+    ).toMatchObject({
+      kind: 'idiom',
+      meaning: null,
+      note: null,
+    })
+    expect(
+      cardDraftOf(item({ kind: 'collocation', text: 'heavy', title: 'heavy rain' }, 0), 'en')?.kind,
+    ).toBe('word')
+    expect(cardDraftOf(grammar, 'en')).toBeNull()
+    expect(cardDraftOf(note, 'en')).toBeNull()
+    expect(cardDraftOf(item({ kind: 'idiom', text: '  ' }, 0), 'en')).toBeNull()
   })
 })

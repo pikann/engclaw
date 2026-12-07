@@ -1,13 +1,22 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, Upload } from 'lucide-react'
+import { Download, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import type {
+  DeckCard,
   DeckGrade,
   DeckSession,
+  DeckSet,
   DeckStats,
   DictionaryWord,
   LearningFileResult,
 } from '@engclaw/ipc-contract'
+import { AiSetDialog } from '@/components/flashcards/ai-set-dialog'
+import { CardDialog } from '@/components/flashcards/card-dialog'
+import { CardExamples } from '@/components/flashcards/card-examples'
+import { useDeckApi } from '@/components/flashcards/deck-api'
+import { CardList, DeleteSetDialog, SetDialog, SetList } from '@/components/flashcards/sets'
+import { SetPlay } from '@/components/flashcards/set-play'
+import { useSetName } from '@/components/flashcards/use-set-name'
 import { HearReference } from '@/components/hear-reference'
 import { Pane, useLayout } from '@/components/screens/shell'
 import { Button } from '@/components/ui/button'
@@ -69,31 +78,52 @@ function CardBack({ entry }: { entry: DictionaryWord }) {
   )
 }
 
+/** The back of a card that is not a dictionary word: its own meaning and note. */
+export function CardNotes({ card }: { card: Pick<DeckCard, 'meaning' | 'note'> }) {
+  return (
+    <div className="space-y-3 text-start" data-testid="flashcard-back">
+      {card.meaning && (
+        <p className="text-center text-lg" data-testid="flashcard-meaning">
+          {card.meaning}
+        </p>
+      )}
+      {card.note && (
+        <p className="text-muted-foreground text-sm" data-testid="flashcard-note">
+          {card.note}
+        </p>
+      )}
+    </div>
+  )
+}
+
 function ReviewPane({
+  setId,
   drillRootId,
   onDrillExit,
   onChanged,
 }: {
+  setId: number | null
   drillRootId: number | null
   onDrillExit: () => void
   onChanged: () => void
 }) {
   const { t } = useTranslation()
+  const api = useDeckApi()
   const [session, setSession] = useState<Load<DeckSession>>({ status: 'loading' })
   const [revealed, setRevealed] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async (): Promise<void> => {
     try {
-      const next = await window.engclaw.deck.next(
-        drillRootId === null ? undefined : { rootId: drillRootId },
+      const next = await api.next(
+        drillRootId !== null ? { rootId: drillRootId } : setId !== null ? { setId } : undefined,
       )
       setSession({ status: 'ready', value: next })
       setRevealed(false)
     } catch {
       setSession({ status: 'error' })
     }
-  }, [drillRootId])
+  }, [api, drillRootId, setId])
 
   useEffect(() => {
     setSession({ status: 'loading' })
@@ -105,7 +135,7 @@ function ReviewPane({
       if (session.status !== 'ready' || !session.value || busy) return
       setBusy(true)
       try {
-        await window.engclaw.deck.review({ word: session.value.card.word, grade: g })
+        await api.review({ id: session.value.card.id, grade: g })
         onChanged()
         await load()
       } catch {
@@ -114,7 +144,7 @@ function ReviewPane({
         setBusy(false)
       }
     },
-    [session, busy, load, onChanged],
+    [api, session, busy, load, onChanged],
   )
 
   const current = session.status === 'ready' ? session.value : null
@@ -171,24 +201,35 @@ function ReviewPane({
           </p>
           <div className="flex flex-col items-center gap-2 text-center">
             <h2
-              lang="en"
+              lang={current.card.language}
               className="text-3xl font-semibold break-words"
               data-testid="flashcard-word"
             >
-              {current.card.word}
+              {current.card.text}
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              {current.entry.pronunciations.slice(0, 1).map((ipa) => (
-                <span key={ipa} lang="en-fonipa" aria-label={t('dict.ipa')}>
+              {(
+                current.entry?.pronunciations.slice(0, 1) ??
+                (current.card.ipa ? [current.card.ipa] : [])
+              ).map((ipa) => (
+                <span key={ipa} lang={`${current.card.language}-fonipa`} aria-label={t('dict.ipa')}>
                   {formatIpa(ipa)}
                 </span>
               ))}
-              <HearReference text={current.card.word} variant="ghost" />
+              <HearReference text={current.card.text} variant="ghost" />
             </div>
           </div>
           {revealed ? (
             <>
-              <CardBack entry={current.entry} />
+              {current.entry ? (
+                <CardBack entry={current.entry} />
+              ) : (
+                <CardNotes card={current.card} />
+              )}
+              <CardExamples
+                card={current.card}
+                onChange={(card) => setSession({ status: 'ready', value: { ...current, card } })}
+              />
               <div
                 role="group"
                 aria-label={t('dict.deck.title')}
@@ -223,18 +264,22 @@ function ReviewPane({
   )
 }
 
-function QuizPane({ onAnswered }: { onAnswered: () => void }) {
+function QuizPane({ setId, onAnswered }: { setId: number | null; onAnswered: () => void }) {
   const { t } = useTranslation()
+  const api = useDeckApi()
   const [state, setState] = useState<Load<QuizState>>({ status: 'loading' })
 
   const load = useCallback(async (): Promise<void> => {
     setState({ status: 'loading' })
     try {
-      setState({ status: 'ready', value: startQuiz(await window.engclaw.deck.quiz()) })
+      setState({
+        status: 'ready',
+        value: startQuiz(await api.quiz(setId === null ? undefined : { setId })),
+      })
     } catch {
       setState({ status: 'error' })
     }
-  }, [])
+  }, [api, setId])
   useEffect(() => void load(), [load])
 
   if (state.status === 'loading')
@@ -271,9 +316,7 @@ function QuizPane({ onAnswered }: { onAnswered: () => void }) {
   const choose = (i: number): void => {
     if (answered) return
     setState({ status: 'ready', value: pickAnswer(quiz, i) })
-    void window.engclaw.deck
-      .quizAnswer({ word: q.word, correct: i === q.answer })
-      .then(onAnswered, () => undefined)
+    void api.quizAnswer({ id: q.cardId, correct: i === q.answer }).then(onAnswered, () => undefined)
   }
   const last = quiz.index === quiz.questions.length - 1
 
@@ -283,7 +326,7 @@ function QuizPane({ onAnswered }: { onAnswered: () => void }) {
         {t('dict.deck.quizUi.progress', { n: quiz.index + 1, total: quiz.questions.length })} ·{' '}
         {t('dict.deck.quizUi.hint')}
       </p>
-      <h2 className="text-xl font-semibold" lang="en">
+      <h2 className="text-xl font-semibold">
         {t('dict.deck.quizUi.prompt', { word: q.word })}
         {q.ipa && (
           <span lang="en-fonipa" className="text-muted-foreground ms-2 text-base font-normal">
@@ -341,8 +384,18 @@ function Stat({ label, value, id }: { label: string; value: string | number; id:
   )
 }
 
-function StatsPane({ stats, onImported }: { stats: Load<DeckStats>; onImported: () => void }) {
+function StatsPane({
+  stats,
+  withFiles,
+  onImported,
+}: {
+  stats: Load<DeckStats>
+  /** Export and import cover the whole deck, so they only show for "All cards". */
+  withFiles: boolean
+  onImported: () => void
+}) {
   const { t } = useTranslation()
+  const api = useDeckApi()
   const [notice, setNotice] = useState<string | null>(null)
 
   const report = (res: LearningFileResult): void => {
@@ -427,98 +480,299 @@ function StatsPane({ stats, onImported }: { stats: Load<DeckStats>; onImported: 
         </section>
       )}
 
-      <div className="space-y-1.5">
-        <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            data-testid="deck-export"
-            disabled={s.total === 0}
-            onClick={async () => report(await window.engclaw.deck.export())}
-          >
-            <Download />
-            {t('dict.deck.file.export')}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            data-testid="deck-import"
-            onClick={async () => report(await window.engclaw.deck.import())}
-          >
-            <Upload />
-            {t('dict.deck.file.import')}
-          </Button>
+      {withFiles && (
+        <div className="space-y-1.5">
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              data-testid="deck-export"
+              disabled={s.total === 0}
+              onClick={async () => report(await api.export())}
+            >
+              <Download />
+              {t('dict.deck.file.export')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              data-testid="deck-import"
+              onClick={async () => report(await api.import())}
+            >
+              <Upload />
+              {t('dict.deck.file.import')}
+            </Button>
+          </div>
+          {notice && (
+            <p
+              role="status"
+              className="text-muted-foreground text-xs"
+              data-testid="deck-file-notice"
+            >
+              {notice}
+            </p>
+          )}
         </div>
-        {notice && (
-          <p role="status" className="text-muted-foreground text-xs" data-testid="deck-file-notice">
-            {notice}
-          </p>
-        )}
-      </div>
+      )}
     </div>
   )
 }
 
-/** Flashcards tab (IA §5): SM-2 review or word quiz in the centre, progress on the right. */
+export type FlashcardsTab = 'review' | 'quiz' | 'cards' | 'play' | 'stats'
+type Tab = FlashcardsTab
+/** Play is per set: "All cards" has no game. */
+const tabsFor = (setId: number | null): Tab[] =>
+  setId === null
+    ? ['review', 'quiz', 'cards', 'stats']
+    : ['review', 'quiz', 'cards', 'play', 'stats']
+
+/**
+ * Flashcards page (IA §5, ENGC-270/271): sets on the left; the chosen set (or all cards) on the
+ * right, with Review, Quiz, Cards and Stats.
+ */
 export function Flashcards({
+  setId,
+  onSetChange,
   drillRootId,
+  rootDrillUnavailable = false,
   onDrillExit,
+  initialTab = 'review',
 }: {
+  /** null for "All cards". */
+  setId: number | null
+  onSetChange: (id: number | null) => void
   drillRootId: number | null
+  /** A root drill was asked for, but roots only exist for English. */
+  rootDrillUnavailable?: boolean
   onDrillExit: () => void
+  initialTab?: FlashcardsTab
 }) {
   const { t } = useTranslation()
+  const api = useDeckApi()
   const layout = useLayout()
+  const name = useSetName()
+  const [sets, setSets] = useState<Load<DeckSet[]>>({ status: 'loading' })
   const [stats, setStats] = useState<Load<DeckStats>>({ status: 'loading' })
+  const [allCards, setAllCards] = useState(0)
   const [version, setVersion] = useState(0)
+  // The version the shown sets list was fetched for, so a list older than a refresh is not trusted.
+  const [setsVersion, setSetsVersion] = useState(-1)
+  const [tab, setTab] = useState<Tab>(initialTab)
+  const [dialog, setDialog] = useState<'new' | 'rename' | null>(null)
+  const [deleting, setDeleting] = useState<DeckSet | null>(null)
+  const [newCard, setNewCard] = useState(false)
+  const [aiSet, setAiSet] = useState(false)
 
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
   useEffect(() => {
     let live = true
-    window.engclaw.deck.stats().then(
+    api.sets().then(
+      (value) => {
+        if (!live) return
+        setSets({ status: 'ready', value })
+        setSetsVersion(version)
+      },
+      () => live && setSets({ status: 'error' }),
+    )
+    api.stats().then(
+      (value) => live && setAllCards(value.total),
+      () => undefined,
+    )
+    return () => {
+      live = false
+    }
+  }, [api, version])
+  useEffect(() => {
+    let live = true
+    api.stats(setId === null ? undefined : { setId }).then(
       (value) => live && setStats({ status: 'ready', value }),
       () => live && setStats({ status: 'error' }),
     )
     return () => {
       live = false
     }
-  }, [version])
+  }, [api, setId, version])
+
+  const list = sets.status === 'ready' ? sets.value : []
+  const current = setId === null ? null : (list.find((s) => s.id === setId) ?? null)
+  // A set that no longer exists (deleted elsewhere) falls back to all cards. Only a list fetched
+  // after the latest refresh counts: a set created a moment ago is not in the older one yet.
+  const fresh = sets.status === 'ready' && setsVersion === version
+  useEffect(() => {
+    if (fresh && setId !== null && !current) onSetChange(null)
+  }, [fresh, setId, current, onSetChange])
+  useEffect(() => {
+    if (drillRootId !== null) setTab('review')
+  }, [drillRootId])
+  useEffect(() => {
+    if (setId === null) setTab((current) => (current === 'play' ? 'review' : current))
+  }, [setId])
 
   const empty = stats.status === 'ready' && stats.value.total === 0
+  const deckEmpty = setId === null && empty
+  const title = current ? name(current) : t('dict.deck.sets.allCards')
 
   return (
     <div
       className={cn(
         'grid h-full divide-x',
-        layout === 'compact' ? 'grid-cols-[1fr_260px]' : 'grid-cols-[1fr_320px]',
+        layout === 'compact' ? 'grid-cols-[200px_1fr]' : 'grid-cols-[260px_1fr]',
       )}
       data-testid="flashcards"
     >
-      <Pane title={t('dict.deck.title')}>
-        {empty ? (
-          <p className="text-muted-foreground p-4 text-sm" data-testid="deck-empty">
-            {t('dict.deck.empty')}
+      <Pane title={t('dict.deck.sets.title')}>
+        {sets.status === 'error' ? (
+          <p role="alert" className="text-destructive text-sm">
+            {t('dict.deck.failed')}
           </p>
         ) : (
-          <Tabs defaultValue="review" className="gap-0">
+          <SetList
+            sets={list}
+            totalCards={allCards}
+            selected={setId}
+            onSelect={(id) => {
+              onSetChange(id)
+              if (drillRootId !== null) onDrillExit()
+            }}
+            onCreate={() => setDialog('new')}
+            onCreateWithAi={() => setAiSet(true)}
+          />
+        )}
+      </Pane>
+      <Pane
+        title={title}
+        actions={
+          current && (
+            <div className="flex gap-1">
+              <Button
+                size="xs"
+                variant="ghost"
+                data-testid="deck-set-rename"
+                onClick={() => setDialog('rename')}
+              >
+                <Pencil />
+                {t('dict.deck.sets.rename')}
+              </Button>
+              {!current.isDefault && (
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  data-testid="deck-set-delete-open"
+                  onClick={() => setDeleting(current)}
+                >
+                  <Trash2 />
+                  {t('dict.deck.sets.delete')}
+                </Button>
+              )}
+            </div>
+          )
+        }
+        bodyClassName="px-0"
+      >
+        {rootDrillUnavailable && (
+          <p
+            role="note"
+            className="text-muted-foreground mx-4 mb-2 text-sm"
+            data-testid="deck-drill-unavailable"
+          >
+            {t('dict.deck.drillEnglishOnly')}
+          </p>
+        )}
+        {current?.description && (
+          <p className="text-muted-foreground mx-4 mb-2 text-sm">{current.description}</p>
+        )}
+        {deckEmpty ? (
+          <div className="space-y-3 p-4">
+            <p className="text-muted-foreground text-sm" data-testid="deck-empty">
+              {t('dict.deck.empty')}
+            </p>
+            <Button size="sm" data-testid="deck-card-new" onClick={() => setNewCard(true)}>
+              <Plus />
+              {t('dict.deck.cardForm.newTitle')}
+            </Button>
+          </div>
+        ) : (
+          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="gap-0">
             <TabsList className="mx-4">
-              <TabsTrigger value="review">{t('dict.deck.review')}</TabsTrigger>
-              <TabsTrigger value="quiz" data-testid="deck-tab-quiz">
-                {t('dict.deck.quiz')}
-              </TabsTrigger>
+              {tabsFor(setId).map((k) => (
+                <TabsTrigger key={k} value={k} data-testid={`deck-tab-${k}`}>
+                  {t(`dict.deck.tab.${k}`)}
+                </TabsTrigger>
+              ))}
             </TabsList>
             <TabsContent value="review">
-              <ReviewPane drillRootId={drillRootId} onDrillExit={onDrillExit} onChanged={refresh} />
+              {empty ? (
+                <p className="text-muted-foreground p-4 text-sm" data-testid="deck-set-empty">
+                  {t('dict.deck.sets.empty')}
+                </p>
+              ) : (
+                <ReviewPane
+                  setId={setId}
+                  drillRootId={drillRootId}
+                  onDrillExit={onDrillExit}
+                  onChanged={refresh}
+                />
+              )}
             </TabsContent>
             <TabsContent value="quiz">
-              <QuizPane onAnswered={refresh} />
+              {empty ? (
+                <p className="text-muted-foreground p-4 text-sm">{t('dict.deck.sets.empty')}</p>
+              ) : (
+                <QuizPane setId={setId} onAnswered={refresh} />
+              )}
+            </TabsContent>
+            <TabsContent value="cards">
+              <CardList
+                setId={setId}
+                sets={list}
+                version={version}
+                onChanged={refresh}
+                emptyText={t('dict.deck.sets.empty')}
+              />
+            </TabsContent>
+            {setId !== null && (
+              <TabsContent value="play">
+                <SetPlay setId={setId} version={version} />
+              </TabsContent>
+            )}
+            <TabsContent value="stats">
+              <StatsPane stats={stats} withFiles={setId === null} onImported={refresh} />
             </TabsContent>
           </Tabs>
         )}
+        {deckEmpty && (
+          <div className="px-4">
+            <StatsPane stats={stats} withFiles onImported={refresh} />
+          </div>
+        )}
       </Pane>
-      <Pane title={t('dict.deck.stats.title')}>
-        <StatsPane stats={stats} onImported={refresh} />
-      </Pane>
+      <CardDialog open={newCard} onOpenChange={setNewCard} onSaved={refresh} />
+      <AiSetDialog
+        open={aiSet}
+        onOpenChange={setAiSet}
+        onCreated={(created) => {
+          refresh()
+          onSetChange(created.id)
+        }}
+      />
+      <SetDialog
+        open={dialog !== null}
+        set={dialog === 'rename' ? (current ?? undefined) : undefined}
+        onOpenChange={(open) => !open && setDialog(null)}
+        onSaved={(saved) => {
+          refresh()
+          onSetChange(saved.id)
+        }}
+      />
+      <DeleteSetDialog
+        set={deleting}
+        defaultSet={list.find((s) => s.isDefault)}
+        onOpenChange={(open) => !open && setDeleting(null)}
+        onDeleted={() => {
+          onSetChange(null)
+          refresh()
+        }}
+      />
     </div>
   )
 }

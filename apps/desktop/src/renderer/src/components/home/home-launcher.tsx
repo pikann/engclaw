@@ -5,6 +5,7 @@ import {
   Gamepad2,
   Headphones,
   Languages,
+  Layers,
   type LucideIcon,
   MessageCircle,
   Mic,
@@ -31,6 +32,7 @@ export type LauncherFeature =
   | 'sounds'
   | 'translate'
   | 'dictionary'
+  | 'flashcards'
 
 /** The one thing that needs the user's attention; offline wins over the model notices. */
 export type LauncherNotice =
@@ -49,6 +51,7 @@ const FEATURES: { key: LauncherFeature; icon: LucideIcon }[] = [
   { key: 'sounds', icon: Speech },
   { key: 'translate', icon: Languages },
   { key: 'dictionary', icon: BookOpen },
+  { key: 'flashcards', icon: Layers },
 ]
 
 const ENGLISH_ONLY: readonly LauncherFeature[] = ['game', 'sounds']
@@ -61,6 +64,8 @@ export interface LauncherData {
   offline: boolean
   /** True when there is no AI provider for Converse and Translate. */
   noProvider: boolean
+  /** Flashcards due today; nothing shows while unknown or zero. */
+  flashcardsDue?: number | null
 }
 
 function Notice({ notice, onDownload }: { notice: LauncherNotice; onDownload?: () => void }) {
@@ -129,7 +134,7 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
-          // Seven or more cards would need a third row at the minimum window size (ENGC-223).
+          // Four columns at most; with more than eight cards Home scrolls at the minimum window size.
           dense && '@3xl:grid-cols-4',
         )}
       >
@@ -175,6 +180,15 @@ export function HomeLauncher({
                     )}
                   </span>
                 </span>
+                {key === 'flashcards' && !badge && (data.flashcardsDue ?? 0) > 0 && (
+                  <Badge
+                    variant="secondary"
+                    className="mt-auto"
+                    data-testid="launcher-flashcards-due"
+                  >
+                    {t('dict.deck.dueCount', { count: data.flashcardsDue ?? 0 })}
+                  </Badge>
+                )}
                 {badge && (
                   <Badge
                     variant="outline"

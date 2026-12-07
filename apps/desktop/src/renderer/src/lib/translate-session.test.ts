@@ -11,6 +11,7 @@ import {
   languageLabel,
   selectedWord,
   textDirection,
+  translationCard,
 } from './translate-session'
 
 const done = (sourceLanguage: string | null = 'en', sameLanguage = false): TranslateResult => ({
@@ -438,5 +439,33 @@ describe('handing a result to another window', () => {
       text: 'Hello',
       analysis: { phase: 'done' },
     })
+  })
+})
+
+describe('translationCard', () => {
+  const ran = { text: 'break the ice', source: 'auto', target: 'vi' }
+  it('makes the learning-language side the card and the other its meaning', () => {
+    expect(translationCard(ran, 'en', 'en', { text: 'phá vỡ sự ngượng ngùng' })).toEqual({
+      text: 'break the ice',
+      meaning: 'phá vỡ sự ngượng ngùng',
+      example: null,
+    })
+    expect(
+      translationCard({ text: 'xin chào', source: 'vi', target: 'en-US' }, 'vi', 'en', {
+        text: 'hello',
+      }),
+    ).toEqual({ text: 'hello', meaning: 'xin chào', example: null })
+    expect(
+      translationCard(ran, 'en', 'en', { text: 'x', example: ' Let me break the ice. ' })?.example,
+    ).toBe('Let me break the ice.')
+  })
+  it('offers nothing outside the learning language or for long text', () => {
+    expect(
+      translationCard({ text: 'bonjour', source: 'fr', target: 'vi' }, 'fr', 'en', {
+        text: 'xin chào',
+      }),
+    ).toBeNull()
+    expect(translationCard({ ...ran, text: 'a '.repeat(80) }, 'en', 'en', { text: 'y' })).toBeNull()
+    expect(translationCard(ran, 'en', 'zh', { text: 'y' })).toBeNull()
   })
 })
