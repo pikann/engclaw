@@ -18,7 +18,7 @@ Nothing is downloaded unless you press the button that says how much. If you upg
 
 ![Home with one card per feature](media/home.png)
 
-Home has one card per feature: Practice, Shadowing, Dictation, Converse, Game, IPA learning, Translate and Dictionary (Mandarin learners see the six that support Chinese). Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
+Home has one card per feature: Practice, Shadowing, Dictation, Converse, Game, IPA learning, Translate, Dictionary and Flashcards (Mandarin learners see the ones that support Chinese). The Flashcards card shows how many cards are due. Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
 
 ## First run: download the models
 
@@ -127,6 +127,24 @@ There is no ready-made English pack yet for Bengali, Croatian, Estonian, Filipin
 
 Speex (`.spx`) sounds are kept but cannot be played.
 
+## Flashcards
+
+**Flashcards** keeps the words, phrases and idioms you want to remember, and schedules reviews so each card comes back just before you would forget it. The number of new cards and reviews per day is set in **Settings → General**.
+
+**Adding cards.** Add a word from the Dictionary, a phrase or idiom from a Translate analysis, or the target of a game chapter with **Add card**. You can also make one by hand with **New card**: type the word, phrase or idiom, pick its kind, and add a meaning and a note. A card is one entry however it is capitalised, so _Break the ice_ and _break the ice_ are the same card; if it already exists, Engclaw offers to add that card to the set instead, keeping its review history. A card holds up to 120 characters.
+
+**Sets.** Cards live in sets, such as _My words_ or _Job interview_; one card can be in several sets. Create, rename and delete sets from the list. In a set, **Cards** lets you search, filter by kind, and select cards to move, copy, take out of the set or delete. Deleting a set asks what to do with cards that are in no other set: delete them too, or keep them in another set. Deleted cards leave every set, but their past reviews still count in your stats.
+
+**Review, Quiz and Stats.** **Review** shows each due card; reveal the back (Space) and grade how well you knew it. The back shows the meaning, the note and the examples. **Quiz** asks multiple-choice questions from the set, and **Stats** shows how the set is going.
+
+**Examples.** On the back of a card, or when you edit it, you can add your own example sentence. With an AI provider, **Write examples with AI** writes three examples that fit the card's kind (an idiom is used in its figurative sense) with a translation in the app's language; **Write new examples** replaces them and keeps the ones you wrote yourself. Each example can be heard and deleted.
+
+**New set with AI** (needs an AI provider). Describe what you want to learn, for example _a job interview as a software developer_, and pick a level, a size (10, 20 or 30) and which kinds to include. Engclaw suggests a name and cards with their meanings and an example. Untick the ones you don't want, edit a meaning, or ask for more, then **Create set**. Nothing is saved before that. Cards you already have are linked to the new set instead of copied. A provider may refuse a topic; the app then says so.
+
+**Play** (English cards). Every set has a pronunciation game: each English card is a chapter of the Game, said five times to pass, with up to three stars. The tab shows how many cards you have passed, and **Start playing** or **Keep playing** takes you to the next card. Cards in other languages are skipped. If you turn on **Count game passes as reviews** in **Settings → General**, passing a card also counts as a review graded Good.
+
+**What is sent:** for examples, the card's text, kind, language and meaning; for a new set, your description, level, size and kinds, plus the cards already suggested so they are not repeated. Your cards and reviews otherwise stay on your computer.
+
 ## Translate (optional)
 
 Translate works with the AI provider you set up in **Settings → AI provider**.
@@ -182,11 +200,11 @@ The recording of your latest spoken message is kept only in memory for this, and
 
 ## Settings
 
-- **General**: interface language, practice voice, pronunciation feedback in Converse, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, running setup again.
+- **General**: interface language, practice voice, pronunciation feedback in Converse, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, counting game passes as reviews, running setup again.
 - **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.
-- **AI provider**: provider setup for Converse, Translate and Shadowing translation.
+- **AI provider**: provider setup for Converse, Translate, Shadowing translation, and AI examples and sets in Flashcards.
 - **Privacy**: what stays on your device and the only connections the app makes.
 - **Licenses**: third-party notices.
 - **Delete all data** removes history, translations, recordings and preferences. Downloaded models are kept.

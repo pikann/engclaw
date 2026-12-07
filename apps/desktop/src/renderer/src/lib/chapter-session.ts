@@ -2,16 +2,15 @@ import type { Attempt, ChapterRun } from '@engclaw/game'
 import type { GameProgressEntry, PronunciationResult } from '@engclaw/ipc-contract'
 import type { ChapterAttemptSummary } from '@/lib/ask-agent'
 
+/** A best result without the chapter number, so a flashcard's run fits too. */
+type Best = Omit<GameProgressEntry, 'order'>
+
 export interface ChapterSnapshot {
   run: ChapterRun
   last: { attempt: Attempt; result: PronunciationResult; samples: Float32Array } | null
   summaries: ChapterAttemptSummary[]
-  best: GameProgressEntry | null
-  outcome: {
-    previous: GameProgressEntry | null
-    progress: GameProgressEntry
-    improved: boolean
-  } | null
+  best: Best | null
+  outcome: { previous: Best | null; progress: Best; improved: boolean } | null
 }
 
 const snapshots = new Map<string, ChapterSnapshot>()

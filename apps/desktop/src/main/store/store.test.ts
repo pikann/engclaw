@@ -41,6 +41,17 @@ describe('store', () => {
     expect(store.history.list()[0]).toMatchObject({ voice: 'af_heart' })
   })
 
+  it('history keeps the flashcard set an attempt was made in', () => {
+    store.history.save(attempt({ setId: 4 }))
+    store.history.save(attempt())
+    expect(
+      store.history
+        .list()
+        .map((a) => a.setId ?? null)
+        .sort(),
+    ).toEqual([4, null])
+  })
+
   it('history persists across restarts', () => {
     const saved = store.history.save(attempt({ audio: tone() }))
     store.db.close()
@@ -142,6 +153,7 @@ describe('store', () => {
       theme: 'system',
       newCardsPerDay: 20,
       reviewsPerDay: 200,
+      gamePassReviews: false,
       wordImages: true,
       captionsVisible: true,
       pronunciationFeedback: 'balanced',
@@ -165,6 +177,7 @@ describe('store', () => {
       theme: 'system',
       newCardsPerDay: 20,
       reviewsPerDay: 200,
+      gamePassReviews: false,
       wordImages: true,
       captionsVisible: false,
       pronunciationFeedback: 'balanced',

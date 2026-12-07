@@ -1,8 +1,7 @@
 import { LookupLanguage, useForeignWords, useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useSearchParams } from 'react-router'
-import { Flashcards } from '@/components/dictionary/flashcards'
+import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { RootFamily } from '@/components/dictionary/root-family'
 import { RootsBrowser } from '@/components/dictionary/roots-browser'
 import { SearchPane } from '@/components/dictionary/search-pane'
@@ -31,6 +30,11 @@ const toId = (raw: string | null): number | null => {
 export function DictionaryPage() {
   const learning = useLearningLanguage()
   const [params] = useSearchParams()
+  // Flashcards moved to their own page (ENGC-270); old links go there before anything renders.
+  if (params.get('section') === 'flashcards') {
+    const drill = toId(params.get('drill'))
+    return <Navigate replace to={drill === null ? '/flashcards' : `/flashcards?drill=${drill}`} />
+  }
   const asked = params.get('lang')
   const language = asked === 'en' || asked === 'zh' ? asked : learning
   return (
@@ -43,7 +47,7 @@ export function DictionaryPage() {
 /** Dictionary (IA doc §5): search · word page · roots and family, plus the roots explorer. */
 function Dictionary() {
   const language = useLearningLanguage()
-  // Roots lists and flashcards belong to what is being learned.
+  // Roots lists belong to what is being learned.
   const foreign = useForeignWords()
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -56,12 +60,7 @@ function Dictionary() {
 
   const sectionParam = params.get('section')
   const section =
-    language === 'zh' || foreign
-      ? 'search'
-      : sectionParam === 'roots' || sectionParam === 'flashcards'
-        ? sectionParam
-        : 'search'
-  const drillRootId = toId(params.get('drill'))
+    language === 'zh' || foreign ? 'search' : sectionParam === 'roots' ? sectionParam : 'search'
   const wordId = toId(params.get('word'))
   const rootParam = toId(params.get('root'))
   const word = useDictionaryWord(section === 'search' ? wordId : null)
@@ -106,7 +105,7 @@ function Dictionary() {
     setPageTab('roots')
     go({ root: String(id) })
   }
-  const drill = (id: number) => go({ section: 'flashcards', drill: String(id) })
+  const drill = (id: number) => navigate(`/flashcards?drill=${id}`)
   const practice = (text: string) => navigate('/practice', { state: { practiceText: text } })
 
   const spelled = wordId === null ? params.get('q') : null
@@ -154,7 +153,7 @@ function Dictionary() {
     <div className="flex h-full flex-col" data-testid="dictionary-page">
       <Tabs
         value={section}
-        onValueChange={(v) => go({ section: v === 'search' ? null : v, drill: null })}
+        onValueChange={(v) => go({ section: v === 'search' ? null : v })}
         className="min-h-0 flex-1 gap-0"
       >
         <div className="border-b px-4 py-2">
@@ -165,11 +164,6 @@ function Dictionary() {
             {language !== 'zh' && !foreign && (
               <TabsTrigger value="roots" data-testid="dictionary-tab-roots">
                 {t('dict.section.roots')}
-              </TabsTrigger>
-            )}
-            {language !== 'zh' && !foreign && (
-              <TabsTrigger value="flashcards" data-testid="dictionary-tab-flashcards">
-                {t('dict.section.flashcards')}
               </TabsTrigger>
             )}
           </TabsList>
@@ -228,10 +222,6 @@ function Dictionary() {
             layout={layout}
             onDrill={drill}
           />
-        </TabsContent>
-
-        <TabsContent value="flashcards" className="min-h-0 flex-1">
-          <Flashcards drillRootId={drillRootId} onDrillExit={() => go({ drill: null })} />
         </TabsContent>
       </Tabs>
     </div>

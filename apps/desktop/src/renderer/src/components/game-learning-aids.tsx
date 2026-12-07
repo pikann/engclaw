@@ -36,12 +36,15 @@ function SpeechError({
 export function TargetAudioActions({
   text,
   silenced = false,
+  extra,
   ask,
   onPlaybackStart,
   onPlaybackStop,
 }: {
   text: string
   silenced?: boolean
+  /** More actions on the target, after "Hear it". */
+  extra?: ReactNode
   ask?: ReactNode
   onPlaybackStart?: (playback: Playback) => void
   onPlaybackStop?: () => void
@@ -73,6 +76,7 @@ export function TargetAudioActions({
           )}
           {t('reference.hear')}
         </Button>
+        {extra}
         <div className="min-h-8" data-testid="ask-slot">
           {ask}
         </div>

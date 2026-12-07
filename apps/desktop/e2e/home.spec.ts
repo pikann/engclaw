@@ -9,7 +9,15 @@ import { electron } from './electron'
 import { configureProvider } from './support/converse'
 import { chooseLearningLanguage } from './support/learning-language'
 
-const FEATURES = ['practice', 'shadowing', 'converse', 'game', 'sounds', 'dictionary'] as const
+const FEATURES = [
+  'practice',
+  'shadowing',
+  'converse',
+  'game',
+  'sounds',
+  'dictionary',
+  'flashcards',
+] as const
 
 const profile = () => mkdtempSync(join(tmpdir(), 'engclaw-e2e-'))
 

@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Her çalışma gününde kaç yeni kelime tanıtılacağı (gün sabah 4'te başlar).",
     "reviewsPerDay": "Günlük kart tekrarı",
     "reviewsPerDayHint": "Zaten bildiğiniz kelimelerin tekrar sayısı için üst sınır.",
+    "gamePassReviews": "Oyunda geçilen kartları tekrar say",
+    "gamePassReviewsHint": "Bir setin telaffuz oyununda bir kartı geçmek, “İyi” tekrarı olarak da sayılır.",
     "llm": {
       "title": "Yapay zekâ sağlayıcısı",
       "intro": "Seçtiğiniz sağlayıcı konuşma metnini ve kısa telaffuz özetlerini alır. Shadowing çevirisini açarsanız altyazı metnini de alır. Ses bu cihazda kalır.",
@@ -399,6 +401,7 @@
       "game": "Oyun",
       "sounds": "UFA öğrenme",
       "dictionary": "Sözlük",
+      "flashcards": "Kartlar",
       "history": "Geçmiş",
       "models": "Modeller",
       "settings": "Ayarlar",
@@ -699,6 +702,7 @@
         "sounds": "İngilizcenin seslerini tek tek öğrenin.",
         "dictionary": "Kelimelere bakın ve kartlarınızı tekrar edin.",
         "dictionaryZh": "Çince kelimelere ve pinyin'e bakın.",
+        "flashcards": "Kelimeleri, ifadeleri ve deyimleri setler hâlinde tekrar edin.",
         "translate": "Yapay zekâ sağlayıcınızla çevirin veya düzeltin."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Desteniz boş. Bir kelime veya kök sayfasından kelime ekleyin.",
       "drilling": "Bir kök çalışılıyor",
       "drillExit": "Tüm kartlara dön",
+      "drillEnglishOnly": "Köke göre alıştırma yalnızca İngilizce kelimeler için var. Tüm kartlarınız gösteriliyor.",
       "parts": "Kelime parçaları",
       "card": "Kart",
+      "pickSet": "Bir set seçin",
+      "addsTo": "“{{set}}” setine ekler",
+      "examples": "Örnekler",
+      "kind": {
+        "word": "Kelime",
+        "phrase": "İfade",
+        "idiom": "Deyim"
+      },
+      "tab": {
+        "review": "Tekrar",
+        "quiz": "Sınav",
+        "cards": "Kartlar",
+        "play": "Oyna",
+        "stats": "İstatistikler"
+      },
+      "sets": {
+        "title": "Setler",
+        "allCards": "Tüm kartlar",
+        "defaultName": "Kelimelerim",
+        "cardCount_one": "{{count}} kart",
+        "cardCount_other": "{{count}} kart",
+        "summary": "{{cards}} · {{mastery}} öğrenildi",
+        "new": "Yeni set",
+        "newTitle": "Yeni set",
+        "newHint": "Sete bir ad ve isterseniz bir açıklama verin.",
+        "renameTitle": "Seti yeniden adlandır",
+        "name": "Ad",
+        "description": "Açıklama (isteğe bağlı)",
+        "create": "Set oluştur",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "rename": "Yeniden adlandır",
+        "delete": "Seti sil",
+        "deleteTitle": "“{{name}}” silinsin mi?",
+        "deleteNoCards": "Bu setteki her kart başka bir sette de var, bu yüzden hiçbir kart silinmez.",
+        "deleteBody_one": "{{count}} kart başka hiçbir sette yok. Onu da silin veya “{{set}}” setinde tutun.",
+        "deleteBody_other": "{{count}} kart başka hiçbir sette yok. Onları da silin veya “{{set}}” setinde tutun.",
+        "deleteKeep": "Kartları “{{set}}” setinde tut",
+        "deleteWithCards_one": "Seti ve {{count}} kartı sil",
+        "deleteWithCards_other": "Seti ve {{count}} kartı sil",
+        "empty": "Bu sette henüz kart yok. Sözlük'ten kelime, Çeviri'den ifade ve deyim ekleyin.",
+        "search": "Kartlarda ara",
+        "kindFilter": "Kart türü",
+        "kindAll": "Tüm türler",
+        "actions": "Seçili kartlar",
+        "selectAll": "Tümünü seç",
+        "selected_one": "{{count}} seçili",
+        "selected_other": "{{count}} seçili",
+        "moveTo": "Şuraya taşı",
+        "copyTo": "Şuraya kopyala",
+        "removeFromSet": "Setten çıkar",
+        "deleteCards": "Sil",
+        "moved_one": "{{count}} kart “{{set}}” setine taşındı.",
+        "moved_other": "{{count}} kart “{{set}}” setine taşındı.",
+        "copied_one": "{{count}} kart “{{set}}” setine kopyalandı.",
+        "copied_other": "{{count}} kart “{{set}}” setine kopyalandı.",
+        "removed_one": "{{count}} kart bu setten çıkarıldı.",
+        "removed_other": "{{count}} kart bu setten çıkarıldı.",
+        "deleted_one": "{{count}} kart silindi.",
+        "deleted_other": "{{count}} kart silindi.",
+        "noMatch": "Eşleşen kart yok.",
+        "lastTitle_one": "{{count}} kart başka hiçbir sette yok",
+        "lastTitle_other": "{{count}} kart başka hiçbir sette yok",
+        "deleteCardsTitle_one": "{{count}} kart silinsin mi?",
+        "deleteCardsTitle_other": "{{count}} kart silinsin mi?",
+        "deleteCardsBody": "Silinen kartlar tüm setlerden çıkar. Önceki tekrarlar istatistiklerinizde sayılmaya devam eder.",
+        "keepCards": "Tut",
+        "deleteCardsConfirm_one": "{{count}} kartı sil",
+        "deleteCardsConfirm_other": "{{count}} kartı sil"
+      },
+      "cardForm": {
+        "newTitle": "Yeni kart",
+        "editTitle": "Kartı düzenle",
+        "hint": "Anlamı ve bir notuyla bir kelime, ifade veya deyim.",
+        "text": "Kelime, ifade veya deyim",
+        "kind": "Tür",
+        "set": "Set",
+        "meaning": "Anlam",
+        "note": "Not (isteğe bağlı)",
+        "tooLong": "Bir kart en fazla {{max}} karakter olabilir. Daha kısa bir ifade kaydedin.",
+        "alreadyInSet": "Bu kart zaten o sette.",
+        "duplicate": "“{{text}}” zaten bir kart ({{sets}} içinde). Bunun yerine o kart “{{set}}” setine eklensin mi? Tekrar geçmişi korunur.",
+        "addExisting": "“{{set}}” setine ekle",
+        "add": "Kart ekle",
+        "addToFlashcards": "Kartlara ekle",
+        "added": "Kartlara eklendi",
+        "editLabel": "“{{text}}” düzenle"
+      },
+      "ai": {
+        "write": "Yapay zekâyla örnek yaz",
+        "rewrite": "Yeni örnekler yaz",
+        "writing": "Örnekler yazılıyor…",
+        "noProvider": "Örnek yazmak için bir yapay zekâ sağlayıcısı ayarlayın.",
+        "badOutput": "Örnekler okunamadı. Tekrar deneyin.",
+        "notFound": "Bu kart silindi.",
+        "delete": "“{{text}}” örneğini sil",
+        "ownLabel": "Kendi örnek cümleniz",
+        "add": "Ekle"
+      },
+      "aiSet": {
+        "open": "Yapay zekâyla yeni set",
+        "title": "Yapay zekâyla yeni set",
+        "hint": "Ne öğrenmek istediğinizi anlatın, yapay zekâ kelime, ifade ve deyim önersin. Seti oluşturana kadar hiçbir şey kaydedilmez.",
+        "topic": "Ne öğrenmek istiyorsunuz?",
+        "topicPlaceholder": "Örneğin: yazılım geliştirici olarak iş görüşmesi",
+        "level": "Seviye",
+        "levels": {
+          "beginner": "Başlangıç",
+          "intermediate": "Orta",
+          "advanced": "İleri"
+        },
+        "size": "Boyut",
+        "mix": "Dahil et",
+        "write": "Kart öner",
+        "writing": "Kartlar öneriliyor…",
+        "chosen_one": "{{total}} karttan {{count}} seçildi",
+        "chosen_other": "{{total}} karttan {{count}} seçildi",
+        "more": "Daha fazla öner",
+        "meaningOf": "“{{text}}” anlamı",
+        "create_one": "{{count}} kartla set oluştur",
+        "create_other": "{{count}} kartla set oluştur",
+        "noProvider": "Yapay zekâyla set oluşturmak için bir yapay zekâ sağlayıcısı ayarlayın.",
+        "badOutput": "Öneriler okunamadı. Tekrar deneyin.",
+        "refused": "Yapay zekâ sağlayıcısı bu konuda set oluşturmak istemedi. Başka bir konu deneyin."
+      },
+      "play": {
+        "summary": "Telaffuz oyununda {{total}} karttan {{passed}} kart geçildi",
+        "start": "Oynamaya başla",
+        "continue": "Oynamaya devam et",
+        "notYet": "Henüz geçilmedi",
+        "unavailable": "Telaffuz oyunu şimdilik yalnızca İngilizce kartlar için var.",
+        "someUnavailable": "Diğer dillerdeki kartlar atlanır: oyun şimdilik yalnızca İngilizce.",
+        "missing": "Bu kart artık sette değil.",
+        "back": "Sete dön",
+        "title": "{{set}} · kart {{n}}/{{total}}",
+        "complete": "Kart geçildi",
+        "next": "Sonraki kart",
+        "last": "Bu, setteki son kart."
+      },
       "stats": {
         "title": "İlerleme",
         "total": "Kartlar",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Yapay zekâ sağlayıcısı çok geç kaldı",
       "timeoutBody": "Hiçbir şey kaybolmadı. Tekrar deneyin.",
       "failedTitle": "Olmadı",
-      "failedBody": "Yapay zekâ sağlayıcısı yanıt veremedi. Tekrar deneyin."
+      "failedBody": "Yapay zekâ sağlayıcısı yanıt veremedi. Tekrar deneyin.",
+      "tooLongTitle": "Metin analiz için çok uzun",
+      "tooLongBody": "Tek seferde en fazla 2.000 karakter analiz edin. Metni kısaltın veya parça parça analiz edin.",
+      "badOutputTitle": "Analiz okunamadı",
+      "badOutputBody": "Yapay zekâ sağlayıcısının yanıtı beklenen biçimde değildi. Tekrar deneyin veya daha kısa bir metin kullanın."
     },
     "history": {
       "title": "Geçmiş",
@@ -1319,7 +1467,8 @@
       "clear": "Tümünü temizle",
       "deleteOf": "Sil: {{text}}",
       "correction": "Düzeltme",
-      "close": "Kapat"
+      "close": "Kapat",
+      "analysis": "Analiz"
     },
     "quick": {
       "title": "Hızlı çeviri",
@@ -1329,7 +1478,8 @@
       "back": "Geri",
       "openDictionary": "Sözlükte aç",
       "hint": "Esc kapatır",
-      "floating": "Hızlı çeviri"
+      "floating": "Hızlı çeviri",
+      "analyze": "Analiz et"
     },
     "access": {
       "title": "Hızlı erişim",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Ekran kenarında, diğer pencerelerin üstünde küçük bir düğme.",
       "floatingUnsupported": "Wayland’da yok: pencereler konumlandırılamaz veya üstte tutulamaz.",
       "login": "Oturum açınca başlat",
-      "loginHint": "Pencere açmadan tepside başlar."
+      "loginHint": "Pencere açmadan tepside başlar.",
+      "defaultAction": "Hızlı pencere şununla açılır",
+      "defaultActionHint": "Hızlı pencere boş açıldığında metninizle ne yapar."
+    },
+    "analysis": {
+      "run": "Analiz et",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Bir cümleyi veya paragrafı analiz edin",
+      "emptyBody": "Dilbilgisini, deyimleri, phrasal verb'leri, faydalı ifadeleri, zor kelimeleri ve kullanım bağlamını görün.",
+      "tooLong": "Analiz en fazla {{max}} karakter alır.",
+      "ready": "Analiz hazır.",
+      "overview": "Genel bakış",
+      "register": "Üslup: {{value}}",
+      "tone": "Ton: {{value}}",
+      "summary": "Paragraf özeti",
+      "sentences": "Cümleler",
+      "sentence": "Cümle {{n}}",
+      "section": {
+        "grammar": "Dilbilgisi",
+        "idioms": "Deyimler ve phrasal verb'ler",
+        "phrases": "İfadeler ve eşdizimler",
+        "vocabulary": "Kelime dağarcığı",
+        "context": "Bağlam ve kültür"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Kelimesi kelimesine: {{literal}}",
+      "nothing": "Bu cümlede dikkat çeken bir şey yok.",
+      "showItem": "Açıklamayı göster",
+      "hear": "Dinle",
+      "hearSentence": "Cümleyi dinle",
+      "hearAll": "Tüm metni dinle",
+      "ask": "Ajana sor"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Cümleyi yeniden oynat",
       "dictation.enter": "Kontrol et → Sonraki cümle",
       "dictation.nextBlank": "Sonraki boşluk",
-      "app.shortcuts": "Klavye kısayolları"
+      "app.shortcuts": "Klavye kısayolları",
+      "translate.analyze": "Analiz et"
     }
   }
 }

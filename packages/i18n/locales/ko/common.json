@@ -236,6 +236,8 @@
     "newCardsPerDayHint": "학습일마다 새로 보여 줄 단어 수입니다(하루는 오전 4시에 시작).",
     "reviewsPerDay": "하루 카드 복습 수",
     "reviewsPerDayHint": "이미 아는 단어의 복습 횟수 상한입니다.",
+    "gamePassReviews": "게임 통과를 복습으로 계산",
+    "gamePassReviewsHint": "세트의 발음 게임에서 카드를 통과하면 '좋음' 복습으로도 계산됩니다.",
     "llm": {
       "title": "AI 제공자",
       "intro": "선택한 제공자는 대화 텍스트와 짧은 발음 요약을 받습니다. 쉐도잉 번역을 켜면 자막 텍스트도 받습니다. 오디오는 이 기기에 남습니다.",
@@ -395,6 +397,7 @@
       "game": "게임",
       "sounds": "IPA 학습",
       "dictionary": "사전",
+      "flashcards": "카드",
       "history": "기록",
       "models": "모델",
       "settings": "설정",
@@ -694,6 +697,7 @@
         "sounds": "영어의 소리를 하나씩 배우세요.",
         "dictionary": "단어를 찾아보고 카드를 복습하세요.",
         "dictionaryZh": "중국어 단어와 병음을 찾아보세요.",
+        "flashcards": "단어, 구문, 관용구를 세트별로 복습하세요.",
         "translate": "AI 제공업체로 번역하거나 교정하세요."
       },
       "notice": {
@@ -926,8 +930,135 @@
       "empty": "덱이 비어 있습니다. 단어 페이지나 어근 페이지에서 단어를 추가하세요.",
       "drilling": "어근 하나를 집중 연습 중",
       "drillExit": "모든 카드로 돌아가기",
+      "drillEnglishOnly": "어근별 연습은 영어 단어에만 있습니다. 모든 카드를 표시합니다.",
       "parts": "단어 구성",
       "card": "카드",
+      "pickSet": "세트 선택",
+      "addsTo": "'{{set}}'에 추가",
+      "examples": "예문",
+      "kind": {
+        "word": "단어",
+        "phrase": "구문",
+        "idiom": "관용구"
+      },
+      "tab": {
+        "review": "복습",
+        "quiz": "퀴즈",
+        "cards": "카드",
+        "play": "게임",
+        "stats": "통계"
+      },
+      "sets": {
+        "title": "세트",
+        "allCards": "모든 카드",
+        "defaultName": "내 단어",
+        "cardCount_other": "카드 {{count}}장",
+        "summary": "{{cards}} · {{mastery}} 숙달",
+        "new": "새 세트",
+        "newTitle": "새 세트",
+        "newHint": "세트 이름을 정하고, 원하면 설명도 추가하세요.",
+        "renameTitle": "세트 이름 바꾸기",
+        "name": "이름",
+        "description": "설명(선택)",
+        "create": "세트 만들기",
+        "save": "저장",
+        "cancel": "취소",
+        "rename": "이름 바꾸기",
+        "delete": "세트 삭제",
+        "deleteTitle": "'{{name}}'을(를) 삭제할까요?",
+        "deleteNoCards": "이 세트의 카드는 모두 다른 세트에도 있으므로 카드는 삭제되지 않습니다.",
+        "deleteBody_other": "카드 {{count}}장이 다른 세트에 없습니다. 함께 삭제하거나 '{{set}}'에 남겨 두세요.",
+        "deleteKeep": "카드를 '{{set}}'에 남기기",
+        "deleteWithCards_other": "세트와 카드 {{count}}장 삭제",
+        "empty": "이 세트에는 아직 카드가 없습니다. 사전에서 단어를, 번역에서 구문과 관용구를 추가하세요.",
+        "search": "카드 검색",
+        "kindFilter": "카드 종류",
+        "kindAll": "모든 종류",
+        "actions": "선택한 카드",
+        "selectAll": "모두 선택",
+        "selected_other": "{{count}}개 선택됨",
+        "moveTo": "이동",
+        "copyTo": "복사",
+        "removeFromSet": "세트에서 빼기",
+        "deleteCards": "삭제",
+        "moved_other": "카드 {{count}}장을 '{{set}}'(으)로 옮겼습니다.",
+        "copied_other": "카드 {{count}}장을 '{{set}}'에 복사했습니다.",
+        "removed_other": "카드 {{count}}장을 이 세트에서 뺐습니다.",
+        "deleted_other": "카드 {{count}}장을 삭제했습니다.",
+        "noMatch": "일치하는 카드가 없습니다.",
+        "lastTitle_other": "카드 {{count}}장이 다른 세트에 없음",
+        "deleteCardsTitle_other": "카드 {{count}}장을 삭제할까요?",
+        "deleteCardsBody": "삭제한 카드는 모든 세트에서 사라집니다. 이전 복습 기록은 통계에 계속 반영됩니다.",
+        "keepCards": "유지",
+        "deleteCardsConfirm_other": "카드 {{count}}장 삭제"
+      },
+      "cardForm": {
+        "newTitle": "새 카드",
+        "editTitle": "카드 편집",
+        "hint": "단어, 구문 또는 관용구와 그 뜻, 메모.",
+        "text": "단어, 구문 또는 관용구",
+        "kind": "종류",
+        "set": "세트",
+        "meaning": "뜻",
+        "note": "메모(선택)",
+        "tooLong": "카드는 최대 {{max}}자까지 입력할 수 있습니다. 더 짧은 표현으로 저장하세요.",
+        "alreadyInSet": "이 카드는 이미 그 세트에 있습니다.",
+        "duplicate": "'{{text}}'은(는) 이미 카드에 있습니다({{sets}}). 대신 그 카드를 '{{set}}'에 추가할까요? 복습 기록이 유지됩니다.",
+        "addExisting": "'{{set}}'에 추가",
+        "add": "카드 추가",
+        "addToFlashcards": "카드에 추가",
+        "added": "카드에 추가됨",
+        "editLabel": "'{{text}}' 편집"
+      },
+      "ai": {
+        "write": "AI로 예문 쓰기",
+        "rewrite": "새 예문 쓰기",
+        "writing": "예문을 쓰는 중…",
+        "noProvider": "예문을 쓰려면 AI 제공자를 설정하세요.",
+        "badOutput": "예문을 읽지 못했습니다. 다시 시도하세요.",
+        "notFound": "이 카드는 삭제되었습니다.",
+        "delete": "예문 '{{text}}' 삭제",
+        "ownLabel": "나만의 예문",
+        "add": "추가"
+      },
+      "aiSet": {
+        "open": "AI로 새 세트",
+        "title": "AI로 새 세트",
+        "hint": "배우고 싶은 내용을 설명하면 AI가 단어, 구문, 관용구를 제안합니다. 세트를 만들기 전에는 아무것도 저장되지 않습니다.",
+        "topic": "무엇을 배우고 싶나요?",
+        "topicPlaceholder": "예: 소프트웨어 개발자 채용 면접",
+        "level": "수준",
+        "levels": {
+          "beginner": "초급",
+          "intermediate": "중급",
+          "advanced": "고급"
+        },
+        "size": "크기",
+        "mix": "포함",
+        "write": "카드 제안",
+        "writing": "카드를 제안하는 중…",
+        "chosen_other": "{{total}}개 중 {{count}}개 선택",
+        "more": "더 제안",
+        "meaningOf": "'{{text}}'의 뜻",
+        "create_other": "카드 {{count}}장으로 세트 만들기",
+        "noProvider": "AI로 세트를 만들려면 AI 제공자를 설정하세요.",
+        "badOutput": "제안을 읽지 못했습니다. 다시 시도하세요.",
+        "refused": "AI 제공자가 이 주제로 세트 만들기를 거부했습니다. 다른 주제를 시도하세요."
+      },
+      "play": {
+        "summary": "발음 게임에서 카드 {{total}}장 중 {{passed}}장 통과",
+        "start": "게임 시작",
+        "continue": "계속하기",
+        "notYet": "아직 통과 안 함",
+        "unavailable": "발음 게임은 현재 영어 카드에서만 할 수 있습니다.",
+        "someUnavailable": "다른 언어 카드는 제외됩니다. 게임은 현재 영어만 지원합니다.",
+        "missing": "이 카드는 더 이상 세트에 없습니다.",
+        "back": "세트로 돌아가기",
+        "title": "{{set}} · 카드 {{n}}/{{total}}",
+        "complete": "카드 통과",
+        "next": "다음 카드",
+        "last": "세트의 마지막 카드입니다."
+      },
       "stats": {
         "title": "진행 상황",
         "total": "카드",
@@ -1294,7 +1425,11 @@
       "timeoutTitle": "AI 제공업체의 응답이 너무 오래 걸렸습니다",
       "timeoutBody": "잃은 것은 없습니다. 다시 시도하세요.",
       "failedTitle": "실패했습니다",
-      "failedBody": "AI 제공업체가 답하지 못했습니다. 다시 시도하세요."
+      "failedBody": "AI 제공업체가 답하지 못했습니다. 다시 시도하세요.",
+      "tooLongTitle": "텍스트가 너무 길어 분석할 수 없습니다",
+      "tooLongBody": "한 번에 최대 2,000자까지 분석하세요. 텍스트를 줄이거나 나눠서 분석하세요.",
+      "badOutputTitle": "분석 결과를 읽지 못했습니다",
+      "badOutputBody": "AI 제공자의 응답이 예상한 형식이 아니었습니다. 다시 시도하거나 더 짧은 텍스트를 사용하세요."
     },
     "history": {
       "title": "기록",
@@ -1305,7 +1440,8 @@
       "clear": "모두 지우기",
       "deleteOf": "삭제: {{text}}",
       "correction": "교정",
-      "close": "닫기"
+      "close": "닫기",
+      "analysis": "분석"
     },
     "quick": {
       "title": "빠른 번역",
@@ -1315,7 +1451,8 @@
       "back": "뒤로",
       "openDictionary": "사전에서 열기",
       "hint": "Esc로 닫기",
-      "floating": "빠른 번역"
+      "floating": "빠른 번역",
+      "analyze": "분석"
     },
     "access": {
       "title": "빠른 실행",
@@ -1336,7 +1473,40 @@
       "floatingHint": "화면 가장자리에서 다른 창 위에 뜨는 작은 버튼입니다.",
       "floatingUnsupported": "Wayland에서는 사용할 수 없습니다. 창을 배치하거나 맨 위에 둘 수 없습니다.",
       "login": "로그인할 때 시작",
-      "loginHint": "창을 열지 않고 트레이에서 시작합니다."
+      "loginHint": "창을 열지 않고 트레이에서 시작합니다.",
+      "defaultAction": "빠른 창 시작 화면",
+      "defaultActionHint": "빠른 창이 빈 상태로 열릴 때 텍스트를 어떻게 처리할지 정합니다."
+    },
+    "analysis": {
+      "run": "분석",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "문장이나 단락 분석",
+      "emptyBody": "문법, 관용구, 구동사, 유용한 표현, 어려운 단어, 쓰이는 맥락을 확인하세요.",
+      "tooLong": "분석은 최대 {{max}}자까지 가능합니다.",
+      "ready": "분석이 완료되었습니다.",
+      "overview": "개요",
+      "register": "문체: {{value}}",
+      "tone": "어조: {{value}}",
+      "summary": "단락 요약",
+      "sentences": "문장",
+      "sentence": "문장 {{n}}",
+      "section": {
+        "grammar": "문법",
+        "idioms": "관용구와 구동사",
+        "phrases": "표현과 연어",
+        "vocabulary": "어휘",
+        "context": "맥락과 문화"
+      },
+      "kind": {
+        "phrasal_verb": "구동사"
+      },
+      "literal": "직역: {{literal}}",
+      "nothing": "이 문장에는 특별히 짚을 점이 없습니다.",
+      "showItem": "설명 보기",
+      "hear": "듣기",
+      "hearSentence": "문장 듣기",
+      "hearAll": "전체 텍스트 듣기",
+      "ask": "에이전트에게 묻기"
     }
   },
   "shortcuts": {
@@ -1375,7 +1545,8 @@
       "dictation.replayKey": "문장 다시 재생",
       "dictation.enter": "확인 → 다음 문장",
       "dictation.nextBlank": "다음 빈칸",
-      "app.shortcuts": "키보드 단축키"
+      "app.shortcuts": "키보드 단축키",
+      "translate.analyze": "분석"
     }
   }
 }

@@ -18,13 +18,42 @@ import type {
   LearningLanguage,
   TextAnalysisSuccess,
 } from '@engclaw/ipc-contract'
+import { AddCardButton, type CardDraft } from '@/components/flashcards/card-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { playPcm } from '@/lib/audio/playback'
+import { useLearningLanguage } from '@/lib/learning-language'
 import { dictionaryLanguage, textDirection } from '@/lib/translate-session'
 import { useAskAgent } from '@/lib/use-ask-agent'
 import { useWordLookup } from '@/lib/word-lookup'
 import { cn } from '@/lib/utils'
+
+const CARD_KINDS: Partial<Record<AnalysisItemKind, CardDraft['kind']>> = {
+  idiom: 'idiom',
+  phrasal_verb: 'phrase',
+  phrase: 'phrase',
+  collocation: 'phrase',
+  vocabulary: 'word',
+}
+
+/**
+ * A flashcard for an idiom, phrase, collocation or word of the analysis: its words in the text, the
+ * explanation as meaning, the item's name as a note when it differs, and its example. Null for
+ * grammar and context notes, and for items not tied to words.
+ */
+export function cardDraftOf(item: AnalysisItem, language: string): CardDraft | null {
+  const kind = CARD_KINDS[item.kind]
+  const text = item.text.trim()
+  if (!kind || !text) return null
+  return {
+    text,
+    kind: kind === 'phrase' && !/\s/u.test(text) ? 'word' : kind,
+    language,
+    meaning: item.explanation || null,
+    note: item.title.trim().toLowerCase() === text.toLowerCase() ? null : item.title,
+    examples: item.example ? [{ text: item.example, translation: null, source: 'ai' }] : [],
+  }
+}
 
 /** The sections in the order they are shown; a section with no items is left out. */
 export const SECTIONS = [
@@ -197,8 +226,11 @@ function ItemCard({
   const { t } = useTranslation()
   const lookup = useWordLookup()
   const { active, setActive, language, dictionary, hear, compact, itemId } = shared
+  const learning = useLearningLanguage()
   const lit = active === item.index
   const words = item.text || item.title
+  // Cards are for what is being learned.
+  const draft = dictionary === learning ? cardDraftOf(item, learning) : null
   return (
     <li
       id={itemId(item.index)}
@@ -276,6 +308,7 @@ function ItemCard({
             {t('translator.analysis.hear')}
           </Button>
         )}
+        {draft && <AddCardButton draft={draft} />}
         {!compact && <AskButton item={item} sentence={sentence} />}
       </div>
     </li>

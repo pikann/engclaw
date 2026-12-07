@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Maneno mapya mangapi hutambulishwa kila siku ya kujifunza (siku huanza saa 4:00 asubuhi).",
     "reviewsPerDay": "Marudio ya kadi kwa siku",
     "reviewsPerDayHint": "Kikomo cha juu cha marudio ya maneno unayoyajua tayari.",
+    "gamePassReviews": "Hesabu kadi zilizopita kwenye mchezo kama marudio",
+    "gamePassReviewsHint": "Kupita kadi kwenye mchezo wa matamshi wa kundi pia kunahesabiwa kama rudio la \"Nzuri\".",
     "llm": {
       "title": "Mtoa huduma wa AI",
       "intro": "Mtoa huduma utakayemchagua hupokea maandishi ya mazungumzo na muhtasari wa matamshi. Pia hupokea manukuu ukiwasha tafsiri ya Shadowing. Sauti hubaki kwenye kifaa hiki.",
@@ -399,6 +401,7 @@
       "game": "Mchezo",
       "sounds": "Jifunze IPA",
       "dictionary": "Kamusi",
+      "flashcards": "Kadi",
       "history": "Historia",
       "models": "Miundo",
       "settings": "Mipangilio",
@@ -699,6 +702,7 @@
         "sounds": "Jifunze sauti za Kiingereza moja baada ya nyingine.",
         "dictionary": "Tafuta maneno na rudia kadi zako.",
         "dictionaryZh": "Tafuta maneno ya Kichina na pinyin.",
+        "flashcards": "Rudia maneno, virai na nahau kwa makundi.",
         "translate": "Tafsiri au sahihisha kwa mtoa huduma wako wa AI."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Seti yako haina kitu. Ongeza maneno kutoka ukurasa wa neno au mzizi.",
       "drilling": "Inafanyia mazoezi mzizi mmoja",
       "drillExit": "Rudi kwenye kadi zote",
+      "drillEnglishOnly": "Mazoezi kwa mzizi yapo kwa maneno ya Kiingereza tu. Kadi zako zote zinaonyeshwa.",
       "parts": "Sehemu za neno",
       "card": "Kadi",
+      "pickSet": "Chagua kundi",
+      "addsTo": "Inaongeza kwenye \"{{set}}\"",
+      "examples": "Mifano",
+      "kind": {
+        "word": "Neno",
+        "phrase": "Kirai",
+        "idiom": "Nahau"
+      },
+      "tab": {
+        "review": "Rudia",
+        "quiz": "Jaribio",
+        "cards": "Kadi",
+        "play": "Cheza",
+        "stats": "Takwimu"
+      },
+      "sets": {
+        "title": "Makundi",
+        "allCards": "Kadi zote",
+        "defaultName": "Maneno yangu",
+        "cardCount_one": "kadi {{count}}",
+        "cardCount_other": "kadi {{count}}",
+        "summary": "{{cards}} · {{mastery}} zimeeleweka",
+        "new": "Kundi jipya",
+        "newTitle": "Kundi jipya",
+        "newHint": "Lipe kundi jina na, ukipenda, maelezo.",
+        "renameTitle": "Badilisha jina la kundi",
+        "name": "Jina",
+        "description": "Maelezo (si lazima)",
+        "create": "Unda kundi",
+        "save": "Hifadhi",
+        "cancel": "Ghairi",
+        "rename": "Badilisha jina",
+        "delete": "Futa kundi",
+        "deleteTitle": "Ungependa kufuta \"{{name}}\"?",
+        "deleteNoCards": "Kila kadi katika kundi hili iko pia katika kundi jingine, kwa hiyo hakuna kadi itakayofutwa.",
+        "deleteBody_one": "Kadi {{count}} haipo katika kundi jingine lolote. Ifute pia, au ibaki katika \"{{set}}\".",
+        "deleteBody_other": "Kadi {{count}} hazipo katika kundi jingine lolote. Zifute pia, au zibaki katika \"{{set}}\".",
+        "deleteKeep": "Acha kadi katika \"{{set}}\"",
+        "deleteWithCards_one": "Futa kundi na kadi {{count}}",
+        "deleteWithCards_other": "Futa kundi na kadi {{count}}",
+        "empty": "Kundi hili bado halina kadi. Ongeza maneno kutoka Kamusi, au virai na nahau kutoka Tafsiri.",
+        "search": "Tafuta kadi",
+        "kindFilter": "Aina ya kadi",
+        "kindAll": "Aina zote",
+        "actions": "Kadi zilizochaguliwa",
+        "selectAll": "Chagua zote",
+        "selected_one": "{{count}} imechaguliwa",
+        "selected_other": "{{count}} zimechaguliwa",
+        "moveTo": "Hamishia",
+        "copyTo": "Nakili kwenda",
+        "removeFromSet": "Ondoa kwenye kundi",
+        "deleteCards": "Futa",
+        "moved_one": "Kadi {{count}} imehamishiwa \"{{set}}\".",
+        "moved_other": "Kadi {{count}} zimehamishiwa \"{{set}}\".",
+        "copied_one": "Kadi {{count}} imenakiliwa kwenda \"{{set}}\".",
+        "copied_other": "Kadi {{count}} zimenakiliwa kwenda \"{{set}}\".",
+        "removed_one": "Kadi {{count}} imeondolewa kwenye kundi hili.",
+        "removed_other": "Kadi {{count}} zimeondolewa kwenye kundi hili.",
+        "deleted_one": "Kadi {{count}} imefutwa.",
+        "deleted_other": "Kadi {{count}} zimefutwa.",
+        "noMatch": "Hakuna kadi inayolingana.",
+        "lastTitle_one": "Kadi {{count}} haipo katika kundi jingine lolote",
+        "lastTitle_other": "Kadi {{count}} hazipo katika kundi jingine lolote",
+        "deleteCardsTitle_one": "Ungependa kufuta kadi {{count}}?",
+        "deleteCardsTitle_other": "Ungependa kufuta kadi {{count}}?",
+        "deleteCardsBody": "Kadi zilizofutwa zinaondoka katika makundi yote. Marudio ya awali bado yanahesabiwa kwenye takwimu zako.",
+        "keepCards": "Acha",
+        "deleteCardsConfirm_one": "Futa kadi {{count}}",
+        "deleteCardsConfirm_other": "Futa kadi {{count}}"
+      },
+      "cardForm": {
+        "newTitle": "Kadi mpya",
+        "editTitle": "Hariri kadi",
+        "hint": "Neno, kirai au nahau, pamoja na maana na dokezo.",
+        "text": "Neno, kirai au nahau",
+        "kind": "Aina",
+        "set": "Kundi",
+        "meaning": "Maana",
+        "note": "Dokezo (si lazima)",
+        "tooLong": "Kadi inaweza kuwa na herufi zisizozidi {{max}}. Hifadhi usemi mfupi zaidi.",
+        "alreadyInSet": "Kadi hii tayari iko katika kundi hilo.",
+        "duplicate": "\"{{text}}\" tayari ni kadi (katika {{sets}}). Ungependa kuongeza kadi hiyo kwenye \"{{set}}\" badala yake? Historia yake ya marudio inabaki.",
+        "addExisting": "Ongeza kwenye \"{{set}}\"",
+        "add": "Ongeza kadi",
+        "addToFlashcards": "Ongeza kwenye kadi",
+        "added": "Imeongezwa kwenye kadi",
+        "editLabel": "Hariri \"{{text}}\""
+      },
+      "ai": {
+        "write": "Andika mifano kwa AI",
+        "rewrite": "Andika mifano mipya",
+        "writing": "Inaandika mifano…",
+        "noProvider": "Weka mtoa huduma wa AI ili kuandika mifano.",
+        "badOutput": "Mifano haikuweza kusomwa. Jaribu tena.",
+        "notFound": "Kadi hii imefutwa.",
+        "delete": "Futa mfano \"{{text}}\"",
+        "ownLabel": "Sentensi yako mwenyewe ya mfano",
+        "add": "Ongeza"
+      },
+      "aiSet": {
+        "open": "Kundi jipya kwa AI",
+        "title": "Kundi jipya kwa AI",
+        "hint": "Eleza unachotaka kujifunza na AI itapendekeza maneno, virai na nahau. Hakuna kinachohifadhiwa hadi uunde kundi.",
+        "topic": "Unataka kujifunza nini?",
+        "topicPlaceholder": "Kwa mfano: usaili wa kazi ya msanidi programu",
+        "level": "Kiwango",
+        "levels": {
+          "beginner": "Mwanzo",
+          "intermediate": "Kati",
+          "advanced": "Juu"
+        },
+        "size": "Ukubwa",
+        "mix": "Jumuisha",
+        "write": "Pendekeza kadi",
+        "writing": "Inapendekeza kadi…",
+        "chosen_one": "{{count}} kati ya {{total}} imechaguliwa",
+        "chosen_other": "{{count}} kati ya {{total}} zimechaguliwa",
+        "more": "Pendekeza zaidi",
+        "meaningOf": "Maana ya \"{{text}}\"",
+        "create_one": "Unda kundi lenye kadi {{count}}",
+        "create_other": "Unda kundi lenye kadi {{count}}",
+        "noProvider": "Weka mtoa huduma wa AI ili kuunda makundi kwa AI.",
+        "badOutput": "Mapendekezo hayakuweza kusomwa. Jaribu tena.",
+        "refused": "Mtoa huduma wa AI amekataa kuunda kundi kuhusu mada hii. Jaribu mada nyingine."
+      },
+      "play": {
+        "summary": "Kadi {{passed}} kati ya {{total}} zimepita kwenye mchezo wa matamshi",
+        "start": "Anza kucheza",
+        "continue": "Endelea kucheza",
+        "notYet": "Bado haijapita",
+        "unavailable": "Kwa sasa mchezo wa matamshi upo kwa kadi za Kiingereza tu.",
+        "someUnavailable": "Kadi za lugha nyingine zinarukwa: kwa sasa mchezo upo kwa Kiingereza tu.",
+        "missing": "Kadi hii haipo tena kwenye kundi.",
+        "back": "Rudi kwenye kundi",
+        "title": "{{set}} · kadi {{n}} kati ya {{total}}",
+        "complete": "Kadi imepita",
+        "next": "Kadi inayofuata",
+        "last": "Hii ndiyo kadi ya mwisho kwenye kundi."
+      },
       "stats": {
         "title": "Maendeleo",
         "total": "Kadi",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Mtoa huduma wa AI alichukua muda mrefu mno",
       "timeoutBody": "Hakuna kilichopotea. Jaribu tena.",
       "failedTitle": "Haikufanikiwa",
-      "failedBody": "Mtoa huduma wa AI hakuweza kujibu. Jaribu tena."
+      "failedBody": "Mtoa huduma wa AI hakuweza kujibu. Jaribu tena.",
+      "tooLongTitle": "Maandishi ni marefu mno kuchanganuliwa",
+      "tooLongBody": "Changanua herufi zisizozidi 2,000 kwa wakati mmoja. Fupisha maandishi au yachanganue kwa sehemu.",
+      "badOutputTitle": "Uchanganuzi haukuweza kusomwa",
+      "badOutputBody": "Jibu la mtoa huduma wa AI halikuwa katika umbo lililotarajiwa. Jaribu tena au tumia maandishi mafupi zaidi."
     },
     "history": {
       "title": "Historia",
@@ -1319,7 +1467,8 @@
       "clear": "Futa zote",
       "deleteOf": "Futa: {{text}}",
       "correction": "Sahihisho",
-      "close": "Funga"
+      "close": "Funga",
+      "analysis": "Uchanganuzi"
     },
     "quick": {
       "title": "Tafsiri ya haraka",
@@ -1329,7 +1478,8 @@
       "back": "Rudi",
       "openDictionary": "Fungua kwenye kamusi",
       "hint": "Esc hufunga",
-      "floating": "Tafsiri ya haraka"
+      "floating": "Tafsiri ya haraka",
+      "analyze": "Changanua"
     },
     "access": {
       "title": "Ufikiaji wa haraka",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Kitufe kidogo kwenye ukingo wa skrini, juu ya madirisha mengine.",
       "floatingUnsupported": "Hakipatikani kwenye Wayland: madirisha hayawezi kuwekwa mahali au kubaki juu.",
       "login": "Anza wakati wa kuingia",
-      "loginHint": "Huanza kwenye trei bila kufungua dirisha."
+      "loginHint": "Huanza kwenye trei bila kufungua dirisha.",
+      "defaultAction": "Dirisha la haraka linafunguka kwenye",
+      "defaultActionHint": "Dirisha la haraka linafanya nini na maandishi yako linapofunguka tupu."
+    },
+    "analysis": {
+      "run": "Changanua",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Changanua sentensi au aya",
+      "emptyBody": "Tazama sarufi, nahau, vitenzi vya kirai, semi muhimu, maneno magumu na muktadha wa matumizi.",
+      "tooLong": "Uchanganuzi unakubali herufi zisizozidi {{max}}.",
+      "ready": "Uchanganuzi uko tayari.",
+      "overview": "Muhtasari",
+      "register": "Rejista: {{value}}",
+      "tone": "Toni: {{value}}",
+      "summary": "Muhtasari wa aya",
+      "sentences": "Sentensi",
+      "sentence": "Sentensi {{n}}",
+      "section": {
+        "grammar": "Sarufi",
+        "idioms": "Nahau na vitenzi vya kirai",
+        "phrases": "Semi na mapatano ya maneno",
+        "vocabulary": "Msamiati",
+        "context": "Muktadha na utamaduni"
+      },
+      "kind": {
+        "phrasal_verb": "Kitenzi cha kirai"
+      },
+      "literal": "Kihalisi: {{literal}}",
+      "nothing": "Hakuna cha kuzingatia katika sentensi hii.",
+      "showItem": "Onyesha maelezo",
+      "hear": "Sikiliza",
+      "hearSentence": "Sikiliza sentensi",
+      "hearAll": "Sikiliza maandishi yote",
+      "ask": "Muulize Wakala"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Cheza sentensi tena",
       "dictation.enter": "Hakiki → Sentensi inayofuata",
       "dictation.nextBlank": "Nafasi tupu inayofuata",
-      "app.shortcuts": "Njia za mkato za kibodi"
+      "app.shortcuts": "Njia za mkato za kibodi",
+      "translate.analyze": "Changanua"
     }
   }
 }

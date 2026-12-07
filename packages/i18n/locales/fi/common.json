@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Kuinka monta uutta sanaa esitellään kunakin opiskelupäivänä (päivä alkaa kello 4.00).",
     "reviewsPerDay": "Korttien kertauksia päivässä",
     "reviewsPerDayHint": "Yläraja jo osaamiesi sanojen kertauksille.",
+    "gamePassReviews": "Laske pelissä läpäistyt kortit kertauksiksi",
+    "gamePassReviewsHint": "Kun läpäiset kortin kokoelman ääntämispelissä, se lasketaan myös ”Hyvä”-kertaukseksi.",
     "llm": {
       "title": "Tekoälypalvelu",
       "intro": "Valitsemasi palvelu saa keskustelutekstin ja lyhyet ääntämisyhteenvedot. Jos otat Shadowing-käännöksen käyttöön, se saa myös tekstitykset. Ääni pysyy tällä laitteella.",
@@ -399,6 +401,7 @@
       "game": "Peli",
       "sounds": "Opi IPA",
       "dictionary": "Sanakirja",
+      "flashcards": "Kortit",
       "history": "Historia",
       "models": "Mallit",
       "settings": "Asetukset",
@@ -699,6 +702,7 @@
         "sounds": "Opi englannin äänteet yksi kerrallaan.",
         "dictionary": "Hae sanoja ja kertaa korttisi.",
         "dictionaryZh": "Hae kiinan sanoja ja pinyiniä.",
+        "flashcards": "Kertaa sanoja, ilmauksia ja idiomeja kokoelmittain.",
         "translate": "Käännä tai korjaa tekoälypalveluntarjoajasi avulla."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Pakkasi on tyhjä. Lisää sanoja sanasivulta tai juurisivulta.",
       "drilling": "Harjoitellaan yhtä juurta",
       "drillExit": "Takaisin kaikkiin kortteihin",
+      "drillEnglishOnly": "Juurittainen harjoittelu on vain englanninkielisille sanoille. Kaikki korttisi näytetään.",
       "parts": "Sanan osat",
       "card": "Kortti",
+      "pickSet": "Valitse kokoelma",
+      "addsTo": "Lisätään kokoelmaan ”{{set}}”",
+      "examples": "Esimerkit",
+      "kind": {
+        "word": "Sana",
+        "phrase": "Ilmaus",
+        "idiom": "Idiomi"
+      },
+      "tab": {
+        "review": "Kertaa",
+        "quiz": "Testi",
+        "cards": "Kortit",
+        "play": "Pelaa",
+        "stats": "Tilastot"
+      },
+      "sets": {
+        "title": "Kokoelmat",
+        "allCards": "Kaikki kortit",
+        "defaultName": "Omat sanat",
+        "cardCount_one": "{{count}} kortti",
+        "cardCount_other": "{{count}} korttia",
+        "summary": "{{cards}} · {{mastery}} hallussa",
+        "new": "Uusi kokoelma",
+        "newTitle": "Uusi kokoelma",
+        "newHint": "Anna kokoelmalle nimi ja halutessasi kuvaus.",
+        "renameTitle": "Nimeä kokoelma uudelleen",
+        "name": "Nimi",
+        "description": "Kuvaus (valinnainen)",
+        "create": "Luo kokoelma",
+        "save": "Tallenna",
+        "cancel": "Peruuta",
+        "rename": "Nimeä uudelleen",
+        "delete": "Poista kokoelma",
+        "deleteTitle": "Poistetaanko ”{{name}}”?",
+        "deleteNoCards": "Jokainen tämän kokoelman kortti on myös toisessa kokoelmassa, joten kortteja ei poisteta.",
+        "deleteBody_one": "{{count}} kortti ei ole missään muussa kokoelmassa. Poista se myös tai säilytä se kokoelmassa ”{{set}}”.",
+        "deleteBody_other": "{{count}} korttia ei ole missään muussa kokoelmassa. Poista nekin tai säilytä ne kokoelmassa ”{{set}}”.",
+        "deleteKeep": "Säilytä kortit kokoelmassa ”{{set}}”",
+        "deleteWithCards_one": "Poista kokoelma ja {{count}} kortti",
+        "deleteWithCards_other": "Poista kokoelma ja {{count}} korttia",
+        "empty": "Tässä kokoelmassa ei ole vielä kortteja. Lisää sanoja Sanakirjasta tai ilmauksia ja idiomeja Käännä-näkymästä.",
+        "search": "Hae kortteja",
+        "kindFilter": "Kortin tyyppi",
+        "kindAll": "Kaikki tyypit",
+        "actions": "Valitut kortit",
+        "selectAll": "Valitse kaikki",
+        "selected_one": "{{count}} valittu",
+        "selected_other": "{{count}} valittu",
+        "moveTo": "Siirrä kokoelmaan",
+        "copyTo": "Kopioi kokoelmaan",
+        "removeFromSet": "Poista kokoelmasta",
+        "deleteCards": "Poista",
+        "moved_one": "{{count}} kortti siirretty kokoelmaan ”{{set}}”.",
+        "moved_other": "{{count}} korttia siirretty kokoelmaan ”{{set}}”.",
+        "copied_one": "{{count}} kortti kopioitu kokoelmaan ”{{set}}”.",
+        "copied_other": "{{count}} korttia kopioitu kokoelmaan ”{{set}}”.",
+        "removed_one": "{{count}} kortti poistettu tästä kokoelmasta.",
+        "removed_other": "{{count}} korttia poistettu tästä kokoelmasta.",
+        "deleted_one": "{{count}} kortti poistettu.",
+        "deleted_other": "{{count}} korttia poistettu.",
+        "noMatch": "Ei osuvia kortteja.",
+        "lastTitle_one": "{{count}} kortti ei ole missään muussa kokoelmassa",
+        "lastTitle_other": "{{count}} korttia ei ole missään muussa kokoelmassa",
+        "deleteCardsTitle_one": "Poistetaanko {{count}} kortti?",
+        "deleteCardsTitle_other": "Poistetaanko {{count}} korttia?",
+        "deleteCardsBody": "Poistetut kortit häviävät kaikista kokoelmista. Aiemmat kertaukset näkyvät yhä tilastoissa.",
+        "keepCards": "Säilytä",
+        "deleteCardsConfirm_one": "Poista {{count}} kortti",
+        "deleteCardsConfirm_other": "Poista {{count}} korttia"
+      },
+      "cardForm": {
+        "newTitle": "Uusi kortti",
+        "editTitle": "Muokkaa korttia",
+        "hint": "Sana, ilmaus tai idiomi, sen merkitys ja muistiinpano.",
+        "text": "Sana, ilmaus tai idiomi",
+        "kind": "Tyyppi",
+        "set": "Kokoelma",
+        "meaning": "Merkitys",
+        "note": "Muistiinpano (valinnainen)",
+        "tooLong": "Kortissa voi olla enintään {{max}} merkkiä. Tallenna lyhyempi ilmaus.",
+        "alreadyInSet": "Tämä kortti on jo siinä kokoelmassa.",
+        "duplicate": "”{{text}}” on jo kortti ({{sets}}). Lisätäänkö se kortti sen sijaan kokoelmaan ”{{set}}”? Sen kertaushistoria säilyy.",
+        "addExisting": "Lisää kokoelmaan ”{{set}}”",
+        "add": "Lisää kortti",
+        "addToFlashcards": "Lisää kortteihin",
+        "added": "Lisätty kortteihin",
+        "editLabel": "Muokkaa: ”{{text}}”"
+      },
+      "ai": {
+        "write": "Kirjoita esimerkit tekoälyllä",
+        "rewrite": "Kirjoita uudet esimerkit",
+        "writing": "Kirjoitetaan esimerkkejä…",
+        "noProvider": "Määritä tekoälypalvelu, jotta voit kirjoittaa esimerkkejä.",
+        "badOutput": "Esimerkkejä ei voitu lukea. Yritä uudelleen.",
+        "notFound": "Tämä kortti on poistettu.",
+        "delete": "Poista esimerkki ”{{text}}”",
+        "ownLabel": "Oma esimerkkilauseesi",
+        "add": "Lisää"
+      },
+      "aiSet": {
+        "open": "Uusi kokoelma tekoälyllä",
+        "title": "Uusi kokoelma tekoälyllä",
+        "hint": "Kerro, mitä haluat oppia, niin tekoäly ehdottaa sanoja, ilmauksia ja idiomeja. Mitään ei tallenneta ennen kuin luot kokoelman.",
+        "topic": "Mitä haluat oppia?",
+        "topicPlaceholder": "Esimerkiksi: työhaastattelu ohjelmistokehittäjän tehtävään",
+        "level": "Taso",
+        "levels": {
+          "beginner": "Aloittelija",
+          "intermediate": "Keskitaso",
+          "advanced": "Edistynyt"
+        },
+        "size": "Koko",
+        "mix": "Sisällytä",
+        "write": "Ehdota kortteja",
+        "writing": "Ehdotetaan kortteja…",
+        "chosen_one": "{{count}}/{{total}} valittu",
+        "chosen_other": "{{count}}/{{total}} valittu",
+        "more": "Ehdota lisää",
+        "meaningOf": "Merkitys: ”{{text}}”",
+        "create_one": "Luo kokoelma, jossa on {{count}} kortti",
+        "create_other": "Luo kokoelma, jossa on {{count}} korttia",
+        "noProvider": "Määritä tekoälypalvelu, jotta voit luoda kokoelmia tekoälyllä.",
+        "badOutput": "Ehdotuksia ei voitu lukea. Yritä uudelleen.",
+        "refused": "Tekoälypalvelu ei suostunut luomaan kokoelmaa tästä aiheesta. Kokeile toista aihetta."
+      },
+      "play": {
+        "summary": "{{passed}}/{{total}} korttia läpäisty ääntämispelissä",
+        "start": "Aloita pelaaminen",
+        "continue": "Jatka pelaamista",
+        "notYet": "Ei vielä läpäisty",
+        "unavailable": "Ääntämispeli on toistaiseksi vain englanninkielisille korteille.",
+        "someUnavailable": "Muunkieliset kortit ohitetaan: peli on toistaiseksi vain englanniksi.",
+        "missing": "Tämä kortti ei ole enää kokoelmassa.",
+        "back": "Takaisin kokoelmaan",
+        "title": "{{set}} · kortti {{n}}/{{total}}",
+        "complete": "Kortti läpäisty",
+        "next": "Seuraava kortti",
+        "last": "Tämä on kokoelman viimeinen kortti."
+      },
       "stats": {
         "title": "Edistyminen",
         "total": "Kortit",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Tekoälypalveluntarjoajan vastaus kesti liian kauan",
       "timeoutBody": "Mitään ei menetetty. Yritä uudelleen.",
       "failedTitle": "Se ei onnistunut",
-      "failedBody": "Tekoälypalveluntarjoaja ei pystynyt vastaamaan. Yritä uudelleen."
+      "failedBody": "Tekoälypalveluntarjoaja ei pystynyt vastaamaan. Yritä uudelleen.",
+      "tooLongTitle": "Teksti on liian pitkä analysoitavaksi",
+      "tooLongBody": "Analysoi enintään 2 000 merkkiä kerrallaan. Lyhennä tekstiä tai analysoi se osissa.",
+      "badOutputTitle": "Analyysia ei voitu lukea",
+      "badOutputBody": "Tekoälypalvelun vastaus ei ollut odotetussa muodossa. Yritä uudelleen tai käytä lyhyempää tekstiä."
     },
     "history": {
       "title": "Historia",
@@ -1319,7 +1467,8 @@
       "clear": "Tyhjennä kaikki",
       "deleteOf": "Poista: {{text}}",
       "correction": "Korjaus",
-      "close": "Sulje"
+      "close": "Sulje",
+      "analysis": "Analyysi"
     },
     "quick": {
       "title": "Pikakäännös",
@@ -1329,7 +1478,8 @@
       "back": "Takaisin",
       "openDictionary": "Avaa sanakirjassa",
       "hint": "Esc sulkee",
-      "floating": "Pikakäännös"
+      "floating": "Pikakäännös",
+      "analyze": "Analysoi"
     },
     "access": {
       "title": "Pikakäyttö",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Pieni painike näytön reunassa muiden ikkunoiden päällä.",
       "floatingUnsupported": "Ei saatavilla Waylandissa: ikkunoita ei voi sijoittaa eikä pitää päällimmäisenä.",
       "login": "Käynnistä kirjautuessa",
-      "loginHint": "Käynnistyy ilmoitusalueelle avaamatta ikkunaa."
+      "loginHint": "Käynnistyy ilmoitusalueelle avaamatta ikkunaa.",
+      "defaultAction": "Pikaikkuna avautuu näkymään",
+      "defaultActionHint": "Mitä pikaikkuna tekee tekstillesi, kun se avautuu tyhjänä."
+    },
+    "analysis": {
+      "run": "Analysoi",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analysoi lause tai kappale",
+      "emptyBody": "Katso kielioppi, idiomit, fraasiverbit, hyödylliset ilmaukset, vaikeat sanat ja käyttöyhteys.",
+      "tooLong": "Analyysiin mahtuu enintään {{max}} merkkiä.",
+      "ready": "Analyysi valmis.",
+      "overview": "Yleiskuva",
+      "register": "Rekisteri: {{value}}",
+      "tone": "Sävy: {{value}}",
+      "summary": "Kappaleen tiivistelmä",
+      "sentences": "Lauseet",
+      "sentence": "Lause {{n}}",
+      "section": {
+        "grammar": "Kielioppi",
+        "idioms": "Idiomit ja fraasiverbit",
+        "phrases": "Ilmaukset ja kollokaatiot",
+        "vocabulary": "Sanasto",
+        "context": "Konteksti ja kulttuuri"
+      },
+      "kind": {
+        "phrasal_verb": "Fraasiverbi"
+      },
+      "literal": "Kirjaimellisesti: {{literal}}",
+      "nothing": "Tässä lauseessa ei ole huomautettavaa.",
+      "showItem": "Näytä selitys",
+      "hear": "Kuuntele",
+      "hearSentence": "Kuuntele lause",
+      "hearAll": "Kuuntele koko teksti",
+      "ask": "Kysy agentilta"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Toista lause uudelleen",
       "dictation.enter": "Tarkista → Seuraava lause",
       "dictation.nextBlank": "Seuraava aukko",
-      "app.shortcuts": "Pikanäppäimet"
+      "app.shortcuts": "Pikanäppäimet",
+      "translate.analyze": "Analysoi"
     }
   }
 }

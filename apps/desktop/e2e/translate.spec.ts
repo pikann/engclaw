@@ -381,6 +381,23 @@ test('analyzes a sentence and a paragraph, links words to items and keeps them i
   await shot(page, 'analysis')
   expect(await serious(page)).toEqual([])
 
+  // A phrasal verb goes to flashcards as a phrase, with its explanation as the meaning.
+  await page.locator('[data-kind="phrasal_verb"]').getByTestId('add-card').click()
+  await expect(page.getByTestId('deck-card-text')).toHaveValue('called it off')
+  await expect(page.getByTestId('deck-card-kind')).toContainText('Phrase')
+  await expect(page.getByTestId('deck-card-meaning')).not.toHaveValue('')
+  await page.getByTestId('deck-card-save').click()
+  await expect(page.locator('[data-kind="phrasal_verb"]').getByTestId('add-card')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  const saved = await page.evaluate(() =>
+    (
+      window as unknown as { engclaw: { deck: { cards(r: object): Promise<unknown[]> } } }
+    ).engclaw.deck.cards({}),
+  )
+  expect(saved).toEqual([expect.objectContaining({ text: 'called it off', kind: 'phrase' })])
+
   // Vocabulary opens the dictionary.
   await page.getByTestId('analysis-lookup').click()
   await expect(page.getByTestId('word-page')).toBeVisible()

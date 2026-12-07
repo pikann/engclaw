@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Mitu uut sõna tutvustatakse igal õppepäeval (päev algab kell 4.00).",
     "reviewsPerDay": "Kaartide kordamisi päevas",
     "reviewsPerDayHint": "Juba tuntud sõnade kordamiste ülempiir.",
+    "gamePassReviews": "Arvesta mängus läbitud kaarte kordamistena",
+    "gamePassReviewsHint": "Kaardi läbimine kogu hääldusmängus loetakse ka „Hea“ kordamiseks.",
     "llm": {
       "title": "TI-teenusepakkuja",
       "intro": "Valitud teenusepakkuja saab vestluse teksti ja lühikesed hääldusekokkuvõtted. Kui lülitate sisse Shadowingu tõlke, saab ta ka subtiitrid. Heli jääb sellesse seadmesse.",
@@ -399,6 +401,7 @@
       "game": "Mäng",
       "sounds": "Õpi IPA-d",
       "dictionary": "Sõnastik",
+      "flashcards": "Kaardid",
       "history": "Ajalugu",
       "models": "Mudelid",
       "settings": "Sätted",
@@ -699,6 +702,7 @@
         "sounds": "Õppige inglise keele helisid ükshaaval.",
         "dictionary": "Otsige sõnu ja korrake oma kaarte.",
         "dictionaryZh": "Otsige hiina sõnu ja pinyini.",
+        "flashcards": "Korda sõnu, väljendeid ja idioome kogude kaupa.",
         "translate": "Tõlgi või paranda oma tehisaru teenusepakkujaga."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Teie pakk on tühi. Lisage sõnu sõna- või juurelehelt.",
       "drilling": "Harjutatakse ühte juurt",
       "drillExit": "Tagasi kõigi kaartide juurde",
+      "drillEnglishOnly": "Juurte järgi harjutamine on olemas ainult ingliskeelsete sõnade jaoks. Näidatakse kõiki teie kaarte.",
       "parts": "Sõna osad",
       "card": "Kaart",
+      "pickSet": "Valige kogu",
+      "addsTo": "Lisatakse kogusse „{{set}}“",
+      "examples": "Näited",
+      "kind": {
+        "word": "Sõna",
+        "phrase": "Väljend",
+        "idiom": "Idioom"
+      },
+      "tab": {
+        "review": "Kordamine",
+        "quiz": "Test",
+        "cards": "Kaardid",
+        "play": "Mängi",
+        "stats": "Statistika"
+      },
+      "sets": {
+        "title": "Kogud",
+        "allCards": "Kõik kaardid",
+        "defaultName": "Minu sõnad",
+        "cardCount_one": "{{count}} kaart",
+        "cardCount_other": "{{count}} kaarti",
+        "summary": "{{cards}} · {{mastery}} omandatud",
+        "new": "Uus kogu",
+        "newTitle": "Uus kogu",
+        "newHint": "Andke kogule nimi ja soovi korral kirjeldus.",
+        "renameTitle": "Nimeta kogu ümber",
+        "name": "Nimi",
+        "description": "Kirjeldus (valikuline)",
+        "create": "Loo kogu",
+        "save": "Salvesta",
+        "cancel": "Tühista",
+        "rename": "Nimeta ümber",
+        "delete": "Kustuta kogu",
+        "deleteTitle": "Kas kustutada „{{name}}“?",
+        "deleteNoCards": "Kõik selle kogu kaardid on ka mõnes teises kogus, nii et ühtegi kaarti ei kustutata.",
+        "deleteBody_one": "{{count}} kaart ei ole üheski teises kogus. Kustutage ka see või jätke see kogusse „{{set}}“.",
+        "deleteBody_other": "{{count}} kaarti ei ole üheski teises kogus. Kustutage ka need või jätke need kogusse „{{set}}“.",
+        "deleteKeep": "Jäta kaardid kogusse „{{set}}“",
+        "deleteWithCards_one": "Kustuta kogu ja {{count}} kaart",
+        "deleteWithCards_other": "Kustuta kogu ja {{count}} kaarti",
+        "empty": "Selles kogus pole veel kaarte. Lisage sõnu sõnastikust või väljendeid ja idioome tõlkijast.",
+        "search": "Otsi kaarte",
+        "kindFilter": "Kaardi tüüp",
+        "kindAll": "Kõik tüübid",
+        "actions": "Valitud kaardid",
+        "selectAll": "Vali kõik",
+        "selected_one": "{{count}} valitud",
+        "selected_other": "{{count}} valitud",
+        "moveTo": "Teisalda kogusse",
+        "copyTo": "Kopeeri kogusse",
+        "removeFromSet": "Eemalda kogust",
+        "deleteCards": "Kustuta",
+        "moved_one": "{{count}} kaart teisaldati kogusse „{{set}}“.",
+        "moved_other": "{{count}} kaarti teisaldati kogusse „{{set}}“.",
+        "copied_one": "{{count}} kaart kopeeriti kogusse „{{set}}“.",
+        "copied_other": "{{count}} kaarti kopeeriti kogusse „{{set}}“.",
+        "removed_one": "{{count}} kaart eemaldati sellest kogust.",
+        "removed_other": "{{count}} kaarti eemaldati sellest kogust.",
+        "deleted_one": "{{count}} kaart kustutati.",
+        "deleted_other": "{{count}} kaarti kustutati.",
+        "noMatch": "Sobivaid kaarte pole.",
+        "lastTitle_one": "{{count}} kaart ei ole üheski teises kogus",
+        "lastTitle_other": "{{count}} kaarti ei ole üheski teises kogus",
+        "deleteCardsTitle_one": "Kas kustutada {{count}} kaart?",
+        "deleteCardsTitle_other": "Kas kustutada {{count}} kaarti?",
+        "deleteCardsBody": "Kustutatud kaardid kaovad kõigist kogudest. Varasemad kordamised jäävad statistikasse alles.",
+        "keepCards": "Jäta alles",
+        "deleteCardsConfirm_one": "Kustuta {{count}} kaart",
+        "deleteCardsConfirm_other": "Kustuta {{count}} kaarti"
+      },
+      "cardForm": {
+        "newTitle": "Uus kaart",
+        "editTitle": "Muuda kaarti",
+        "hint": "Sõna, väljend või idioom koos tähenduse ja märkusega.",
+        "text": "Sõna, väljend või idioom",
+        "kind": "Tüüp",
+        "set": "Kogu",
+        "meaning": "Tähendus",
+        "note": "Märkus (valikuline)",
+        "tooLong": "Kaardil võib olla kuni {{max}} märki. Salvestage lühem väljend.",
+        "alreadyInSet": "See kaart on juba selles kogus.",
+        "duplicate": "„{{text}}“ on juba kaart (kogudes {{sets}}). Kas lisada see kaart hoopis kogusse „{{set}}“? Selle kordamisajalugu säilib.",
+        "addExisting": "Lisa kogusse „{{set}}“",
+        "add": "Lisa kaart",
+        "addToFlashcards": "Lisa kaartidesse",
+        "added": "Lisatud kaartidesse",
+        "editLabel": "Muuda: „{{text}}“"
+      },
+      "ai": {
+        "write": "Kirjuta näited TI-ga",
+        "rewrite": "Kirjuta uued näited",
+        "writing": "Näidete kirjutamine…",
+        "noProvider": "Näidete kirjutamiseks seadistage TI-teenusepakkuja.",
+        "badOutput": "Näiteid ei õnnestunud lugeda. Proovige uuesti.",
+        "notFound": "See kaart on kustutatud.",
+        "delete": "Kustuta näide „{{text}}“",
+        "ownLabel": "Teie oma näitelause",
+        "add": "Lisa"
+      },
+      "aiSet": {
+        "open": "Uus kogu TI-ga",
+        "title": "Uus kogu TI-ga",
+        "hint": "Kirjeldage, mida soovite õppida, ja TI pakub sõnu, väljendeid ja idioome. Midagi ei salvestata enne, kui loote kogu.",
+        "topic": "Mida soovite õppida?",
+        "topicPlaceholder": "Näiteks: tööintervjuu tarkvaraarendaja ametikohale",
+        "level": "Tase",
+        "levels": {
+          "beginner": "Algaja",
+          "intermediate": "Kesktase",
+          "advanced": "Edasijõudnu"
+        },
+        "size": "Suurus",
+        "mix": "Kaasa",
+        "write": "Paku kaarte",
+        "writing": "Kaartide pakkumine…",
+        "chosen_one": "{{count}}/{{total}} valitud",
+        "chosen_other": "{{count}}/{{total}} valitud",
+        "more": "Paku veel",
+        "meaningOf": "„{{text}}“ tähendus",
+        "create_one": "Loo kogu {{count}} kaardiga",
+        "create_other": "Loo kogu {{count}} kaardiga",
+        "noProvider": "TI-ga kogude loomiseks seadistage TI-teenusepakkuja.",
+        "badOutput": "Soovitusi ei õnnestunud lugeda. Proovige uuesti.",
+        "refused": "TI-teenusepakkuja ei soovinud sellel teemal kogu luua. Proovige muud teemat."
+      },
+      "play": {
+        "summary": "{{passed}}/{{total}} kaarti hääldusmängus läbitud",
+        "start": "Alusta mängimist",
+        "continue": "Jätka mängimist",
+        "notYet": "Veel läbimata",
+        "unavailable": "Hääldusmäng on praegu saadaval ainult ingliskeelsetele kaartidele.",
+        "someUnavailable": "Teistes keeltes kaardid jäetakse vahele: mäng on praegu ainult inglise keeles.",
+        "missing": "Seda kaarti pole enam kogus.",
+        "back": "Tagasi kogusse",
+        "title": "{{set}} · kaart {{n}}/{{total}}",
+        "complete": "Kaart läbitud",
+        "next": "Järgmine kaart",
+        "last": "See on kogu viimane kaart."
+      },
       "stats": {
         "title": "Edenemine",
         "total": "Kaardid",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "Tehisaru teenusepakkuja vastas liiga kaua",
       "timeoutBody": "Midagi ei läinud kaotsi. Proovi uuesti.",
       "failedTitle": "Ei õnnestunud",
-      "failedBody": "Tehisaru teenusepakkuja ei suutnud vastata. Proovi uuesti."
+      "failedBody": "Tehisaru teenusepakkuja ei suutnud vastata. Proovi uuesti.",
+      "tooLongTitle": "Tekst on analüüsimiseks liiga pikk",
+      "tooLongBody": "Analüüsige korraga kuni 2000 märki. Lühendage teksti või analüüsige seda osade kaupa.",
+      "badOutputTitle": "Analüüsi ei õnnestunud lugeda",
+      "badOutputBody": "TI-teenusepakkuja vastus polnud oodatud kujul. Proovige uuesti või kasutage lühemat teksti."
     },
     "history": {
       "title": "Ajalugu",
@@ -1319,7 +1467,8 @@
       "clear": "Tühjenda kõik",
       "deleteOf": "Kustuta: {{text}}",
       "correction": "Parandus",
-      "close": "Sulge"
+      "close": "Sulge",
+      "analysis": "Analüüs"
     },
     "quick": {
       "title": "Kiirtõlge",
@@ -1329,7 +1478,8 @@
       "back": "Tagasi",
       "openDictionary": "Ava sõnastikus",
       "hint": "Esc sulgeb",
-      "floating": "Kiirtõlge"
+      "floating": "Kiirtõlge",
+      "analyze": "Analüüsi"
     },
     "access": {
       "title": "Kiirjuurdepääs",
@@ -1350,7 +1500,40 @@
       "floatingHint": "Väike nupp ekraani servas, teiste akende kohal.",
       "floatingUnsupported": "Waylandis pole saadaval: aknaid ei saa paigutada ega peal hoida.",
       "login": "Käivita sisselogimisel",
-      "loginHint": "Käivitub salves akent avamata."
+      "loginHint": "Käivitub salves akent avamata.",
+      "defaultAction": "Kiiraken avaneb vaates",
+      "defaultActionHint": "Mida kiiraken teie tekstiga teeb, kui see avaneb tühjana."
+    },
+    "analysis": {
+      "run": "Analüüsi",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analüüsige lauset või lõiku",
+      "emptyBody": "Vaadake grammatikat, idioome, fraasverbe, kasulikke väljendeid, raskeid sõnu ja kasutuskonteksti.",
+      "tooLong": "Analüüs võtab kuni {{max}} märki.",
+      "ready": "Analüüs on valmis.",
+      "overview": "Ülevaade",
+      "register": "Register: {{value}}",
+      "tone": "Toon: {{value}}",
+      "summary": "Lõigu kokkuvõte",
+      "sentences": "Laused",
+      "sentence": "Lause {{n}}",
+      "section": {
+        "grammar": "Grammatika",
+        "idioms": "Idioomid ja fraasverbid",
+        "phrases": "Väljendid ja kollokatsioonid",
+        "vocabulary": "Sõnavara",
+        "context": "Kontekst ja kultuur"
+      },
+      "kind": {
+        "phrasal_verb": "Fraasverb"
+      },
+      "literal": "Sõna-sõnalt: {{literal}}",
+      "nothing": "Selles lauses pole midagi esile tõsta.",
+      "showItem": "Näita selgitust",
+      "hear": "Kuula",
+      "hearSentence": "Kuula lauset",
+      "hearAll": "Kuula kogu teksti",
+      "ask": "Küsi agendilt"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Esita lause uuesti",
       "dictation.enter": "Kontrolli → Järgmine lause",
       "dictation.nextBlank": "Järgmine tühik",
-      "app.shortcuts": "Klaviatuuri otseteed"
+      "app.shortcuts": "Klaviatuuri otseteed",
+      "translate.analyze": "Analüüsi"
     }
   }
 }

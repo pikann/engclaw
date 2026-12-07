@@ -236,6 +236,8 @@
     "newCardsPerDayHint": "Berapa banyak perkataan baharu diperkenalkan setiap hari belajar (hari bermula pada 4:00 pagi).",
     "reviewsPerDay": "Ulang kaji kad sehari",
     "reviewsPerDayHint": "Had atas ulang kaji untuk perkataan yang anda sudah tahu.",
+    "gamePassReviews": "Kira kad yang lulus dalam permainan sebagai ulang kaji",
+    "gamePassReviewsHint": "Meluluskan kad dalam permainan sebutan sesebuah set juga dikira sebagai ulang kaji \"Baik\".",
     "llm": {
       "title": "Pembekal AI",
       "intro": "Pembekal yang anda pilih menerima teks perbualan dan ringkasan sebutan yang pendek. Jika anda menghidupkan terjemahan Shadowing, ia juga menerima sari kata. Audio kekal pada peranti ini.",
@@ -395,6 +397,7 @@
       "game": "Permainan",
       "sounds": "Belajar IPA",
       "dictionary": "Kamus",
+      "flashcards": "Kad",
       "history": "Sejarah",
       "models": "Model",
       "settings": "Tetapan",
@@ -694,6 +697,7 @@
         "sounds": "Pelajari bunyi bahasa Inggeris satu demi satu.",
         "dictionary": "Cari perkataan dan ulang kaji kad anda.",
         "dictionaryZh": "Cari perkataan Cina dan pinyin.",
+        "flashcards": "Ulang kaji perkataan, frasa dan simpulan bahasa mengikut set.",
         "translate": "Terjemah atau betulkan dengan pembekal AI anda."
       },
       "notice": {
@@ -926,8 +930,135 @@
       "empty": "Dek anda kosong. Tambah perkataan daripada halaman perkataan atau akar kata.",
       "drilling": "Melatih satu akar kata",
       "drillExit": "Kembali ke semua kad",
+      "drillEnglishOnly": "Latihan mengikut akar kata hanya ada untuk perkataan bahasa Inggeris. Memaparkan semua kad anda.",
       "parts": "Bahagian perkataan",
       "card": "Kad",
+      "pickSet": "Pilih set",
+      "addsTo": "Ditambah ke \"{{set}}\"",
+      "examples": "Contoh",
+      "kind": {
+        "word": "Perkataan",
+        "phrase": "Frasa",
+        "idiom": "Simpulan bahasa"
+      },
+      "tab": {
+        "review": "Ulang kaji",
+        "quiz": "Kuiz",
+        "cards": "Kad",
+        "play": "Main",
+        "stats": "Statistik"
+      },
+      "sets": {
+        "title": "Set",
+        "allCards": "Semua kad",
+        "defaultName": "Perkataan saya",
+        "cardCount_other": "{{count}} kad",
+        "summary": "{{cards}} · {{mastery}} dikuasai",
+        "new": "Set baharu",
+        "newTitle": "Set baharu",
+        "newHint": "Beri set nama dan, jika mahu, penerangan.",
+        "renameTitle": "Namakan semula set",
+        "name": "Nama",
+        "description": "Penerangan (pilihan)",
+        "create": "Cipta set",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "rename": "Namakan semula",
+        "delete": "Padam set",
+        "deleteTitle": "Padam \"{{name}}\"?",
+        "deleteNoCards": "Setiap kad dalam set ini juga ada dalam set lain, jadi tiada kad yang dipadam.",
+        "deleteBody_other": "{{count}} kad tiada dalam set lain. Padam juga, atau simpan dalam \"{{set}}\".",
+        "deleteKeep": "Simpan kad dalam \"{{set}}\"",
+        "deleteWithCards_other": "Padam set dan {{count}} kad",
+        "empty": "Set ini belum ada kad. Tambah perkataan daripada Kamus, atau frasa dan simpulan bahasa daripada Terjemah.",
+        "search": "Cari kad",
+        "kindFilter": "Jenis kad",
+        "kindAll": "Semua jenis",
+        "actions": "Kad dipilih",
+        "selectAll": "Pilih semua",
+        "selected_other": "{{count}} dipilih",
+        "moveTo": "Alih ke",
+        "copyTo": "Salin ke",
+        "removeFromSet": "Keluarkan daripada set",
+        "deleteCards": "Padam",
+        "moved_other": "{{count}} kad dialih ke \"{{set}}\".",
+        "copied_other": "{{count}} kad disalin ke \"{{set}}\".",
+        "removed_other": "{{count}} kad dikeluarkan daripada set ini.",
+        "deleted_other": "{{count}} kad dipadam.",
+        "noMatch": "Tiada kad yang sepadan.",
+        "lastTitle_other": "{{count}} kad tiada dalam set lain",
+        "deleteCardsTitle_other": "Padam {{count}} kad?",
+        "deleteCardsBody": "Kad yang dipadam hilang daripada semua set. Ulang kaji terdahulu masih dikira dalam statistik anda.",
+        "keepCards": "Simpan",
+        "deleteCardsConfirm_other": "Padam {{count}} kad"
+      },
+      "cardForm": {
+        "newTitle": "Kad baharu",
+        "editTitle": "Edit kad",
+        "hint": "Perkataan, frasa atau simpulan bahasa, dengan makna dan nota.",
+        "text": "Perkataan, frasa atau simpulan bahasa",
+        "kind": "Jenis",
+        "set": "Set",
+        "meaning": "Makna",
+        "note": "Nota (pilihan)",
+        "tooLong": "Kad boleh mempunyai paling banyak {{max}} aksara. Simpan ungkapan yang lebih pendek.",
+        "alreadyInSet": "Kad ini sudah ada dalam set itu.",
+        "duplicate": "\"{{text}}\" sudah menjadi kad (dalam {{sets}}). Tambah kad itu ke \"{{set}}\" sebaliknya? Sejarah ulang kajinya dikekalkan.",
+        "addExisting": "Tambah ke \"{{set}}\"",
+        "add": "Tambah kad",
+        "addToFlashcards": "Tambah ke kad",
+        "added": "Ditambah ke kad",
+        "editLabel": "Edit \"{{text}}\""
+      },
+      "ai": {
+        "write": "Tulis contoh dengan AI",
+        "rewrite": "Tulis contoh baharu",
+        "writing": "Menulis contoh…",
+        "noProvider": "Sediakan pembekal AI untuk menulis contoh.",
+        "badOutput": "Contoh tidak dapat dibaca. Cuba lagi.",
+        "notFound": "Kad ini telah dipadam.",
+        "delete": "Padam contoh \"{{text}}\"",
+        "ownLabel": "Ayat contoh anda sendiri",
+        "add": "Tambah"
+      },
+      "aiSet": {
+        "open": "Set baharu dengan AI",
+        "title": "Set baharu dengan AI",
+        "hint": "Terangkan perkara yang anda mahu pelajari dan AI akan mencadangkan perkataan, frasa dan simpulan bahasa. Tiada apa-apa disimpan sehingga anda mencipta set.",
+        "topic": "Apakah yang anda mahu pelajari?",
+        "topicPlaceholder": "Contohnya: temu duga kerja sebagai pembangun perisian",
+        "level": "Tahap",
+        "levels": {
+          "beginner": "Permulaan",
+          "intermediate": "Pertengahan",
+          "advanced": "Lanjutan"
+        },
+        "size": "Saiz",
+        "mix": "Sertakan",
+        "write": "Cadangkan kad",
+        "writing": "Mencadangkan kad…",
+        "chosen_other": "{{count}} daripada {{total}} dipilih",
+        "more": "Cadangkan lagi",
+        "meaningOf": "Makna \"{{text}}\"",
+        "create_other": "Cipta set dengan {{count}} kad",
+        "noProvider": "Sediakan pembekal AI untuk mencipta set dengan AI.",
+        "badOutput": "Cadangan tidak dapat dibaca. Cuba lagi.",
+        "refused": "Pembekal AI enggan mencipta set tentang topik ini. Cuba topik lain."
+      },
+      "play": {
+        "summary": "{{passed}} daripada {{total}} kad lulus dalam permainan sebutan",
+        "start": "Mula bermain",
+        "continue": "Teruskan bermain",
+        "notYet": "Belum lulus",
+        "unavailable": "Permainan sebutan buat masa ini hanya ada untuk kad bahasa Inggeris.",
+        "someUnavailable": "Kad dalam bahasa lain dilangkau: permainan buat masa ini hanya dalam bahasa Inggeris.",
+        "missing": "Kad ini sudah tiada dalam set.",
+        "back": "Kembali ke set",
+        "title": "{{set}} · kad {{n}} daripada {{total}}",
+        "complete": "Kad lulus",
+        "next": "Kad seterusnya",
+        "last": "Ini kad terakhir dalam set."
+      },
       "stats": {
         "title": "Kemajuan",
         "total": "Kad",
@@ -1294,7 +1425,11 @@
       "timeoutTitle": "Pembekal AI mengambil masa terlalu lama",
       "timeoutBody": "Tiada apa-apa yang hilang. Cuba lagi.",
       "failedTitle": "Tidak berjaya",
-      "failedBody": "Pembekal AI tidak dapat menjawab. Cuba lagi."
+      "failedBody": "Pembekal AI tidak dapat menjawab. Cuba lagi.",
+      "tooLongTitle": "Teks terlalu panjang untuk dianalisis",
+      "tooLongBody": "Analisis paling banyak 2,000 aksara pada satu masa. Pendekkan teks atau analisis secara berbahagian.",
+      "badOutputTitle": "Analisis tidak dapat dibaca",
+      "badOutputBody": "Jawapan pembekal AI tidak dalam bentuk yang dijangka. Cuba lagi atau gunakan teks yang lebih pendek."
     },
     "history": {
       "title": "Sejarah",
@@ -1305,7 +1440,8 @@
       "clear": "Kosongkan semua",
       "deleteOf": "Padam: {{text}}",
       "correction": "Pembetulan",
-      "close": "Tutup"
+      "close": "Tutup",
+      "analysis": "Analisis"
     },
     "quick": {
       "title": "Terjemahan pantas",
@@ -1315,7 +1451,8 @@
       "back": "Kembali",
       "openDictionary": "Buka dalam kamus",
       "hint": "Esc untuk tutup",
-      "floating": "Terjemahan pantas"
+      "floating": "Terjemahan pantas",
+      "analyze": "Analisis"
     },
     "access": {
       "title": "Akses pantas",
@@ -1336,7 +1473,40 @@
       "floatingHint": "Butang kecil di tepi skrin, di atas tetingkap lain.",
       "floatingUnsupported": "Tidak tersedia pada Wayland: tetingkap tidak boleh diletakkan atau dikekalkan di atas.",
       "login": "Mula semasa log masuk",
-      "loginHint": "Bermula di dulang tanpa membuka tetingkap."
+      "loginHint": "Bermula di dulang tanpa membuka tetingkap.",
+      "defaultAction": "Tetingkap pantas dibuka pada",
+      "defaultActionHint": "Apa yang dilakukan tetingkap pantas pada teks anda apabila dibuka kosong."
+    },
+    "analysis": {
+      "run": "Analisis",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analisis ayat atau perenggan",
+      "emptyBody": "Lihat tatabahasa, simpulan bahasa, kata kerja frasa, ungkapan berguna, perkataan sukar dan konteks penggunaannya.",
+      "tooLong": "Analisis menerima paling banyak {{max}} aksara.",
+      "ready": "Analisis siap.",
+      "overview": "Gambaran keseluruhan",
+      "register": "Laras: {{value}}",
+      "tone": "Nada: {{value}}",
+      "summary": "Ringkasan perenggan",
+      "sentences": "Ayat",
+      "sentence": "Ayat {{n}}",
+      "section": {
+        "grammar": "Tatabahasa",
+        "idioms": "Simpulan bahasa dan kata kerja frasa",
+        "phrases": "Ungkapan dan kolokasi",
+        "vocabulary": "Kosa kata",
+        "context": "Konteks dan budaya"
+      },
+      "kind": {
+        "phrasal_verb": "Kata kerja frasa"
+      },
+      "literal": "Secara harfiah: {{literal}}",
+      "nothing": "Tiada apa-apa yang perlu diberi perhatian dalam ayat ini.",
+      "showItem": "Tunjukkan penjelasan",
+      "hear": "Dengar",
+      "hearSentence": "Dengar ayat",
+      "hearAll": "Dengar seluruh teks",
+      "ask": "Tanya Ejen"
     }
   },
   "shortcuts": {
@@ -1375,7 +1545,8 @@
       "dictation.replayKey": "Main semula ayat",
       "dictation.enter": "Semak → Ayat seterusnya",
       "dictation.nextBlank": "Ruang kosong seterusnya",
-      "app.shortcuts": "Pintasan papan kekunci"
+      "app.shortcuts": "Pintasan papan kekunci",
+      "translate.analyze": "Analisis"
     }
   }
 }

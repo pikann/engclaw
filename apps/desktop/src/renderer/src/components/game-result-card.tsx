@@ -23,20 +23,35 @@ export function ChapterResultCard({
   previous,
   newBest,
   onReplay,
+  title,
+  nextTo,
+  backTo = '/game',
+  backLabel,
+  nextLabel,
+  noNextHint,
 }: {
   order: number
   hasNext: boolean
   run: RunResult
-  previous: GameProgressEntry | null
+  previous: Omit<GameProgressEntry, 'order'> | null
   newBest: boolean
   onReplay: () => void
+  /** Heading in place of "Chapter n complete". */
+  title?: string
+  /** Where "Next" goes, in place of the next chapter; null when there is no next. */
+  nextTo?: string | null
+  backTo?: string
+  backLabel?: string
+  nextLabel?: string
+  noNextHint?: string
 }) {
   const { t } = useTranslation()
+  const next = nextTo === undefined ? (hasNext ? `/game/chapter/${order + 1}` : null) : nextTo
   const avg = Math.round(run.avgScore)
   return (
     <div className="bg-card space-y-4 rounded-xl border p-5" data-testid="game-passed">
       <h3 className="text-lg font-semibold" role="status">
-        {t('screens.game.complete', { n: order })}
+        {title ?? t('screens.game.complete', { n: order })}
       </h3>
       <div className="flex flex-col items-center gap-2">
         <StarBurst>
@@ -112,17 +127,19 @@ export function ChapterResultCard({
         </>
       )}
       <div className="flex flex-wrap gap-2">
-        {hasNext ? (
+        {next ? (
           <Button asChild>
-            <Link to={`/game/chapter/${order + 1}`}>{t('screens.game.next')}</Link>
+            <Link to={next} data-testid="game-next">
+              {nextLabel ?? t('screens.game.next')}
+            </Link>
           </Button>
         ) : (
           <>
             <Button disabled aria-describedby="game-next-hint" data-testid="game-next">
-              {t('screens.game.next')}
+              {nextLabel ?? t('screens.game.next')}
             </Button>
             <p id="game-next-hint" className="text-muted-foreground w-full text-xs">
-              {t('screens.game.noNextChapter')}
+              {noNextHint ?? t('screens.game.noNextChapter')}
             </p>
           </>
         )}
@@ -131,8 +148,8 @@ export function ChapterResultCard({
           {t('screens.game.replay')}
         </Button>
         <Button asChild variant="outline">
-          <Link to="/game" data-testid="game-back-map">
-            {t('screens.game.backToMap')}
+          <Link to={backTo} data-testid="game-back-map">
+            {backLabel ?? t('screens.game.backToMap')}
           </Link>
         </Button>
       </div>

@@ -239,6 +239,8 @@
     "newCardsPerDayHint": "Hur många nya ord som introduceras varje studiedag (en dag börjar klockan 04.00).",
     "reviewsPerDay": "Kortrepetitioner per dag",
     "reviewsPerDayHint": "Övre gräns för repetitioner av ord du redan kan.",
+    "gamePassReviews": "Räkna klarade kort i spelet som repetitioner",
+    "gamePassReviewsHint": "Att klara ett kort i en samlings uttalsspel räknas också som en ”Bra”-repetition.",
     "llm": {
       "title": "AI-leverantör",
       "intro": "Den leverantör du väljer får konversationstext och korta uttalssammanfattningar. Om du slår på Shadowing-översättning får den också undertexten. Ljud stannar på den här enheten.",
@@ -399,6 +401,7 @@
       "game": "Spel",
       "sounds": "Lär dig IPA",
       "dictionary": "Ordbok",
+      "flashcards": "Kort",
       "history": "Historik",
       "models": "Modeller",
       "settings": "Inställningar",
@@ -699,6 +702,7 @@
         "sounds": "Lär dig engelskans ljud ett i taget.",
         "dictionary": "Slå upp ord och repetera dina kort.",
         "dictionaryZh": "Slå upp kinesiska ord och pinyin.",
+        "flashcards": "Repetera ord, fraser och idiom i samlingar.",
         "translate": "Översätt eller rätta med din AI-leverantör."
       },
       "notice": {
@@ -935,8 +939,148 @@
       "empty": "Din lek är tom. Lägg till ord från en ordsida eller en rotsida.",
       "drilling": "Övar på en rot",
       "drillExit": "Tillbaka till alla kort",
+      "drillEnglishOnly": "Övning efter rot finns bara för engelska ord. Alla dina kort visas.",
       "parts": "Orddelar",
       "card": "Kort",
+      "pickSet": "Välj en samling",
+      "addsTo": "Läggs till i ”{{set}}”",
+      "examples": "Exempel",
+      "kind": {
+        "word": "Ord",
+        "phrase": "Fras",
+        "idiom": "Idiom"
+      },
+      "tab": {
+        "review": "Repetera",
+        "quiz": "Förhör",
+        "cards": "Kort",
+        "play": "Spela",
+        "stats": "Statistik"
+      },
+      "sets": {
+        "title": "Samlingar",
+        "allCards": "Alla kort",
+        "defaultName": "Mina ord",
+        "cardCount_one": "{{count}} kort",
+        "cardCount_other": "{{count}} kort",
+        "summary": "{{cards}} · {{mastery}} behärskade",
+        "new": "Ny samling",
+        "newTitle": "Ny samling",
+        "newHint": "Ge samlingen ett namn och, om du vill, en beskrivning.",
+        "renameTitle": "Byt namn på samlingen",
+        "name": "Namn",
+        "description": "Beskrivning (valfri)",
+        "create": "Skapa samling",
+        "save": "Spara",
+        "cancel": "Avbryt",
+        "rename": "Byt namn",
+        "delete": "Ta bort samlingen",
+        "deleteTitle": "Ta bort ”{{name}}”?",
+        "deleteNoCards": "Alla kort i den här samlingen finns också i en annan, så inga kort tas bort.",
+        "deleteBody_one": "{{count}} kort finns inte i någon annan samling. Ta bort det också, eller behåll det i ”{{set}}”.",
+        "deleteBody_other": "{{count}} kort finns inte i någon annan samling. Ta bort dem också, eller behåll dem i ”{{set}}”.",
+        "deleteKeep": "Behåll korten i ”{{set}}”",
+        "deleteWithCards_one": "Ta bort samlingen och {{count}} kort",
+        "deleteWithCards_other": "Ta bort samlingen och {{count}} kort",
+        "empty": "Den här samlingen har inga kort ännu. Lägg till ord från Ordboken, eller fraser och idiom från Översätt.",
+        "search": "Sök kort",
+        "kindFilter": "Korttyp",
+        "kindAll": "Alla typer",
+        "actions": "Markerade kort",
+        "selectAll": "Markera alla",
+        "selected_one": "{{count}} markerat",
+        "selected_other": "{{count}} markerade",
+        "moveTo": "Flytta till",
+        "copyTo": "Kopiera till",
+        "removeFromSet": "Ta bort från samlingen",
+        "deleteCards": "Ta bort",
+        "moved_one": "{{count}} kort flyttat till ”{{set}}”.",
+        "moved_other": "{{count}} kort flyttade till ”{{set}}”.",
+        "copied_one": "{{count}} kort kopierat till ”{{set}}”.",
+        "copied_other": "{{count}} kort kopierade till ”{{set}}”.",
+        "removed_one": "{{count}} kort borttaget från samlingen.",
+        "removed_other": "{{count}} kort borttagna från samlingen.",
+        "deleted_one": "{{count}} kort borttaget.",
+        "deleted_other": "{{count}} kort borttagna.",
+        "noMatch": "Inga kort matchar.",
+        "lastTitle_one": "{{count}} kort finns inte i någon annan samling",
+        "lastTitle_other": "{{count}} kort finns inte i någon annan samling",
+        "deleteCardsTitle_one": "Ta bort {{count}} kort?",
+        "deleteCardsTitle_other": "Ta bort {{count}} kort?",
+        "deleteCardsBody": "Borttagna kort försvinner ur alla samlingar. Tidigare repetitioner räknas fortfarande i statistiken.",
+        "keepCards": "Behåll",
+        "deleteCardsConfirm_one": "Ta bort {{count}} kort",
+        "deleteCardsConfirm_other": "Ta bort {{count}} kort"
+      },
+      "cardForm": {
+        "newTitle": "Nytt kort",
+        "editTitle": "Redigera kort",
+        "hint": "Ett ord, en fras eller ett idiom, med betydelse och en anteckning.",
+        "text": "Ord, fras eller idiom",
+        "kind": "Typ",
+        "set": "Samling",
+        "meaning": "Betydelse",
+        "note": "Anteckning (valfri)",
+        "tooLong": "Ett kort får ha högst {{max}} tecken. Spara ett kortare uttryck.",
+        "alreadyInSet": "Kortet finns redan i den samlingen.",
+        "duplicate": "”{{text}}” är redan ett kort (i {{sets}}). Lägga till det kortet i ”{{set}}” i stället? Dess repetitionshistorik behålls.",
+        "addExisting": "Lägg till i ”{{set}}”",
+        "add": "Lägg till kort",
+        "addToFlashcards": "Lägg till i korten",
+        "added": "Tillagt i korten",
+        "editLabel": "Redigera ”{{text}}”"
+      },
+      "ai": {
+        "write": "Skriv exempel med AI",
+        "rewrite": "Skriv nya exempel",
+        "writing": "Skriver exempel…",
+        "noProvider": "Ställ in en AI-leverantör för att skriva exempel.",
+        "badOutput": "Exemplen kunde inte läsas. Försök igen.",
+        "notFound": "Kortet har tagits bort.",
+        "delete": "Ta bort exemplet ”{{text}}”",
+        "ownLabel": "Din egen exempelmening",
+        "add": "Lägg till"
+      },
+      "aiSet": {
+        "open": "Ny samling med AI",
+        "title": "Ny samling med AI",
+        "hint": "Beskriv vad du vill lära dig så föreslår AI ord, fraser och idiom. Inget sparas förrän du skapar samlingen.",
+        "topic": "Vad vill du lära dig?",
+        "topicPlaceholder": "Till exempel: en anställningsintervju som mjukvaruutvecklare",
+        "level": "Nivå",
+        "levels": {
+          "beginner": "Nybörjare",
+          "intermediate": "Medel",
+          "advanced": "Avancerad"
+        },
+        "size": "Storlek",
+        "mix": "Ta med",
+        "write": "Föreslå kort",
+        "writing": "Föreslår kort…",
+        "chosen_one": "{{count}} av {{total}} valt",
+        "chosen_other": "{{count}} av {{total}} valda",
+        "more": "Föreslå fler",
+        "meaningOf": "Betydelse av ”{{text}}”",
+        "create_one": "Skapa samling med {{count}} kort",
+        "create_other": "Skapa samling med {{count}} kort",
+        "noProvider": "Ställ in en AI-leverantör för att skapa samlingar med AI.",
+        "badOutput": "Förslagen kunde inte läsas. Försök igen.",
+        "refused": "AI-leverantören ville inte skapa en samling om det här ämnet. Prova ett annat ämne."
+      },
+      "play": {
+        "summary": "{{passed}} av {{total}} kort klarade i uttalsspelet",
+        "start": "Börja spela",
+        "continue": "Fortsätt spela",
+        "notYet": "Inte klarat än",
+        "unavailable": "Uttalsspelet finns än så länge bara för engelska kort.",
+        "someUnavailable": "Kort på andra språk hoppas över: spelet finns än så länge bara på engelska.",
+        "missing": "Kortet finns inte längre i samlingen.",
+        "back": "Tillbaka till samlingen",
+        "title": "{{set}} · kort {{n}} av {{total}}",
+        "complete": "Kortet klarat",
+        "next": "Nästa kort",
+        "last": "Det här är sista kortet i samlingen."
+      },
       "stats": {
         "title": "Framsteg",
         "total": "Kort",
@@ -1308,7 +1452,11 @@
       "timeoutTitle": "AI-leverantören tog för lång tid",
       "timeoutBody": "Inget gick förlorat. Försök igen.",
       "failedTitle": "Det gick inte",
-      "failedBody": "AI-leverantören kunde inte svara. Försök igen."
+      "failedBody": "AI-leverantören kunde inte svara. Försök igen.",
+      "tooLongTitle": "Texten är för lång för att analyseras",
+      "tooLongBody": "Analysera högst 2 000 tecken åt gången. Korta texten eller analysera den i delar.",
+      "badOutputTitle": "Analysen kunde inte läsas",
+      "badOutputBody": "Svaret från AI-leverantören hade inte den väntade formen. Försök igen eller använd en kortare text."
     },
     "history": {
       "title": "Historik",
@@ -1319,7 +1467,8 @@
       "clear": "Rensa allt",
       "deleteOf": "Ta bort: {{text}}",
       "correction": "Rättning",
-      "close": "Stäng"
+      "close": "Stäng",
+      "analysis": "Analys"
     },
     "quick": {
       "title": "Snabböversättning",
@@ -1329,7 +1478,8 @@
       "back": "Tillbaka",
       "openDictionary": "Öppna i ordlistan",
       "hint": "Esc stänger",
-      "floating": "Snabböversättning"
+      "floating": "Snabböversättning",
+      "analyze": "Analysera"
     },
     "access": {
       "title": "Snabbåtkomst",
@@ -1350,7 +1500,40 @@
       "floatingHint": "En liten knapp vid skärmkanten, ovanför andra fönster.",
       "floatingUnsupported": "Inte tillgängligt på Wayland: fönster kan inte placeras eller hållas överst.",
       "login": "Starta vid inloggning",
-      "loginHint": "Startar i systemfältet utan att öppna fönstret."
+      "loginHint": "Startar i systemfältet utan att öppna fönstret.",
+      "defaultAction": "Snabbfönstret öppnas på",
+      "defaultActionHint": "Vad snabbfönstret gör med din text när det öppnas tomt."
+    },
+    "analysis": {
+      "run": "Analysera",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analysera en mening eller ett stycke",
+      "emptyBody": "Se grammatik, idiom, partikelverb, användbara uttryck, svåra ord och sammanhanget.",
+      "tooLong": "Analysen tar högst {{max}} tecken.",
+      "ready": "Analysen är klar.",
+      "overview": "Översikt",
+      "register": "Stilnivå: {{value}}",
+      "tone": "Ton: {{value}}",
+      "summary": "Sammanfattning av stycket",
+      "sentences": "Meningar",
+      "sentence": "Mening {{n}}",
+      "section": {
+        "grammar": "Grammatik",
+        "idioms": "Idiom och partikelverb",
+        "phrases": "Uttryck och kollokationer",
+        "vocabulary": "Ordförråd",
+        "context": "Sammanhang och kultur"
+      },
+      "kind": {
+        "phrasal_verb": "Partikelverb"
+      },
+      "literal": "Ordagrant: {{literal}}",
+      "nothing": "Inget att notera i den här meningen.",
+      "showItem": "Visa förklaringen",
+      "hear": "Lyssna",
+      "hearSentence": "Lyssna på meningen",
+      "hearAll": "Lyssna på hela texten",
+      "ask": "Fråga agenten"
     }
   },
   "shortcuts": {
@@ -1389,7 +1572,8 @@
       "dictation.replayKey": "Spela upp meningen igen",
       "dictation.enter": "Kontrollera → Nästa mening",
       "dictation.nextBlank": "Nästa lucka",
-      "app.shortcuts": "Kortkommandon"
+      "app.shortcuts": "Kortkommandon",
+      "translate.analyze": "Analysera"
     }
   }
 }

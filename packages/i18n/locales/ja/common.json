@@ -236,6 +236,8 @@
     "newCardsPerDayHint": "学習日ごとに新しく出す単語の数です（1 日は午前 4 時に始まります）。",
     "reviewsPerDay": "1 日のカード復習数",
     "reviewsPerDayHint": "すでに知っている単語の復習回数の上限です。",
+    "gamePassReviews": "ゲームでのクリアを復習として数える",
+    "gamePassReviewsHint": "セットの発音ゲームでカードをクリアすると、「良い」の復習としても数えます。",
     "llm": {
       "title": "AI プロバイダ",
       "intro": "選択したプロバイダは、会話のテキストと発音の短い要約を受け取ります。シャドーイングの翻訳をオンにすると、字幕テキストも受け取ります。音声はこのデバイスに残ります。",
@@ -395,6 +397,7 @@
       "game": "ゲーム",
       "sounds": "IPA 学習",
       "dictionary": "辞書",
+      "flashcards": "カード",
       "history": "履歴",
       "models": "モデル",
       "settings": "設定",
@@ -694,6 +697,7 @@
         "sounds": "英語の音を一つずつ学びます。",
         "dictionary": "単語を調べ、カードを復習します。",
         "dictionaryZh": "中国語の単語とピンインを調べます。",
+        "flashcards": "単語、フレーズ、イディオムをセットごとに復習します。",
         "translate": "AI プロバイダーで翻訳・添削します。"
       },
       "notice": {
@@ -926,8 +930,135 @@
       "empty": "デッキは空です。単語ページまたは語根ページから単語を追加してください。",
       "drilling": "1 つの語根を集中練習中",
       "drillExit": "すべてのカードに戻る",
+      "drillEnglishOnly": "語根別の練習は英語の単語でのみ使えます。すべてのカードを表示しています。",
       "parts": "単語の構成要素",
       "card": "カード",
+      "pickSet": "セットを選ぶ",
+      "addsTo": "「{{set}}」に追加",
+      "examples": "例文",
+      "kind": {
+        "word": "単語",
+        "phrase": "フレーズ",
+        "idiom": "イディオム"
+      },
+      "tab": {
+        "review": "復習",
+        "quiz": "クイズ",
+        "cards": "カード",
+        "play": "プレイ",
+        "stats": "統計"
+      },
+      "sets": {
+        "title": "セット",
+        "allCards": "すべてのカード",
+        "defaultName": "自分の単語",
+        "cardCount_other": "{{count}} 枚",
+        "summary": "{{cards}} · {{mastery}} 習得",
+        "new": "新しいセット",
+        "newTitle": "新しいセット",
+        "newHint": "セットに名前と、必要なら説明を付けてください。",
+        "renameTitle": "セット名を変更",
+        "name": "名前",
+        "description": "説明（任意）",
+        "create": "セットを作成",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "rename": "名前を変更",
+        "delete": "セットを削除",
+        "deleteTitle": "「{{name}}」を削除しますか？",
+        "deleteNoCards": "このセットのカードはすべてほかのセットにも入っているため、カードは削除されません。",
+        "deleteBody_other": "{{count}} 枚のカードはほかのどのセットにも入っていません。一緒に削除するか、「{{set}}」に残してください。",
+        "deleteKeep": "カードを「{{set}}」に残す",
+        "deleteWithCards_other": "セットと {{count}} 枚のカードを削除",
+        "empty": "このセットにはまだカードがありません。辞書から単語を、翻訳からフレーズやイディオムを追加してください。",
+        "search": "カードを検索",
+        "kindFilter": "カードの種類",
+        "kindAll": "すべての種類",
+        "actions": "選択したカード",
+        "selectAll": "すべて選択",
+        "selected_other": "{{count}} 件選択中",
+        "moveTo": "移動先",
+        "copyTo": "コピー先",
+        "removeFromSet": "セットから外す",
+        "deleteCards": "削除",
+        "moved_other": "{{count}} 枚のカードを「{{set}}」に移動しました。",
+        "copied_other": "{{count}} 枚のカードを「{{set}}」にコピーしました。",
+        "removed_other": "{{count}} 枚のカードをこのセットから外しました。",
+        "deleted_other": "{{count}} 枚のカードを削除しました。",
+        "noMatch": "一致するカードはありません。",
+        "lastTitle_other": "{{count}} 枚のカードはほかのどのセットにも入っていません",
+        "deleteCardsTitle_other": "{{count}} 枚のカードを削除しますか？",
+        "deleteCardsBody": "削除したカードはすべてのセットから消えます。これまでの復習は統計に残ります。",
+        "keepCards": "残す",
+        "deleteCardsConfirm_other": "{{count}} 枚のカードを削除"
+      },
+      "cardForm": {
+        "newTitle": "新しいカード",
+        "editTitle": "カードを編集",
+        "hint": "単語、フレーズ、イディオムと、その意味やメモ。",
+        "text": "単語、フレーズ、またはイディオム",
+        "kind": "種類",
+        "set": "セット",
+        "meaning": "意味",
+        "note": "メモ（任意）",
+        "tooLong": "カードは {{max}} 文字までです。短い表現で保存してください。",
+        "alreadyInSet": "このカードはすでにそのセットに入っています。",
+        "duplicate": "「{{text}}」はすでにカードにあります（{{sets}}）。代わりにそのカードを「{{set}}」に追加しますか？ 復習履歴は引き継がれます。",
+        "addExisting": "「{{set}}」に追加",
+        "add": "カードを追加",
+        "addToFlashcards": "カードに追加",
+        "added": "カードに追加しました",
+        "editLabel": "「{{text}}」を編集"
+      },
+      "ai": {
+        "write": "AI で例文を書く",
+        "rewrite": "新しい例文を書く",
+        "writing": "例文を書いています…",
+        "noProvider": "例文を書くには AI プロバイダーを設定してください。",
+        "badOutput": "例文を読み取れませんでした。もう一度お試しください。",
+        "notFound": "このカードは削除されました。",
+        "delete": "例文「{{text}}」を削除",
+        "ownLabel": "自分の例文",
+        "add": "追加"
+      },
+      "aiSet": {
+        "open": "AI で新しいセット",
+        "title": "AI で新しいセット",
+        "hint": "学びたいことを書くと、AI が単語、フレーズ、イディオムを提案します。セットを作成するまで何も保存されません。",
+        "topic": "何を学びたいですか？",
+        "topicPlaceholder": "例：ソフトウェア開発者の採用面接",
+        "level": "レベル",
+        "levels": {
+          "beginner": "初級",
+          "intermediate": "中級",
+          "advanced": "上級"
+        },
+        "size": "枚数",
+        "mix": "含める",
+        "write": "カードを提案",
+        "writing": "カードを提案しています…",
+        "chosen_other": "{{total}} 件中 {{count}} 件を選択",
+        "more": "さらに提案",
+        "meaningOf": "「{{text}}」の意味",
+        "create_other": "{{count}} 枚でセットを作成",
+        "noProvider": "AI でセットを作成するには AI プロバイダーを設定してください。",
+        "badOutput": "提案を読み取れませんでした。もう一度お試しください。",
+        "refused": "AI プロバイダーがこのテーマでのセット作成を断りました。別のテーマをお試しください。"
+      },
+      "play": {
+        "summary": "発音ゲームで {{total}} 枚中 {{passed}} 枚クリア",
+        "start": "プレイを始める",
+        "continue": "プレイを続ける",
+        "notYet": "未クリア",
+        "unavailable": "発音ゲームは現在、英語のカードでのみ使えます。",
+        "someUnavailable": "ほかの言語のカードは除外されます。ゲームは現在、英語のみです。",
+        "missing": "このカードはもうセットに入っていません。",
+        "back": "セットに戻る",
+        "title": "{{set}} · {{total}} 枚中 {{n}} 枚目",
+        "complete": "カードをクリア",
+        "next": "次のカード",
+        "last": "これがセットの最後のカードです。"
+      },
       "stats": {
         "title": "進捗",
         "total": "カード",
@@ -1294,7 +1425,11 @@
       "timeoutTitle": "AI プロバイダーの応答に時間がかかりすぎました",
       "timeoutBody": "何も失われていません。再試行してください。",
       "failedTitle": "うまくいきませんでした",
-      "failedBody": "AI プロバイダーが応答できませんでした。再試行してください。"
+      "failedBody": "AI プロバイダーが応答できませんでした。再試行してください。",
+      "tooLongTitle": "テキストが長すぎて分析できません",
+      "tooLongBody": "一度に分析できるのは 2,000 文字までです。テキストを短くするか、分けて分析してください。",
+      "badOutputTitle": "分析を読み取れませんでした",
+      "badOutputBody": "AI プロバイダーの応答が想定した形式ではありませんでした。もう一度試すか、短いテキストでお試しください。"
     },
     "history": {
       "title": "履歴",
@@ -1305,7 +1440,8 @@
       "clear": "すべて消去",
       "deleteOf": "削除: {{text}}",
       "correction": "添削",
-      "close": "閉じる"
+      "close": "閉じる",
+      "analysis": "分析"
     },
     "quick": {
       "title": "クイック翻訳",
@@ -1315,7 +1451,8 @@
       "back": "戻る",
       "openDictionary": "辞書で開く",
       "hint": "Esc で閉じます",
-      "floating": "クイック翻訳"
+      "floating": "クイック翻訳",
+      "analyze": "分析"
     },
     "access": {
       "title": "クイックアクセス",
@@ -1336,7 +1473,40 @@
       "floatingHint": "画面の端で、ほかのウィンドウの上に表示される小さなボタンです。",
       "floatingUnsupported": "Wayland では使えません。ウィンドウの配置や最前面表示ができません。",
       "login": "ログイン時に起動",
-      "loginHint": "ウィンドウを開かずにトレイで起動します。"
+      "loginHint": "ウィンドウを開かずにトレイで起動します。",
+      "defaultAction": "クイックウィンドウの初期表示",
+      "defaultActionHint": "クイックウィンドウを空の状態で開いたときに、テキストをどう扱うか。"
+    },
+    "analysis": {
+      "run": "分析",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "文や段落を分析",
+      "emptyBody": "文法、イディオム、句動詞、役立つ表現、難しい単語、使われる文脈を確認できます。",
+      "tooLong": "分析できるのは {{max}} 文字までです。",
+      "ready": "分析が完了しました。",
+      "overview": "概要",
+      "register": "文体：{{value}}",
+      "tone": "トーン：{{value}}",
+      "summary": "段落の要約",
+      "sentences": "文",
+      "sentence": "文 {{n}}",
+      "section": {
+        "grammar": "文法",
+        "idioms": "イディオムと句動詞",
+        "phrases": "表現とコロケーション",
+        "vocabulary": "語彙",
+        "context": "文脈と文化"
+      },
+      "kind": {
+        "phrasal_verb": "句動詞"
+      },
+      "literal": "直訳：{{literal}}",
+      "nothing": "この文には特筆すべき点はありません。",
+      "showItem": "説明を表示",
+      "hear": "聞く",
+      "hearSentence": "文を聞く",
+      "hearAll": "テキスト全体を聞く",
+      "ask": "エージェントに質問"
     }
   },
   "shortcuts": {
@@ -1375,7 +1545,8 @@
       "dictation.replayKey": "文をもう一度再生",
       "dictation.enter": "チェック → 次の文",
       "dictation.nextBlank": "次の空欄",
-      "app.shortcuts": "キーボードショートカット"
+      "app.shortcuts": "キーボードショートカット",
+      "translate.analyze": "分析"
     }
   }
 }

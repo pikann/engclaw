@@ -236,6 +236,8 @@
     "newCardsPerDayHint": "Berapa banyak kata baru yang diperkenalkan setiap hari belajar (hari dimulai pukul 04.00).",
     "reviewsPerDay": "Ulasan kartu per hari",
     "reviewsPerDayHint": "Batas atas ulasan untuk kata yang sudah Anda ketahui.",
+    "gamePassReviews": "Hitung kartu yang lolos di game sebagai ulasan",
+    "gamePassReviewsHint": "Meloloskan kartu di game pelafalan sebuah set juga dihitung sebagai ulasan \"Baik\".",
     "llm": {
       "title": "Penyedia AI",
       "intro": "Penyedia yang Anda pilih menerima teks percakapan dan ringkasan singkat pelafalan. Jika Anda mengaktifkan terjemahan Shadowing, penyedia juga menerima teks subjudul. Audio tetap di perangkat ini.",
@@ -395,6 +397,7 @@
       "game": "Permainan",
       "sounds": "Belajar IPA",
       "dictionary": "Kamus",
+      "flashcards": "Kartu",
       "history": "Riwayat",
       "models": "Model",
       "settings": "Pengaturan",
@@ -694,6 +697,7 @@
         "sounds": "Pelajari bunyi bahasa Inggris satu per satu.",
         "dictionary": "Cari kata dan tinjau kartu Anda.",
         "dictionaryZh": "Cari kata Mandarin dan pinyin.",
+        "flashcards": "Ulas kata, frasa, dan idiom per set.",
         "translate": "Terjemahkan atau koreksi dengan penyedia AI Anda."
       },
       "notice": {
@@ -926,8 +930,135 @@
       "empty": "Dek Anda kosong. Tambahkan kata dari halaman kata atau halaman akar kata.",
       "drilling": "Melatih satu akar kata",
       "drillExit": "Kembali ke semua kartu",
+      "drillEnglishOnly": "Latihan per akar kata hanya tersedia untuk kata bahasa Inggris. Menampilkan semua kartu Anda.",
       "parts": "Bagian kata",
       "card": "Kartu",
+      "pickSet": "Pilih set",
+      "addsTo": "Ditambahkan ke \"{{set}}\"",
+      "examples": "Contoh",
+      "kind": {
+        "word": "Kata",
+        "phrase": "Frasa",
+        "idiom": "Idiom"
+      },
+      "tab": {
+        "review": "Ulas",
+        "quiz": "Kuis",
+        "cards": "Kartu",
+        "play": "Main",
+        "stats": "Statistik"
+      },
+      "sets": {
+        "title": "Set",
+        "allCards": "Semua kartu",
+        "defaultName": "Kata saya",
+        "cardCount_other": "{{count}} kartu",
+        "summary": "{{cards}} · {{mastery}} dikuasai",
+        "new": "Set baru",
+        "newTitle": "Set baru",
+        "newHint": "Beri nama set dan, jika mau, deskripsi.",
+        "renameTitle": "Ganti nama set",
+        "name": "Nama",
+        "description": "Deskripsi (opsional)",
+        "create": "Buat set",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "rename": "Ganti nama",
+        "delete": "Hapus set",
+        "deleteTitle": "Hapus \"{{name}}\"?",
+        "deleteNoCards": "Setiap kartu di set ini juga ada di set lain, jadi tidak ada kartu yang dihapus.",
+        "deleteBody_other": "{{count}} kartu tidak ada di set lain. Hapus juga, atau simpan di \"{{set}}\".",
+        "deleteKeep": "Simpan kartu di \"{{set}}\"",
+        "deleteWithCards_other": "Hapus set dan {{count}} kartu",
+        "empty": "Set ini belum punya kartu. Tambahkan kata dari Kamus, atau frasa dan idiom dari Terjemahan.",
+        "search": "Cari kartu",
+        "kindFilter": "Jenis kartu",
+        "kindAll": "Semua jenis",
+        "actions": "Kartu terpilih",
+        "selectAll": "Pilih semua",
+        "selected_other": "{{count}} dipilih",
+        "moveTo": "Pindahkan ke",
+        "copyTo": "Salin ke",
+        "removeFromSet": "Keluarkan dari set",
+        "deleteCards": "Hapus",
+        "moved_other": "{{count}} kartu dipindahkan ke \"{{set}}\".",
+        "copied_other": "{{count}} kartu disalin ke \"{{set}}\".",
+        "removed_other": "{{count}} kartu dikeluarkan dari set ini.",
+        "deleted_other": "{{count}} kartu dihapus.",
+        "noMatch": "Tidak ada kartu yang cocok.",
+        "lastTitle_other": "{{count}} kartu tidak ada di set lain",
+        "deleteCardsTitle_other": "Hapus {{count}} kartu?",
+        "deleteCardsBody": "Kartu yang dihapus hilang dari semua set. Ulasan sebelumnya tetap dihitung di statistik Anda.",
+        "keepCards": "Simpan",
+        "deleteCardsConfirm_other": "Hapus {{count}} kartu"
+      },
+      "cardForm": {
+        "newTitle": "Kartu baru",
+        "editTitle": "Edit kartu",
+        "hint": "Kata, frasa, atau idiom, beserta arti dan catatan.",
+        "text": "Kata, frasa, atau idiom",
+        "kind": "Jenis",
+        "set": "Set",
+        "meaning": "Arti",
+        "note": "Catatan (opsional)",
+        "tooLong": "Kartu paling banyak {{max}} karakter. Simpan ungkapan yang lebih pendek.",
+        "alreadyInSet": "Kartu ini sudah ada di set tersebut.",
+        "duplicate": "\"{{text}}\" sudah menjadi kartu (di {{sets}}). Tambahkan kartu itu ke \"{{set}}\" saja? Riwayat ulasannya tetap tersimpan.",
+        "addExisting": "Tambahkan ke \"{{set}}\"",
+        "add": "Tambah kartu",
+        "addToFlashcards": "Tambahkan ke kartu",
+        "added": "Ditambahkan ke kartu",
+        "editLabel": "Edit \"{{text}}\""
+      },
+      "ai": {
+        "write": "Tulis contoh dengan AI",
+        "rewrite": "Tulis contoh baru",
+        "writing": "Menulis contoh…",
+        "noProvider": "Siapkan penyedia AI untuk menulis contoh.",
+        "badOutput": "Contoh tidak dapat dibaca. Coba lagi.",
+        "notFound": "Kartu ini telah dihapus.",
+        "delete": "Hapus contoh \"{{text}}\"",
+        "ownLabel": "Kalimat contoh Anda sendiri",
+        "add": "Tambah"
+      },
+      "aiSet": {
+        "open": "Set baru dengan AI",
+        "title": "Set baru dengan AI",
+        "hint": "Jelaskan apa yang ingin Anda pelajari dan AI akan menyarankan kata, frasa, dan idiom. Tidak ada yang disimpan sampai Anda membuat set.",
+        "topic": "Apa yang ingin Anda pelajari?",
+        "topicPlaceholder": "Misalnya: wawancara kerja sebagai pengembang perangkat lunak",
+        "level": "Tingkat",
+        "levels": {
+          "beginner": "Pemula",
+          "intermediate": "Menengah",
+          "advanced": "Mahir"
+        },
+        "size": "Ukuran",
+        "mix": "Sertakan",
+        "write": "Sarankan kartu",
+        "writing": "Menyarankan kartu…",
+        "chosen_other": "{{count}} dari {{total}} dipilih",
+        "more": "Sarankan lagi",
+        "meaningOf": "Arti \"{{text}}\"",
+        "create_other": "Buat set dengan {{count}} kartu",
+        "noProvider": "Siapkan penyedia AI untuk membuat set dengan AI.",
+        "badOutput": "Saran tidak dapat dibaca. Coba lagi.",
+        "refused": "Penyedia AI tidak mau membuat set tentang topik ini. Coba topik lain."
+      },
+      "play": {
+        "summary": "{{passed}} dari {{total}} kartu lolos di game pelafalan",
+        "start": "Mulai main",
+        "continue": "Lanjut main",
+        "notYet": "Belum lolos",
+        "unavailable": "Game pelafalan untuk sementara hanya tersedia untuk kartu bahasa Inggris.",
+        "someUnavailable": "Kartu dalam bahasa lain dilewati: game untuk sementara hanya dalam bahasa Inggris.",
+        "missing": "Kartu ini sudah tidak ada di set.",
+        "back": "Kembali ke set",
+        "title": "{{set}} · kartu {{n}} dari {{total}}",
+        "complete": "Kartu lolos",
+        "next": "Kartu berikutnya",
+        "last": "Ini kartu terakhir di set."
+      },
       "stats": {
         "title": "Kemajuan",
         "total": "Kartu",
@@ -1294,7 +1425,11 @@
       "timeoutTitle": "Penyedia AI terlalu lama",
       "timeoutBody": "Tidak ada yang hilang. Coba lagi.",
       "failedTitle": "Tidak berhasil",
-      "failedBody": "Penyedia AI tidak dapat menjawab. Coba lagi."
+      "failedBody": "Penyedia AI tidak dapat menjawab. Coba lagi.",
+      "tooLongTitle": "Teks terlalu panjang untuk dianalisis",
+      "tooLongBody": "Analisis paling banyak 2.000 karakter sekali jalan. Persingkat teks atau analisis per bagian.",
+      "badOutputTitle": "Analisis tidak dapat dibaca",
+      "badOutputBody": "Jawaban penyedia AI tidak berbentuk seperti yang diharapkan. Coba lagi atau gunakan teks yang lebih pendek."
     },
     "history": {
       "title": "Riwayat",
@@ -1305,7 +1440,8 @@
       "clear": "Hapus semua",
       "deleteOf": "Hapus: {{text}}",
       "correction": "Koreksi",
-      "close": "Tutup"
+      "close": "Tutup",
+      "analysis": "Analisis"
     },
     "quick": {
       "title": "Terjemahan cepat",
@@ -1315,7 +1451,8 @@
       "back": "Kembali",
       "openDictionary": "Buka di kamus",
       "hint": "Esc menutup",
-      "floating": "Terjemahan cepat"
+      "floating": "Terjemahan cepat",
+      "analyze": "Analisis"
     },
     "access": {
       "title": "Akses cepat",
@@ -1336,7 +1473,40 @@
       "floatingHint": "Tombol kecil di tepi layar, di atas jendela lain.",
       "floatingUnsupported": "Tidak tersedia di Wayland: jendela tidak bisa diposisikan atau ditahan di atas.",
       "login": "Mulai saat masuk",
-      "loginHint": "Mulai di baki tanpa membuka jendela."
+      "loginHint": "Mulai di baki tanpa membuka jendela.",
+      "defaultAction": "Jendela cepat terbuka di",
+      "defaultActionHint": "Apa yang dilakukan jendela cepat pada teks Anda saat terbuka kosong."
+    },
+    "analysis": {
+      "run": "Analisis",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analisis kalimat atau paragraf",
+      "emptyBody": "Lihat tata bahasa, idiom, phrasal verb, ungkapan berguna, kata sulit, dan konteks penggunaannya.",
+      "tooLong": "Analisis menerima paling banyak {{max}} karakter.",
+      "ready": "Analisis selesai.",
+      "overview": "Ringkasan",
+      "register": "Register: {{value}}",
+      "tone": "Nada: {{value}}",
+      "summary": "Ringkasan paragraf",
+      "sentences": "Kalimat",
+      "sentence": "Kalimat {{n}}",
+      "section": {
+        "grammar": "Tata bahasa",
+        "idioms": "Idiom dan phrasal verb",
+        "phrases": "Ungkapan dan kolokasi",
+        "vocabulary": "Kosakata",
+        "context": "Konteks dan budaya"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Secara harfiah: {{literal}}",
+      "nothing": "Tidak ada yang perlu dicatat di kalimat ini.",
+      "showItem": "Tampilkan penjelasan",
+      "hear": "Dengarkan",
+      "hearSentence": "Dengarkan kalimat",
+      "hearAll": "Dengarkan seluruh teks",
+      "ask": "Tanya Agen"
     }
   },
   "shortcuts": {
@@ -1375,7 +1545,8 @@
       "dictation.replayKey": "Ulangi kalimat",
       "dictation.enter": "Periksa → Kalimat berikutnya",
       "dictation.nextBlank": "Kolom kosong berikutnya",
-      "app.shortcuts": "Pintasan keyboard"
+      "app.shortcuts": "Pintasan keyboard",
+      "translate.analyze": "Analisis"
     }
   }
 }

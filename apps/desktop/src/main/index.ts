@@ -18,6 +18,8 @@ import { registerDeckHandlers } from './deck'
 import { registerDictionaryHandlers } from './dictionary'
 import { registerGameHandlers } from './game'
 import { registerSoundHandlers } from './sounds'
+import { ExampleWriter } from './llm/flashcard-examples'
+import { SetWriter } from './llm/flashcard-set'
 import { registerLlmHandlers } from './llm/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerAgentHandlers } from './agent/register'
@@ -265,7 +267,17 @@ void app.whenReady().then(async () => {
   registerGameHandlers(store.game)
   const translate = registerTranslateHandlers(llmConfig, store, () => language)
   registerSoundHandlers(store.sounds)
-  registerDeckHandlers(store, openDictionary)
+  registerDeckHandlers(store, openDictionary, {
+    writer: new ExampleWriter({
+      loadConfig: () => llmConfig.load(),
+      fetch: (url, init) => net.fetch(url, init),
+    }),
+    setWriter: new SetWriter({
+      loadConfig: () => llmConfig.load(),
+      fetch: (url, init) => net.fetch(url, init),
+    }),
+    appLanguage: () => language,
+  })
   const resources = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
   const inference = new UtilityClient(startUtility)
   openMain = (route) => {

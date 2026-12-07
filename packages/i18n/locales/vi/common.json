@@ -238,6 +238,8 @@
     "newCardsPerDayHint": "Số từ chưa học được giới thiệu mỗi ngày học (một ngày bắt đầu lúc 4 giờ sáng).",
     "reviewsPerDay": "Lượt ôn thẻ mỗi ngày",
     "reviewsPerDayHint": "Giới hạn số lượt ôn các từ bạn đã học.",
+    "gamePassReviews": "Tính lượt qua trò chơi là lượt ôn tập",
+    "gamePassReviewsHint": "Khi bạn qua một thẻ trong trò chơi phát âm của bộ thẻ, lượt đó cũng được tính là một lượt ôn tập “Tốt”.",
     "llm": {
       "title": "Nhà cung cấp AI",
       "intro": "Nhà cung cấp bạn chọn nhận văn bản hội thoại và bản tóm tắt phát âm ngắn. Khi bạn bật Dịch trong Nhại giọng, nhà cung cấp cũng nhận văn bản phụ đề. Âm thanh được giữ trên thiết bị này.",
@@ -397,6 +399,7 @@
       "game": "Trò chơi",
       "sounds": "Học IPA",
       "dictionary": "Từ điển",
+      "flashcards": "Thẻ ghi nhớ",
       "history": "Lịch sử",
       "models": "Mô hình",
       "settings": "Cài đặt",
@@ -696,6 +699,7 @@
         "sounds": "Học lần lượt từng âm trong tiếng Anh.",
         "dictionary": "Tra từ và ôn thẻ ghi nhớ.",
         "dictionaryZh": "Tra từ tiếng Trung và bính âm.",
+        "flashcards": "Ôn từ, cụm từ và thành ngữ theo từng bộ.",
         "translate": "Dịch hoặc sửa câu bằng nhà cung cấp AI."
       },
       "notice": {
@@ -928,8 +932,135 @@
       "empty": "Bộ thẻ trống. Hãy thêm từ từ trang từ hoặc trang gốc từ.",
       "drilling": "Đang luyện một gốc từ",
       "drillExit": "Quay lại tất cả thẻ",
+      "drillEnglishOnly": "Luyện gốc từ chỉ dành cho từ tiếng Anh. Đang hiện tất cả thẻ của bạn.",
       "parts": "Thành phần của từ",
       "card": "Thẻ ghi nhớ",
+      "pickSet": "Chọn bộ thẻ",
+      "addsTo": "Thêm vào “{{set}}”",
+      "examples": "Ví dụ",
+      "kind": {
+        "word": "Từ",
+        "phrase": "Cụm từ",
+        "idiom": "Thành ngữ"
+      },
+      "tab": {
+        "review": "Ôn tập",
+        "quiz": "Câu đố",
+        "cards": "Thẻ",
+        "play": "Chơi",
+        "stats": "Thống kê"
+      },
+      "sets": {
+        "title": "Bộ thẻ",
+        "allCards": "Tất cả thẻ",
+        "defaultName": "Từ của tôi",
+        "cardCount_other": "{{count}} thẻ",
+        "summary": "{{cards}} · {{mastery}} đã thuộc",
+        "new": "Bộ thẻ mới",
+        "newTitle": "Bộ thẻ mới",
+        "newHint": "Đặt tên cho bộ thẻ, thêm mô tả nếu muốn.",
+        "renameTitle": "Đổi tên bộ thẻ",
+        "name": "Tên",
+        "description": "Mô tả (không bắt buộc)",
+        "create": "Tạo bộ thẻ",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "rename": "Đổi tên",
+        "delete": "Xóa bộ thẻ",
+        "deleteTitle": "Xóa “{{name}}”?",
+        "deleteNoCards": "Mọi thẻ trong bộ này đều có trong một bộ khác, nên không thẻ nào bị xóa.",
+        "deleteBody_other": "{{count}} thẻ không có trong bộ nào khác. Xóa luôn, hoặc giữ chúng trong “{{set}}”.",
+        "deleteKeep": "Giữ thẻ trong “{{set}}”",
+        "deleteWithCards_other": "Xóa bộ thẻ và {{count}} thẻ",
+        "empty": "Bộ này chưa có thẻ nào. Hãy thêm từ trong Từ điển, hoặc cụm từ và thành ngữ trong Dịch.",
+        "search": "Tìm thẻ",
+        "kindFilter": "Loại thẻ",
+        "kindAll": "Mọi loại",
+        "actions": "Thẻ đã chọn",
+        "selectAll": "Chọn tất cả",
+        "selected_other": "Đã chọn {{count}}",
+        "moveTo": "Chuyển đến",
+        "copyTo": "Sao chép đến",
+        "removeFromSet": "Bỏ khỏi bộ",
+        "deleteCards": "Xóa",
+        "moved_other": "Đã chuyển {{count}} thẻ đến “{{set}}”.",
+        "copied_other": "Đã sao chép {{count}} thẻ đến “{{set}}”.",
+        "removed_other": "Đã bỏ {{count}} thẻ khỏi bộ này.",
+        "deleted_other": "Đã xóa {{count}} thẻ.",
+        "noMatch": "Không có thẻ nào khớp.",
+        "lastTitle_other": "{{count}} thẻ không có trong bộ nào khác",
+        "deleteCardsTitle_other": "Xóa {{count}} thẻ?",
+        "deleteCardsBody": "Thẻ bị xóa sẽ rời khỏi mọi bộ. Các lượt ôn trước đó vẫn được tính trong thống kê.",
+        "keepCards": "Giữ lại",
+        "deleteCardsConfirm_other": "Xóa {{count}} thẻ"
+      },
+      "cardForm": {
+        "newTitle": "Thẻ mới",
+        "editTitle": "Sửa thẻ",
+        "hint": "Một từ, cụm từ hoặc thành ngữ, kèm nghĩa và ghi chú.",
+        "text": "Từ, cụm từ hoặc thành ngữ",
+        "kind": "Loại",
+        "set": "Bộ thẻ",
+        "meaning": "Nghĩa",
+        "note": "Ghi chú (không bắt buộc)",
+        "tooLong": "Một thẻ có tối đa {{max}} ký tự. Hãy lưu một cụm ngắn hơn.",
+        "alreadyInSet": "Thẻ này đã có trong bộ đó.",
+        "duplicate": "“{{text}}” đã là một thẻ (trong {{sets}}). Thêm thẻ đó vào “{{set}}” thay vì tạo mới? Lịch sử ôn tập của thẻ được giữ nguyên.",
+        "addExisting": "Thêm vào “{{set}}”",
+        "add": "Thêm thẻ",
+        "addToFlashcards": "Thêm vào thẻ ghi nhớ",
+        "added": "Đã thêm vào thẻ ghi nhớ",
+        "editLabel": "Sửa “{{text}}”"
+      },
+      "ai": {
+        "write": "Viết ví dụ bằng AI",
+        "rewrite": "Viết ví dụ mới",
+        "writing": "Đang viết ví dụ…",
+        "noProvider": "Hãy thiết lập nhà cung cấp AI để viết ví dụ.",
+        "badOutput": "Không đọc được các ví dụ. Hãy thử lại.",
+        "notFound": "Thẻ này đã bị xóa.",
+        "delete": "Xóa ví dụ “{{text}}”",
+        "ownLabel": "Câu ví dụ của riêng bạn",
+        "add": "Thêm"
+      },
+      "aiSet": {
+        "open": "Bộ thẻ mới bằng AI",
+        "title": "Bộ thẻ mới bằng AI",
+        "hint": "Mô tả điều bạn muốn học, AI sẽ gợi ý từ, cụm từ và thành ngữ phù hợp. Chưa có gì được lưu cho đến khi bạn tạo bộ thẻ.",
+        "topic": "Bạn muốn học gì?",
+        "topicPlaceholder": "Ví dụ: phỏng vấn xin việc lập trình viên",
+        "level": "Trình độ",
+        "levels": {
+          "beginner": "Sơ cấp",
+          "intermediate": "Trung cấp",
+          "advanced": "Nâng cao"
+        },
+        "size": "Số lượng",
+        "mix": "Bao gồm",
+        "write": "Gợi ý thẻ",
+        "writing": "Đang gợi ý thẻ…",
+        "chosen_other": "Đã chọn {{count}}/{{total}}",
+        "more": "Gợi ý thêm",
+        "meaningOf": "Nghĩa của “{{text}}”",
+        "create_other": "Tạo bộ thẻ với {{count}} thẻ",
+        "noProvider": "Hãy thiết lập nhà cung cấp AI để tạo bộ thẻ bằng AI.",
+        "badOutput": "Không đọc được các gợi ý. Hãy thử lại.",
+        "refused": "Nhà cung cấp AI không tạo bộ thẻ cho chủ đề này. Hãy thử chủ đề khác."
+      },
+      "play": {
+        "summary": "Đã qua {{passed}}/{{total}} thẻ trong trò chơi phát âm",
+        "start": "Bắt đầu chơi",
+        "continue": "Chơi tiếp",
+        "notYet": "Chưa qua",
+        "unavailable": "Hiện trò chơi phát âm chỉ có cho thẻ tiếng Anh.",
+        "someUnavailable": "Đã bỏ qua các thẻ ngôn ngữ khác: hiện trò chơi chỉ có cho tiếng Anh.",
+        "missing": "Thẻ này không còn trong bộ.",
+        "back": "Quay lại bộ thẻ",
+        "title": "{{set}} · thẻ {{n}}/{{total}}",
+        "complete": "Đã qua thẻ",
+        "next": "Thẻ tiếp theo",
+        "last": "Đây là thẻ cuối cùng trong bộ."
+      },
       "stats": {
         "title": "Tiến độ",
         "total": "Thẻ",
@@ -1300,7 +1431,11 @@
       "timeoutTitle": "Nhà cung cấp AI trả lời quá lâu",
       "timeoutBody": "Không mất gì cả. Hãy thử lại.",
       "failedTitle": "Không thực hiện được",
-      "failedBody": "Nhà cung cấp AI không trả lời được. Hãy thử lại."
+      "failedBody": "Nhà cung cấp AI không trả lời được. Hãy thử lại.",
+      "tooLongTitle": "Văn bản quá dài để phân tích",
+      "tooLongBody": "Mỗi lần chỉ phân tích tối đa 2.000 ký tự. Hãy rút gọn văn bản hoặc phân tích từng phần.",
+      "badOutputTitle": "Không đọc được bản phân tích",
+      "badOutputBody": "Phản hồi của nhà cung cấp AI không đúng định dạng. Hãy thử lại, hoặc dùng văn bản ngắn hơn."
     },
     "history": {
       "title": "Lịch sử",
@@ -1311,7 +1446,8 @@
       "clear": "Xóa tất cả",
       "deleteOf": "Xóa: {{text}}",
       "correction": "Sửa câu",
-      "close": "Đóng"
+      "close": "Đóng",
+      "analysis": "Phân tích"
     },
     "quick": {
       "title": "Dịch nhanh",
@@ -1321,7 +1457,8 @@
       "back": "Quay lại",
       "openDictionary": "Mở trong từ điển",
       "hint": "Esc để đóng",
-      "floating": "Dịch nhanh"
+      "floating": "Dịch nhanh",
+      "analyze": "Phân tích"
     },
     "access": {
       "title": "Truy cập nhanh",
@@ -1342,7 +1479,40 @@
       "floatingHint": "Một nút nhỏ ở mép màn hình, nằm trên các cửa sổ khác.",
       "floatingUnsupported": "Không dùng được trên Wayland: không đặt được vị trí hay giữ cửa sổ ở trên.",
       "login": "Khởi động khi đăng nhập",
-      "loginHint": "Chạy trong khay mà không mở cửa sổ."
+      "loginHint": "Chạy trong khay mà không mở cửa sổ.",
+      "defaultAction": "Cửa sổ nhanh mở với",
+      "defaultActionHint": "Cửa sổ nhanh làm gì với văn bản của bạn khi mở mà chưa có nội dung."
+    },
+    "analysis": {
+      "run": "Phân tích",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Phân tích một câu hoặc đoạn văn",
+      "emptyBody": "Xem ngữ pháp, thành ngữ, cụm động từ, cụm từ hữu ích, từ khó và ngữ cảnh sử dụng.",
+      "tooLong": "Phân tích tối đa {{max}} ký tự.",
+      "ready": "Đã phân tích xong.",
+      "overview": "Tổng quan",
+      "register": "Văn phong: {{value}}",
+      "tone": "Giọng điệu: {{value}}",
+      "summary": "Tóm tắt đoạn văn",
+      "sentences": "Các câu",
+      "sentence": "Câu {{n}}",
+      "section": {
+        "grammar": "Ngữ pháp",
+        "idioms": "Thành ngữ & cụm động từ",
+        "phrases": "Cụm từ & kết hợp từ",
+        "vocabulary": "Từ vựng",
+        "context": "Ngữ cảnh & văn hóa"
+      },
+      "kind": {
+        "phrasal_verb": "Cụm động từ"
+      },
+      "literal": "Nghĩa đen: {{literal}}",
+      "nothing": "Câu này không có gì cần lưu ý.",
+      "showItem": "Hiện giải thích",
+      "hear": "Nghe",
+      "hearSentence": "Nghe câu này",
+      "hearAll": "Nghe cả văn bản",
+      "ask": "Hỏi trợ lý"
     }
   },
   "shortcuts": {
@@ -1381,7 +1551,8 @@
       "dictation.replayKey": "Phát lại câu",
       "dictation.enter": "Kiểm tra → Câu tiếp theo",
       "dictation.nextBlank": "Ô trống tiếp theo",
-      "app.shortcuts": "Phím tắt"
+      "app.shortcuts": "Phím tắt",
+      "translate.analyze": "Phân tích"
     }
   }
 }

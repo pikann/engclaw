@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useBlocker, useNavigate, useParams } from 'react-router'
+import { AddCardButton } from '@/components/flashcards/card-dialog'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,6 +25,7 @@ import {
   totalAttempts,
   type Attempt,
   type ChapterRun,
+  type RunResult,
 } from '@engclaw/game'
 import type { GameChapter, GameProgressEntry, PronunciationResult } from '@engclaw/ipc-contract'
 import { ChapterAsk } from '@/components/chapter-ask'
@@ -108,7 +110,12 @@ export function GameChapterPage() {
 }
 
 /** Records a finished analysis in the practice history; a storage failure never blocks the run. */
-async function saveToHistory(text: string, r: PronunciationResult, samples: Float32Array) {
+async function saveToHistory(
+  text: string,
+  r: PronunciationResult,
+  samples: Float32Array,
+  setId?: number,
+) {
   try {
     await window.engclaw.history.save({
       mode: 'sentence',
@@ -123,6 +130,7 @@ async function saveToHistory(text: string, r: PronunciationResult, samples: Floa
         confidence: e.confidence,
       })),
       audio: samples,
+      ...(setId !== undefined ? { setId } : {}),
     })
     notifyStarMoment(r.score)
   } catch (e) {
@@ -130,24 +138,104 @@ async function saveToHistory(text: string, r: PronunciationResult, samples: Floa
   }
 }
 
-interface Outcome {
-  previous: GameProgressEntry | null
-  progress: GameProgressEntry
+/** A best result, wherever it is kept: a main-game chapter or a card in a set. */
+export type GameBest = Omit<GameProgressEntry, 'order'>
+export interface GameOutcome {
+  previous: GameBest | null
+  progress: GameBest
   improved: boolean
+}
+/** What a run practises: a chapter of the main game or a flashcard. */
+export interface GameTarget {
+  /** Keeps the run when "Ask the agent" leaves the screen and comes back. */
+  key: string
+  text: string
+  type: 'word' | 'phrase' | 'idiom'
+  ipa: string
+  meaning: string
+  examples: string[]
+}
+export interface GameResultProps {
+  run: RunResult
+  previous: GameBest | null
+  newBest: boolean
+  onReplay: () => void
 }
 
 function ChapterPlay({
   chapter,
   total,
-  best: storedBest,
+  best,
 }: {
   chapter: Chapter
   total: number
   best: GameProgressEntry | null
 }) {
   const { t } = useTranslation()
+  const target = useMemo(() => ({ ...chapter, key: chapter.id }), [chapter])
+  return (
+    <PronunciationGame
+      target={target}
+      title={t('screens.game.chapterTitle', {
+        n: chapter.order,
+        type: t(`screens.game.type.${chapter.type}`),
+      })}
+      leaveTo="/game"
+      best={best}
+      addCard
+      record={(result) => window.engclaw.game.record({ order: chapter.order, ...result })}
+      nextTexts={async () => {
+        const next = await window.engclaw.game.chapter({ order: chapter.order + 1 })
+        return next.chapter ? [next.chapter.text, ...next.chapter.examples] : null
+      }}
+      renderResult={(r) => (
+        <ChapterResultCard
+          order={chapter.order}
+          hasNext={chapter.order < total}
+          run={r.run}
+          previous={r.previous}
+          newBest={r.newBest}
+          onReplay={r.onReplay}
+        />
+      )}
+    />
+  )
+}
+
+/**
+ * The pronunciation game's run screen: say the target until it is right five times, with the
+ * learning aids beside it. The main game and flashcard sets (ENGC-275) give it their target and
+ * keep the result their own way.
+ */
+export function PronunciationGame({
+  target: chapter,
+  title,
+  leaveTo,
+  best: storedBest,
+  record,
+  nextTexts,
+  renderResult,
+  addCard = false,
+  setId,
+}: {
+  target: GameTarget
+  title: string
+  /** Where the close button goes. */
+  leaveTo: string
+  best: GameBest | null
+  /** Keeps a passed run; resolves to the stored best before and after it. */
+  record: (result: RunResult) => Promise<GameOutcome>
+  /** Texts of what comes next, to have their speech ready. */
+  nextTexts?: () => Promise<string[] | null>
+  renderResult: (props: GameResultProps) => ReactNode
+  /** Offers "Add to flashcards" for the target. */
+  addCard?: boolean
+  /** Tags the practice history with the flashcard set played. */
+  setId?: number
+}) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
-  const restored = useRef(peekChapterSnapshot(chapter.id)).current
+  const restored = useRef(peekChapterSnapshot(chapter.key)).current
   const [run, setRun] = useState<ChapterRun>(restored?.run ?? newRun)
   const [last, setLast] = useState<Last | null>(restored?.last ?? null)
   const [summaries, setSummaries] = useState<ChapterAttemptSummary[]>(restored?.summaries ?? [])
@@ -157,7 +245,7 @@ function ChapterPlay({
   const [mic, setMic] = useState<{ reason: MicErrorReason; message: string } | null>(null)
   const [failed, setFailed] = useState(false)
   const [best, setBest] = useState(restored?.best ?? storedBest)
-  const [outcome, setOutcome] = useState<Outcome | null>(restored?.outcome ?? null)
+  const [outcome, setOutcome] = useState<GameOutcome | null>(restored?.outcome ?? null)
   const [downloadOpen, setDownloadOpen] = useState(false)
   const playing = useRef<{ stop: () => void } | null>(null)
   const recorder = useRef<MicRecorder | null>(null)
@@ -172,13 +260,13 @@ function ChapterPlay({
   const latest = useRef({ run, last, summaries, best, outcome })
   latest.current = { run, last, summaries, best, outcome }
 
-  useEffect(() => clearChapterSnapshot(chapter.id), [chapter.id])
+  useEffect(() => clearChapterSnapshot(chapter.key), [chapter.key])
 
   const saveForAsk = useCallback(() => {
     leavingForAsk.current = true
     playing.current?.stop()
-    saveChapterSnapshot(chapter.id, latest.current)
-  }, [chapter.id])
+    saveChapterSnapshot(chapter.key, latest.current)
+  }, [chapter.key])
   const askTarget = useMemo(
     () => ({
       text: chapter.text,
@@ -195,8 +283,7 @@ function ChapterPlay({
   useEffect(() => {
     const result = runResult(run)
     if (!result || outcome) return
-    void window.engclaw.game
-      .record({ order: chapter.order, ...result })
+    void record(result)
       .then((o) => {
         setOutcome(o)
         setBest(o.progress)
@@ -205,22 +292,19 @@ function ChapterPlay({
   }, [passed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    if (!nextTexts) return
     let live = true
     const timer = setTimeout(() => {
-      void window.engclaw.game.chapter({ order: chapter.order + 1 }).then((next) => {
-        if (!live || !next.chapter) return
-        void prefetchSpeech(
-          [next.chapter.text, ...next.chapter.examples],
-          window.engclaw.tts,
-          () => live,
-        )
+      void nextTexts().then((texts) => {
+        if (live && texts) void prefetchSpeech(texts, window.engclaw.tts, () => live)
       })
     }, 3000)
     return () => {
       live = false
       clearTimeout(timer)
     }
-  }, [chapter.order])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per target
+  }, [chapter.key])
 
   const blocker = useBlocker(() => !leavingForAsk.current && totalAttempts(run) > 0 && !passed)
 
@@ -261,7 +345,7 @@ function ChapterPlay({
           setLast({ attempt, result: res.value, samples })
           setSummaries((s) => [...s, summarizeAttempt(attempt, res.value)])
           setRun((r) => addAttempt(r, attempt))
-          void saveToHistory(chapter.text, res.value, samples)
+          void saveToHistory(chapter.text, res.value, samples, setId)
         } else if (res.code === 'MODEL_MISSING') setDownloadOpen(true)
         else if (res.code !== 'CANCELLED') setFailed(true)
       } catch {
@@ -271,7 +355,7 @@ function ChapterPlay({
         setFailed(true)
       }
     },
-    [chapter.text],
+    [chapter.text, setId],
   )
 
   const stop = useCallback(async () => {
@@ -327,12 +411,7 @@ function ChapterPlay({
   return (
     <section className="flex h-full flex-col" data-testid="game-chapter">
       <header className="flex shrink-0 flex-wrap items-center gap-3 border-b px-6 py-3">
-        <h2 className="min-w-0 flex-1 text-lg font-semibold">
-          {t('screens.game.chapterTitle', {
-            n: chapter.order,
-            type: t(`screens.game.type.${chapter.type}`),
-          })}
-        </h2>
+        <h2 className="min-w-0 flex-1 text-lg font-semibold">{title}</h2>
         {best && (
           <span
             className="text-muted-foreground flex items-center gap-1.5 text-sm"
@@ -351,7 +430,7 @@ function ChapterPlay({
           variant="ghost"
           size="icon"
           aria-label={t('screens.game.leave')}
-          onClick={() => void navigate('/game')}
+          onClick={() => void navigate(leaveTo)}
         >
           <X />
         </Button>
@@ -379,6 +458,23 @@ function ChapterPlay({
             <TargetAudioActions
               text={chapter.text}
               silenced={phase === 'recording'}
+              extra={
+                addCard && (
+                  <AddCardButton
+                    size="sm"
+                    draft={{
+                      text: chapter.text,
+                      kind: chapter.type,
+                      language: 'en',
+                      meaning: chapter.meaning,
+                      ipa: chapter.ipa,
+                      examples: chapter.examples
+                        .slice(0, 3)
+                        .map((text) => ({ text, translation: null, source: 'dictionary' })),
+                    }}
+                  />
+                )
+              }
               onPlaybackStart={mouth.onPlaybackStart}
               onPlaybackStop={mouth.onPlaybackStop}
               ask={
@@ -391,7 +487,7 @@ function ChapterPlay({
               }
             />
             <MouthPanel
-              key={chapter.id}
+              key={chapter.key}
               text={chapter.text}
               playback={mouth.playback}
               disabled={phase === 'recording'}
@@ -491,16 +587,14 @@ function ChapterPlay({
         >
           <ResultSidebarBody>
             <div className="space-y-4 pt-4">
-              {passed && result && (
-                <ChapterResultCard
-                  order={chapter.order}
-                  hasNext={chapter.order < total}
-                  run={result}
-                  previous={outcome ? outcome.previous : best}
-                  newBest={outcome ? outcome.improved : isNewBest(best, result)}
-                  onReplay={replay}
-                />
-              )}
+              {passed &&
+                result &&
+                renderResult({
+                  run: result,
+                  previous: outcome ? outcome.previous : best,
+                  newBest: outcome ? outcome.improved : isNewBest(best, result),
+                  onReplay: replay,
+                })}
               {!last && !passed && phase === 'idle' && !mic && (
                 <p className="text-muted-foreground rounded-xl border border-dashed p-8 text-center text-sm">
                   {t('screens.game.sayIt', { count: REQUIRED_CORRECT - correct })}

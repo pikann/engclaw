@@ -8,7 +8,15 @@ import { Button } from '@/components/ui/button'
 import { ClickableText } from '@/components/ui/clickable-text'
 import { LiveRegion } from '@/components/ui/live-region'
 import { diffText } from '@/lib/text-diff'
-import { dictionaryLanguage, textDirection, type Ran, type Success } from '@/lib/translate-session'
+import { AddCardButton } from '@/components/flashcards/card-dialog'
+import { useLearningLanguage } from '@/lib/learning-language'
+import {
+  dictionaryLanguage,
+  textDirection,
+  translationCard,
+  type Ran,
+  type Success,
+} from '@/lib/translate-session'
 import { cn } from '@/lib/utils'
 
 /** Text of any language; English and Chinese words open the dictionary. */
@@ -53,14 +61,43 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   )
 }
 
+/** "Add to flashcards" for a translation, when one side of it is in the learning language. */
+function AddTranslationCard({
+  ran,
+  sourceLanguage,
+  pair,
+}: {
+  ran: Ran
+  sourceLanguage: string | null
+  pair: { text: string; example?: string }
+}) {
+  const learning = useLearningLanguage()
+  const card = translationCard(ran, sourceLanguage, learning, pair)
+  if (!card) return null
+  return (
+    <AddCardButton
+      variant="ghost"
+      draft={{
+        text: card.text,
+        meaning: card.meaning,
+        language: learning,
+        examples: card.example ? [{ text: card.example, translation: null }] : [],
+      }}
+    />
+  )
+}
+
 function Options({
   options,
   language,
   recommend,
+  card,
 }: {
   options: TranslateOption[]
   language: string
   recommend: boolean
+  /** Translations (not rewrites) can be saved as flashcards. */
+  card?: { ran: Ran; sourceLanguage: string | null }
 }) {
   const { t } = useTranslation()
   return (
@@ -80,7 +117,8 @@ function Options({
               {recommend && i === 0 && options.length > 1 && (
                 <Badge variant="outline">{t('translator.recommended')}</Badge>
               )}
-              <span className="ms-auto">
+              <span className="ms-auto flex items-center gap-1">
+                {card && <AddTranslationCard {...card} pair={o} />}
                 <CopyButton text={o.text} label={label} />
               </span>
             </div>
@@ -217,7 +255,12 @@ export function ResultView({ reply, ran }: { reply: Success; ran: Ran }) {
           {result.fallback && (
             <p className="text-muted-foreground text-sm">{t('translator.fallback')}</p>
           )}
-          <Options options={result.options} language={ran.target} recommend />
+          <Options
+            options={result.options}
+            language={ran.target}
+            recommend
+            card={{ ran, sourceLanguage }}
+          />
         </div>
       )
     case 'meanings':
@@ -246,6 +289,7 @@ export function ResultView({ reply, ran }: { reply: Success; ran: Ran }) {
                     </p>
                   )}
                 </div>
+                <AddTranslationCard ran={ran} sourceLanguage={sourceLanguage} pair={m} />
                 <CopyButton text={m.text} label={m.text} />
               </li>
             ))}

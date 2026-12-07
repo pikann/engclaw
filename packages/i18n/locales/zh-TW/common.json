@@ -236,6 +236,8 @@
     "newCardsPerDayHint": "每個學習日引入多少個沒看過的詞（一天從凌晨 4 點開始）。",
     "reviewsPerDay": "每日卡片複習數",
     "reviewsPerDayHint": "對已掌握單字的複習次數上限。",
+    "gamePassReviews": "遊戲通關計為複習",
+    "gamePassReviewsHint": "在卡片集的發音遊戲中通過一張卡片，也會計為一次「良好」複習。",
     "llm": {
       "title": "AI 服務供應商",
       "intro": "您選擇的供應商會收到對話文字和簡短的發音摘要。若開啟跟讀翻譯，它也會收到字幕文字。音訊保留在此裝置上。",
@@ -395,6 +397,7 @@
       "game": "遊戲",
       "sounds": "學國際音標",
       "dictionary": "字典",
+      "flashcards": "卡片",
       "history": "紀錄",
       "models": "模型",
       "settings": "設定",
@@ -694,6 +697,7 @@
         "sounds": "逐一學習英語的發音。",
         "dictionary": "查詢單字並複習您的卡片。",
         "dictionaryZh": "查詢中文詞語和拼音。",
+        "flashcards": "依卡片集複習單字、片語和慣用語。",
         "translate": "使用你的 AI 服務供應商翻譯或修正句子。"
       },
       "notice": {
@@ -926,8 +930,135 @@
       "empty": "您的牌組是空的。請從單字頁或字根頁新增詞。",
       "drilling": "正在專練一個字根",
       "drillExit": "返回全部卡片",
+      "drillEnglishOnly": "依字根練習僅適用於英文單字。正在顯示你的全部卡片。",
       "parts": "單字組成部分",
       "card": "卡片",
+      "pickSet": "選擇卡片集",
+      "addsTo": "新增至「{{set}}」",
+      "examples": "例句",
+      "kind": {
+        "word": "單字",
+        "phrase": "片語",
+        "idiom": "慣用語"
+      },
+      "tab": {
+        "review": "複習",
+        "quiz": "測驗",
+        "cards": "卡片",
+        "play": "遊戲",
+        "stats": "統計"
+      },
+      "sets": {
+        "title": "卡片集",
+        "allCards": "全部卡片",
+        "defaultName": "我的單字",
+        "cardCount_other": "{{count}} 張卡片",
+        "summary": "{{cards}} · 已掌握 {{mastery}}",
+        "new": "新增卡片集",
+        "newTitle": "新增卡片集",
+        "newHint": "為卡片集命名，也可以加上說明。",
+        "renameTitle": "重新命名卡片集",
+        "name": "名稱",
+        "description": "說明（選填）",
+        "create": "建立卡片集",
+        "save": "儲存",
+        "cancel": "取消",
+        "rename": "重新命名",
+        "delete": "刪除卡片集",
+        "deleteTitle": "要刪除「{{name}}」嗎？",
+        "deleteNoCards": "此卡片集中的每張卡片也在其他卡片集中，因此不會刪除任何卡片。",
+        "deleteBody_other": "有 {{count}} 張卡片不在其他任何卡片集中。可一併刪除，或保留在「{{set}}」中。",
+        "deleteKeep": "將卡片保留在「{{set}}」中",
+        "deleteWithCards_other": "刪除卡片集和 {{count}} 張卡片",
+        "empty": "此卡片集還沒有卡片。可以從字典新增單字，或從翻譯新增片語和慣用語。",
+        "search": "搜尋卡片",
+        "kindFilter": "卡片類型",
+        "kindAll": "全部類型",
+        "actions": "已選卡片",
+        "selectAll": "全選",
+        "selected_other": "已選 {{count}} 張",
+        "moveTo": "移動到",
+        "copyTo": "複製到",
+        "removeFromSet": "從卡片集移除",
+        "deleteCards": "刪除",
+        "moved_other": "已將 {{count}} 張卡片移動到「{{set}}」。",
+        "copied_other": "已將 {{count}} 張卡片複製到「{{set}}」。",
+        "removed_other": "已從此卡片集移除 {{count}} 張卡片。",
+        "deleted_other": "已刪除 {{count}} 張卡片。",
+        "noMatch": "沒有符合的卡片。",
+        "lastTitle_other": "{{count}} 張卡片不在其他任何卡片集中",
+        "deleteCardsTitle_other": "要刪除 {{count}} 張卡片嗎？",
+        "deleteCardsBody": "刪除的卡片會從所有卡片集中移除。先前的複習仍會計入統計。",
+        "keepCards": "保留",
+        "deleteCardsConfirm_other": "刪除 {{count}} 張卡片"
+      },
+      "cardForm": {
+        "newTitle": "新增卡片",
+        "editTitle": "編輯卡片",
+        "hint": "單字、片語或慣用語，附上含義和備註。",
+        "text": "單字、片語或慣用語",
+        "kind": "類型",
+        "set": "卡片集",
+        "meaning": "含義",
+        "note": "備註（選填）",
+        "tooLong": "卡片最多 {{max}} 個字元。請儲存較短的表達。",
+        "alreadyInSet": "這張卡片已在該卡片集中。",
+        "duplicate": "「{{text}}」已經是一張卡片（在 {{sets}} 中）。改為將該卡片新增至「{{set}}」？它的複習記錄會保留。",
+        "addExisting": "新增至「{{set}}」",
+        "add": "新增卡片",
+        "addToFlashcards": "新增至卡片",
+        "added": "已新增至卡片",
+        "editLabel": "編輯「{{text}}」"
+      },
+      "ai": {
+        "write": "用 AI 寫例句",
+        "rewrite": "寫新例句",
+        "writing": "正在寫例句…",
+        "noProvider": "請設定 AI 服務商以撰寫例句。",
+        "badOutput": "無法讀取例句，請再試一次。",
+        "notFound": "這張卡片已被刪除。",
+        "delete": "刪除例句「{{text}}」",
+        "ownLabel": "你自己的例句",
+        "add": "新增"
+      },
+      "aiSet": {
+        "open": "用 AI 新增卡片集",
+        "title": "用 AI 新增卡片集",
+        "hint": "描述你想學的內容，AI 會推薦單字、片語和慣用語。建立卡片集之前不會儲存任何內容。",
+        "topic": "你想學什麼？",
+        "topicPlaceholder": "例如：軟體開發職位的求職面試",
+        "level": "程度",
+        "levels": {
+          "beginner": "初級",
+          "intermediate": "中級",
+          "advanced": "高級"
+        },
+        "size": "數量",
+        "mix": "包含",
+        "write": "推薦卡片",
+        "writing": "正在推薦卡片…",
+        "chosen_other": "已選 {{count}} / {{total}}",
+        "more": "推薦更多",
+        "meaningOf": "「{{text}}」的含義",
+        "create_other": "用 {{count}} 張卡片建立卡片集",
+        "noProvider": "請設定 AI 服務商以用 AI 建立卡片集。",
+        "badOutput": "無法讀取推薦內容，請再試一次。",
+        "refused": "AI 服務商拒絕就此主題建立卡片集。請換個主題試試。"
+      },
+      "play": {
+        "summary": "發音遊戲中已通過 {{passed}} / {{total}} 張卡片",
+        "start": "開始遊戲",
+        "continue": "繼續遊戲",
+        "notYet": "尚未通過",
+        "unavailable": "發音遊戲目前僅支援英文卡片。",
+        "someUnavailable": "其他語言的卡片會被略過：遊戲目前僅支援英文。",
+        "missing": "這張卡片已不在該卡片集中。",
+        "back": "返回卡片集",
+        "title": "{{set}} · 第 {{n}} / {{total}} 張",
+        "complete": "卡片已通過",
+        "next": "下一張卡片",
+        "last": "這是卡片集中的最後一張卡片。"
+      },
       "stats": {
         "title": "進度",
         "total": "卡片",
@@ -1294,7 +1425,11 @@
       "timeoutTitle": "AI 服務供應商回應逾時",
       "timeoutBody": "沒有遺失任何內容，請重試。",
       "failedTitle": "操作失敗",
-      "failedBody": "AI 服務供應商無法回覆，請重試。"
+      "failedBody": "AI 服務供應商無法回覆，請重試。",
+      "tooLongTitle": "文字太長，無法分析",
+      "tooLongBody": "每次最多分析 2000 個字元。請縮短文字或分段分析。",
+      "badOutputTitle": "無法讀取分析結果",
+      "badOutputBody": "AI 服務商的回覆格式不符預期。請再試一次或使用較短的文字。"
     },
     "history": {
       "title": "紀錄",
@@ -1305,7 +1440,8 @@
       "clear": "全部清除",
       "deleteOf": "刪除：{{text}}",
       "correction": "修正",
-      "close": "關閉"
+      "close": "關閉",
+      "analysis": "分析"
     },
     "quick": {
       "title": "快速翻譯",
@@ -1315,7 +1451,8 @@
       "back": "返回",
       "openDictionary": "在字典中開啟",
       "hint": "按 Esc 關閉",
-      "floating": "快速翻譯"
+      "floating": "快速翻譯",
+      "analyze": "分析"
     },
     "access": {
       "title": "快速存取",
@@ -1336,7 +1473,40 @@
       "floatingHint": "位於螢幕邊緣、浮在其他視窗上方的小按鈕。",
       "floatingUnsupported": "Wayland 下無法使用：無法放置視窗或讓它保持在最上層。",
       "login": "登入時啟動",
-      "loginHint": "在系統匣中啟動，不開啟視窗。"
+      "loginHint": "在系統匣中啟動，不開啟視窗。",
+      "defaultAction": "快捷視窗開啟時顯示",
+      "defaultActionHint": "快捷視窗以空白開啟時如何處理你的文字。"
+    },
+    "analysis": {
+      "run": "分析",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "分析句子或段落",
+      "emptyBody": "查看文法、慣用語、片語動詞、實用表達、難字以及使用情境。",
+      "tooLong": "分析最多支援 {{max}} 個字元。",
+      "ready": "分析完成。",
+      "overview": "概覽",
+      "register": "語體：{{value}}",
+      "tone": "語氣：{{value}}",
+      "summary": "段落摘要",
+      "sentences": "句子",
+      "sentence": "第 {{n}} 句",
+      "section": {
+        "grammar": "文法",
+        "idioms": "慣用語和片語動詞",
+        "phrases": "表達和搭配",
+        "vocabulary": "詞彙",
+        "context": "情境與文化"
+      },
+      "kind": {
+        "phrasal_verb": "片語動詞"
+      },
+      "literal": "字面意思：{{literal}}",
+      "nothing": "這句話沒有需要特別注意的地方。",
+      "showItem": "顯示解釋",
+      "hear": "朗讀",
+      "hearSentence": "朗讀句子",
+      "hearAll": "朗讀全文",
+      "ask": "詢問代理程式"
     }
   },
   "shortcuts": {
@@ -1375,7 +1545,8 @@
       "dictation.replayKey": "重播句子",
       "dictation.enter": "檢查 → 下一句",
       "dictation.nextBlank": "下一個空格",
-      "app.shortcuts": "鍵盤快速鍵"
+      "app.shortcuts": "鍵盤快速鍵",
+      "translate.analyze": "分析"
     }
   }
 }

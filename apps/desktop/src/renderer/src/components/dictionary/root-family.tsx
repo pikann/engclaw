@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ExternalLink } from 'lucide-react'
-import { RootDeckActions } from '@/components/dictionary/deck-controls'
+import { RootDeckActions } from '@/components/flashcards/deck-controls'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useDictionaryRoot } from '@/lib/use-dictionary'

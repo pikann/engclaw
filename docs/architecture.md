@@ -13,7 +13,7 @@ Renderer (React, sandboxed)  <-- typed IPC via preload -->  Main process (Node)
 
 - **Renderer** (`apps/desktop/src/renderer`): React UI, audio capture and playback, i18n. No Node access. Loaded from a custom `app://` protocol, with a strict CSP.
 - **Preload** (`apps/desktop/src/preload`): the small typed API exposed with `contextBridge`.
-- **Main** (`apps/desktop/src/main`): app lifecycle, windows, IPC handlers, model downloads, YouTube access, SQLite storage (history, dictionary, flashcards, game and IPA learning progress), the AI provider/agent, auto-update.
+- **Main** (`apps/desktop/src/main`): app lifecycle, windows, IPC handlers, model downloads, YouTube access, SQLite storage (history, dictionary, flashcards and their sets, game, per-set game and IPA learning progress), the AI provider/agent (Converse, Translate and its analysis, flashcard examples and AI-made sets), auto-update.
 - **Utility process** (`apps/desktop/src/utility`): runs `onnxruntime-node` (WebGPU with CPU fallback), the model adapter, Moonshine transcription (split at pauses by the Silero speech detector), the bundled `espeak-ng` phonemizer, Kokoro text-to-speech, SwiftF0 pitch tracking, and the scoring pipeline.
 
 Audio flow: the renderer records, resamples to 16 kHz mono, and sends the buffer over IPC to the utility process, which returns a JSON analysis.
@@ -37,6 +37,10 @@ Audio flow: the renderer records, resamples to 16 kHz mono, and sends the buffer
 - The speech detector (Silero VAD) and the pitch tracker (SwiftF0) are small enough to ship in the installer. `scripts/vad/fetch.mjs` and `scripts/pitch/fetch.mjs` fetch them at build time, checked by SHA-256. The male practice voice pack is shipped the same way (`scripts/voice/fetch.mjs`), so the `tts-ref` model stays unchanged.
 - `apps/desktop/resources/data/` holds the dictionary and game-content SQLite databases, built by the scripts in `scripts/data`.
 - `espeak-ng` is built from a pinned release by `scripts/espeak/build.sh` and shipped as a separate executable.
+
+## Flashcards
+
+Cards, sets and reviews are in the app's SQLite database (`apps/desktop/src/main/store/deck.ts`). A card is unique per language, kind and text, compared without case, and can belong to several sets. `set_game_progress` keeps the best result per set and card for the pronunciation game; game attempts record their `set_id`. SQLite foreign keys are off, so the store removes a card's set links and game progress itself when cards or sets are deleted. The AI writers (`apps/desktop/src/main/llm/flashcard-examples.ts` and `flashcard-set.ts`) send only the card or the topic, treat it as data rather than instructions, check the model's JSON, and can be cancelled; their IPC calls are `deck:examples` and `deck:setGenerate` (each with a cancel call), and `deck:setFromItems` creates a set from the chosen items in one transaction.
 
 ## Security rules
 

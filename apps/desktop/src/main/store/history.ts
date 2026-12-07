@@ -24,6 +24,7 @@ interface Row {
   video_id: string | null
   segment_index: number | null
   voice: string | null
+  set_id: number | null
 }
 
 const toAttempt = (r: Row): HistoryAttempt => ({
@@ -37,6 +38,7 @@ const toAttempt = (r: Row): HistoryAttempt => ({
   hasAudio: r.has_audio === 1,
   ...(r.voice !== null && { voice: r.voice }),
   ...(r.video_id !== null && { videoId: r.video_id, segmentIndex: r.segment_index }),
+  ...(r.set_id !== null && { setId: r.set_id }),
 })
 
 /** Practice attempts: rows in SQLite, optional recordings as `audio/<id>.wav` beside the DB. */
@@ -54,8 +56,8 @@ export class HistoryStore {
   private insert(a: HistoryAttempt, wav: Buffer | null): boolean {
     const res = this.db
       .prepare(
-        `INSERT OR IGNORE INTO attempts (id, created_at, mode, text, language, score, errors, has_audio, video_id, segment_index, voice)
-         VALUES (@id, @createdAt, @mode, @text, @language, @score, @errors, @hasAudio, @videoId, @segmentIndex, @voice)`,
+        `INSERT OR IGNORE INTO attempts (id, created_at, mode, text, language, score, errors, has_audio, video_id, segment_index, voice, set_id)
+         VALUES (@id, @createdAt, @mode, @text, @language, @score, @errors, @hasAudio, @videoId, @segmentIndex, @voice, @setId)`,
       )
       .run({
         ...a,
@@ -63,6 +65,7 @@ export class HistoryStore {
         hasAudio: wav ? 1 : 0,
         videoId: a.videoId ?? null,
         voice: a.voice ?? null,
+        setId: a.setId ?? null,
         segmentIndex: a.videoId ? (a.segmentIndex ?? null) : null,
       })
     if (res.changes === 0) return false

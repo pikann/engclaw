@@ -377,3 +377,33 @@ export function createTranslateSession(
 }
 
 export type TranslateSession = ReturnType<typeof createTranslateSession>
+
+/** Card text the deck accepts; longer translations are sentences, not flashcards. */
+const CARD_MAX = 120
+
+/** What a flashcard made from a translation holds, before it is a `CardDraft`. */
+export interface TranslationCard {
+  text: string
+  meaning: string
+  example: string | null
+}
+
+/**
+ * A flashcard from a translation, with its learning-language side as the card and the other as
+ * the meaning. Null when neither side is in the learning language or the text is too long for a
+ * card. `pair` is the other side: a translation option or a word meaning.
+ */
+export function translationCard(
+  ran: Pick<Ran, 'text' | 'source' | 'target'>,
+  sourceLanguage: string | null,
+  learning: LearningLanguage,
+  pair: { text: string; example?: string },
+): TranslationCard | null {
+  const fits = (s: string) => s.trim().length > 0 && s.trim().length <= CARD_MAX
+  const example = pair.example?.trim() || null
+  if (dictionaryLanguage(sourceLanguage ?? ran.source) === learning && fits(ran.text))
+    return { text: ran.text.trim(), meaning: pair.text, example }
+  if (dictionaryLanguage(ran.target) === learning && fits(pair.text))
+    return { text: pair.text.trim(), meaning: ran.text.trim(), example: null }
+  return null
+}
