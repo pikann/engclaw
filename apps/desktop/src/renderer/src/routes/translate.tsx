@@ -18,16 +18,14 @@ export function TranslatePage() {
   const { key } = useLocation()
   const handoff = params.has('handoff')
   // "Open in app" in the quick window: show what it had on screen, then forget the parameter.
+  // The main process gives the entry out once, so it is shown even if this effect was cleaned up
+  // meanwhile (StrictMode, or the parameter being cleared): the session outlives the page.
   useEffect(() => {
     if (!handoff) return
-    let live = true
     void window.engclaw.translate.takeHandoff().then((entry) => {
-      if (live && entry) translateSession().show(entry)
+      if (entry) translateSession().show(entry)
+      setParams({}, { replace: true })
     })
-    setParams({}, { replace: true })
-    return () => {
-      live = false
-    }
   }, [handoff, key, setParams])
   return (
     <div className="flex h-full" data-testid="translate-page">
