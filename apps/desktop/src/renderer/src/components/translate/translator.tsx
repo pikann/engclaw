@@ -165,6 +165,7 @@ export function Translator({
       analysis.error !== 'CANCELLED' ? (
       <ErrorState
         code={analysis.error}
+        detail={analysis.detail}
         onRetry={() => void session.analyze()}
         onSettings={onSettings}
       />
@@ -182,7 +183,12 @@ export function Translator({
     state.error &&
     state.error !== 'NO_PROVIDER' &&
     state.error !== 'CANCELLED' ? (
-    <ErrorState code={state.error} onRetry={() => void session.submit()} onSettings={onSettings} />
+    <ErrorState
+      code={state.error}
+      detail={state.errorDetail}
+      onRetry={() => void session.submit()}
+      onSettings={onSettings}
+    />
   ) : phase === 'done' && result && ran ? (
     <ResultView reply={result} ran={ran} />
   ) : compact ? null : (

@@ -11,7 +11,7 @@ import {
 } from '@engclaw/ipc-contract'
 import { createModel } from '../agent/model'
 import type { FetchLike, ProviderConfig } from './provider'
-import { errorCode, jsonObject, knownLanguage, withTokenLimitName } from './translate'
+import { failure, jsonObject, knownLanguage, withTokenLimitName } from './translate'
 import { languageName } from './translate-sentence'
 
 /** An analysis says much more than a translation, so it gets more room and time. */
@@ -216,7 +216,7 @@ export class Analyzer {
     } catch (error) {
       if (cancelled.signal.aborted) return { ok: false, code: 'CANCELLED' }
       if (deadline.aborted || connectTimedOut()) return { ok: false, code: 'TIMEOUT' }
-      return { ok: false, code: errorCode(error) }
+      return failure(error)
     } finally {
       if (this.running.get(requestId) === cancelled) this.running.delete(requestId)
     }

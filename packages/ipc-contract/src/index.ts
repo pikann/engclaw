@@ -1655,6 +1655,8 @@ export const TranslateErrorCode = z.enum([
   'FAILED',
 ])
 export type TranslateErrorCode = z.infer<typeof TranslateErrorCode>
+/** What the provider said when a call failed in a way the codes cannot name, e.g. "HTTP 404: model not found". */
+const FailureDetail = z.string().max(400).optional()
 export const TranslateResult = z.discriminatedUnion('ok', [
   z.object({
     ok: z.literal(true),
@@ -1664,7 +1666,7 @@ export const TranslateResult = z.discriminatedUnion('ok', [
     sameLanguage: z.boolean(),
     result: TranslateOutput,
   }),
-  z.object({ ok: z.literal(false), code: TranslateErrorCode }),
+  z.object({ ok: z.literal(false), code: TranslateErrorCode, detail: FailureDetail }),
 ])
 export type TranslateResult = z.infer<typeof TranslateResult>
 
@@ -1755,7 +1757,7 @@ export const TextAnalysisSuccess = z.object({
 export type TextAnalysisSuccess = z.infer<typeof TextAnalysisSuccess>
 export const TextAnalysisResult = z.discriminatedUnion('ok', [
   TextAnalysisSuccess,
-  z.object({ ok: z.literal(false), code: TextAnalysisErrorCode }),
+  z.object({ ok: z.literal(false), code: TextAnalysisErrorCode, detail: FailureDetail }),
 ])
 export type TextAnalysisResult = z.infer<typeof TextAnalysisResult>
 

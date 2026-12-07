@@ -88,6 +88,8 @@ export interface AnalysisState {
   ran: AnalysisRan | null
   result: TextAnalysisSuccess | null
   error: TextAnalysisErrorCode | null
+  /** What the provider said about the failure, when it said anything. */
+  detail?: string
 }
 
 export type TranslateMode = 'translate' | 'analyze'
@@ -105,6 +107,8 @@ export interface TranslateState {
   ran: Ran | null
   result: Success | null
   error: TranslateErrorCode | null
+  /** What the provider said about the failure, when it said anything. */
+  errorDetail?: string
   /** Text that was typed but not translated when a saved result took its place. */
   draft: Pick<TranslateState, 'text' | 'context' | 'source' | 'target'> | null
   analysis: AnalysisState
@@ -212,7 +216,7 @@ export function createTranslateSession(
     analysing = null
     if (reply.ok) setAnalysis({ phase: 'done', result: reply })
     else if (reply.code === 'CANCELLED') setAnalysis({ phase: 'idle' })
-    else setAnalysis({ phase: 'error', error: reply.code })
+    else setAnalysis({ phase: 'error', error: reply.code, detail: reply.detail })
   }
 
   const submit = async (): Promise<void> => {
@@ -225,7 +229,15 @@ export function createTranslateSession(
     }
     const requestId = crypto.randomUUID()
     current = requestId
-    set({ mode: 'translate', phase: 'running', error: null, result: null, ran, draft: null })
+    set({
+      mode: 'translate',
+      phase: 'running',
+      error: null,
+      errorDetail: undefined,
+      result: null,
+      ran,
+      draft: null,
+    })
     const reply = await api
       .run({ requestId, ...ran })
       .catch((): TranslateResult => ({ ok: false, code: 'FAILED' }))
@@ -233,7 +245,7 @@ export function createTranslateSession(
     current = null
     if (reply.ok) set({ phase: 'done', result: reply })
     else if (reply.code === 'CANCELLED') set({ phase: 'idle' })
-    else set({ phase: 'error', error: reply.code })
+    else set({ phase: 'error', error: reply.code, errorDetail: reply.detail })
   }
 
   /**

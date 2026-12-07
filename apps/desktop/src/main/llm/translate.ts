@@ -220,6 +220,32 @@ export function errorCode(error: unknown): TranslateErrorCode {
   return 'FAILED'
 }
 
+/**
+ * What the provider said, shown under a FAILED error so the user can tell a wrong model or base URL
+ * from an outage or a network problem. Never logged.
+ */
+export function errorDetail(error: unknown): string | undefined {
+  const cut = (text: string): string | undefined => text.trim().slice(0, 300) || undefined
+  if (APICallError.isInstance(error)) {
+    const said = providerMessage(error.responseBody ?? '')
+    if (error.statusCode !== undefined)
+      return said ? `HTTP ${error.statusCode}: ${said}` : `HTTP ${error.statusCode}`
+    return cut(error.cause instanceof Error ? error.cause.message : error.message)
+  }
+  if (error instanceof Error)
+    return cut(
+      error.cause instanceof Error ? `${error.message} (${error.cause.message})` : error.message,
+    )
+  return undefined
+}
+
+/** The failure reply for an error caught around a provider call. */
+export function failure(error: unknown): { ok: false; code: TranslateErrorCode; detail?: string } {
+  const code = errorCode(error)
+  const detail = code === 'FAILED' ? errorDetail(error) : undefined
+  return detail ? { ok: false, code, detail } : { ok: false, code }
+}
+
 export interface TranslatorDeps {
   loadConfig: () => ProviderConfig | null
   fetch: FetchLike
@@ -270,7 +296,7 @@ export class Translator {
     } catch (error) {
       if (cancelled.signal.aborted) return { ok: false, code: 'CANCELLED' }
       if (deadline.aborted || connectTimedOut()) return { ok: false, code: 'TIMEOUT' }
-      return { ok: false, code: errorCode(error) }
+      return failure(error)
     } finally {
       if (this.running.get(requestId) === cancelled) this.running.delete(requestId)
     }

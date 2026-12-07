@@ -347,11 +347,36 @@ describe('errors', () => {
     [429, 'Rate limit reached', 'RATE_LIMIT'],
     [429, 'You exceeded your current quota', 'QUOTA'],
     [402, 'Payment required', 'QUOTA'],
-    [500, 'boom', 'FAILED'],
   ])('maps HTTP %i (%s) to %s', async (status, message, code) => {
     const { translator, fetch } = setup(Response.json({ error: { message } }, { status }))
     expect(await translator.run(sentence)).toEqual({ ok: false, code })
     expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    [500, { error: { message: 'boom' } }, 'HTTP 500: boom'],
+    [
+      404,
+      { error: { message: 'The model `gpt-9` does not exist' } },
+      'HTTP 404: The model `gpt-9` does not exist',
+    ],
+    [400, [{ error: { message: 'Invalid model name' } }], 'HTTP 400: Invalid model name'],
+    [502, {}, 'HTTP 502: {}'],
+  ])('keeps what the provider said about HTTP %i', async (status, body, detail) => {
+    const { translator } = setup(Response.json(body, { status }))
+    expect(await translator.run(sentence)).toEqual({ ok: false, code: 'FAILED', detail })
+  })
+
+  it('keeps the reason a request could not reach the provider', async () => {
+    const { translator } = setup(new TypeError('net::ERR_NAME_NOT_RESOLVED'))
+    const reply = await translator.run(sentence)
+    expect(reply).toMatchObject({ ok: false, code: 'FAILED' })
+    expect(reply.ok === false && reply.detail).toContain('ERR_NAME_NOT_RESOLVED')
+  })
+
+  it('never puts the key in the detail', async () => {
+    const { translator } = setup(Response.json({ error: { message: 'boom' } }, { status: 500 }))
+    expect(JSON.stringify(await translator.run(sentence))).not.toContain(config.apiKey)
   })
 
   it('reports a timeout', async () => {
