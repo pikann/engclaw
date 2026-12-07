@@ -159,6 +159,8 @@ export const MIGRATIONS: readonly string[] = [
   `ALTER TABLE attempts ADD COLUMN voice TEXT;`,
   // Converse: the marked words of a spoken message, and whether the learner corrected it.
   `ALTER TABLE agent_message ADD COLUMN speech TEXT;`,
+  // Translate: analyses are kept next to translations (ENGC-266).
+  `ALTER TABLE translation ADD COLUMN kind TEXT NOT NULL DEFAULT 'translation';`,
 ]
 
 export class FutureSchemaError extends Error {

@@ -19,6 +19,7 @@ import {
   type QuickAccessState,
   type QuickAccessUpdateResult,
   type ShortcutError,
+  type TranslationShown,
 } from '@engclaw/ipc-contract'
 import { checkShortcut } from '../shared/shortcut'
 import { t } from './i18n'
@@ -47,6 +48,8 @@ export interface QuickAccessHost {
   /** A secured window showing a route of the app; not yet visible. */
   createWindow(route: string, options: Electron.BrowserWindowConstructorOptions): BrowserWindow
   showMain(route?: string): void
+  /** A translation or analysis for the main window's Translate page to show as it is. */
+  handOff(entry: TranslationShown): void
   hasMain(): boolean
   /** E2E headless runs keep every window hidden. */
   headless: boolean
@@ -554,8 +557,9 @@ export class QuickAccess {
       this.broadcast()
       return null
     })
-    handle(IPC.quickWindowOpenMain, ({ route }) => {
+    handle(IPC.quickWindowOpenMain, ({ route, show }) => {
       this.hideQuick()
+      if (show) this.host.handOff(show)
       this.host.showMain(route)
       return null
     })

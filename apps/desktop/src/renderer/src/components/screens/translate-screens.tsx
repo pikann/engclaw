@@ -13,14 +13,18 @@ import {
   History,
   Languages,
   Pin,
+  ScanText,
   Trash2,
   X,
 } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { AnalysisItem, TextAnalysisSuccess } from '@engclaw/ipc-contract'
 import { HomeLauncher } from '@/components/home/home-launcher'
 import { LanguagePickerButton } from '@/components/language-picker'
 import { AppShell, layoutOf } from '@/components/screens/shell'
+import { AnalysisView } from '@/components/translate/analysis-view'
+import { ErrorState as AppErrorState } from '@/components/translate/result-view'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -63,6 +67,10 @@ export type TranslateState =
   | 'history'
   | 'historyEmpty'
   | 'historyOff'
+  | 'analysis'
+  | 'analysisParagraph'
+  | 'analysisLoading'
+  | 'analysisFailed'
 
 type ErrorKind = 'unauthorized' | 'rate' | 'quota' | 'timeout' | 'failed'
 const ERRORS: readonly string[] = ['unauthorized', 'rate', 'quota', 'timeout', 'failed']
@@ -100,6 +108,155 @@ const LONG_OPTIONS: Option[] = VI_OPTIONS.map((o) => ({
 const AR_OPTIONS: Option[] = [
   { label: 'natural', text: 'هل يمكنك أن ترسل لي التقرير قبل يوم الجمعة؟' },
   { label: 'formal', text: 'يرجى إرسال التقرير إليّ قبل يوم الجمعة.' },
+]
+
+const ANALYSIS_SENTENCE = 'If I had known about the traffic, I would have called the meeting off.'
+const ANALYSIS_PARAGRAPH =
+  'Sorry for the short notice, but we need to push the review back to Thursday. The client dropped the ball on the data, so we are running behind. Fingers crossed it will be worth the wait.'
+
+type SampleItem = Omit<AnalysisItem, 'span' | 'text' | 'sentence'> & { quote?: string }
+
+/** A real analysis reply for the real view; spans are found in the text like the service does. */
+function sampleAnalysis(
+  text: string,
+  sentences: { translation: string }[],
+  items: (SampleItem & { sentence?: number })[],
+  overview: TextAnalysisSuccess['analysis']['overview'],
+  summary = '',
+): TextAnalysisSuccess {
+  let from = 0
+  const parts = sentences.map(({ translation }, n) => {
+    const rest = text.slice(from)
+    const end = n === sentences.length - 1 ? text.length : from + rest.search(/[.!?] /) + 1
+    const s = { text: text.slice(from, end), start: from, end, translation }
+    from = end + 1
+    return s
+  })
+  return {
+    ok: true,
+    language: 'en',
+    analysis: {
+      overview,
+      sentences: parts,
+      summary,
+      items: items.map(({ quote = '', sentence = 0, ...item }) => {
+        const at = quote ? text.indexOf(quote) : -1
+        return {
+          ...item,
+          text: at >= 0 ? quote : '',
+          span: at >= 0 ? { start: at, end: at + quote.length } : null,
+          sentence,
+        }
+      }),
+    },
+  }
+}
+
+const SENTENCE_ANALYSIS = sampleAnalysis(
+  ANALYSIS_SENTENCE,
+  [{ translation: 'Nếu tôi biết trước chuyện kẹt xe, tôi đã hủy cuộc họp rồi.' }],
+  [
+    {
+      kind: 'grammar',
+      quote: 'If I had known about the traffic, I would have called',
+      title: 'Third conditional',
+      explanation:
+        'If + past perfect, then would have + past participle: an imagined past that did not happen.',
+      example: 'If she had asked, I would have helped.',
+    },
+    {
+      kind: 'phrasal_verb',
+      quote: 'called the meeting off',
+      title: 'call something off',
+      explanation: 'To cancel something that was planned.',
+      literal: 'call + off',
+      example: 'They called off the match because of the rain.',
+    },
+    {
+      kind: 'collocation',
+      quote: 'the traffic',
+      title: 'know about the traffic',
+      explanation: '“Traffic” here means heavy traffic: the roads were busy.',
+    },
+    {
+      kind: 'context',
+      title: 'Regret, said lightly',
+      explanation:
+        'A common way to explain being late or a missed plan without blaming anyone directly.',
+    },
+  ],
+  {
+    meaning: 'I did not know about the traffic; had I known, I would have cancelled the meeting.',
+    register: 'neutral',
+    tone: 'regretful',
+    usage: 'Explaining to colleagues or friends why a plan went wrong.',
+  },
+)
+
+const PARAGRAPH_ANALYSIS = sampleAnalysis(
+  ANALYSIS_PARAGRAPH,
+  [
+    { translation: 'Xin lỗi vì báo gấp, nhưng chúng ta cần lùi buổi đánh giá sang thứ Năm.' },
+    { translation: 'Khách hàng làm hỏng phần dữ liệu, nên chúng ta đang bị chậm.' },
+    { translation: 'Hy vọng là đáng để chờ.' },
+  ],
+  [
+    {
+      kind: 'phrase',
+      quote: 'Sorry for the short notice',
+      title: 'Sorry for the short notice',
+      explanation: 'A polite opener when telling people about a change very late.',
+    },
+    {
+      kind: 'phrasal_verb',
+      quote: 'push the review back',
+      title: 'push something back',
+      explanation: 'To move something to a later time.',
+    },
+    {
+      kind: 'idiom',
+      quote: 'dropped the ball',
+      sentence: 1,
+      title: 'drop the ball',
+      explanation: 'To make a mistake by not doing something you were responsible for.',
+      literal: 'to let a ball fall',
+    },
+    {
+      kind: 'grammar',
+      quote: 'we are running behind',
+      sentence: 1,
+      title: 'Present continuous for a current situation',
+      explanation: 'Describes a temporary situation happening now.',
+    },
+    {
+      kind: 'idiom',
+      quote: 'Fingers crossed',
+      sentence: 2,
+      title: 'Fingers crossed',
+      explanation: 'Said when hoping that something will happen as you want.',
+      literal: 'crossing your fingers for luck',
+    },
+    {
+      kind: 'vocabulary',
+      quote: 'notice',
+      title: 'notice',
+      explanation: 'Information or a warning that something will happen.',
+    },
+  ],
+  {
+    meaning: 'A message moving a review to Thursday because the client was late with the data.',
+    register: 'semi-formal',
+    tone: 'apologetic, hopeful',
+    usage: 'A work chat or email to a team.',
+  },
+  'The review moves to Thursday because the client was late with the data; the writer hopes it will be worth it.',
+)
+
+const ANALYSIS_STATES: readonly TranslateState[] = [
+  'analysis',
+  'analysisParagraph',
+  'analysisLoading',
+  'analysisFailed',
 ]
 
 /** English words become buttons, as they will in the real view. */
@@ -340,6 +497,12 @@ export function ResultView({ state }: { state: TranslateState }) {
   const { t } = useTranslation()
   if (ERRORS.includes(state)) return <ErrorState kind={state as ErrorKind} />
   switch (state) {
+    case 'analysis':
+      return <AnalysisView reply={SENTENCE_ANALYSIS} text={ANALYSIS_SENTENCE} />
+    case 'analysisParagraph':
+      return <AnalysisView reply={PARAGRAPH_ANALYSIS} text={ANALYSIS_PARAGRAPH} />
+    case 'analysisFailed':
+      return <AppErrorState code="BAD_OUTPUT" onRetry={() => {}} onSettings={() => {}} />
     case 'empty':
     case 'tooLong':
       return (
@@ -357,6 +520,7 @@ export function ResultView({ state }: { state: TranslateState }) {
         />
       )
     case 'loading':
+    case 'analysisLoading':
       return (
         <div role="status" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
@@ -412,6 +576,8 @@ const RAN: readonly TranslateState[] = [
   'history',
   'historyEmpty',
   'historyOff',
+  'analysis',
+  'analysisParagraph',
 ]
 
 function sourceFor(state: TranslateState): string {
@@ -430,6 +596,12 @@ function sourceFor(state: TranslateState): string {
       return 'Yesterday I met with my team.'
     case 'unsure':
       return 'OK, taxi!'
+    case 'analysis':
+    case 'analysisLoading':
+    case 'analysisFailed':
+      return ANALYSIS_SENTENCE
+    case 'analysisParagraph':
+      return ANALYSIS_PARAGRAPH
     case 'long':
       return Array(6).fill(sentence).join(' ')
     case 'tooLong':
@@ -486,6 +658,7 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
   const over = text.length > 1200 && state === 'tooLong'
   const count = over ? 5214 : text.length
   const ran = RAN.includes(state)
+  const analysing = ANALYSIS_STATES.includes(state)
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <Textarea
@@ -495,7 +668,7 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
         aria-describedby={over ? `${id}-over` : undefined}
         placeholder={t('screens.translate.placeholder')}
         defaultValue={text}
-        readOnly={state === 'loading'}
+        readOnly={state === 'loading' || state === 'analysisLoading'}
         className={cn('field-sizing-fixed resize-none', compact ? 'h-24' : 'h-40')}
       />
       {ran && <p className="text-muted-foreground text-xs">{t('screens.translate.wordsHint')}</p>}
@@ -541,6 +714,15 @@ function SourcePane({ state, compact }: { state: TranslateState; compact?: boole
         <span className="ms-auto flex items-center gap-2">
           <Button
             size="sm"
+            variant={analysing ? 'default' : 'outline'}
+            disabled={!text || over || state === 'analysisLoading' || state === 'noProvider'}
+            title={t('translator.analysis.shortcutHint')}
+          >
+            {t('translator.analysis.run')}
+          </Button>
+          <Button
+            size="sm"
+            variant={analysing ? 'outline' : 'default'}
             disabled={!text || over || state === 'loading' || state === 'noProvider'}
             title={t('screens.translate.shortcutHint')}
           >
@@ -706,12 +888,21 @@ export function TranslateHome({
   )
 }
 
-export type QuickState = 'empty' | 'options' | 'correction' | 'dictionary' | 'noProvider' | 'failed'
+export type QuickState =
+  | 'empty'
+  | 'options'
+  | 'correction'
+  | 'dictionary'
+  | 'noProvider'
+  | 'failed'
+  | 'analysis'
+  | 'analysisParagraph'
 
 /** The compact window (420 × 560): same languages and result view as the main screen. */
 export function QuickWindow({ state, dir }: { state: QuickState; dir: 'ltr' | 'rtl' }) {
   const { t } = useTranslation()
   const result: TranslateState = state === 'dictionary' ? 'options' : state
+  const analysing = state === 'analysis' || state === 'analysisParagraph'
   return (
     <div dir={dir} className="bg-background flex h-full flex-col overflow-hidden">
       <div className="flex h-10 shrink-0 items-center gap-1 border-b ps-3 pe-1">
@@ -719,6 +910,15 @@ export function QuickWindow({ state, dir }: { state: QuickState; dir: 'ltr' | 'r
         <h3 className="min-w-0 flex-1 truncate ps-1 text-sm font-semibold">
           {t('screens.translate.quick.title')}
         </h3>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-pressed={analysing}
+          aria-label={t('translator.quick.analyze')}
+          className="aria-pressed:bg-primary-soft"
+        >
+          <ScanText />
+        </Button>
         <Button variant="ghost" size="icon-sm" aria-label={t('screens.translate.history')}>
           <History />
         </Button>
@@ -762,7 +962,15 @@ export function QuickWindow({ state, dir }: { state: QuickState; dir: 'ltr' | 'r
         <div className="min-h-0 flex-1 space-y-3 overflow-auto p-3" tabIndex={0}>
           <LanguageBar state={result} />
           <SourcePane state={result} compact />
-          {state !== 'empty' && <ResultView state={result} />}
+          {analysing ? (
+            <AnalysisView
+              compact
+              reply={state === 'analysis' ? SENTENCE_ANALYSIS : PARAGRAPH_ANALYSIS}
+              text={state === 'analysis' ? ANALYSIS_SENTENCE : ANALYSIS_PARAGRAPH}
+            />
+          ) : (
+            state !== 'empty' && <ResultView state={result} />
+          )}
         </div>
       )}
       <p className="text-muted-foreground shrink-0 border-t px-3 py-1 text-xs">

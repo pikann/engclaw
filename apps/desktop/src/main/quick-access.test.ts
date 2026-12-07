@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { QuickAccessSettings } from '@engclaw/ipc-contract'
+import { QuickAccessPatch, QuickAccessSettings } from '@engclaw/ipc-contract'
 
 const electron = vi.hoisted(() => ({
   app: {
@@ -54,6 +54,7 @@ function setup(stored: object = {}) {
     resources: '',
     createWindow: vi.fn(),
     showMain: vi.fn(),
+    handOff: vi.fn(),
     hasMain: () => false,
     headless: false,
   })
@@ -98,6 +99,14 @@ describe('out of the box', () => {
       floating: true,
       startAtLogin: true,
     })
+  })
+
+  it('opens the quick window on Translate unless Analyze is chosen', () => {
+    expect(QuickAccessSettings.parse({}).defaultAction).toBe('translate')
+    expect(QuickAccessPatch.parse({ defaultAction: 'analyze' })).toEqual({
+      defaultAction: 'analyze',
+    })
+    expect(QuickAccessPatch.safeParse({ defaultAction: 'correct' }).success).toBe(false)
   })
 
   it('registers the login item once, so a later removal by the system settings stays', () => {

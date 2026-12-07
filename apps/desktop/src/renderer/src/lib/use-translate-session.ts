@@ -10,8 +10,12 @@ export function translateSession(): TranslateSession {
     {
       run: (request) => window.engclaw.translate.run(request),
       cancel: (requestId) => window.engclaw.translate.cancel(requestId),
+      analyze: (request) => window.engclaw.translate.analyze(request),
+      cancelAnalyze: (requestId) => window.engclaw.translate.cancelAnalyze(requestId),
     },
     localStorage,
     resolveLocale([i18next.language]),
+    // Explanations follow the interface language, also after it is changed.
+    () => resolveLocale([i18next.language]),
   ))
 }

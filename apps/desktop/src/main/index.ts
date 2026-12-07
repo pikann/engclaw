@@ -263,7 +263,7 @@ void app.whenReady().then(async () => {
   })
   registerPlayerHandlers()
   registerGameHandlers(store.game)
-  registerTranslateHandlers(llmConfig, store, () => language)
+  const translate = registerTranslateHandlers(llmConfig, store, () => language)
   registerSoundHandlers(store.sounds)
   registerDeckHandlers(store, openDictionary)
   const resources = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
@@ -298,6 +298,7 @@ void app.whenReady().then(async () => {
     resources,
     createWindow: createAppWindow,
     showMain: (route) => openMain(route),
+    handOff: (entry) => translate.handOff(entry),
     hasMain: () => mainWindow !== null,
     headless,
   })

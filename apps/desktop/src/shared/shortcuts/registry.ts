@@ -79,6 +79,7 @@ export const ACTIONS = [
   bare('dictation.nextBlank', 'dictation', [' '], { yieldToButton: true }),
   // Translate.
   mod('translate.run', 'translate', ['Enter']),
+  mod('translate.analyze', 'translate', ['i']),
   // App-wide.
   bare('app.shortcuts', 'app', ['?']),
   mod('app.shortcutsMod', 'app', ['/']),

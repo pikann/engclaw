@@ -1,5 +1,5 @@
-import { ExternalLink, History, Pin, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ExternalLink, History, Pin, ScanText, X } from 'lucide-react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HistoryPanel } from '@/components/translate/history-panel'
 import { QuickDictionary } from '@/components/translate/quick-dictionary'
@@ -12,7 +12,9 @@ import { WordLookupProvider } from '@/components/word-lookup-dialog'
 import { LearningLanguageProvider } from '@/lib/learning-language'
 import { notifyLlmChanged } from '@/lib/llm-events'
 import { setThemePreference } from '@/lib/theme'
+import { analyzable } from '@/lib/translate-session'
 import { useQuickAccess } from '@/lib/use-quick-access'
+import { translateSession } from '@/lib/use-translate-session'
 
 const TAB_KEY = 'engclaw.quick.tab'
 const TABS = ['translate', 'dictionary'] as const
@@ -23,7 +25,20 @@ const INPUT = '[data-testid="translate-text"], [data-testid="dictionary-search"]
 /** The compact window of quick access: translate or look a word up (ENGC-230). */
 export function QuickPage() {
   const { t } = useTranslation()
-  const pinned = useQuickAccess()?.pinned ?? false
+  const quickAccess = useQuickAccess()
+  const pinned = quickAccess?.pinned ?? false
+  const defaultAction = quickAccess?.settings.defaultAction ?? 'translate'
+  const session = translateSession()
+  const mode = useSyncExternalStore(session.subscribe, () => session.get().mode)
+  // The window opens on the chosen action; a result on screen keeps its own.
+  const opening = useRef(defaultAction)
+  opening.current = defaultAction
+  const startOnDefault = () => {
+    const { text, phase, analysis } = session.get()
+    if (!text.trim() && phase !== 'running' && analysis.phase !== 'running')
+      session.setMode(opening.current)
+  }
+  useEffect(startOnDefault, [defaultAction, session])
   const [history, setHistory] = useState(false)
   const [tab, setTab] = useState<Tab>(() =>
     localStorage.getItem(TAB_KEY) === 'dictionary' ? 'dictionary' : 'translate',
@@ -51,12 +66,15 @@ export function QuickPage() {
     readSettings()
     const refresh = () => {
       readSettings()
+      startOnDefault()
       notifyLlmChanged()
       document.querySelector<HTMLElement>(INPUT)?.focus()
     }
     const onKey = (e: KeyboardEvent) => {
-      // A dialog that is open takes Escape for itself.
-      if (e.key === 'Escape' && !e.defaultPrevented) void window.engclaw.quick.hide()
+      // A dialog that is open takes Escape for itself; a running analysis is cancelled first.
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      if (session.get().analysis.phase === 'running') session.cancelAnalysis()
+      else void window.engclaw.quick.hide()
     }
     window.addEventListener('focus', refresh)
     window.addEventListener('keydown', onKey)
@@ -64,9 +82,25 @@ export function QuickPage() {
       window.removeEventListener('focus', refresh)
       window.removeEventListener('keydown', onKey)
     }
+    // Only the first render's handlers are needed: they read the session when called.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const open = (route: string) => void window.engclaw.quick.openMain(route)
+  /** The main window gets the result on screen, so it is shown there without asking again. */
+  const openApp = () => {
+    const shown = session.shown()
+    if (shown) void window.engclaw.quick.openMain('/translate?handoff=1', shown)
+    else open('/translate')
+  }
+  const toggleAnalyze = () => {
+    if (mode === 'analyze') return session.setMode('translate')
+    const state = session.get()
+    const fresh = state.analysis.ran?.text !== state.text.trim()
+    if (analyzable(state) && fresh) void session.analyze()
+    else session.setMode('analyze')
+    choose('translate')
+  }
   const tool = (label: string, icon: React.ReactNode, onClick: () => void, pressed?: boolean) => (
     <Button
       variant="ghost"
@@ -90,6 +124,7 @@ export function QuickPage() {
             <h1 className="min-w-0 flex-1 truncate ps-1 text-sm font-semibold">
               {t('translator.quick.title')}
             </h1>
+            {tool(t('translator.quick.analyze'), <ScanText />, toggleAnalyze, mode === 'analyze')}
             {tool(t('translator.history.title'), <History />, () => setHistory((h) => !h), history)}
             {tool(
               t('translator.quick.pin'),
@@ -97,7 +132,7 @@ export function QuickPage() {
               () => void window.engclaw.quick.pin(!pinned),
               pinned,
             )}
-            {tool(t('translator.quick.openApp'), <ExternalLink />, () => open('/translate'))}
+            {tool(t('translator.quick.openApp'), <ExternalLink />, openApp)}
             {tool(t('translator.quick.close'), <X />, () => void window.engclaw.quick.hide())}
           </header>
           {history ? (

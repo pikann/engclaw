@@ -1,8 +1,13 @@
 import { AlertTriangle, ArrowLeftRight, BookOpen, Undo2 } from 'lucide-react'
 import { useId, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TRANSLATE_CONTEXT_MAX_CHARS, TRANSLATE_MAX_CHARS } from '@engclaw/ipc-contract'
+import {
+  ANALYZE_MAX_CHARS,
+  TRANSLATE_CONTEXT_MAX_CHARS,
+  TRANSLATE_MAX_CHARS,
+} from '@engclaw/ipc-contract'
 import { LanguagePicker } from '@/components/language-picker'
+import { AnalysisView } from '@/components/translate/analysis-view'
 import { ErrorState, Message, ResultView } from '@/components/translate/result-view'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -10,6 +15,7 @@ import { LiveRegion } from '@/components/ui/live-region'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import {
+  analyzable,
   dictionaryLanguage,
   languageLabel,
   runnable,
@@ -113,6 +119,10 @@ export function Translator({
   const over = text.trim().length - TRANSLATE_MAX_CHARS
   const canRun = runnable(state) && phase !== 'running' && !noProvider
   const run = () => canRun && void session.submit()
+  const { mode, analysis } = state
+  const canAnalyze = analyzable(state) && analysis.phase !== 'running' && !noProvider
+  const analyze = () => canAnalyze && void session.analyze()
+  const overAnalysis = over <= 0 && text.trim().length > ANALYZE_MAX_CHARS
 
   const name = (tag: string) => languageLabel(tag, i18n.language)
   const sourceLabel =
@@ -121,6 +131,20 @@ export function Translator({
       : detected
         ? t('translator.detected', { language: name(detected) })
         : t('translator.detect')
+
+  const loading = (testId: string, cancel: () => void) => (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-muted-foreground text-sm">{t('translator.loading')}</span>
+        <Button size="sm" variant="outline" data-testid={testId} onClick={cancel}>
+          {t('translator.cancel')}
+        </Button>
+      </div>
+      {[0, 1, 2].map((i) => (
+        <Skeleton key={i} className="h-24 w-full rounded-xl" />
+      ))}
+    </div>
+  )
 
   const results = noProvider ? (
     <Message
@@ -132,18 +156,28 @@ export function Translator({
         </Button>
       }
     />
+  ) : mode === 'analyze' ? (
+    analysis.phase === 'running' ? (
+      loading('analysis-cancel', session.cancelAnalysis)
+    ) : analysis.phase === 'error' &&
+      analysis.error &&
+      analysis.error !== 'NO_PROVIDER' &&
+      analysis.error !== 'CANCELLED' ? (
+      <ErrorState
+        code={analysis.error}
+        onRetry={() => void session.analyze()}
+        onSettings={onSettings}
+      />
+    ) : analysis.phase === 'done' && analysis.result && analysis.ran ? (
+      <AnalysisView reply={analysis.result} text={analysis.ran.text} compact={compact} />
+    ) : compact ? null : (
+      <Message
+        title={t('translator.analysis.emptyTitle')}
+        body={t('translator.analysis.emptyBody')}
+      />
+    )
   ) : phase === 'running' ? (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-muted-foreground text-sm">{t('translator.loading')}</span>
-        <Button size="sm" variant="outline" data-testid="translate-cancel" onClick={session.cancel}>
-          {t('translator.cancel')}
-        </Button>
-      </div>
-      {[0, 1, 2].map((i) => (
-        <Skeleton key={i} className="h-24 w-full rounded-xl" />
-      ))}
-    </div>
+    loading('translate-cancel', session.cancel)
   ) : phase === 'error' &&
     state.error &&
     state.error !== 'NO_PROVIDER' &&
@@ -159,9 +193,13 @@ export function Translator({
     <div
       className="@container space-y-3"
       onKeyDown={(e) => {
-        if (resolve(['translate'], e.nativeEvent)?.id === 'translate.run') {
+        const action = resolve(['translate'], e.nativeEvent)?.id
+        if (action === 'translate.run') {
           e.preventDefault()
           run()
+        } else if (action === 'translate.analyze') {
+          e.preventDefault()
+          analyze()
         }
       }}
     >
@@ -282,6 +320,11 @@ export function Translator({
               {t('translator.tooLong', { over })}
             </p>
           )}
+          {overAnalysis && (
+            <p data-testid="analysis-too-long" className="text-muted-foreground text-xs">
+              {t('translator.analysis.tooLong', { max: ANALYZE_MAX_CHARS.toLocaleString() })}
+            </p>
+          )}
           <label className="flex flex-col gap-1 text-sm font-medium">
             {t('translator.context')}
             <Input
@@ -305,6 +348,17 @@ export function Translator({
             <span className="ms-auto flex items-center gap-2">
               <Button
                 size="sm"
+                variant={mode === 'analyze' ? 'default' : 'outline'}
+                data-testid="translate-analyze"
+                disabled={!canAnalyze}
+                title={t('translator.analysis.shortcutHint')}
+                onClick={analyze}
+              >
+                {t('translator.analysis.run')}
+              </Button>
+              <Button
+                size="sm"
+                variant={mode === 'analyze' ? 'outline' : 'default'}
                 data-testid="translate-run"
                 disabled={!canRun}
                 title={t('translator.shortcutHint')}
@@ -314,7 +368,7 @@ export function Translator({
               </Button>
             </span>
           </div>
-          {correcting && (
+          {correcting && mode === 'translate' && (
             <p
               data-testid="translate-correcting"
               className="bg-primary-soft rounded-md p-2 text-sm"
@@ -326,8 +380,9 @@ export function Translator({
         <div className="min-w-0">{results}</div>
       </div>
       <LiveRegion visuallyHidden>
-        {phase === 'running' ? t('translator.loading') : ''}
-        {phase === 'done' && correcting ? t('translator.correcting') : ''}
+        {phase === 'running' || analysis.phase === 'running' ? t('translator.loading') : ''}
+        {mode === 'translate' && phase === 'done' && correcting ? t('translator.correcting') : ''}
+        {mode === 'analyze' && analysis.phase === 'done' ? t('translator.analysis.ready') : ''}
       </LiveRegion>
     </div>
   )

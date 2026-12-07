@@ -9,8 +9,8 @@ Status: proposal. Covers dictation, shadowing and translate.
 | Global (any app) | `Alt+Shift+T` opens the quick translate window | `main/quick-access.ts` with Electron `globalShortcut`. One rebindable key, stored in `QuickAccessSettings.shortcut`. Recorder UI in `quick-access-settings.tsx`. Validation in `shared/shortcut.ts` (`checkShortcut`, `acceleratorFrom`, `shortcutLabel`). |
 | Shadowing | `Space`, `←`, `→`, `R`, `[` `]`, `-` `=`, `,` `.`, `T`, `M`, `I`, `P` | Hard-coded `keydown` in `session.tsx`. `shortcutFor()` in `lib/sentence-loop.ts` maps keys to commands. |
 | Dictation (a mode of the shadowing session) | `Ctrl/⌘` + `←` `→` `R` `Space` `Enter` `L` | Separate hard-coded table, `DICTATION_SHORTCUTS`, in the same file. |
-| Translate | `Ctrl/⌘+Enter` runs | `onKeyDown` in `translator.tsx`. |
-| Quick window | `Esc` hides | `routes/quick.tsx`. |
+| Translate | `Ctrl/⌘+Enter` runs, `Ctrl/⌘+I` analyzes | `onKeyDown` in `translator.tsx`. |
+| Quick window | `Esc` cancels a running analysis, else hides | `routes/quick.tsx`. |
 
 Problems:
 

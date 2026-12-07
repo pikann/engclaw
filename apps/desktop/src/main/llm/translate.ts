@@ -71,7 +71,7 @@ const MeaningsReply = z.object({
 })
 
 /** The JSON object in a reply, even when the model fenced it or added words around it. */
-function jsonObject(reply: string): Record<string, unknown> | null {
+export function jsonObject(reply: string): Record<string, unknown> | null {
   const start = reply.indexOf('{')
   const end = reply.lastIndexOf('}')
   if (start < 0 || end < start) return null
@@ -196,7 +196,7 @@ const userMessage = (text: string, context: string | undefined): string =>
   `${context ? `Context: ${JSON.stringify(context)}\n` : ''}Text: ${JSON.stringify(text)}`
 
 /** Some providers refuse `max_tokens` and ask for the newer name; send the same limit under it. */
-function withTokenLimitName(fetchFn: FetchLike): FetchLike {
+export function withTokenLimitName(fetchFn: FetchLike): FetchLike {
   return async (url, init) => {
     const response = await fetchFn(url, init)
     if (response.status !== 400 || typeof init.body !== 'string') return response
@@ -210,7 +210,7 @@ function withTokenLimitName(fetchFn: FetchLike): FetchLike {
   }
 }
 
-function errorCode(error: unknown): TranslateErrorCode {
+export function errorCode(error: unknown): TranslateErrorCode {
   if (!APICallError.isInstance(error)) return 'FAILED'
   const { statusCode } = error
   if (statusCode === 401 || statusCode === 403) return 'UNAUTHORIZED'

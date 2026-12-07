@@ -54,6 +54,13 @@ const HISTORY: [TranslateState, string][] = [
   ['historyOff', 'Saving turned off'],
 ]
 
+const ANALYSIS: [TranslateState, string][] = [
+  ['analysis', 'Analysis of a sentence'],
+  ['analysisParagraph', 'Analysis of a paragraph'],
+  ['analysisLoading', 'Analysing'],
+  ['analysisFailed', 'Reply could not be read'],
+]
+
 const QUICK: [QuickState, string][] = [
   ['empty', 'Just opened'],
   ['options', 'Translation options'],
@@ -61,6 +68,8 @@ const QUICK: [QuickState, string][] = [
   ['dictionary', 'Dictionary inside the window'],
   ['noProvider', 'No AI provider'],
   ['failed', 'Failed'],
+  ['analysis', 'Analysis, sections closed'],
+  ['analysisParagraph', 'Analysis of a paragraph'],
 ]
 
 const FLOAT: [FloatState, string][] = [
@@ -190,6 +199,13 @@ export function ScreensTranslate() {
                 id="problems"
                 title="Translate: states"
                 states={PROBLEMS}
+                size={size}
+                render={(state) => <TranslateScreen width={size.w} state={state} dir={dir} />}
+              />
+              <Group
+                id="analysis"
+                title="Translate: analysis"
+                states={ANALYSIS}
                 size={size}
                 render={(state) => <TranslateScreen width={size.w} state={state} dir={dir} />}
               />
