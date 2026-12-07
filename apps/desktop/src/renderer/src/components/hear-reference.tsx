@@ -1,7 +1,7 @@
 import { useLearningLanguage } from '@/lib/learning-language'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Volume2 } from 'lucide-react'
+import { Loader2, Square, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DownloadModelsButton, useModelDownload } from '@/components/download-models'
 import { usePracticeVoice } from '@/lib/practice-voice'
@@ -35,8 +35,11 @@ export function HearReference({
   onPlaybackStart,
   onPlaybackStop,
   testId,
+  iconOnly = false,
 }: Sample & {
   variant?: 'outline' | 'ghost'
+  /** A small round icon button, its label kept for screen readers and the tooltip. */
+  iconOnly?: boolean
   disabled?: boolean
   alternate?: Sample
   segmented?: Sample
@@ -162,22 +165,31 @@ export function HearReference({
       <div className="flex flex-wrap items-center gap-2">
         {samples.map(({ sample, id }) => {
           const status = id === active ? state : 'idle'
+          const text =
+            status === 'loading'
+              ? t('reference.loading')
+              : status === 'playing'
+                ? t('reference.playing')
+                : (sample.label ?? t('reference.hear'))
           return (
             <Button
               key={id}
               variant={variant}
-              size="sm"
+              size={iconOnly ? 'icon-sm' : 'sm'}
               data-testid={id === 'hear-reference' ? (testId ?? id) : id}
               data-playback={status}
               disabled={disabled || state === 'loading' || !sample.text.trim()}
               onClick={() => void onClick(sample, id)}
+              {...(iconOnly ? { 'aria-label': text, title: text, className: 'rounded-full' } : {})}
             >
-              <Volume2 />
-              {status === 'loading'
-                ? t('reference.loading')
-                : status === 'playing'
-                  ? t('reference.playing')
-                  : (sample.label ?? t('reference.hear'))}
+              {iconOnly && status === 'loading' ? (
+                <Loader2 className="animate-spin" />
+              ) : iconOnly && status === 'playing' ? (
+                <Square className="fill-current" />
+              ) : (
+                <Volume2 />
+              )}
+              {!iconOnly && text}
             </Button>
           )
         })}

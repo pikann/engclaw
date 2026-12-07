@@ -32,6 +32,12 @@ const SETTINGS: Failure[] = ['NO_PROVIDER', 'UNAUTHORIZED', 'QUOTA']
 
 let requests = 0
 
+/** A "translation" that only repeats the sentence, as when the app and the card share a language. */
+const sameSentence = (translation: string | null | undefined, text: string): boolean =>
+  !!translation &&
+  translation.trim().toLocaleLowerCase().replace(/\s+/g, ' ') ===
+    text.trim().toLocaleLowerCase().replace(/\s+/g, ' ')
+
 /**
  * A card's example sentences (ENGC-273): each can be heard and deleted, AI can write new ones in
  * place of its earlier ones, and, in the editor, the user can add their own. Nothing here runs by
@@ -152,40 +158,58 @@ export function CardExamples({
         </p>
       )}
       {card.examples.length > 0 && (
-        <ul className="space-y-2 text-sm" data-testid="flashcard-examples">
-          {card.examples.map((ex, i) => (
-            <li key={`${i}-${ex.text}`} className="flex items-start gap-2" data-testid="example">
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <p lang={card.language} className="wrap-break-word">
-                  {exampleParts(ex.text, ex.highlight, card.text).map((part, j) =>
-                    part.mark ? (
-                      <mark
-                        key={j}
-                        className="bg-primary-soft text-foreground rounded-sm px-0.5 font-medium"
-                      >
-                        {part.text}
-                      </mark>
-                    ) : (
-                      <span key={j}>{part.text}</span>
-                    ),
-                  )}
-                </p>
-                {ex.translation && <p className="text-muted-foreground">{ex.translation}</p>}
-                {ex.note && <p className="text-muted-foreground text-xs italic">{ex.note}</p>}
-              </div>
-              <HearReference text={ex.text} variant="ghost" testId="example-hear" />
-              <Button
-                type="button"
-                size="icon-xs"
-                variant="ghost"
-                aria-label={t('dict.deck.ai.delete', { text: ex.text })}
-                data-testid="example-delete"
-                onClick={() => void save(card.examples.filter((_, j) => j !== i))}
+        <ul className="divide-border divide-y text-sm" data-testid="flashcard-examples">
+          {card.examples.map((ex, i) => {
+            const translation = sameSentence(ex.translation, ex.text) ? null : ex.translation
+            return (
+              <li
+                key={`${i}-${ex.text}`}
+                className="group flex items-start gap-3 py-2.5 first:pt-1 last:pb-1"
+                data-testid="example"
               >
-                <Trash2 />
-              </Button>
-            </li>
-          ))}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <p
+                    lang={card.language}
+                    className="text-foreground leading-relaxed wrap-break-word"
+                  >
+                    {exampleParts(ex.text, ex.highlight, card.text).map((part, j) =>
+                      part.mark ? (
+                        <mark
+                          key={j}
+                          className="bg-primary-soft text-foreground rounded-sm px-0.5 font-medium"
+                        >
+                          {part.text}
+                        </mark>
+                      ) : (
+                        <span key={j}>{part.text}</span>
+                      ),
+                    )}
+                  </p>
+                  {translation && <p className="text-muted-foreground">{translation}</p>}
+                  {ex.note && (
+                    <p className="text-muted-foreground border-border border-l-2 pl-2 text-xs">
+                      {ex.note}
+                    </p>
+                  )}
+                </div>
+                <div className="-my-1 flex shrink-0 items-center gap-0.5">
+                  <HearReference text={ex.text} variant="ghost" iconOnly testId="example-hear" />
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    className="text-muted-foreground hover:text-destructive rounded-full"
+                    aria-label={t('dict.deck.ai.delete', { text: ex.text })}
+                    title={t('dict.deck.ai.delete', { text: ex.text })}
+                    data-testid="example-delete"
+                    onClick={() => void save(card.examples.filter((_, j) => j !== i))}
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       )}
       {editable && !full && (
