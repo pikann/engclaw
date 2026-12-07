@@ -60,10 +60,13 @@ export function CardExamples({
       live.current = false
     }
   }, [])
-  // A new card on screen drops the state of the last one.
+  // A new card on screen drops the state of the last one, and a result written for it.
+  const shown = useRef(card.id)
   useEffect(() => {
+    shown.current = card.id
     setError(null)
     setDraft('')
+    setWriting(null)
   }, [card.id])
   // Leaving the card stops what is being written for it.
   useEffect(() => () => void (writing && api.cancelExamples(writing)), [writing, api])
@@ -77,11 +80,11 @@ export function CardExamples({
     setWriting(requestId)
     try {
       const result = await api.generateExamples({ requestId, cardId: card.id })
-      if (!live.current) return
+      if (!live.current || shown.current !== card.id) return
       if (result.ok) onChange(result.card)
       else if (result.code !== 'CANCELLED') setError(result.code)
     } catch {
-      if (live.current) setError('FAILED')
+      if (live.current && shown.current === card.id) setError('FAILED')
     } finally {
       if (live.current) setWriting((w) => (w === requestId ? null : w))
     }

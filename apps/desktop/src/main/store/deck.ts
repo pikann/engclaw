@@ -532,11 +532,18 @@ export class DeckStore {
    * and language is reused: it joins the set, keeps its review state, and gains content it lacked.
    */
   addCard(input: NewCard): { card: DeckCard; created: boolean } {
+    const { card, created } = this.placeCard(input)
+    return { card, created }
+  }
+
+  /** Adds a card to a set, creating it if needed; `joined` says whether it was not in that set yet. */
+  private placeCard(input: NewCard): { card: DeckCard; created: boolean; joined: boolean } {
     const text = normalizeText(input.text)
     if (!text) throw new DeckError('A card needs text')
     const setId = input.setId ?? this.defaultSetId()
     this.setRow(setId)
     let created = false
+    let joined = false
     const id = this.db.transaction(() => {
       const existing = this.findRow(text, input.kind, input.language)
       let cardId: number
@@ -582,13 +589,14 @@ export class DeckStore {
         )
         created = true
       }
-      this.db
-        .prepare('INSERT OR IGNORE INTO card_set (card_id, set_id, added_at) VALUES (?, ?, ?)')
-        .run(cardId, setId, this.now())
+      joined =
+        this.db
+          .prepare('INSERT OR IGNORE INTO card_set (card_id, set_id, added_at) VALUES (?, ?, ?)')
+          .run(cardId, setId, this.now()).changes > 0
       this.touchSet(setId)
       return cardId
     })()
-    return { card: this.card(id)!, created }
+    return { card: this.card(id)!, created, joined }
   }
 
   /** Edits a card's content. Changing text or kind to one that already exists is refused. */
@@ -639,13 +647,13 @@ export class DeckStore {
 
   // ---- dictionary words (English word cards) --------------------------------------------------
 
-  /** Adds dictionary words to a set (the default one); words already in the deck are skipped. */
+  /** Adds dictionary words to a set (the default one); words already in that set are skipped. */
   add(words: string[], setId?: number): { added: number; skipped: number } {
     const unique = [...new Set(words)]
     let added = 0
     this.db.transaction(() => {
       for (const text of unique)
-        if (this.addCard({ text, kind: 'word', language: WORD_LANGUAGE, setId }).created) added++
+        if (this.placeCard({ text, kind: 'word', language: WORD_LANGUAGE, setId }).joined) added++
     })()
     return { added, skipped: unique.length - added }
   }

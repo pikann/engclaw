@@ -555,6 +555,8 @@ export function Flashcards({
   const [stats, setStats] = useState<Load<DeckStats>>({ status: 'loading' })
   const [allCards, setAllCards] = useState(0)
   const [version, setVersion] = useState(0)
+  // The version the shown sets list was fetched for, so a list older than a refresh is not trusted.
+  const [setsVersion, setSetsVersion] = useState(-1)
   const [tab, setTab] = useState<Tab>(initialTab)
   const [dialog, setDialog] = useState<'new' | 'rename' | null>(null)
   const [deleting, setDeleting] = useState<DeckSet | null>(null)
@@ -565,7 +567,11 @@ export function Flashcards({
   useEffect(() => {
     let live = true
     api.sets().then(
-      (value) => live && setSets({ status: 'ready', value }),
+      (value) => {
+        if (!live) return
+        setSets({ status: 'ready', value })
+        setSetsVersion(version)
+      },
       () => live && setSets({ status: 'error' }),
     )
     api.stats().then(
@@ -589,10 +595,12 @@ export function Flashcards({
 
   const list = sets.status === 'ready' ? sets.value : []
   const current = setId === null ? null : (list.find((s) => s.id === setId) ?? null)
-  // A set that no longer exists (deleted elsewhere) falls back to all cards.
+  // A set that no longer exists (deleted elsewhere) falls back to all cards. Only a list fetched
+  // after the latest refresh counts: a set created a moment ago is not in the older one yet.
+  const fresh = sets.status === 'ready' && setsVersion === version
   useEffect(() => {
-    if (sets.status === 'ready' && setId !== null && !current) onSetChange(null)
-  }, [sets.status, setId, current, onSetChange])
+    if (fresh && setId !== null && !current) onSetChange(null)
+  }, [fresh, setId, current, onSetChange])
   useEffect(() => {
     if (drillRootId !== null) setTab('review')
   }, [drillRootId])

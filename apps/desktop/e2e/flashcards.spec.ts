@@ -79,6 +79,11 @@ test('sets: create, add a word through the picker, study and manage the set', as
   await expect(page.getByTestId('deck-empty')).toBeVisible()
   await newSet(page, 'Travel')
   await expect(page.getByTestId('deck-sets')).toContainText('Travel')
+  // The new set is opened and stays selected once the list refreshes.
+  const travel = page.getByTestId('deck-sets').getByRole('button', { name: /Travel/ })
+  await expect(travel).toHaveAttribute('aria-current', 'true')
+  await page.waitForTimeout(300)
+  await expect(travel).toHaveAttribute('aria-current', 'true')
 
   // The picker puts the word in Travel and remembers it for the next word.
   await page.getByTestId('nav-dictionary').click()
@@ -96,7 +101,6 @@ test('sets: create, add a word through the picker, study and manage the set', as
   await addWord(page, 'inspect')
 
   await page.getByTestId('nav-flashcards').click()
-  const travel = page.getByTestId('deck-sets').getByRole('button', { name: /Travel/ })
   await expect(travel).toContainText('2 cards')
   await travel.click()
   await expect(page.getByTestId('flashcard-word')).toBeVisible()
@@ -390,9 +394,9 @@ test('a set made with AI: suggest, pick, edit, suggest more, create; cancel and 
   await expect(dialog).toHaveCount(0)
 
   // The new set is open, with the chosen cards; the existing idiom joined it.
-  await expect(
-    page.getByTestId('deck-sets').getByRole('button', { name: /IT interview/ }),
-  ).toContainText('3 cards')
+  const interview = page.getByTestId('deck-sets').getByRole('button', { name: /IT interview/ })
+  await expect(interview).toContainText('3 cards')
+  await expect(interview).toHaveAttribute('aria-current', 'true')
   await page.getByTestId('deck-tab-cards').click()
   const cards = page.getByTestId('deck-cards-list')
   await expect(cards).toContainText('kể lại chi tiết')

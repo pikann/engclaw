@@ -231,6 +231,23 @@ export const MIGRATIONS: readonly string[] = [
      PRIMARY KEY (set_id, card_id)
    );
    ALTER TABLE attempts ADD COLUMN set_id INTEGER;`,
+  // Cards are told apart by kind and language too, so a review is unique per card, not per text.
+  `CREATE TABLE review_log_v2 (
+     id             INTEGER PRIMARY KEY AUTOINCREMENT,
+     word           TEXT NOT NULL,
+     card_id        INTEGER,
+     reviewed_at    INTEGER NOT NULL,
+     grade          INTEGER NOT NULL CHECK (grade BETWEEN 1 AND 5),
+     prev_interval  INTEGER NOT NULL,
+     is_new         INTEGER NOT NULL,
+     UNIQUE (card_id, reviewed_at)
+   );
+   INSERT INTO review_log_v2 (id, word, card_id, reviewed_at, grade, prev_interval, is_new)
+     SELECT id, word, card_id, reviewed_at, grade, prev_interval, is_new FROM review_log;
+   DROP TABLE review_log;
+   ALTER TABLE review_log_v2 RENAME TO review_log;
+   CREATE INDEX review_log_time ON review_log (reviewed_at);
+   CREATE INDEX review_log_card ON review_log (card_id);`,
 ]
 
 export class FutureSchemaError extends Error {

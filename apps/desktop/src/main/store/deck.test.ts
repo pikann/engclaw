@@ -29,6 +29,13 @@ describe('deck membership', () => {
     expect(deck.has(['spectator', 'nope', 'prospect'])).toEqual(['spectator', 'prospect'])
   })
 
+  it('counts words already in the deck as added when they join another set', () => {
+    deck.add(['inspect', 'spectator'])
+    const travel = deck.createSet({ name: 'Travel' }).id
+    expect(deck.add(['inspect', 'spectator', 'prospect'], travel)).toEqual({ added: 3, skipped: 0 })
+    expect(deck.add(['inspect', 'prospect'], travel)).toEqual({ added: 0, skipped: 2 })
+  })
+
   it('removes a word', () => {
     deck.add(['inspect'])
     expect(deck.remove('inspect')).toBe(true)
@@ -169,6 +176,18 @@ describe('export / import', () => {
     expect(deck.import(file, known)).toEqual({ imported: 2, updated: 0, skipped: 0 })
     expect(withoutIds()).toEqual(cards)
     expect(deck.export().reviews).toEqual(reviews)
+  })
+
+  it('keeps reviews of two cards with the same text made at the same moment', () => {
+    const word = deck.addCard({ text: 'break', kind: 'word', language: 'en' }).card
+    const idiom = deck.addCard({ text: 'break', kind: 'idiom', language: 'en' }).card
+    deck.review(word.id, 'good')
+    deck.review(idiom.id, 'hard')
+    const file = JSON.parse(JSON.stringify(deck.export()))
+    expect(file.reviews).toHaveLength(2)
+    deck.clear()
+    deck.import(file, known)
+    expect(deck.export().reviews).toHaveLength(2)
   })
 
   it('merges: the more recently reviewed card wins, local-only cards stay, nothing is deleted', () => {
