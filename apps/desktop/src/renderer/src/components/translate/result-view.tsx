@@ -1,7 +1,7 @@
 import { AlertTriangle, Check, CheckCircle2, Copy, Languages } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { TranslateErrorCode, TranslateOption, TranslateOutput } from '@engclaw/ipc-contract'
+import type { TextAnalysisErrorCode, TranslateOption, TranslateOutput } from '@engclaw/ipc-contract'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -299,12 +299,17 @@ export function Message({
   )
 }
 
-const ERROR_KEYS: Record<Exclude<TranslateErrorCode, 'NO_PROVIDER' | 'CANCELLED'>, string> = {
+/** Every error but the two that are not shown as one; the analysis adds two of its own. */
+export type ShownError = Exclude<TextAnalysisErrorCode, 'NO_PROVIDER' | 'CANCELLED'>
+
+const ERROR_KEYS: Record<ShownError, string> = {
   UNAUTHORIZED: 'unauthorized',
   RATE_LIMIT: 'rate',
   QUOTA: 'quota',
   TIMEOUT: 'timeout',
   FAILED: 'failed',
+  TOO_LONG: 'tooLong',
+  BAD_OUTPUT: 'badOutput',
 }
 
 export function ErrorState({
@@ -312,7 +317,7 @@ export function ErrorState({
   onRetry,
   onSettings,
 }: {
-  code: Exclude<TranslateErrorCode, 'NO_PROVIDER' | 'CANCELLED'>
+  code: ShownError
   onRetry: () => void
   onSettings: () => void
 }) {
@@ -320,7 +325,7 @@ export function ErrorState({
   const key = ERROR_KEYS[code]
   return (
     <Alert
-      variant={code === 'FAILED' ? 'error' : 'default'}
+      variant={code === 'FAILED' || code === 'BAD_OUTPUT' ? 'error' : 'default'}
       data-testid={`translate-error-${key}`}
       className="border-destructive bg-destructive-soft space-y-2"
     >
@@ -330,9 +335,11 @@ export function ErrorState({
       </p>
       <p>{t(`translator.error.${key}Body`)}</p>
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" onClick={onRetry}>
-          {t('translator.retry')}
-        </Button>
+        {code !== 'TOO_LONG' && (
+          <Button size="sm" onClick={onRetry}>
+            {t('translator.retry')}
+          </Button>
+        )}
         {(code === 'UNAUTHORIZED' || code === 'QUOTA') && (
           <Button size="sm" variant="outline" onClick={onSettings}>
             {t('translator.setup')}

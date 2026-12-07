@@ -76,6 +76,50 @@ describe('translation history', () => {
     expect(store.translations.list()).toEqual([])
   })
 
+  it('keeps analyses next to translations of the same text', () => {
+    const analysis: TranslationHistoryEntry = {
+      kind: 'analysis',
+      text: 'one',
+      context: '',
+      source: 'auto',
+      target: 'vi',
+      result: {
+        ok: true,
+        language: 'en',
+        analysis: {
+          overview: { meaning: 'một', register: '', tone: '', usage: '' },
+          sentences: [{ text: 'one', start: 0, end: 3, translation: 'một' }],
+          items: [],
+          summary: '',
+        },
+      },
+    }
+    store.translations.add(entry('one'))
+    store.translations.add(analysis)
+    store.translations.add(analysis)
+    expect(store.translations.list().map((i) => [i.kind, i.text])).toEqual([
+      ['analysis', 'one'],
+      ['translation', 'one'],
+    ])
+    expect(TranslationHistoryItem.parse(store.translations.list()[0])).toMatchObject({
+      kind: 'analysis',
+      result: { analysis: { overview: { meaning: 'một' } } },
+    })
+  })
+
+  it('reads translations saved before analyses existed', () => {
+    const old = join(dir, 'before-kind.db')
+    const db = new Database(old)
+    migrate(db, MIGRATIONS.slice(0, -1))
+    db.prepare(
+      'INSERT INTO translation (id, created_at, text, context, source, target, result) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ).run('x', 1, 'hi', '', 'auto', 'vi', JSON.stringify(entry('hi').result))
+    db.close()
+    const upgraded = openStore(old)
+    expect(upgraded.translations.list()).toMatchObject([{ id: 'x', kind: 'translation' }])
+    upgraded.db.close()
+  })
+
   it('is added to an older database without losing data', () => {
     const old = join(dir, 'old.db')
     const db = new Database(old)

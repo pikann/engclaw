@@ -12,15 +12,18 @@ import { cn } from '@/lib/utils'
 export function HistoryPanel({ onClose, className }: { onClose: () => void; className?: string }) {
   const { t, i18n } = useTranslation()
   const session = translateSession()
-  const phase = useSyncExternalStore(session.subscribe, () => session.get().phase)
+  // Read again when a translation or an analysis finishes.
+  const phase = useSyncExternalStore(
+    session.subscribe,
+    () => `${session.get().phase}/${session.get().analysis.phase}`,
+  )
   const [items, setItems] = useState<TranslationHistoryItem[]>([])
   const [saving, setSaving] = useState<boolean | null>(null)
   const switchId = useId()
 
   const load = useCallback(() => void window.engclaw.translate.history().then(setItems), [])
   useEffect(() => {
-    // Read again when a run finishes.
-    if (phase !== 'running') load()
+    if (!phase.includes('running')) load()
   }, [load, phase])
   useEffect(() => {
     void window.engclaw.app.getSettings().then((s) => setSaving(s.saveTranslations))
@@ -74,6 +77,7 @@ export function HistoryPanel({ onClose, className }: { onClose: () => void; clas
                 <button
                   type="button"
                   data-testid="translate-history-item"
+                  data-kind={item.kind}
                   className="hover:bg-primary-soft focus-visible:ring-ring min-w-0 flex-1 rounded-md p-1 text-start text-sm outline-none focus-visible:ring-2"
                   onClick={() => session.show(item)}
                 >
@@ -81,9 +85,11 @@ export function HistoryPanel({ onClose, className }: { onClose: () => void; clas
                     {item.text}
                   </span>
                   <span className="text-muted-foreground block truncate text-xs">
-                    {item.result.sameLanguage
-                      ? t('translator.history.correction')
-                      : `${item.result.sourceLanguage ? name(item.result.sourceLanguage) : t('translator.detect')} → ${name(item.target)}`}
+                    {item.kind === 'analysis'
+                      ? `${t('translator.history.analysis')}${item.result.language ? ` · ${name(item.result.language)}` : ''}`
+                      : item.result.sameLanguage
+                        ? t('translator.history.correction')
+                        : `${item.result.sourceLanguage ? name(item.result.sourceLanguage) : t('translator.detect')} → ${name(item.target)}`}
                     {item.context && ` · ${item.context}`}
                   </span>
                 </button>

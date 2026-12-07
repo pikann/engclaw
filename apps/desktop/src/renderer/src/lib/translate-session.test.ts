@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
+import type {
+  TextAnalysisRequest,
+  TextAnalysisResult,
+  TranslateRequest,
+  TranslateResult,
+} from '@engclaw/ipc-contract'
 import {
   createTranslateSession,
   dictionaryLanguage,
@@ -23,11 +28,30 @@ function memory(initial: Record<string, string> = {}) {
   }
 }
 
-function setup(reply: TranslateResult = done(), storage = memory()) {
+const analysed: Extract<TextAnalysisResult, { ok: true }> = {
+  ok: true,
+  language: 'en',
+  analysis: {
+    overview: { meaning: 'Xin chào', register: '', tone: '', usage: '' },
+    sentences: [{ text: 'Hello', start: 0, end: 5, translation: 'Xin chào' }],
+    items: [],
+    summary: '',
+  },
+}
+
+function setup(
+  reply: TranslateResult = done(),
+  storage = memory(),
+  analysis: TextAnalysisResult = analysed,
+) {
   const run = vi.fn<(r: TranslateRequest) => Promise<TranslateResult>>().mockResolvedValue(reply)
   const cancel = vi.fn(() => Promise.resolve(null))
-  const session = createTranslateSession({ run, cancel }, storage, 'vi')
-  return { session, run, cancel, storage }
+  const analyze = vi
+    .fn<(r: TextAnalysisRequest) => Promise<TextAnalysisResult>>()
+    .mockResolvedValue(analysis)
+  const cancelAnalyze = vi.fn(() => Promise.resolve(null))
+  const session = createTranslateSession({ run, cancel, analyze, cancelAnalyze }, storage, 'vi')
+  return { session, run, cancel, analyze, cancelAnalyze, storage }
 }
 
 describe('translate session', () => {
@@ -160,6 +184,7 @@ describe('translate session', () => {
   )
 
   const saved = {
+    kind: 'translation' as const,
     id: '1',
     createdAt: 1,
     text: 'Old',
@@ -231,6 +256,7 @@ describe('translate session', () => {
   it('shows a saved result without calling the provider', () => {
     const { session, run } = setup()
     session.show({
+      kind: 'translation',
       id: '1',
       createdAt: 1,
       text: 'Old',
@@ -301,5 +327,116 @@ describe('languages', () => {
   it('names languages inside and outside the list', () => {
     expect(languageLabel('vi', 'en')).toBe('Tiếng Việt')
     expect(languageLabel('km', 'en')).toBe('Khmer')
+  })
+})
+
+describe('analysing in the translate session', () => {
+  it('sends the text, context and chosen language, explained in the app language', async () => {
+    const { session, analyze, run } = setup()
+    session.setText('  Hello  ')
+    session.setContext('A chat')
+    await session.analyze()
+    expect(run).not.toHaveBeenCalled()
+    expect(analyze.mock.calls[0]![0]).toMatchObject({
+      text: 'Hello',
+      context: 'A chat',
+      language: 'auto',
+      appLanguage: 'vi',
+    })
+    expect(session.get()).toMatchObject({
+      mode: 'analyze',
+      analysis: { phase: 'done', result: analysed, ran: { text: 'Hello', language: 'auto' } },
+    })
+  })
+
+  it('switches back to translating when Translate is run', async () => {
+    const { session } = setup()
+    session.setText('Hello')
+    await session.analyze()
+    await session.submit()
+    expect(session.get().mode).toBe('translate')
+    // The analysis stays, to come back to.
+    session.setMode('analyze')
+    expect(session.get().analysis.phase).toBe('done')
+  })
+
+  it.each(['', 'a'.repeat(2001)])('does not analyse an unusable text', async (text) => {
+    const { session, analyze } = setup()
+    session.setText(text)
+    await session.analyze()
+    expect(analyze).not.toHaveBeenCalled()
+  })
+
+  it('keeps the error code', async () => {
+    const { session } = setup(done(), memory(), { ok: false, code: 'BAD_OUTPUT' })
+    session.setText('Hello')
+    await session.analyze()
+    expect(session.get().analysis).toMatchObject({ phase: 'error', error: 'BAD_OUTPUT' })
+  })
+
+  it('can be cancelled', async () => {
+    const { session, analyze, cancelAnalyze } = setup()
+    analyze.mockReturnValue(new Promise(() => undefined))
+    session.setText('Hello')
+    void session.analyze()
+    expect(session.get().analysis.phase).toBe('running')
+    session.cancelAnalysis()
+    expect(cancelAnalyze).toHaveBeenCalledWith(analyze.mock.calls[0]![0].requestId)
+    expect(session.get().analysis.phase).toBe('idle')
+  })
+
+  it('opens a saved analysis without a request, keeping typed text aside', () => {
+    const { session, analyze } = setup()
+    session.setText('Not sent yet')
+    session.show({
+      kind: 'analysis',
+      id: 'a',
+      createdAt: 1,
+      text: 'Hello',
+      context: '',
+      source: 'en',
+      target: 'vi',
+      result: analysed,
+    })
+    expect(analyze).not.toHaveBeenCalled()
+    expect(session.get()).toMatchObject({
+      mode: 'analyze',
+      text: 'Hello',
+      source: 'en',
+      draft: { text: 'Not sent yet' },
+      analysis: { phase: 'done', result: analysed, ran: { text: 'Hello', language: 'en' } },
+    })
+  })
+})
+
+describe('handing a result to another window', () => {
+  it('gives the analysis or translation on screen, and nothing before a result', async () => {
+    const { session } = setup()
+    expect(session.shown()).toBeNull()
+    session.setText('Hello')
+    await session.analyze()
+    expect(session.shown()).toEqual({
+      kind: 'analysis',
+      text: 'Hello',
+      context: '',
+      source: 'auto',
+      target: 'vi',
+      result: analysed,
+    })
+    await session.submit()
+    expect(session.shown()).toMatchObject({ kind: 'translation', text: 'Hello', target: 'vi' })
+  })
+
+  it('shows what it was given in another session', async () => {
+    const { session } = setup()
+    session.setText('Hello')
+    await session.analyze()
+    const other = setup().session
+    other.show(session.shown()!)
+    expect(other.get()).toMatchObject({
+      mode: 'analyze',
+      text: 'Hello',
+      analysis: { phase: 'done' },
+    })
   })
 })

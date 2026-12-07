@@ -32,7 +32,7 @@ describe('registry', () => {
     ])
   })
   it('lists a scope', () => {
-    expect(actionsIn('translate').map((a) => a.id)).toEqual(['translate.run'])
+    expect(actionsIn('translate').map((a) => a.id)).toEqual(['translate.run', 'translate.analyze'])
   })
 })
 
@@ -141,6 +141,8 @@ describe('scopes', () => {
   it('translate runs on Ctrl/⌘+Enter only', () => {
     expect(id(['translate'], press('Enter', { ctrlKey: true }))).toBe('translate.run')
     expect(id(['translate'], press('Enter'))).toBeNull()
+    expect(id(['translate'], press('i', { metaKey: true }))).toBe('translate.analyze')
+    expect(id(['translate'], press('i'))).toBeNull()
   })
   it('the cheat sheet opens with ? or Ctrl/⌘+/', () => {
     expect(id(['dictation', 'app'], press('?'))).toBe('app.shortcuts')

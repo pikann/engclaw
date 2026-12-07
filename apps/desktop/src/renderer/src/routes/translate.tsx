@@ -1,11 +1,12 @@
 import { History } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useLayout } from '@/components/screens/shell'
 import { HistoryPanel } from '@/components/translate/history-panel'
 import { Translator } from '@/components/translate/translator'
 import { Button } from '@/components/ui/button'
+import { translateSession } from '@/lib/use-translate-session'
 
 /** Translate or correct with the AI provider (ENGC-226, 227, 228, 233). */
 export function TranslatePage() {
@@ -13,6 +14,21 @@ export function TranslatePage() {
   const navigate = useNavigate()
   const layout = useLayout()
   const [history, setHistory] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const { key } = useLocation()
+  const handoff = params.has('handoff')
+  // "Open in app" in the quick window: show what it had on screen, then forget the parameter.
+  useEffect(() => {
+    if (!handoff) return
+    let live = true
+    void window.engclaw.translate.takeHandoff().then((entry) => {
+      if (live && entry) translateSession().show(entry)
+    })
+    setParams({}, { replace: true })
+    return () => {
+      live = false
+    }
+  }, [handoff, key, setParams])
   return (
     <div className="flex h-full" data-testid="translate-page">
       <div className="relative min-w-0 flex-1 overflow-auto p-4">

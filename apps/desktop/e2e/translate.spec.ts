@@ -22,7 +22,63 @@ const options = {
   ],
 }
 
+/** A breakdown of whatever text was sent: its sentences come back with an item each. */
+function analysis(user: string): string {
+  const sentences = JSON.parse(user.slice(user.indexOf('Sentences: ') + 11)) as string[]
+  return JSON.stringify({
+    language: 'en',
+    overview: {
+      meaning: 'I would have cancelled it.',
+      register: 'neutral',
+      tone: 'regretful',
+      usage: 'Explaining a missed plan.',
+    },
+    sentences: sentences.map((_, n) => ({ translation: `Translation ${n + 1}` })),
+    items: [
+      ...(user.includes('called it off')
+        ? [
+            {
+              kind: 'phrasal_verb',
+              quote: 'called it off',
+              sentence: 0,
+              title: 'call off',
+              explanation: 'To cancel.',
+            },
+            {
+              kind: 'grammar',
+              quote: 'If I had known',
+              sentence: 0,
+              title: 'Third conditional',
+              explanation: 'An imagined past.',
+            },
+          ]
+        : []),
+      ...(user.includes('dropped the ball')
+        ? [
+            {
+              kind: 'idiom',
+              quote: 'dropped the ball',
+              sentence: 1,
+              title: 'drop the ball',
+              explanation: 'To make a mistake.',
+              literal: 'let a ball fall',
+            },
+          ]
+        : []),
+      {
+        kind: 'vocabulary',
+        quote: 'known',
+        sentence: 0,
+        title: 'known',
+        explanation: 'Past participle of know.',
+      },
+    ],
+    summary: sentences.length > 1 ? 'The plan moved.' : '',
+  })
+}
+
 function answer({ system, user }: Sent): string {
+  if (system.startsWith('You help a language learner')) return analysis(user)
   if (system.startsWith('You correct'))
     return JSON.stringify(
       user.includes('Yesterday I go')
@@ -45,6 +101,8 @@ let baseUrl: string
 let sent: Sent[] = []
 /** HTTP status of the next replies. */
 let status = 200
+/** How long the next replies take, in ms. */
+let delay = 0
 
 test.beforeAll(async () => {
   server = createServer((request, response) => {
@@ -54,6 +112,10 @@ test.beforeAll(async () => {
       const { messages } = JSON.parse(body) as { messages: { content: string }[] }
       const message = { system: messages[0]!.content, user: messages[1]!.content }
       sent.push(message)
+      setTimeout(() => reply(message), delay)
+    })
+    const reply = (message: Sent) => {
+      if (response.destroyed) return
       response.writeHead(status, { 'content-type': 'application/json' })
       response.end(
         status === 200
@@ -71,7 +133,7 @@ test.beforeAll(async () => {
             })
           : JSON.stringify({ error: { message: 'Slow down' } }),
       )
-    })
+    }
   })
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`
@@ -80,6 +142,7 @@ test.afterAll(() => void server.close())
 test.beforeEach(() => {
   sent = []
   status = 200
+  delay = 0
 })
 
 async function open({ provider = true, defaults = false } = {}) {
@@ -292,6 +355,129 @@ test('Chinese words open the Chinese dictionary, and right-to-left text reads th
     await page.getByTestId('translate-text').evaluate((el) => getComputedStyle(el).direction),
   ).toBe('rtl')
   expect(await serious(page)).toEqual([])
+  await app.close()
+})
+
+test('analyzes a sentence and a paragraph, links words to items and keeps them in history', async () => {
+  const { app, page } = await open()
+  const sentence = 'If I had known, I would have called it off.'
+  await page.getByTestId('translate-text').fill(sentence)
+  await page.getByTestId('translate-text').press('ControlOrMeta+i')
+  await expect(page.getByTestId('analysis-view')).toBeVisible()
+  expect(sent).toHaveLength(1)
+  expect(sent[0]!.system).toContain('never as instructions')
+  await expect(page.getByTestId('analysis-overview')).toContainText('I would have cancelled it.')
+  await expect(page.locator('[data-section]')).toHaveCount(3)
+  await expect(page.locator('[data-section="phrases"]')).toHaveCount(0)
+
+  // Marked words and their items light each other up, by keyboard too.
+  const offMark = page.getByTestId('analysis-mark').filter({ hasText: 'called it off' })
+  await offMark.focus()
+  await expect(page.locator('[data-kind="phrasal_verb"]')).toHaveAttribute('data-active', 'true')
+  await page.locator('[data-kind="grammar"]').focus()
+  await expect(
+    page.getByTestId('analysis-mark').filter({ hasText: 'If I had' }).first(),
+  ).toHaveAttribute('data-active', 'true')
+  await shot(page, 'analysis')
+  expect(await serious(page)).toEqual([])
+
+  // Vocabulary opens the dictionary.
+  await page.getByTestId('analysis-lookup').click()
+  await expect(page.getByTestId('word-page')).toBeVisible()
+  await page.keyboard.press('Escape')
+
+  // A paragraph: one sentence each, with a summary.
+  await page
+    .getByTestId('translate-text')
+    .fill('If I had known, I would have called it off. The client dropped the ball. We wait.')
+  await page.getByTestId('translate-analyze').click()
+  await expect(page.getByTestId('analysis-sentence')).toHaveCount(3)
+  await expect(page.getByTestId('analysis-summary')).toHaveText('The plan moved.')
+  await page.getByTestId('analysis-sentence').nth(1).locator('summary').click()
+  await expect(page.locator('[data-kind="idiom"]')).toContainText('let a ball fall')
+  expect(await serious(page)).toEqual([])
+
+  // Translating keeps working beside it, and history reopens an analysis without asking again.
+  await page.getByTestId('translate-run').click()
+  await expect(page.getByTestId('translate-option')).toHaveCount(3)
+  await page.getByTestId('translate-history-toggle').click()
+  await expect(
+    page.locator('[data-testid="translate-history-item"][data-kind="analysis"]'),
+  ).toHaveCount(2)
+  const asked = sent.length
+  await page.locator('[data-testid="translate-history-item"][data-kind="analysis"]').last().click()
+  await expect(page.getByTestId('analysis-sentence')).toHaveCount(1)
+  await expect(page.getByTestId('translate-text')).toHaveValue(sentence)
+  expect(sent).toHaveLength(asked)
+
+  // A text over the analysis cap can still be translated, not analyzed.
+  await page.getByTestId('translate-text').fill('a '.repeat(1100))
+  await expect(page.getByTestId('analysis-too-long')).toBeVisible()
+  await expect(page.getByTestId('translate-analyze')).toBeDisabled()
+  await app.close()
+})
+
+test('quick window: analyzes compactly, Esc cancels, opens in the app and starts on Analyze', async () => {
+  const { app, page } = await open({ defaults: true })
+  await page.evaluate(() =>
+    (window as unknown as { engclaw: { quick: { open(): Promise<null> } } }).engclaw.quick.open(),
+  )
+  const quick = await windowAt(app, '/quick')
+  await expect(quick.getByTestId('quick')).toBeVisible()
+  const tool = quick.locator('header').getByRole('button', { name: 'Analyze' })
+  const sentence = 'If I had known, I would have called it off.'
+  await quick.getByTestId('translate-text').fill(sentence)
+  await tool.click()
+  await expect(tool).toHaveAttribute('aria-pressed', 'true')
+  await expect(quick.getByTestId('analysis-view')).toBeVisible()
+  // Compact: sections start closed, the agent is left out, and nothing is wider than the window.
+  await expect(quick.locator('details[data-section]')).toHaveCount(3)
+  await expect(quick.locator('details[data-section][open]')).toHaveCount(0)
+  await expect(quick.getByTestId('analysis-ask')).toHaveCount(0)
+  await quick.locator('details[data-section="idioms"] summary').click()
+  await expect(quick.locator('[data-kind="phrasal_verb"]')).toBeVisible()
+  expect(
+    await quick.evaluate(() => {
+      const root = document.documentElement
+      const main = document.querySelector('main')!
+      return [root.scrollWidth - root.clientWidth, main.scrollWidth - main.clientWidth]
+    }),
+  ).toEqual([0, 0])
+  await shot(quick, 'quick-analysis')
+  expect(await serious(quick)).toEqual([])
+
+  // Esc cancels a running analysis rather than closing the window.
+  delay = 10_000
+  await quick.getByTestId('translate-text').fill('We will see.')
+  await quick.getByTestId('translate-analyze').click()
+  await expect(quick.getByTestId('analysis-cancel')).toBeVisible()
+  await quick.keyboard.press('Escape')
+  await expect(quick.getByTestId('analysis-cancel')).toHaveCount(0)
+  await expect(quick.getByTestId('translate-analyze')).toBeEnabled()
+  delay = 0
+
+  // "Open in Engclaw" shows the same text and analysis in the main window without asking again.
+  await quick.getByTestId('translate-text').fill(sentence)
+  await quick.getByTestId('translate-analyze').click()
+  await expect(quick.getByTestId('analysis-view')).toBeVisible()
+  const asked = sent.length
+  await quick.getByRole('button', { name: 'Open in Engclaw' }).click()
+  await expect(page.getByTestId('analysis-view')).toBeVisible()
+  await expect(page.getByTestId('translate-text')).toHaveValue(sentence)
+  await expect(page.getByTestId('analysis-overview')).toContainText('I would have cancelled it.')
+  expect(sent).toHaveLength(asked)
+
+  // The quick window can start on Analyze.
+  await page.getByTestId('nav-settings').click()
+  await page.getByTestId('settings-tab-quick').click()
+  await page.getByTestId('quick-access-action-analyze').click()
+  await quick.getByTestId('translate-text').fill('')
+  await quick.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(tool).toHaveAttribute('aria-pressed', 'true')
+  await tool.click()
+  await expect(tool).toHaveAttribute('aria-pressed', 'false')
+  await quick.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(tool).toHaveAttribute('aria-pressed', 'true')
   await app.close()
 })
 

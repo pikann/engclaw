@@ -140,7 +140,9 @@ The text box stays editable. To look up a word you typed, select it and press **
 
 **Correction.** Use the same language for **From** and **To** to have a sentence corrected: you see what changed (struck through and underlined), why, and a couple of more natural ways to say it. A single misspelled word gets spelling suggestions.
 
-**History** keeps the last 100 results on your computer; reopening one sends nothing. You can delete entries, clear them or switch saving off.
+**Analyze.** Press **Analyze**, or Ctrl/⌘ + I, to break a sentence or paragraph of up to 2,000 characters down: what it means, its register and tone, and where it is used, then its grammar, idioms and phrasal verbs, useful phrases and collocations, harder words, and notes on context and culture. Explanations are in the app's language. The analysed words are underlined in the text; point at one, or move to it with Tab, to light up its explanation, and the other way round. A paragraph is shown one sentence at a time, with a short summary. From an item you can hear it, open a word in the dictionary or ask the agent about it.
+
+**History** keeps the last 100 results on your computer, analyses included; reopening one sends nothing. You can delete entries, clear them or switch saving off.
 
 **What is sent:** the text and the context you run, with the chosen languages, to your provider. Nothing is sent while you type, and Engclaw never reads your selection or clipboard.
 
@@ -150,6 +152,7 @@ On from the start: the tray icon, the shortcut, the floating button and starting
 
 - Closing the main window leaves Engclaw in the menu bar or tray. Quit from the tray menu.
 - The small window also has a **Dictionary** tab to search a word directly.
+- Its **Analyze** button shows a compact analysis; Esc stops one that is running. **Open in Engclaw** carries the text and its result to the main window. In **Settings → Quick access** you can have the small window open on Analyze instead of Translate.
 - **Alt+Shift+T** (⌥⇧T on macOS) opens a small translate window over whatever you are doing; press it again or Esc to close. Pin it to keep it open. You can change or turn off the shortcut. On macOS it takes over the character that combination types.
 - The **floating button** rests half hidden at a screen edge; drag it to either side of any screen.
 - **Start at login** (installed versions) starts Engclaw in the tray without a window.

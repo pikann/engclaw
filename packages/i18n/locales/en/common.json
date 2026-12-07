@@ -1314,7 +1314,11 @@
       "timeoutTitle": "The AI provider took too long",
       "timeoutBody": "Nothing was lost. Try again.",
       "failedTitle": "That did not work",
-      "failedBody": "The AI provider could not answer. Try again."
+      "failedBody": "The AI provider could not answer. Try again.",
+      "tooLongTitle": "The text is too long to analyze",
+      "tooLongBody": "Analyze up to 2,000 characters at a time. Shorten the text or analyze it in parts.",
+      "badOutputTitle": "The analysis could not be read",
+      "badOutputBody": "The AI provider’s reply was not in the expected form. Try again, or try a shorter text."
     },
     "history": {
       "title": "History",
@@ -1325,7 +1329,8 @@
       "clear": "Clear all",
       "deleteOf": "Delete: {{text}}",
       "correction": "Correction",
-      "close": "Close"
+      "close": "Close",
+      "analysis": "Analysis"
     },
     "quick": {
       "title": "Quick translate",
@@ -1335,7 +1340,8 @@
       "back": "Back",
       "openDictionary": "Open in dictionary",
       "hint": "Esc closes",
-      "floating": "Quick translate"
+      "floating": "Quick translate",
+      "analyze": "Analyze"
     },
     "access": {
       "title": "Quick access",
@@ -1356,7 +1362,40 @@
       "floatingHint": "A small button at the screen edge, above other windows.",
       "floatingUnsupported": "Not available on Wayland: windows cannot be placed or kept on top.",
       "login": "Start at login",
-      "loginHint": "Starts in the tray without opening the window."
+      "loginHint": "Starts in the tray without opening the window.",
+      "defaultAction": "Quick window opens on",
+      "defaultActionHint": "What the quick window does with your text when it opens empty."
+    },
+    "analysis": {
+      "run": "Analyze",
+      "shortcutHint": "Ctrl/⌘ I",
+      "emptyTitle": "Analyze a sentence or paragraph",
+      "emptyBody": "See its grammar, idioms, phrasal verbs, useful phrases, harder words and the context it is used in.",
+      "tooLong": "Analysis takes up to {{max}} characters.",
+      "ready": "Analysis ready.",
+      "overview": "Overview",
+      "register": "Register: {{value}}",
+      "tone": "Tone: {{value}}",
+      "summary": "Paragraph summary",
+      "sentences": "Sentences",
+      "sentence": "Sentence {{n}}",
+      "section": {
+        "grammar": "Grammar",
+        "idioms": "Idioms & phrasal verbs",
+        "phrases": "Phrases & collocations",
+        "vocabulary": "Vocabulary",
+        "context": "Context & culture"
+      },
+      "kind": {
+        "phrasal_verb": "Phrasal verb"
+      },
+      "literal": "Literally: {{literal}}",
+      "nothing": "Nothing to point out in this sentence.",
+      "showItem": "Show the explanation",
+      "hear": "Hear it",
+      "hearSentence": "Hear the sentence",
+      "hearAll": "Hear the whole text",
+      "ask": "Ask the agent"
     }
   },
   "shortcuts": {
@@ -1395,7 +1434,8 @@
       "dictation.replayKey": "Replay sentence",
       "dictation.enter": "Check → Next sentence",
       "dictation.nextBlank": "Next blank",
-      "app.shortcuts": "Keyboard shortcuts"
+      "app.shortcuts": "Keyboard shortcuts",
+      "translate.analyze": "Analyze"
     }
   }
 }

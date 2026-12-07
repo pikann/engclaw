@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { QuickAccessPatch, ShortcutError } from '@engclaw/ipc-contract'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useQuickAccess } from '@/lib/use-quick-access'
 import { cn } from '@/lib/utils'
 import { acceleratorFrom, DEFAULT_SHORTCUT, shortcutLabel } from '../../../../shared/shortcut'
@@ -53,6 +54,7 @@ export function QuickAccessCard() {
   const [recording, setRecording] = useState(false)
   const [rejected, setRejected] = useState<{ error: ShortcutError; shortcut: string } | null>(null)
   const headingId = useId()
+  const actionId = useId()
   const platform = state?.platform ?? ''
 
   const update = async (patch: QuickAccessPatch) => {
@@ -180,6 +182,34 @@ export function QuickAccessCard() {
           disabled={!on || wayland}
           onChange={(floating) => void update({ floating })}
         />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5">
+          <div className="min-w-0 flex-1 basis-48">
+            <p id={actionId} className="text-sm font-medium">
+              {t('translator.access.defaultAction')}
+            </p>
+            <p className="text-muted-foreground mt-0.5 text-xs">
+              {t('translator.access.defaultActionHint')}
+            </p>
+          </div>
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            aria-labelledby={actionId}
+            value={settings.defaultAction}
+            disabled={!on}
+            onValueChange={(v) => {
+              if (v === 'translate' || v === 'analyze') void update({ defaultAction: v })
+            }}
+          >
+            <ToggleGroupItem value="translate" data-testid="quick-access-action-translate">
+              {t('translator.run')}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="analyze" data-testid="quick-access-action-analyze">
+              {t('translator.analysis.run')}
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </div>
         <Row
           testId="quick-access-login"
           label={t('translator.access.login')}

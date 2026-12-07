@@ -98,6 +98,9 @@ const api: EngclawApi = {
     history: () => invoke(IPC.translateHistory),
     deleteHistory: (id) => invoke(IPC.translateHistoryDelete, { id }),
     clearHistory: () => invoke(IPC.translateHistoryClear),
+    analyze: (req) => invoke(IPC.analyzeRun, req),
+    cancelAnalyze: (requestId) => invoke(IPC.analyzeCancel, { requestId }),
+    takeHandoff: () => invoke(IPC.translateTakeHandoff),
   },
   quick: {
     state: () => invoke(IPC.quickAccessGet),
@@ -106,7 +109,7 @@ const api: EngclawApi = {
     open: () => invoke(IPC.quickWindowOpen),
     hide: () => invoke(IPC.quickWindowHide),
     pin: (pinned) => invoke(IPC.quickWindowPin, { pinned }),
-    openMain: (route) => invoke(IPC.quickWindowOpenMain, { route }),
+    openMain: (route, show) => invoke(IPC.quickWindowOpenMain, show ? { route, show } : { route }),
     floating: (action) => invoke(IPC.floatingAction, { action }),
     onNavigate: (cb) => subscribe(IPC.appNavigate, cb),
   },

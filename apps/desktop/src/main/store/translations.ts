@@ -4,23 +4,25 @@ import { TranslationHistoryItem, type TranslationHistoryEntry } from '@engclaw/i
 
 export const TRANSLATION_HISTORY_LIMIT = 100
 
-/** Recent translations and corrections, kept locally so reopening one costs nothing. */
+/** Recent translations, corrections and analyses, kept locally so reopening one costs nothing. */
 export class TranslationStore {
   constructor(private readonly db: Database.Database) {}
 
-  add({ text, context, source, target, result }: TranslationHistoryEntry): void {
+  add(entry: TranslationHistoryEntry): void {
+    const { text, context, source, target, result } = entry
+    const kind = entry.kind ?? 'translation'
     this.db.transaction(() => {
       // Running the same request again moves it to the top instead of listing it twice.
       this.db
         .prepare(
-          'DELETE FROM translation WHERE text = ? AND context = ? AND source = ? AND target = ?',
+          'DELETE FROM translation WHERE kind = ? AND text = ? AND context = ? AND source = ? AND target = ?',
         )
-        .run(text, context, source, target)
+        .run(kind, text, context, source, target)
       this.db
         .prepare(
-          'INSERT INTO translation (id, created_at, text, context, source, target, result) VALUES (?, ?, ?, ?, ?, ?, ?)',
+          'INSERT INTO translation (id, created_at, kind, text, context, source, target, result) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         )
-        .run(randomUUID(), Date.now(), text, context, source, target, JSON.stringify(result))
+        .run(randomUUID(), Date.now(), kind, text, context, source, target, JSON.stringify(result))
       this.db
         .prepare(
           'DELETE FROM translation WHERE rowid NOT IN (SELECT rowid FROM translation ORDER BY rowid DESC LIMIT ?)',
@@ -33,7 +35,7 @@ export class TranslationStore {
   list(): TranslationHistoryItem[] {
     const rows = this.db
       .prepare(
-        'SELECT id, created_at AS createdAt, text, context, source, target, result FROM translation ORDER BY rowid DESC',
+        'SELECT id, created_at AS createdAt, kind, text, context, source, target, result FROM translation ORDER BY rowid DESC',
       )
       .all() as (Record<string, unknown> & { result: string })[]
     return rows.flatMap((row) => {

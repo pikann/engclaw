@@ -1489,24 +1489,135 @@ export const TranslateResult = z.discriminatedUnion('ok', [
 ])
 export type TranslateResult = z.infer<typeof TranslateResult>
 
+/** Longest text the analysis accepts; longer text is answered with `TOO_LONG` (ENGC-266). */
+export const ANALYZE_MAX_CHARS = 2000
+export const TextAnalysisRequest = z
+  .object({
+    requestId: RequestId,
+    /** Up to the translator's limit, so that a longer text gets `TOO_LONG` rather than a refusal. */
+    text: z.string().trim().min(1).max(TRANSLATE_MAX_CHARS),
+    context: z.string().trim().max(TRANSLATE_CONTEXT_MAX_CHARS).optional(),
+    /** The language of the text, or `auto` to have it detected. */
+    language: z.union([z.literal('auto'), TranslationLanguage]),
+    /** The language of the explanations. */
+    appLanguage: TranslationLanguage,
+  })
+  .strict()
+export type TextAnalysisRequest = z.infer<typeof TextAnalysisRequest>
+export const AnalysisItemKind = z.enum([
+  'grammar',
+  'idiom',
+  'phrasal_verb',
+  'collocation',
+  'phrase',
+  'vocabulary',
+  'context',
+])
+export type AnalysisItemKind = z.infer<typeof AnalysisItemKind>
+/** A range of the analysed text, in UTF-16 code units as `String.prototype.slice` counts them. */
+export const AnalysisSpan = z
+  .object({ start: z.number().int().min(0), end: z.number().int().min(1) })
+  .refine((s) => s.end > s.start)
+export type AnalysisSpan = z.infer<typeof AnalysisSpan>
+export const AnalysisItem = z.object({
+  kind: AnalysisItemKind,
+  /** Null when the item is about the text as a whole or its words could not be found in it. */
+  span: AnalysisSpan.nullable(),
+  /** The words of the text it is about; empty when there are none. */
+  text: z.string(),
+  title: z.string().min(1),
+  explanation: z.string(),
+  /** Idioms: the word-for-word sense, next to the figurative one in `explanation`. */
+  literal: z.string().optional(),
+  example: z.string().optional(),
+  /** The sentence it belongs to, an index into `sentences`. */
+  sentence: z.number().int().min(0),
+})
+export type AnalysisItem = z.infer<typeof AnalysisItem>
+export const AnalysisSentence = z.object({
+  text: z.string().min(1),
+  start: z.number().int().min(0),
+  end: z.number().int().min(1),
+  /** Into the app language; empty when the reply had none. */
+  translation: z.string(),
+})
+export type AnalysisSentence = z.infer<typeof AnalysisSentence>
+export const AnalysisOutput = z.object({
+  overview: z.object({
+    /** What the text means, in the app language. */
+    meaning: z.string().min(1),
+    /** Formal, neutral, casual, ... in the app language. */
+    register: z.string(),
+    tone: z.string(),
+    /** Where or when people would say or write it. */
+    usage: z.string(),
+  }),
+  /** One for a single sentence. */
+  sentences: z.array(AnalysisSentence).min(1),
+  items: z.array(AnalysisItem),
+  /** The gist of a paragraph; empty for a single sentence. */
+  summary: z.string(),
+})
+export type AnalysisOutput = z.infer<typeof AnalysisOutput>
+export const TextAnalysisErrorCode = z.enum([
+  ...TranslateErrorCode.options,
+  /** The text is longer than `ANALYZE_MAX_CHARS`. */
+  'TOO_LONG',
+  /** The reply could not be read, even after one retry. */
+  'BAD_OUTPUT',
+])
+export type TextAnalysisErrorCode = z.infer<typeof TextAnalysisErrorCode>
+export const TextAnalysisSuccess = z.object({
+  ok: z.literal(true),
+  /** The chosen or detected language of the text; null when it could not be told. */
+  language: TranslationLanguage.nullable(),
+  analysis: AnalysisOutput,
+})
+export type TextAnalysisSuccess = z.infer<typeof TextAnalysisSuccess>
+export const TextAnalysisResult = z.discriminatedUnion('ok', [
+  TextAnalysisSuccess,
+  z.object({ ok: z.literal(false), code: TextAnalysisErrorCode }),
+])
+export type TextAnalysisResult = z.infer<typeof TextAnalysisResult>
+
 /** A successful translation or correction, as kept in history. */
-export const TranslationHistoryEntry = z.object({
+const TranslationHistoryFields = {
   text: z.string().min(1).max(TRANSLATE_MAX_CHARS),
   context: z.string().max(TRANSLATE_CONTEXT_MAX_CHARS),
   source: z.union([z.literal('auto'), TranslationLanguage]),
   target: TranslationLanguage,
-  result: z.object({
-    ok: z.literal(true),
-    sourceLanguage: TranslationLanguage.nullable(),
-    sameLanguage: z.boolean(),
-    result: TranslateOutput,
+}
+/**
+ * A successful translation, correction or analysis, as kept in history. Rows saved before
+ * analyses existed have no `kind` and read as translations. For an analysis, `source` is the
+ * language asked for and `target` the language of the explanations.
+ */
+export const TranslationHistoryEntry = z.union([
+  z.object({
+    ...TranslationHistoryFields,
+    kind: z.literal('translation').default('translation'),
+    result: z.object({
+      ok: z.literal(true),
+      sourceLanguage: TranslationLanguage.nullable(),
+      sameLanguage: z.boolean(),
+      result: TranslateOutput,
+    }),
   }),
-})
-export type TranslationHistoryEntry = z.infer<typeof TranslationHistoryEntry>
-export const TranslationHistoryItem = TranslationHistoryEntry.extend({
-  id: z.string(),
-  createdAt: z.number(),
-})
+  z.object({
+    ...TranslationHistoryFields,
+    kind: z.literal('analysis'),
+    result: TextAnalysisSuccess,
+  }),
+])
+/** What is saved; `kind` may be left out for a translation. */
+export type TranslationHistoryEntry = z.input<typeof TranslationHistoryEntry>
+/** A result as it is read back, with its `kind`. */
+export type TranslationShown = z.output<typeof TranslationHistoryEntry>
+const HistoryMeta = { id: z.string(), createdAt: z.number() }
+export const TranslationHistoryItem = z.union([
+  TranslationHistoryEntry.options[0].extend(HistoryMeta),
+  TranslationHistoryEntry.options[1].extend(HistoryMeta),
+])
 export type TranslationHistoryItem = z.infer<typeof TranslationHistoryItem>
 export const TranslationHistoryDeleteRequest = z.object({ id: z.string().max(64) }).strict()
 
@@ -1522,6 +1633,8 @@ export const QuickAccessSettings = z.object({
   loginItemSet: z.boolean().default(false),
   /** The first close of the main window was explained. */
   toldStillRunning: z.boolean().default(false),
+  /** What the quick window is set to when it opens (ENGC-268). */
+  defaultAction: z.enum(['translate', 'analyze']).default('translate'),
 })
 export type QuickAccessSettings = z.infer<typeof QuickAccessSettings>
 export const QuickAccessPatch = z.strictObject({
@@ -1529,6 +1642,7 @@ export const QuickAccessPatch = z.strictObject({
   shortcut: z.string().max(60).optional(),
   floating: z.boolean().optional(),
   startAtLogin: z.boolean().optional(),
+  defaultAction: z.enum(['translate', 'analyze']).optional(),
 })
 export type QuickAccessPatch = z.infer<typeof QuickAccessPatch>
 export const QuickAccessState = z.object({
@@ -1561,6 +1675,8 @@ export const QuickWindowOpenMainRequest = z
       .string()
       .max(500)
       .regex(/^\/(translate|dictionary|settings)(\?[^#]*)?$/),
+    /** The result on screen, for `/translate?handoff=1` to show as it is (ENGC-268). */
+    show: TranslationHistoryEntry.optional(),
   })
   .strict()
 export const FloatingActionRequest = z
@@ -1646,6 +1762,10 @@ export const IPC = {
   translateHistory: 'translate:history',
   translateHistoryDelete: 'translate:historyDelete',
   translateHistoryClear: 'translate:historyClear',
+  analyzeRun: 'analyze:run',
+  analyzeCancel: 'analyze:cancel',
+  /** The result the quick window handed to the main window, once. */
+  translateTakeHandoff: 'translate:takeHandoff',
   quickAccessGet: 'quick:get',
   quickAccessUpdate: 'quick:update',
   quickAccessChanged: 'quick:changed',
@@ -1840,6 +1960,10 @@ export const invokeChannels = {
   [IPC.translateHistory]: { request: noArgs, response: z.array(TranslationHistoryItem) },
   [IPC.translateHistoryDelete]: { request: TranslationHistoryDeleteRequest, response: z.null() },
   [IPC.translateHistoryClear]: { request: noArgs, response: z.null() },
+  /** Breaks a sentence or paragraph down: grammar, idioms, phrases, vocabulary and context. */
+  [IPC.analyzeRun]: { request: TextAnalysisRequest, response: TextAnalysisResult },
+  [IPC.analyzeCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.translateTakeHandoff]: { request: noArgs, response: TranslationHistoryEntry.nullable() },
   [IPC.quickAccessGet]: { request: noArgs, response: QuickAccessState },
   [IPC.quickAccessUpdate]: { request: QuickAccessPatch, response: QuickAccessUpdateResult },
   [IPC.quickWindowOpen]: { request: noArgs, response: z.null() },
@@ -2042,6 +2166,10 @@ export interface EngclawApi {
     history(): Promise<TranslationHistoryItem[]>
     deleteHistory(id: string): Promise<null>
     clearHistory(): Promise<null>
+    analyze(req: TextAnalysisRequest): Promise<TextAnalysisResult>
+    cancelAnalyze(requestId: string): Promise<null>
+    /** What "Open in app" in the quick window passed on; null once taken. */
+    takeHandoff(): Promise<TranslationShown | null>
   }
   quick: {
     state(): Promise<QuickAccessState>
@@ -2050,7 +2178,8 @@ export interface EngclawApi {
     open(): Promise<null>
     hide(): Promise<null>
     pin(pinned: boolean): Promise<null>
-    openMain(route: string): Promise<null>
+    /** `show` is a result for `/translate?handoff=1` to show without asking again. */
+    openMain(route: string, show?: TranslationShown): Promise<null>
     floating(action: z.infer<typeof FloatingActionRequest>['action']): Promise<null>
     onNavigate(cb: (e: { route: string }) => void): () => void
   }
