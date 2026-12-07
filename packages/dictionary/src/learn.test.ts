@@ -73,4 +73,21 @@ describe('learn helpers', () => {
     expect(d).toHaveLength(3)
     expect(d).not.toContain('look over carefully')
   })
+
+  it('picks distinct distractors from a large dictionary without the excluded word', () => {
+    const big = new Database(':memory:')
+    big.exec(SCHEMA_SQL)
+    const rows = Array.from({ length: 5000 }, (_, i) => i + 1)
+    big.exec(
+      `INSERT INTO entries (id, word, norm) VALUES ${rows.map((i) => `(${i}, 'w${i % 2500}', 'w${i % 2500}')`).join(',')};
+       INSERT INTO senses VALUES ${rows.map((i) => `(${i}, 0, 'n', 'def ${i % 1000}', NULL)`).join(',')};`,
+    )
+    for (let run = 0; run < 50; run++) {
+      const d = randomDefinitions(big, 'w7', 'def 7', 3)
+      expect(d).toHaveLength(3)
+      expect(new Set(d).size).toBe(3)
+      expect(d).not.toContain('def 7')
+      expect(d).not.toContain('def 507') // the other sense of 'w7'
+    }
+  })
 })
