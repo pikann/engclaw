@@ -6,6 +6,7 @@ import type { DictionaryWord } from '@engclaw/ipc-contract'
 import { DeckToggle } from '@/components/flashcards/deck-controls'
 import { useCanAddCards, useForeignWords } from '@/lib/learning-language'
 import { WordArticulation } from '@/components/dictionary/word-articulation'
+import { WordExamples } from '@/components/dictionary/word-examples'
 import { HearReference } from '@/components/hear-reference'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -450,6 +451,8 @@ function EnglishWord({
           </div>
         ))}
       </section>
+
+      <WordExamples word={word} />
 
       <section aria-labelledby="dict-parts" className="space-y-2">
         <h4 id="dict-parts" className="text-sm font-semibold">

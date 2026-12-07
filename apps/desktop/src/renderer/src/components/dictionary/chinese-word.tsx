@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { DictionaryWord } from '@engclaw/ipc-contract'
+import { WordExamples } from '@/components/dictionary/word-examples'
 import { HearReference } from '@/components/hear-reference'
 import { Button } from '@/components/ui/button'
 import { useForeignWords } from '@/lib/learning-language'
@@ -45,6 +46,7 @@ export function ChineseWord({
           <li key={index}>{sense.definition}</li>
         ))}
       </ol>
+      <WordExamples word={word} />
       <p className="text-muted-foreground text-xs">
         <a
           href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict"

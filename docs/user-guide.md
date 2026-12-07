@@ -100,7 +100,7 @@ Every world is open from the start, and sounds open in order within each world. 
 
 ## Dictionary
 
-Search a word to see its definitions, IPA and audio, examples, synonyms and antonyms (per meaning, with a summary on top; select one to open it), and a picture for concrete words (from Wikimedia Commons; this can be switched off in **Settings → General**). The **Roots & family** tab shows word origins and related words. Words can be added to flashcards; the number of new cards and reviews per day is set in Settings. Select any word in a result or transcript to look it up.
+Search a word to see its definitions, IPA and audio, examples, synonyms and antonyms (per meaning, with a summary on top; select one to open it), and a picture for concrete words (from Wikimedia Commons; this can be switched off in **Settings → General**). The **Roots & family** tab shows word origins and related words. With an AI provider, **Write examples with AI** under the definitions writes three example sentences for the word's main meanings, with a translation in the app's language; each can be heard, and **Write new examples** writes others. They are not saved (only the word, its language and its first meanings are sent). Words can be added to flashcards; the number of new cards and reviews per day is set in Settings. Select any word in a result or transcript to look it up.
 
 ### Your dictionaries
 
