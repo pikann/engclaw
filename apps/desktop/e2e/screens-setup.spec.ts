@@ -58,18 +58,6 @@ async function clipped(page: Page) {
   )
 }
 
-/** Home frames that need vertical scrolling: all feature cards must be visible at once. */
-async function homeScrolls(page: Page) {
-  return page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('[data-testid="launcher-scroll"]')]
-      .filter((box) => box.scrollHeight > box.clientHeight + 1)
-      .map(
-        (box) =>
-          `${box.closest('figure')?.getAttribute('data-testid')} +${box.scrollHeight - box.clientHeight}px`,
-      ),
-  )
-}
-
 const VARIANTS = [
   ['en', 'ltr'],
   ['vi', 'ltr'],
@@ -87,7 +75,6 @@ for (const [text, dir] of VARIANTS) {
       await page.getByTestId('size-960').click()
       expect(await serious(page)).toEqual([])
       expect(await clipped(page)).toEqual([])
-      expect(await homeScrolls(page)).toEqual([])
       await app.close()
     })
   }

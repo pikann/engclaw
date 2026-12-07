@@ -134,8 +134,8 @@ export function HomeLauncher({
         className={cn(
           'grid grid-cols-1 gap-3 @md:grid-cols-2',
           features.length > 4 && '@2xl:grid-cols-3',
-          // Seven or more cards would need a third row at the minimum window size (ENGC-223).
-          dense && (features.length > 8 ? '@3xl:grid-cols-5' : '@3xl:grid-cols-4'),
+          // Four columns at most; with more than eight cards Home scrolls at the minimum window size.
+          dense && '@3xl:grid-cols-4',
         )}
       >
         {features.map(({ key, icon: Icon }) => {

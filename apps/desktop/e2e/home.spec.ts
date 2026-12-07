@@ -174,7 +174,7 @@ test('offline is said once, and marks the features that need the internet', asyn
 })
 
 for (const language of ['en', 'vi'] as const) {
-  test(`every card fits at 960x600 in ${language}, accessibly`, async () => {
+  test(`every card is reachable at 960x600 in ${language}, accessibly`, async () => {
     const { app, page } = await launch()
     await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows()[0]?.setContentSize(960, 600),
@@ -186,7 +186,11 @@ for (const language of ['en', 'vi'] as const) {
       await page.getByTestId('nav-home').click()
     }
     await expect(page.getByTestId('launcher-notice-missing')).toBeVisible()
-    for (const key of FEATURES) await expect(card(page, key)).toBeInViewport({ ratio: 1 })
+    // Four columns at most, so the last row may sit below the fold: Home scrolls to it.
+    for (const key of FEATURES) {
+      await card(page, key).scrollIntoViewIfNeeded()
+      await expect(card(page, key)).toBeInViewport({ ratio: 1 })
+    }
     expect(
       await page.evaluate(() =>
         [...document.querySelectorAll('#main-content div')].every(
