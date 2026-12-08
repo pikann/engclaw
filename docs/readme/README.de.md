@@ -27,7 +27,7 @@ _Ein Englischkurs war zu teuer, also habe ich einen gebaut. Kostenlos, Open Sour
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · Deutsch · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Ein Rundgang durch Engclaw: Üben, Shadowing, Spiel, IPA, Wörterbücher, Gespräch, Übersetzen und Schnellübersetzung.](../media/tour.gif)
+![Ein Rundgang durch Engclaw: Üben, Shadowing, Diktat, Spiel, IPA, Wörterbücher, Karteikarten, Gespräch mit Grammatik-Feedback, Übersetzen, Satzanalyse und Schnellübersetzung.](../media/tour.gif)
 
 > Dies ist eine Kurzfassung auf Deutsch. Vollständig und aktuell ist [das englische README](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
 - **Shadowing**: sprich Sätze aus einem YouTube-Video mit Transkript nach oder teste dich mit Diktat.
 - **Aussprachespiel**: schaffe Kapitel Wort für Wort und sammle Sterne.
 - **IPA lernen**: lerne die englischen Laute einzeln, mit Ohr und Stimme.
-- **Wörterbuch**: schlage Wörter mit IPA, Wurzeln und Wortfamilien nach und lerne mit Karteikarten.
-- **Übersetzen** (optional): mit mehreren Vorschlägen übersetzen oder einen Satz korrigieren lassen, über Ihren KI-Anbieter.
-- **Gespräch** (optional): sprich mit einem KI-Agenten über einen von dir eingerichteten Anbieter.
+- **Wörterbuch**: schlage Wörter mit IPA, Wurzeln und Wortfamilien nach und lass dir von der KI Beispielsätze schreiben (optional).
+- **Karteikarten**: sammle Wörter, Redewendungen und Idiome in Sets, wiederhole sie nach Plan, spiele oder sprich jede Karte und teile ein Set als CSV-Datei. Mit deinem KI-Anbieter entsteht ein ganzes Set aus einer kurzen Beschreibung.
+- **Übersetzen** (optional): mit mehreren Vorschlägen übersetzen, einen Satz korrigieren lassen oder einen Satz bzw. Absatz analysieren (Grammatik, Idiome, Phrasal Verbs, schwierige Wörter), über deinen KI-Anbieter.
+- **Gespräch** (optional): sprich mit einem KI-Agenten über einen von dir eingerichteten Anbieter. Zu jeder Nachricht bekommst du Grammatik-Feedback und natürlichere Formulierungen.
 
 <details>
 <summary><strong>Jede Funktion in Aktion ansehen</strong></summary>
@@ -49,18 +50,24 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Üben" width="760"><br><sub><b>Üben</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Üben" width="420"><br><sub><b>Üben</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA lernen" width="420"><br><sub><b>IPA lernen</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Rückmeldung im Gespräch" width="420"><br><sub><b>Rückmeldung im Gespräch</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Rückmeldung im Gespräch" width="420"><br><sub><b>Rückmeldung im Gespräch</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Übersetzen" width="420"><br><sub><b>Übersetzen</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Wörterbuch" width="420"><br><sub><b>Wörterbuch</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Herunterladbare Wörterbücher" width="420"><br><sub><b>Herunterladbare Wörterbücher</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Schnellübersetzung" width="760"><br><sub><b>Schnellübersetzung</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Schnellübersetzung" width="420"><br><sub><b>Schnellübersetzung</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Karteikarten" width="420"><br><sub><b>Karteikarten</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Grammatik-Feedback" width="420"><br><sub><b>Grammatik-Feedback</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analysieren" width="420"><br><sub><b>Analysieren</b></sub></td>
   </tr>
 </table>
 

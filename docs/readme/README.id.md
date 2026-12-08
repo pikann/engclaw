@@ -27,7 +27,7 @@ _Tidak mampu membayar kursus bahasa Inggris, jadi saya membuatnya sendiri. Grati
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · Bahasa Indonesia · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Tur Engclaw: latihan, shadowing, gim, IPA, kamus, percakapan, terjemahan, dan terjemahan cepat.](../media/tour.gif)
+![Tur Engclaw: latihan, shadowing, dikte, gim, IPA, kamus, kartu hafalan, percakapan dengan masukan tata bahasa, terjemahan, analisis kalimat, dan terjemahan cepat.](../media/tour.gif)
 
 > Ini ringkasan dalam bahasa Indonesia. Versi lengkap dan terbaru ada di [README bahasa Inggris](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
 - **Shadowing**: ulangi kalimat dari video YouTube bertranskrip, atau uji diri dengan dikte.
 - **Gim pelafalan**: selesaikan bab kata demi kata dan kumpulkan bintang.
 - **Belajar IPA**: pelajari bunyi bahasa Inggris satu per satu, lewat telinga dan suara.
-- **Kamus**: cari kata dengan IPA, akar, dan keluarga kata, lalu pelajari dengan kartu.
-- **Terjemahan** (opsional): terjemahkan dengan beberapa pilihan, atau perbaiki kalimat, lewat penyedia AI Anda.
-- **Percakapan** (opsional): bicara dengan agen AI lewat penyedia yang Anda atur.
+- **Kamus**: cari kata dengan IPA, akar, dan keluarga kata, dan minta AI menulis contoh kalimat (opsional).
+- **Kartu hafalan**: simpan kata, frasa, dan idiom dalam set, ulangi sesuai jadwal, mainkan atau ucapkan tiap kartu, dan bagikan set sebagai file CSV. Dengan penyedia AI Anda, satu set utuh bisa dibuat dari sebuah deskripsi.
+- **Terjemahan** (opsional): terjemahkan dengan beberapa pilihan, perbaiki kalimat, atau analisis kalimat dan paragraf (tata bahasa, idiom, phrasal verb, dan kata sulit) lewat penyedia AI Anda.
+- **Percakapan** (opsional): bicara dengan agen AI lewat penyedia yang Anda atur. Setiap pesan mendapat masukan tata bahasa dan cara yang lebih alami untuk mengatakannya.
 
 <details>
 <summary><strong>Lihat setiap fitur saat digunakan</strong></summary>
@@ -49,18 +50,24 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Latihan" width="760"><br><sub><b>Latihan</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Latihan" width="420"><br><sub><b>Latihan</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Belajar IPA" width="420"><br><sub><b>Belajar IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Masukan saat percakapan" width="420"><br><sub><b>Masukan saat percakapan</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Masukan saat percakapan" width="420"><br><sub><b>Masukan saat percakapan</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Terjemahan" width="420"><br><sub><b>Terjemahan</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Kamus" width="420"><br><sub><b>Kamus</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Kamus yang bisa diunduh" width="420"><br><sub><b>Kamus yang bisa diunduh</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Terjemahan cepat" width="760"><br><sub><b>Terjemahan cepat</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Terjemahan cepat" width="420"><br><sub><b>Terjemahan cepat</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Kartu hafalan" width="420"><br><sub><b>Kartu hafalan</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Masukan tata bahasa" width="420"><br><sub><b>Masukan tata bahasa</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analisis" width="420"><br><sub><b>Analisis</b></sub></td>
   </tr>
 </table>
 

@@ -165,7 +165,9 @@ test('dictation', async () => {
   const hidden = await page
     .getByTestId('dictation-sheet')
     .locator(':scope > span')
-    .evaluateAll((spans) => spans.map((s, i) => (s.querySelector('input') ? i : -1)).filter((i) => i >= 0))
+    .evaluateAll((spans) =>
+      spans.map((s, i) => (s.querySelector('input') ? i : -1)).filter((i) => i >= 0),
+    )
   expect(hidden.length).toBeGreaterThan(0)
   for (const [blank, token] of hidden.entries()) {
     const answer = words[token]!
@@ -556,6 +558,325 @@ test('dictionaries', async () => {
     await app.close()
   } finally {
     server.close()
+  }
+})
+
+/** Answers an OpenAI-compatible chat request with `content` as JSON, after `delayMs`. */
+function provider(answer: (system: string, user: string) => unknown, delayMs = 900): Server {
+  return createServer((request, response) => {
+    let body = ''
+    request.on('data', (chunk) => (body += chunk))
+    request.on('end', () => {
+      const { messages } = JSON.parse(body) as { messages: { content: string }[] }
+      const content = answer(messages[0]!.content, messages[1]?.content ?? '')
+      setTimeout(() => {
+        if (response.destroyed) return
+        response.writeHead(200, { 'content-type': 'application/json' })
+        response.end(
+          JSON.stringify({
+            id: 'x',
+            created: 0,
+            model: 'fake',
+            choices: [
+              {
+                index: 0,
+                finish_reason: 'stop',
+                message: { role: 'assistant', content: JSON.stringify(content) },
+              },
+            ],
+          }),
+        )
+      }, delayMs)
+    })
+  })
+}
+
+/** A clear result for a one-word card, so the full result shows that word and its sounds. */
+function clearWord(word: string, ipa: string, phones: string[], score: number): Step<unknown> {
+  const base = scored(score, { transcript: word })
+  return {
+    reply: {
+      ok: true,
+      value: {
+        ...base.value,
+        differences: {
+          ...base.value.differences,
+          transcribe: word.toUpperCase(),
+          expected_phonemes: [ipa],
+          transcribed_phonemes: [ipa],
+          expected_phones: [phones],
+          heard_phones: phones,
+          heard_phones_confidence: phones.map(() => 0.95),
+          expected_words: [word],
+          phone_reports: [[]],
+        },
+      },
+    },
+  }
+}
+
+test('flashcards', async () => {
+  const card = (text: string, kind: string, meaning: string, example: string) => ({
+    text,
+    kind,
+    meaning,
+    example,
+    exampleTranslation: '',
+  })
+  const server = provider((system) =>
+    system.startsWith('You make flashcard sets')
+      ? {
+          name: 'Job interview',
+          description: 'For a software developer interview',
+          items: [
+            card(
+              'deadline',
+              'word',
+              'the time by which work must be done',
+              'We met every deadline.',
+            ),
+            card(
+              'walk me through',
+              'phrase',
+              'explain step by step',
+              'Walk me through your project.',
+            ),
+            card(
+              'trade-off',
+              'word',
+              'a balance between two things',
+              'Every design has trade-offs.',
+            ),
+            card('break the ice', 'idiom', 'make people feel relaxed', 'A joke can break the ice.'),
+            card(
+              'on the same page',
+              'idiom',
+              'agreeing about something',
+              'Let’s get on the same page.',
+            ),
+            card(
+              'soft skills',
+              'phrase',
+              'skills for working with people',
+              'Soft skills matter too.',
+            ),
+          ],
+        }
+      : { examples: [] },
+  )
+  const url = await listen(server)
+  try {
+    const { app, page } = await launchApp({ audio: 'speech' })
+    await stubSpeech(app, {
+      analyze: [
+        { ...clearWord('deadline', 'dɛdlaɪn', ['d', 'ɛ', 'd', 'l', 'aɪ', 'n'], 92), delayMs: 700 },
+      ],
+      tts: [{ reply: { ok: true, seconds: HEAR_SECONDS } }],
+    })
+    await configureProvider(page, `${url}/v1`)
+    await goto(page, '#/flashcards')
+    await expect(page.getByTestId('flashcards-page')).toBeVisible()
+    await collapseSidebar(page)
+    await installCursor(page)
+    const rec = new Recorder(page)
+    rec.start()
+    await pause(page, 900)
+    // 1. Describe what to learn; the AI suggests cards to pick from.
+    await page.getByTestId('deck-set-new-ai').click()
+    const dialog = page.getByTestId('ai-set-dialog')
+    await expect(dialog).toBeVisible()
+    await pause(page, 600)
+    await type(page, 'ai-set-topic', 'a job interview as a software developer')
+    await pause(page, 500)
+    await dialog.getByTestId('ai-set-write').click()
+    await expect(dialog.getByTestId('ai-set-name')).toHaveValue('Job interview', {
+      timeout: 20_000,
+    })
+    await pause(page, 1800)
+    await dialog.getByTestId('ai-set-items').getByRole('checkbox', { name: 'trade-off' }).uncheck()
+    await pause(page, 900)
+    await dialog.getByTestId('ai-set-create').click()
+    await expect(dialog).toHaveCount(0)
+    await pause(page, 1500)
+    // 2. Speak: say each card and see the full result.
+    await page.getByTestId('deck-tab-speak').click()
+    await expect(page.getByTestId('set-speak-start')).toBeVisible()
+    await pause(page, 1300)
+    await page.getByTestId('set-speak-start').click()
+    await expect(page.getByTestId('speak-target')).toBeVisible()
+    await pause(page, 1200)
+    await recordTake(page, 'speak-record', 'speak-stop', 1500)
+    await expect(page.getByTestId('speak-feedback')).toBeVisible({ timeout: 15_000 })
+    await pause(page, 2200)
+    await rec.save('flashcards', { fps: 10 })
+    await app.close()
+  } finally {
+    server.close()
+  }
+})
+
+/** A breakdown of the sentences sent for analysis. */
+function analysis(user: string) {
+  const at = user.indexOf('Sentences: ')
+  const sentences = at >= 0 ? (JSON.parse(user.slice(at + 11)) as string[]) : ['']
+  return {
+    language: 'en',
+    overview: {
+      meaning:
+        'The speaker would have cancelled the meeting if they had known the client was late.',
+      register: 'neutral',
+      tone: 'regretful',
+      usage: 'Explaining a missed plan to a colleague.',
+    },
+    sentences: sentences.map(() => ({ translation: '' })),
+    items: [
+      {
+        kind: 'grammar',
+        quote: 'If I had known',
+        sentence: 0,
+        title: 'Third conditional',
+        explanation: 'If + past perfect, would have + past participle: an imagined past.',
+      },
+      {
+        kind: 'phrasal_verb',
+        quote: 'called it off',
+        sentence: 0,
+        title: 'call off',
+        explanation: 'To cancel something that was planned.',
+      },
+      {
+        kind: 'idiom',
+        quote: 'dropped the ball',
+        sentence: 1,
+        title: 'drop the ball',
+        explanation: 'To make a mistake by not doing something you were responsible for.',
+        literal: 'let a ball fall',
+      },
+      {
+        kind: 'vocabulary',
+        quote: 'client',
+        sentence: 1,
+        title: 'client',
+        explanation: 'A person or company that pays for a service.',
+      },
+    ],
+    summary:
+      sentences.length > 1 ? 'A meeting was cancelled because the client made a mistake.' : '',
+  }
+}
+
+test('analyze', async () => {
+  const server = provider((system, user) =>
+    system.startsWith('You help a language learner') ? analysis(user) : {},
+  )
+  const url = await listen(server)
+  try {
+    const { app, page } = await launchApp()
+    await configureProvider(page, `${url}/v1`)
+    await goto(page, '#/translate')
+    await expect(page.getByTestId('translate-text')).toBeVisible()
+    await collapseSidebar(page)
+    await installCursor(page)
+    const rec = new Recorder(page)
+    rec.start()
+    await pause(page, 800)
+    await type(
+      page,
+      'translate-text',
+      'If I had known, I would have called it off. The client dropped the ball.',
+    )
+    await pause(page, 500)
+    await page.getByTestId('translate-analyze').click()
+    await expect(page.getByTestId('analysis-view')).toBeVisible({ timeout: 20_000 })
+    await pause(page, 2200)
+    // Pointing at an underlined phrase lights up its explanation.
+    for (const quote of ['called it off', 'If I had known']) {
+      await page.getByTestId('analysis-mark').filter({ hasText: quote }).first().hover()
+      await pause(page, 1600)
+    }
+    // A paragraph is shown one sentence at a time: open the second.
+    const second = page.getByTestId('analysis-sentence').nth(1)
+    if (await second.count()) {
+      await second.locator('summary').click()
+      await second.scrollIntoViewIfNeeded()
+      await pause(page, 1200)
+      await page
+        .getByTestId('analysis-mark')
+        .filter({ hasText: 'dropped the ball' })
+        .first()
+        .hover()
+      await pause(page, 2200)
+    }
+    await rec.save('analyze')
+    await app.close()
+  } finally {
+    server.close()
+  }
+})
+
+test('grammar', async () => {
+  const llm = await FakeLlm.start()
+  try {
+    llm.enqueue(
+      { kind: 'reply', text: 'Nice! What did you buy at the market?', chunkDelayMs: 50 },
+      {
+        kind: 'reply',
+        text: 'Let’s get you some lunch, then. What do you feel like?',
+        chunkDelayMs: 50,
+      },
+    )
+    llm.enqueueGrammar(
+      {
+        kind: 'grammar',
+        corrected: 'Yesterday I went to the market',
+        reasons: [{ before: 'go', after: 'went', reason: 'Use the past tense for yesterday.' }],
+        rewrites: [{ label: 'Natural', text: 'I went to the market yesterday' }],
+      },
+      {
+        kind: 'grammar',
+        corrected: 'I am very hungry now',
+        rewrites: [
+          { label: 'Casual', text: 'I’m starving', note: 'Common with friends.' },
+          { label: 'Polite', text: 'I could really do with something to eat', note: '' },
+        ],
+      },
+    )
+    const { app, page } = await launchApp({ audio: 'speech' })
+    await stubSpeech(app, {
+      transcribe: [heard('Yesterday I go to the market'), heard('I am very hungry now')],
+      tts: [{ reply: { ok: true, seconds: HEAR_SECONDS } }],
+    })
+    await configureProvider(page, llm.baseUrl)
+    await goto(page, '#/converse')
+    await expect(page.getByTestId('converse')).toBeVisible()
+    await collapseSidebar(page)
+    await installCursor(page)
+    const rec = new Recorder(page)
+    rec.start()
+    await pause(page, 900)
+    // 1. A mistake: what changed, why, and a more natural way to say it.
+    await recordTake(page, 'converse-mic', 'converse-stop', 1800)
+    await expect(page.getByTestId('converse-grammar')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByTestId('converse-mic')).toBeEnabled({ timeout: 20_000 })
+    await page.getByTestId('converse-grammar').scrollIntoViewIfNeeded()
+    await pause(page, 3000)
+    // 2. Correct, but not how people say it: options labelled with their tone.
+    await recordTake(page, 'converse-mic', 'converse-stop', 1800)
+    await expect(page.getByTestId('converse-grammar')).toHaveCount(2, { timeout: 20_000 })
+    await expect(page.getByTestId('converse-mic')).toBeEnabled({ timeout: 20_000 })
+    await page.getByTestId('converse-grammar').last().scrollIntoViewIfNeeded()
+    await pause(page, 1500)
+    await page
+      .getByTestId('converse-grammar')
+      .last()
+      .getByTestId('converse-grammar-hear')
+      .first()
+      .click()
+    await pause(page, HEAR_SECONDS * 1000 + 1800)
+    await rec.save('grammar')
+    await app.close()
+  } finally {
+    await llm.stop()
   }
 })
 

@@ -27,7 +27,7 @@ _No podía pagar un curso de inglés, así que construí uno. Gratis, de código
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · Español · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Un recorrido por Engclaw: práctica, shadowing, juego, AFI, diccionarios, conversación, traducción y traducción rápida.](../media/tour.gif)
+![Un recorrido por Engclaw: práctica, shadowing, dictado, juego, AFI, diccionarios, tarjetas, conversación con correcciones de gramática, traducción, análisis de frases y traducción rápida.](../media/tour.gif)
 
 > Este es un resumen en español. La versión completa y actualizada es [el README en inglés](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw es una aplicación de escritorio de código abierto (macOS, Windows, Lin
 - **Shadowing**: repite frases de un vídeo de YouTube con transcripción, o ponte a prueba con dictado.
 - **Juego de pronunciación**: supera capítulos palabra por palabra y consigue estrellas.
 - **Aprende IPA**: aprende los sonidos del inglés uno a uno, de oído y de voz.
-- **Diccionario**: busca palabras con IPA, raíces y familias, y estúdialas con tarjetas.
-- **Traducir** (opcional): traduce con varias opciones o corrige una frase con tu proveedor de IA.
-- **Conversar** (opcional): habla con un agente de IA mediante un proveedor que tú configures.
+- **Diccionario**: busca palabras con IPA, raíces y familias, y pide a la IA frases de ejemplo (opcional).
+- **Tarjetas**: guarda palabras, expresiones y modismos en mazos, repásalos cuando toca, juega o pronuncia cada tarjeta y comparte un mazo como archivo CSV. Con tu proveedor de IA puedes crear un mazo entero a partir de una descripción.
+- **Traducir** (opcional): traduce con varias opciones, corrige una frase o analiza una frase o un párrafo (gramática, modismos, phrasal verbs y palabras difíciles) con tu proveedor de IA.
+- **Conversar** (opcional): habla con un agente de IA mediante un proveedor que tú configures. Cada mensaje recibe correcciones de gramática y formas más naturales de decirlo.
 
 <details>
 <summary><strong>Ver cada función en acción</strong></summary>
@@ -49,18 +50,24 @@ Engclaw es una aplicación de escritorio de código abierto (macOS, Windows, Lin
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Práctica" width="760"><br><sub><b>Práctica</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Práctica" width="420"><br><sub><b>Práctica</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Aprende IPA" width="420"><br><sub><b>Aprende IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Correcciones al conversar" width="420"><br><sub><b>Correcciones al conversar</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Correcciones al conversar" width="420"><br><sub><b>Correcciones al conversar</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Traducir" width="420"><br><sub><b>Traducir</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Diccionario" width="420"><br><sub><b>Diccionario</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Diccionarios descargables" width="420"><br><sub><b>Diccionarios descargables</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Traducción rápida" width="760"><br><sub><b>Traducción rápida</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Traducción rápida" width="420"><br><sub><b>Traducción rápida</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Tarjetas" width="420"><br><sub><b>Tarjetas</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Correcciones de gramática" width="420"><br><sub><b>Correcciones de gramática</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analizar" width="420"><br><sub><b>Analizar</b></sub></td>
   </tr>
 </table>
 

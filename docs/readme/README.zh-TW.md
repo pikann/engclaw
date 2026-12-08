@@ -27,7 +27,7 @@ _上不起英文課，於是我自己做了一個。免費、開源，而且從�
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · 繁體中文 · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Engclaw 功能總覽：練習、跟讀、遊戲、IPA 學習、字典、對話、翻譯和快速翻譯。](../media/tour.gif)
+![Engclaw 功能總覽：練習、跟讀、聽寫、遊戲、IPA 學習、字典、閃卡、附文法回饋的對話、翻譯、句子分析和快速翻譯。](../media/tour.gif)
 
 > 這是中文簡介。完整且最新的版本請見[英文版 README](../../README.md)。
 
@@ -39,9 +39,10 @@ Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來�
 - **跟讀**：跟讀附字幕的 YouTube 影片句子，或用聽寫自我測驗。
 - **發音遊戲**：逐字闖關，收集星星。
 - **學習 IPA**：用耳朵和嗓音逐一掌握英語音素。
-- **字典**：查詢附音標、字根和字族的單字，並用閃卡複習。
-- **翻譯**（選用）：透過你的 AI 服務商翻譯並提供多個選項，或修改句子。
-- **對話**（選用）：透過你自行設定的服務商與 AI 口說夥伴交談。
+- **字典**：查詢附音標、字根和字族的單字，也可以請 AI 寫例句（選用）。
+- **閃卡**：把單字、片語和慣用語整理成卡組，按排程複習，逐張玩遊戲或開口練習，並以 CSV 檔分享卡組。搭配你的 AI 服務商，一句描述就能產生整套卡組。
+- **翻譯**（選用）：透過你的 AI 服務商翻譯並提供多個選項、修改句子，或分析句子和段落（文法、慣用語、片語動詞和難字）。
+- **對話**（選用）：透過你自行設定的服務商與 AI 口說夥伴交談。每句話都會得到文法回饋和更自然的說法。
 
 <details>
 <summary><strong>查看各項功能示範</strong></summary>
@@ -49,18 +50,24 @@ Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來�
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="練習" width="760"><br><sub><b>練習</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="練習" width="420"><br><sub><b>練習</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="學習 IPA" width="420"><br><sub><b>學習 IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="對話中的發音回饋" width="420"><br><sub><b>對話中的發音回饋</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="對話中的發音回饋" width="420"><br><sub><b>對話中的發音回饋</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="翻譯" width="420"><br><sub><b>翻譯</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="字典" width="420"><br><sub><b>字典</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="可下載的字典" width="420"><br><sub><b>可下載的字典</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="快速翻譯" width="760"><br><sub><b>快速翻譯</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="快速翻譯" width="420"><br><sub><b>快速翻譯</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="閃卡" width="420"><br><sub><b>閃卡</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="文法回饋" width="420"><br><sub><b>文法回饋</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="分析" width="420"><br><sub><b>分析</b></sub></td>
   </tr>
 </table>
 

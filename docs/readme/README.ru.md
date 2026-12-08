@@ -27,7 +27,7 @@ _Курс английского был не по карману, поэтому
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · Русский · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Обзор Engclaw: практика, shadowing, игра, IPA, словари, разговор, перевод и быстрый перевод.](../media/tour.gif)
+![Обзор Engclaw: практика, shadowing, диктант, игра, IPA, словари, карточки, беседа с разбором грамматики, перевод, анализ предложений и быстрый перевод.](../media/tour.gif)
 
 > Это краткое изложение на русском. Полная и актуальная версия — [README на английском](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw — настольное приложение с открытым исх
 - **Shadowing**: повторяйте фразы из видео YouTube с расшифровкой или проверяйте себя диктантом.
 - **Игра на произношение**: проходите главы слово за словом и собирайте звёзды.
 - **Изучение IPA**: осваивайте звуки английского по одному, на слух и голосом.
-- **Словарь**: ищите слова с IPA, корнями и семьями слов и учите их по карточкам.
-- **Перевод** (необязательно): перевод с несколькими вариантами или исправление предложения через вашего ИИ-провайдера.
-- **Беседа** (по желанию): разговаривайте с ИИ-агентом через настроенного вами провайдера.
+- **Словарь**: ищите слова с IPA, корнями и семьями слов; ИИ может написать примеры предложений (по желанию).
+- **Карточки**: собирайте слова, фразы и идиомы в наборы, повторяйте их по расписанию, играйте или произносите каждую карточку и делитесь набором в виде CSV-файла. С вашим ИИ-провайдером можно создать целый набор по короткому описанию.
+- **Перевод** (необязательно): перевод с несколькими вариантами, исправление предложения или анализ предложения и абзаца (грамматика, идиомы, фразовые глаголы, трудные слова) через вашего ИИ-провайдера.
+- **Беседа** (по желанию): разговаривайте с ИИ-агентом через настроенного вами провайдера. К каждому сообщению вы получаете разбор грамматики и более естественные варианты.
 
 <details>
 <summary><strong>Посмотреть каждую функцию в действии</strong></summary>
@@ -49,18 +50,24 @@ Engclaw — настольное приложение с открытым исх
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Практика" width="760"><br><sub><b>Практика</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Практика" width="420"><br><sub><b>Практика</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Изучение IPA" width="420"><br><sub><b>Изучение IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Подсказки в беседе" width="420"><br><sub><b>Подсказки в беседе</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Подсказки в беседе" width="420"><br><sub><b>Подсказки в беседе</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Перевод" width="420"><br><sub><b>Перевод</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Словарь" width="420"><br><sub><b>Словарь</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Загружаемые словари" width="420"><br><sub><b>Загружаемые словари</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Быстрый перевод" width="760"><br><sub><b>Быстрый перевод</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Быстрый перевод" width="420"><br><sub><b>Быстрый перевод</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Карточки" width="420"><br><sub><b>Карточки</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Разбор грамматики" width="420"><br><sub><b>Разбор грамматики</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Анализ" width="420"><br><sub><b>Анализ</b></sub></td>
   </tr>
 </table>
 

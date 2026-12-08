@@ -27,7 +27,7 @@ _英会話講座に通うお金がなかったので、自分で作りました�
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · 日本語 · [한국어](README.ko.md)
 
-![Engclaw の全機能紹介：練習、シャドーイング、ゲーム、IPA 学習、辞書、会話、翻訳、クイック翻訳。](../media/tour.gif)
+![Engclaw の全機能紹介：練習、シャドーイング、ディクテーション、ゲーム、IPA 学習、辞書、単語カード、文法フィードバック付きの会話、翻訳、文の分析、クイック翻訳。](../media/tour.gif)
 
 > これは日本語の要約です。完全で最新の内容は[英語版 README](../../README.md)をご覧ください。
 
@@ -39,9 +39,10 @@ Engclaw は英語の発音を練習するオープンソースのデスクトッ
 - **シャドーイング**：字幕付き YouTube 動画の文を繰り返すか、ディクテーションで力試しします。
 - **発音ゲーム**：単語ごとに章をクリアして星を集めます。
 - **IPA 学習**：英語の音を耳と声で一つずつ身につけます。
-- **辞書**：IPA・語根・語族付きで単語を引き、単語カードで学習します。
-- **翻訳**（任意）：お使いの AI プロバイダーで、複数の候補付きの翻訳や文の添削ができます。
-- **会話**（任意）：自分で設定したプロバイダー経由で AI と話します。
+- **辞書**：IPA・語根・語族付きで単語を引けます。AI に例文を書いてもらうこともできます（任意）。
+- **単語カード**：単語・フレーズ・イディオムをセットにまとめ、復習のタイミングに合わせて見直し、カードごとにゲームや発音練習ができます。セットは CSV ファイルで共有できます。AI プロバイダーを使えば、説明文からセットを丸ごと作れます。
+- **翻訳**（任意）：お使いの AI プロバイダーで、複数の候補付きの翻訳、文の添削、文や段落の分析（文法・イディオム・句動詞・難しい単語）ができます。
+- **会話**（任意）：自分で設定したプロバイダー経由で AI と話します。発言ごとに文法のフィードバックと、より自然な言い方が表示されます。
 
 <details>
 <summary><strong>各機能の動作を見る</strong></summary>
@@ -49,18 +50,24 @@ Engclaw は英語の発音を練習するオープンソースのデスクトッ
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="練習" width="760"><br><sub><b>練習</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="練習" width="420"><br><sub><b>練習</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA 学習" width="420"><br><sub><b>IPA 学習</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="会話中の発音フィードバック" width="420"><br><sub><b>会話中の発音フィードバック</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="会話中の発音フィードバック" width="420"><br><sub><b>会話中の発音フィードバック</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="翻訳" width="420"><br><sub><b>翻訳</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="辞書" width="420"><br><sub><b>辞書</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="ダウンロードできる辞書" width="420"><br><sub><b>ダウンロードできる辞書</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="クイック翻訳" width="760"><br><sub><b>クイック翻訳</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="クイック翻訳" width="420"><br><sub><b>クイック翻訳</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="単語カード" width="420"><br><sub><b>単語カード</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="文法フィードバック" width="420"><br><sub><b>文法フィードバック</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="分析" width="420"><br><sub><b>分析</b></sub></td>
   </tr>
 </table>
 
