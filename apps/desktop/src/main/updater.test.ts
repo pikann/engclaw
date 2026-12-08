@@ -5,6 +5,7 @@ vi.mock('electron-updater', () => ({ default: { autoUpdater: {} } }))
 import {
   checkForUpdatesManually,
   checkForUpdatesOnLaunch,
+  hasDownloadedUpdate,
   type UpdateDeps,
   type UpdaterLike,
 } from './updater'
@@ -29,6 +30,7 @@ const deps = (over: Partial<UpdateDeps> & { updater: UpdaterLike }): UpdateDeps 
   isEnabled: () => true,
   confirmRestart: async () => true,
   version: '1.0.0',
+  sleep: async () => {},
   ...over,
 })
 
@@ -79,6 +81,66 @@ describe('checkForUpdatesOnLaunch', () => {
     const log = vi.fn()
     await expect(checkForUpdatesOnLaunch(deps({ updater, log }))).resolves.toBe(true)
     expect(log).toHaveBeenCalled()
+  })
+
+  it('logs the outcome of a successful check', async () => {
+    const { updater } = fake()
+    const log = vi.fn()
+    await checkForUpdatesOnLaunch(deps({ updater, log }))
+    expect(log).toHaveBeenCalledWith('[updater] up to date (1.0.0)')
+    updater.checkForUpdates = vi.fn(async () => ({
+      isUpdateAvailable: true,
+      updateInfo: { version: '1.2.0' },
+    }))
+    await checkForUpdatesOnLaunch(deps({ updater, log }))
+    expect(log).toHaveBeenCalledWith('[updater] update 1.2.0 available, downloading')
+  })
+
+  it('retries a failed check, e.g. when the network is not up yet at login', async () => {
+    const { updater } = fake()
+    let calls = 0
+    updater.checkForUpdates = vi.fn(async () => {
+      if (++calls < 3) throw new Error('net::ERR_NAME_NOT_RESOLVED')
+      return null
+    })
+    const sleep = vi.fn(async () => {})
+    await checkForUpdatesOnLaunch(deps({ updater, sleep, retryDelaysMs: [10, 20, 30] }))
+    expect(updater.checkForUpdates).toHaveBeenCalledTimes(3)
+    expect(sleep.mock.calls).toEqual([[10], [20]])
+  })
+
+  it('gives up after the last retry', async () => {
+    const { updater } = fake()
+    updater.checkForUpdates = vi.fn(async () => {
+      throw new Error('offline')
+    })
+    await checkForUpdatesOnLaunch(deps({ updater, retryDelaysMs: [1, 1] }))
+    expect(updater.checkForUpdates).toHaveBeenCalledTimes(3)
+  })
+
+  it('stops retrying once the user switches checks off', async () => {
+    const { updater } = fake()
+    updater.checkForUpdates = vi.fn(async () => {
+      throw new Error('offline')
+    })
+    let enabled = true
+    const sleep = vi.fn(async () => {
+      enabled = false
+    })
+    await checkForUpdatesOnLaunch(deps({ updater, sleep, isEnabled: () => enabled }))
+    expect(updater.checkForUpdates).toHaveBeenCalledOnce()
+  })
+
+  it('asks to restart only once per downloaded version', async () => {
+    const { updater, handlers } = fake()
+    const confirmRestart = vi.fn(async () => false)
+    await checkForUpdatesOnLaunch(deps({ updater, confirmRestart }))
+    expect(hasDownloadedUpdate(updater)).toBe(false)
+    handlers['update-downloaded']?.({ version: '1.2.0' } as never)
+    handlers['update-downloaded']?.({ version: '1.2.0' } as never)
+    await Promise.resolve()
+    expect(confirmRestart).toHaveBeenCalledOnce()
+    expect(hasDownloadedUpdate(updater)).toBe(true)
   })
 })
 
