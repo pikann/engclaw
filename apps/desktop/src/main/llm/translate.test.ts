@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import { GrammarCheckResult, TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
+import {
+  AgentSendRequest,
+  GrammarCheckRequest,
+  GrammarCheckResult,
+  TranslateRequest,
+  TranslateResult,
+} from '@engclaw/ipc-contract'
 import type { FetchLike, ProviderConfig } from './provider'
 import { knownLanguage, Translator } from './translate'
 
@@ -570,5 +576,23 @@ describe('grammar feedback on something said in Converse', () => {
     const running = translator.grammar(said('I goes home'))
     translator.cancel('g1')
     expect(await running).toEqual({ ok: false, code: 'CANCELLED' })
+  })
+})
+
+describe('grammar check contract', () => {
+  it('accepts every message Converse can send, so a long one is never refused', () => {
+    const text = 'I goes to school. '.repeat(400).slice(0, 4000).trim()
+    expect(AgentSendRequest.safeParse({ text }).success).toBe(true)
+    expect(GrammarCheckRequest.safeParse({ requestId: 'g', text, language: 'en' }).success).toBe(
+      true,
+    )
+    const feedback = {
+      corrected: `${text}${text}`,
+      alreadyCorrect: false,
+      reasons: [],
+      rewrites: [],
+      fallback: false,
+    }
+    expect(GrammarCheckResult.safeParse({ ok: true, feedback }).success).toBe(true)
   })
 })

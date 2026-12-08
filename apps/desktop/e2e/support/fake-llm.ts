@@ -74,7 +74,7 @@ export class FakeLlm {
   modelsStatus = 200
   /** When set, `GET /models` answers 302 to this URL instead. */
   modelsRedirectTo: string | null = null
-  fallback: Scenario = { kind: 'reply', text: 'That sounds great. What did you build today?' }
+  fallback: Scenario = FakeLlm.defaultFallback()
   private queue: Scenario[] = []
   /** Grammar checks take their own queue, so they never use up a reply meant for the conversation. */
   private grammarQueue: GrammarScenario[] = []
@@ -102,7 +102,13 @@ export class FakeLlm {
     return this
   }
 
+  /** A fresh copy, so a spec that changes the fallback cannot change it for the next one. */
+  static defaultFallback(): Scenario {
+    return { kind: 'reply', text: 'That sounds great. What did you build today?' }
+  }
+
   reset(): void {
+    this.fallback = FakeLlm.defaultFallback()
     this.queue = []
     this.grammarQueue = []
     this.requests.length = 0

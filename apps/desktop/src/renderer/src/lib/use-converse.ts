@@ -41,6 +41,8 @@ interface Sending {
   unchecked?: boolean
   recording?: Omit<Spoken, 'id'>
   replace?: { id: string; messageId: number }
+  /** The learner did not write it (an "Ask the agent" template), so its grammar is not checked. */
+  noGrammar?: boolean
 }
 
 /** The Converse turn loop: mic -> local ASR -> agent -> local TTS, with barge-in and cancel. */
@@ -210,7 +212,14 @@ export function useConverse(platform: string) {
    * so a refusal leaves the original as it was.
    */
   const deliver = useCallback(
-    async ({ text, speech, unchecked, recording, replace }: Sending): Promise<boolean> => {
+    async ({
+      text,
+      speech,
+      unchecked,
+      recording,
+      replace,
+      noGrammar,
+    }: Sending): Promise<boolean> => {
       const id = localId()
       const heard = {
         type: 'heard' as const,
@@ -255,13 +264,17 @@ export function useConverse(platform: string) {
       const buffered = early.current
       early.current = []
       for (const e of buffered) handleEvent(e)
-      void checkGrammar(id, text, res.conversationId, res.messageId)
+      if (!noGrammar) void checkGrammar(id, text, res.conversationId, res.messageId)
       return true
     },
     [handleEvent, forget, closeEdit, checkGrammar],
   )
 
-  const submit = useCallback((text: string) => deliver({ text }), [deliver])
+  const submit = useCallback(
+    (text: string, opts: { learnerWrote?: boolean } = {}) =>
+      deliver({ text, noGrammar: opts.learnerWrote === false }),
+    [deliver],
+  )
 
   const finishListening = useCallback(async () => {
     const rec = recorder.current

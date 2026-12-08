@@ -151,13 +151,16 @@ export function ConverseScreen() {
   const [configured, setConfigured] = useState<boolean | null>(null)
   const location = useLocation()
   const seeded = useRef(false)
-  const seed = (location.state as Partial<AskNavigationState> | null)?.askAgent
+  const asked = location.state as Partial<AskNavigationState> | null
+  const seed = asked?.askAgent
+  // Only a question the learner typed is graded; app-written questions are not theirs.
+  const learnerWrote = asked?.learnerWrote === true
 
   useEffect(() => {
     if (!seed || configured !== true || seeded.current) return
     seeded.current = true
     void navigate(location.pathname, { replace: true, state: null })
-    void c.sendText(seed)
+    void c.sendText(seed, { learnerWrote })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per navigation
   }, [seed, configured])
 

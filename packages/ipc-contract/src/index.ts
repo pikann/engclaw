@@ -801,11 +801,13 @@ export const SpeechSummary = z
   .strict()
 export type SpeechSummary = z.infer<typeof SpeechSummary>
 
+/** Longest learner message in Converse; its grammar check accepts the same (ENGC-278). */
+export const AGENT_MESSAGE_MAX_CHARS = 4000
 export const AgentSendRequest = z
   .object({
     /** Omitted = start a new conversation. */
     conversationId: z.string().min(1).max(64).optional(),
-    text: z.string().trim().min(1).max(4000),
+    text: z.string().trim().min(1).max(AGENT_MESSAGE_MAX_CHARS),
     /** Local analysis of the audio that produced `text`; absent for typed messages. */
     speech: SpeechSummary.optional(),
     /**
@@ -904,7 +906,11 @@ export type AgentCard = z.infer<typeof AgentCard>
 /** Grammar and wording feedback on one learner message in Converse (ENGC-278). */
 export const GrammarFeedback = z.object({
   /** The message with its mistakes fixed; the same text when there were none. */
-  corrected: z.string().min(1).max(2000),
+  /** Room for a correction a little longer than the longest message. */
+  corrected: z
+    .string()
+    .min(1)
+    .max(AGENT_MESSAGE_MAX_CHARS * 2),
   /** Nothing needed fixing. Punctuation and capitals are not counted: speech has none. */
   alreadyCorrect: z.boolean(),
   /** One short reason per change, in the app language. */
@@ -1695,7 +1701,7 @@ export type TranslateResult = z.infer<typeof TranslateResult>
 export const GrammarCheckRequest = z
   .object({
     requestId: RequestId,
-    text: z.string().trim().min(1).max(2000),
+    text: z.string().trim().min(1).max(AGENT_MESSAGE_MAX_CHARS),
     language: LearningLanguage,
     /** The stored message the feedback is kept with, so a reopened conversation still shows it. */
     conversationId: z.string().min(1).max(64).optional(),

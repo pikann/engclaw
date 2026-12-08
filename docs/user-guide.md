@@ -181,7 +181,7 @@ Platform limits: macOS cannot tell an app that another one already uses a shortc
 
 ## Converse (optional)
 
-Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text and short pronunciation summaries to that provider: for a spoken message, the score, up to three words with a sound to work on (how the word should sound, how to make that sound and what was heard), and your pace and intonation. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
+Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text, your messages for grammar feedback, and short pronunciation summaries to that provider: for a spoken message, the score, up to three words with a sound to work on (how the word should sound, how to make that sound and what was heard), and your pace and intonation. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
 
 Speak with the microphone button. If the app writes your words wrong, you can correct them (below).
 
@@ -200,9 +200,21 @@ If your latest message was spoken, select **Not what you said?** under it. Type 
 
 The recording of your latest spoken message is kept only in memory for this, and for **Play mine**. It is not saved, so after your next message, or after you leave the conversation or restart the app, those two are no longer available for it. The marks and your answers are saved with the conversation on your device.
 
+### Grammar feedback
+
+After each message you say (or type into **Ask the agent**), the app asks your AI provider to check its grammar. This runs beside the agent's reply and never holds it up. Under your message you then see one of:
+
+- **Grammar**: your sentence with the wrong words struck through and the fixes underlined, a short reason for each change, and up to two more natural ways to say it.
+- **Say it more naturally**: your grammar is right, but a native speaker might put it differently. Each suggestion shows its tone, such as casual or polite, and has a **Hear** button.
+- **Looks good**: nothing to change.
+
+Punctuation and capital letters never count as mistakes, because speech has none. One-word answers such as "yes" are not checked, and neither are the questions the app writes for you from the dictionary or a game chapter. If a check fails, the reason is shown with **Try again**, and the conversation carries on. The feedback is saved with the conversation on your device.
+
+Each check is one more request to your AI provider (and counts toward an Engclaw plan's usage). Turn it off under **Settings → General → Grammar feedback**; then no check is sent.
+
 ## Settings
 
-- **General**: interface language, practice voice, pronunciation feedback in Converse, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, counting game passes as reviews, running setup again.
+- **General**: interface language, practice voice, pronunciation and grammar feedback in Converse, theme, silence auto-stop, update check on launch, dictionary illustrations, flashcard limits, counting game passes as reviews, running setup again.
 - **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.

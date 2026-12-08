@@ -7,11 +7,14 @@ import {
   type AskKind,
   type ChapterAskContext,
   type ChapterAskKind,
+  learnerWroteQuestion,
 } from '@/lib/ask-agent'
 import { LLM_CHANGED_EVENT } from '@/lib/llm-events'
 
 export interface AskNavigationState {
   askAgent: string
+  /** The learner typed the question, so it gets grammar feedback; app templates do not. */
+  learnerWrote?: boolean
 }
 
 /** True while an AI provider is configured; follows provider changes made in Settings. */
@@ -55,6 +58,7 @@ export function useChapterAsk(
       beforeNavigate?.()
       const state: AskNavigationState = {
         askAgent: buildChapterAskMessage(kind, { ...chapter, attempts: getAttempts() }, freeText),
+        learnerWrote: learnerWroteQuestion(kind),
       }
       void navigate('/converse', { state })
     },

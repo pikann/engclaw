@@ -54,6 +54,12 @@ export interface ChapterAskContext {
 const MAX_ATTEMPTS = 3
 
 /** Starts the background block of a chapter question; the chat shows only what comes before it. */
+/**
+ * Whether the learner wrote the question themselves. Only then is it graded for grammar: the
+ * other questions are templates the app writes (ENGC-278).
+ */
+export const learnerWroteQuestion = (kind: AskKind | ChapterAskKind): boolean => kind === 'free'
+
 export const CHAPTER_CONTEXT_MARKER = 'Context (pronunciation game chapter). Answer briefly.'
 
 /** The part of a user message worth showing in the chat: the question without the tutor's context. */
