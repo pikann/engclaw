@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Connecter un fournisseur d’IA",
-        "body": "Facultatif. Il alimente les fonctions d’IA et utilise votre propre clé. Appuyez sur Enregistrer pour conserver ce que vous saisissez ; vous pourrez l’ajouter ou le modifier plus tard dans les Réglages."
+        "body": "Facultatif. Il alimente les fonctions d’IA et utilise votre propre clé. Continuer enregistre ce que vous saisissez ; vous pourrez l’ajouter ou le modifier plus tard dans les Réglages.",
+        "required": "Remplissez ce champ ou passez cette étape."
       },
       "languages": {
         "title": "Choisissez vos langues",

@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Connecta un proveïdor d’IA",
-        "body": "Opcional. Alimenta les funcions d’IA i fa servir la teva pròpia clau. Prem Desa per mantenir el que has escrit; ho pots afegir o canviar més tard a Configuració."
+        "body": "Opcional. Alimenta les funcions d’IA i fa servir la teva pròpia clau. Continua desa el que has escrit; ho pots afegir o canviar més tard a Configuració.",
+        "required": "Omple aquest camp o omet aquest pas."
       },
       "languages": {
         "title": "Trieu les vostres llengües",

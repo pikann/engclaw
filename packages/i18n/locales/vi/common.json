@@ -734,7 +734,8 @@
       },
       "provider": {
         "title": "Kết nối nhà cung cấp AI",
-        "body": "Không bắt buộc. Nhà cung cấp này cung cấp các tính năng AI và dùng khóa riêng của bạn. Nhấn Lưu để giữ lại những gì bạn đã nhập; bạn có thể thêm hoặc đổi sau trong Cài đặt."
+        "body": "Không bắt buộc. Nhà cung cấp này cung cấp các tính năng AI và dùng khóa riêng của bạn. Nhấn Tiếp tục sẽ lưu những gì bạn đã nhập; bạn có thể thêm hoặc đổi sau trong Cài đặt.",
+        "required": "Hãy điền vào ô này, hoặc bỏ qua bước này."
       },
       "languages": {
         "title": "Chọn ngôn ngữ",

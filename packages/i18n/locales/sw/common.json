@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Unganisha mtoa huduma wa AI",
-        "body": "Si lazima. Huendesha vipengele vya AI na hutumia ufunguo wako mwenyewe. Bonyeza Hifadhi ili kuweka ulichoandika; unaweza kuongeza au kubadilisha baadaye katika Mipangilio."
+        "body": "Si lazima. Huendesha vipengele vya AI na hutumia ufunguo wako mwenyewe. Endelea huhifadhi ulichoandika; unaweza kuongeza au kubadilisha baadaye katika Mipangilio.",
+        "required": "Jaza sehemu hii, au ruka hatua hii."
       },
       "languages": {
         "title": "Chagua lugha zako",

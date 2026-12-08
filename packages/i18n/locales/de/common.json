@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "KI-Anbieter verbinden",
-        "body": "Optional. Er betreibt die KI-Funktionen und nutzt deinen eigenen Schlüssel. Mit „Speichern“ behältst du deine Eingaben; du kannst ihn später in den Einstellungen hinzufügen oder ändern."
+        "body": "Optional. Er betreibt die KI-Funktionen und nutzt deinen eigenen Schlüssel. „Weiter“ speichert deine Eingaben; du kannst ihn später in den Einstellungen hinzufügen oder ändern.",
+        "required": "Fülle dieses Feld aus oder überspringe diesen Schritt."
       },
       "languages": {
         "title": "Wähle deine Sprachen",

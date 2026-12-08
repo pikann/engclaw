@@ -747,7 +747,8 @@
       },
       "provider": {
         "title": "Połącz dostawcę AI",
-        "body": "Opcjonalnie. Zasila funkcje AI i korzysta z Twojego klucza. Naciśnij Zapisz, aby zachować wpisane dane; dodasz lub zmienisz go później w Ustawieniach."
+        "body": "Opcjonalnie. Zasila funkcje AI i korzysta z Twojego klucza. Dalej zapisuje wpisane dane; dodasz lub zmienisz go później w Ustawieniach.",
+        "required": "Wypełnij to pole lub pomiń ten krok."
       },
       "languages": {
         "title": "Wybierz swoje języki",

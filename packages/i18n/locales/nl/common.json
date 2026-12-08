@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Een AI-aanbieder koppelen",
-        "body": "Optioneel. Hij voedt de AI-functies en gebruikt je eigen sleutel. Tik op Opslaan om wat je invult te bewaren; je kunt het later toevoegen of wijzigen in Instellingen."
+        "body": "Optioneel. Hij voedt de AI-functies en gebruikt je eigen sleutel. Doorgaan bewaart wat je invult; je kunt het later toevoegen of wijzigen in Instellingen.",
+        "required": "Vul dit veld in of sla deze stap over."
       },
       "languages": {
         "title": "Kies je talen",

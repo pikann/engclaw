@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "AI-szolgáltató csatlakoztatása",
-        "body": "Opcionális. Ez hajtja a MI-funkciókat, és a saját kulcsát használja. A Mentés gombbal megőrizheti a megadottakat; később a Beállításokban hozzáadhatja vagy módosíthatja."
+        "body": "Opcionális. Ez hajtja a MI-funkciókat, és a saját kulcsát használja. A Tovább gomb menti a megadottakat; később a Beállításokban hozzáadhatja vagy módosíthatja.",
+        "required": "Töltse ki ezt a mezőt, vagy hagyja ki ezt a lépést."
       },
       "languages": {
         "title": "Válassza ki a nyelveit",

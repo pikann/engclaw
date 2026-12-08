@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Koble til en KI-leverandør",
-        "body": "Valgfritt. Den driver KI-funksjonene og bruker din egen nøkkel. Trykk Lagre for å beholde det du skriver inn; du kan legge til eller endre det senere i Innstillinger."
+        "body": "Valgfritt. Den driver KI-funksjonene og bruker din egen nøkkel. Fortsett lagrer det du skriver inn; du kan legge til eller endre det senere i Innstillinger.",
+        "required": "Fyll ut dette feltet, eller hopp over dette trinnet."
       },
       "languages": {
         "title": "Velg språkene dine",

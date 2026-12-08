@@ -100,6 +100,13 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await page.getByTestId('onboarding-skip').click()
   await expect(heading(page)).toHaveText('Connect an AI provider')
   await expect(page.getByTestId('llm-provider-panel')).toBeVisible()
+  // Continue saves the form itself, so there is no separate Save button here.
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0)
+  // A half-filled form keeps the step open and points at the missing field.
+  await page.getByLabel('Base URL').fill('http://localhost:11434/v1')
+  await page.getByTestId('onboarding-continue').click()
+  await expect(page.getByLabel('Model')).toBeFocused()
+  await expect(page.getByText('Fill in this field, or skip this step.')).toBeVisible()
   expect(await serious(page)).toEqual([])
   await page.getByTestId('onboarding-skip').click()
 
@@ -117,6 +124,32 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   // A feature still asks for its models.
   await run.page.getByTestId('launcher-download').click()
   await expect(run.page.getByTestId('model-download-dialog')).toBeVisible()
+  await run.app.close()
+})
+
+test('Continue on the AI provider step saves what was entered', async () => {
+  const run = await launch(profile())
+  const { page } = run
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await page.getByTestId('onboarding-continue').click()
+  // Models, dictionaries and quick access.
+  for (let step = 0; step < 3; step++) await page.getByTestId('onboarding-skip').click()
+  await expect(heading(page)).toHaveText('Connect an AI provider')
+
+  // No API key, so this needs no OS keychain.
+  await page.getByLabel('Base URL').fill('http://localhost:11434/v1')
+  await page.getByLabel('Model').fill('llama3')
+  await page.getByTestId('onboarding-continue').click()
+
+  await expect(heading(page)).toHaveText('You are all set')
+  const status = await page.evaluate(() =>
+    (window as unknown as { engclaw: EngclawApi }).engclaw.llm.status(),
+  )
+  expect(status).toMatchObject({
+    kind: 'openai-compatible',
+    baseUrl: 'http://localhost:11434/v1',
+    model: 'llama3',
+  })
   await run.app.close()
 })
 

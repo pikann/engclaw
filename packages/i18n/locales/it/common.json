@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Collega un fornitore di IA",
-        "body": "Facoltativo. Alimenta le funzioni di IA e usa la tua chiave. Premi Salva per conservare quanto inserito; puoi aggiungerlo o modificarlo più tardi nelle Impostazioni."
+        "body": "Facoltativo. Alimenta le funzioni di IA e usa la tua chiave. Continua salva quanto inserito; puoi aggiungerlo o modificarlo più tardi nelle Impostazioni.",
+        "required": "Compila questo campo oppure salta questo passaggio."
       },
       "languages": {
         "title": "Scegli le tue lingue",

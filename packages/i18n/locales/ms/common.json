@@ -732,7 +732,8 @@
       },
       "provider": {
         "title": "Sambungkan pembekal AI",
-        "body": "Pilihan. Ia menggerakkan ciri AI dan menggunakan kunci anda sendiri. Tekan Simpan untuk mengekalkan apa yang dimasukkan; anda boleh menambah atau menukarnya kemudian dalam Tetapan."
+        "body": "Pilihan. Ia menggerakkan ciri AI dan menggunakan kunci anda sendiri. Teruskan menyimpan apa yang dimasukkan; anda boleh menambah atau menukarnya kemudian dalam Tetapan.",
+        "required": "Isi medan ini, atau langkau langkah ini."
       },
       "languages": {
         "title": "Pilih bahasa anda",

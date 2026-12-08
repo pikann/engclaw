@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Forbind en AI-udbyder",
-        "body": "Valgfrit. Den driver AI-funktionerne og bruger din egen nøgle. Tryk på Gem for at beholde det, du indtaster; du kan tilføje eller ændre det senere under Indstillinger."
+        "body": "Valgfrit. Den driver AI-funktionerne og bruger din egen nøgle. Fortsæt gemmer det, du indtaster; du kan tilføje eller ændre det senere under Indstillinger.",
+        "required": "Udfyld dette felt, eller spring trinnet over."
       },
       "languages": {
         "title": "Vælg dine sprog",

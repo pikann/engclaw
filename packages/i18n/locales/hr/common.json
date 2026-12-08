@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Poveži AI pružatelja",
-        "body": "Neobavezno. Pokreće AI značajke i koristi tvoj vlastiti ključ. Pritisni Spremi da zadržiš uneseno; kasnije možeš dodati ili promijeniti u postavkama."
+        "body": "Neobavezno. Pokreće AI značajke i koristi tvoj vlastiti ključ. Nastavi sprema uneseno; kasnije možeš dodati ili promijeniti u postavkama.",
+        "required": "Ispuni ovo polje ili preskoči ovaj korak."
       },
       "languages": {
         "title": "Odaberite svoje jezike",

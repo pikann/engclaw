@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Conectează un furnizor AI",
-        "body": "Opțional. Alimentează funcțiile AI și folosește cheia ta. Apasă Salvează ca să păstrezi ce ai introdus; îl poți adăuga sau schimba mai târziu în Setări."
+        "body": "Opțional. Alimentează funcțiile AI și folosește cheia ta. Continuă salvează ce ai introdus; îl poți adăuga sau schimba mai târziu în Setări.",
+        "required": "Completează acest câmp sau sari peste acest pas."
       },
       "languages": {
         "title": "Alegeți-vă limbile",

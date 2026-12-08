@@ -739,7 +739,8 @@
       },
       "provider": {
         "title": "Connect an AI provider",
-        "body": "Optional. It powers the AI features and uses your own key. Press Save to keep what you enter; you can add or change it later in Settings."
+        "body": "Optional. It powers the AI features and uses your own key. Continue saves what you enter; you can add or change it later in Settings.",
+        "required": "Fill in this field, or skip this step."
       },
       "languages": {
         "title": "Choose your languages",

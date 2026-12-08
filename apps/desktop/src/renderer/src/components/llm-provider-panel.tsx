@@ -1,5 +1,5 @@
 import { notifyLlmChanged } from '@/lib/llm-events'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Eye, EyeOff } from 'lucide-react'
 import type { LlmErrorCode, LlmHeader, LlmProviderStatus } from '@engclaw/ipc-contract'
@@ -43,8 +43,16 @@ const hostOf = (url: string): string => {
   }
 }
 
-/** Configure, test and remove the OpenAI-compatible provider. Secrets are write-only from here. */
-export function LlmProviderPanel() {
+/** Saves what was entered, if anything; resolves false when it could not be saved. */
+export type LlmProviderCommit = () => Promise<boolean>
+
+/**
+ * Configure, test and remove the OpenAI-compatible provider. Secrets are write-only from here.
+ * With `commitRef` (onboarding) the host's own button saves, so the panel shows no Save button.
+ */
+export function LlmProviderPanel({
+  commitRef,
+}: { commitRef?: RefObject<LlmProviderCommit | null> } = {}) {
   const { t } = useTranslation()
   const [status, setStatus] = useState<LlmProviderStatus | null>(null)
   const [baseUrl, setBaseUrl] = useState('')
@@ -58,6 +66,9 @@ export function LlmProviderPanel() {
   const [detail, setDetail] = useState<string>()
   const [message, setMessage] = useState<string>()
   const [busy, setBusy] = useState(false)
+  const [missing, setMissing] = useState<'baseUrl' | 'model'>()
+  const baseUrlRef = useRef<HTMLInputElement>(null)
+  const modelRef = useRef<HTMLInputElement>(null)
   const listId = useId()
 
   useEffect(() => {
@@ -108,13 +119,13 @@ export function LlmProviderPanel() {
     )
   }
 
-  const save = async (): Promise<void> => {
+  const save = async (): Promise<boolean> => {
     const d = draft()
     setMessage(undefined)
     if ('error' in d) {
       setConn('failed')
       setDetail(d.error)
-      return
+      return false
     }
     setBusy(true)
     const res = await window.engclaw.llm.save({ ...d, model })
@@ -122,7 +133,7 @@ export function LlmProviderPanel() {
     if (!res.ok) {
       setConn('failed')
       setDetail(errorText(res.code))
-      return
+      return false
     }
     setStatus(res.status)
     notifyLlmChanged()
@@ -132,7 +143,29 @@ export function LlmProviderPanel() {
     setHeadersTouched(false)
     setConn('idle')
     setMessage(t('settings.llm.saved'))
+    return true
   }
+
+  /** Nothing new entered passes; a half-filled form points at the missing field. */
+  const commit: LlmProviderCommit = async () => {
+    const url = baseUrl.trim()
+    const id = model.trim()
+    const changed =
+      url !== (status?.baseUrl ?? '') ||
+      id !== (status?.model ?? '') ||
+      apiKey !== '' ||
+      headersTouched
+    if (!changed || (url === '' && id === '' && apiKey === '' && !headersTouched)) return true
+    const empty = url === '' ? 'baseUrl' : id === '' ? 'model' : undefined
+    setMissing(empty)
+    if (empty) {
+      ;(empty === 'baseUrl' ? baseUrlRef : modelRef).current?.focus()
+      return false
+    }
+    return save()
+  }
+  if (commitRef) commitRef.current = commit
+  const required = t('screens.onboarding.provider.required')
 
   const remove = async (): Promise<void> => {
     setStatus(await window.engclaw.llm.remove())
@@ -175,10 +208,15 @@ export function LlmProviderPanel() {
           ))}
         </div>
 
-        <FormField label={t('settings.llm.baseUrl')} hint={t('settings.llm.baseUrlHint')}>
+        <FormField
+          label={t('settings.llm.baseUrl')}
+          hint={t('settings.llm.baseUrlHint')}
+          error={missing === 'baseUrl' && baseUrl.trim() === '' ? required : undefined}
+        >
           {(props) => (
             <ProviderInput
               {...props}
+              ref={baseUrlRef}
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
               // eslint-disable-next-line no-restricted-syntax -- example URL
@@ -216,11 +254,16 @@ export function LlmProviderPanel() {
           )}
         </FormField>
 
-        <FormField label={t('settings.llm.model')} hint={t('settings.llm.modelHint')}>
+        <FormField
+          label={t('settings.llm.model')}
+          hint={t('settings.llm.modelHint')}
+          error={missing === 'model' && model.trim() === '' ? required : undefined}
+        >
           {(props) => (
             <>
               <ProviderInput
                 {...props}
+                ref={modelRef}
                 list={listId}
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
@@ -273,12 +316,14 @@ export function LlmProviderPanel() {
           <Button variant="outline" onClick={() => void test()} disabled={baseUrl.trim() === ''}>
             {t('settings.llm.test')}
           </Button>
-          <Button
-            onClick={() => void save()}
-            disabled={busy || baseUrl.trim() === '' || model.trim() === ''}
-          >
-            {t('settings.llm.save')}
-          </Button>
+          {!commitRef && (
+            <Button
+              onClick={() => void save()}
+              disabled={busy || baseUrl.trim() === '' || model.trim() === ''}
+            >
+              {t('settings.llm.save')}
+            </Button>
+          )}
           {configured && (
             <Button variant="ghost" onClick={() => void remove()}>
               {t('settings.llm.remove')}

@@ -1099,6 +1099,7 @@
     "screens.onboarding.quick.body",
     "screens.onboarding.provider.title",
     "screens.onboarding.provider.body",
+    "screens.onboarding.provider.required",
     "shortcuts.title",
     "shortcuts.hint",
     "shortcuts.scope.app",
