@@ -1,6 +1,7 @@
 import { app, dialog } from 'electron'
 import electronUpdater from 'electron-updater'
 import { t } from './i18n'
+import { appendAppLog } from './inference-log'
 
 /** The slice of electron-updater's `AppUpdater` we use, so tests can substitute a fake. */
 export interface UpdaterLike {
@@ -25,6 +26,26 @@ export interface UpdateDeps {
   confirmRestart: (version: string) => Promise<boolean>
   version: string
   log?: (msg: string) => void
+  /**
+   * Waits before each retry of a failed launch check. At login the network is often not up
+   * yet, so the first attempt can fail for a reason that clears itself within a minute or two.
+   */
+  retryDelaysMs?: readonly number[]
+  sleep?: (ms: number) => Promise<void>
+}
+
+/** Retries after a failed launch check: 30 s, 2 min, 5 min, 15 min. */
+export const LAUNCH_RETRY_DELAYS_MS = [30_000, 120_000, 300_000, 900_000] as const
+/** An app that lives in the tray for days still picks up releases. */
+export const PERIODIC_CHECK_MS = 6 * 60 * 60 * 1000
+
+const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+/** Versions already downloaded: no further checks are needed, and the prompt shows once each. */
+const downloaded = new WeakMap<object, Set<string>>()
+
+export function hasDownloadedUpdate(updater: object): boolean {
+  return (downloaded.get(updater)?.size ?? 0) > 0
 }
 
 const wired = new WeakSet<object>()
@@ -34,7 +55,13 @@ function ensureHandlers(deps: Pick<UpdateDeps, 'updater' | 'confirmRestart' | 'l
   const { updater } = deps
   if (wired.has(updater)) return
   wired.add(updater)
+  const seen = new Set<string>()
+  downloaded.set(updater, seen)
   updater.on('update-downloaded', (info) => {
+    // A later check re-finds the cached download and fires again; ask only once per version.
+    if (seen.has(info.version)) return
+    seen.add(info.version)
+    deps.log?.(`[updater] downloaded ${info.version}`)
     void deps.confirmRestart(info.version).then((restart) => {
       if (restart) updater.quitAndInstall()
     })
@@ -54,12 +81,21 @@ export async function checkForUpdatesOnLaunch(deps: UpdateDeps): Promise<boolean
   // Stable installs stay on `latest`; a prerelease build (1.2.0-beta.1) follows the beta channel.
   updater.allowPrerelease = deps.version.includes('-')
   ensureHandlers(deps)
-  try {
-    await updater.checkForUpdates()
-  } catch (e) {
-    deps.log?.(`[updater] ${String(e)}`)
+  const delays = deps.retryDelaysMs ?? LAUNCH_RETRY_DELAYS_MS
+  const sleep = deps.sleep ?? defaultSleep
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await updater.checkForUpdates()
+      return true
+    } catch (e) {
+      deps.log?.(`[updater] check failed (attempt ${attempt + 1}): ${String(e)}`)
+    }
+    const delay = delays[attempt]
+    if (delay === undefined) return true
+    await sleep(delay)
+    // The user may have switched checks off, or an update may have landed, while we waited.
+    if (!deps.isEnabled() || hasDownloadedUpdate(updater)) return true
   }
-  return true
 }
 
 export interface ManualCheckDeps extends Omit<UpdateDeps, 'isEnabled' | 'confirmRestart'> {
@@ -102,6 +138,9 @@ export async function checkForUpdatesManually(deps: ManualCheckDeps): Promise<vo
 }
 
 const confirmRestart = async (version: string): Promise<boolean> => {
+  // After a login start the app runs as a tray-only accessory, so a dialog with no parent
+  // window would open behind whatever the user is doing. Bring the app forward first.
+  if (process.platform === 'darwin') app.focus({ steal: true })
   const { response } = await dialog.showMessageBox({
     type: 'info',
     title: t('dialog.updateReadyTitle'),
@@ -118,7 +157,7 @@ export function checkForUpdatesFromMenu(): Promise<void> {
     updater: electronUpdater.autoUpdater,
     isPackaged: app.isPackaged,
     version: app.getVersion(),
-    log: console.log,
+    log: updaterLog,
     confirmRestart,
     notify: async (title, message) => {
       await dialog.showMessageBox({ type: 'info', title, message, buttons: [t('dialog.ok')] })
@@ -126,13 +165,28 @@ export function checkForUpdatesFromMenu(): Promise<void> {
   })
 }
 
+/** Writes to the console and to `<logs>/updater.log`, since a login start has no console. */
+function updaterLog(msg: string): void {
+  console.log(msg)
+  appendAppLog('updater.log', `${msg}\n`)
+}
+
 export function startAutoUpdate(isEnabled: () => boolean): void {
-  void checkForUpdatesOnLaunch({
-    updater: electronUpdater.autoUpdater,
+  const updater = electronUpdater.autoUpdater
+  const deps: UpdateDeps = {
+    updater,
     isPackaged: app.isPackaged,
     isEnabled,
     version: app.getVersion(),
-    log: console.log,
+    log: updaterLog,
     confirmRestart,
-  })
+  }
+  void checkForUpdatesOnLaunch(deps)
+  if (!app.isPackaged) return
+  const timer = setInterval(() => {
+    if (hasDownloadedUpdate(updater)) return clearInterval(timer)
+    // One attempt per tick: the next tick is the retry.
+    void checkForUpdatesOnLaunch({ ...deps, retryDelaysMs: [] })
+  }, PERIODIC_CHECK_MS)
+  timer.unref()
 }
