@@ -78,16 +78,19 @@ describe('learn helpers', () => {
     const big = new Database(':memory:')
     big.exec(SCHEMA_SQL)
     const rows = Array.from({ length: 5000 }, (_, i) => i + 1)
+    // Definitions repeat across words (to exercise de-duplication), except the other entry of
+    // 'w7' (id 2507), whose text no other word shares, so it must never be picked.
+    const definition = (i: number) => (i === 2507 ? 'other sense of w7' : `def ${i % 1000}`)
     big.exec(
       `INSERT INTO entries (id, word, norm) VALUES ${rows.map((i) => `(${i}, 'w${i % 2500}', 'w${i % 2500}')`).join(',')};
-       INSERT INTO senses VALUES ${rows.map((i) => `(${i}, 0, 'n', 'def ${i % 1000}', NULL)`).join(',')};`,
+       INSERT INTO senses VALUES ${rows.map((i) => `(${i}, 0, 'n', '${definition(i)}', NULL)`).join(',')};`,
     )
     for (let run = 0; run < 50; run++) {
       const d = randomDefinitions(big, 'w7', 'def 7', 3)
       expect(d).toHaveLength(3)
       expect(new Set(d).size).toBe(3)
       expect(d).not.toContain('def 7')
-      expect(d).not.toContain('def 507') // the other sense of 'w7'
+      expect(d).not.toContain('other sense of w7')
     }
   })
 })
