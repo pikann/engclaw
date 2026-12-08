@@ -747,7 +747,8 @@
       },
       "provider": {
         "title": "Poveži ponudnika UI",
-        "body": "Neobvezno. Poganja funkcije UI in uporablja tvoj ključ. Pritisni Shrani, da ohraniš vneseno; pozneje lahko dodaš ali spremeniš v nastavitvah."
+        "body": "Neobvezno. Poganja funkcije UI in uporablja tvoj ključ. Nadaljuj shrani vneseno; pozneje lahko dodaš ali spremeniš v nastavitvah.",
+        "required": "Izpolni to polje ali preskoči ta korak."
       },
       "languages": {
         "title": "Izberite svoja jezika",

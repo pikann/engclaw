@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Anslut en AI-leverantör",
-        "body": "Valfritt. Den driver AI-funktionerna och använder din egen nyckel. Tryck på Spara för att behålla det du angett; du kan lägga till eller ändra det senare i Inställningar."
+        "body": "Valfritt. Den driver AI-funktionerna och använder din egen nyckel. Fortsätt sparar det du angett; du kan lägga till eller ändra det senare i Inställningar.",
+        "required": "Fyll i det här fältet eller hoppa över steget."
       },
       "languages": {
         "title": "Välj dina språk",

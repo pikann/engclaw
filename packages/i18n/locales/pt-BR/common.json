@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Conectar um provedor de IA",
-        "body": "Opcional. Ele alimenta os recursos de IA e usa sua própria chave. Toque em Salvar para manter o que você digitou; você pode adicionar ou alterar depois em Configurações."
+        "body": "Opcional. Ele alimenta os recursos de IA e usa sua própria chave. Continuar salva o que você digitou; você pode adicionar ou alterar depois em Configurações.",
+        "required": "Preencha este campo ou pule esta etapa."
       },
       "languages": {
         "title": "Escolha seus idiomas",

@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Pieslēgt MI nodrošinātāju",
-        "body": "Neobligāti. Tas darbina MI funkcijas un izmanto tavu atslēgu. Nospied Saglabāt, lai paturētu ievadīto; vēlāk to var pievienot vai mainīt iestatījumos."
+        "body": "Neobligāti. Tas darbina MI funkcijas un izmanto tavu atslēgu. Turpināt saglabā ievadīto; vēlāk to var pievienot vai mainīt iestatījumos.",
+        "required": "Aizpildi šo lauku vai izlaid šo soli."
       },
       "languages": {
         "title": "Izvēlieties savas valodas",

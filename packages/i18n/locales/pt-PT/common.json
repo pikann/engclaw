@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Ligar um fornecedor de IA",
-        "body": "Opcional. Alimenta as funcionalidades de IA e usa a sua própria chave. Prima Guardar para manter o que introduziu; pode adicionar ou alterar mais tarde nas Definições."
+        "body": "Opcional. Alimenta as funcionalidades de IA e usa a sua própria chave. Continuar guarda o que introduziu; pode adicionar ou alterar mais tarde nas Definições.",
+        "required": "Preencha este campo ou ignore este passo."
       },
       "languages": {
         "title": "Escolha os seus idiomas",

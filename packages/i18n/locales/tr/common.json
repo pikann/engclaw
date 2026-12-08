@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Bir yapay zekâ sağlayıcısı bağla",
-        "body": "İsteğe bağlı. Yapay zekâ özelliklerini çalıştırır ve kendi anahtarınızı kullanır. Girdiklerinizi korumak için Kaydet'e basın; daha sonra Ayarlar'dan ekleyebilir veya değiştirebilirsiniz."
+        "body": "İsteğe bağlı. Yapay zekâ özelliklerini çalıştırır ve kendi anahtarınızı kullanır. Devam, girdiklerinizi kaydeder; daha sonra Ayarlar'dan ekleyebilir veya değiştirebilirsiniz.",
+        "required": "Bu alanı doldurun veya bu adımı atlayın."
       },
       "languages": {
         "title": "Dillerinizi seçin",

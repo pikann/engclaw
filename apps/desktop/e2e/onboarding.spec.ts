@@ -100,6 +100,13 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await page.getByTestId('onboarding-skip').click()
   await expect(heading(page)).toHaveText('Connect an AI provider')
   await expect(page.getByTestId('llm-provider-panel')).toBeVisible()
+  // Continue saves the form itself, so there is no separate Save button here.
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0)
+  // A half-filled form keeps the step open and points at the missing field.
+  await page.getByLabel('Base URL').fill('http://localhost:11434/v1')
+  await page.getByTestId('onboarding-continue').click()
+  await expect(page.getByLabel('Model')).toBeFocused()
+  await expect(page.getByText('Fill in this field, or skip this step.')).toBeVisible()
   expect(await serious(page)).toEqual([])
   await page.getByTestId('onboarding-skip').click()
 

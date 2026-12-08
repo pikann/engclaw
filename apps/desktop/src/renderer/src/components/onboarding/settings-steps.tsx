@@ -1,5 +1,7 @@
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LlmProviderPanel } from '@/components/llm-provider-panel'
+import { Button } from '@/components/ui/button'
+import { LlmProviderPanel, type LlmProviderCommit } from '@/components/llm-provider-panel'
 import { OnboardingFrame } from '@/components/onboarding/onboarding-frame'
 import {
   ContinueButton,
@@ -12,8 +14,14 @@ import { QuickAccessCard } from '@/components/translate/quick-access-settings'
 function SettingsStep({
   at,
   children,
+  next,
   ...props
-}: StepProps & { at: 'quick' | 'provider'; children: React.ReactNode }) {
+}: StepProps & {
+  at: 'quick' | 'provider'
+  children: React.ReactNode
+  /** Replaces the plain Continue button, for a step that must save first. */
+  next?: React.ReactNode
+}) {
   const { t } = useTranslation()
   return (
     <OnboardingFrame
@@ -27,7 +35,7 @@ function SettingsStep({
       actions={
         <>
           <SkipButton {...props} />
-          <ContinueButton onNext={props.onNext} />
+          {next ?? <ContinueButton onNext={props.onNext} />}
         </>
       }
     >
@@ -45,11 +53,28 @@ export function QuickAccessStep(props: StepProps) {
   )
 }
 
-/** An OpenAI-compatible provider for the AI features; optional, and saved by its own button. */
+/** An OpenAI-compatible provider for the AI features; optional, and Continue saves what was entered. */
 export function ProviderStep(props: StepProps) {
+  const { t } = useTranslation()
+  const commit = useRef<LlmProviderCommit | null>(null)
+  const [saving, setSaving] = useState(false)
+  const next = async (): Promise<void> => {
+    setSaving(true)
+    const ok = (await commit.current?.()) ?? true
+    setSaving(false)
+    if (ok) props.onNext()
+  }
   return (
-    <SettingsStep {...props} at="provider">
-      <LlmProviderPanel />
+    <SettingsStep
+      {...props}
+      at="provider"
+      next={
+        <Button data-testid="onboarding-continue" disabled={saving} onClick={() => void next()}>
+          {t('screens.onboarding.continue')}
+        </Button>
+      }
+    >
+      <LlmProviderPanel commitRef={commit} />
     </SettingsStep>
   )
 }

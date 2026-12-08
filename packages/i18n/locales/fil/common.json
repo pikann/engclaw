@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Ikonekta ang AI provider",
-        "body": "Opsyonal. Pinapagana nito ang mga tampok ng AI gamit ang sarili mong key. Pindutin ang I-save para itago ang iyong inilagay; maaari mo itong idagdag o baguhin mamaya sa Settings."
+        "body": "Opsyonal. Pinapagana nito ang mga tampok ng AI gamit ang sarili mong key. Sine-save ng Magpatuloy ang iyong inilagay; maaari mo itong idagdag o baguhin mamaya sa Settings.",
+        "required": "Punan ang field na ito, o laktawan ang hakbang na ito."
       },
       "languages": {
         "title": "Piliin ang iyong mga wika",

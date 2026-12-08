@@ -732,7 +732,8 @@
       },
       "provider": {
         "title": "Hubungkan penyedia AI",
-        "body": "Opsional. Penyedia ini menjalankan fitur AI dan memakai kunci Anda sendiri. Tekan Simpan untuk menyimpan yang Anda masukkan; Anda dapat menambah atau mengubahnya nanti di Pengaturan."
+        "body": "Opsional. Penyedia ini menjalankan fitur AI dan memakai kunci Anda sendiri. Lanjutkan menyimpan yang Anda masukkan; Anda dapat menambah atau mengubahnya nanti di Pengaturan.",
+        "required": "Isi kolom ini, atau lewati langkah ini."
       },
       "languages": {
         "title": "Pilih bahasa Anda",

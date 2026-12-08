@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Yhdistä tekoälypalvelu",
-        "body": "Valinnainen. Se käyttää tekoälyominaisuuksia ja omaa avaintasi. Paina Tallenna säilyttääksesi syöttämäsi tiedot; voit lisätä tai muuttaa sitä myöhemmin asetuksissa."
+        "body": "Valinnainen. Se käyttää tekoälyominaisuuksia ja omaa avaintasi. Jatka tallentaa syöttämäsi tiedot; voit lisätä tai muuttaa sitä myöhemmin asetuksissa.",
+        "required": "Täytä tämä kenttä tai ohita tämä vaihe."
       },
       "languages": {
         "title": "Valitse kielesi",

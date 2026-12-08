@@ -742,7 +742,8 @@
       },
       "provider": {
         "title": "Conectar un proveedor de IA",
-        "body": "Opcional. Impulsa las funciones de IA y usa tu propia clave. Pulsa Guardar para conservar lo que escribas; puedes añadirlo o cambiarlo más tarde en Ajustes."
+        "body": "Opcional. Impulsa las funciones de IA y usa tu propia clave. Continuar guarda lo que escribas; puedes añadirlo o cambiarlo más tarde en Ajustes.",
+        "required": "Rellena este campo o sáltate este paso."
       },
       "languages": {
         "title": "Elige tus idiomas",

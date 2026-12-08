@@ -747,7 +747,8 @@
       },
       "provider": {
         "title": "Připojit poskytovatele AI",
-        "body": "Volitelné. Pohání funkce AI a používá váš vlastní klíč. Stisknutím Uložit si ponecháte, co jste zadali; později ho můžete přidat nebo změnit v Nastavení."
+        "body": "Volitelné. Pohání funkce AI a používá váš vlastní klíč. Tlačítko Pokračovat uloží, co jste zadali; později ho můžete přidat nebo změnit v Nastavení.",
+        "required": "Vyplňte toto pole, nebo tento krok přeskočte."
       },
       "languages": {
         "title": "Vyberte své jazyky",

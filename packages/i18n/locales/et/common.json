@@ -737,7 +737,8 @@
       },
       "provider": {
         "title": "Ühenda AI pakkuja",
-        "body": "Valikuline. See toidab AI funktsioone ja kasutab sinu enda võtit. Vajuta Salvesta, et alles jätta sisestatu; lisada või muuta saab hiljem Seadetes."
+        "body": "Valikuline. See toidab AI funktsioone ja kasutab sinu enda võtit. Jätka salvestab sisestatu; lisada või muuta saab hiljem Seadetes.",
+        "required": "Täida see väli või jäta see samm vahele."
       },
       "languages": {
         "title": "Valige oma keeled",

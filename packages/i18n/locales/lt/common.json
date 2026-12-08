@@ -747,7 +747,8 @@
       },
       "provider": {
         "title": "Prijungti DI teikėją",
-        "body": "Neprivaloma. Jis maitina DI funkcijas ir naudoja tavo raktą. Paspausk Išsaugoti, kad išliktų įvesti duomenys; vėliau nustatymuose gali pridėti arba pakeisti."
+        "body": "Neprivaloma. Jis maitina DI funkcijas ir naudoja tavo raktą. Tęsti išsaugo įvestus duomenis; vėliau nustatymuose gali pridėti arba pakeisti.",
+        "required": "Užpildyk šį lauką arba praleisk šį žingsnį."
       },
       "languages": {
         "title": "Pasirinkite savo kalbas",
