@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Copy, FolderInput, Layers, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react'
+import { Copy, FileUp, FolderInput, Layers, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react'
 import type { DeckCard, DeckSet } from '@engclaw/ipc-contract'
 import { CardDialog } from '@/components/flashcards/card-dialog'
 import { useDeckApi } from '@/components/flashcards/deck-api'
@@ -51,6 +51,7 @@ export function SetList({
   onSelect,
   onCreate,
   onCreateWithAi,
+  onImport,
 }: {
   sets: DeckSet[]
   totalCards: number
@@ -60,6 +61,8 @@ export function SetList({
   onCreate: () => void
   /** "New set with AI"; left out where there is no AI. */
   onCreateWithAi?: () => void
+  /** "Import set": a CSV file a friend shared (ENGC-279). */
+  onImport?: () => void
 }) {
   const { t } = useTranslation()
   const name = useSetName()
@@ -144,6 +147,18 @@ export function SetList({
         >
           <Sparkles />
           {t('dict.deck.aiSet.open')}
+        </Button>
+      )}
+      {onImport && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-full"
+          data-testid="deck-set-import"
+          onClick={onImport}
+        >
+          <FileUp />
+          {t('dict.deck.share.import')}
         </Button>
       )}
     </div>

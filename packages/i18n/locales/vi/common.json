@@ -995,6 +995,43 @@
         "keepCards": "Giữ lại",
         "deleteCardsConfirm_other": "Xóa {{count}} thẻ"
       },
+      "share": {
+        "export": "Xuất",
+        "exportLabel": "Xuất “{{name}}” ra tệp CSV",
+        "exported_other": "Đã xuất {{count}} thẻ vào {{path}}.",
+        "exportFailed": "Không xuất được bộ thẻ.",
+        "import": "Nhập bộ thẻ",
+        "importTitle": "Nhập một bộ thẻ",
+        "importHint": "Các thẻ sẽ thành một bộ mới. Thẻ bạn đã có vẫn giữ ghi chú và tiến độ của bạn.",
+        "name": "Tên bộ thẻ",
+        "cards_other": "{{count}} thẻ trong tệp này",
+        "fresh_other": "{{count}} thẻ mới",
+        "existing_other": "{{count}} thẻ bạn đã có",
+        "duplicates_other": "Đã gộp {{count}} dòng trùng",
+        "skipped_other": "Bỏ qua {{count}} dòng",
+        "skippedRow": "Dòng {{row}}: {{reason}}",
+        "skippedMore_other": "và {{count}} dòng khác",
+        "reason": {
+          "NO_TEXT": "không có nội dung",
+          "TEXT_TOO_LONG": "nội dung dài quá 120 ký tự",
+          "BAD_KIND": "loại phải là word, phrase hoặc idiom",
+          "BAD_LANGUAGE": "mã ngôn ngữ không hợp lệ",
+          "TOO_LONG": "có ô quá dài"
+        },
+        "save": "Nhập",
+        "cancel": "Hủy",
+        "imported_other": "Đã nhập {{count}} thẻ vào “{{set}}”.",
+        "importedExisting_other": "{{count}} thẻ bạn đã có từ trước.",
+        "failed": "Không nhập được bộ thẻ. Hãy mở lại tệp.",
+        "error": {
+          "EMPTY": "Tệp này không có thẻ nào.",
+          "TOO_LARGE": "Tệp quá lớn. Tệp bộ thẻ tối đa 5 MB.",
+          "TOO_MANY_ROWS": "Tệp có quá nhiều dòng. Một bộ thẻ tối đa 5.000 thẻ.",
+          "NO_TEXT_COLUMN": "Tệp không có cột “text”. Dòng đầu tiên phải là tên các cột, trong đó có cột text.",
+          "NOT_TEXT": "Đây không phải tệp CSV lưu bằng UTF-8. Trong Excel, hãy lưu dưới dạng “CSV UTF-8”.",
+          "READ_FAILED": "Không mở được tệp này."
+        }
+      },
       "cardForm": {
         "newTitle": "Thẻ mới",
         "editTitle": "Sửa thẻ",

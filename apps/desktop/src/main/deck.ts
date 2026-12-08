@@ -1,15 +1,26 @@
 import { app, BrowserWindow, dialog } from 'electron'
 import type Database from 'better-sqlite3'
-import { readFile, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { readFile, stat, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { findWordId, getWord, rootFamilyWords, rootMastery } from '@engclaw/dictionary'
 import {
   IPC,
   type DeckCard,
+  type DeckSetImportOpenResult,
   type LearningFileResult,
   type TextFileResult,
 } from '@engclaw/ipc-contract'
 import { buildQuiz } from './deck-quiz'
+import {
+  CSV_MAX_BYTES,
+  CsvError,
+  cardsToCsv,
+  csvToCards,
+  fileNameForSet,
+  setNameFromFile,
+  type CsvCard,
+} from './flashcard-csv'
 import { t } from './i18n'
 import { handle } from './ipc'
 import { mergeExamples, type ExampleWriter } from './llm/flashcard-examples'
@@ -17,6 +28,8 @@ import type { SetWriter } from './llm/flashcard-set'
 import type { Store } from './store'
 
 const QUIZ_LENGTH = 10
+/** Skipped rows listed in an import preview; the rest are only counted. */
+const SKIPPED_SHOWN = 20
 
 /** Cards the English dictionary knows about: word cards in English. */
 const englishWords = (cards: DeckCard[]): DeckCard[] =>
@@ -218,6 +231,79 @@ export function registerDeckHandlers(
     } catch (e) {
       return { status: 'error', message: e instanceof Error ? e.message : String(e) }
     }
+  })
+
+  handle(IPC.deckSetExport, async ({ id }, event): Promise<LearningFileResult> => {
+    const set = store.deck.set(id)
+    const win = parent(event)
+    const options: Electron.SaveDialogOptions = {
+      title: t('dialog.exportSet'),
+      defaultPath: join(app.getPath('documents'), fileNameForSet(set.name)),
+      filters: [{ name: 'CSV', extensions: ['csv'] }],
+    }
+    const res = win
+      ? await dialog.showSaveDialog(win, options)
+      : await dialog.showSaveDialog(options)
+    if (res.canceled || !res.filePath) return { status: 'cancelled' }
+    try {
+      const cards = store.deck.cards(id)
+      await writeFile(res.filePath, cardsToCsv(cards), 'utf8')
+      return { status: 'exported', count: cards.length, path: res.filePath }
+    } catch (e) {
+      return { status: 'error', message: e instanceof Error ? e.message : String(e) }
+    }
+  })
+
+  // The file being imported, kept here between the preview and the save so the renderer never
+  // sends cards back. Only the latest one: opening another file replaces it.
+  let pending: { token: string; cards: CsvCard[] } | null = null
+
+  handle(IPC.deckSetImportOpen, async (_req, event): Promise<DeckSetImportOpenResult> => {
+    const win = parent(event)
+    const options: Electron.OpenDialogOptions = {
+      title: t('dialog.importSet'),
+      properties: ['openFile'],
+      filters: [{ name: 'CSV', extensions: ['csv'] }],
+    }
+    const res = win
+      ? await dialog.showOpenDialog(win, options)
+      : await dialog.showOpenDialog(options)
+    const picked = res.filePaths[0]
+    if (res.canceled || !picked) return { status: 'cancelled' }
+    pending = null
+    let text: string
+    try {
+      if ((await stat(picked)).size > CSV_MAX_BYTES) return { status: 'error', code: 'TOO_LARGE' }
+      text = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(picked))
+    } catch (e) {
+      return { status: 'error', code: e instanceof TypeError ? 'NOT_TEXT' : 'READ_FAILED' }
+    }
+    try {
+      const read = csvToCards(text, store.settings.get().learningLanguage)
+      if (read.cards.length === 0) return { status: 'error', code: 'EMPTY' }
+      const token = randomUUID()
+      pending = { token, cards: read.cards }
+      return {
+        status: 'preview',
+        token,
+        name: setNameFromFile(basename(picked)) || t('dialog.importedSetName'),
+        cards: read.cards.length,
+        ...store.deck.importPreview(read.cards),
+        duplicates: read.duplicates,
+        skipped: read.skipped.slice(0, SKIPPED_SHOWN),
+        skippedTotal: read.skipped.length,
+      }
+    } catch (e) {
+      if (e instanceof CsvError) return { status: 'error', code: e.code }
+      throw e
+    }
+  })
+
+  handle(IPC.deckSetImportSave, ({ token, name }) => {
+    if (!pending || pending.token !== token) throw new Error('The file is no longer open')
+    const { cards } = pending
+    pending = null
+    return store.deck.importSet(name, cards)
   })
 
   handle(IPC.transcriptExport, async (req, event): Promise<TextFileResult> => {

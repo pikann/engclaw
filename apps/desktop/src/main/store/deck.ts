@@ -275,6 +275,43 @@ export class DeckStore {
     })()
   }
 
+  /** `name`, or "name (2)", "name (3)"… when a set already has it (case ignored). */
+  private uniqueSetName(name: string): string {
+    const taken = new Set(
+      (this.db.prepare('SELECT name FROM deck_set').all() as { name: string }[]).map((r) =>
+        r.name.toLowerCase(),
+      ),
+    )
+    const base = name.trim()
+    if (!taken.has(base.toLowerCase())) return base
+    for (let n = 2; ; n++) {
+      const candidate = `${base} (${n})`
+      if (!taken.has(candidate.toLowerCase())) return candidate
+    }
+  }
+
+  /** How many of these cards the deck does not have yet, and how many it has. */
+  importPreview(cards: Pick<NewCard, 'text' | 'kind' | 'language'>[]): {
+    fresh: number
+    existing: number
+  } {
+    const existing = cards.filter((c) => this.findCard(c.text, c.kind, c.language)).length
+    return { fresh: cards.length - existing, existing }
+  }
+
+  /**
+   * A shared set from a file (ENGC-279): always a new set, its name numbered if taken. Cards the
+   * deck has join it with their own content and progress; only their empty fields are filled.
+   */
+  importSet(
+    name: string,
+    cards: Omit<NewCard, 'setId'>[],
+  ): { set: DeckSet; created: number; linked: number } {
+    return this.db.transaction(() =>
+      this.createSetWithCards({ name: this.uniqueSetName(name), source: 'manual' }, cards),
+    )()
+  }
+
   renameSet(id: number, name: string, description?: string): DeckSet {
     const row = this.setRow(id)
     const trimmed = name.trim()
