@@ -161,6 +161,20 @@ const clean = (s: string | null | undefined): string | null => {
   return t ? t : null
 }
 
+/** Text compared without case, by the card's language rules where the runtime knows them. */
+const fold = (text: string, language: string): string => {
+  try {
+    return text.toLocaleLowerCase(language)
+  } catch {
+    return text.toLowerCase()
+  }
+}
+
+/** Card ids by kind, language and case-folded text: one lookup for a batch of many cards. */
+type CardIndex = Map<string, number>
+const indexKey = (text: string, kind: DeckCardKind, language: string): string =>
+  `${kind}\u0000${language}\u0000${fold(text, language)}`
+
 export class DeckError extends Error {}
 
 /** Flashcard deck: sets of cards with SM-2 state per card plus the review and quiz history, in SQLite. */
@@ -269,8 +283,9 @@ export class DeckStore {
   ): { set: DeckSet; created: number; linked: number } {
     return this.db.transaction(() => {
       const { id } = this.createSet(input)
+      const index = this.cardIndex()
       let created = 0
-      for (const card of cards) if (this.addCard({ ...card, setId: id }).created) created++
+      for (const card of cards) if (this.placeCard({ ...card, setId: id }, index).created) created++
       return { set: this.set(id), created, linked: cards.length - created }
     })()
   }
@@ -295,7 +310,10 @@ export class DeckStore {
     fresh: number
     existing: number
   } {
-    const existing = cards.filter((c) => this.findCard(c.text, c.kind, c.language)).length
+    const index = this.cardIndex()
+    const existing = cards.filter((c) =>
+      this.findRow(normalizeText(c.text), c.kind, c.language, index),
+    ).length
     return { fresh: cards.length - existing, existing }
   }
 
@@ -535,27 +553,45 @@ export class DeckStore {
     return row ? toCard(row, this.setIdsOf(id)) : null
   }
 
-  /** The card with this exact text, else one that differs only in case ("Break the ice"). */
-  private findRow(text: string, kind: DeckCardKind, language: string): Row | undefined {
+  /** Every card in a lookup by case-folded text; the oldest card wins, as in `findRow`. */
+  private cardIndex(): CardIndex {
+    const index: CardIndex = new Map()
+    const rows = this.db
+      .prepare('SELECT id, text, kind, language FROM card ORDER BY id')
+      .all() as Pick<Row, 'id' | 'text' | 'kind' | 'language'>[]
+    for (const r of rows) {
+      const key = indexKey(r.text, r.kind, r.language)
+      if (!index.has(key)) index.set(key, r.id)
+    }
+    return index
+  }
+
+  /**
+   * The card with this exact text, else one that differs only in case ("Break the ice"). With an
+   * index (a batch of cards), the case-insensitive match is a lookup instead of a scan.
+   */
+  private findRow(
+    text: string,
+    kind: DeckCardKind,
+    language: string,
+    index?: CardIndex,
+  ): Row | undefined {
     const exact = this.db
       .prepare('SELECT * FROM card WHERE text = ? AND kind = ? AND language = ?')
       .get(text, kind, language) as Row | undefined
     if (exact) return exact
-    const fold = (t: string) => {
-      try {
-        return t.toLocaleLowerCase(language)
-      } catch {
-        return t.toLowerCase()
-      }
+    let id: number | undefined
+    if (index) id = index.get(indexKey(text, kind, language))
+    else {
+      const folded = fold(text, language)
+      const ids = this.db
+        .prepare('SELECT id, text FROM card WHERE kind = ? AND language = ? ORDER BY id')
+        .all(kind, language) as { id: number; text: string }[]
+      id = ids.find((r) => fold(r.text, language) === folded)?.id
     }
-    const folded = fold(text)
-    const ids = this.db
-      .prepare('SELECT id, text FROM card WHERE kind = ? AND language = ? ORDER BY id')
-      .all(kind, language) as { id: number; text: string }[]
-    const match = ids.find((r) => fold(r.text) === folded)
-    return match
-      ? (this.db.prepare('SELECT * FROM card WHERE id = ?').get(match.id) as Row)
-      : undefined
+    return id === undefined
+      ? undefined
+      : (this.db.prepare('SELECT * FROM card WHERE id = ?').get(id) as Row | undefined)
   }
 
   /** The card with this text (normalized, in any case), kind and language, if any. */
@@ -574,7 +610,10 @@ export class DeckStore {
   }
 
   /** Adds a card to a set, creating it if needed; `joined` says whether it was not in that set yet. */
-  private placeCard(input: NewCard): { card: DeckCard; created: boolean; joined: boolean } {
+  private placeCard(
+    input: NewCard,
+    index?: CardIndex,
+  ): { card: DeckCard; created: boolean; joined: boolean } {
     const text = normalizeText(input.text)
     if (!text) throw new DeckError('A card needs text')
     const setId = input.setId ?? this.defaultSetId()
@@ -582,7 +621,7 @@ export class DeckStore {
     let created = false
     let joined = false
     const id = this.db.transaction(() => {
-      const existing = this.findRow(text, input.kind, input.language)
+      const existing = this.findRow(text, input.kind, input.language, index)
       let cardId: number
       if (existing) {
         cardId = existing.id
@@ -625,6 +664,8 @@ export class DeckStore {
             ).lastInsertRowid,
         )
         created = true
+        const key = indexKey(text, input.kind, input.language)
+        if (index && !index.has(key)) index.set(key, cardId)
       }
       joined =
         this.db

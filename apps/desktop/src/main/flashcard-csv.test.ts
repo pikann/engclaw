@@ -4,6 +4,7 @@ import {
   CsvError,
   cardsToCsv,
   csvToCards,
+  exportProblem,
   fileNameForSet,
   guard,
   joinList,
@@ -37,9 +38,11 @@ describe('cardsToCsv', () => {
   it('writes a BOM, a header and CRLF rows', () => {
     const csv = cardsToCsv([card({ meaning: 'able to recover' })])
     expect(
-      csv.startsWith('\uFEFFtext,kind,language,meaning,ipa,note,examples,example_translations\r\n'),
+      csv.startsWith(
+        '\uFEFFtext,kind,language,meaning,ipa,note,examples,example_translations,example_notes,example_highlights\r\n',
+      ),
     ).toBe(true)
-    expect(csv.endsWith('resilient,word,en,able to recover,,,,\r\n')).toBe(true)
+    expect(csv.endsWith('resilient,word,en,able to recover,,,,,,\r\n')).toBe(true)
   })
 
   it('never writes review state or ids', () => {
@@ -68,6 +71,15 @@ describe('cardsToCsv', () => {
   })
 })
 
+describe('exportProblem', () => {
+  it('refuses a set the importer could not read back', () => {
+    const one = cardsToCsv([card()])
+    expect(exportProblem(1, one)).toBeNull()
+    expect(exportProblem(CSV_MAX_ROWS + 1, one)).toBe('TOO_MANY_ROWS')
+    expect(exportProblem(1, 'x'.repeat(5 * 1024 * 1024 + 1))).toBe('TOO_LARGE')
+  })
+})
+
 describe('round trip', () => {
   it('keeps every field, special characters and examples', () => {
     const cards = [
@@ -78,7 +90,13 @@ describe('round trip', () => {
         ipa: '/wɔːk/',
         note: 'line one\nline two',
         examples: [
-          { text: 'A | B, with a pipe', translation: 'Dịch | một', source: 'ai' },
+          {
+            text: 'A | B, with a pipe',
+            translation: 'Dịch | một',
+            note: 'informal',
+            highlight: 'A | B',
+            source: 'ai',
+          },
           { text: 'Back\\slash 🙂', translation: null, source: 'user' },
         ],
       }),
@@ -97,7 +115,13 @@ describe('round trip', () => {
         ipa: '/wɔːk/',
         note: 'line one\nline two',
         examples: [
-          { text: 'A | B, with a pipe', translation: 'Dịch | một', source: 'user' },
+          {
+            text: 'A | B, with a pipe',
+            translation: 'Dịch | một',
+            note: 'informal',
+            highlight: 'A | B',
+            source: 'user',
+          },
           { text: 'Back\\slash 🙂', translation: null, source: 'user' },
         ],
       },
@@ -189,7 +213,7 @@ describe('csvToCards', () => {
 
 describe('cells and lists', () => {
   it('guard and unguard are inverse, and leave ordinary text alone', () => {
-    for (const s of ['=1', '+a', '-b', '@c', '\tx', 'plain', "'tis", "'"])
+    for (const s of ['=1', '+a', '-b', '@c', '\tx', 'plain', "'tis", "'", "'=foo", "''+1", "'@"])
       expect(unguard(guard(s))).toBe(s)
     expect(guard('plain')).toBe('plain')
     expect(unguard("'tis")).toBe("'tis")

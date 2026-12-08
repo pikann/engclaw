@@ -1916,6 +1916,14 @@ export type DeckSetFromItemsResult = z.infer<typeof DeckSetFromItemsResult>
 
 /** Exporting one set to a CSV file to share (ENGC-279). */
 export const DeckSetExportRequest = z.object({ id: DeckId }).strict()
+/** `tooBig`: the importer could not read the file back, so none is written. */
+export const DeckSetExportResult = z.discriminatedUnion('status', [
+  z.object({ status: z.literal('cancelled') }),
+  z.object({ status: z.literal('error'), message: z.string() }),
+  z.object({ status: z.literal('exported'), count: z.number(), path: z.string() }),
+  z.object({ status: z.literal('tooBig'), code: z.enum(['TOO_MANY_ROWS', 'TOO_LARGE']) }),
+])
+export type DeckSetExportResult = z.infer<typeof DeckSetExportResult>
 /** Why a CSV file could not be read at all. */
 export const DeckCsvErrorCode = z.enum([
   'EMPTY',
@@ -2446,10 +2454,10 @@ export const invokeChannels = {
   [IPC.deckSetGenerateCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.deckSetFromItems]: { request: DeckSetFromItemsRequest, response: DeckSetFromItemsResult },
   /** Opens a save dialog and writes one set's cards as CSV (content only). */
-  [IPC.deckSetExport]: { request: DeckSetExportRequest, response: LearningFileResult },
+  [IPC.deckSetExport]: { request: DeckSetExportRequest, response: DeckSetExportResult },
   /** Opens a CSV file and checks it; nothing is saved until `deckSetImportSave`. */
   [IPC.deckSetImportOpen]: { request: noArgs, response: DeckSetImportOpenResult },
-  /** Saves the opened file as a new set; fails if the file is no longer open. */
+  /** Saves the opened file as a new set; fails if the file is no longer open or has no cards. */
   [IPC.deckSetImportSave]: {
     request: DeckSetImportSaveRequest,
     response: DeckSetFromItemsResult,
@@ -2700,7 +2708,7 @@ export interface EngclawApi {
     /** Creates an AI set with the chosen suggestions; cards the deck has are linked, not copied. */
     createSetFromItems(req: DeckSetFromItemsRequest): Promise<DeckSetFromItemsResult>
     /** Shares a set as a CSV file (ENGC-279): content only, no review history. */
-    exportSet(req: z.infer<typeof DeckSetExportRequest>): Promise<LearningFileResult>
+    exportSet(req: z.infer<typeof DeckSetExportRequest>): Promise<DeckSetExportResult>
     /** Picks and checks a CSV file; `saveImport` then creates the set. */
     openImport(): Promise<DeckSetImportOpenResult>
     saveImport(req: z.infer<typeof DeckSetImportSaveRequest>): Promise<DeckSetFromItemsResult>

@@ -68,9 +68,7 @@ test('a set exported to CSV imports back as a new set, and a hand-made file impo
   await expect(dialog.getByTestId('deck-import-summary')).toContainText('1 already in your cards')
   await page.getByTestId('deck-import-save').click()
   await expect(setButton(page, 'My words \\(2\\)')).toHaveAttribute('aria-current', 'true')
-  await expect(page.getByTestId('deck-share-notice')).toContainText(
-    '1 was already in your cards.',
-  )
+  await expect(page.getByTestId('deck-share-notice')).toContainText('1 was already in your cards.')
 
   // A file made by hand in a spreadsheet: only some columns, one bad row.
   const handMade = join(dir, 'Job interview.csv')
@@ -98,5 +96,14 @@ test('a set exported to CSV imports back as a new set, and a hand-made file impo
   await page.getByTestId('deck-set-import').click()
   await expect(page.getByTestId('deck-share-notice')).toContainText('no “text” column')
   await expect(page.getByTestId('deck-import-dialog')).toHaveCount(0)
+
+  // Every row is invalid: the preview says why for each, and Import stays off.
+  const allBad = join(dir, 'all bad.csv')
+  writeFileSync(allBad, 'text,kind\nhello,noun\nhi,verb\n')
+  await openFrom(app, allBad)
+  await page.getByTestId('deck-set-import').click()
+  await expect(page.getByTestId('deck-import-none')).toBeVisible()
+  await expect(page.getByTestId('deck-import-skipped')).toContainText('Row 2: kind must be')
+  await expect(page.getByTestId('deck-import-save')).toBeDisabled()
   await app.close()
 })

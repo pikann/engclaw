@@ -7,6 +7,7 @@ import { findWordId, getWord, rootFamilyWords, rootMastery } from '@engclaw/dict
 import {
   IPC,
   type DeckCard,
+  type DeckSetExportResult,
   type DeckSetImportOpenResult,
   type LearningFileResult,
   type TextFileResult,
@@ -17,6 +18,7 @@ import {
   CsvError,
   cardsToCsv,
   csvToCards,
+  exportProblem,
   fileNameForSet,
   setNameFromFile,
   type CsvCard,
@@ -233,8 +235,13 @@ export function registerDeckHandlers(
     }
   })
 
-  handle(IPC.deckSetExport, async ({ id }, event): Promise<LearningFileResult> => {
+  handle(IPC.deckSetExport, async ({ id }, event): Promise<DeckSetExportResult> => {
     const set = store.deck.set(id)
+    const cards = store.deck.cards(id)
+    const csv = cardsToCsv(cards)
+    // Checked before asking where to save: a file the importer refuses is no use to a friend.
+    const problem = exportProblem(cards.length, csv)
+    if (problem) return { status: 'tooBig', code: problem }
     const win = parent(event)
     const options: Electron.SaveDialogOptions = {
       title: t('dialog.exportSet'),
@@ -246,8 +253,7 @@ export function registerDeckHandlers(
       : await dialog.showSaveDialog(options)
     if (res.canceled || !res.filePath) return { status: 'cancelled' }
     try {
-      const cards = store.deck.cards(id)
-      await writeFile(res.filePath, cardsToCsv(cards), 'utf8')
+      await writeFile(res.filePath, csv, 'utf8')
       return { status: 'exported', count: cards.length, path: res.filePath }
     } catch (e) {
       return { status: 'error', message: e instanceof Error ? e.message : String(e) }
@@ -280,7 +286,9 @@ export function registerDeckHandlers(
     }
     try {
       const read = csvToCards(text, store.settings.get().learningLanguage)
-      if (read.cards.length === 0) return { status: 'error', code: 'EMPTY' }
+      // Rows that are all invalid still get the preview, which says why each was left out.
+      if (read.cards.length === 0 && read.skipped.length === 0)
+        return { status: 'error', code: 'EMPTY' }
       const token = randomUUID()
       pending = { token, cards: read.cards }
       return {
@@ -301,6 +309,7 @@ export function registerDeckHandlers(
 
   handle(IPC.deckSetImportSave, ({ token, name }) => {
     if (!pending || pending.token !== token) throw new Error('The file is no longer open')
+    if (pending.cards.length === 0) throw new Error('The file has no cards to import')
     const { cards } = pending
     pending = null
     return store.deck.importSet(name, cards)

@@ -17,11 +17,21 @@ export const CSV_COLUMNS = [
   'note',
   'examples',
   'example_translations',
+  'example_notes',
+  'example_highlights',
 ] as const
 type Column = (typeof CSV_COLUMNS)[number]
 
 const BOM = '﻿'
-const LIMITS = { meaning: 1000, note: 1000, ipa: 200, example: 500, examples: 10 }
+const LIMITS = {
+  meaning: 1000,
+  note: 1000,
+  ipa: 200,
+  example: 500,
+  exampleNote: 300,
+  highlight: 200,
+  examples: 10,
+}
 
 /** A cell a spreadsheet would run as a formula starts with one of these. */
 const FORMULA_START = /^[=+\-@\t\r]/u
@@ -57,10 +67,17 @@ export interface CsvReadResult {
 
 // ---- cells ---------------------------------------------------------------------------------------
 
+/**
+ * Whether a cell gets a leading `'`: it would run as a formula, or it is text that already starts
+ * with `'` before such a cell (so `unguard` can always take exactly one `'` off).
+ */
+const needsGuard = (cell: string): boolean =>
+  FORMULA_START.test(cell) || (cell.startsWith("'") && needsGuard(cell.slice(1)))
+
 /** Keeps a spreadsheet from running a cell as a formula; `unguard` takes the mark off again. */
-export const guard = (cell: string): string => (FORMULA_START.test(cell) ? `'${cell}` : cell)
+export const guard = (cell: string): string => (needsGuard(cell) ? `'${cell}` : cell)
 export const unguard = (cell: string): string =>
-  cell.startsWith("'") && FORMULA_START.test(cell.slice(1)) ? cell.slice(1) : cell
+  cell.startsWith("'") && needsGuard(cell.slice(1)) ? cell.slice(1) : cell
 
 const quote = (cell: string): string =>
   /[",\r\n;]/u.test(cell) || cell !== cell.trim() ? `"${cell.replaceAll('"', '""')}"` : cell
@@ -96,7 +113,9 @@ export function cardsToCsv(
 ): string {
   const rows = cards.map((c) => {
     const examples = c.examples ?? []
-    const hasTranslation = examples.some((e) => e.translation)
+    // A list column is left empty when no example has that field, so plain sets stay readable.
+    const list = (pick: (e: DeckExample) => string | null | undefined): string =>
+      examples.some((e) => pick(e)) ? joinList(examples.map((e) => pick(e) ?? '')) : ''
     return [
       c.text,
       c.kind,
@@ -105,10 +124,19 @@ export function cardsToCsv(
       c.ipa ?? '',
       c.note ?? '',
       joinList(examples.map((e) => e.text)),
-      hasTranslation ? joinList(examples.map((e) => e.translation ?? '')) : '',
+      list((e) => e.translation),
+      list((e) => e.note),
+      list((e) => e.highlight),
     ]
   })
   return writeCsv([[...CSV_COLUMNS], ...rows])
+}
+
+/** Why a set's CSV could not be imported again, if it could not: the importer's limits. */
+export function exportProblem(rows: number, csv: string): 'TOO_MANY_ROWS' | 'TOO_LARGE' | null {
+  if (rows > CSV_MAX_ROWS) return 'TOO_MANY_ROWS'
+  if (Buffer.byteLength(csv, 'utf8') > CSV_MAX_BYTES) return 'TOO_LARGE'
+  return null
 }
 
 // ---- reading -------------------------------------------------------------------------------------
@@ -219,20 +247,29 @@ export function csvToCards(input: string, defaultLanguage: string): CsvReadResul
     const meaning = opt('meaning')
     const ipa = opt('ipa')
     const note = opt('note')
-    const texts = get('examples') ? splitList(get('examples')).map((s) => s.trim()) : []
-    const translations = get('example_translations')
-      ? splitList(get('example_translations')).map((s) => s.trim())
-      : []
-    const examples: DeckExample[] = texts.flatMap((t, i) =>
-      t ? [{ text: t, translation: translations[i] || null, source: 'user' as const }] : [],
-    )
+    const list = (col: Column): string[] =>
+      get(col) ? splitList(get(col)).map((s) => s.trim()) : []
+    const translations = list('example_translations')
+    const notes = list('example_notes')
+    const highlights = list('example_highlights')
+    const examples: DeckExample[] = list('examples').flatMap((t, i) => {
+      if (!t) return []
+      const example: DeckExample = { text: t, translation: translations[i] || null, source: 'user' }
+      if (notes[i]) example.note = notes[i]
+      if (highlights[i]) example.highlight = highlights[i]
+      return [example]
+    })
     if (
       (meaning?.length ?? 0) > LIMITS.meaning ||
       (note?.length ?? 0) > LIMITS.note ||
       (ipa?.length ?? 0) > LIMITS.ipa ||
       examples.length > LIMITS.examples ||
       examples.some(
-        (e) => e.text.length > LIMITS.example || (e.translation?.length ?? 0) > LIMITS.example,
+        (e) =>
+          e.text.length > LIMITS.example ||
+          (e.translation?.length ?? 0) > LIMITS.example ||
+          (e.note?.length ?? 0) > LIMITS.exampleNote ||
+          (e.highlight?.length ?? 0) > LIMITS.highlight,
       )
     )
       return skipped.push({ row, reason: 'TOO_LONG' })

@@ -1000,6 +1000,10 @@
         "exportLabel": "Xuất “{{name}}” ra tệp CSV",
         "exported_other": "Đã xuất {{count}} thẻ vào {{path}}.",
         "exportFailed": "Không xuất được bộ thẻ.",
+        "exportTooBig": {
+          "TOO_MANY_ROWS": "Bộ thẻ này có hơn 5.000 thẻ nên không thể nhập từ tệp. Hãy chia thành các bộ nhỏ hơn để chia sẻ.",
+          "TOO_LARGE": "Tệp của bộ thẻ này sẽ lớn hơn 5 MB nên không thể nhập. Hãy chia thành các bộ nhỏ hơn để chia sẻ."
+        },
         "import": "Nhập bộ thẻ",
         "importTitle": "Nhập một bộ thẻ",
         "importHint": "Các thẻ sẽ thành một bộ mới. Thẻ bạn đã có vẫn giữ ghi chú và tiến độ của bạn.",
@@ -1023,6 +1027,7 @@
         "imported_other": "Đã nhập {{count}} thẻ vào “{{set}}”.",
         "importedExisting_other": "{{count}} thẻ bạn đã có từ trước.",
         "failed": "Không nhập được bộ thẻ. Hãy mở lại tệp.",
+        "noValidRows": "Không dòng nào trong tệp này tạo được thẻ. Hãy sửa các dòng dưới đây rồi mở lại tệp.",
         "error": {
           "EMPTY": "Tệp này không có thẻ nào.",
           "TOO_LARGE": "Tệp quá lớn. Tệp bộ thẻ tối đa 5 MB.",

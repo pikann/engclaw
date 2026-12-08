@@ -626,6 +626,12 @@ export function Flashcards({
           text: t('dict.deck.share.exported', { count: res.count, path: res.path }),
           setId: set.id,
         })
+      else if (res.status === 'tooBig')
+        setShareNotice({
+          text: t(`dict.deck.share.exportTooBig.${res.code}`),
+          error: true,
+          setId: set.id,
+        })
       else if (res.status === 'error')
         setShareNotice({ text: t('dict.deck.share.exportFailed'), error: true, setId: set.id })
     } catch {

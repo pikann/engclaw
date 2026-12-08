@@ -658,3 +658,38 @@ describe('sharing a set as a file (ENGC-279)', () => {
     expect(deck.cards(deck.defaultSetId()).map((c) => c.text)).toEqual(['inspect'])
   })
 })
+
+describe('importing many cards (ENGC-279 review)', () => {
+  it('matches cards that differ only in case, also within one import', () => {
+    deck.addCard({ text: 'Break the ice', kind: 'idiom', language: 'en' })
+    const cards = [
+      { text: 'break the ice', kind: 'idiom' as const, language: 'en' },
+      { text: 'New one', kind: 'phrase' as const, language: 'en' },
+      { text: 'new ONE', kind: 'phrase' as const, language: 'en' },
+    ]
+    expect(deck.importPreview(cards)).toEqual({ fresh: 2, existing: 1 })
+    expect(deck.importSet('Batch', cards)).toMatchObject({ created: 1, linked: 2 })
+    expect(
+      deck
+        .cards()
+        .map((c) => c.text)
+        .sort(),
+    ).toEqual(['Break the ice', 'New one'])
+  })
+
+  it('previews and imports 5,000 cards into a deck of 5,000 quickly', () => {
+    const phrases = (prefix: string) =>
+      Array.from({ length: 5000 }, (_, i) => ({
+        text: `${prefix} ${i}`,
+        kind: 'phrase' as const,
+        language: 'en',
+      }))
+    deck.importSet('Mine', phrases('mine'))
+    const theirs = phrases('Theirs')
+    const started = performance.now()
+    expect(deck.importPreview(theirs)).toEqual({ fresh: 5000, existing: 0 })
+    expect(deck.importSet('Theirs', theirs).created).toBe(5000)
+    // A scan per card took several seconds here; a lookup takes well under one.
+    expect(performance.now() - started).toBeLessThan(3000)
+  })
+})

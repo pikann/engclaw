@@ -1021,6 +1021,10 @@
         "exported_one": "Exported {{count}} card to {{path}}.",
         "exported_other": "Exported {{count}} cards to {{path}}.",
         "exportFailed": "Couldn't export the set.",
+        "exportTooBig": {
+          "TOO_MANY_ROWS": "This set has more than 5,000 cards, so it can't be imported from a file. Split it into smaller sets to share it.",
+          "TOO_LARGE": "This set's file would be larger than 5 MB, so it can't be imported. Split it into smaller sets to share it."
+        },
         "import": "Import set",
         "importTitle": "Import a set",
         "importHint": "The cards become a new set. Cards you already have keep your notes and progress.",
@@ -1052,6 +1056,7 @@
         "importedExisting_one": "{{count}} was already in your cards.",
         "importedExisting_other": "{{count}} were already in your cards.",
         "failed": "Couldn't import the set. Open the file again.",
+        "noValidRows": "None of the rows in this file can be a card. Fix the rows below and open the file again.",
         "error": {
           "EMPTY": "This file has no cards.",
           "TOO_LARGE": "This file is too large. A set file can be up to 5 MB.",

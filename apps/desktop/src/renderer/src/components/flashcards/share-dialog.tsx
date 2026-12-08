@@ -103,6 +103,11 @@ export function ImportSetDialog({
                 </li>
               )}
             </ul>
+            {preview.cards === 0 && (
+              <p role="alert" className="text-destructive text-sm" data-testid="deck-import-none">
+                {t('dict.deck.share.noValidRows')}
+              </p>
+            )}
             {preview.skippedTotal > 0 && (
               <div className="space-y-1 text-sm" data-testid="deck-import-skipped">
                 <p className="font-medium">
@@ -132,7 +137,7 @@ export function ImportSetDialog({
               </Button>
               <Button
                 type="submit"
-                disabled={!name.trim() || busy || failed}
+                disabled={!name.trim() || busy || failed || preview.cards === 0}
                 data-testid="deck-import-save"
               >
                 {t('dict.deck.share.save')}
