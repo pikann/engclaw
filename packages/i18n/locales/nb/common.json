@@ -1250,6 +1250,27 @@
         "balanced": "Anbefalt. Noen markerte lyder var egentlig greie.",
         "detailed": "Flere markerte lyder, og flere av dem var greie."
       }
+    },
+    "grammar": {
+      "checking": "Sjekker grammatikk …",
+      "failed": "Grammatikken ble ikke sjekket.",
+      "retry": "Prøv igjen",
+      "error": {
+        "NO_PROVIDER": "Konfigurer en KI-leverandør først.",
+        "UNAUTHORIZED": "KI-leverandøren avviste nøkkelen.",
+        "RATE_LIMIT": "KI-leverandøren er opptatt. Vent litt.",
+        "QUOTA": "KI-bruken din er oppbrukt for nå.",
+        "TIMEOUT": "KI-leverandøren brukte for lang tid.",
+        "FAILED": "Noe gikk galt."
+      },
+      "good": "Ser bra ut",
+      "title": "Grammatikk",
+      "titleNatural": "Si det mer naturlig",
+      "correctBody": "Grammatikken din er riktig.",
+      "natural": "Mer naturlige måter å si det på",
+      "hear": "Hør «{{text}}»",
+      "settingLabel": "Tilbakemelding på grammatikk",
+      "settingHint": "Etter hver melding vises hva som bør rettes, og mer naturlige måter å si det på. Bruker KI-leverandøren din."
     }
   },
   "skipToContent": "Hopp til hovedinnhold",

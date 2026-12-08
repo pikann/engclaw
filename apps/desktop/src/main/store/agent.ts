@@ -4,6 +4,7 @@ import {
   AgentMessage as MessageShape,
   type AgentConversation,
   type AgentMessage,
+  type GrammarFeedback,
   type PronunciationFinding,
 } from '@engclaw/ipc-contract'
 
@@ -17,7 +18,7 @@ interface Row {
 }
 
 /** What is kept about a spoken or corrected message, beside its text. */
-export type MessageSpeech = Pick<AgentMessage, 'findings' | 'edited'>
+export type MessageSpeech = Pick<AgentMessage, 'findings' | 'edited' | 'grammar'>
 
 /** Stored cards are re-validated on read; anything that no longer fits the schema is dropped. */
 function parseCards(json: string): AgentCard[] {
@@ -33,7 +34,7 @@ function parseCards(json: string): AgentCard[] {
   }
 }
 
-const StoredSpeech = MessageShape.pick({ findings: true, edited: true })
+const StoredSpeech = MessageShape.pick({ findings: true, edited: true, grammar: true })
 
 function parseSpeech(json: string | null): MessageSpeech {
   try {
@@ -107,6 +108,15 @@ export class AgentStore {
   }
 
   setFindings(conversationId: string, id: number, findings: PronunciationFinding[]): void {
+    this.updateSpeech(conversationId, id, { findings })
+  }
+
+  setGrammar(conversationId: string, id: number, grammar: GrammarFeedback): void {
+    this.updateSpeech(conversationId, id, { grammar })
+  }
+
+  /** Merges into what is kept about a learner message; nothing happens to any other message. */
+  private updateSpeech(conversationId: string, id: number, patch: MessageSpeech): void {
     const row = this.db
       .prepare(
         "SELECT speech FROM agent_message WHERE conversation_id = ? AND id = ? AND role = 'user'",
@@ -115,7 +125,7 @@ export class AgentStore {
     if (!row) return
     this.db
       .prepare('UPDATE agent_message SET speech = ? WHERE id = ?')
-      .run(JSON.stringify({ ...parseSpeech(row.speech), findings }), id)
+      .run(JSON.stringify({ ...parseSpeech(row.speech), ...patch }), id)
   }
 
   messages(conversationId: string): AgentMessage[] {

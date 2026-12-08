@@ -40,6 +40,8 @@ function Transcript({
   editing,
   english,
   marking,
+  grammar,
+  language,
   actions,
 }: {
   messages: ConverseMessage[]
@@ -47,6 +49,8 @@ function Transcript({
   editing: Editing | null
   english: boolean
   marking: boolean
+  grammar: boolean
+  language: string
   actions: LearnerActions
 }) {
   const { t } = useTranslation()
@@ -74,6 +78,8 @@ function Transcript({
                 editing={editing}
                 english={english}
                 marking={marking}
+                grammar={grammar}
+                language={language}
                 actions={actions}
               />
             ) : (
@@ -139,6 +145,7 @@ export function ConverseScreen() {
   const language = useLearningLanguage()
   const [captions, setCaptions] = useState(true)
   const [marking, setMarking] = useState(true)
+  const [grammar, setGrammar] = useState(true)
   const [announce, setAnnounce] = useState('')
   const [modelsOpen, setModelsOpen] = useState(false)
   const [configured, setConfigured] = useState<boolean | null>(null)
@@ -158,6 +165,7 @@ export function ConverseScreen() {
     void window.engclaw.app.getSettings().then((s) => {
       setCaptions(s.captionsVisible)
       setMarking(s.pronunciationFeedback !== 'off')
+      setGrammar(s.grammarFeedback)
     })
     void window.engclaw.llm.status().then((s) => setConfigured(s.kind !== 'none'))
   }, [])
@@ -200,6 +208,7 @@ export function ConverseScreen() {
     sendPlain: (text) => void c.sendEditPlain(text),
     keepEditing: c.editText,
     cancelEdit: c.closeEdit,
+    retryGrammar: c.retryGrammar,
   }
 
   return (
@@ -312,6 +321,8 @@ export function ConverseScreen() {
               editing={c.editing}
               english={language === 'en'}
               marking={marking}
+              grammar={grammar}
+              language={language}
               actions={actions}
             />
           ) : (

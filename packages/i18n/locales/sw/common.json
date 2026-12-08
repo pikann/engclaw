@@ -1250,6 +1250,27 @@
         "balanced": "Inapendekezwa. Baadhi ya sauti zilizowekwa alama zilikuwa sawa.",
         "detailed": "Sauti nyingi zaidi zinawekwa alama, na nyingi zaidi kati yake zilikuwa sawa."
       }
+    },
+    "grammar": {
+      "checking": "Inakagua sarufi…",
+      "failed": "Sarufi haikukaguliwa.",
+      "retry": "Jaribu tena",
+      "error": {
+        "NO_PROVIDER": "Weka mtoa huduma wa AI kwanza.",
+        "UNAUTHORIZED": "Mtoa huduma wa AI amekataa ufunguo.",
+        "RATE_LIMIT": "Mtoa huduma wa AI ana shughuli nyingi. Subiri kidogo.",
+        "QUOTA": "Matumizi yako ya AI yameisha kwa sasa.",
+        "TIMEOUT": "Mtoa huduma wa AI amechukua muda mrefu mno.",
+        "FAILED": "Hitilafu imetokea."
+      },
+      "good": "Inaonekana vizuri",
+      "title": "Sarufi",
+      "titleNatural": "Sema kwa njia ya kawaida zaidi",
+      "correctBody": "Sarufi yako ni sahihi.",
+      "natural": "Njia za kawaida zaidi za kusema",
+      "hear": "Sikiliza “{{text}}”",
+      "settingLabel": "Maoni ya sarufi",
+      "settingHint": "Baada ya kila ujumbe, huonyesha cha kurekebisha na njia za kawaida zaidi za kusema. Hutumia mtoa huduma wako wa AI."
     }
   },
   "skipToContent": "Ruka hadi maudhui makuu",

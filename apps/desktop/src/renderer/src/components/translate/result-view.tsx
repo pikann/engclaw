@@ -145,7 +145,13 @@ function Heading({ children }: { children: React.ReactNode }) {
 }
 
 /** Removed text is struck through and added text underlined, each also named for screen readers. */
-function Change({ kind, children }: { kind: 'removed' | 'added'; children: React.ReactNode }) {
+export function Change({
+  kind,
+  children,
+}: {
+  kind: 'removed' | 'added'
+  children: React.ReactNode
+}) {
   const { t } = useTranslation()
   const Tag = kind === 'removed' ? 'del' : 'ins'
   return (

@@ -1304,6 +1304,27 @@
         "balanced": "Zalecane. Niektóre oznaczone dźwięki były w rzeczywistości dobre.",
         "detailed": "Więcej oznaczonych dźwięków i więcej wśród nich dobrych."
       }
+    },
+    "grammar": {
+      "checking": "Sprawdzanie gramatyki…",
+      "failed": "Gramatyka nie została sprawdzona.",
+      "retry": "Spróbuj ponownie",
+      "error": {
+        "NO_PROVIDER": "Najpierw skonfiguruj dostawcę AI.",
+        "UNAUTHORIZED": "Dostawca AI odrzucił klucz.",
+        "RATE_LIMIT": "Dostawca AI jest zajęty. Poczekaj chwilę.",
+        "QUOTA": "Na razie wykorzystano limit AI.",
+        "TIMEOUT": "Dostawca AI odpowiadał zbyt długo.",
+        "FAILED": "Coś poszło nie tak."
+      },
+      "good": "Wygląda dobrze",
+      "title": "Gramatyka",
+      "titleNatural": "Powiedz to naturalniej",
+      "correctBody": "Twoja gramatyka jest poprawna.",
+      "natural": "Bardziej naturalne sformułowania",
+      "hear": "Odsłuchaj „{{text}}”",
+      "settingLabel": "Uwagi o gramatyce",
+      "settingHint": "Po każdej wiadomości pokazuje, co poprawić, i bardziej naturalne sformułowania. Korzysta z Twojego dostawcy AI."
     }
   },
   "skipToContent": "Przejdź do głównej treści",

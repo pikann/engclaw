@@ -1250,6 +1250,27 @@
         "balanced": "Rekommenderas. Vissa markerade ljud var egentligen bra.",
         "detailed": "Fler markerade ljud, och fler av dem var bra."
       }
+    },
+    "grammar": {
+      "checking": "Kontrollerar grammatiken …",
+      "failed": "Grammatiken kontrollerades inte.",
+      "retry": "Försök igen",
+      "error": {
+        "NO_PROVIDER": "Konfigurera en AI-leverantör först.",
+        "UNAUTHORIZED": "AI-leverantören avvisade nyckeln.",
+        "RATE_LIMIT": "AI-leverantören är upptagen. Vänta en stund.",
+        "QUOTA": "Din AI-användning är slut för tillfället.",
+        "TIMEOUT": "AI-leverantören tog för lång tid på sig.",
+        "FAILED": "Något gick fel."
+      },
+      "good": "Ser bra ut",
+      "title": "Grammatik",
+      "titleNatural": "Säg det mer naturligt",
+      "correctBody": "Din grammatik är rätt.",
+      "natural": "Naturligare sätt att säga det",
+      "hear": "Lyssna på ”{{text}}”",
+      "settingLabel": "Återkoppling på grammatik",
+      "settingHint": "Visar efter varje meddelande vad som behöver rättas och naturligare sätt att säga det. Använder din AI-leverantör."
     }
   },
   "skipToContent": "Hoppa till huvudinnehållet",

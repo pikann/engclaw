@@ -1277,6 +1277,27 @@
         "balanced": "Ieteicams. Dažas atzīmētās skaņas patiesībā bija labas.",
         "detailed": "Vairāk atzīmētu skaņu, un vairāk no tām bija labas."
       }
+    },
+    "grammar": {
+      "checking": "Pārbauda gramatiku…",
+      "failed": "Gramatika netika pārbaudīta.",
+      "retry": "Mēģināt vēlreiz",
+      "error": {
+        "NO_PROVIDER": "Vispirms iestatiet MI nodrošinātāju.",
+        "UNAUTHORIZED": "MI nodrošinātājs noraidīja atslēgu.",
+        "RATE_LIMIT": "MI nodrošinātājs ir aizņemts. Mazliet uzgaidiet.",
+        "QUOTA": "Jūsu MI lietojums pagaidām ir izsmelts.",
+        "TIMEOUT": "MI nodrošinātājam vajadzēja pārāk ilgu laiku.",
+        "FAILED": "Radās kļūda."
+      },
+      "good": "Izskatās labi",
+      "title": "Gramatika",
+      "titleNatural": "Sakiet to dabiskāk",
+      "correctBody": "Jūsu gramatika ir pareiza.",
+      "natural": "Dabiskāki izteiksmes veidi",
+      "hear": "Klausīties “{{text}}”",
+      "settingLabel": "Gramatikas atgriezeniskā saite",
+      "settingHint": "Pēc katras ziņas parāda, ko labot, un dabiskākus izteiksmes veidus. Izmanto jūsu MI nodrošinātāju."
     }
   },
   "skipToContent": "Pāriet uz galveno saturu",

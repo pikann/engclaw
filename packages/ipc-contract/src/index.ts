@@ -901,6 +901,23 @@ export const AgentCard = z.discriminatedUnion('type', [
     .strict(),
 ])
 export type AgentCard = z.infer<typeof AgentCard>
+/** Grammar and wording feedback on one learner message in Converse (ENGC-278). */
+export const GrammarFeedback = z.object({
+  /** The message with its mistakes fixed; the same text when there were none. */
+  corrected: z.string().min(1).max(2000),
+  /** Nothing needed fixing. Punctuation and capitals are not counted: speech has none. */
+  alreadyCorrect: z.boolean(),
+  /** One short reason per change, in the app language. */
+  reasons: z.array(z.object({ before: z.string(), after: z.string(), reason: z.string() })).max(10),
+  /** More natural ways to say it, each labelled with its tone; none when it already sounds natural. */
+  rewrites: z
+    .array(z.object({ label: z.string(), text: z.string().min(1), note: z.string() }))
+    .max(2),
+  /** Only the corrected text is available: the reply could not be read. */
+  fallback: z.boolean(),
+})
+export type GrammarFeedback = z.infer<typeof GrammarFeedback>
+
 export const AgentMessage = z.object({
   id: z.number().int(),
   role: z.enum(['user', 'assistant']),
@@ -911,6 +928,8 @@ export const AgentMessage = z.object({
   findings: z.array(PronunciationFinding).max(CONVERSE_MAX_FINDINGS).optional(),
   /** The learner corrected what was transcribed. */
   edited: z.boolean().optional(),
+  /** Grammar and wording feedback, once it was checked. */
+  grammar: GrammarFeedback.optional(),
 })
 export type AgentMessage = z.infer<typeof AgentMessage>
 
@@ -1548,6 +1567,8 @@ export const AppSettings = z.object({
   captionsVisible: z.boolean().default(true),
   /** Converse: how much pronunciation is marked and coached. */
   pronunciationFeedback: PronunciationFeedback.default('balanced'),
+  /** Converse: check the grammar of each message and suggest more natural ways to say it. */
+  grammarFeedback: z.boolean().default(true),
   /** Translate: keep recent translations and corrections on this computer. */
   saveTranslations: z.boolean().default(true),
   /** Friendly "star us on GitHub" reminder: how often it was shown and whether it is finished. */
@@ -1669,6 +1690,24 @@ export const TranslateResult = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(false), code: TranslateErrorCode, detail: FailureDetail }),
 ])
 export type TranslateResult = z.infer<typeof TranslateResult>
+
+/** Checks the grammar and wording of something the learner said in Converse (ENGC-278). */
+export const GrammarCheckRequest = z
+  .object({
+    requestId: RequestId,
+    text: z.string().trim().min(1).max(2000),
+    language: LearningLanguage,
+    /** The stored message the feedback is kept with, so a reopened conversation still shows it. */
+    conversationId: z.string().min(1).max(64).optional(),
+    messageId: z.number().int().positive().optional(),
+  })
+  .strict()
+export type GrammarCheckRequest = z.infer<typeof GrammarCheckRequest>
+export const GrammarCheckResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), feedback: GrammarFeedback }),
+  z.object({ ok: z.literal(false), code: TranslateErrorCode, detail: FailureDetail }),
+])
+export type GrammarCheckResult = z.infer<typeof GrammarCheckResult>
 
 /** Longest text the analysis accepts; longer text is answered with `TOO_LONG` (ENGC-266). */
 export const ANALYZE_MAX_CHARS = 2000
@@ -2072,6 +2111,8 @@ export const IPC = {
   agentCancel: 'agent:cancel',
   agentMessages: 'agent:messages',
   agentFindings: 'agent:findings',
+  agentGrammar: 'agent:grammar',
+  agentGrammarCancel: 'agent:grammarCancel',
   agentSimilarWords: 'agent:similarWords',
   agentList: 'agent:list',
   agentEvent: 'agent:event',
@@ -2292,6 +2333,8 @@ export const invokeChannels = {
   [IPC.agentCancel]: { request: AgentCancelRequest, response: z.null() },
   [IPC.agentMessages]: { request: AgentMessagesRequest, response: z.array(AgentMessage) },
   [IPC.agentFindings]: { request: AgentFindingsRequest, response: z.null() },
+  [IPC.agentGrammar]: { request: GrammarCheckRequest, response: GrammarCheckResult },
+  [IPC.agentGrammarCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.agentSimilarWords]: {
     request: SimilarWordsRequest,
     response: z.array(SimilarWordSuggestion).max(5),
@@ -2538,6 +2581,8 @@ export interface EngclawApi {
     cancel(req: z.infer<typeof AgentCancelRequest>): Promise<null>
     messages(req: z.infer<typeof AgentMessagesRequest>): Promise<AgentMessage[]>
     findings(req: AgentFindingsRequest): Promise<null>
+    grammar(req: GrammarCheckRequest): Promise<GrammarCheckResult>
+    grammarCancel(requestId: string): Promise<null>
     similarWords(req: z.infer<typeof SimilarWordsRequest>): Promise<SimilarWordSuggestion[]>
     list(): Promise<AgentConversation[]>
     onEvent(cb: (e: AgentEvent) => void): () => void

@@ -1250,6 +1250,27 @@
         "balanced": "Suositus. Osa merkityistä äänteistä oli oikeasti kunnossa.",
         "detailed": "Enemmän merkittyjä äänteitä, ja useampi niistä oli kunnossa."
       }
+    },
+    "grammar": {
+      "checking": "Tarkistetaan kielioppia…",
+      "failed": "Kielioppia ei tarkistettu.",
+      "retry": "Yritä uudelleen",
+      "error": {
+        "NO_PROVIDER": "Määritä ensin tekoälypalvelu.",
+        "UNAUTHORIZED": "Tekoälypalvelu hylkäsi avaimen.",
+        "RATE_LIMIT": "Tekoälypalvelu on varattu. Odota hetki.",
+        "QUOTA": "Tekoälyn käyttösi on toistaiseksi lopussa.",
+        "TIMEOUT": "Tekoälypalvelulla kesti liian kauan.",
+        "FAILED": "Jokin meni vikaan."
+      },
+      "good": "Näyttää hyvältä",
+      "title": "Kielioppi",
+      "titleNatural": "Sano se luontevammin",
+      "correctBody": "Kielioppisi on oikein.",
+      "natural": "Luontevampia tapoja sanoa se",
+      "hear": "Kuuntele ”{{text}}”",
+      "settingLabel": "Kielioppipalaute",
+      "settingHint": "Näyttää jokaisen viestin jälkeen, mitä korjata, ja luontevampia tapoja sanoa se. Käyttää tekoälypalveluasi."
     }
   },
   "skipToContent": "Siirry pääsisältöön",

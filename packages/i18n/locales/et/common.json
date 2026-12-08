@@ -1250,6 +1250,27 @@
         "balanced": "Soovitatav. Mõned märgitud häälikud olid tegelikult korras.",
         "detailed": "Rohkem märgitud häälikuid ja rohkem neist olid korras."
       }
+    },
+    "grammar": {
+      "checking": "Grammatika kontrollimine…",
+      "failed": "Grammatikat ei kontrollitud.",
+      "retry": "Proovi uuesti",
+      "error": {
+        "NO_PROVIDER": "Seadista kõigepealt TI-teenusepakkuja.",
+        "UNAUTHORIZED": "TI-teenusepakkuja lükkas võtme tagasi.",
+        "RATE_LIMIT": "TI-teenusepakkuja on hõivatud. Oota hetk.",
+        "QUOTA": "Sinu TI kasutus on praegu otsas.",
+        "TIMEOUT": "TI-teenusepakkujal läks liiga kaua.",
+        "FAILED": "Midagi läks valesti."
+      },
+      "good": "Tundub hea",
+      "title": "Grammatika",
+      "titleNatural": "Ütle seda loomulikumalt",
+      "correctBody": "Sinu grammatika on õige.",
+      "natural": "Loomulikumad väljendusviisid",
+      "hear": "Kuula „{{text}}“",
+      "settingLabel": "Grammatika tagasiside",
+      "settingHint": "Näitab pärast iga sõnumit, mida parandada, ja loomulikumaid väljendusviise. Kasutab sinu TI-teenusepakkujat."
     }
   },
   "skipToContent": "Liigu põhisisu juurde",

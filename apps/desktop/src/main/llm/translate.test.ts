@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
+import { GrammarCheckResult, TranslateRequest, TranslateResult } from '@engclaw/ipc-contract'
 import type { FetchLike, ProviderConfig } from './provider'
 import { knownLanguage, Translator } from './translate'
 
@@ -464,5 +464,111 @@ describe('request contract', () => {
     expect(TranslateRequest.safeParse({ ...sentence, text: 'a'.repeat(5000) }).success).toBe(true)
     expect(TranslateRequest.safeParse({ ...sentence, text: 'a'.repeat(5001) }).success).toBe(false)
     expect(TranslateRequest.safeParse({ ...sentence, text: '   ' }).success).toBe(false)
+  })
+})
+
+describe('grammar feedback on something said in Converse', () => {
+  const said = (text: string) => ({ requestId: 'g1', text, language: 'en' as const })
+  const reply = (value: object) => completion(JSON.stringify(value))
+
+  it('returns the corrected message, a reason per change and natural rewrites', async () => {
+    const { translator, body } = setup(
+      reply({
+        corrected: 'yesterday I went to the market',
+        reasons: [{ before: 'go', after: 'went', reason: 'Quá khứ.' }],
+        rewrites: [
+          { label: 'Tự nhiên', text: 'I went to the market yesterday', note: 'Hay dùng.' },
+        ],
+      }),
+    )
+    const result = await translator.grammar(said('yesterday I go to the market'))
+    expect(GrammarCheckResult.parse(result)).toEqual(result)
+    expect(result).toEqual({
+      ok: true,
+      feedback: {
+        corrected: 'yesterday I went to the market',
+        alreadyCorrect: false,
+        reasons: [{ before: 'go', after: 'went', reason: 'Quá khứ.' }],
+        rewrites: [
+          { label: 'Tự nhiên', text: 'I went to the market yesterday', note: 'Hay dùng.' },
+        ],
+        fallback: false,
+      },
+    })
+    const system = String(body().messages[0].content)
+    expect(system).toMatch(/spoken/i)
+    expect(system).toMatch(/punctuation/i)
+    expect(system).toMatch(/only when/i)
+  })
+
+  it('does not count added punctuation or capitals as a mistake in speech', async () => {
+    const { translator } = setup(
+      reply({
+        corrected: 'I like mangoes because they are sweet.',
+        reasons: [{ before: '', after: '.', reason: 'Dấu chấm.' }],
+        rewrites: [],
+      }),
+    )
+    const result = await translator.grammar(said('i like mangoes because they are sweet'))
+    expect(result).toMatchObject({
+      ok: true,
+      feedback: {
+        corrected: 'i like mangoes because they are sweet',
+        alreadyCorrect: true,
+        reasons: [],
+        rewrites: [],
+      },
+    })
+  })
+
+  it('keeps rewrites for a message that is correct but could sound more natural', async () => {
+    const { translator } = setup(
+      reply({
+        corrected: 'I am very hungry now',
+        reasons: [],
+        rewrites: [{ label: 'Casual', text: "I'm starving", note: '' }],
+      }),
+    )
+    expect(await translator.grammar(said('I am very hungry now'))).toMatchObject({
+      ok: true,
+      feedback: { alreadyCorrect: true, rewrites: [{ text: "I'm starving" }] },
+    })
+  })
+
+  it('corrects a single word as a sentence, never as a spelling check', async () => {
+    const { translator, body } = setup(reply({ corrected: 'Yes', reasons: [], rewrites: [] }))
+    expect(await translator.grammar(said('Yes'))).toMatchObject({
+      ok: true,
+      feedback: { alreadyCorrect: true },
+    })
+    expect(String(body().messages[0].content)).not.toMatch(/spelling of one/)
+  })
+
+  it('reports failures with their code instead of hiding them', async () => {
+    const { translator } = setup(new Response('{"error":{"message":"quota"}}', { status: 402 }))
+    expect(await translator.grammar(said('I goes home'))).toEqual({ ok: false, code: 'QUOTA' })
+  })
+
+  it('needs a provider', async () => {
+    const translator = new Translator({
+      loadConfig: () => null,
+      fetch: vi.fn<FetchLike>(),
+      appLanguage: () => 'en',
+    })
+    expect(await translator.grammar(said('I goes home'))).toEqual({
+      ok: false,
+      code: 'NO_PROVIDER',
+    })
+  })
+
+  it('can be cancelled', async () => {
+    const translator = new Translator({
+      loadConfig: () => config,
+      fetch: hanging,
+      appLanguage: () => 'en',
+    })
+    const running = translator.grammar(said('I goes home'))
+    translator.cancel('g1')
+    expect(await running).toEqual({ ok: false, code: 'CANCELLED' })
   })
 })

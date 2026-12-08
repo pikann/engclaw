@@ -7,7 +7,8 @@ import type {
   SpeechSummary,
 } from '@engclaw/ipc-contract'
 import { classifyMicError, micGuidance, playPcm, Recorder, type MicErrorReason } from '@/lib/audio'
-import { converseReducer, initialConverse, localId } from '@/lib/converse'
+import { converseReducer, initialConverse, localId, worthGrammarCheck } from '@/lib/converse'
+import { visibleUserText } from '@/lib/ask-agent'
 import { textMatchesAudio } from '@engclaw/pronounce'
 import { checkPronunciation, tellFailureOnce } from '@/lib/pronunciation-check'
 
@@ -68,6 +69,8 @@ export function useConverse(platform: string) {
   const turnToken = useRef(0)
   const sending = useRef(false)
   const early = useRef<Exclude<AgentEvent, { type: 'tool' }>[]>([])
+  /** Grammar checks still running, so they can be stopped with the conversation. */
+  const grammarRuns = useRef(new Set<string>())
 
   const refreshList = useCallback(() => window.engclaw.agent.list().then(setConversations), [])
 
@@ -119,6 +122,50 @@ export function useConverse(platform: string) {
     [refreshList, speak],
   )
 
+  /**
+   * Grammar and wording feedback on a learner message (ENGC-278). Runs beside the reply, never in
+   * front of it, and a failure is shown on the message rather than dropped.
+   */
+  const checkGrammar = useCallback(
+    async (id: string, text: string, conversationId: string, messageId?: number) => {
+      const said = visibleUserText(text)
+      const { grammarFeedback } = await window.engclaw.app.getSettings()
+      if (!grammarFeedback || !worthGrammarCheck(said, language)) return
+      const requestId = crypto.randomUUID()
+      grammarRuns.current.add(requestId)
+      dispatch({ type: 'grammar', id, status: 'checking' })
+      const res = await window.engclaw.agent
+        .grammar({
+          requestId,
+          text: said,
+          language,
+          conversationId,
+          ...(messageId !== undefined ? { messageId } : {}),
+        })
+        .catch(() => ({ ok: false as const, code: 'FAILED' as const }))
+      grammarRuns.current.delete(requestId)
+      if (res.ok) dispatch({ type: 'grammar', id, feedback: res.feedback })
+      else if (res.code !== 'CANCELLED')
+        dispatch({ type: 'grammar', id, status: 'failed', code: res.code })
+    },
+    [language],
+  )
+
+  const stopGrammar = useCallback(() => {
+    for (const requestId of grammarRuns.current) void window.engclaw.agent.grammarCancel(requestId)
+    grammarRuns.current.clear()
+  }, [])
+
+  const retryGrammar = useCallback(
+    (id: string) => {
+      const { conversationId, messages } = stateRef.current
+      const message = messages.find((m) => m.id === id)
+      if (message && conversationId)
+        void checkGrammar(id, message.text, conversationId, message.serverId)
+    },
+    [checkGrammar],
+  )
+
   const closeEdit = useCallback(() => {
     if (editToken.current) void window.engclaw.inference.cancel({ requestId: editToken.current })
     editToken.current = null
@@ -146,6 +193,7 @@ export function useConverse(platform: string) {
     void refreshList()
     return () => {
       stopSpeaking()
+      stopGrammar()
       mine.current?.stop()
       if (editToken.current) void window.engclaw.inference.cancel({ requestId: editToken.current })
       const rec = recorder.current
@@ -155,7 +203,7 @@ export function useConverse(platform: string) {
       if (stateRef.current.requestId)
         void window.engclaw.agent.cancel({ requestId: stateRef.current.requestId })
     }
-  }, [refreshList, stopSpeaking])
+  }, [refreshList, stopSpeaking, stopGrammar])
 
   /**
    * Sends a learner message. A correction changes nothing on screen until it has been accepted,
@@ -207,9 +255,10 @@ export function useConverse(platform: string) {
       const buffered = early.current
       early.current = []
       for (const e of buffered) handleEvent(e)
+      void checkGrammar(id, text, res.conversationId, res.messageId)
       return true
     },
-    [handleEvent, forget, closeEdit],
+    [handleEvent, forget, closeEdit, checkGrammar],
   )
 
   const submit = useCallback((text: string) => deliver({ text }), [deliver])
@@ -422,19 +471,21 @@ export function useConverse(platform: string) {
   const open = useCallback(
     async (conversationId: string) => {
       stopSpeaking()
+      stopGrammar()
       forget()
       const messages = await window.engclaw.agent.messages({ conversationId })
       dispatch({ type: 'load', conversationId, messages })
     },
-    [stopSpeaking, forget],
+    [stopSpeaking, stopGrammar, forget],
   )
 
   const reset = useCallback(() => {
     stopSpeaking()
+    stopGrammar()
     forget()
     dispatch({ type: 'reset' })
     setNotice(null)
-  }, [stopSpeaking, forget])
+  }, [stopSpeaking, stopGrammar, forget])
 
   return {
     state,
@@ -461,6 +512,7 @@ export function useConverse(platform: string) {
     applyEdit,
     sendEditPlain: replaceWith,
     setFindings,
+    retryGrammar,
     playMine,
     stopMine,
     stopSpeaking,

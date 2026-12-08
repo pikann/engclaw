@@ -1223,6 +1223,27 @@
         "balanced": "推荐。部分被标记的音其实没问题。",
         "detailed": "标记更多的音，其中没问题的也更多。"
       }
+    },
+    "grammar": {
+      "checking": "正在检查语法…",
+      "failed": "未能检查语法。",
+      "retry": "重试",
+      "error": {
+        "NO_PROVIDER": "请先设置 AI 服务提供商。",
+        "UNAUTHORIZED": "AI 服务提供商拒绝了密钥。",
+        "RATE_LIMIT": "AI 服务提供商繁忙，请稍候。",
+        "QUOTA": "你目前的 AI 用量已用完。",
+        "TIMEOUT": "AI 服务提供商响应时间过长。",
+        "FAILED": "出了点问题。"
+      },
+      "good": "没问题",
+      "title": "语法",
+      "titleNatural": "说得更自然",
+      "correctBody": "你的语法是正确的。",
+      "natural": "更自然的说法",
+      "hear": "收听“{{text}}”",
+      "settingLabel": "语法反馈",
+      "settingHint": "每条消息后显示需要修改的地方和更自然的说法。使用你的 AI 服务提供商。"
     }
   },
   "skipToContent": "跳到主要内容",

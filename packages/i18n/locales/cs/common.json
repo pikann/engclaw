@@ -1304,6 +1304,27 @@
         "balanced": "Doporučeno. Některé označené hlásky byly ve skutečnosti v pořádku.",
         "detailed": "Více označených hlásek a více z nich bylo v pořádku."
       }
+    },
+    "grammar": {
+      "checking": "Kontroluji gramatiku…",
+      "failed": "Gramatika nebyla zkontrolována.",
+      "retry": "Zkusit znovu",
+      "error": {
+        "NO_PROVIDER": "Nejdřív nastavte poskytovatele AI.",
+        "UNAUTHORIZED": "Poskytovatel AI klíč odmítl.",
+        "RATE_LIMIT": "Poskytovatel AI je vytížený. Chvíli počkejte.",
+        "QUOTA": "Vaše využití AI je prozatím vyčerpané.",
+        "TIMEOUT": "Poskytovateli AI to trvalo příliš dlouho.",
+        "FAILED": "Něco se pokazilo."
+      },
+      "good": "Vypadá to dobře",
+      "title": "Gramatika",
+      "titleNatural": "Řekněte to přirozeněji",
+      "correctBody": "Gramatika je správně.",
+      "natural": "Přirozenější způsoby vyjádření",
+      "hear": "Přehrát „{{text}}“",
+      "settingLabel": "Zpětná vazba ke gramatice",
+      "settingHint": "Po každé zprávě ukáže, co opravit, a přirozenější způsoby vyjádření. Používá vašeho poskytovatele AI."
     }
   },
   "skipToContent": "Přeskočit na hlavní obsah",

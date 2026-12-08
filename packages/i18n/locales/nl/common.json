@@ -1250,6 +1250,27 @@
         "balanced": "Aanbevolen. Sommige gemarkeerde klanken waren eigenlijk goed.",
         "detailed": "Meer gemarkeerde klanken, en meer daarvan waren goed."
       }
+    },
+    "grammar": {
+      "checking": "Grammatica controleren…",
+      "failed": "De grammatica is niet gecontroleerd.",
+      "retry": "Opnieuw proberen",
+      "error": {
+        "NO_PROVIDER": "Stel eerst een AI-aanbieder in.",
+        "UNAUTHORIZED": "De AI-aanbieder heeft de sleutel geweigerd.",
+        "RATE_LIMIT": "De AI-aanbieder is bezet. Wacht even.",
+        "QUOTA": "Je AI-gebruik is voorlopig op.",
+        "TIMEOUT": "De AI-aanbieder deed er te lang over.",
+        "FAILED": "Er ging iets mis."
+      },
+      "good": "Ziet er goed uit",
+      "title": "Grammatica",
+      "titleNatural": "Zeg het natuurlijker",
+      "correctBody": "Je grammatica is goed.",
+      "natural": "Natuurlijkere formuleringen",
+      "hear": "‘{{text}}’ beluisteren",
+      "settingLabel": "Feedback op grammatica",
+      "settingHint": "Laat na elk bericht zien wat je kunt verbeteren en natuurlijkere formuleringen. Gebruikt je AI-aanbieder."
     }
   },
   "skipToContent": "Naar hoofdinhoud springen",
