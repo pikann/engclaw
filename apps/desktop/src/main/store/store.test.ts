@@ -157,6 +157,7 @@ describe('store', () => {
       wordImages: true,
       captionsVisible: true,
       pronunciationFeedback: 'balanced',
+      grammarFeedback: true,
       saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
@@ -181,6 +182,7 @@ describe('store', () => {
       wordImages: true,
       captionsVisible: false,
       pronunciationFeedback: 'balanced',
+      grammarFeedback: true,
       saveTranslations: true,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
@@ -423,6 +425,26 @@ describe('migrations', () => {
       )
       .run()
     expect(store.agent.messages('c').map((m) => m.cards)).toEqual([[card], [card], []])
+    store.db.close()
+  })
+
+  it('keeps grammar feedback with a learner message, beside what was kept about its speech', () => {
+    const store = openStore(':memory:')
+    store.agent.create('c', 1)
+    const id = store.agent.append('c', 'user', 'I go home', 2, [], { edited: true })
+    const reply = store.agent.append('c', 'assistant', 'Nice', 3)
+    const grammar = {
+      corrected: 'I went home',
+      alreadyCorrect: false,
+      reasons: [{ before: 'go', after: 'went', reason: 'Past tense.' }],
+      rewrites: [],
+      fallback: false,
+    }
+    store.agent.setGrammar('c', id, grammar)
+    store.agent.setGrammar('c', reply, grammar)
+    const [said, answer] = store.agent.messages('c')
+    expect(said).toMatchObject({ grammar, edited: true })
+    expect(answer!.grammar).toBeUndefined()
     store.db.close()
   })
 

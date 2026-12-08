@@ -1304,6 +1304,27 @@
         "balanced": "Rekomenduojama. Kai kurie pažymėti garsai iš tikrųjų buvo geri.",
         "detailed": "Daugiau pažymėtų garsų, ir daugiau jų buvo geri."
       }
+    },
+    "grammar": {
+      "checking": "Tikrinama gramatika…",
+      "failed": "Gramatika nepatikrinta.",
+      "retry": "Bandyti dar kartą",
+      "error": {
+        "NO_PROVIDER": "Pirmiausia nustatykite DI teikėją.",
+        "UNAUTHORIZED": "DI teikėjas atmetė raktą.",
+        "RATE_LIMIT": "DI teikėjas užimtas. Palaukite akimirką.",
+        "QUOTA": "Jūsų DI naudojimas kol kas išnaudotas.",
+        "TIMEOUT": "DI teikėjas užtruko per ilgai.",
+        "FAILED": "Kažkas nepavyko."
+      },
+      "good": "Atrodo gerai",
+      "title": "Gramatika",
+      "titleNatural": "Pasakykite natūraliau",
+      "correctBody": "Jūsų gramatika teisinga.",
+      "natural": "Natūralesni pasakymo būdai",
+      "hear": "Klausyti „{{text}}“",
+      "settingLabel": "Gramatikos atsiliepimai",
+      "settingHint": "Po kiekvienos žinutės parodo, ką pataisyti, ir natūralesnius pasakymo būdus. Naudoja jūsų DI teikėją."
     }
   },
   "skipToContent": "Pereiti prie pagrindinio turinio",

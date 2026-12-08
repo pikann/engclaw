@@ -1277,6 +1277,27 @@
         "balanced": "Recomendado. Alguns sons marcados na verdade estavam bons.",
         "detailed": "Mais sons marcados, e mais deles estavam bons."
       }
+    },
+    "grammar": {
+      "checking": "Verificando a gramática…",
+      "failed": "A gramática não foi verificada.",
+      "retry": "Tentar de novo",
+      "error": {
+        "NO_PROVIDER": "Configure um provedor de IA primeiro.",
+        "UNAUTHORIZED": "O provedor de IA recusou a chave.",
+        "RATE_LIMIT": "O provedor de IA está ocupado. Aguarde um momento.",
+        "QUOTA": "Seu uso de IA acabou por enquanto.",
+        "TIMEOUT": "O provedor de IA demorou demais.",
+        "FAILED": "Algo deu errado."
+      },
+      "good": "Está bom",
+      "title": "Gramática",
+      "titleNatural": "Diga de forma mais natural",
+      "correctBody": "Sua gramática está correta.",
+      "natural": "Formas mais naturais de dizer",
+      "hear": "Ouvir “{{text}}”",
+      "settingLabel": "Comentários de gramática",
+      "settingHint": "Depois de cada mensagem, mostra o que corrigir e formas mais naturais de dizer. Usa seu provedor de IA."
     }
   },
   "skipToContent": "Pular para o conteúdo principal",

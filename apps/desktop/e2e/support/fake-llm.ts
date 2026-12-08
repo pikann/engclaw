@@ -33,6 +33,20 @@ export type Scenario =
   /** 302 to another URL; the app refuses to follow redirects. */
   | { kind: 'redirect'; to?: string }
 
+/** An answer to a Converse grammar check (ENGC-278), which is a separate, non-streamed request. */
+export type GrammarScenario =
+  | {
+      kind: 'grammar'
+      corrected: string
+      reasons?: { before: string; after: string; reason: string }[]
+      rewrites?: { label: string; text: string; note?: string }[]
+      delayMs?: number
+    }
+  | { kind: 'status'; status: number; message?: string }
+
+/** How a grammar check is told apart from a turn of the conversation. */
+const GRAMMAR_MARK = 'You check something a learner'
+
 export interface RecordedRequest {
   method: string
   path: string
@@ -60,8 +74,10 @@ export class FakeLlm {
   modelsStatus = 200
   /** When set, `GET /models` answers 302 to this URL instead. */
   modelsRedirectTo: string | null = null
-  fallback: Scenario = { kind: 'reply', text: 'That sounds great. What did you build today?' }
+  fallback: Scenario = FakeLlm.defaultFallback()
   private queue: Scenario[] = []
+  /** Grammar checks take their own queue, so they never use up a reply meant for the conversation. */
+  private grammarQueue: GrammarScenario[] = []
   private server: Server | null = null
   private sockets = new Set<ServerResponse>()
   baseUrl = ''
@@ -80,8 +96,21 @@ export class FakeLlm {
     return this
   }
 
+  /** Queues answers for the next grammar checks; once empty, every check finds nothing to fix. */
+  enqueueGrammar(...s: GrammarScenario[]): this {
+    this.grammarQueue.push(...s)
+    return this
+  }
+
+  /** A fresh copy, so a spec that changes the fallback cannot change it for the next one. */
+  static defaultFallback(): Scenario {
+    return { kind: 'reply', text: 'That sounds great. What did you build today?' }
+  }
+
   reset(): void {
+    this.fallback = FakeLlm.defaultFallback()
     this.queue = []
+    this.grammarQueue = []
     this.requests.length = 0
     this.aborted = 0
     this.modelsStatus = 200
@@ -90,8 +119,20 @@ export class FakeLlm {
     this.sockets.clear()
   }
 
+  /** Turns of the conversation, without grammar checks. */
   get chats(): RecordedRequest[] {
-    return this.requests.filter((r) => r.path.endsWith('/chat/completions'))
+    return this.requests.filter(
+      (r) => r.path.endsWith('/chat/completions') && !FakeLlm.isGrammar(r),
+    )
+  }
+
+  get grammarChecks(): RecordedRequest[] {
+    return this.requests.filter((r) => r.path.endsWith('/chat/completions') && FakeLlm.isGrammar(r))
+  }
+
+  static isGrammar(r: RecordedRequest): boolean {
+    const system = r.body?.messages.find((m) => m.role === 'system')?.content
+    return typeof system === 'string' && system.includes(GRAMMAR_MARK)
   }
 
   /** Text of the user messages only (the system prompt mentions the analysis block itself). */
@@ -145,6 +186,9 @@ export class FakeLlm {
       return void res.end()
     }
 
+    if (FakeLlm.isGrammar(this.requests.at(-1)!))
+      return this.grammar(this.grammarQueue.shift(), body, res)
+
     this.sockets.add(res)
     let done = false
     res.on('close', () => {
@@ -153,6 +197,35 @@ export class FakeLlm {
     })
     await this.respond(this.queue.shift() ?? this.fallback, res)
     done = true
+  }
+
+  private async grammar(
+    s: GrammarScenario | undefined,
+    body: RecordedRequest['body'],
+    res: ServerResponse,
+  ): Promise<void> {
+    if (s?.kind === 'status') {
+      res.writeHead(s.status, { 'Content-Type': 'application/json' })
+      return void res.end(JSON.stringify({ error: { message: s.message ?? `HTTP ${s.status}` } }))
+    }
+    if (s?.delayMs) await sleep(s.delayMs)
+    // With nothing queued the text is said to be fine: it is sent back unchanged.
+    const said = (body?.messages.find((m) => m.role === 'user')?.content as string) ?? ''
+    const text = (JSON.parse(said.replace(/^Text: /, '')) as string) ?? ''
+    const content = JSON.stringify({
+      corrected: s?.corrected ?? text,
+      reasons: s?.reasons ?? [],
+      rewrites: s?.rewrites ?? [],
+    })
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(
+      JSON.stringify({
+        id: 'grammar',
+        created: 0,
+        model: body?.model ?? 'mock',
+        choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
+      }),
+    )
   }
 
   private async respond(s: Scenario, res: ServerResponse): Promise<void> {

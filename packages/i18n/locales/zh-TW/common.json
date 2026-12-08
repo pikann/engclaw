@@ -1223,6 +1223,27 @@
         "balanced": "建議使用。部分被標記的音其實沒問題。",
         "detailed": "標記更多的音，其中沒問題的也更多。"
       }
+    },
+    "grammar": {
+      "checking": "正在檢查文法…",
+      "failed": "未能檢查文法。",
+      "retry": "重試",
+      "error": {
+        "NO_PROVIDER": "請先設定 AI 服務供應商。",
+        "UNAUTHORIZED": "AI 服務供應商拒絕了金鑰。",
+        "RATE_LIMIT": "AI 服務供應商忙碌中，請稍候。",
+        "QUOTA": "你目前的 AI 用量已用完。",
+        "TIMEOUT": "AI 服務供應商回應時間過長。",
+        "FAILED": "發生問題。"
+      },
+      "good": "沒問題",
+      "title": "文法",
+      "titleNatural": "說得更自然",
+      "correctBody": "你的文法是正確的。",
+      "natural": "更自然的說法",
+      "hear": "聆聽「{{text}}」",
+      "settingLabel": "文法回饋",
+      "settingHint": "每則訊息後顯示需要修改的地方和更自然的說法。使用你的 AI 服務供應商。"
     }
   },
   "skipToContent": "跳到主要內容",

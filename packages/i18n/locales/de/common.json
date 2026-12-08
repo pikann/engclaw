@@ -1250,6 +1250,27 @@
         "balanced": "Empfohlen. Einige markierte Laute waren eigentlich in Ordnung.",
         "detailed": "Mehr markierte Laute, und mehr davon waren in Ordnung."
       }
+    },
+    "grammar": {
+      "checking": "Grammatik wird geprüft …",
+      "failed": "Die Grammatik wurde nicht geprüft.",
+      "retry": "Erneut versuchen",
+      "error": {
+        "NO_PROVIDER": "Richte zuerst einen KI-Anbieter ein.",
+        "UNAUTHORIZED": "Der KI-Anbieter hat den Schlüssel abgelehnt.",
+        "RATE_LIMIT": "Der KI-Anbieter ist ausgelastet. Warte einen Moment.",
+        "QUOTA": "Deine KI-Nutzung ist vorerst aufgebraucht.",
+        "TIMEOUT": "Der KI-Anbieter hat zu lange gebraucht.",
+        "FAILED": "Etwas ist schiefgelaufen."
+      },
+      "good": "Sieht gut aus",
+      "title": "Grammatik",
+      "titleNatural": "Natürlicher ausdrücken",
+      "correctBody": "Deine Grammatik ist richtig.",
+      "natural": "Natürlichere Formulierungen",
+      "hear": "„{{text}}“ anhören",
+      "settingLabel": "Grammatik-Feedback",
+      "settingHint": "Zeigt nach jeder Nachricht, was zu korrigieren ist, und natürlichere Formulierungen. Nutzt deinen KI-Anbieter."
     }
   },
   "skipToContent": "Zum Hauptinhalt springen",

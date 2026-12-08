@@ -1250,6 +1250,27 @@
         "balanced": "Anbefales. Nogle markerede lyde var faktisk fine.",
         "detailed": "Flere markerede lyde, og flere af dem var fine."
       }
+    },
+    "grammar": {
+      "checking": "Tjekker grammatik…",
+      "failed": "Grammatikken blev ikke tjekket.",
+      "retry": "Prøv igen",
+      "error": {
+        "NO_PROVIDER": "Konfigurer først en AI-udbyder.",
+        "UNAUTHORIZED": "AI-udbyderen afviste nøglen.",
+        "RATE_LIMIT": "AI-udbyderen har travlt. Vent lidt.",
+        "QUOTA": "Dit AI-forbrug er brugt op for nu.",
+        "TIMEOUT": "AI-udbyderen var for længe om det.",
+        "FAILED": "Noget gik galt."
+      },
+      "good": "Ser godt ud",
+      "title": "Grammatik",
+      "titleNatural": "Sig det mere naturligt",
+      "correctBody": "Din grammatik er korrekt.",
+      "natural": "Mere naturlige måder at sige det på",
+      "hear": "Hør “{{text}}”",
+      "settingLabel": "Feedback på grammatik",
+      "settingHint": "Efter hver besked vises, hvad der skal rettes, og mere naturlige måder at sige det på. Bruger din AI-udbyder."
     }
   },
   "skipToContent": "Gå til hovedindhold",

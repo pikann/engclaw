@@ -1304,6 +1304,27 @@
         "balanced": "Priporočeno. Nekateri označeni glasovi so bili v resnici v redu.",
         "detailed": "Več označenih glasov in več med njimi jih je bilo v redu."
       }
+    },
+    "grammar": {
+      "checking": "Preverjanje slovnice …",
+      "failed": "Slovnica ni bila preverjena.",
+      "retry": "Poskusi znova",
+      "error": {
+        "NO_PROVIDER": "Najprej nastavite ponudnika UI.",
+        "UNAUTHORIZED": "Ponudnik UI je zavrnil ključ.",
+        "RATE_LIMIT": "Ponudnik UI je zaseden. Počakajte trenutek.",
+        "QUOTA": "Vaša poraba UI je za zdaj izčrpana.",
+        "TIMEOUT": "Ponudnik UI je potreboval predolgo.",
+        "FAILED": "Prišlo je do napake."
+      },
+      "good": "Videti je dobro",
+      "title": "Slovnica",
+      "titleNatural": "Povejte bolj naravno",
+      "correctBody": "Vaša slovnica je pravilna.",
+      "natural": "Naravnejši načini izražanja",
+      "hear": "Poslušaj »{{text}}«",
+      "settingLabel": "Povratne informacije o slovnici",
+      "settingHint": "Po vsakem sporočilu pokaže, kaj popraviti, in naravnejše načine izražanja. Uporablja vašega ponudnika UI."
     }
   },
   "skipToContent": "Preskoči na glavno vsebino",

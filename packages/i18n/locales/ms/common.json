@@ -1223,6 +1223,27 @@
         "balanced": "Disyorkan. Sesetengah bunyi yang ditanda sebenarnya baik.",
         "detailed": "Lebih banyak bunyi ditanda, dan lebih banyak antaranya baik."
       }
+    },
+    "grammar": {
+      "checking": "Menyemak tatabahasa…",
+      "failed": "Tatabahasa tidak disemak.",
+      "retry": "Cuba lagi",
+      "error": {
+        "NO_PROVIDER": "Sediakan pembekal AI dahulu.",
+        "UNAUTHORIZED": "Pembekal AI menolak kunci.",
+        "RATE_LIMIT": "Pembekal AI sibuk. Tunggu sebentar.",
+        "QUOTA": "Penggunaan AI anda telah habis buat masa ini.",
+        "TIMEOUT": "Pembekal AI mengambil masa terlalu lama.",
+        "FAILED": "Sesuatu telah berlaku."
+      },
+      "good": "Nampak baik",
+      "title": "Tatabahasa",
+      "titleNatural": "Sebut dengan lebih semula jadi",
+      "correctBody": "Tatabahasa anda betul.",
+      "natural": "Cara menyebutnya dengan lebih semula jadi",
+      "hear": "Dengar “{{text}}”",
+      "settingLabel": "Maklum balas tatabahasa",
+      "settingHint": "Selepas setiap mesej, tunjukkan perkara yang perlu dibetulkan dan cara yang lebih semula jadi untuk menyebutnya. Menggunakan pembekal AI anda."
     }
   },
   "skipToContent": "Langkau ke kandungan utama",

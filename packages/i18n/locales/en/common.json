@@ -1254,6 +1254,27 @@
         "balanced": "Recommended. Some marked sounds will have been fine.",
         "detailed": "More marked sounds, and more of them will have been fine."
       }
+    },
+    "grammar": {
+      "checking": "Checking grammar…",
+      "failed": "Grammar wasn't checked.",
+      "retry": "Try again",
+      "error": {
+        "NO_PROVIDER": "Set up an AI provider first.",
+        "UNAUTHORIZED": "The AI provider refused the key.",
+        "RATE_LIMIT": "The AI provider is busy. Wait a moment.",
+        "QUOTA": "Your AI usage for now is used up.",
+        "TIMEOUT": "The AI provider took too long.",
+        "FAILED": "Something went wrong."
+      },
+      "good": "Looks good",
+      "title": "Grammar",
+      "titleNatural": "Say it more naturally",
+      "correctBody": "Your grammar is right.",
+      "natural": "More natural ways to say it",
+      "hear": "Hear “{{text}}”",
+      "settingLabel": "Grammar feedback",
+      "settingHint": "After each message, show what to fix and more natural ways to say it. Uses your AI provider."
     }
   },
   "skipToContent": "Skip to main content",

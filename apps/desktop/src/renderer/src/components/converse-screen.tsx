@@ -40,6 +40,8 @@ function Transcript({
   editing,
   english,
   marking,
+  grammar,
+  language,
   actions,
 }: {
   messages: ConverseMessage[]
@@ -47,6 +49,8 @@ function Transcript({
   editing: Editing | null
   english: boolean
   marking: boolean
+  grammar: boolean
+  language: string
   actions: LearnerActions
 }) {
   const { t } = useTranslation()
@@ -74,6 +78,8 @@ function Transcript({
                 editing={editing}
                 english={english}
                 marking={marking}
+                grammar={grammar}
+                language={language}
                 actions={actions}
               />
             ) : (
@@ -139,18 +145,22 @@ export function ConverseScreen() {
   const language = useLearningLanguage()
   const [captions, setCaptions] = useState(true)
   const [marking, setMarking] = useState(true)
+  const [grammar, setGrammar] = useState(true)
   const [announce, setAnnounce] = useState('')
   const [modelsOpen, setModelsOpen] = useState(false)
   const [configured, setConfigured] = useState<boolean | null>(null)
   const location = useLocation()
   const seeded = useRef(false)
-  const seed = (location.state as Partial<AskNavigationState> | null)?.askAgent
+  const asked = location.state as Partial<AskNavigationState> | null
+  const seed = asked?.askAgent
+  // Only a question the learner typed is graded; app-written questions are not theirs.
+  const learnerWrote = asked?.learnerWrote === true
 
   useEffect(() => {
     if (!seed || configured !== true || seeded.current) return
     seeded.current = true
     void navigate(location.pathname, { replace: true, state: null })
-    void c.sendText(seed)
+    void c.sendText(seed, { learnerWrote })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per navigation
   }, [seed, configured])
 
@@ -158,6 +168,7 @@ export function ConverseScreen() {
     void window.engclaw.app.getSettings().then((s) => {
       setCaptions(s.captionsVisible)
       setMarking(s.pronunciationFeedback !== 'off')
+      setGrammar(s.grammarFeedback)
     })
     void window.engclaw.llm.status().then((s) => setConfigured(s.kind !== 'none'))
   }, [])
@@ -200,6 +211,7 @@ export function ConverseScreen() {
     sendPlain: (text) => void c.sendEditPlain(text),
     keepEditing: c.editText,
     cancelEdit: c.closeEdit,
+    retryGrammar: c.retryGrammar,
   }
 
   return (
@@ -312,6 +324,8 @@ export function ConverseScreen() {
               editing={c.editing}
               english={language === 'en'}
               marking={marking}
+              grammar={grammar}
+              language={language}
               actions={actions}
             />
           ) : (

@@ -1277,6 +1277,27 @@
         "balanced": "Recommandé. Certains sons signalés étaient en fait corrects.",
         "detailed": "Plus de sons signalés, dont davantage étaient corrects."
       }
+    },
+    "grammar": {
+      "checking": "Vérification de la grammaire…",
+      "failed": "La grammaire n’a pas été vérifiée.",
+      "retry": "Réessayer",
+      "error": {
+        "NO_PROVIDER": "Configurez d’abord un fournisseur d’IA.",
+        "UNAUTHORIZED": "Le fournisseur d’IA a refusé la clé.",
+        "RATE_LIMIT": "Le fournisseur d’IA est occupé. Patientez un instant.",
+        "QUOTA": "Votre utilisation de l’IA est épuisée pour le moment.",
+        "TIMEOUT": "Le fournisseur d’IA a mis trop de temps.",
+        "FAILED": "Un problème est survenu."
+      },
+      "good": "C’est bon",
+      "title": "Grammaire",
+      "titleNatural": "Dites-le plus naturellement",
+      "correctBody": "Votre grammaire est correcte.",
+      "natural": "Des tournures plus naturelles",
+      "hear": "Écouter « {{text}} »",
+      "settingLabel": "Retour sur la grammaire",
+      "settingHint": "Après chaque message, indique ce qu’il faut corriger et des tournures plus naturelles. Utilise votre fournisseur d’IA."
     }
   },
   "skipToContent": "Aller au contenu principal",

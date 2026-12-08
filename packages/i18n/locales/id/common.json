@@ -1223,6 +1223,27 @@
         "balanced": "Disarankan. Sebagian bunyi yang ditandai sebenarnya sudah baik.",
         "detailed": "Lebih banyak bunyi ditandai, dan lebih banyak di antaranya sudah baik."
       }
+    },
+    "grammar": {
+      "checking": "Memeriksa tata bahasa…",
+      "failed": "Tata bahasa tidak diperiksa.",
+      "retry": "Coba lagi",
+      "error": {
+        "NO_PROVIDER": "Siapkan penyedia AI terlebih dahulu.",
+        "UNAUTHORIZED": "Penyedia AI menolak kunci.",
+        "RATE_LIMIT": "Penyedia AI sedang sibuk. Tunggu sebentar.",
+        "QUOTA": "Penggunaan AI Anda untuk saat ini sudah habis.",
+        "TIMEOUT": "Penyedia AI terlalu lama merespons.",
+        "FAILED": "Terjadi kesalahan."
+      },
+      "good": "Sudah bagus",
+      "title": "Tata bahasa",
+      "titleNatural": "Ucapkan dengan lebih alami",
+      "correctBody": "Tata bahasa Anda sudah benar.",
+      "natural": "Cara yang lebih alami untuk mengatakannya",
+      "hear": "Dengarkan “{{text}}”",
+      "settingLabel": "Masukan tata bahasa",
+      "settingHint": "Setelah setiap pesan, tampilkan apa yang perlu diperbaiki dan cara yang lebih alami untuk mengatakannya. Menggunakan penyedia AI Anda."
     }
   },
   "skipToContent": "Lompat ke konten utama",

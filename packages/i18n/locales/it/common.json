@@ -1277,6 +1277,27 @@
         "balanced": "Consigliato. Alcuni suoni segnati in realtà andavano bene.",
         "detailed": "Più suoni segnati, e di più andavano bene."
       }
+    },
+    "grammar": {
+      "checking": "Controllo della grammatica…",
+      "failed": "La grammatica non è stata controllata.",
+      "retry": "Riprova",
+      "error": {
+        "NO_PROVIDER": "Configura prima un provider IA.",
+        "UNAUTHORIZED": "Il provider IA ha rifiutato la chiave.",
+        "RATE_LIMIT": "Il provider IA è occupato. Attendi un momento.",
+        "QUOTA": "Per ora hai esaurito l’uso dell’IA.",
+        "TIMEOUT": "Il provider IA ha impiegato troppo tempo.",
+        "FAILED": "Qualcosa è andato storto."
+      },
+      "good": "Va bene",
+      "title": "Grammatica",
+      "titleNatural": "Dillo in modo più naturale",
+      "correctBody": "La tua grammatica è corretta.",
+      "natural": "Modi più naturali per dirlo",
+      "hear": "Ascolta «{{text}}»",
+      "settingLabel": "Feedback sulla grammatica",
+      "settingHint": "Dopo ogni messaggio mostra cosa correggere e modi più naturali per dirlo. Usa il tuo provider IA."
     }
   },
   "skipToContent": "Vai al contenuto principale",

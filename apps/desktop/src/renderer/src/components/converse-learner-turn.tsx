@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { wordSpans } from '@engclaw/pronounce'
 import type { PronunciationFinding } from '@engclaw/ipc-contract'
 import { ConverseEditor } from '@/components/converse-editor'
+import { ConverseGrammar } from '@/components/converse-grammar'
 import { ConverseSoundPanel } from '@/components/converse-sound-panel'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ export interface LearnerActions {
   sendPlain: (text: string) => void
   keepEditing: () => void
   cancelEdit: () => void
+  retryGrammar: (id: string) => void
 }
 
 /** The word of a finding as the learner's message writes it. */
@@ -138,6 +140,8 @@ export function ConverseLearnerTurn({
   editing,
   english,
   marking,
+  grammar,
+  language,
   actions,
 }: {
   message: ConverseMessage
@@ -149,6 +153,10 @@ export function ConverseLearnerTurn({
   english: boolean
   /** Pronunciation feedback is on. */
   marking: boolean
+  /** Grammar feedback is on. */
+  grammar: boolean
+  /** The learning language. */
+  language: string
   actions: LearnerActions
 }) {
   const { t } = useTranslation()
@@ -278,6 +286,13 @@ export function ConverseLearnerTurn({
             <ChevronDown aria-hidden="true" />
           </Button>
         ))}
+        {grammar && (
+          <ConverseGrammar
+            message={message}
+            language={language}
+            onRetry={() => actions.retryGrammar(message.id)}
+          />
+        )}
         {editable && (
           <Button
             ref={notSaid}

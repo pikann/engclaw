@@ -140,6 +140,7 @@ export function SettingsPanel() {
   const learningLanguage = useLearningLanguage()
   const silenceId = useId()
   const feedbackId = useId()
+  const grammarId = useId()
   const updatesId = useId()
   const imagesId = useId()
   const newCardsId = useId()
@@ -263,6 +264,18 @@ export function SettingsPanel() {
                       </ToggleGroup>
                     </SettingRow>
                   )}
+                  <SettingRow
+                    label={t('converse.grammar.settingLabel')}
+                    hint={t('converse.grammar.settingHint')}
+                    labelId={grammarId}
+                  >
+                    <Switch
+                      data-testid="setting-grammar"
+                      aria-labelledby={grammarId}
+                      checked={settings.grammarFeedback}
+                      onCheckedChange={(v) => void toggle('grammarFeedback', v)}
+                    />
+                  </SettingRow>
                   <SettingRow
                     label={t('settings.silenceAutoStop')}
                     hint={t('settings.silenceAutoStopHint')}

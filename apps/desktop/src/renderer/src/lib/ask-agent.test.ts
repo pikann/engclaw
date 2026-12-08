@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  learnerWroteQuestion,
+  ASK_KINDS,
   buildAskMessage,
   buildChapterAskMessage,
   visibleUserText,
@@ -124,5 +126,14 @@ describe('visibleUserText', () => {
   })
   it('leaves ordinary messages alone', () => {
     expect(visibleUserText('hello there')).toBe('hello there')
+  })
+})
+
+describe('learnerWroteQuestion', () => {
+  it('is true only for a question the learner typed, so only that one gets grammar feedback', () => {
+    expect(learnerWroteQuestion('free')).toBe(true)
+    for (const kind of ['meaning', 'usage', 'example', 'pronounce', 'mistakes'] as const)
+      expect(learnerWroteQuestion(kind)).toBe(false)
+    for (const kind of ASK_KINDS) expect(learnerWroteQuestion(kind)).toBe(false)
   })
 })

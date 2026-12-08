@@ -1277,6 +1277,27 @@
         "balanced": "Recomandat. Unele sunete marcate erau de fapt în regulă.",
         "detailed": "Mai multe sunete marcate, iar mai multe dintre ele erau în regulă."
       }
+    },
+    "grammar": {
+      "checking": "Se verifică gramatica…",
+      "failed": "Gramatica nu a fost verificată.",
+      "retry": "Încearcă din nou",
+      "error": {
+        "NO_PROVIDER": "Configurează mai întâi un furnizor IA.",
+        "UNAUTHORIZED": "Furnizorul IA a refuzat cheia.",
+        "RATE_LIMIT": "Furnizorul IA este ocupat. Așteaptă puțin.",
+        "QUOTA": "Utilizarea IA s-a epuizat deocamdată.",
+        "TIMEOUT": "Furnizorul IA a răspuns prea greu.",
+        "FAILED": "Ceva n-a mers bine."
+      },
+      "good": "Arată bine",
+      "title": "Gramatică",
+      "titleNatural": "Spune-o mai firesc",
+      "correctBody": "Gramatica ta este corectă.",
+      "natural": "Moduri mai firești de a spune",
+      "hear": "Ascultă „{{text}}”",
+      "settingLabel": "Feedback de gramatică",
+      "settingHint": "După fiecare mesaj, arată ce trebuie corectat și moduri mai firești de a spune. Folosește furnizorul tău IA."
     }
   },
   "skipToContent": "Salt la conținutul principal",

@@ -1250,6 +1250,27 @@
         "balanced": "Önerilir. İşaretlenen bazı sesler aslında sorunsuzdur.",
         "detailed": "Daha çok ses işaretlenir ve daha çoğu sorunsuzdur."
       }
+    },
+    "grammar": {
+      "checking": "Dil bilgisi denetleniyor…",
+      "failed": "Dil bilgisi denetlenmedi.",
+      "retry": "Yeniden dene",
+      "error": {
+        "NO_PROVIDER": "Önce bir yapay zekâ sağlayıcısı ayarla.",
+        "UNAUTHORIZED": "Yapay zekâ sağlayıcısı anahtarı reddetti.",
+        "RATE_LIMIT": "Yapay zekâ sağlayıcısı meşgul. Biraz bekle.",
+        "QUOTA": "Yapay zekâ kullanımın şimdilik doldu.",
+        "TIMEOUT": "Yapay zekâ sağlayıcısı çok uzun sürdü.",
+        "FAILED": "Bir sorun oluştu."
+      },
+      "good": "İyi görünüyor",
+      "title": "Dil bilgisi",
+      "titleNatural": "Daha doğal söyle",
+      "correctBody": "Dil bilgin doğru.",
+      "natural": "Daha doğal söyleyişler",
+      "hear": "“{{text}}” dinle",
+      "settingLabel": "Dil bilgisi geri bildirimi",
+      "settingHint": "Her mesajdan sonra neyin düzeltileceğini ve daha doğal söyleyişleri gösterir. Yapay zekâ sağlayıcını kullanır."
     }
   },
   "skipToContent": "Ana içeriğe geç",

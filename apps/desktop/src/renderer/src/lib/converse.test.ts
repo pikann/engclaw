@@ -4,6 +4,7 @@ import {
   converseReducer,
   initialConverse,
   isCaptionsShortcut,
+  worthGrammarCheck,
   type ConverseEvent,
   type ConverseState,
 } from './converse'
@@ -210,5 +211,70 @@ describe('correcting a message', () => {
     expect(s.messages.map((m) => m.text)).toEqual(['hello', 'Hi', 'three', ''])
     expect(s.messages[2]).toMatchObject({ edited: true, serverId: 5 })
     expect(s.messages[2]!.findings).toBeUndefined()
+  })
+})
+
+describe('grammar feedback', () => {
+  const feedback = {
+    corrected: 'I went home',
+    alreadyCorrect: false,
+    reasons: [{ before: 'go', after: 'went', reason: 'Past tense.' }],
+    rewrites: [],
+    fallback: false,
+  }
+
+  it('goes from checking to the feedback on that message only', () => {
+    let s = run([
+      { type: 'heard', id: 'a', text: 'I go home' },
+      { type: 'heard', id: 'b', text: 'and sleep' },
+      { type: 'grammar', id: 'a', status: 'checking' },
+    ])
+    expect(s.messages.map((m) => m.grammarStatus)).toEqual(['checking', undefined])
+    s = run([{ type: 'grammar', id: 'a', feedback }], s)
+    expect(s.messages[0]).toMatchObject({ grammar: feedback })
+    expect(s.messages[0]!.grammarStatus).toBeUndefined()
+    expect(s.messages[1]!.grammar).toBeUndefined()
+  })
+
+  it('says when the check failed, and a retry clears it', () => {
+    let s = run([
+      { type: 'heard', id: 'a', text: 'I go home' },
+      { type: 'grammar', id: 'a', status: 'failed', code: 'QUOTA' },
+    ])
+    expect(s.messages[0]).toMatchObject({ grammarStatus: 'failed', grammarError: 'QUOTA' })
+    s = run([{ type: 'grammar', id: 'a', status: 'checking' }], s)
+    expect(s.messages[0]!.grammarError).toBeUndefined()
+  })
+
+  it('ignores a result for a message that was replaced in the meantime', () => {
+    const s = run([
+      { type: 'heard', id: 'a', text: 'I go home' },
+      { type: 'heard', id: 'b', text: 'I went home', replaces: 'a', edited: true },
+      { type: 'grammar', id: 'a', feedback },
+    ])
+    expect(s.messages).toHaveLength(1)
+    expect(s.messages[0]!.grammar).toBeUndefined()
+  })
+
+  it('keeps stored feedback when a conversation is reopened', () => {
+    const s = run([
+      {
+        type: 'load',
+        conversationId: 'c',
+        messages: [
+          { id: 1, role: 'user', text: 'I go home', createdAt: 1, cards: [], grammar: feedback },
+          { id: 2, role: 'assistant', text: 'Nice', createdAt: 2, cards: [] },
+        ],
+      },
+    ])
+    expect(s.messages[0]!.grammar).toEqual(feedback)
+  })
+
+  it('is worth asking for a sentence, not for a single word', () => {
+    expect(worthGrammarCheck('I go home', 'en')).toBe(true)
+    expect(worthGrammarCheck('Yes.', 'en')).toBe(false)
+    expect(worthGrammarCheck('  okay ', 'en')).toBe(false)
+    expect(worthGrammarCheck('我昨天去商店', 'zh')).toBe(true)
+    expect(worthGrammarCheck('好', 'zh')).toBe(false)
   })
 })

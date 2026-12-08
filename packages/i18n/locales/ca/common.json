@@ -1277,6 +1277,27 @@
         "balanced": "Recomanat. Alguns sons marcats en realitat estaven bé.",
         "detailed": "Més sons marcats, i més d’aquests estaven bé."
       }
+    },
+    "grammar": {
+      "checking": "S’està comprovant la gramàtica…",
+      "failed": "No s’ha comprovat la gramàtica.",
+      "retry": "Torna-ho a provar",
+      "error": {
+        "NO_PROVIDER": "Primer configura un proveïdor d’IA.",
+        "UNAUTHORIZED": "El proveïdor d’IA ha rebutjat la clau.",
+        "RATE_LIMIT": "El proveïdor d’IA està ocupat. Espera una mica.",
+        "QUOTA": "Has esgotat l’ús d’IA per ara.",
+        "TIMEOUT": "El proveïdor d’IA ha trigat massa.",
+        "FAILED": "Alguna cosa ha anat malament."
+      },
+      "good": "Està bé",
+      "title": "Gramàtica",
+      "titleNatural": "Digues-ho de manera més natural",
+      "correctBody": "La gramàtica és correcta.",
+      "natural": "Maneres més naturals de dir-ho",
+      "hear": "Escolta «{{text}}»",
+      "settingLabel": "Comentaris de gramàtica",
+      "settingHint": "Després de cada missatge, mostra què cal corregir i maneres més naturals de dir-ho. Fa servir el teu proveïdor d’IA."
     }
   },
   "skipToContent": "Vés al contingut principal",

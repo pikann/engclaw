@@ -1250,6 +1250,27 @@
         "balanced": "Ajánlott. Néhány megjelölt hang valójában rendben volt.",
         "detailed": "Több megjelölt hang, és több közülük rendben volt."
       }
+    },
+    "grammar": {
+      "checking": "Nyelvtan ellenőrzése…",
+      "failed": "A nyelvtan nem lett ellenőrizve.",
+      "retry": "Újra",
+      "error": {
+        "NO_PROVIDER": "Előbb állíts be egy MI-szolgáltatót.",
+        "UNAUTHORIZED": "Az MI-szolgáltató elutasította a kulcsot.",
+        "RATE_LIMIT": "Az MI-szolgáltató foglalt. Várj egy kicsit.",
+        "QUOTA": "Az MI-használatod egyelőre elfogyott.",
+        "TIMEOUT": "Az MI-szolgáltató túl sokáig válaszolt.",
+        "FAILED": "Valami hiba történt."
+      },
+      "good": "Rendben van",
+      "title": "Nyelvtan",
+      "titleNatural": "Mondd természetesebben",
+      "correctBody": "A nyelvtanod helyes.",
+      "natural": "Természetesebb megfogalmazások",
+      "hear": "„{{text}}” meghallgatása",
+      "settingLabel": "Nyelvtani visszajelzés",
+      "settingHint": "Minden üzenet után megmutatja, mit kell javítani, és természetesebb megfogalmazásokat. Az MI-szolgáltatódat használja."
     }
   },
   "skipToContent": "Ugrás a fő tartalomra",

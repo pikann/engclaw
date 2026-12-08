@@ -3,7 +3,9 @@ import type {
   AgentCard,
   AgentErrorCode,
   AgentMessage,
+  GrammarFeedback,
   PronunciationFinding,
+  TranslateErrorCode,
 } from '@engclaw/ipc-contract'
 
 export type ConverseError = AgentErrorCode | 'FAILED'
@@ -25,6 +27,11 @@ export interface ConverseMessage {
   findings?: PronunciationFinding[]
   /** The learner corrected what was transcribed. */
   edited?: boolean
+  /** Grammar and wording feedback on a learner message (ENGC-278). */
+  grammar?: GrammarFeedback
+  /** The grammar check is running, or could not be done. */
+  grammarStatus?: 'checking' | 'failed'
+  grammarError?: TranslateErrorCode
 }
 
 export interface ConverseState {
@@ -59,6 +66,9 @@ export type ConverseEvent =
     } & Pick<ConverseMessage, 'unchecked' | 'findings' | 'edited'>)
   | { type: 'sent'; conversationId: string; requestId: string; messageId?: number }
   | { type: 'findings'; id: string; findings: PronunciationFinding[] }
+  | { type: 'grammar'; id: string; status: 'checking' }
+  | { type: 'grammar'; id: string; status: 'failed'; code: TranslateErrorCode }
+  | { type: 'grammar'; id: string; feedback: GrammarFeedback }
   | { type: 'delta'; requestId: string; text: string }
   | {
       type: 'done'
@@ -133,6 +143,20 @@ export function converseReducer(s: ConverseState, e: ConverseEvent): ConverseSta
         ...s,
         messages: s.messages.map((m) => (m.id === e.id ? { ...m, findings: e.findings } : m)),
       }
+    case 'grammar':
+      return {
+        ...s,
+        messages: s.messages.map((m) => {
+          if (m.id !== e.id) return m
+          const rest = { ...m }
+          delete rest.grammarStatus
+          delete rest.grammarError
+          if ('feedback' in e) return { ...rest, grammar: e.feedback }
+          return e.status === 'failed'
+            ? { ...rest, grammarStatus: 'failed', grammarError: e.code }
+            : { ...rest, grammarStatus: 'checking' }
+        }),
+      }
     case 'delta': {
       if (e.requestId !== s.requestId) return s
       const last = s.messages.at(-1)
@@ -198,11 +222,20 @@ export function converseReducer(s: ConverseState, e: ConverseEvent): ConverseSta
           ...(m.role === 'user' ? { serverId: m.id } : {}),
           ...(m.findings ? { findings: m.findings } : {}),
           ...(m.edited ? { edited: true } : {}),
+          ...(m.grammar ? { grammar: m.grammar } : {}),
         })),
       }
     case 'reset':
       return initialConverse
   }
+}
+
+/** A single word ("yes", "okay") has no grammar worth checking, and costs a call all the same. */
+export function worthGrammarCheck(text: string, language: string): boolean {
+  const segmenter = new Intl.Segmenter(language, { granularity: 'word' })
+  const words = Array.from(segmenter.segment(text.trim())).filter((w) => w.isWordLike)
+  // Chinese is segmented into words, and one segment can be a whole short phrase.
+  return words.length > 1 || (language === 'zh' && [...text.trim()].length > 2)
 }
 
 export type CaptionsAnnouncement = 'shown' | 'hidden'

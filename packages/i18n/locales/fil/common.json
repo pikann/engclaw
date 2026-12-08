@@ -1250,6 +1250,27 @@
         "balanced": "Inirerekomenda. Ang ilang minarkahang tunog ay maayos naman pala.",
         "detailed": "Mas maraming minarkahang tunog, at mas marami sa kanila ang maayos."
       }
+    },
+    "grammar": {
+      "checking": "Sinusuri ang balarila…",
+      "failed": "Hindi nasuri ang balarila.",
+      "retry": "Subukan muli",
+      "error": {
+        "NO_PROVIDER": "Mag-set up muna ng AI provider.",
+        "UNAUTHORIZED": "Tinanggihan ng AI provider ang key.",
+        "RATE_LIMIT": "Abala ang AI provider. Maghintay sandali.",
+        "QUOTA": "Naubos na ang iyong paggamit ng AI sa ngayon.",
+        "TIMEOUT": "Masyadong natagalan ang AI provider.",
+        "FAILED": "May nangyaring mali."
+      },
+      "good": "Mukhang maayos",
+      "title": "Balarila",
+      "titleNatural": "Sabihin nang mas natural",
+      "correctBody": "Tama ang iyong balarila.",
+      "natural": "Mas natural na paraan ng pagsasabi",
+      "hear": "Pakinggan ang “{{text}}”",
+      "settingLabel": "Puna sa balarila",
+      "settingHint": "Pagkatapos ng bawat mensahe, ipinapakita kung ano ang aayusin at mas natural na paraan ng pagsasabi. Ginagamit ang iyong AI provider."
     }
   },
   "skipToContent": "Laktawan papunta sa pangunahing nilalaman",

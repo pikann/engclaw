@@ -1277,6 +1277,27 @@
         "balanced": "Preporučeno. Neki su označeni glasovi zapravo bili dobri.",
         "detailed": "Više označenih glasova, i više ih je bilo dobro."
       }
+    },
+    "grammar": {
+      "checking": "Provjera gramatike…",
+      "failed": "Gramatika nije provjerena.",
+      "retry": "Pokušaj ponovno",
+      "error": {
+        "NO_PROVIDER": "Najprije postavite AI pružatelja.",
+        "UNAUTHORIZED": "AI pružatelj odbio je ključ.",
+        "RATE_LIMIT": "AI pružatelj je zauzet. Pričekajte trenutak.",
+        "QUOTA": "Vaša potrošnja AI-ja zasad je iskorištena.",
+        "TIMEOUT": "AI pružatelju trebalo je predugo.",
+        "FAILED": "Nešto je pošlo po zlu."
+      },
+      "good": "Izgleda dobro",
+      "title": "Gramatika",
+      "titleNatural": "Recite to prirodnije",
+      "correctBody": "Vaša je gramatika točna.",
+      "natural": "Prirodniji načini da to kažete",
+      "hear": "Poslušaj „{{text}}”",
+      "settingLabel": "Povratne informacije o gramatici",
+      "settingHint": "Nakon svake poruke prikazuje što ispraviti i prirodnije načine da to kažete. Koristi vašeg AI pružatelja."
     }
   },
   "skipToContent": "Preskoči na glavni sadržaj",

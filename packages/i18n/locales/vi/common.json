@@ -1227,6 +1227,27 @@
         "balanced": "Khuyên dùng. Một số âm bị đánh dấu thực ra vẫn ổn.",
         "detailed": "Đánh dấu nhiều âm hơn, và nhiều âm trong đó vẫn ổn."
       }
+    },
+    "grammar": {
+      "checking": "Đang kiểm tra ngữ pháp…",
+      "failed": "Chưa kiểm tra được ngữ pháp.",
+      "retry": "Thử lại",
+      "error": {
+        "NO_PROVIDER": "Hãy thiết lập nhà cung cấp AI trước.",
+        "UNAUTHORIZED": "Nhà cung cấp AI đã từ chối khóa.",
+        "RATE_LIMIT": "Nhà cung cấp AI đang bận. Hãy đợi một chút.",
+        "QUOTA": "Bạn đã dùng hết lượt AI trong lúc này.",
+        "TIMEOUT": "Nhà cung cấp AI phản hồi quá lâu.",
+        "FAILED": "Đã xảy ra lỗi."
+      },
+      "good": "Tốt rồi",
+      "title": "Ngữ pháp",
+      "titleNatural": "Nói tự nhiên hơn",
+      "correctBody": "Ngữ pháp của bạn đã đúng.",
+      "natural": "Cách nói tự nhiên hơn",
+      "hear": "Nghe “{{text}}”",
+      "settingLabel": "Góp ý ngữ pháp",
+      "settingHint": "Sau mỗi tin nhắn, cho biết cần sửa gì và cách nói tự nhiên hơn. Dùng nhà cung cấp AI của bạn."
     }
   },
   "skipToContent": "Bỏ qua tới nội dung chính",

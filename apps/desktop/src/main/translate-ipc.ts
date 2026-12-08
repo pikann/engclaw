@@ -36,6 +36,18 @@ export function registerTranslateHandlers(
     translator.cancel(requestId)
     return null
   })
+  // Converse grammar feedback (ENGC-278): kept with the message, never in the translation history.
+  handle(IPC.agentGrammar, async (request) => {
+    const result = await translator.grammar(request)
+    const { conversationId, messageId } = request
+    if (result.ok && conversationId && messageId !== undefined)
+      store.agent.setGrammar(conversationId, messageId, result.feedback)
+    return result
+  })
+  handle(IPC.agentGrammarCancel, ({ requestId }) => {
+    translator.cancel(requestId)
+    return null
+  })
   const analyzer = new Analyzer({
     loadConfig: () => config.load(),
     fetch: (url, init) => net.fetch(url, init),
