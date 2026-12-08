@@ -127,6 +127,32 @@ test('a fresh install opens setup, resumes at the same step and does not return'
   await run.app.close()
 })
 
+test('Continue on the AI provider step saves what was entered', async () => {
+  const run = await launch(profile())
+  const { page } = run
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await page.getByTestId('onboarding-continue').click()
+  // Models, dictionaries and quick access.
+  for (let step = 0; step < 3; step++) await page.getByTestId('onboarding-skip').click()
+  await expect(heading(page)).toHaveText('Connect an AI provider')
+
+  // No API key, so this needs no OS keychain.
+  await page.getByLabel('Base URL').fill('http://localhost:11434/v1')
+  await page.getByLabel('Model').fill('llama3')
+  await page.getByTestId('onboarding-continue').click()
+
+  await expect(heading(page)).toHaveText('You are all set')
+  const status = await page.evaluate(() =>
+    (window as unknown as { engclaw: EngclawApi }).engclaw.llm.status(),
+  )
+  expect(status).toMatchObject({
+    kind: 'openai-compatible',
+    baseUrl: 'http://localhost:11434/v1',
+    model: 'llama3',
+  })
+  await run.app.close()
+})
+
 const menuLabels = (run: Awaited<ReturnType<typeof launch>>) =>
   run.app.evaluate(({ Menu }) => Menu.getApplicationMenu()!.items.map((i) => i.label))
 
