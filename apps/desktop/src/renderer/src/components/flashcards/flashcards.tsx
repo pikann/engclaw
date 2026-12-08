@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, Pencil, Plus, Trash2, Upload } from 'lucide-react'
+import { Download, FileDown, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import type {
   DeckCard,
   DeckGrade,
   DeckSession,
   DeckSet,
+  DeckSetImportPreview,
   DeckStats,
   DictionaryWord,
   LearningFileResult,
@@ -16,6 +17,7 @@ import { CardExamples } from '@/components/flashcards/card-examples'
 import { useDeckApi } from '@/components/flashcards/deck-api'
 import { CardList, DeleteSetDialog, SetDialog, SetList } from '@/components/flashcards/sets'
 import { SetPlay } from '@/components/flashcards/set-play'
+import { ImportSetDialog } from '@/components/flashcards/share-dialog'
 import { SetSpeak } from '@/components/flashcards/set-speak'
 import { useSetName } from '@/components/flashcards/use-set-name'
 import { HearReference } from '@/components/hear-reference'
@@ -563,6 +565,13 @@ export function Flashcards({
   const [deleting, setDeleting] = useState<DeckSet | null>(null)
   const [newCard, setNewCard] = useState(false)
   const [aiSet, setAiSet] = useState(false)
+  const [importing, setImporting] = useState<DeckSetImportPreview | null>(null)
+  /** What the last export or import did, shown under the title of the set it was about. */
+  const [shareNotice, setShareNotice] = useState<{
+    text: string
+    error?: boolean
+    setId: number | null
+  } | null>(null)
 
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
   useEffect(() => {
@@ -609,6 +618,37 @@ export function Flashcards({
     if (setId === null) setTab((current) => (current === 'play' ? 'review' : current))
   }, [setId])
 
+  const exportSet = async (set: DeckSet): Promise<void> => {
+    try {
+      const res = await api.exportSet({ id: set.id })
+      if (res.status === 'exported')
+        setShareNotice({
+          text: t('dict.deck.share.exported', { count: res.count, path: res.path }),
+          setId: set.id,
+        })
+      else if (res.status === 'tooBig')
+        setShareNotice({
+          text: t(`dict.deck.share.exportTooBig.${res.code}`),
+          error: true,
+          setId: set.id,
+        })
+      else if (res.status === 'error')
+        setShareNotice({ text: t('dict.deck.share.exportFailed'), error: true, setId: set.id })
+    } catch {
+      setShareNotice({ text: t('dict.deck.share.exportFailed'), error: true, setId: set.id })
+    }
+  }
+  const openImport = async (): Promise<void> => {
+    try {
+      const res = await api.openImport()
+      if (res.status === 'preview') setImporting(res)
+      else if (res.status === 'error')
+        setShareNotice({ text: t(`dict.deck.share.error.${res.code}`), error: true, setId })
+    } catch {
+      setShareNotice({ text: t('dict.deck.share.error.READ_FAILED'), error: true, setId })
+    }
+  }
+
   const empty = stats.status === 'ready' && stats.value.total === 0
   const deckEmpty = setId === null && empty
   const title = current ? name(current) : t('dict.deck.sets.allCards')
@@ -637,6 +677,7 @@ export function Flashcards({
             }}
             onCreate={() => setDialog('new')}
             onCreateWithAi={() => setAiSet(true)}
+            onImport={() => void openImport()}
           />
         )}
       </Pane>
@@ -645,6 +686,17 @@ export function Flashcards({
         actions={
           current && (
             <div className="flex gap-1">
+              <Button
+                size="xs"
+                variant="ghost"
+                data-testid="deck-set-export"
+                aria-label={t('dict.deck.share.exportLabel', { name: name(current) })}
+                disabled={current.cards === 0}
+                onClick={() => void exportSet(current)}
+              >
+                <FileDown />
+                {t('dict.deck.share.export')}
+              </Button>
               <Button
                 size="xs"
                 variant="ghost"
@@ -677,6 +729,18 @@ export function Flashcards({
             data-testid="deck-drill-unavailable"
           >
             {t('dict.deck.drillEnglishOnly')}
+          </p>
+        )}
+        {shareNotice?.setId === setId && (
+          <p
+            role={shareNotice.error ? 'alert' : 'status'}
+            className={cn(
+              'mx-4 mb-2 text-sm wrap-break-word',
+              shareNotice.error ? 'text-destructive' : 'text-muted-foreground',
+            )}
+            data-testid="deck-share-notice"
+          >
+            {shareNotice.text}
           </p>
         )}
         {current?.description && (
@@ -757,6 +821,15 @@ export function Flashcards({
         onCreated={(created) => {
           refresh()
           onSetChange(created.id)
+        }}
+      />
+      <ImportSetDialog
+        preview={importing}
+        onOpenChange={(open) => !open && setImporting(null)}
+        onImported={(created, text) => {
+          refresh()
+          onSetChange(created.id)
+          setShareNotice({ text, setId: created.id })
         }}
       />
       <SetDialog

@@ -40,6 +40,9 @@
     "exportLearning": "Export flashcards and progress",
     "exportTranscript": "Save transcript",
     "importLearning": "Import flashcards and progress",
+    "exportSet": "Export flashcard set",
+    "importSet": "Import flashcard set",
+    "importedSetName": "Imported set",
     "importDictionary": "Import a dictionary",
     "dictionaryFiles": "Dictionary files"
   },

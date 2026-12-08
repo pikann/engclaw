@@ -1914,6 +1914,63 @@ export const DeckSetFromItemsResult = z.object({
 })
 export type DeckSetFromItemsResult = z.infer<typeof DeckSetFromItemsResult>
 
+/** Exporting one set to a CSV file to share (ENGC-279). */
+export const DeckSetExportRequest = z.object({ id: DeckId }).strict()
+/** `tooBig`: the importer could not read the file back, so none is written. */
+export const DeckSetExportResult = z.discriminatedUnion('status', [
+  z.object({ status: z.literal('cancelled') }),
+  z.object({ status: z.literal('error'), message: z.string() }),
+  z.object({ status: z.literal('exported'), count: z.number(), path: z.string() }),
+  z.object({ status: z.literal('tooBig'), code: z.enum(['TOO_MANY_ROWS', 'TOO_LARGE']) }),
+])
+export type DeckSetExportResult = z.infer<typeof DeckSetExportResult>
+/** Why a CSV file could not be read at all. */
+export const DeckCsvErrorCode = z.enum([
+  'EMPTY',
+  'TOO_LARGE',
+  'TOO_MANY_ROWS',
+  'NO_TEXT_COLUMN',
+  'NOT_TEXT',
+  'READ_FAILED',
+])
+export type DeckCsvErrorCode = z.infer<typeof DeckCsvErrorCode>
+/** Why one row of a CSV file was left out. */
+export const DeckCsvSkipReason = z.enum([
+  'NO_TEXT',
+  'TEXT_TOO_LONG',
+  'BAD_KIND',
+  'BAD_LANGUAGE',
+  'TOO_LONG',
+])
+export type DeckCsvSkipReason = z.infer<typeof DeckCsvSkipReason>
+/** A CSV file read and checked, nothing saved yet: what importing it would do. */
+export const DeckSetImportPreview = z.object({
+  status: z.literal('preview'),
+  /** Names the file kept in the main process; pass it to save. */
+  token: z.string(),
+  /** From the file name; the user may change it. */
+  name: z.string(),
+  /** Cards to import, of which `existing` the deck already has. */
+  cards: z.number().int(),
+  fresh: z.number().int(),
+  existing: z.number().int(),
+  /** Rows repeating a card earlier in the file. */
+  duplicates: z.number().int(),
+  /** Rows left out, the first ones (spreadsheet row numbers), and how many in all. */
+  skipped: z.array(z.object({ row: z.number().int(), reason: DeckCsvSkipReason })),
+  skippedTotal: z.number().int(),
+})
+export type DeckSetImportPreview = z.infer<typeof DeckSetImportPreview>
+export const DeckSetImportOpenResult = z.discriminatedUnion('status', [
+  z.object({ status: z.literal('cancelled') }),
+  z.object({ status: z.literal('error'), code: DeckCsvErrorCode }),
+  DeckSetImportPreview,
+])
+export type DeckSetImportOpenResult = z.infer<typeof DeckSetImportOpenResult>
+export const DeckSetImportSaveRequest = z
+  .object({ token: z.string().min(1).max(100), name: DeckSetName })
+  .strict()
+
 /** A successful translation or correction, as kept in history. */
 const TranslationHistoryFields = {
   text: z.string().min(1).max(TRANSLATE_MAX_CHARS),
@@ -2152,6 +2209,9 @@ export const IPC = {
   deckSetGenerate: 'deck:setGenerate',
   deckSetGenerateCancel: 'deck:setGenerateCancel',
   deckSetFromItems: 'deck:setFromItems',
+  deckSetExport: 'deck:setExport',
+  deckSetImportOpen: 'deck:setImportOpen',
+  deckSetImportSave: 'deck:setImportSave',
   deckGameProgress: 'deck:gameProgress',
   deckGameRecord: 'deck:gameRecord',
   inferenceAnalyze: 'inference:analyze',
@@ -2393,6 +2453,15 @@ export const invokeChannels = {
   [IPC.deckSetGenerate]: { request: DeckSetGenerateRequest, response: DeckSetGenerateResult },
   [IPC.deckSetGenerateCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.deckSetFromItems]: { request: DeckSetFromItemsRequest, response: DeckSetFromItemsResult },
+  /** Opens a save dialog and writes one set's cards as CSV (content only). */
+  [IPC.deckSetExport]: { request: DeckSetExportRequest, response: DeckSetExportResult },
+  /** Opens a CSV file and checks it; nothing is saved until `deckSetImportSave`. */
+  [IPC.deckSetImportOpen]: { request: noArgs, response: DeckSetImportOpenResult },
+  /** Saves the opened file as a new set; fails if the file is no longer open or has no cards. */
+  [IPC.deckSetImportSave]: {
+    request: DeckSetImportSaveRequest,
+    response: DeckSetFromItemsResult,
+  },
   [IPC.deckGameProgress]: { request: DeckGameProgressRequest, response: z.array(DeckGameEntry) },
   [IPC.deckGameRecord]: { request: DeckGameRecordRequest, response: DeckGameRecordResult },
   /** Opens a save dialog and writes the transcript text as UTF-8. */
@@ -2638,6 +2707,11 @@ export interface EngclawApi {
     cancelGenerateSet(requestId: string): Promise<null>
     /** Creates an AI set with the chosen suggestions; cards the deck has are linked, not copied. */
     createSetFromItems(req: DeckSetFromItemsRequest): Promise<DeckSetFromItemsResult>
+    /** Shares a set as a CSV file (ENGC-279): content only, no review history. */
+    exportSet(req: z.infer<typeof DeckSetExportRequest>): Promise<DeckSetExportResult>
+    /** Picks and checks a CSV file; `saveImport` then creates the set. */
+    openImport(): Promise<DeckSetImportOpenResult>
+    saveImport(req: z.infer<typeof DeckSetImportSaveRequest>): Promise<DeckSetFromItemsResult>
     /** A set's pronunciation game (ENGC-275): best results, and recording a passed card. */
     gameProgress(req: z.infer<typeof DeckGameProgressRequest>): Promise<DeckGameEntry[]>
     recordGame(req: DeckGameRecordRequest): Promise<DeckGameRecordResult>

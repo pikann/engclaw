@@ -609,3 +609,87 @@ describe('the game for a set', () => {
     expect(() => deck.recordGame(travel, card.id, run(1, 50))).toThrow()
   })
 })
+
+describe('sharing a set as a file (ENGC-279)', () => {
+  const shared = [
+    { text: 'break the ice', kind: 'idiom' as const, language: 'en', meaning: 'start talking' },
+    { text: 'resilient', kind: 'word' as const, language: 'en', meaning: 'from the file' },
+  ]
+
+  it('imports into a new set; cards already there keep their content and progress', () => {
+    const { card: mine } = deck.addCard({
+      text: 'resilient',
+      kind: 'word',
+      language: 'en',
+      meaning: 'mine',
+    })
+    const reviewed = deck.review(mine.id, 'good')
+    expect(deck.importPreview(shared)).toEqual({ fresh: 1, existing: 1 })
+    const { set, created, linked } = deck.importSet('Interview', shared)
+    expect(set).toMatchObject({ name: 'Interview', source: 'manual', cards: 2 })
+    expect({ created, linked }).toEqual({ created: 1, linked: 1 })
+    const after = deck.card(mine.id)!
+    expect(after.meaning).toBe('mine')
+    expect(after).toMatchObject({
+      ease: reviewed.ease,
+      interval: reviewed.interval,
+      repetitions: reviewed.repetitions,
+      due: reviewed.due,
+      lastReviewedAt: reviewed.lastReviewedAt,
+    })
+    expect(deck.findCard('break the ice', 'idiom', 'en')!.lastReviewedAt).toBeNull()
+  })
+
+  it('fills only empty fields of a card already there', () => {
+    const { card } = deck.addCard({ text: 'resilient', kind: 'word', language: 'en' })
+    deck.importSet('Words', shared)
+    expect(deck.card(card.id)!.meaning).toBe('from the file')
+  })
+
+  it('numbers the name when a set already has it, ignoring case', () => {
+    deck.createSet({ name: 'Interview' })
+    expect(deck.importSet('interview', shared).set.name).toBe('interview (2)')
+    expect(deck.importSet('Interview', shared).set.name).toBe('Interview (3)')
+    expect(deck.importSet('My words', shared).set.name).toBe('My words (2)')
+  })
+
+  it('exports the default set like any other', () => {
+    deck.add(['inspect'])
+    expect(deck.cards(deck.defaultSetId()).map((c) => c.text)).toEqual(['inspect'])
+  })
+})
+
+describe('importing many cards (ENGC-279 review)', () => {
+  it('matches cards that differ only in case, also within one import', () => {
+    deck.addCard({ text: 'Break the ice', kind: 'idiom', language: 'en' })
+    const cards = [
+      { text: 'break the ice', kind: 'idiom' as const, language: 'en' },
+      { text: 'New one', kind: 'phrase' as const, language: 'en' },
+      { text: 'new ONE', kind: 'phrase' as const, language: 'en' },
+    ]
+    expect(deck.importPreview(cards)).toEqual({ fresh: 2, existing: 1 })
+    expect(deck.importSet('Batch', cards)).toMatchObject({ created: 1, linked: 2 })
+    expect(
+      deck
+        .cards()
+        .map((c) => c.text)
+        .sort(),
+    ).toEqual(['Break the ice', 'New one'])
+  })
+
+  it('previews and imports 5,000 cards into a deck of 5,000 quickly', () => {
+    const phrases = (prefix: string) =>
+      Array.from({ length: 5000 }, (_, i) => ({
+        text: `${prefix} ${i}`,
+        kind: 'phrase' as const,
+        language: 'en',
+      }))
+    deck.importSet('Mine', phrases('mine'))
+    const theirs = phrases('Theirs')
+    const started = performance.now()
+    expect(deck.importPreview(theirs)).toEqual({ fresh: 5000, existing: 0 })
+    expect(deck.importSet('Theirs', theirs).created).toBe(5000)
+    // A scan per card took several seconds here; a lookup takes well under one.
+    expect(performance.now() - started).toBeLessThan(3000)
+  })
+})
