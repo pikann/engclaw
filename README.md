@@ -33,7 +33,7 @@
 **Read this in:** English · [Tiếng Việt](docs/readme/README.vi.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Polski](docs/readme/README.pl.md) · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md)
 
 <p align="center">
-  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, dictation, the game, IPA learning, dictionaries, Converse, translation and quick translate." width="880">
+  <img src="docs/media/tour.gif" alt="A tour of Engclaw: practice, shadowing, dictation, the game, IPA learning, dictionaries, flashcards, Converse with grammar feedback, translation, sentence analysis and quick translate." width="880">
 </p>
 
 ## Why Engclaw
@@ -47,20 +47,22 @@
 
 ## Features
 
-| Feature                | What you can do                                                                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Practice**           | Read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.                           |
-| **Dictation**          | Type the words blanked out of a YouTube video's sentences, then check and review.                                    |
-| **Shadowing**          | Repeat sentences from a YouTube video with a transcript and get a score for each one.                                |
-| **Pronunciation game** | Pass chapters one word at a time and collect stars.                                                                  |
-| **IPA learning**       | Learn English sounds one by one, by ear and by voice.                                                                |
-| **Dictionary**         | Look up words with IPA, roots and word families, and study them as flashcards.                                       |
-| **Your dictionaries**  | Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary. |
-| **Translate**¹         | Choose from several translations or have a sentence corrected, with context such as "an email to my boss".           |
-| **Quick translate**¹   | Open translation from any app with a shortcut, tray icon or floating button.                                         |
-| **Converse**¹          | Talk with an AI speaking partner. In English, words with an unclear sound are marked so you can hear and retry them. |
+| Feature                | What you can do                                                                                                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Practice**           | Read a sentence aloud or speak freely, then see which sounds, words and intonation to fix.                                                                                                    |
+| **Dictation**          | Type the words blanked out of a YouTube video's sentences, then check and review.                                                                                                             |
+| **Shadowing**          | Repeat sentences from a YouTube video with a transcript and get a score for each one.                                                                                                         |
+| **Pronunciation game** | Pass chapters one word at a time and collect stars.                                                                                                                                           |
+| **IPA learning**       | Learn English sounds one by one, by ear and by voice.                                                                                                                                         |
+| **Dictionary**         | Look up words with IPA, roots and word families, and have AI write example sentences¹.                                                                                                        |
+| **Your dictionaries**  | Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary.                                                                          |
+| **Flashcards**         | Keep words, phrases and idioms in sets, review them on a schedule, play or say each card, and share a set as a CSV file. Make a whole set with AI¹.                                           |
+| **Translate**¹         | Choose from several translations or have a sentence corrected, with context such as "an email to my boss".                                                                                    |
+| **Analyze**¹           | Break a sentence or paragraph down: meaning and tone, grammar, idioms, phrasal verbs and harder words.                                                                                        |
+| **Quick translate**¹   | Open translation or analysis from any app with a shortcut, tray icon or floating button.                                                                                                      |
+| **Converse**¹          | Talk with an AI speaking partner. In English, words with an unclear sound are marked so you can hear and retry them, and each message gets grammar feedback with more natural ways to say it. |
 
-¹ Optional, and uses an AI provider that you configure. Quick access is on by default, including start at login; turn it off in **Settings → Quick access**.
+¹ Optional, and uses an AI provider that you configure; the rest of the app works without one. Quick access is on by default, including start at login; turn it off in **Settings → Quick access**.
 
 **Languages.** Choose **Learning language → English / Chinese (China)** in the header; Dictionary, Practice, Shadowing and Converse follow that choice. Mandarin support is experimental: it uses speech recognition to measure character accuracy, not individual sounds or tones. The interface is available in English, Vietnamese and 46 more languages (see [Interface languages](docs/user-guide.md#interface-languages)).
 
@@ -70,27 +72,32 @@
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="760"><br><sub><b>Practice</b>: read aloud, see what to fix</sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="docs/media/practice.gif" alt="Reading 'Hello, I am a developer' aloud in Practice: the pronunciation guide shows how to make each sound, the result marks the word 'hello', the score is under Details, and Hear it plays the word while the mouth and tongue animate" width="420"><br><sub><b>Practice</b>: read aloud, see what to fix</sub></td>
     <td align="center" width="50%"><img src="docs/media/shadowing.gif" alt="Shadowing: paste a YouTube link, load the video, record a sentence and get a score with the flagged word" width="420"><br><sub><b>Shadowing</b>: paste a YouTube link, repeat a line</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/media/dictation.gif" alt="Dictation: paste a YouTube link, type the words blanked out of a sentence, press Check and see each blank graded, with the correct spelling shown for a near miss" width="420"><br><sub><b>Dictation</b>: type what you hear, then check</sub></td>
-  </tr>
-  <tr>
     <td align="center" width="50%"><img src="docs/media/game.gif" alt="Pronunciation game: pick a chapter on the map, a low-scoring try does not count, a good one fills a star" width="420"><br><sub><b>Game</b>: pick a chapter, only a clean try counts</sub></td>
-    <td align="center"><img src="docs/media/ipa.gif" alt="IPA learning: pick the sound /p/ on the map, see the mouth and tongue, pick the word you hear, then say a word and get a score" width="420"><br><sub><b>IPA learning</b>: meet a sound, hear it, say it</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/media/coaching.gif" alt="Converse feedback: a marked word asks 'Did you say tree?', shows how to make the sound and the mouth, and a second try comes out clear" width="420"><br><sub><b>Converse feedback</b>: fix a sound mid-chat</sub></td>
-    <td align="center"><img src="docs/media/translate.gif" alt="Translate: a Vietnamese sentence gets three English options for an email to a boss, then an English sentence is corrected" width="420"><br><sub><b>Translate</b>: options to choose from, or a correction</sub></td>
+    <td align="center" width="50%"><img src="docs/media/ipa.gif" alt="IPA learning: pick the sound /p/ on the map, see the mouth and tongue, pick the word you hear, then say a word and get a score" width="420"><br><sub><b>IPA learning</b>: meet a sound, hear it, say it</sub></td>
+    <td align="center" width="50%"><img src="docs/media/coaching.gif" alt="Converse feedback: a marked word asks 'Did you say tree?', shows how to make the sound and the mouth, and a second try comes out clear" width="420"><br><sub><b>Converse feedback</b>: fix a sound mid-chat</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
+    <td align="center" width="50%"><img src="docs/media/translate.gif" alt="Translate: a Vietnamese sentence gets three English options for an email to a boss, then an English sentence is corrected" width="420"><br><sub><b>Translate</b>: options to choose from, or a correction</sub></td>
+    <td align="center" width="50%"><img src="docs/media/dictionaries.gif" alt="Dictionaries: download an English to Vietnamese pack in Settings, make it the default, look up a word and switch to the built-in dictionary" width="420"><br><sub><b>Your dictionaries</b>: download one, switch at lookup</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/media/quick-translate.gif" alt="Quick translate: a floating button opens a small window over an email, a Vietnamese sentence is translated into English, copied and pasted into the message" width="420"><br><sub><b>Quick translate</b>: a small window over whatever you are doing (the mail app is a drawn stand-in)</sub></td>
+    <td align="center" width="50%"><img src="docs/media/dictionary.gif" alt="Dictionary: search 'accel', open the word, hear it and watch the mouth and tongue for each sound" width="420"><br><sub><b>Dictionary</b>: IPA, roots, mouth and tongue</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/media/dictionary.gif" alt="Dictionary: search 'accel', open the word, hear it and watch the mouth and tongue for each sound" width="420"><br><sub><b>Dictionary</b>: IPA, roots, mouth and tongue</sub></td>
-    <td align="center"><img src="docs/media/converse.gif" alt="Converse: saying a sentence and getting a spoken reply from the AI agent" width="420"><br><sub><b>Converse</b>: optional AI speaking partner</sub></td>
+    <td align="center" width="50%"><img src="docs/media/converse.gif" alt="Converse: saying a sentence and getting a spoken reply from the AI agent" width="420"><br><sub><b>Converse</b>: optional AI speaking partner</sub></td>
+    <td align="center" width="50%"><img src="docs/media/flashcards.gif" alt="Flashcards: describe a job interview as a software developer, the AI suggests words, phrases and idioms, one is unticked and the set is created; then Speak opens the first card, it is recorded and comes out clear with a score of 92" width="420"><br><sub><b>Flashcards</b>: make a set with AI, then say each card</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/media/grammar.gif" alt="Converse grammar feedback: 'Yesterday I go to the market' is corrected to 'went' with a reason, and 'I am very hungry now' gets casual and polite ways to say it, one of which is played" width="420"><br><sub><b>Grammar feedback</b>: what to fix, and more natural ways to say it</sub></td>
+    <td align="center" width="50%"><img src="docs/media/analyze.gif" alt="Analyze: a two-sentence paragraph is broken down into an overview, a third conditional, the phrasal verb 'call off', the idiom 'drop the ball' and a word; pointing at an underlined phrase lights up its explanation" width="420"><br><sub><b>Analyze</b>: grammar, idioms and words in a sentence</sub></td>
   </tr>
 </table>
 
@@ -114,17 +121,17 @@ The first start opens a short setup, which you can skip: choose the app's langua
 
 Please read this before installing; these are the honest limits of the current release.
 
-| Area                 | Requirement or limit                                                                                                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                                                            |
-| **Windows**          | x64.                                                                                                                                                                                                                                                                                                                                       |
-| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                                                                 |
-| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                       |
-| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                   |
-| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                            |
-| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                      |
-| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. Game and flashcards currently have English content only. The interface is available in 48 languages. |
-| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                           |
+| Area                 | Requirement or limit                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **macOS**            | Apple Silicon (arm64) only. Intel Macs are not supported because `onnxruntime-node` ships no darwin/x64 binary.                                                                                                                                                                                                                                                                                                         |
+| **Windows**          | x64.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Linux**            | x64 (AppImage and `.deb`).                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                                                                                                    |
+| **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                                                                                                |
+| **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                                                                                                         |
+| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                                                                                                   |
+| **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. The game has English content only; flashcard sets take any language, but Play uses English cards and Speak English and Chinese cards. The interface is available in 48 languages. |
+| **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## How scoring works
 

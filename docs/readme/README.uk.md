@@ -27,7 +27,7 @@ _Курс англійської був не по кишені, тож я зро
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · Українська · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Огляд Engclaw: практика, shadowing, гра, IPA, словники, розмова, переклад і швидкий переклад.](../media/tour.gif)
+![Огляд Engclaw: практика, shadowing, диктант, гра, IPA, словники, картки, розмова з розбором граматики, переклад, аналіз речень і швидкий переклад.](../media/tour.gif)
 
 > Це короткий виклад українською. Повна та актуальна версія — [README англійською](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw — настільний застосунок з відкритим ко
 - **Shadowing**: повторюйте речення з відео YouTube з розшифровкою або перевіряйте себе диктантом.
 - **Гра на вимову**: проходьте розділи слово за словом і збирайте зірки.
 - **Вивчення IPA**: опановуйте звуки англійської по одному, на слух і голосом.
-- **Словник**: шукайте слова з IPA, коренями та родинами слів і вчіть їх за картками.
-- **Переклад** (необов’язково): переклад із кількома варіантами або виправлення речення через вашого ШІ-провайдера.
-- **Розмова** (за бажанням): спілкуйтеся з ШІ-агентом через налаштованого вами провайдера.
+- **Словник**: шукайте слова з IPA, коренями та родинами слів; ШІ може написати приклади речень (за бажанням).
+- **Картки**: збирайте слова, фрази та ідіоми в набори, повторюйте їх за розкладом, грайте або вимовляйте кожну картку й діліться набором як CSV-файлом. З вашим ШІ-провайдером можна створити цілий набір за коротким описом.
+- **Переклад** (необов’язково): переклад із кількома варіантами, виправлення речення або аналіз речення чи абзацу (граматика, ідіоми, фразові дієслова, складні слова) через вашого ШІ-провайдера.
+- **Розмова** (за бажанням): спілкуйтеся з ШІ-агентом через налаштованого вами провайдера. До кожного повідомлення ви отримуєте розбір граматики та природніші варіанти.
 
 <details>
 <summary><strong>Переглянути кожну функцію в дії</strong></summary>
@@ -49,18 +50,24 @@ Engclaw — настільний застосунок з відкритим ко
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Практика" width="760"><br><sub><b>Практика</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Практика" width="420"><br><sub><b>Практика</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Вивчення IPA" width="420"><br><sub><b>Вивчення IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Підказки в розмові" width="420"><br><sub><b>Підказки в розмові</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Підказки в розмові" width="420"><br><sub><b>Підказки в розмові</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Переклад" width="420"><br><sub><b>Переклад</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Словник" width="420"><br><sub><b>Словник</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Словники для завантаження" width="420"><br><sub><b>Словники для завантаження</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Швидкий переклад" width="760"><br><sub><b>Швидкий переклад</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Швидкий переклад" width="420"><br><sub><b>Швидкий переклад</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Картки" width="420"><br><sub><b>Картки</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Розбір граматики" width="420"><br><sub><b>Розбір граматики</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Аналіз" width="420"><br><sub><b>Аналіз</b></sub></td>
   </tr>
 </table>
 

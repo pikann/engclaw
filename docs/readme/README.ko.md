@@ -27,7 +27,7 @@ _영어 수업료가 부담되어 직접 만들었습니다. 무료 오픈 소�
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · 한국어
 
-![Engclaw 둘러보기: 연습, 섀도잉, 게임, IPA 배우기, 사전, 대화, 번역, 빠른 번역.](../media/tour.gif)
+![Engclaw 둘러보기: 연습, 섀도잉, 받아쓰기, 게임, IPA 배우기, 사전, 플래시카드, 문법 피드백이 있는 대화, 번역, 문장 분석, 빠른 번역.](../media/tour.gif)
 
 > 이 문서는 한국어 요약본입니다. 전체 최신 내용은 [영어 README](../../README.md)를 참고하세요.
 
@@ -39,9 +39,10 @@ Engclaw는 영어 발음을 연습하는 오픈 소스 데스크톱 앱(macOS, W
 - **섀도잉**: 자막이 있는 YouTube 영상의 문장을 따라 하거나 받아쓰기로 확인합니다.
 - **발음 게임**: 단어 하나씩 챕터를 통과하며 별을 모읍니다.
 - **IPA 배우기**: 영어 소리를 귀와 목소리로 하나씩 익힙니다.
-- **사전**: IPA, 어근, 단어족과 함께 단어를 찾고 플래시카드로 공부합니다.
-- **번역** (선택): 설정한 AI 제공업체로 여러 번역안을 받거나 문장을 교정합니다.
-- **대화**(선택): 직접 설정한 제공업체를 통해 AI와 대화합니다.
+- **사전**: IPA, 어근, 단어족과 함께 단어를 찾고, AI에게 예문을 써 달라고 할 수 있습니다(선택).
+- **플래시카드**: 단어, 표현, 관용구를 세트로 모아 일정에 맞춰 복습하고, 카드마다 게임이나 말하기 연습을 하며, 세트를 CSV 파일로 공유합니다. AI 제공업체가 있으면 설명 한 줄로 세트 전체를 만들 수 있습니다.
+- **번역** (선택): 설정한 AI 제공업체로 여러 번역안을 받거나, 문장을 교정하거나, 문장과 문단을 분석합니다(문법, 관용구, 구동사, 어려운 단어).
+- **대화**(선택): 직접 설정한 제공업체를 통해 AI와 대화합니다. 말할 때마다 문법 피드백과 더 자연스러운 표현을 보여 줍니다.
 
 <details>
 <summary><strong>각 기능의 작동 모습 보기</strong></summary>
@@ -49,18 +50,24 @@ Engclaw는 영어 발음을 연습하는 오픈 소스 데스크톱 앱(macOS, W
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="연습" width="760"><br><sub><b>연습</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="연습" width="420"><br><sub><b>연습</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA 배우기" width="420"><br><sub><b>IPA 배우기</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="대화 중 발음 피드백" width="420"><br><sub><b>대화 중 발음 피드백</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="대화 중 발음 피드백" width="420"><br><sub><b>대화 중 발음 피드백</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="번역" width="420"><br><sub><b>번역</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="사전" width="420"><br><sub><b>사전</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="내려받는 사전" width="420"><br><sub><b>내려받는 사전</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="빠른 번역" width="760"><br><sub><b>빠른 번역</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="빠른 번역" width="420"><br><sub><b>빠른 번역</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="플래시카드" width="420"><br><sub><b>플래시카드</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="문법 피드백" width="420"><br><sub><b>문법 피드백</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="분석" width="420"><br><sub><b>분석</b></sub></td>
   </tr>
 </table>
 

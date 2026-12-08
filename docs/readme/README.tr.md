@@ -27,7 +27,7 @@ _İngilizce kursuna param yetmedi, ben de bir tane yaptım. Ücretsiz, açık ka
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · Türkçe · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Engclaw turu: alıştırma, shadowing, oyun, IPA, sözlükler, sohbet, çeviri ve hızlı çeviri.](../media/tour.gif)
+![Engclaw turu: alıştırma, shadowing, dikte, oyun, IPA, sözlükler, bilgi kartları, dil bilgisi geri bildirimli sohbet, çeviri, cümle çözümleme ve hızlı çeviri.](../media/tour.gif)
 
 > Bu, Türkçe bir özettir. Tam ve güncel sürüm [İngilizce README](../../README.md) dosyasıdır.
 
@@ -39,9 +39,10 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
 - **Shadowing**: dökümü olan bir YouTube videosundaki cümleleri tekrarlayın ya da dikte ile kendinizi sınayın.
 - **Telaffuz oyunu**: bölümleri sözcük sözcük geçin ve yıldız toplayın.
 - **IPA öğrenin**: İngilizce sesleri tek tek, kulakla ve sesle öğrenin.
-- **Sözlük**: IPA, kök ve sözcük aileleriyle arama yapın, bilgi kartlarıyla çalışın.
-- **Çeviri** (isteğe bağlı): yapay zekâ sağlayıcınızla birkaç seçenekli çeviri yapın veya bir cümleyi düzelttirin.
-- **Sohbet** (isteğe bağlı): kendi ayarladığınız sağlayıcıyla bir yapay zekâ temsilcisiyle konuşun.
+- **Sözlük**: IPA, kök ve sözcük aileleriyle arama yapın, yapay zekâya örnek cümleler yazdırın (isteğe bağlı).
+- **Bilgi kartları**: sözcükleri, kalıpları ve deyimleri setlerde toplayın, zamanı gelince tekrar edin, her kartı oynayın ya da söyleyin ve bir seti CSV dosyası olarak paylaşın. Yapay zekâ sağlayıcınızla kısa bir açıklamadan koca bir set oluşturun.
+- **Çeviri** (isteğe bağlı): yapay zekâ sağlayıcınızla birkaç seçenekli çeviri yapın, bir cümleyi düzelttirin ya da bir cümleyi veya paragrafı çözümleyin (dil bilgisi, deyimler, phrasal verb’ler ve zor sözcükler).
+- **Sohbet** (isteğe bağlı): kendi ayarladığınız sağlayıcıyla bir yapay zekâ temsilcisiyle konuşun. Her mesajınız için dil bilgisi geri bildirimi ve daha doğal söyleyişler görürsünüz.
 
 <details>
 <summary><strong>Her özelliği çalışırken görün</strong></summary>
@@ -49,18 +50,24 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Alıştırma" width="760"><br><sub><b>Alıştırma</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Alıştırma" width="420"><br><sub><b>Alıştırma</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="IPA öğrenin" width="420"><br><sub><b>IPA öğrenin</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Sohbette geri bildirim" width="420"><br><sub><b>Sohbette geri bildirim</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Sohbette geri bildirim" width="420"><br><sub><b>Sohbette geri bildirim</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Çeviri" width="420"><br><sub><b>Çeviri</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Sözlük" width="420"><br><sub><b>Sözlük</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="İndirilebilir sözlükler" width="420"><br><sub><b>İndirilebilir sözlükler</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Hızlı çeviri" width="760"><br><sub><b>Hızlı çeviri</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Hızlı çeviri" width="420"><br><sub><b>Hızlı çeviri</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Bilgi kartları" width="420"><br><sub><b>Bilgi kartları</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Dil bilgisi geri bildirimi" width="420"><br><sub><b>Dil bilgisi geri bildirimi</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Çözümle" width="420"><br><sub><b>Çözümle</b></sub></td>
   </tr>
 </table>
 

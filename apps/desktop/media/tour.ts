@@ -94,11 +94,27 @@ const PARTS: Part[] = [
     speed: 1.9,
   },
   {
+    scene: 'flashcards',
+    title: 'Flashcards',
+    text: 'Make a set with AI, then say each card and get scored',
+    from: 1,
+    to: 19,
+    speed: 2,
+  },
+  {
     scene: 'coaching',
     title: 'Converse',
     text: 'Talk with an AI partner and retry unclear sounds · optional, with your AI provider',
     from: 1,
     to: 14,
+    speed: 1.8,
+  },
+  {
+    scene: 'grammar',
+    title: 'Grammar feedback',
+    text: 'See what to fix in what you said, and more natural ways to say it · with your AI provider',
+    from: 1,
+    to: 15,
     speed: 1.8,
   },
   {
@@ -108,6 +124,14 @@ const PARTS: Part[] = [
     from: 2,
     to: 16,
     speed: 2,
+  },
+  {
+    scene: 'analyze',
+    title: 'Analyze',
+    text: 'Break a sentence down: grammar, idioms, phrasal verbs and words · with your AI provider',
+    from: 1,
+    to: 17,
+    speed: 1.9,
   },
   {
     scene: 'quick-translate',

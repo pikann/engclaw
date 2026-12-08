@@ -27,7 +27,7 @@ _Pas les moyens de payer un cours d’anglais, alors j’en ai construit un. Gra
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · Français · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Visite d’Engclaw : pratique, shadowing, jeu, API, dictionnaires, conversation, traduction et traduction rapide.](../media/tour.gif)
+![Visite d’Engclaw : pratique, shadowing, dictée, jeu, API, dictionnaires, cartes, conversation avec retours de grammaire, traduction, analyse de phrases et traduction rapide.](../media/tour.gif)
 
 > Ceci est un résumé en français. La version complète et à jour est [le README en anglais](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw est une application de bureau open source (macOS, Windows, Linux) pour t
 - **Shadowing** : répétez les phrases d’une vidéo YouTube avec transcription, ou testez-vous en dictée.
 - **Jeu de prononciation** : réussissez les chapitres mot par mot et gagnez des étoiles.
 - **Apprendre l’API** : apprenez les sons de l’anglais un par un, à l’oreille et à la voix.
-- **Dictionnaire** : cherchez des mots avec API, racines et familles, et révisez avec des cartes.
-- **Traduire** (facultatif): traduisez avec plusieurs propositions ou faites corriger une phrase par votre fournisseur d’IA.
-- **Conversation** (facultatif) : parlez avec un agent IA via un fournisseur que vous configurez.
+- **Dictionnaire** : cherchez des mots avec API, racines et familles, et faites écrire des phrases d’exemple par l’IA (facultatif).
+- **Cartes** : rangez mots, expressions et idiomes dans des paquets, révisez-les au bon moment, jouez ou prononcez chaque carte et partagez un paquet en fichier CSV. Avec votre fournisseur d’IA, créez tout un paquet à partir d’une simple description.
+- **Traduire** (facultatif) : traduisez avec plusieurs propositions, faites corriger une phrase ou analysez une phrase ou un paragraphe (grammaire, idiomes, verbes à particule, mots difficiles) avec votre fournisseur d’IA.
+- **Conversation** (facultatif) : parlez avec un agent IA via un fournisseur que vous configurez. Chaque message reçoit un retour de grammaire et des façons plus naturelles de le dire.
 
 <details>
 <summary><strong>Voir chaque fonctionnalité en action</strong></summary>
@@ -49,18 +50,24 @@ Engclaw est une application de bureau open source (macOS, Windows, Linux) pour t
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Pratique" width="760"><br><sub><b>Pratique</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Pratique" width="420"><br><sub><b>Pratique</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Apprendre l’API" width="420"><br><sub><b>Apprendre l’API</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Retours pendant la conversation" width="420"><br><sub><b>Retours pendant la conversation</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Retours pendant la conversation" width="420"><br><sub><b>Retours pendant la conversation</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Traduire" width="420"><br><sub><b>Traduire</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Dictionnaire" width="420"><br><sub><b>Dictionnaire</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Dictionnaires à télécharger" width="420"><br><sub><b>Dictionnaires à télécharger</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Traduction rapide" width="760"><br><sub><b>Traduction rapide</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Traduction rapide" width="420"><br><sub><b>Traduction rapide</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Cartes" width="420"><br><sub><b>Cartes</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Retours de grammaire" width="420"><br><sub><b>Retours de grammaire</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analyser" width="420"><br><sub><b>Analyser</b></sub></td>
   </tr>
 </table>
 

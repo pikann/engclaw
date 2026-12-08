@@ -27,7 +27,7 @@ _Nie stać mnie było na kurs angielskiego, więc zbudowałem własny. Darmowy, 
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · Polski · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Przegląd Engclaw: ćwiczenia, shadowing, gra, IPA, słowniki, rozmowa, tłumaczenie i szybkie tłumaczenie.](../media/tour.gif)
+![Przegląd Engclaw: ćwiczenia, shadowing, dyktando, gra, IPA, słowniki, fiszki, rozmowa z uwagami do gramatyki, tłumaczenie, analiza zdań i szybkie tłumaczenie.](../media/tour.gif)
 
 > To streszczenie po polsku. Pełna i aktualna wersja to [README po angielsku](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 - **Shadowing**: powtarzaj zdania z filmu na YouTube z transkrypcją lub sprawdź się w dyktandzie.
 - **Gra wymowy**: zaliczaj rozdziały słowo po słowie i zbieraj gwiazdki.
 - **Nauka IPA**: poznawaj angielskie dźwięki po kolei, słuchem i głosem.
-- **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i ucz się z fiszek.
-- **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami lub popraw zdanie przez własnego dostawcę AI.
-- **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę.
+- **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i poproś AI o przykładowe zdania (opcjonalnie).
+- **Fiszki**: zbieraj słowa, wyrażenia i idiomy w zestawy, powtarzaj je według planu, graj lub wymawiaj każdą fiszkę i udostępniaj zestaw jako plik CSV. Z własnym dostawcą AI utworzysz cały zestaw z krótkiego opisu.
+- **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami, popraw zdanie albo przeanalizuj zdanie lub akapit (gramatyka, idiomy, czasowniki frazowe, trudne słowa) przez własnego dostawcę AI.
+- **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę. Każda wiadomość dostaje uwagi do gramatyki i bardziej naturalne sposoby powiedzenia tego samego.
 
 <details>
 <summary><strong>Zobacz każdą funkcję w działaniu</strong></summary>
@@ -49,18 +50,24 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Ćwiczenie" width="760"><br><sub><b>Ćwiczenie</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Ćwiczenie" width="420"><br><sub><b>Ćwiczenie</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Nauka IPA" width="420"><br><sub><b>Nauka IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Wskazówki w rozmowie" width="420"><br><sub><b>Wskazówki w rozmowie</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Wskazówki w rozmowie" width="420"><br><sub><b>Wskazówki w rozmowie</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Tłumaczenie" width="420"><br><sub><b>Tłumaczenie</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Słownik" width="420"><br><sub><b>Słownik</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Słowniki do pobrania" width="420"><br><sub><b>Słowniki do pobrania</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Szybkie tłumaczenie" width="760"><br><sub><b>Szybkie tłumaczenie</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Szybkie tłumaczenie" width="420"><br><sub><b>Szybkie tłumaczenie</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Fiszki" width="420"><br><sub><b>Fiszki</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Uwagi do gramatyki" width="420"><br><sub><b>Uwagi do gramatyki</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analiza" width="420"><br><sub><b>Analiza</b></sub></td>
   </tr>
 </table>
 

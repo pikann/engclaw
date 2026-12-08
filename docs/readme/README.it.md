@@ -27,7 +27,7 @@ _Un corso di inglese costava troppo, così ne ho costruito uno. Gratis, open sou
 
 [English](../../README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Italiano · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Un giro di Engclaw: esercizio, shadowing, gioco, IPA, dizionari, conversazione, traduzione e traduzione rapida.](../media/tour.gif)
+![Un giro di Engclaw: esercizio, shadowing, dettato, gioco, IPA, dizionari, schede, conversazione con correzioni di grammatica, traduzione, analisi delle frasi e traduzione rapida.](../media/tour.gif)
 
 > Questo è un riassunto in italiano. La versione completa e aggiornata è [il README in inglese](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw è un’app desktop open source (macOS, Windows, Linux) per esercitare l
 - **Shadowing**: ripeti frasi di un video YouTube con trascrizione, o mettiti alla prova con il dettato.
 - **Gioco di pronuncia**: supera i capitoli una parola alla volta e raccogli stelle.
 - **Impara l’IPA**: impara i suoni inglesi uno a uno, con l’orecchio e la voce.
-- **Dizionario**: cerca parole con IPA, radici e famiglie e studiale con le schede.
-- **Traduci** (facoltativo): traduci con più opzioni o fai correggere una frase tramite il tuo provider di IA.
-- **Conversazione** (facoltativa): parla con un agente IA tramite un fornitore configurato da te.
+- **Dizionario**: cerca parole con IPA, radici e famiglie e fatti scrivere frasi di esempio dall’IA (facoltativo).
+- **Schede**: raccogli parole, espressioni e modi di dire in mazzi, ripassali al momento giusto, gioca o pronuncia ogni scheda e condividi un mazzo come file CSV. Con il tuo provider di IA crei un mazzo intero da una breve descrizione.
+- **Traduci** (facoltativo): traduci con più opzioni, fai correggere una frase o analizza una frase o un paragrafo (grammatica, modi di dire, phrasal verb e parole difficili) tramite il tuo provider di IA.
+- **Conversazione** (facoltativa): parla con un agente IA tramite un fornitore configurato da te. Ogni messaggio riceve correzioni di grammatica e modi più naturali per dirlo.
 
 <details>
 <summary><strong>Guarda ogni funzione in azione</strong></summary>
@@ -49,18 +50,24 @@ Engclaw è un’app desktop open source (macOS, Windows, Linux) per esercitare l
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Esercizio" width="760"><br><sub><b>Esercizio</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Esercizio" width="420"><br><sub><b>Esercizio</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Impara l’IPA" width="420"><br><sub><b>Impara l’IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Correzioni nella conversazione" width="420"><br><sub><b>Correzioni nella conversazione</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Correzioni nella conversazione" width="420"><br><sub><b>Correzioni nella conversazione</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Traduci" width="420"><br><sub><b>Traduci</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Dizionario" width="420"><br><sub><b>Dizionario</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Dizionari scaricabili" width="420"><br><sub><b>Dizionari scaricabili</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Traduzione rapida" width="760"><br><sub><b>Traduzione rapida</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Traduzione rapida" width="420"><br><sub><b>Traduzione rapida</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Schede" width="420"><br><sub><b>Schede</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Correzioni di grammatica" width="420"><br><sub><b>Correzioni di grammatica</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analizza" width="420"><br><sub><b>Analizza</b></sub></td>
   </tr>
 </table>
 

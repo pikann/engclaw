@@ -27,7 +27,7 @@ _Không đủ tiền học một khóa tiếng Anh, nên mình tự làm một c
 
 [English](../../README.md) · Tiếng Việt · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![Giới thiệu Engclaw: luyện tập, shadowing, trò chơi, học IPA, từ điển, hội thoại, dịch và dịch nhanh.](../media/tour.gif)
+![Giới thiệu Engclaw: luyện tập, shadowing, chép chính tả, trò chơi, học IPA, từ điển, thẻ ghi nhớ, hội thoại có góp ý ngữ pháp, dịch, phân tích câu và dịch nhanh.](../media/tour.gif)
 
 > Đây là bản tóm tắt bằng tiếng Việt. Bản đầy đủ và được cập nhật là [README tiếng Anh](../../README.md).
 
@@ -39,9 +39,10 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 - **Shadowing**: lặp lại các câu trong video YouTube có bản chép lời, hoặc tự kiểm tra bằng chép chính tả.
 - **Trò chơi phát âm**: vượt từng chương một từ một và thu thập sao.
 - **Học IPA**: học từng âm tiếng Anh, bằng tai và bằng giọng.
-- **Từ điển**: tra từ kèm IPA, gốc từ, họ từ và ôn bằng thẻ ghi nhớ.
-- **Dịch** (tùy chọn): dịch với nhiều lựa chọn, hoặc sửa câu, qua nhà cung cấp AI của bạn.
-- **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình.
+- **Từ điển**: tra từ kèm IPA, gốc từ, họ từ, và nhờ AI viết câu ví dụ (tùy chọn).
+- **Thẻ ghi nhớ**: lưu từ, cụm từ và thành ngữ vào các bộ thẻ, ôn đúng lúc, chơi hoặc luyện nói từng thẻ, và chia sẻ bộ thẻ bằng tệp CSV. Với nhà cung cấp AI của bạn, chỉ cần mô tả là có cả một bộ thẻ.
+- **Dịch** (tùy chọn): dịch với nhiều lựa chọn, sửa câu, hoặc phân tích câu và đoạn văn (ngữ pháp, thành ngữ, cụm động từ, từ khó) qua nhà cung cấp AI của bạn.
+- **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình. Mỗi câu bạn nói đều được góp ý ngữ pháp và gợi ý cách nói tự nhiên hơn.
 
 <details>
 <summary><strong>Xem từng tính năng hoạt động</strong></summary>
@@ -49,18 +50,24 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="../media/practice.gif" alt="Luyện tập" width="760"><br><sub><b>Luyện tập</b></sub></td>
-  </tr>
-  <tr>
+    <td align="center" width="50%"><img src="../media/practice.gif" alt="Luyện tập" width="420"><br><sub><b>Luyện tập</b></sub></td>
     <td align="center" width="50%"><img src="../media/ipa.gif" alt="Học IPA" width="420"><br><sub><b>Học IPA</b></sub></td>
-    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Phản hồi trong hội thoại" width="420"><br><sub><b>Phản hồi trong hội thoại</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="../media/coaching.gif" alt="Phản hồi trong hội thoại" width="420"><br><sub><b>Phản hồi trong hội thoại</b></sub></td>
     <td align="center" width="50%"><img src="../media/translate.gif" alt="Dịch" width="420"><br><sub><b>Dịch</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/dictionary.gif" alt="Từ điển" width="420"><br><sub><b>Từ điển</b></sub></td>
     <td align="center" width="50%"><img src="../media/dictionaries.gif" alt="Từ điển tải về" width="420"><br><sub><b>Từ điển tải về</b></sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="../media/quick-translate.gif" alt="Dịch nhanh" width="760"><br><sub><b>Dịch nhanh</b></sub></td>
+    <td align="center" width="50%"><img src="../media/quick-translate.gif" alt="Dịch nhanh" width="420"><br><sub><b>Dịch nhanh</b></sub></td>
+    <td align="center" width="50%"><img src="../media/flashcards.gif" alt="Thẻ ghi nhớ" width="420"><br><sub><b>Thẻ ghi nhớ</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../media/grammar.gif" alt="Góp ý ngữ pháp" width="420"><br><sub><b>Góp ý ngữ pháp</b></sub></td>
+    <td align="center" width="50%"><img src="../media/analyze.gif" alt="Phân tích" width="420"><br><sub><b>Phân tích</b></sub></td>
   </tr>
 </table>
 
