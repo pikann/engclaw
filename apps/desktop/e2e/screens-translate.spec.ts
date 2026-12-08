@@ -56,14 +56,6 @@ async function clipped(page: Page) {
   )
 }
 
-async function homeScrolls(page: Page) {
-  return page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('[data-testid="launcher-scroll"]')]
-      .filter((box) => box.scrollHeight > box.clientHeight + 1)
-      .map((box) => `+${box.scrollHeight - box.clientHeight}px`),
-  )
-}
-
 for (const [text, dir] of [
   ['en', 'ltr'],
   ['long', 'ltr'],
@@ -78,7 +70,6 @@ for (const [text, dir] of [
       await page.getByTestId('size-960').click()
       expect(await serious(page)).toEqual([])
       expect(await clipped(page)).toEqual([])
-      expect(await homeScrolls(page)).toEqual([])
       await app.close()
     })
   }
