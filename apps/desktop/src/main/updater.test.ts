@@ -83,6 +83,19 @@ describe('checkForUpdatesOnLaunch', () => {
     expect(log).toHaveBeenCalled()
   })
 
+  it('logs the outcome of a successful check', async () => {
+    const { updater } = fake()
+    const log = vi.fn()
+    await checkForUpdatesOnLaunch(deps({ updater, log }))
+    expect(log).toHaveBeenCalledWith('[updater] up to date (1.0.0)')
+    updater.checkForUpdates = vi.fn(async () => ({
+      isUpdateAvailable: true,
+      updateInfo: { version: '1.2.0' },
+    }))
+    await checkForUpdatesOnLaunch(deps({ updater, log }))
+    expect(log).toHaveBeenCalledWith('[updater] update 1.2.0 available, downloading')
+  })
+
   it('retries a failed check, e.g. when the network is not up yet at login', async () => {
     const { updater } = fake()
     let calls = 0

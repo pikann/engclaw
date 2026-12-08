@@ -85,7 +85,13 @@ export async function checkForUpdatesOnLaunch(deps: UpdateDeps): Promise<boolean
   const sleep = deps.sleep ?? defaultSleep
   for (let attempt = 0; ; attempt++) {
     try {
-      await updater.checkForUpdates()
+      const result = await updater.checkForUpdates()
+      // Log success too, so the log tells "checked, nothing new" apart from "never ran".
+      deps.log?.(
+        result?.isUpdateAvailable && result.updateInfo
+          ? `[updater] update ${result.updateInfo.version} available, downloading`
+          : `[updater] up to date (${deps.version})`,
+      )
       return true
     } catch (e) {
       deps.log?.(`[updater] check failed (attempt ${attempt + 1}): ${String(e)}`)
