@@ -1,3 +1,4 @@
+import './dev-data'
 import { readFileSync } from 'node:fs'
 import { ChineseDictionary, readCedict } from './chinese-dictionary'
 import { app, BrowserWindow, net, protocol, systemPreferences, utilityProcess } from 'electron'
