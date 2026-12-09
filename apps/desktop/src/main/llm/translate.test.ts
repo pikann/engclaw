@@ -120,7 +120,7 @@ describe('translating sentences', () => {
     ['EN-us', 'en'],
     ['km', 'km'],
     ['und', null],
-    ['English', null],
+    ['English', 'en'],
     ['qq', null],
   ])('reads the detected language %s as %s', async (reported, expected) => {
     const { translator } = setup(completion(options(reported)))
@@ -134,6 +134,31 @@ describe('translating sentences', () => {
     })
     expect(body().messages[0].content).toContain('from English')
   })
+})
+
+describe('the language the model reports', () => {
+  it.each([
+    ['en', 'en'],
+    ['en-US', 'en'],
+    ['en_US', 'en'],
+    ['English', 'en'],
+    [' english ', 'en'],
+    ['Vietnamese', 'vi'],
+    ['Tiếng Việt', 'vi'],
+    ['Japanese', 'ja'],
+    ['Chinese', 'zh-CN'],
+    ['Traditional Chinese', 'zh-TW'],
+    ['Brazilian Portuguese', 'pt-BR'],
+  ])('reads %j as %s', (reported, language) => {
+    expect(knownLanguage(reported)).toBe(language)
+  })
+
+  it.each(['und', 'unknown', '', 'Klingonish nonsense', 42, null])(
+    'does not guess from %j',
+    (reported) => {
+      expect(knownLanguage(reported)).toBeNull()
+    },
+  )
 })
 
 describe('a runtime that leaves `und` without a language', () => {
@@ -213,6 +238,47 @@ describe('correcting when the text is already in the target language', () => {
       result: { kind: 'correction' },
     })
     expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('asks for the language alone when the JSON never says it, as a model answering {} does', async () => {
+    const { translator, fetch, body } = setup(
+      completion('```json\n{}\n```'),
+      completion('```json\n{}\n```'),
+      completion('fr'),
+      completion('Bonjour.'),
+    )
+    expect(await translator.run({ ...sentence, text: 'Bonjour' })).toMatchObject({
+      ok: true,
+      sourceLanguage: 'fr',
+      result: { fallback: true, options: [{ text: 'Bonjour.' }] },
+    })
+    expect(fetch).toHaveBeenCalledTimes(4)
+    expect(body(2).messages[0].content).toContain('BCP 47 language tag')
+  })
+
+  it('corrects the text when the language alone turns out to be the target language', async () => {
+    const { translator, fetch } = setup(
+      completion('{}'),
+      completion('{}'),
+      completion('"en"\n'),
+      completion(correction('Yesterday I went to a meeting.')),
+    )
+    expect(await translator.run({ ...wrong, source: 'auto' })).toMatchObject({
+      sourceLanguage: 'en',
+      sameLanguage: true,
+      result: { kind: 'correction' },
+    })
+    expect(fetch).toHaveBeenCalledTimes(4)
+  })
+
+  it('leaves the language unknown when it cannot be told even alone', async () => {
+    const { translator } = setup(
+      completion('{}'),
+      completion('{}'),
+      completion('und'),
+      completion('Hi'),
+    )
+    expect(await translator.run(sentence)).toMatchObject({ ok: true, sourceLanguage: null })
   })
 
   it('suggests spellings for a misspelled word', async () => {
@@ -315,6 +381,7 @@ describe('unusable replies', () => {
     const { translator, fetch } = setup(
       completion('nonsense'),
       completion('{"language":"en","options":[]}'),
+      completion('und'),
       completion('Bạn gửi báo cáo nhé?'),
     )
     expect(await translator.run(sentence)).toEqual({
@@ -327,14 +394,14 @@ describe('unusable replies', () => {
         options: [{ label: '', text: 'Bạn gửi báo cáo nhé?', note: '' }],
       },
     })
-    expect(fetch).toHaveBeenCalledTimes(3)
+    expect(fetch).toHaveBeenCalledTimes(4)
   })
 
   it.each([
     ['empty', completion('')],
     ['cut off', completion('Bạn gửi', 'length')],
   ])('fails when even the plain translation is %s', async (_name, plain) => {
-    const { translator } = setup(completion('x'), completion('y'), plain)
+    const { translator } = setup(completion('x'), completion('y'), completion('und'), plain)
     expect(await translator.run(sentence)).toEqual({ ok: false, code: 'FAILED' })
   })
 })
