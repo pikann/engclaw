@@ -283,6 +283,15 @@
         "SERVER": "El proveïdor ha retornat un error. Torneu-ho a provar més tard.",
         "BAD_RESPONSE": "El servidor ha respost, però no com una API compatible amb OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Aquest sistema no pot xifrar secrets, així que no es poden desar les claus ni les capçaleres."
+      },
+      "engclaw": {
+        "title": "Utilitza Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Pregunta a l'agent, la traducció i la gramàtica fan servir Engclaw AI. El teu proveïdor propi es manté.",
+        "off": "Activa-ho per utilitzar Engclaw AI. Fins llavors, s'utilitza el teu proveïdor propi.",
+        "signedOutBody": "Inicia la sessió per utilitzar Engclaw AI sense configurar un proveïdor propi.",
+        "kept": "La configuració del teu proveïdor propi es manté. Desactiva Engclaw AI a dalt per veure-la i utilitzar-la.",
+        "signIn": "Inicia la sessió"
       }
     },
     "privacy": "Privadesa",

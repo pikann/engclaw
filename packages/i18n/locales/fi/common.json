@@ -279,6 +279,15 @@
         "SERVER": "Palvelu palautti virheen. Yritä myöhemmin uudelleen.",
         "BAD_RESPONSE": "Palvelin vastasi, mutta ei OpenAI-yhteensopivana API:na.",
         "SECURE_STORAGE_UNAVAILABLE": "Tämä järjestelmä ei voi salata salaisuuksia, joten avaimia ja otsikoita ei voi tallentaa."
+      },
+      "engclaw": {
+        "title": "Käytä Engclaw AI:ta",
+        "heading": "Engclaw AI",
+        "on": "Keskustelu, Kysy agentilta, käännös ja kielioppi käyttävät Engclaw AI:ta. Oma palveluntarjoajasi säilyy tallessa.",
+        "off": "Ota käyttöön Engclaw AI. Siihen asti käytetään omaa palveluntarjoajaasi.",
+        "signedOutBody": "Kirjaudu sisään käyttääksesi Engclaw AI:ta ilman omaa palveluntarjoajaa.",
+        "kept": "Oman palveluntarjoajasi asetukset säilyvät. Poista Engclaw AI käytöstä yllä nähdäksesi ja käyttääksesi niitä.",
+        "signIn": "Kirjaudu sisään"
       }
     },
     "privacy": "Tietosuoja",

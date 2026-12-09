@@ -279,6 +279,15 @@
         "SERVER": "Mtoa huduma alirudisha hitilafu. Jaribu tena baadaye.",
         "BAD_RESPONSE": "Seva ilijibu, lakini si kama API inayooana na OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Kompyuta hii haiwezi kusimba siri, hivyo funguo na vichwa haviwezi kuhifadhiwa."
+      },
+      "engclaw": {
+        "title": "Tumia Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Mazungumzo, Uliza wakala, tafsiri na sarufi hutumia Engclaw AI. Mtoa huduma wako mwenyewe huhifadhiwa.",
+        "off": "Washa ili utumie Engclaw AI. Hadi hapo, mtoa huduma wako mwenyewe ndiye anayetumika.",
+        "signedOutBody": "Ingia ili utumie Engclaw AI bila kusanidi mtoa huduma wako mwenyewe.",
+        "kept": "Mipangilio ya mtoa huduma wako mwenyewe imehifadhiwa. Zima Engclaw AI hapo juu ili kuiona na kuitumia.",
+        "signIn": "Ingia"
       }
     },
     "privacy": "Faragha",

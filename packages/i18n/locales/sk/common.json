@@ -287,6 +287,15 @@
         "SERVER": "Poskytovateľ vrátil chybu. Skúste to neskôr.",
         "BAD_RESPONSE": "Server odpovedal, ale nie ako API kompatibilné s OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Tento systém nevie šifrovať tajné údaje, preto sa kľúče a hlavičky nedajú uložiť."
+      },
+      "engclaw": {
+        "title": "Používať Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Konverzácia, Opýtať sa agenta, preklad a gramatika používajú Engclaw AI. Váš vlastný poskytovateľ zostáva uložený.",
+        "off": "Zapnite na používanie Engclaw AI. Dovtedy sa používa váš vlastný poskytovateľ.",
+        "signedOutBody": "Prihláste sa a používajte Engclaw AI bez nastavovania vlastného poskytovateľa.",
+        "kept": "Nastavenia vášho vlastného poskytovateľa zostávajú uložené. Vypnite hore Engclaw AI, aby ste ich videli a používali.",
+        "signIn": "Prihlásiť sa"
       }
     },
     "privacy": "Súkromie",

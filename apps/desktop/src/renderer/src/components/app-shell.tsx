@@ -85,7 +85,12 @@ function LearningAppLayout() {
   const mic = useMic()
   // Re-read on navigation, and after Settings changes it.
   const llm = useLlmStatus(pathname)
-  const provider = !llm || llm.kind === 'none' ? null : (llm.model ?? llm.baseUrl)
+  const provider =
+    !llm || llm.active === 'none'
+      ? null
+      : llm.active === 'engclaw'
+        ? 'Engclaw AI'
+        : (llm.model ?? llm.baseUrl)
   // Nested routes (a chapter) belong to the sidebar entry above them.
   const section = pathname.replace(/^(\/(?:game|sounds|flashcards))\/.*$/, '$1')
   const active = TITLES[section] ?? 'home'

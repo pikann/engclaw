@@ -59,8 +59,15 @@ export function createModel(
       connect.abort()
     }, CONNECT_TIMEOUT_MS)
     try {
+      const headers = new Headers(init?.headers)
+      if (cfg.auth) {
+        const token = await cfg.auth()
+        if (token === null) throw new AgentError('AUTH_EXPIRED')
+        headers.set('Authorization', `Bearer ${token}`)
+      }
       return await fetchFn(String(input), {
         ...init,
+        headers,
         redirect: 'error',
         signal: init?.signal ? AbortSignal.any([init.signal, connect.signal]) : connect.signal,
       })

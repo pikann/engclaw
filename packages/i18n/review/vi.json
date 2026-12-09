@@ -283,7 +283,13 @@
     "screens.onboarding.account.body",
     "screens.onboarding.account.signedTitle",
     "screens.onboarding.account.signedBody",
-    "screens.onboarding.done.row.account"
+    "screens.onboarding.done.row.account",
+    "settings.llm.engclaw.title",
+    "settings.llm.engclaw.heading",
+    "settings.llm.engclaw.on",
+    "settings.llm.engclaw.off",
+    "settings.llm.engclaw.signedOutBody",
+    "settings.llm.engclaw.kept"
   ],
   "main": [
     "signInPage.signedIn.title",

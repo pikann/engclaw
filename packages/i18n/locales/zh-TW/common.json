@@ -275,6 +275,15 @@
         "SERVER": "供應商回傳了錯誤。請稍後再試。",
         "BAD_RESPONSE": "伺服器有回應，但不像相容 OpenAI 的 API。",
         "SECURE_STORAGE_UNAVAILABLE": "此系統無法加密機密資訊，因此無法儲存金鑰和標頭。"
+      },
+      "engclaw": {
+        "title": "使用 Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "對話、詢問助理、翻譯與文法檢查都使用 Engclaw AI。你自己的供應商會繼續保留。",
+        "off": "開啟後使用 Engclaw AI。在此之前使用你自己的供應商。",
+        "signedOutBody": "登入即可使用 Engclaw AI，無需自行設定供應商。",
+        "kept": "你自己的供應商設定會繼續保留。在上方關閉 Engclaw AI 即可檢視並使用。",
+        "signIn": "登入"
       }
     },
     "privacy": "隱私權",

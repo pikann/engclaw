@@ -287,6 +287,15 @@
         "SERVER": "Teikėjas grąžino klaidą. Bandykite vėliau.",
         "BAD_RESPONSE": "Serveris atsakė, bet ne kaip „OpenAI“ suderinama API.",
         "SECURE_STORAGE_UNAVAILABLE": "Ši sistema negali šifruoti paslapčių, todėl raktų ir antraščių išsaugoti negalima."
+      },
+      "engclaw": {
+        "title": "Naudoti Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Pokalbis, Klausti agento, vertimas ir gramatika naudoja Engclaw AI. Jūsų pačių teikėjas išsaugomas.",
+        "off": "Įjunkite, kad naudotumėte Engclaw AI. Iki tol naudojamas jūsų pačių teikėjas.",
+        "signedOutBody": "Prisijunkite, kad naudotumėte Engclaw AI nenustatę savo teikėjo.",
+        "kept": "Jūsų pačių teikėjo nustatymai išsaugomi. Išjunkite Engclaw AI aukščiau, kad juos matytumėte ir naudotumėte.",
+        "signIn": "Prisijungti"
       }
     },
     "privacy": "Privatumas",

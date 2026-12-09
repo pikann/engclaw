@@ -279,6 +279,15 @@
         "SERVER": "Nagbalik ng error ang provider. Subukan muli mamaya.",
         "BAD_RESPONSE": "Sumagot ang server, pero hindi bilang API na compatible sa OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Hindi makapag-encrypt ng mga lihim ang system na ito, kaya hindi ma-save ang mga key at header."
+      },
+      "engclaw": {
+        "title": "Gamitin ang Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Engclaw AI ang gamit ng Converse, Tanungin ang agent, pagsasalin, at grammar. Nananatiling naka-save ang sarili mong provider.",
+        "off": "I-on para magamit ang Engclaw AI. Hanggang noon, ang sarili mong provider ang gagamitin.",
+        "signedOutBody": "Mag-sign in para magamit ang Engclaw AI nang hindi nagse-set up ng sarili mong provider.",
+        "kept": "Nananatiling naka-save ang mga setting ng sarili mong provider. I-off ang Engclaw AI sa itaas para makita at magamit ang mga ito.",
+        "signIn": "Mag-sign in"
       }
     },
     "privacy": "Privacy",

@@ -287,6 +287,15 @@
         "SERVER": "Dostawca zwrócił błąd. Spróbuj ponownie później.",
         "BAD_RESPONSE": "Serwer odpowiedział, ale nie jak API zgodne z OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Ten system nie może szyfrować sekretów, więc kluczy i nagłówków nie można zapisać."
+      },
+      "engclaw": {
+        "title": "Używaj Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Rozmowa, Zapytaj agenta, tłumaczenie i gramatyka korzystają z Engclaw AI. Twój własny dostawca zostaje zachowany.",
+        "off": "Włącz, aby używać Engclaw AI. Do tego czasu używany jest Twój własny dostawca.",
+        "signedOutBody": "Zaloguj się, aby używać Engclaw AI bez konfigurowania własnego dostawcy.",
+        "kept": "Ustawienia Twojego własnego dostawcy zostają zachowane. Wyłącz powyżej Engclaw AI, aby je zobaczyć i używać.",
+        "signIn": "Zaloguj się"
       }
     },
     "privacy": "Prywatność",

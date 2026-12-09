@@ -277,6 +277,15 @@
         "SERVER": "Nhà cung cấp trả về lỗi. Hãy thử lại sau.",
         "BAD_RESPONSE": "Máy chủ có phản hồi nhưng không giống một API tương thích OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Hệ thống này không thể mã hóa bí mật nên không lưu được khóa và header."
+      },
+      "engclaw": {
+        "title": "Dùng Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Hỏi trợ lý, dịch và ngữ pháp đang dùng Engclaw AI. Nhà cung cấp riêng của bạn vẫn được giữ lại.",
+        "off": "Bật để dùng Engclaw AI. Cho đến khi đó, nhà cung cấp riêng của bạn được sử dụng.",
+        "signedOutBody": "Đăng nhập để dùng Engclaw AI mà không cần tự thiết lập nhà cung cấp.",
+        "kept": "Cài đặt nhà cung cấp riêng của bạn vẫn được giữ lại. Tắt Engclaw AI ở trên để xem và dùng chúng.",
+        "signIn": "Đăng nhập"
       }
     },
     "privacy": "Quyền riêng tư",

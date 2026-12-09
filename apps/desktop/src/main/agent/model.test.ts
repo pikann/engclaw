@@ -43,6 +43,48 @@ describe('createModel + runAgentTurn', () => {
     expect(JSON.parse(init.body as string)).toMatchObject({ model: 'm', stream: true })
   })
 
+  it('fetches the bearer token for each request when the provider has one (Engclaw AI)', async () => {
+    const fetchFn = vi.fn<FetchLike>(() =>
+      Promise.resolve(sse(chunk({ content: 'ok' }), finish('stop'), '[DONE]')),
+    )
+    const auth = vi.fn().mockResolvedValueOnce('token-1').mockResolvedValueOnce('token-2')
+    const run = async (): Promise<void> => {
+      const { model, timedOut } = createModel({ ...cfg, apiKey: '', auth }, fetchFn)
+      await runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      })
+    }
+    await run()
+    await run()
+    expect(new Headers(fetchFn.mock.calls[0]![1].headers).get('authorization')).toBe(
+      'Bearer token-1',
+    )
+    expect(new Headers(fetchFn.mock.calls[1]![1].headers).get('authorization')).toBe(
+      'Bearer token-2',
+    )
+  })
+
+  it('stops with AUTH_EXPIRED, without calling the network, when the sign-in is gone', async () => {
+    const fetchFn = vi.fn<FetchLike>()
+    const { model, timedOut } = createModel({ ...cfg, apiKey: '', auth: async () => null }, fetchFn)
+    await expect(
+      runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toMatchObject({ code: 'AUTH_EXPIRED' })
+    expect(fetchFn).not.toHaveBeenCalled()
+  })
+
   it('assembles tool calls split across chunks and sends the result back', async () => {
     const fetchFn = vi
       .fn<FetchLike>()

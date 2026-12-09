@@ -275,6 +275,15 @@
         "SERVER": "Pembekal mengembalikan ralat. Cuba lagi kemudian.",
         "BAD_RESPONSE": "Pelayan menjawab, tetapi bukan sebagai API serasi OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Sistem ini tidak boleh menyulitkan rahsia, jadi kunci dan pengepala tidak dapat disimpan."
+      },
+      "engclaw": {
+        "title": "Guna Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Perbualan, Tanya ejen, terjemahan dan tatabahasa menggunakan Engclaw AI. Pembekal anda sendiri disimpan.",
+        "off": "Hidupkan untuk menggunakan Engclaw AI. Sehingga itu, pembekal anda sendiri digunakan.",
+        "signedOutBody": "Log masuk untuk menggunakan Engclaw AI tanpa menyediakan pembekal sendiri.",
+        "kept": "Tetapan pembekal anda sendiri disimpan. Matikan Engclaw AI di atas untuk melihat dan menggunakannya.",
+        "signIn": "Log masuk"
       }
     },
     "privacy": "Privasi",

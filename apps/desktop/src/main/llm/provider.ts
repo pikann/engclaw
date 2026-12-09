@@ -5,6 +5,11 @@ export interface ProviderConfig {
   model: string
   apiKey: string
   headers: LlmHeader[]
+  /**
+   * A bearer token fetched for each request (Engclaw AI: the account's ID token, which expires and
+   * is renewed). Never stored; null means there is no valid sign-in.
+   */
+  auth?: () => Promise<string | null>
 }
 
 const MAX_MODELS = 200

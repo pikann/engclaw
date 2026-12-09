@@ -283,6 +283,15 @@
         "SERVER": "Furnizorul a returnat o eroare. Încercați din nou mai târziu.",
         "BAD_RESPONSE": "Serverul a răspuns, dar nu ca un API compatibil OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Acest sistem nu poate cripta secrete, deci cheile și anteturile nu pot fi salvate."
+      },
+      "engclaw": {
+        "title": "Folosește Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Conversația, Întreabă agentul, traducerea și gramatica folosesc Engclaw AI. Furnizorul tău propriu este păstrat.",
+        "off": "Activează pentru a folosi Engclaw AI. Până atunci se folosește furnizorul tău propriu.",
+        "signedOutBody": "Conectează-te pentru a folosi Engclaw AI fără să configurezi un furnizor propriu.",
+        "kept": "Setările furnizorului tău propriu sunt păstrate. Dezactivează Engclaw AI mai sus pentru a le vedea și folosi.",
+        "signIn": "Conectează-te"
       }
     },
     "privacy": "Confidențialitate",

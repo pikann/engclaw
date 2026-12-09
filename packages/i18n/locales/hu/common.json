@@ -279,6 +279,15 @@
         "SERVER": "A szolgáltató hibát adott vissza. Próbálja újra később.",
         "BAD_RESPONSE": "A szerver válaszolt, de nem OpenAI-kompatibilis API-ként.",
         "SECURE_STORAGE_UNAVAILABLE": "Ez a rendszer nem tudja titkosítani a titkos adatokat, ezért a kulcsok és fejlécek nem menthetők."
+      },
+      "engclaw": {
+        "title": "Engclaw AI használata",
+        "heading": "Engclaw AI",
+        "on": "A Beszélgetés, az Ügynök megkérdezése, a fordítás és a nyelvtan az Engclaw AI-t használja. A saját szolgáltatód megmarad.",
+        "off": "Kapcsold be az Engclaw AI használatához. Addig a saját szolgáltatód van használatban.",
+        "signedOutBody": "Jelentkezz be, hogy saját szolgáltató beállítása nélkül használhasd az Engclaw AI-t.",
+        "kept": "A saját szolgáltatód beállításai megmaradnak. Kapcsold ki fent az Engclaw AI-t, hogy lásd és használd őket.",
+        "signIn": "Bejelentkezés"
       }
     },
     "privacy": "Adatvédelem",

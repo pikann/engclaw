@@ -275,6 +275,15 @@
         "SERVER": "服务提供商返回了错误。请稍后重试。",
         "BAD_RESPONSE": "服务器作出了响应，但不像兼容 OpenAI 的 API。",
         "SECURE_STORAGE_UNAVAILABLE": "此系统无法加密机密信息，因此无法保存密钥和请求头。"
+      },
+      "engclaw": {
+        "title": "使用 Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "对话、询问助手、翻译和语法检查都使用 Engclaw AI。你自己的提供方会继续保留。",
+        "off": "开启后使用 Engclaw AI。在此之前使用你自己的提供方。",
+        "signedOutBody": "登录即可使用 Engclaw AI，无需自行设置提供方。",
+        "kept": "你自己的提供方设置会继续保留。在上方关闭 Engclaw AI 即可查看并使用。",
+        "signIn": "登录"
       }
     },
     "privacy": "隐私",

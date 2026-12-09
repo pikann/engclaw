@@ -20,6 +20,18 @@ function setup(available = true, fetchFn = vi.fn<FetchLike>(ok)) {
 }
 const draft = { baseUrl: 'https://api.example.com/v1/', model: 'm', apiKey: 'sk-secret' }
 
+describe('LlmService status', () => {
+  it('reports what is in use, from the resolver, apart from the saved provider', () => {
+    const { store, fetchFn } = setup()
+    store.save({ baseUrl: 'https://api.example.com/v1', model: 'm', apiKey: '', headers: [] })
+    const using = (a: 'none' | 'custom' | 'engclaw') =>
+      new LlmService(store, fetchFn, () => a).status()
+    expect(using('engclaw')).toMatchObject({ kind: 'openai-compatible', active: 'engclaw' })
+    expect(using('custom').active).toBe('custom')
+    expect(new LlmService(store, fetchFn).status().active).toBe('custom')
+  })
+})
+
 describe('LlmService', () => {
   it('saves, reports status without secrets, and persists across instances', () => {
     const { service, file } = setup()

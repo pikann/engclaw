@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { EngclawStatus } from '@engclaw/ipc-contract'
 import { AccountForm, SignedInCard } from '@/components/account/account-form'
+import { notifyLlmChanged } from '@/lib/llm-events'
 import { OnboardingFrame } from '@/components/onboarding/onboarding-frame'
 import {
   ContinueButton,
@@ -47,17 +48,21 @@ export function AccountStep(props: StepProps) {
       live = false
     }
   }, [])
+  const update = (s: EngclawStatus): void => {
+    setStatus(s)
+    notifyLlmChanged()
+  }
   const signedIn = status?.state === 'signed-in'
   return (
     <AccountStepView props={props} signedIn={signedIn}>
       {status &&
         (signedIn ? (
-          <SignedInCard status={status} onStatus={setStatus} />
+          <SignedInCard status={status} onStatus={update} />
         ) : (
           // After signing in the flow goes straight on; the Google browser round trip included.
           <AccountForm
             status={status}
-            onStatus={setStatus}
+            onStatus={update}
             onSignedIn={props.onNext}
             focusOnMount={false}
           />

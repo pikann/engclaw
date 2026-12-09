@@ -275,6 +275,15 @@
         "SERVER": "Penyedia mengembalikan kesalahan. Coba lagi nanti.",
         "BAD_RESPONSE": "Server menjawab, tetapi bukan seperti API yang kompatibel dengan OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Sistem ini tidak dapat mengenkripsi rahasia, sehingga kunci dan header tidak dapat disimpan."
+      },
+      "engclaw": {
+        "title": "Gunakan Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Percakapan, Tanya agen, terjemahan, dan tata bahasa memakai Engclaw AI. Penyedia Anda sendiri tetap tersimpan.",
+        "off": "Aktifkan untuk memakai Engclaw AI. Sampai saat itu, penyedia Anda sendiri yang dipakai.",
+        "signedOutBody": "Masuk untuk memakai Engclaw AI tanpa menyiapkan penyedia sendiri.",
+        "kept": "Pengaturan penyedia Anda sendiri tetap tersimpan. Matikan Engclaw AI di atas untuk melihat dan memakainya.",
+        "signIn": "Masuk"
       }
     },
     "privacy": "Privasi",

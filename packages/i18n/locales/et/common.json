@@ -279,6 +279,15 @@
         "SERVER": "Teenusepakkuja tagastas vea. Proovige hiljem uuesti.",
         "BAD_RESPONSE": "Server vastas, kuid mitte OpenAI-ga ühilduva API-na.",
         "SECURE_STORAGE_UNAVAILABLE": "See süsteem ei saa saladusi krüpteerida, seega ei saa võtmeid ja päiseid salvestada."
+      },
+      "engclaw": {
+        "title": "Kasuta Engclaw AI-d",
+        "heading": "Engclaw AI",
+        "on": "Vestlus, Küsi agendilt, tõlge ja grammatika kasutavad Engclaw AI-d. Sinu enda pakkuja jääb salvestatuks.",
+        "off": "Lülita sisse, et kasutada Engclaw AI-d. Seni kasutatakse sinu enda pakkujat.",
+        "signedOutBody": "Logi sisse, et kasutada Engclaw AI-d ilma enda pakkujat seadistamata.",
+        "kept": "Sinu enda pakkuja seaded jäävad alles. Lülita ülal Engclaw AI välja, et neid näha ja kasutada.",
+        "signIn": "Logi sisse"
       }
     },
     "privacy": "Privaatsus",

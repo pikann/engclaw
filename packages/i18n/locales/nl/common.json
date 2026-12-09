@@ -279,6 +279,15 @@
         "SERVER": "De aanbieder gaf een fout terug. Probeer het later opnieuw.",
         "BAD_RESPONSE": "De server antwoordde, maar niet zoals een OpenAI-compatibele API.",
         "SECURE_STORAGE_UNAVAILABLE": "Dit systeem kan geen geheimen versleutelen, dus sleutels en headers kunnen niet worden opgeslagen."
+      },
+      "engclaw": {
+        "title": "Engclaw AI gebruiken",
+        "heading": "Engclaw AI",
+        "on": "Gesprek, Vraag de agent, vertalen en grammatica gebruiken Engclaw AI. Je eigen aanbieder blijft bewaard.",
+        "off": "Zet aan om Engclaw AI te gebruiken. Tot dan wordt je eigen aanbieder gebruikt.",
+        "signedOutBody": "Log in om Engclaw AI te gebruiken zonder zelf een aanbieder in te stellen.",
+        "kept": "De instellingen van je eigen aanbieder blijven bewaard. Zet Engclaw AI hierboven uit om ze te zien en te gebruiken.",
+        "signIn": "Inloggen"
       }
     },
     "privacy": "Privacy",

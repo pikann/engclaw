@@ -279,6 +279,15 @@
         "SERVER": "Leverantören returnerade ett fel. Försök igen senare.",
         "BAD_RESPONSE": "Servern svarade, men inte som ett OpenAI-kompatibelt API.",
         "SECURE_STORAGE_UNAVAILABLE": "Det här systemet kan inte kryptera hemligheter, så nycklar och rubriker kan inte sparas."
+      },
+      "engclaw": {
+        "title": "Använd Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Samtal, Fråga agenten, översättning och grammatik använder Engclaw AI. Din egen leverantör sparas.",
+        "off": "Slå på för att använda Engclaw AI. Tills dess används din egen leverantör.",
+        "signedOutBody": "Logga in för att använda Engclaw AI utan att ställa in en egen leverantör.",
+        "kept": "Inställningarna för din egen leverantör sparas. Stäng av Engclaw AI ovan för att se och använda dem.",
+        "signIn": "Logga in"
       }
     },
     "privacy": "Integritet",

@@ -283,6 +283,15 @@
         "SERVER": "Nodrošinātājs atgrieza kļūdu. Mēģiniet vēlāk.",
         "BAD_RESPONSE": "Serveris atbildēja, bet ne kā ar OpenAI saderīgs API.",
         "SECURE_STORAGE_UNAVAILABLE": "Šī sistēma nevar šifrēt noslēpumus, tāpēc atslēgas un galvenes nevar saglabāt."
+      },
+      "engclaw": {
+        "title": "Izmantot Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Saruna, Jautāt aģentam, tulkošana un gramatika izmanto Engclaw AI. Jūsu pašu nodrošinātājs tiek saglabāts.",
+        "off": "Ieslēdziet, lai izmantotu Engclaw AI. Līdz tam tiek izmantots jūsu pašu nodrošinātājs.",
+        "signedOutBody": "Piesakieties, lai izmantotu Engclaw AI, neiestatot savu nodrošinātāju.",
+        "kept": "Jūsu pašu nodrošinātāja iestatījumi tiek saglabāti. Izslēdziet Engclaw AI augstāk, lai tos redzētu un izmantotu.",
+        "signIn": "Pieteikties"
       }
     },
     "privacy": "Konfidencialitāte",

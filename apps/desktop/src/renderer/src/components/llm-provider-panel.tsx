@@ -2,7 +2,15 @@ import { notifyLlmChanged } from '@/lib/llm-events'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Eye, EyeOff } from 'lucide-react'
-import type { LlmErrorCode, LlmHeader, LlmProviderStatus } from '@engclaw/ipc-contract'
+import type {
+  EngclawStatus,
+  LlmErrorCode,
+  LlmHeader,
+  LlmProviderStatus,
+  LlmSource,
+} from '@engclaw/ipc-contract'
+import { AccountForm } from '@/components/account/account-form'
+import { EngclawAiCardView } from '@/components/engclaw-ai-card'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import {
@@ -70,6 +78,9 @@ export function LlmProviderPanel({
   const baseUrlRef = useRef<HTMLInputElement>(null)
   const modelRef = useRef<HTMLInputElement>(null)
   const listId = useId()
+  const [account, setAccount] = useState<EngclawStatus | null>(null)
+  const [source, setSource] = useState<LlmSource>('engclaw')
+  const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
     void window.engclaw.llm.status().then((s) => {
@@ -77,7 +88,24 @@ export function LlmProviderPanel({
       setBaseUrl(s.baseUrl ?? '')
       setModel(s.model ?? '')
     })
+    void window.engclaw.engclaw.status().then(setAccount)
+    void window.engclaw.app.getSettings().then((s) => setSource(s.llmSource))
   }, [])
+
+  const signedIn = account?.state === 'signed-in'
+  /** Signed in with the switch on: the saved provider is kept but not shown or used. */
+  const engclawOn = signedIn && source === 'engclaw'
+
+  const refreshStatus = async (): Promise<void> => {
+    setStatus(await window.engclaw.llm.status())
+    notifyLlmChanged()
+  }
+  const toggleEngclaw = async (on: boolean): Promise<void> => {
+    const next: LlmSource = on ? 'engclaw' : 'custom'
+    setSource(next)
+    await window.engclaw.app.updateSettings({ llmSource: next })
+    await refreshStatus()
+  }
 
   const errorText = (code: LlmErrorCode): string => t(`settings.llm.error.${code}`)
 
@@ -148,6 +176,7 @@ export function LlmProviderPanel({
 
   /** Nothing new entered passes; a half-filled form points at the missing field. */
   const commit: LlmProviderCommit = async () => {
+    if (engclawOn) return true
     const url = baseUrl.trim()
     const id = model.trim()
     const changed =
@@ -185,152 +214,184 @@ export function LlmProviderPanel({
   return (
     <div data-testid="llm-provider-panel" className="space-y-5">
       <p className="text-muted-foreground text-sm">{t('settings.llm.intro')}</p>
-      <div className="border-border bg-card space-y-4 rounded-xl border p-4 shadow-xs">
-        <div>
-          <h3 className="text-sm font-semibold">{t('settings.llm.advancedTitle')}</h3>
-          <p className="text-muted-foreground text-xs">{t('settings.llm.advancedHint')}</p>
-        </div>
-        <p className="text-sm" aria-live="polite" data-testid="llm-active">
-          {configured && status.model && status.baseUrl
-            ? t('settings.llm.active', { model: status.model, host: hostOf(status.baseUrl) })
-            : t('settings.llm.none')}
+      {account && account.configured && (
+        <EngclawAiCardView
+          signedIn={signedIn}
+          on={engclawOn}
+          email={account.email}
+          onToggle={(on) => void toggleEngclaw(on)}
+          onSignIn={() => setShowForm(true)}
+          form={
+            showForm ? (
+              <AccountForm
+                status={account}
+                onStatus={(s) => {
+                  setAccount(s)
+                  void refreshStatus()
+                }}
+                onSignedIn={() => setShowForm(false)}
+              />
+            ) : null
+          }
+        />
+      )}
+      {engclawOn ? (
+        <p className="text-muted-foreground text-sm" data-testid="llm-custom-kept">
+          {t('settings.llm.engclaw.kept')}
         </p>
+      ) : (
+        <div className="border-border bg-card space-y-4 rounded-xl border p-4 shadow-xs">
+          <div>
+            <h3 className="text-sm font-semibold">{t('settings.llm.advancedTitle')}</h3>
+            <p className="text-muted-foreground text-xs">{t('settings.llm.advancedHint')}</p>
+          </div>
+          <p className="text-sm" aria-live="polite" data-testid="llm-active">
+            {configured && status.model && status.baseUrl
+              ? t('settings.llm.active', { model: status.model, host: hostOf(status.baseUrl) })
+              : t('settings.llm.none')}
+          </p>
 
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label={t('settings.llm.presets')}
-        >
-          {PRESETS.map((p) => (
-            <Button key={p.name} variant="outline" size="sm" onClick={() => setBaseUrl(p.baseUrl)}>
-              {p.name}
-            </Button>
-          ))}
-        </div>
-
-        <FormField
-          label={t('settings.llm.baseUrl')}
-          hint={t('settings.llm.baseUrlHint')}
-          error={missing === 'baseUrl' && baseUrl.trim() === '' ? required : undefined}
-        >
-          {(props) => (
-            <ProviderInput
-              {...props}
-              ref={baseUrlRef}
-              value={baseUrl}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              // eslint-disable-next-line no-restricted-syntax -- example URL
-              placeholder="https://api.openai.com/v1"
-              spellCheck={false}
-              autoComplete="off"
-            />
-          )}
-        </FormField>
-
-        <FormField
-          label={t('settings.llm.apiKey')}
-          hint={status?.hasApiKey ? t('settings.llm.apiKeySaved') : t('settings.llm.apiKeyHint')}
-        >
-          {(props) => (
-            <div className="flex gap-2">
-              <ProviderInput
-                {...props}
-                type={showKey ? 'text' : 'password'}
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                spellCheck={false}
-                autoComplete="off"
-              />
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t('settings.llm.presets')}
+          >
+            {PRESETS.map((p) => (
               <Button
+                key={p.name}
                 variant="outline"
-                size="icon"
-                aria-label={t('settings.llm.showKey')}
-                aria-pressed={showKey}
-                onClick={() => setShowKey(!showKey)}
+                size="sm"
+                onClick={() => setBaseUrl(p.baseUrl)}
               >
-                {showKey ? <EyeOff /> : <Eye />}
+                {p.name}
               </Button>
-            </div>
-          )}
-        </FormField>
+            ))}
+          </div>
 
-        <FormField
-          label={t('settings.llm.model')}
-          hint={t('settings.llm.modelHint')}
-          error={missing === 'model' && model.trim() === '' ? required : undefined}
-        >
-          {(props) => (
-            <>
-              <ProviderInput
-                {...props}
-                ref={modelRef}
-                list={listId}
-                value={model}
-                onChange={(e) => setModel(e.target.value)}
-                spellCheck={false}
-                autoComplete="off"
-              />
-              <datalist id={listId}>
-                {models.map((m) => (
-                  <option key={m} value={m} />
-                ))}
-              </datalist>
-            </>
-          )}
-        </FormField>
-
-        <AdvancedFields>
           <FormField
-            label={t('settings.llm.extraHeaders')}
-            hint={
-              status && status.headerNames.length > 0
-                ? `${t('settings.llm.extraHeadersHint')} ${t('settings.llm.extraHeadersCurrent', { names: status.headerNames.join(', ') })}`
-                : t('settings.llm.extraHeadersHint')
-            }
+            label={t('settings.llm.baseUrl')}
+            hint={t('settings.llm.baseUrlHint')}
+            error={missing === 'baseUrl' && baseUrl.trim() === '' ? required : undefined}
           >
             {(props) => (
-              <Textarea
+              <ProviderInput
                 {...props}
-                value={headersText}
-                onChange={(e) => {
-                  setHeadersText(e.target.value)
-                  setHeadersTouched(true)
-                }}
-                rows={3}
+                ref={baseUrlRef}
+                value={baseUrl}
+                onChange={(e) => setBaseUrl(e.target.value)}
+                // eslint-disable-next-line no-restricted-syntax -- example URL
+                placeholder="https://api.openai.com/v1"
                 spellCheck={false}
-                // eslint-disable-next-line no-restricted-syntax -- example header
-                placeholder="HTTP-Referer: https://example.com"
+                autoComplete="off"
               />
             )}
           </FormField>
-        </AdvancedFields>
 
-        <ConnectionTestStatus status={conn} detail={detail} />
-        {message && (
-          <p role="status" className="text-sm">
-            {message}
-          </p>
-        )}
+          <FormField
+            label={t('settings.llm.apiKey')}
+            hint={status?.hasApiKey ? t('settings.llm.apiKeySaved') : t('settings.llm.apiKeyHint')}
+          >
+            {(props) => (
+              <div className="flex gap-2">
+                <ProviderInput
+                  {...props}
+                  type={showKey ? 'text' : 'password'}
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={t('settings.llm.showKey')}
+                  aria-pressed={showKey}
+                  onClick={() => setShowKey(!showKey)}
+                >
+                  {showKey ? <EyeOff /> : <Eye />}
+                </Button>
+              </div>
+            )}
+          </FormField>
 
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void test()} disabled={baseUrl.trim() === ''}>
-            {t('settings.llm.test')}
-          </Button>
-          {!commitRef && (
-            <Button
-              onClick={() => void save()}
-              disabled={busy || baseUrl.trim() === '' || model.trim() === ''}
+          <FormField
+            label={t('settings.llm.model')}
+            hint={t('settings.llm.modelHint')}
+            error={missing === 'model' && model.trim() === '' ? required : undefined}
+          >
+            {(props) => (
+              <>
+                <ProviderInput
+                  {...props}
+                  ref={modelRef}
+                  list={listId}
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+                <datalist id={listId}>
+                  {models.map((m) => (
+                    <option key={m} value={m} />
+                  ))}
+                </datalist>
+              </>
+            )}
+          </FormField>
+
+          <AdvancedFields>
+            <FormField
+              label={t('settings.llm.extraHeaders')}
+              hint={
+                status && status.headerNames.length > 0
+                  ? `${t('settings.llm.extraHeadersHint')} ${t('settings.llm.extraHeadersCurrent', { names: status.headerNames.join(', ') })}`
+                  : t('settings.llm.extraHeadersHint')
+              }
             >
-              {t('settings.llm.save')}
-            </Button>
+              {(props) => (
+                <Textarea
+                  {...props}
+                  value={headersText}
+                  onChange={(e) => {
+                    setHeadersText(e.target.value)
+                    setHeadersTouched(true)
+                  }}
+                  rows={3}
+                  spellCheck={false}
+                  // eslint-disable-next-line no-restricted-syntax -- example header
+                  placeholder="HTTP-Referer: https://example.com"
+                />
+              )}
+            </FormField>
+          </AdvancedFields>
+
+          <ConnectionTestStatus status={conn} detail={detail} />
+          {message && (
+            <p role="status" className="text-sm">
+              {message}
+            </p>
           )}
-          {configured && (
-            <Button variant="ghost" onClick={() => void remove()}>
-              {t('settings.llm.remove')}
+
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => void test()} disabled={baseUrl.trim() === ''}>
+              {t('settings.llm.test')}
             </Button>
-          )}
+            {!commitRef && (
+              <Button
+                onClick={() => void save()}
+                disabled={busy || baseUrl.trim() === '' || model.trim() === ''}
+              >
+                {t('settings.llm.save')}
+              </Button>
+            )}
+            {configured && (
+              <Button variant="ghost" onClick={() => void remove()}>
+                {t('settings.llm.remove')}
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

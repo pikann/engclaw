@@ -6,6 +6,7 @@ import type {
   LlmTestResult,
 } from '@engclaw/ipc-contract'
 import type { LlmConfigStore } from './config-store'
+import type { ActiveProvider } from './resolver'
 import { parseBaseUrl, testConnection, type FetchLike, type ProviderConfig } from './provider'
 
 /**
@@ -16,10 +17,12 @@ export class LlmService {
   constructor(
     private readonly store: LlmConfigStore,
     private readonly fetchFn: FetchLike,
+    /** What the AI features use now (the resolver's answer); the saved provider when absent. */
+    private readonly active: () => ActiveProvider = () => (this.store.load() ? 'custom' : 'none'),
   ) {}
 
   status(): LlmProviderStatus {
-    return this.store.status()
+    return { ...this.store.status(), active: this.active() }
   }
 
   private resolve(draft: LlmProviderTestRequest): Omit<ProviderConfig, 'model'> {
@@ -51,11 +54,11 @@ export class LlmService {
     if (hasSecret && !this.store.secureStorage)
       return { ok: false, code: 'SECURE_STORAGE_UNAVAILABLE' }
     this.store.save({ ...cfg, baseUrl: parsed.url.href.replace(/\/+$/, ''), model: draft.model })
-    return { ok: true, status: this.store.status() }
+    return { ok: true, status: this.status() }
   }
 
   remove(): LlmProviderStatus {
     this.store.clear()
-    return this.store.status()
+    return this.status()
   }
 }

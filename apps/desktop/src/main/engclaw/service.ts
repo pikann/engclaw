@@ -221,6 +221,13 @@ export class EngclawAccountService {
   }
 
   /** For the API client in main: a valid ID token, renewed when near expiry; null when signed out or the session ended. */
+  /** Where the AI gateway is and how to authenticate, only while signed in. */
+  aiProvider(): { baseUrl: string; auth: () => Promise<string | null> } | null {
+    const { config } = this.deps
+    if (!config || this.deps.store.load() === null) return null
+    return { baseUrl: `${config.apiBase}/ai`, auth: () => this.getIdToken() }
+  }
+
   async getIdToken(): Promise<string | null> {
     if (this.idToken && this.idToken.expiresAt - SKEW_MS > this.now()) return this.idToken.value
     return (await this.renew(false)) === true ? (this.idToken?.value ?? null) : null

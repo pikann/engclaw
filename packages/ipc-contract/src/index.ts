@@ -650,8 +650,12 @@ export const LlmHeader = z
 export type LlmHeader = z.infer<typeof LlmHeader>
 
 /** What the renderer may know about the configured provider: never the key or header values. */
+export const LlmSource = z.enum(['engclaw', 'custom'])
+export type LlmSource = z.infer<typeof LlmSource>
+
 export const LlmProviderStatus = z
   .object({
+    /** The saved custom provider; the Engclaw account is not part of it. */
     kind: z.enum(['none', 'openai-compatible']),
     baseUrl: z.string().nullable(),
     model: z.string().nullable(),
@@ -659,6 +663,8 @@ export const LlmProviderStatus = z
     headerNames: z.array(z.string()),
     /** False when the OS cannot encrypt secrets; saving a key is then refused. */
     secureStorage: z.boolean(),
+    /** What the AI features use right now: Engclaw (signed in, switch on), the saved provider, or nothing. */
+    active: z.enum(['none', 'custom', 'engclaw']),
   })
   .strict()
 export type LlmProviderStatus = z.infer<typeof LlmProviderStatus>
@@ -1647,6 +1653,8 @@ export const AppSettings = z.object({
   silenceAutoStop: z.boolean().default(true),
   /** Check GitHub releases for a newer version on launch. */
   checkForUpdates: z.boolean().default(true),
+  /** Which provider the AI features use while signed in: Engclaw AI (default) or the saved custom one. */
+  llmSource: LlmSource.default('engclaw'),
   /** Colour theme: follow the OS, or force light/dark. */
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   /** Flashcards: new cards introduced per study day. */

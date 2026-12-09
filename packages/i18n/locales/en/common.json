@@ -281,6 +281,15 @@
         "SERVER": "The provider returned an error. Try again later.",
         "BAD_RESPONSE": "The server answered, but not like an OpenAI-compatible API.",
         "SECURE_STORAGE_UNAVAILABLE": "This system cannot encrypt secrets, so keys and headers cannot be saved."
+      },
+      "engclaw": {
+        "title": "Use Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Ask the agent, translation and grammar use Engclaw AI. Your own provider is kept.",
+        "off": "Turn on to use Engclaw AI. Until then, your own provider is used.",
+        "signedOutBody": "Sign in to use Engclaw AI without setting up a provider of your own.",
+        "kept": "Your own provider settings are kept. Turn off Engclaw AI above to see and use them.",
+        "signIn": "Sign in"
       }
     },
     "privacy": "Privacy",

@@ -279,6 +279,15 @@
         "SERVER": "Udbyderen returnerede en fejl. Prøv igen senere.",
         "BAD_RESPONSE": "Serveren svarede, men ikke som en OpenAI-kompatibel API.",
         "SECURE_STORAGE_UNAVAILABLE": "Dette system kan ikke kryptere hemmeligheder, så nøgler og headere kan ikke gemmes."
+      },
+      "engclaw": {
+        "title": "Brug Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Samtale, Spørg agenten, oversættelse og grammatik bruger Engclaw AI. Din egen udbyder bliver gemt.",
+        "off": "Slå til for at bruge Engclaw AI. Indtil da bruges din egen udbyder.",
+        "signedOutBody": "Log ind for at bruge Engclaw AI uden at sætte en egen udbyder op.",
+        "kept": "Indstillingerne for din egen udbyder bliver gemt. Slå Engclaw AI fra ovenfor for at se og bruge dem.",
+        "signIn": "Log ind"
       }
     },
     "privacy": "Anonymitet",

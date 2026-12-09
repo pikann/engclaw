@@ -279,6 +279,15 @@
         "SERVER": "Der Anbieter hat einen Fehler zurückgegeben. Versuche es später erneut.",
         "BAD_RESPONSE": "Der Server hat geantwortet, aber nicht wie eine OpenAI-kompatible API.",
         "SECURE_STORAGE_UNAVAILABLE": "Dieses System kann keine Geheimnisse verschlüsseln, daher können Schlüssel und Header nicht gespeichert werden."
+      },
+      "engclaw": {
+        "title": "Engclaw AI verwenden",
+        "heading": "Engclaw AI",
+        "on": "Konversation, Agent fragen, Übersetzung und Grammatik nutzen Engclaw AI. Dein eigener Anbieter bleibt gespeichert.",
+        "off": "Aktiviere es, um Engclaw AI zu nutzen. Bis dahin wird dein eigener Anbieter verwendet.",
+        "signedOutBody": "Melde dich an, um Engclaw AI ohne eigenen Anbieter zu nutzen.",
+        "kept": "Die Einstellungen deines eigenen Anbieters bleiben gespeichert. Schalte Engclaw AI oben aus, um sie zu sehen und zu nutzen.",
+        "signIn": "Anmelden"
       }
     },
     "privacy": "Datenschutz",

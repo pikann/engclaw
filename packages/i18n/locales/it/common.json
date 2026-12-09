@@ -283,6 +283,15 @@
         "SERVER": "Il provider ha restituito un errore. Riprova più tardi.",
         "BAD_RESPONSE": "Il server ha risposto, ma non come un'API compatibile con OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Questo sistema non può cifrare i segreti, quindi chiavi e intestazioni non possono essere salvate."
+      },
+      "engclaw": {
+        "title": "Usa Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Conversazione, Chiedi all'agente, traduzione e grammatica usano Engclaw AI. Il tuo provider resta salvato.",
+        "off": "Attivalo per usare Engclaw AI. Fino ad allora si usa il tuo provider.",
+        "signedOutBody": "Accedi per usare Engclaw AI senza configurare un tuo provider.",
+        "kept": "Le impostazioni del tuo provider restano salvate. Disattiva Engclaw AI qui sopra per vederle e usarle.",
+        "signIn": "Accedi"
       }
     },
     "privacy": "Privacy",

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { EngclawErrorCode, EngclawFlowResult, EngclawStatus } from '@engclaw/ipc-contract'
 import { Button } from '@/components/ui/button'
+import { notifyLlmChanged } from '@/lib/llm-events'
 import { AccountFormView } from './account-form-view'
 import {
   fieldOfError,
@@ -195,14 +196,19 @@ export function AccountPanel() {
   useEffect(() => {
     void window.engclaw.engclaw.status().then(setStatus)
   }, [])
+  // Signing in or out changes which provider the AI features use.
+  const update = (s: EngclawStatus): void => {
+    setStatus(s)
+    notifyLlmChanged()
+  }
   if (!status) return null
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-sm">{t('account.intro')}</p>
       {status.state === 'signed-in' ? (
-        <SignedInCard status={status} onStatus={setStatus} />
+        <SignedInCard status={status} onStatus={update} />
       ) : (
-        <AccountForm status={status} onStatus={setStatus} />
+        <AccountForm status={status} onStatus={update} />
       )}
     </div>
   )

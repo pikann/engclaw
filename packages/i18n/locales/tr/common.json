@@ -279,6 +279,15 @@
         "SERVER": "Sağlayıcı bir hata döndürdü. Daha sonra yeniden deneyin.",
         "BAD_RESPONSE": "Sunucu yanıt verdi ancak OpenAI uyumlu bir API gibi değil.",
         "SECURE_STORAGE_UNAVAILABLE": "Bu sistem gizli bilgileri şifreleyemiyor, bu yüzden anahtarlar ve üst bilgiler kaydedilemez."
+      },
+      "engclaw": {
+        "title": "Engclaw AI kullan",
+        "heading": "Engclaw AI",
+        "on": "Sohbet, Ajana sor, çeviri ve dilbilgisi Engclaw AI kullanır. Kendi sağlayıcınız saklanır.",
+        "off": "Engclaw AI kullanmak için açın. O zamana kadar kendi sağlayıcınız kullanılır.",
+        "signedOutBody": "Kendi sağlayıcınızı kurmadan Engclaw AI kullanmak için giriş yapın.",
+        "kept": "Kendi sağlayıcınızın ayarları saklanır. Görmek ve kullanmak için yukarıdan Engclaw AI'ı kapatın.",
+        "signIn": "Giriş yap"
       }
     },
     "privacy": "Gizlilik",

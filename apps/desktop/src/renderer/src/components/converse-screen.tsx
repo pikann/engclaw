@@ -170,7 +170,7 @@ export function ConverseScreen() {
       setMarking(s.pronunciationFeedback !== 'off')
       setGrammar(s.grammarFeedback)
     })
-    void window.engclaw.llm.status().then((s) => setConfigured(s.kind !== 'none'))
+    void window.engclaw.llm.status().then((s) => setConfigured(s.active !== 'none'))
   }, [])
 
   const setCaptionsVisible = (visible: boolean): void => {

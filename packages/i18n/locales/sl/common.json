@@ -287,6 +287,15 @@
         "SERVER": "Ponudnik je vrnil napako. Poskusite znova pozneje.",
         "BAD_RESPONSE": "Strežnik je odgovoril, vendar ne kot API, združljiv z OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Ta sistem ne more šifrirati skrivnosti, zato ključev in glav ni mogoče shraniti."
+      },
+      "engclaw": {
+        "title": "Uporabljaj Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Pogovor, Vprašaj agenta, prevajanje in slovnica uporabljajo Engclaw AI. Vaš lastni ponudnik ostane shranjen.",
+        "off": "Vklopite za uporabo Engclaw AI. Do takrat se uporablja vaš lastni ponudnik.",
+        "signedOutBody": "Prijavite se za uporabo Engclaw AI brez nastavljanja lastnega ponudnika.",
+        "kept": "Nastavitve vašega lastnega ponudnika ostanejo shranjene. Izklopite Engclaw AI zgoraj, da jih vidite in uporabljate.",
+        "signIn": "Prijava"
       }
     },
     "privacy": "Zasebnost",

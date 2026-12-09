@@ -283,6 +283,15 @@
         "SERVER": "O fornecedor devolveu um erro. Tente novamente mais tarde.",
         "BAD_RESPONSE": "O servidor respondeu, mas não como uma API compatível com OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Este sistema não consegue encriptar segredos, por isso as chaves e os cabeçalhos não podem ser guardados."
+      },
+      "engclaw": {
+        "title": "Usar o Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Conversa, Perguntar ao agente, tradução e gramática usam o Engclaw AI. O seu fornecedor próprio é mantido.",
+        "off": "Ative para usar o Engclaw AI. Até lá, é usado o seu fornecedor próprio.",
+        "signedOutBody": "Inicie sessão para usar o Engclaw AI sem configurar um fornecedor próprio.",
+        "kept": "As definições do seu fornecedor próprio são mantidas. Desative o Engclaw AI acima para as ver e usar.",
+        "signIn": "Iniciar sessão"
       }
     },
     "privacy": "Privacidade",
