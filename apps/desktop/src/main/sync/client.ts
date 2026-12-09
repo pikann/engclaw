@@ -28,6 +28,12 @@ export interface PushResult {
   head: number
   accepted: number
 }
+/** A short-lived link to the recording store, and the headers a PUT to it needs. */
+export interface Link {
+  url: string
+  headers?: Record<string, string>
+  expiresAt: string
+}
 export interface CloudStatus {
   epoch: number
   head: number
@@ -62,6 +68,51 @@ export class SyncClient {
 
   status(): Promise<SyncResult<CloudStatus>> {
     return this.call('GET', '/sync/status')
+  }
+
+  /** A link to upload one recording to; the server counts it against the plan before it answers. */
+  uploadUrl(attemptId: string, bytes: number): Promise<SyncResult<Link>> {
+    return this.call('POST', '/sync/recordings/upload-url', { attemptId, bytes })
+  }
+
+  /** A link to download one recording from; FAILED with status 404 when it is not (yet) in the cloud. */
+  downloadUrl(attemptId: string): Promise<SyncResult<Link>> {
+    return this.call('POST', '/sync/recordings/download-url', { attemptId })
+  }
+
+  /** Sends the bytes to a link from `uploadUrl`, with the headers it asked for. Not an API call: no token. */
+  async putBlob(link: Link, body: Uint8Array): Promise<SyncFailure | null> {
+    try {
+      const res = await this.deps.fetch(link.url, {
+        method: 'PUT',
+        headers: link.headers,
+        body: new Blob([body as BlobPart]),
+        signal: AbortSignal.timeout(this.deps.timeoutMs ?? 120_000),
+      })
+      if (res.ok) return null
+      return res.status >= 500 || res.status === 429
+        ? { code: 'BUSY', retryAfterMs: 0 }
+        : { code: 'FAILED', status: res.status }
+    } catch {
+      return { code: 'NETWORK' }
+    }
+  }
+
+  /** The bytes behind a link from `downloadUrl`. */
+  async getBlob(link: Link): Promise<SyncResult<Uint8Array>> {
+    try {
+      const res = await this.deps.fetch(link.url, {
+        method: 'GET',
+        signal: AbortSignal.timeout(this.deps.timeoutMs ?? 120_000),
+      })
+      if (!res.ok)
+        return res.status >= 500 || res.status === 429
+          ? { ok: false, code: 'BUSY', retryAfterMs: 0 }
+          : { ok: false, code: 'FAILED', status: res.status }
+      return { ok: true, value: new Uint8Array(await res.arrayBuffer()) }
+    } catch {
+      return { ok: false, code: 'NETWORK' }
+    }
   }
 
   /** Deletes the cloud copy: the entities and the recordings. */

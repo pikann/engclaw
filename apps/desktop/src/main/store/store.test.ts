@@ -160,6 +160,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
     store.settings.update({
@@ -186,6 +187,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
   })

@@ -6,6 +6,7 @@ import type { EngclawAccountService } from '../engclaw/service'
 import type { Store } from '../store'
 import { SyncClient } from './client'
 import { SyncEngine } from './engine'
+import { RecordingSync } from './recordings'
 
 /** How often the engine looks for changes on this computer, and for changes made on others. */
 const CHECK_MS = 30_000
@@ -23,10 +24,18 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
     token: async () => account.cloudApi()?.token() ?? null,
     renew: async () => account.cloudApi()?.renew() ?? null,
   })
+  const recordings = new RecordingSync({
+    db: store.db,
+    sync: store.sync,
+    client,
+    audioDir: join(app.getPath('userData'), 'audio'),
+    enabled: () => store.settings.get().syncRecordings,
+  })
   const engine = new SyncEngine({
     db: store.db,
     sync: store.sync,
     client,
+    recordings,
     onStatus: (status) => {
       for (const w of BrowserWindow.getAllWindows()) w.webContents.send(IPC.syncChanged, status)
     },

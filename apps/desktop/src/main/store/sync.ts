@@ -80,7 +80,7 @@ export class SyncStore {
 
   /** Forgets the journal and the positions, so that the next sync reads everything again. */
   reset(): void {
-    this.db.exec('DELETE FROM sync_journal')
+    this.db.exec('DELETE FROM sync_journal; DELETE FROM sync_recording;')
     this.db.prepare('UPDATE sync_state SET pulled_seq = 0 WHERE id = 1').run()
   }
 

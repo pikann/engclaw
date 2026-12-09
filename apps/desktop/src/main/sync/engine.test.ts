@@ -1,7 +1,11 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { openStore, type Store } from '../store'
 import { SyncClient } from './client'
 import { SyncEngine, type SyncStatus } from './engine'
+import { RecordingSync } from './recordings'
 import { SYNCED_SETTINGS, wireKey } from './tables'
 
 /** The sync API as engclaw-infra serves it, in memory: a sequence, an epoch, entities, and the same limits. */
@@ -13,6 +17,9 @@ class FakeCloud {
     { seq: number; table: string; key: string; deleted: boolean; data?: unknown }
   >()
   calls: string[] = []
+  blobs = new Map<string, Uint8Array>()
+  registered = new Set<string>()
+  recordingLimit = 100 << 20
   /** Fails the call with this status when it returns one. */
   fail:
     | ((
@@ -22,6 +29,16 @@ class FakeCloud {
 
   fetch = async (url: string, init: RequestInit): Promise<Response> => {
     const u = new URL(url)
+    if (u.host === 'blob.test') {
+      this.calls.push(`${init.method} blob`)
+      const id = u.pathname.slice(1)
+      if (init.method === 'PUT') {
+        this.blobs.set(id, new Uint8Array(await (init.body as Blob).arrayBuffer()))
+        return new Response(null, { status: 200 })
+      }
+      const blob = this.blobs.get(id)
+      return blob ? new Response(blob as BodyInit) : new Response(null, { status: 404 })
+    }
     const route = `${init.method} ${u.pathname.replace('/v1', '')}`
     this.calls.push(route)
     const failure = this.fail?.(route)
@@ -71,6 +88,35 @@ class FakeCloud {
         more: all.length > limit,
       })
     }
+    if (route === 'POST /sync/recordings/upload-url') {
+      const { attemptId, bytes } = JSON.parse(String(init.body)) as {
+        attemptId: string
+        bytes: number
+      }
+      if (bytes < 1 || bytes > 5 << 20) return json({ error: { code: 'BAD_REQUEST' } }, 400)
+      if (bytes > this.recordingLimit)
+        return json(
+          {
+            error: {
+              code: 'SYNC_QUOTA_EXCEEDED',
+              details: { limit: 'sync.recordingBytes', max: this.recordingLimit },
+            },
+          },
+          413,
+        )
+      this.registered.add(attemptId)
+      return json({
+        url: `https://blob.test/${attemptId}`,
+        headers: { 'content-type': 'audio/wav' },
+        expiresAt: 'x',
+      })
+    }
+    if (route === 'POST /sync/recordings/download-url') {
+      const { attemptId } = JSON.parse(String(init.body)) as { attemptId: string }
+      return this.registered.has(attemptId)
+        ? json({ url: `https://blob.test/${attemptId}`, expiresAt: 'x' })
+        : json({ error: { code: 'NOT_FOUND' } }, 404)
+    }
     if (route === 'GET /sync/status')
       return json({
         epoch: this.epoch,
@@ -95,21 +141,34 @@ interface Device {
   engine: SyncEngine
   statuses: SyncStatus[]
   timers: { fn: () => void; ms: number }[]
+  audioDir: string
+  /** The person's switch for recordings. */
+  recordings: { on: boolean }
 }
 
 function device(cloud: FakeCloud, opts: { tracking?: boolean; skip?: string[] } = {}): Device {
   const store = openStore(':memory:')
   const statuses: SyncStatus[] = []
   const timers: Device['timers'] = []
+  const audioDir = mkdtempSync(join(tmpdir(), 'engclaw-audio-'))
+  const recordings = { on: false }
+  const client = new SyncClient({
+    apiBase: 'https://api.test/v1',
+    fetch: cloud.fetch,
+    token: async () => 'token',
+    renew: async () => 'token2',
+  })
   if (opts.tracking !== false) store.sync.startTracking('acct', 1)
   const engine = new SyncEngine({
     db: store.db,
     sync: store.sync,
-    client: new SyncClient({
-      apiBase: 'https://api.test/v1',
-      fetch: cloud.fetch,
-      token: async () => 'token',
-      renew: async () => 'token2',
+    client,
+    recordings: new RecordingSync({
+      db: store.db,
+      sync: store.sync,
+      client,
+      audioDir,
+      enabled: () => recordings.on,
     }),
     skip: () => new Set(opts.skip ?? []),
     onStatus: (s) => statuses.push(s),
@@ -124,7 +183,7 @@ function device(cloud: FakeCloud, opts: { tracking?: boolean; skip?: string[] } 
       if (i >= 0) timers.splice(i, 1)
     },
   })
-  return { store, engine, statuses, timers }
+  return { store, engine, statuses, timers, audioDir, recordings }
 }
 
 const cards = (d: Device) =>
@@ -633,5 +692,124 @@ describe('joining an account that already has data (first sync)', () => {
     expect(await b.engine.join('acct', backup)).toMatchObject({ code: 'BUSY' })
     expect(b.store.sync.state().tracking).toBe(false)
     expect(backups).toBe(0)
+  })
+})
+
+describe('recordings', () => {
+  let cloud: FakeCloud
+  let a: Device
+  let b: Device
+  beforeEach(() => {
+    cloud = new FakeCloud()
+    a = device(cloud)
+    b = device(cloud)
+    start(a)
+    start(b)
+  })
+  afterEach(() => {
+    a.store.db.close()
+    b.store.db.close()
+  })
+
+  const wav = (n: number): Uint8Array => Uint8Array.from({ length: n }, (_, i) => i % 251)
+  /** A practice attempt with a recording on this computer. */
+  const attempt = (d: Device, id: string, bytes = 1000): Uint8Array => {
+    const data = wav(bytes)
+    d.store.db
+      .prepare(
+        `INSERT INTO attempts (id, created_at, mode, text, language, score, errors, has_audio)
+         VALUES (?, 1000, 'sentence', 'Hello there', 'en', 80, '[]', 1)`,
+      )
+      .run(id)
+    writeFileSync(join(d.audioDir, `${id}.wav`), data)
+    return data
+  }
+  const hasAudio = (d: Device, id: string) =>
+    (
+      d.store.db.prepare('SELECT has_audio FROM attempts WHERE id = ?').get(id) as {
+        has_audio: number
+      }
+    ).has_audio
+  const blobCalls = () => cloud.calls.filter((c) => c.endsWith('blob')).length
+
+  it('sends nothing while the switch is off', async () => {
+    attempt(a, 'one')
+    await sync(a)
+    expect(cloud.calls.some((c) => c.includes('recordings') || c.endsWith('blob'))).toBe(false)
+    expect(cloud.items.size).toBeGreaterThan(0) // the row itself still syncs
+  })
+
+  it("uploads this computer's recording once and downloads it on another", async () => {
+    a.recordings.on = true
+    b.recordings.on = true
+    const data = attempt(a, 'one')
+    await sync(a)
+    expect(cloud.blobs.get('one')).toEqual(data)
+    const uploads = blobCalls()
+    await sync(a)
+    expect(blobCalls()).toBe(uploads) // not again
+
+    await sync(b)
+    expect(hasAudio(b, 'one')).toBe(1)
+    expect(new Uint8Array(readFileSync(join(b.audioDir, 'one.wav')))).toEqual(data)
+    expect(b.store.sync.pendingCount()).toBe(0) // the flag is this computer's own
+    // It does not go up again from b, and a's row is unchanged.
+    await sync(b)
+    expect(cloud.calls.filter((c) => c === 'PUT blob')).toHaveLength(1)
+  })
+
+  it('keeps a recording over 5 MB, or missing, on this computer and does not ask again', async () => {
+    a.recordings.on = true
+    attempt(a, 'big', (5 << 20) + 1)
+    a.store.db
+      .prepare(
+        `INSERT INTO attempts (id, created_at, mode, text, language, score, errors, has_audio)
+         VALUES ('lost', 1000, 'sentence', 'Hello', 'en', 80, '[]', 1)`,
+      )
+      .run()
+    await sync(a)
+    expect(cloud.blobs.size).toBe(0)
+    const asked = cloud.calls.filter((c) => c.includes('upload-url')).length
+    await sync(a)
+    expect(cloud.calls.filter((c) => c.includes('upload-url')).length).toBe(asked)
+    expect(asked).toBe(0)
+  })
+
+  it('a full plan stops the recordings and says so, and the rows still sync', async () => {
+    a.recordings.on = true
+    cloud.recordingLimit = 10
+    a.store.deck.addCard({ text: 'kept', kind: 'word', language: 'en' })
+    attempt(a, 'one')
+    await sync(a)
+    expect(a.engine.status()).toMatchObject({
+      error: 'QUOTA',
+      quota: { limit: 'sync.recordingBytes', max: 10 },
+    })
+    expect(cloud.items.has('card#word:en:kept')).toBe(true)
+    expect(a.timers).toEqual([])
+    // Room again, and the person syncs: it goes up.
+    cloud.recordingLimit = 100 << 20
+    await sync(a)
+    expect(cloud.blobs.has('one')).toBe(true)
+    expect(a.engine.status().error).toBeNull()
+  })
+
+  it('tries again when the other computer has not uploaded yet, and when the switch comes on later', async () => {
+    b.recordings.on = false
+    const data = attempt(a, 'one')
+    await sync(a) // switch off on a: the row is in the cloud, the audio is not
+    await sync(b) // b has the row and no audio, and its switch is off
+    expect(hasAudio(b, 'one')).toBe(0)
+
+    b.recordings.on = true
+    await sync(b) // switch on, but a has not uploaded: nothing to get yet, and no error
+    expect(hasAudio(b, 'one')).toBe(0)
+    expect(b.engine.status().error).toBeNull()
+
+    a.recordings.on = true
+    await sync(a)
+    await sync(b)
+    expect(hasAudio(b, 'one')).toBe(1)
+    expect(new Uint8Array(readFileSync(join(b.audioDir, 'one.wav')))).toEqual(data)
   })
 })

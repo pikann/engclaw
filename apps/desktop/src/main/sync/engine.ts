@@ -1,6 +1,7 @@
 import type Database from 'better-sqlite3'
 import type { SyncStore } from '../store/sync'
 import type { SyncClient, SyncFailure } from './client'
+import type { RecordingSync } from './recordings'
 import {
   APPLY_ORDER,
   TABLES,
@@ -36,6 +37,8 @@ export interface SyncEngineDeps {
   db: Database.Database
   sync: SyncStore
   client: SyncClient
+  /** Audio of practice attempts; absent when this build does not sync recordings. */
+  recordings?: RecordingSync
   now?: () => number
   /** Tables left out, for what the person switched off (translations). */
   skip?: () => ReadonlySet<string>
@@ -261,7 +264,13 @@ export class SyncEngine {
       const pushed = await this.push()
       if (pushed.failure) return pushed.failure
       // A pull can merge rows that must go back (progress); go round until quiet.
-      if (!pushed.sent && !pulled.touched) return null
+      if (!pushed.sent && !pulled.touched) break
+    }
+    // The audio follows the rows, once they are in order.
+    for (let round = 0; round < 20 && this.deps.recordings; round++) {
+      const moved = await this.deps.recordings.run()
+      if (moved.failure) return moved.failure
+      if (moved.up + moved.down === 0) break
     }
     return null
   }
@@ -346,6 +355,9 @@ export class SyncEngine {
           if (result === 'merged' || result === 'kept') merged.push({ table: c.table, key })
           // Taken as the cloud has it: this computer has nothing more to say about it.
           else if (first && result === 'put') sync.settle(c.table, key)
+          // An attempt that has a recording in the cloud (its row says so) and none here.
+          if (c.table === 'attempts' && data['has_audio'] === 1)
+            this.deps.recordings?.noteRemote(key)
         }
         sync.setCursor(page.nextSeq, page.epoch)
         if (first && !page.more) sync.finishMerge()

@@ -266,6 +266,10 @@ export const MIGRATIONS: readonly string[] = [
      merging     INTEGER NOT NULL DEFAULT 0
    );
    INSERT INTO sync_state (id, device_id) VALUES (1, lower(hex(randomblob(16))));
+   CREATE TABLE sync_recording (
+     attempt_id  TEXT PRIMARY KEY,
+     state       TEXT NOT NULL CHECK (state IN ('uploaded', 'remote', 'skipped'))
+   );
    CREATE TABLE sync_journal (
      seq  INTEGER PRIMARY KEY AUTOINCREMENT,
      tbl  TEXT NOT NULL,
