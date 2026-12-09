@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Pași de configurare",
       "step": {
+        "account": "Cont",
         "languages": "Limbi",
         "models": "Modele vocale",
         "dictionary": "Dicționare",
@@ -809,6 +810,7 @@
         "body": "Puteți schimba toate acestea în Setări.",
         "home": "Mergi la Acasă",
         "row": {
+          "account": "Cont",
           "app": "Limba aplicației",
           "learn": "Învățare",
           "models": "Modele vocale",
@@ -823,6 +825,12 @@
           "one": "{{name}} (implicit)",
           "more": "{{name}} (implicit), plus încă {{n}}"
         }
+      },
+      "account": {
+        "title": "Conectează-te pentru a-ți sincroniza datele",
+        "body": "Opțional. Datele tale se salvează în cont și sunt disponibile pe celelalte dispozitive. Poți sări peste acest pas și te poți conecta mai târziu din Setări.",
+        "signedTitle": "Ești conectat",
+        "signedBody": "Datele tale vor fi salvate în cont și vor fi disponibile pe celelalte dispozitive."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Următorul spațiu gol",
       "app.shortcuts": "Comenzi rapide de la tastatură",
       "translate.analyze": "Analizați"
+    }
+  },
+  "account": {
+    "title": "Cont Engclaw",
+    "intro": "Opțional. Tot ce oferă Engclaw funcționează și fără cont.",
+    "email": "E-mail",
+    "password": "Parolă",
+    "newPassword": "Parolă nouă",
+    "passwordHint": "Cel puțin 8 caractere, cu litere mari și mici, o cifră și un simbol.",
+    "code": "Cod",
+    "codeHint": "Introdu codul din 6 cifre pe care l-am trimis la {{email}}.",
+    "showPassword": "Arată parola",
+    "signIn": "Conectează-te",
+    "signUp": "Creează cont",
+    "sendCode": "Trimite codul",
+    "resendCode": "Trimite un cod nou",
+    "confirm": "Confirmă",
+    "setPassword": "Setează parola",
+    "forgot": "Ai uitat parola?",
+    "haveAccount": "Ai deja un cont? Conectează-te",
+    "noAccount": "Ești nou în Engclaw? Creează un cont",
+    "google": "Continuă cu Google",
+    "browserWaiting": "Finalizează conectarea în browser.",
+    "signedInAs": "Conectat ca {{email}}",
+    "signOut": "Deconectează-te",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Conectează-te la Engclaw",
+    "titleSignUp": "Creează-ți contul Engclaw",
+    "titleConfirm": "Verifică-ți e-mailul",
+    "titleForgot": "Resetează parola",
+    "titleReset": "Alege o parolă nouă",
+    "hintForgot": "Îți vom trimite un cod prin e-mail pentru a seta o parolă nouă.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mail sau parolă greșită.",
+      "UNCONFIRMED": "Acest e-mail nu a fost încă confirmat. Îți putem trimite un cod nou.",
+      "ACCOUNT_EXISTS": "Există deja un cont cu acest e-mail. Conectează-te.",
+      "USE_GOOGLE": "Acest e-mail se conectează deja cu Google. Continuă cu Google.",
+      "WEAK_PASSWORD": "Alege o parolă mai puternică: cel puțin 8 caractere, cu litere mari și mici, o cifră și un simbol.",
+      "CODE_WRONG": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
+      "CODE_EXPIRED": "Codul a expirat. Trimite unul nou.",
+      "TOO_MANY": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "INVALID_INPUT": "Verifică adresa de e-mail și încearcă din nou.",
+      "NETWORK": "Nu se poate ajunge la Engclaw. Verifică conexiunea și încearcă din nou.",
+      "SECURE_STORAGE_UNAVAILABLE": "Acest computer nu poate stoca în siguranță datele de conectare, deci conectarea este dezactivată.",
+      "NOT_CONFIGURED": "Conectarea nu este disponibilă în această versiune.",
+      "BUSY": "O altă conectare este în curs.",
+      "PORT_UNAVAILABLE": "Engclaw nu a putut deschide portul de conectare. Închide celelalte copii ale Engclaw și încearcă din nou.",
+      "DENIED": "Conectarea nu s-a finalizat. Încearcă din nou.",
+      "SESSION_EXPIRED": "Sesiunea ta s-a încheiat. Conectează-te din nou.",
+      "SERVER": "Ceva nu a mers bine din partea noastră. Încearcă din nou peste puțin timp.",
+      "required": "Completează acest câmp."
     }
   }
 }

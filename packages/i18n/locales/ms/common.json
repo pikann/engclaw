@@ -715,6 +715,7 @@
     "onboarding": {
       "steps": "Langkah persediaan",
       "step": {
+        "account": "Akaun",
         "languages": "Bahasa",
         "models": "Model pertuturan",
         "dictionary": "Kamus",
@@ -799,6 +800,7 @@
         "body": "Anda boleh menukar semua ini dalam Tetapan.",
         "home": "Pergi ke Utama",
         "row": {
+          "account": "Akaun",
           "app": "Bahasa aplikasi",
           "learn": "Pembelajaran",
           "models": "Model pertuturan",
@@ -813,6 +815,12 @@
           "one": "{{name}} (lalai)",
           "more": "{{name}} (lalai), serta {{n}} lagi"
         }
+      },
+      "account": {
+        "title": "Log masuk untuk menyegerakkan data anda",
+        "body": "Pilihan. Data anda disimpan dalam akaun anda dan tersedia pada peranti anda yang lain. Anda boleh melangkaunya dan log masuk kemudian dalam Tetapan.",
+        "signedTitle": "Anda sudah log masuk",
+        "signedBody": "Data anda akan disimpan dalam akaun anda dan tersedia pada peranti anda yang lain."
       }
     }
   },
@@ -1598,6 +1606,57 @@
       "dictation.nextBlank": "Ruang kosong seterusnya",
       "app.shortcuts": "Pintasan papan kekunci",
       "translate.analyze": "Analisis"
+    }
+  },
+  "account": {
+    "title": "Akaun Engclaw",
+    "intro": "Pilihan. Semua dalam Engclaw berfungsi tanpa akaun.",
+    "email": "E-mel",
+    "password": "Kata laluan",
+    "newPassword": "Kata laluan baharu",
+    "passwordHint": "Sekurang-kurangnya 8 aksara dengan huruf besar dan kecil, nombor dan simbol.",
+    "code": "Kod",
+    "codeHint": "Masukkan kod 6 digit yang kami hantar ke {{email}}.",
+    "showPassword": "Tunjukkan kata laluan",
+    "signIn": "Log masuk",
+    "signUp": "Cipta akaun",
+    "sendCode": "Hantar kod",
+    "resendCode": "Hantar kod baharu",
+    "confirm": "Sahkan",
+    "setPassword": "Tetapkan kata laluan",
+    "forgot": "Lupa kata laluan?",
+    "haveAccount": "Sudah ada akaun? Log masuk",
+    "noAccount": "Baharu di Engclaw? Cipta akaun",
+    "google": "Teruskan dengan Google",
+    "browserWaiting": "Selesaikan log masuk dalam pelayar anda.",
+    "signedInAs": "Log masuk sebagai {{email}}",
+    "signOut": "Log keluar",
+    "plan": "Pelan: {{plan}}",
+    "titleSignIn": "Log masuk ke Engclaw",
+    "titleSignUp": "Cipta akaun Engclaw anda",
+    "titleConfirm": "Semak e-mel anda",
+    "titleForgot": "Tetapkan semula kata laluan",
+    "titleReset": "Pilih kata laluan baharu",
+    "hintForgot": "Kami akan menghantar kod melalui e-mel untuk menetapkan kata laluan baharu.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mel atau kata laluan salah.",
+      "UNCONFIRMED": "E-mel ini belum disahkan. Kami boleh menghantar kod baharu.",
+      "ACCOUNT_EXISTS": "Akaun dengan e-mel ini sudah wujud. Log masuk sahaja.",
+      "USE_GOOGLE": "E-mel ini sudah log masuk dengan Google. Teruskan dengan Google.",
+      "WEAK_PASSWORD": "Pilih kata laluan yang lebih kuat: sekurang-kurangnya 8 aksara dengan huruf besar dan kecil, nombor dan simbol.",
+      "CODE_WRONG": "Kod tidak betul. Semak e-mel dan cuba lagi.",
+      "CODE_EXPIRED": "Kod telah tamat tempoh. Hantar yang baharu.",
+      "TOO_MANY": "Terlalu banyak percubaan. Tunggu beberapa minit dan cuba lagi.",
+      "INVALID_INPUT": "Semak alamat e-mel dan cuba lagi.",
+      "NETWORK": "Tidak dapat menghubungi Engclaw. Semak sambungan anda dan cuba lagi.",
+      "SECURE_STORAGE_UNAVAILABLE": "Komputer ini tidak dapat menyimpan maklumat log masuk dengan selamat, jadi log masuk dimatikan.",
+      "NOT_CONFIGURED": "Log masuk tidak tersedia dalam versi ini.",
+      "BUSY": "Log masuk lain sedang berjalan.",
+      "PORT_UNAVAILABLE": "Engclaw tidak dapat membuka port log masuknya. Tutup salinan Engclaw yang lain dan cuba lagi.",
+      "DENIED": "Log masuk tidak selesai. Cuba lagi.",
+      "SESSION_EXPIRED": "Sesi anda telah tamat. Log masuk semula.",
+      "SERVER": "Ada masalah di pihak kami. Cuba lagi sebentar lagi.",
+      "required": "Isi ruangan ini."
     }
   }
 }

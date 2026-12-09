@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw 仍在运行",
     "closedBody": "可通过菜单栏或托盘图标打开或退出。",
     "ok": "知道了"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "你已登录",
+      "body": "你的 Engclaw 账户已连接。你可以关闭此标签页并返回应用。"
+    },
+    "notFinished": {
+      "title": "登录未完成",
+      "body": "没有任何更改。请返回 Engclaw 重试。你可以关闭此标签页。"
+    },
+    "failed": {
+      "title": "登录失败",
+      "body": "请返回 Engclaw 并重新开始登录。你可以关闭此标签页。"
+    }
   }
 }

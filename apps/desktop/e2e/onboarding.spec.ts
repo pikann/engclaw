@@ -277,3 +277,37 @@ test('Settings runs setup again', async () => {
   await expect(page.getByTestId('home')).toBeVisible()
   await run.app.close()
 })
+
+test('with the Engclaw cloud configured, the optional account step follows quick access', async () => {
+  const cloud = {
+    ENGCLAW_CLIENT_ID: 'e2eclientid0123456789',
+    ENGCLAW_USER_POOL_ID: 'ap-southeast-1_e2e',
+    ENGCLAW_AUTH_BASE: 'https://auth.example.test',
+    ENGCLAW_API_BASE: 'https://api.example.test/v1',
+  }
+  const userData = profile()
+  const run = await launch(userData, false, cloud)
+  const { page } = run
+  await expect(heading(page)).toHaveText('Choose your languages')
+  await page.getByTestId('onboarding-continue').click()
+  await expect(heading(page)).toHaveText('Download the speech models')
+  await page.getByTestId('onboarding-skip').click()
+  await expect(heading(page)).toHaveText('Set up your dictionaries')
+  await page.getByTestId('onboarding-skip').click()
+  await expect(heading(page)).toHaveText('Set up quick access')
+  await page.getByTestId('onboarding-skip').click()
+
+  await expect(heading(page)).toHaveText('Sign in to sync your data')
+  await expect(heading(page)).toBeFocused()
+  await expect(page.getByTestId('onboarding-step-account')).toHaveAttribute('aria-current', 'step')
+  await expect(page.getByTestId('account-form')).toBeVisible()
+  expect(await serious(page)).toEqual([])
+  await expect.poll(() => saved(page)).toEqual({ flow: 'new', done: false, step: 'account' })
+
+  // Skipping loses nothing: the AI provider comes next and Back returns here.
+  await page.getByTestId('onboarding-skip').click()
+  await expect(heading(page)).toHaveText('Connect an AI provider')
+  await page.getByTestId('onboarding-back').click()
+  await expect(heading(page)).toHaveText('Sign in to sync your data')
+  await run.app.close()
+})

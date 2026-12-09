@@ -715,6 +715,7 @@
     "onboarding": {
       "steps": "Langkah penyiapan",
       "step": {
+        "account": "Akun",
         "languages": "Bahasa",
         "models": "Model ucapan",
         "dictionary": "Kamus",
@@ -799,6 +800,7 @@
         "body": "Anda dapat mengubah semua ini di Pengaturan.",
         "home": "Ke Beranda",
         "row": {
+          "account": "Akun",
           "app": "Bahasa aplikasi",
           "learn": "Bahasa yang dipelajari",
           "models": "Model ucapan",
@@ -813,6 +815,12 @@
           "one": "{{name}} (bawaan)",
           "more": "{{name}} (bawaan), ditambah {{n}} lagi"
         }
+      },
+      "account": {
+        "title": "Masuk untuk menyinkronkan data Anda",
+        "body": "Opsional. Data Anda disimpan di akun dan tersedia di perangkat Anda yang lain. Anda dapat melewatinya dan masuk nanti di Pengaturan.",
+        "signedTitle": "Anda sudah masuk",
+        "signedBody": "Data Anda akan disimpan di akun dan tersedia di perangkat Anda yang lain."
       }
     }
   },
@@ -1598,6 +1606,57 @@
       "dictation.nextBlank": "Kolom kosong berikutnya",
       "app.shortcuts": "Pintasan keyboard",
       "translate.analyze": "Analisis"
+    }
+  },
+  "account": {
+    "title": "Akun Engclaw",
+    "intro": "Opsional. Semua fitur Engclaw berfungsi tanpa akun.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "newPassword": "Kata sandi baru",
+    "passwordHint": "Minimal 8 karakter dengan huruf besar dan kecil, angka, dan simbol.",
+    "code": "Kode",
+    "codeHint": "Masukkan kode 6 digit yang kami kirim ke {{email}}.",
+    "showPassword": "Tampilkan kata sandi",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "sendCode": "Kirim kode",
+    "resendCode": "Kirim kode baru",
+    "confirm": "Konfirmasi",
+    "setPassword": "Atur kata sandi",
+    "forgot": "Lupa kata sandi?",
+    "haveAccount": "Sudah punya akun? Masuk",
+    "noAccount": "Baru di Engclaw? Buat akun",
+    "google": "Lanjutkan dengan Google",
+    "browserWaiting": "Selesaikan proses masuk di browser Anda.",
+    "signedInAs": "Masuk sebagai {{email}}",
+    "signOut": "Keluar",
+    "plan": "Paket: {{plan}}",
+    "titleSignIn": "Masuk ke Engclaw",
+    "titleSignUp": "Buat akun Engclaw Anda",
+    "titleConfirm": "Periksa email Anda",
+    "titleForgot": "Atur ulang kata sandi",
+    "titleReset": "Pilih kata sandi baru",
+    "hintForgot": "Kami akan mengirim kode lewat email untuk mengatur kata sandi baru.",
+    "error": {
+      "BAD_CREDENTIALS": "Email atau kata sandi salah.",
+      "UNCONFIRMED": "Email ini belum dikonfirmasi. Kami bisa mengirim kode baru.",
+      "ACCOUNT_EXISTS": "Akun dengan email ini sudah ada. Silakan masuk.",
+      "USE_GOOGLE": "Email ini sudah masuk dengan Google. Lanjutkan dengan Google.",
+      "WEAK_PASSWORD": "Pilih kata sandi yang lebih kuat: minimal 8 karakter dengan huruf besar dan kecil, angka, dan simbol.",
+      "CODE_WRONG": "Kode tidak benar. Periksa email lalu coba lagi.",
+      "CODE_EXPIRED": "Kode sudah kedaluwarsa. Kirim kode baru.",
+      "TOO_MANY": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+      "INVALID_INPUT": "Periksa alamat email lalu coba lagi.",
+      "NETWORK": "Tidak dapat menjangkau Engclaw. Periksa koneksi Anda lalu coba lagi.",
+      "SECURE_STORAGE_UNAVAILABLE": "Komputer ini tidak dapat menyimpan data masuk dengan aman, sehingga fitur masuk dimatikan.",
+      "NOT_CONFIGURED": "Fitur masuk tidak tersedia di versi ini.",
+      "BUSY": "Proses masuk lain sedang berlangsung.",
+      "PORT_UNAVAILABLE": "Engclaw tidak dapat membuka port masuknya. Tutup salinan Engclaw lainnya lalu coba lagi.",
+      "DENIED": "Proses masuk tidak selesai. Coba lagi.",
+      "SESSION_EXPIRED": "Sesi Anda berakhir. Silakan masuk lagi.",
+      "SERVER": "Terjadi masalah di pihak kami. Coba lagi sebentar lagi.",
+      "required": "Isi kolom ini."
     }
   }
 }

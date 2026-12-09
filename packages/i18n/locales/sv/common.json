@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Konfigurationssteg",
       "step": {
+        "account": "Konto",
         "languages": "Språk",
         "models": "Talmodeller",
         "dictionary": "Ordböcker",
@@ -804,6 +805,7 @@
         "body": "Du kan ändra allt det här i Inställningar.",
         "home": "Gå till Hem",
         "row": {
+          "account": "Konto",
           "app": "Appens språk",
           "learn": "Inlärning",
           "models": "Talmodeller",
@@ -818,6 +820,12 @@
           "one": "{{name}} (standard)",
           "more": "{{name}} (standard), plus {{n}} till"
         }
+      },
+      "account": {
+        "title": "Logga in för att synkronisera dina data",
+        "body": "Valfritt. Dina data sparas på ditt konto och är tillgängliga på dina andra enheter. Du kan hoppa över och logga in senare i Inställningar.",
+        "signedTitle": "Du är inloggad",
+        "signedBody": "Dina data sparas på ditt konto och är tillgängliga på dina andra enheter."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Nästa lucka",
       "app.shortcuts": "Kortkommandon",
       "translate.analyze": "Analysera"
+    }
+  },
+  "account": {
+    "title": "Engclaw-konto",
+    "intro": "Valfritt. Allt i Engclaw fungerar utan konto.",
+    "email": "E-post",
+    "password": "Lösenord",
+    "newPassword": "Nytt lösenord",
+    "passwordHint": "Minst 8 tecken med stora och små bokstäver, en siffra och en symbol.",
+    "code": "Kod",
+    "codeHint": "Ange den 6-siffriga koden vi skickade till {{email}}.",
+    "showPassword": "Visa lösenord",
+    "signIn": "Logga in",
+    "signUp": "Skapa konto",
+    "sendCode": "Skicka kod",
+    "resendCode": "Skicka en ny kod",
+    "confirm": "Bekräfta",
+    "setPassword": "Ange lösenord",
+    "forgot": "Glömt lösenordet?",
+    "haveAccount": "Har du redan ett konto? Logga in",
+    "noAccount": "Ny på Engclaw? Skapa ett konto",
+    "google": "Fortsätt med Google",
+    "browserWaiting": "Slutför inloggningen i webbläsaren.",
+    "signedInAs": "Inloggad som {{email}}",
+    "signOut": "Logga ut",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Logga in på Engclaw",
+    "titleSignUp": "Skapa ditt Engclaw-konto",
+    "titleConfirm": "Kolla din e-post",
+    "titleForgot": "Återställ lösenordet",
+    "titleReset": "Välj ett nytt lösenord",
+    "hintForgot": "Vi skickar en kod till din e-post så att du kan ange ett nytt lösenord.",
+    "error": {
+      "BAD_CREDENTIALS": "Fel e-postadress eller lösenord.",
+      "UNCONFIRMED": "Den här e-postadressen är inte bekräftad än. Vi kan skicka en ny kod.",
+      "ACCOUNT_EXISTS": "Det finns redan ett konto med den här e-postadressen. Logga in i stället.",
+      "USE_GOOGLE": "Den här e-postadressen loggar redan in med Google. Fortsätt med Google.",
+      "WEAK_PASSWORD": "Välj ett starkare lösenord: minst 8 tecken med stora och små bokstäver, en siffra och en symbol.",
+      "CODE_WRONG": "Koden stämmer inte. Kontrollera e-posten och försök igen.",
+      "CODE_EXPIRED": "Koden har gått ut. Skicka en ny.",
+      "TOO_MANY": "För många försök. Vänta några minuter och försök igen.",
+      "INVALID_INPUT": "Kontrollera e-postadressen och försök igen.",
+      "NETWORK": "Det går inte att nå Engclaw. Kontrollera anslutningen och försök igen.",
+      "SECURE_STORAGE_UNAVAILABLE": "Den här datorn kan inte lagra inloggningsuppgifter säkert, så inloggning är avstängd.",
+      "NOT_CONFIGURED": "Inloggning är inte tillgänglig i den här versionen.",
+      "BUSY": "En annan inloggning pågår.",
+      "PORT_UNAVAILABLE": "Engclaw kunde inte öppna sin inloggningsport. Stäng andra kopior av Engclaw och försök igen.",
+      "DENIED": "Inloggningen slutfördes inte. Försök igen.",
+      "SESSION_EXPIRED": "Din session har tagit slut. Logga in igen.",
+      "SERVER": "Något gick fel hos oss. Försök igen om en stund.",
+      "required": "Fyll i det här fältet."
     }
   }
 }

@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw draait nog",
     "closedBody": "Open of stop het via het pictogram in de menubalk of het systeemvak.",
     "ok": "Begrepen"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Je bent ingelogd",
+      "body": "Je Engclaw-account is gekoppeld. Je kunt dit tabblad sluiten en terugkeren naar de app."
+    },
+    "notFinished": {
+      "title": "Het inloggen is niet voltooid",
+      "body": "Er is niets gewijzigd. Ga terug naar Engclaw om het opnieuw te proberen. Je kunt dit tabblad sluiten."
+    },
+    "failed": {
+      "title": "Inloggen mislukt",
+      "body": "Ga terug naar Engclaw en begin het inloggen opnieuw. Je kunt dit tabblad sluiten."
+    }
   }
 }

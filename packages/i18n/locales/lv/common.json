@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Iestatīšanas soļi",
       "step": {
+        "account": "Konts",
         "languages": "Valodas",
         "models": "Runas modeļi",
         "dictionary": "Vārdnīcas",
@@ -809,6 +810,7 @@
         "body": "Visu to varat mainīt sadaļā Iestatījumi.",
         "home": "Doties uz Sākumu",
         "row": {
+          "account": "Konts",
           "app": "Lietotnes valoda",
           "learn": "Mācīšanās",
           "models": "Runas modeļi",
@@ -823,6 +825,12 @@
           "one": "{{name}} (noklusējums)",
           "more": "{{name}} (noklusējums) un vēl {{n}}"
         }
+      },
+      "account": {
+        "title": "Pieteikšanās datu sinhronizēšanai",
+        "body": "Neobligāti. Jūsu dati tiek saglabāti kontā un ir pieejami citās jūsu ierīcēs. Varat to izlaist un pieteikties vēlāk iestatījumos.",
+        "signedTitle": "Esat pieteicies",
+        "signedBody": "Jūsu dati tiks saglabāti kontā un būs pieejami citās jūsu ierīcēs."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Nākamā tukšā vieta",
       "app.shortcuts": "Īsinājumtaustiņi",
       "translate.analyze": "Analizēt"
+    }
+  },
+  "account": {
+    "title": "Engclaw konts",
+    "intro": "Neobligāti. Viss Engclaw darbojas arī bez konta.",
+    "email": "E-pasts",
+    "password": "Parole",
+    "newPassword": "Jauna parole",
+    "passwordHint": "Vismaz 8 rakstzīmes ar lielajiem un mazajiem burtiem, ciparu un simbolu.",
+    "code": "Kods",
+    "codeHint": "Ievadiet 6 ciparu kodu, ko nosūtījām uz {{email}}.",
+    "showPassword": "Rādīt paroli",
+    "signIn": "Pieteikties",
+    "signUp": "Izveidot kontu",
+    "sendCode": "Nosūtīt kodu",
+    "resendCode": "Nosūtīt jaunu kodu",
+    "confirm": "Apstiprināt",
+    "setPassword": "Iestatīt paroli",
+    "forgot": "Aizmirsāt paroli?",
+    "haveAccount": "Jau ir konts? Piesakieties",
+    "noAccount": "Jauns Engclaw lietotājs? Izveidojiet kontu",
+    "google": "Turpināt ar Google",
+    "browserWaiting": "Pabeidziet pieteikšanos pārlūkprogrammā.",
+    "signedInAs": "Pieteicies kā {{email}}",
+    "signOut": "Atteikties",
+    "plan": "Plāns: {{plan}}",
+    "titleSignIn": "Pieteikšanās Engclaw",
+    "titleSignUp": "Izveidojiet savu Engclaw kontu",
+    "titleConfirm": "Pārbaudiet e-pastu",
+    "titleForgot": "Atiestatīt paroli",
+    "titleReset": "Izvēlieties jaunu paroli",
+    "hintForgot": "Mēs nosūtīsim jums e-pastā kodu jaunas paroles iestatīšanai.",
+    "error": {
+      "BAD_CREDENTIALS": "Nepareizs e-pasts vai parole.",
+      "UNCONFIRMED": "Šis e-pasts vēl nav apstiprināts. Varam nosūtīt jaunu kodu.",
+      "ACCOUNT_EXISTS": "Konts ar šo e-pastu jau pastāv. Piesakieties.",
+      "USE_GOOGLE": "Šis e-pasts jau piesakās ar Google. Turpiniet ar Google.",
+      "WEAK_PASSWORD": "Izvēlieties stiprāku paroli: vismaz 8 rakstzīmes ar lielajiem un mazajiem burtiem, ciparu un simbolu.",
+      "CODE_WRONG": "Kods nav pareizs. Pārbaudiet e-pastu un mēģiniet vēlreiz.",
+      "CODE_EXPIRED": "Kodam beidzies derīguma termiņš. Nosūtiet jaunu.",
+      "TOO_MANY": "Pārāk daudz mēģinājumu. Uzgaidiet dažas minūtes un mēģiniet vēlreiz.",
+      "INVALID_INPUT": "Pārbaudiet e-pasta adresi un mēģiniet vēlreiz.",
+      "NETWORK": "Nevar sasniegt Engclaw. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "SECURE_STORAGE_UNAVAILABLE": "Šis dators nevar droši saglabāt pieteikšanās datus, tāpēc pieteikšanās ir izslēgta.",
+      "NOT_CONFIGURED": "Pieteikšanās šajā versijā nav pieejama.",
+      "BUSY": "Notiek cita pieteikšanās.",
+      "PORT_UNAVAILABLE": "Engclaw neizdevās atvērt pieteikšanās portu. Aizveriet citas Engclaw kopijas un mēģiniet vēlreiz.",
+      "DENIED": "Pieteikšanās netika pabeigta. Mēģiniet vēlreiz.",
+      "SESSION_EXPIRED": "Jūsu sesija beidzās. Piesakieties vēlreiz.",
+      "SERVER": "Mūsu pusē radās kļūda. Mēģiniet vēlreiz pēc brīža.",
+      "required": "Aizpildiet šo lauku."
     }
   }
 }

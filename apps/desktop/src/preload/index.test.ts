@@ -40,6 +40,7 @@ describe('preload bridge', () => {
       'contours',
       'deck',
       'dictionary',
+      'engclaw',
       'game',
       'history',
       'inference',

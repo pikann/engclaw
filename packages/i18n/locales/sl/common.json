@@ -730,6 +730,7 @@
     "onboarding": {
       "steps": "Koraki nastavitve",
       "step": {
+        "account": "Račun",
         "languages": "Jeziki",
         "models": "Govorni modeli",
         "dictionary": "Slovarji",
@@ -814,6 +815,7 @@
         "body": "Vse to lahko spremenite v Nastavitvah.",
         "home": "Pojdi na Domov",
         "row": {
+          "account": "Račun",
           "app": "Jezik aplikacije",
           "learn": "Učenje",
           "models": "Govorni modeli",
@@ -828,6 +830,12 @@
           "one": "{{name}} (privzeto)",
           "more": "{{name}} (privzeto), plus še {{n}}"
         }
+      },
+      "account": {
+        "title": "Prijavite se za sinhronizacijo podatkov",
+        "body": "Neobvezno. Vaši podatki se shranjujejo v račun in so na voljo na vaših drugih napravah. Lahko preskočite in se prijavite pozneje v Nastavitvah.",
+        "signedTitle": "Prijavljeni ste",
+        "signedBody": "Vaši podatki se bodo shranjevali v račun in bodo na voljo na vaših drugih napravah."
       }
     }
   },
@@ -1685,6 +1693,57 @@
       "dictation.nextBlank": "Naslednja vrzel",
       "app.shortcuts": "Bližnjice na tipkovnici",
       "translate.analyze": "Analiziraj"
+    }
+  },
+  "account": {
+    "title": "Račun Engclaw",
+    "intro": "Neobvezno. Vse v Engclawu deluje tudi brez računa.",
+    "email": "E-pošta",
+    "password": "Geslo",
+    "newPassword": "Novo geslo",
+    "passwordHint": "Vsaj 8 znakov z velikimi in malimi črkami, številko in simbolom.",
+    "code": "Koda",
+    "codeHint": "Vnesite 6-mestno kodo, ki smo jo poslali na {{email}}.",
+    "showPassword": "Pokaži geslo",
+    "signIn": "Prijava",
+    "signUp": "Ustvari račun",
+    "sendCode": "Pošlji kodo",
+    "resendCode": "Pošlji novo kodo",
+    "confirm": "Potrdi",
+    "setPassword": "Nastavi geslo",
+    "forgot": "Ste pozabili geslo?",
+    "haveAccount": "Že imate račun? Prijavite se",
+    "noAccount": "Ste novi v Engclawu? Ustvarite račun",
+    "google": "Nadaljuj z Googlom",
+    "browserWaiting": "Dokončajte prijavo v brskalniku.",
+    "signedInAs": "Prijavljeni kot {{email}}",
+    "signOut": "Odjava",
+    "plan": "Paket: {{plan}}",
+    "titleSignIn": "Prijava v Engclaw",
+    "titleSignUp": "Ustvarite svoj račun Engclaw",
+    "titleConfirm": "Preverite e-pošto",
+    "titleForgot": "Ponastavite geslo",
+    "titleReset": "Izberite novo geslo",
+    "hintForgot": "Po e-pošti vam bomo poslali kodo za nastavitev novega gesla.",
+    "error": {
+      "BAD_CREDENTIALS": "Napačna e-pošta ali geslo.",
+      "UNCONFIRMED": "Ta e-pošta še ni potrjena. Pošljemo vam lahko novo kodo.",
+      "ACCOUNT_EXISTS": "Račun s tem e-poštnim naslovom že obstaja. Raje se prijavite.",
+      "USE_GOOGLE": "Ta e-pošta se že prijavlja z Googlom. Nadaljujte z Googlom.",
+      "WEAK_PASSWORD": "Izberite močnejše geslo: vsaj 8 znakov z velikimi in malimi črkami, številko in simbolom.",
+      "CODE_WRONG": "Koda ni pravilna. Preverite e-pošto in poskusite znova.",
+      "CODE_EXPIRED": "Koda je potekla. Pošljite novo.",
+      "TOO_MANY": "Preveč poskusov. Počakajte nekaj minut in poskusite znova.",
+      "INVALID_INPUT": "Preverite e-poštni naslov in poskusite znova.",
+      "NETWORK": "Engclawa ni mogoče doseči. Preverite povezavo in poskusite znova.",
+      "SECURE_STORAGE_UNAVAILABLE": "Ta računalnik ne more varno shraniti podatkov za prijavo, zato je prijava izklopljena.",
+      "NOT_CONFIGURED": "Prijava v tej različici ni na voljo.",
+      "BUSY": "Poteka druga prijava.",
+      "PORT_UNAVAILABLE": "Engclaw ni mogel odpreti vrat za prijavo. Zaprite druge kopije Engclawa in poskusite znova.",
+      "DENIED": "Prijava ni bila dokončana. Poskusite znova.",
+      "SESSION_EXPIRED": "Vaša seja se je končala. Prijavite se znova.",
+      "SERVER": "Pri nas je šlo nekaj narobe. Poskusite znova čez trenutek.",
+      "required": "Izpolnite to polje."
     }
   }
 }

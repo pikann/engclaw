@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Einrichtungsschritte",
       "step": {
+        "account": "Konto",
         "languages": "Sprachen",
         "models": "Sprachmodelle",
         "dictionary": "Wörterbücher",
@@ -804,6 +805,7 @@
         "body": "Du kannst all dies in den Einstellungen ändern.",
         "home": "Zum Start",
         "row": {
+          "account": "Konto",
           "app": "App-Sprache",
           "learn": "Lernsprache",
           "models": "Sprachmodelle",
@@ -818,6 +820,12 @@
           "one": "{{name}} (Standard)",
           "more": "{{name}} (Standard) und {{n}} weitere"
         }
+      },
+      "account": {
+        "title": "Anmelden, um deine Daten zu synchronisieren",
+        "body": "Optional. Deine Daten werden in deinem Konto gespeichert und sind auf deinen anderen Geräten verfügbar. Du kannst das überspringen und dich später in den Einstellungen anmelden.",
+        "signedTitle": "Du bist angemeldet",
+        "signedBody": "Deine Daten werden in deinem Konto gespeichert und sind auf deinen anderen Geräten verfügbar."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Nächste Lücke",
       "app.shortcuts": "Tastenkürzel",
       "translate.analyze": "Analysieren"
+    }
+  },
+  "account": {
+    "title": "Engclaw-Konto",
+    "intro": "Optional. Alles in Engclaw funktioniert auch ohne Konto.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "newPassword": "Neues Passwort",
+    "passwordHint": "Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen.",
+    "code": "Code",
+    "codeHint": "Gib den 6-stelligen Code ein, den wir an {{email}} geschickt haben.",
+    "showPassword": "Passwort anzeigen",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "sendCode": "Code senden",
+    "resendCode": "Neuen Code senden",
+    "confirm": "Bestätigen",
+    "setPassword": "Passwort festlegen",
+    "forgot": "Passwort vergessen?",
+    "haveAccount": "Du hast schon ein Konto? Melde dich an",
+    "noAccount": "Neu bei Engclaw? Konto erstellen",
+    "google": "Weiter mit Google",
+    "browserWaiting": "Schließe die Anmeldung in deinem Browser ab.",
+    "signedInAs": "Angemeldet als {{email}}",
+    "signOut": "Abmelden",
+    "plan": "Tarif: {{plan}}",
+    "titleSignIn": "Bei Engclaw anmelden",
+    "titleSignUp": "Engclaw-Konto erstellen",
+    "titleConfirm": "Prüfe deine E-Mails",
+    "titleForgot": "Passwort zurücksetzen",
+    "titleReset": "Neues Passwort wählen",
+    "hintForgot": "Wir senden dir einen Code per E-Mail, mit dem du ein neues Passwort festlegst.",
+    "error": {
+      "BAD_CREDENTIALS": "E-Mail oder Passwort falsch.",
+      "UNCONFIRMED": "Diese E-Mail-Adresse ist noch nicht bestätigt. Wir können dir einen neuen Code schicken.",
+      "ACCOUNT_EXISTS": "Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich stattdessen an.",
+      "USE_GOOGLE": "Diese E-Mail-Adresse meldet sich bereits mit Google an. Weiter mit Google.",
+      "WEAK_PASSWORD": "Wähle ein stärkeres Passwort: mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen.",
+      "CODE_WRONG": "Der Code stimmt nicht. Prüfe die E-Mail und versuche es erneut.",
+      "CODE_EXPIRED": "Der Code ist abgelaufen. Sende einen neuen.",
+      "TOO_MANY": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+      "INVALID_INPUT": "Prüfe die E-Mail-Adresse und versuche es erneut.",
+      "NETWORK": "Engclaw ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "SECURE_STORAGE_UNAVAILABLE": "Dieser Computer kann Anmeldedaten nicht sicher speichern, daher ist die Anmeldung deaktiviert.",
+      "NOT_CONFIGURED": "Die Anmeldung ist in dieser Version nicht verfügbar.",
+      "BUSY": "Eine andere Anmeldung läuft bereits.",
+      "PORT_UNAVAILABLE": "Engclaw konnte seinen Anmeldeport nicht öffnen. Schließe andere Engclaw-Fenster und versuche es erneut.",
+      "DENIED": "Die Anmeldung wurde nicht abgeschlossen. Versuche es erneut.",
+      "SESSION_EXPIRED": "Deine Sitzung ist beendet. Melde dich erneut an.",
+      "SERVER": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal.",
+      "required": "Fülle dieses Feld aus."
     }
   }
 }

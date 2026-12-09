@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Beállítási lépések",
       "step": {
+        "account": "Fiók",
         "languages": "Nyelvek",
         "models": "Beszédmodellek",
         "dictionary": "Szótárak",
@@ -804,6 +805,7 @@
         "body": "Mindezt módosíthatja a Beállításokban.",
         "home": "Ugrás a Kezdőlapra",
         "row": {
+          "account": "Fiók",
           "app": "Az alkalmazás nyelve",
           "learn": "Tanulás",
           "models": "Beszédmodellek",
@@ -818,6 +820,12 @@
           "one": "{{name}} (alapértelmezett)",
           "more": "{{name}} (alapértelmezett), plusz {{n}} további"
         }
+      },
+      "account": {
+        "title": "Jelentkezz be az adataid szinkronizálásához",
+        "body": "Nem kötelező. Az adataid a fiókodban tárolódnak, és elérhetők a többi eszközödön is. Kihagyhatod, és később is bejelentkezhetsz a Beállításokban.",
+        "signedTitle": "Be vagy jelentkezve",
+        "signedBody": "Az adataid a fiókodban tárolódnak, és elérhetők lesznek a többi eszközödön is."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Következő hézag",
       "app.shortcuts": "Billentyűparancsok",
       "translate.analyze": "Elemzés"
+    }
+  },
+  "account": {
+    "title": "Engclaw-fiók",
+    "intro": "Nem kötelező. Az Engclaw minden funkciója fiók nélkül is működik.",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "newPassword": "Új jelszó",
+    "passwordHint": "Legalább 8 karakter, nagy- és kisbetűkkel, számmal és szimbólummal.",
+    "code": "Kód",
+    "codeHint": "Add meg a {{email}} címre küldött 6 számjegyű kódot.",
+    "showPassword": "Jelszó megjelenítése",
+    "signIn": "Bejelentkezés",
+    "signUp": "Fiók létrehozása",
+    "sendCode": "Kód küldése",
+    "resendCode": "Új kód küldése",
+    "confirm": "Megerősítés",
+    "setPassword": "Jelszó beállítása",
+    "forgot": "Elfelejtetted a jelszavad?",
+    "haveAccount": "Már van fiókod? Jelentkezz be",
+    "noAccount": "Új vagy az Engclawban? Hozz létre fiókot",
+    "google": "Folytatás Google-lel",
+    "browserWaiting": "Fejezd be a bejelentkezést a böngészőben.",
+    "signedInAs": "Bejelentkezve mint {{email}}",
+    "signOut": "Kijelentkezés",
+    "plan": "Csomag: {{plan}}",
+    "titleSignIn": "Bejelentkezés az Engclawba",
+    "titleSignUp": "Hozd létre az Engclaw-fiókodat",
+    "titleConfirm": "Nézd meg az e-mailjeidet",
+    "titleForgot": "Jelszó visszaállítása",
+    "titleReset": "Válassz új jelszót",
+    "hintForgot": "E-mailben küldünk egy kódot az új jelszó beállításához.",
+    "error": {
+      "BAD_CREDENTIALS": "Hibás e-mail-cím vagy jelszó.",
+      "UNCONFIRMED": "Ez az e-mail-cím még nincs megerősítve. Küldhetünk új kódot.",
+      "ACCOUNT_EXISTS": "Ezzel az e-mail-címmel már van fiók. Inkább jelentkezz be.",
+      "USE_GOOGLE": "Ez az e-mail-cím már Google-lel jelentkezik be. Folytasd Google-lel.",
+      "WEAK_PASSWORD": "Válassz erősebb jelszót: legalább 8 karakter, nagy- és kisbetűkkel, számmal és szimbólummal.",
+      "CODE_WRONG": "A kód nem helyes. Nézd meg az e-mailt, és próbáld újra.",
+      "CODE_EXPIRED": "A kód lejárt. Kérj újat.",
+      "TOO_MANY": "Túl sok próbálkozás. Várj pár percet, és próbáld újra.",
+      "INVALID_INPUT": "Ellenőrizd az e-mail-címet, és próbáld újra.",
+      "NETWORK": "Az Engclaw nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.",
+      "SECURE_STORAGE_UNAVAILABLE": "Ez a számítógép nem tudja biztonságosan tárolni a bejelentkezési adatokat, ezért a bejelentkezés ki van kapcsolva.",
+      "NOT_CONFIGURED": "A bejelentkezés ebben a verzióban nem érhető el.",
+      "BUSY": "Egy másik bejelentkezés folyamatban van.",
+      "PORT_UNAVAILABLE": "Az Engclaw nem tudta megnyitni a bejelentkezési portját. Zárd be az Engclaw többi példányát, és próbáld újra.",
+      "DENIED": "A bejelentkezés nem fejeződött be. Próbáld újra.",
+      "SESSION_EXPIRED": "A munkamenet véget ért. Jelentkezz be újra.",
+      "SERVER": "Valami elromlott nálunk. Próbáld újra egy kicsit később.",
+      "required": "Töltsd ki ezt a mezőt."
     }
   }
 }

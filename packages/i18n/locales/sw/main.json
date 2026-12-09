@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw bado inafanya kazi",
     "closedBody": "Ifungue au uifunge kupitia aikoni kwenye upau wa menyu au trei.",
     "ok": "Nimeelewa"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Umeingia",
+      "body": "Akaunti yako ya Engclaw imeunganishwa. Unaweza kufunga kichupo hiki na kurudi kwenye programu."
+    },
+    "notFinished": {
+      "title": "Kuingia hakukamilika",
+      "body": "Hakuna kilichobadilishwa. Rudi kwenye Engclaw ujaribu tena. Unaweza kufunga kichupo hiki."
+    },
+    "failed": {
+      "title": "Kuingia kumeshindwa",
+      "body": "Rudi kwenye Engclaw na uanze kuingia upya. Unaweza kufunga kichupo hiki."
+    }
   }
 }

@@ -60,5 +60,19 @@
     "closedTitle": "Engclaw is still running",
     "closedBody": "Open or quit it from the menu bar or tray icon.",
     "ok": "Got it"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "You are signed in",
+      "body": "Your Engclaw account is connected. You can close this tab and go back to the app."
+    },
+    "notFinished": {
+      "title": "Sign-in did not finish",
+      "body": "Nothing was changed. Go back to Engclaw to try again. You can close this tab."
+    },
+    "failed": {
+      "title": "Sign-in failed",
+      "body": "Go back to Engclaw and start the sign-in again. You can close this tab."
+    }
   }
 }

@@ -722,6 +722,7 @@
     "onboarding": {
       "steps": "Setup steps",
       "step": {
+        "account": "Account",
         "languages": "Languages",
         "models": "Speech models",
         "dictionary": "Dictionaries",
@@ -806,6 +807,7 @@
         "body": "You can change any of this in Settings.",
         "home": "Go to Home",
         "row": {
+          "account": "Account",
           "app": "App language",
           "learn": "Learning",
           "models": "Speech models",
@@ -820,6 +822,12 @@
           "one": "{{name}} (default)",
           "more": "{{name}} (default), plus {{n}} more"
         }
+      },
+      "account": {
+        "title": "Sign in to sync your data",
+        "body": "Optional. Your data is saved to your account and available on your other devices. You can skip this and sign in later in Settings.",
+        "signedTitle": "You are signed in",
+        "signedBody": "Your data will be saved to your account and available on your other devices."
       }
     }
   },
@@ -1684,6 +1692,57 @@
       "dictation.nextBlank": "Next blank",
       "app.shortcuts": "Keyboard shortcuts",
       "translate.analyze": "Analyze"
+    }
+  },
+  "account": {
+    "title": "Engclaw account",
+    "intro": "Optional. Everything in Engclaw works without an account.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters with upper and lower case letters, a number and a symbol.",
+    "code": "Code",
+    "codeHint": "Enter the 6-digit code we emailed to {{email}}.",
+    "showPassword": "Show password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "sendCode": "Send code",
+    "resendCode": "Send a new code",
+    "confirm": "Confirm",
+    "setPassword": "Set password",
+    "forgot": "Forgot password?",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New to Engclaw? Create an account",
+    "google": "Continue with Google",
+    "browserWaiting": "Finish signing in in your browser.",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Sign in to Engclaw",
+    "titleSignUp": "Create your Engclaw account",
+    "titleConfirm": "Check your email",
+    "titleForgot": "Reset your password",
+    "titleReset": "Choose a new password",
+    "hintForgot": "We will email you a code to set a new password.",
+    "error": {
+      "BAD_CREDENTIALS": "Wrong email or password.",
+      "UNCONFIRMED": "This email is not confirmed yet. We can send you a new code.",
+      "ACCOUNT_EXISTS": "An account with this email already exists. Sign in instead.",
+      "USE_GOOGLE": "This email already signs in with Google. Continue with Google.",
+      "WEAK_PASSWORD": "Choose a stronger password: at least 8 characters with upper and lower case letters, a number and a symbol.",
+      "CODE_WRONG": "That code is not right. Check the email and try again.",
+      "CODE_EXPIRED": "That code has expired. Send a new one.",
+      "TOO_MANY": "Too many attempts. Wait a few minutes and try again.",
+      "INVALID_INPUT": "Check the email address and try again.",
+      "NETWORK": "Cannot reach Engclaw. Check your connection and try again.",
+      "SECURE_STORAGE_UNAVAILABLE": "This computer cannot store sign-in details securely, so signing in is turned off.",
+      "NOT_CONFIGURED": "Signing in is not available in this build.",
+      "BUSY": "Another sign-in is in progress.",
+      "PORT_UNAVAILABLE": "Engclaw could not open its sign-in port. Close other copies of Engclaw and try again.",
+      "DENIED": "Sign-in did not finish. Try again.",
+      "SESSION_EXPIRED": "Your session ended. Sign in again.",
+      "SERVER": "Something went wrong on our side. Try again in a moment.",
+      "required": "Fill in this field."
     }
   }
 }

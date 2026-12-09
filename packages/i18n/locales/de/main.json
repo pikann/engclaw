@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw läuft weiter",
     "closedBody": "Öffne oder beende es über das Symbol in der Menüleiste oder im Infobereich.",
     "ok": "Verstanden"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Du bist angemeldet",
+      "body": "Dein Engclaw-Konto ist verbunden. Du kannst diesen Tab schließen und zur App zurückkehren."
+    },
+    "notFinished": {
+      "title": "Die Anmeldung wurde nicht abgeschlossen",
+      "body": "Es wurde nichts geändert. Kehre zu Engclaw zurück, um es erneut zu versuchen. Du kannst diesen Tab schließen."
+    },
+    "failed": {
+      "title": "Anmeldung fehlgeschlagen",
+      "body": "Kehre zu Engclaw zurück und starte die Anmeldung neu. Du kannst diesen Tab schließen."
+    }
   }
 }

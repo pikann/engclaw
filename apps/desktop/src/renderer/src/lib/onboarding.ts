@@ -6,19 +6,24 @@ export const ONBOARDING_STEPS: readonly OnboardingStepId[] = [
   'models',
   'dictionary',
   'quick',
+  'account',
   'provider',
 ]
 
 /**
  * What to show: everything for a new profile. Someone upgrading sees only the steps with
- * something to do, and never the language step.
+ * something to do, and never the language step. `unavailable` steps are left out of a new
+ * profile's flow (the account step when this build has no Engclaw cloud).
  */
 export function plannedSteps(
   flow: OnboardingState['flow'],
   needAction: readonly OnboardingStepId[],
+  unavailable: readonly OnboardingStepId[] = [],
 ): OnboardingStepId[] {
-  return ONBOARDING_STEPS.filter(
-    (step) => flow === 'new' || (step !== 'languages' && needAction.includes(step)),
+  return ONBOARDING_STEPS.filter((step) =>
+    flow === 'new'
+      ? !unavailable.includes(step)
+      : step !== 'languages' && needAction.includes(step),
   )
 }
 

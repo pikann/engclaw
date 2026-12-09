@@ -730,6 +730,7 @@
     "onboarding": {
       "steps": "Sąrankos žingsniai",
       "step": {
+        "account": "Paskyra",
         "languages": "Kalbos",
         "models": "Kalbos modeliai",
         "dictionary": "Žodynai",
@@ -814,6 +815,7 @@
         "body": "Visa tai galite pakeisti Nustatymuose.",
         "home": "Eiti į Pradžią",
         "row": {
+          "account": "Paskyra",
           "app": "Programos kalba",
           "learn": "Mokymasis",
           "models": "Kalbos modeliai",
@@ -828,6 +830,12 @@
           "one": "{{name}} (numatytasis)",
           "more": "{{name}} (numatytasis) ir dar {{n}}"
         }
+      },
+      "account": {
+        "title": "Prisijunkite, kad sinchronizuotumėte duomenis",
+        "body": "Neprivaloma. Jūsų duomenys saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose. Galite praleisti ir prisijungti vėliau nustatymuose.",
+        "signedTitle": "Esate prisijungę",
+        "signedBody": "Jūsų duomenys bus saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose."
       }
     }
   },
@@ -1685,6 +1693,57 @@
       "dictation.nextBlank": "Kitas tuščias laukas",
       "app.shortcuts": "Sparčiųjų klavišų sąrašas",
       "translate.analyze": "Analizuoti"
+    }
+  },
+  "account": {
+    "title": "Engclaw paskyra",
+    "intro": "Neprivaloma. Viskas Engclaw veikia ir be paskyros.",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "newPassword": "Naujas slaptažodis",
+    "passwordHint": "Bent 8 simboliai su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu.",
+    "code": "Kodas",
+    "codeHint": "Įveskite 6 skaitmenų kodą, kurį išsiuntėme adresu {{email}}.",
+    "showPassword": "Rodyti slaptažodį",
+    "signIn": "Prisijungti",
+    "signUp": "Sukurti paskyrą",
+    "sendCode": "Siųsti kodą",
+    "resendCode": "Siųsti naują kodą",
+    "confirm": "Patvirtinti",
+    "setPassword": "Nustatyti slaptažodį",
+    "forgot": "Pamiršote slaptažodį?",
+    "haveAccount": "Jau turite paskyrą? Prisijunkite",
+    "noAccount": "Naujas Engclaw naudotojas? Sukurkite paskyrą",
+    "google": "Tęsti su Google",
+    "browserWaiting": "Užbaikite prisijungimą naršyklėje.",
+    "signedInAs": "Prisijungta kaip {{email}}",
+    "signOut": "Atsijungti",
+    "plan": "Planas: {{plan}}",
+    "titleSignIn": "Prisijunkite prie Engclaw",
+    "titleSignUp": "Sukurkite savo Engclaw paskyrą",
+    "titleConfirm": "Patikrinkite el. paštą",
+    "titleForgot": "Iš naujo nustatykite slaptažodį",
+    "titleReset": "Pasirinkite naują slaptažodį",
+    "hintForgot": "El. paštu atsiųsime kodą naujam slaptažodžiui nustatyti.",
+    "error": {
+      "BAD_CREDENTIALS": "Neteisingas el. paštas arba slaptažodis.",
+      "UNCONFIRMED": "Šis el. paštas dar nepatvirtintas. Galime atsiųsti naują kodą.",
+      "ACCOUNT_EXISTS": "Paskyra su šiuo el. paštu jau yra. Geriau prisijunkite.",
+      "USE_GOOGLE": "Šis el. paštas jau prisijungia per Google. Tęskite su Google.",
+      "WEAK_PASSWORD": "Pasirinkite stipresnį slaptažodį: bent 8 simboliai su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu.",
+      "CODE_WRONG": "Kodas neteisingas. Patikrinkite el. paštą ir bandykite dar kartą.",
+      "CODE_EXPIRED": "Kodo galiojimas baigėsi. Išsiųskite naują.",
+      "TOO_MANY": "Per daug bandymų. Palaukite kelias minutes ir bandykite dar kartą.",
+      "INVALID_INPUT": "Patikrinkite el. pašto adresą ir bandykite dar kartą.",
+      "NETWORK": "Nepavyksta pasiekti Engclaw. Patikrinkite ryšį ir bandykite dar kartą.",
+      "SECURE_STORAGE_UNAVAILABLE": "Šis kompiuteris negali saugiai išsaugoti prisijungimo duomenų, todėl prisijungimas išjungtas.",
+      "NOT_CONFIGURED": "Prisijungimas šioje versijoje nepasiekiamas.",
+      "BUSY": "Vyksta kitas prisijungimas.",
+      "PORT_UNAVAILABLE": "Engclaw nepavyko atidaryti prisijungimo prievado. Uždarykite kitas Engclaw kopijas ir bandykite dar kartą.",
+      "DENIED": "Prisijungimas nebuvo baigtas. Bandykite dar kartą.",
+      "SESSION_EXPIRED": "Jūsų sesija baigėsi. Prisijunkite iš naujo.",
+      "SERVER": "Mūsų pusėje įvyko klaida. Bandykite dar kartą po akimirkos.",
+      "required": "Užpildykite šį lauką."
     }
   }
 }

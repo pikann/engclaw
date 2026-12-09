@@ -1,4 +1,5 @@
 import './dev-data'
+import './dev-env'
 import { readFileSync } from 'node:fs'
 import { ChineseDictionary, readCedict } from './chinese-dictionary'
 import { app, BrowserWindow, net, protocol, systemPreferences, utilityProcess } from 'electron'
@@ -22,6 +23,7 @@ import { registerSoundHandlers } from './sounds'
 import { ExampleWriter } from './llm/flashcard-examples'
 import { SetWriter } from './llm/flashcard-set'
 import { registerLlmHandlers } from './llm/register'
+import { registerEngclawHandlers } from './engclaw/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
@@ -216,9 +218,11 @@ void app.whenReady().then(async () => {
     return language
   })
   const llmConfig = registerLlmHandlers()
+  const engclawAccount = registerEngclawHandlers()
   let removeDictionaries = (): void => {}
   const store = registerStoreHandlers(() => {
     llmConfig.clear()
+    engclawAccount.clear()
     removeDictionaries()
     // After the settings are wiped.
     setImmediate(() => quickAccess?.reset())

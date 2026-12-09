@@ -715,6 +715,7 @@
     "onboarding": {
       "steps": "設定步驟",
       "step": {
+        "account": "帳號",
         "languages": "語言",
         "models": "語音模型",
         "dictionary": "字典",
@@ -799,6 +800,7 @@
         "body": "您可以在「設定」中變更這些內容。",
         "home": "前往首頁",
         "row": {
+          "account": "帳號",
           "app": "應用程式語言",
           "learn": "學習語言",
           "models": "語音模型",
@@ -813,6 +815,12 @@
           "one": "{{name}}（預設）",
           "more": "{{name}}（預設），另有 {{n}} 個"
         }
+      },
+      "account": {
+        "title": "登入以同步你的資料",
+        "body": "選填。你的資料會儲存到帳號中，並可在你的其他裝置上使用。你可以略過，之後在設定中登入。",
+        "signedTitle": "你已登入",
+        "signedBody": "你的資料將儲存到帳號中，並可在你的其他裝置上使用。"
       }
     }
   },
@@ -1598,6 +1606,57 @@
       "dictation.nextBlank": "下一個空格",
       "app.shortcuts": "鍵盤快速鍵",
       "translate.analyze": "分析"
+    }
+  },
+  "account": {
+    "title": "Engclaw 帳號",
+    "intro": "選填。沒有帳號，Engclaw 的所有功能也都能使用。",
+    "email": "電子郵件",
+    "password": "密碼",
+    "newPassword": "新密碼",
+    "passwordHint": "至少 8 個字元，包含大寫與小寫字母、一個數字和一個符號。",
+    "code": "驗證碼",
+    "codeHint": "請輸入我們寄到 {{email}} 的 6 位數驗證碼。",
+    "showPassword": "顯示密碼",
+    "signIn": "登入",
+    "signUp": "建立帳號",
+    "sendCode": "傳送驗證碼",
+    "resendCode": "重新傳送驗證碼",
+    "confirm": "確認",
+    "setPassword": "設定密碼",
+    "forgot": "忘記密碼？",
+    "haveAccount": "已有帳號？前往登入",
+    "noAccount": "初次使用 Engclaw？建立帳號",
+    "google": "使用 Google 繼續",
+    "browserWaiting": "請在瀏覽器中完成登入。",
+    "signedInAs": "已登入為 {{email}}",
+    "signOut": "登出",
+    "plan": "方案：{{plan}}",
+    "titleSignIn": "登入 Engclaw",
+    "titleSignUp": "建立你的 Engclaw 帳號",
+    "titleConfirm": "請查看你的信箱",
+    "titleForgot": "重設密碼",
+    "titleReset": "選擇新密碼",
+    "hintForgot": "我們會以電子郵件寄送驗證碼，用於設定新密碼。",
+    "error": {
+      "BAD_CREDENTIALS": "電子郵件或密碼不正確。",
+      "UNCONFIRMED": "此電子郵件尚未確認。我們可以重新傳送驗證碼。",
+      "ACCOUNT_EXISTS": "此電子郵件已有帳號，請直接登入。",
+      "USE_GOOGLE": "此電子郵件已使用 Google 登入。請使用 Google 繼續。",
+      "WEAK_PASSWORD": "請選擇更強的密碼：至少 8 個字元，包含大寫與小寫字母、一個數字和一個符號。",
+      "CODE_WRONG": "驗證碼不正確。請檢查郵件後再試一次。",
+      "CODE_EXPIRED": "驗證碼已過期。請重新傳送。",
+      "TOO_MANY": "嘗試次數過多。請等待幾分鐘後再試一次。",
+      "INVALID_INPUT": "請檢查電子郵件地址後再試一次。",
+      "NETWORK": "無法連線到 Engclaw。請檢查網路連線後再試一次。",
+      "SECURE_STORAGE_UNAVAILABLE": "這台電腦無法安全地儲存登入資訊，因此已關閉登入功能。",
+      "NOT_CONFIGURED": "此版本不支援登入。",
+      "BUSY": "另一個登入正在進行中。",
+      "PORT_UNAVAILABLE": "Engclaw 無法開啟登入連接埠。請關閉其他 Engclaw 視窗後再試一次。",
+      "DENIED": "登入未完成，請再試一次。",
+      "SESSION_EXPIRED": "你的工作階段已結束，請重新登入。",
+      "SERVER": "我們這邊發生了問題，請稍後再試。",
+      "required": "請填寫此欄位。"
     }
   }
 }

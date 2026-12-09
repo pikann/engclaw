@@ -715,6 +715,7 @@
     "onboarding": {
       "steps": "설정 단계",
       "step": {
+        "account": "계정",
         "languages": "언어",
         "models": "음성 모델",
         "dictionary": "사전",
@@ -799,6 +800,7 @@
         "body": "이 모든 것은 설정에서 바꿀 수 있습니다.",
         "home": "홈으로 이동",
         "row": {
+          "account": "계정",
           "app": "앱 언어",
           "learn": "학습",
           "models": "음성 모델",
@@ -813,6 +815,12 @@
           "one": "{{name}}(기본)",
           "more": "{{name}}(기본) 외 {{n}}개"
         }
+      },
+      "account": {
+        "title": "로그인하여 데이터 동기화",
+        "body": "선택 사항입니다. 데이터가 계정에 저장되어 다른 기기에서도 사용할 수 있습니다. 건너뛰고 나중에 설정에서 로그인해도 됩니다.",
+        "signedTitle": "로그인되었습니다",
+        "signedBody": "데이터가 계정에 저장되어 다른 기기에서도 사용할 수 있습니다."
       }
     }
   },
@@ -1598,6 +1606,57 @@
       "dictation.nextBlank": "다음 빈칸",
       "app.shortcuts": "키보드 단축키",
       "translate.analyze": "분석"
+    }
+  },
+  "account": {
+    "title": "Engclaw 계정",
+    "intro": "선택 사항입니다. 계정이 없어도 Engclaw의 모든 기능을 사용할 수 있습니다.",
+    "email": "이메일",
+    "password": "비밀번호",
+    "newPassword": "새 비밀번호",
+    "passwordHint": "대문자와 소문자, 숫자, 기호를 포함해 8자 이상이어야 합니다.",
+    "code": "코드",
+    "codeHint": "{{email}}(으)로 보낸 6자리 코드를 입력하세요.",
+    "showPassword": "비밀번호 표시",
+    "signIn": "로그인",
+    "signUp": "계정 만들기",
+    "sendCode": "코드 보내기",
+    "resendCode": "새 코드 보내기",
+    "confirm": "확인",
+    "setPassword": "비밀번호 설정",
+    "forgot": "비밀번호를 잊으셨나요?",
+    "haveAccount": "이미 계정이 있나요? 로그인",
+    "noAccount": "Engclaw가 처음이신가요? 계정 만들기",
+    "google": "Google로 계속",
+    "browserWaiting": "브라우저에서 로그인을 마무리하세요.",
+    "signedInAs": "{{email}}(으)로 로그인됨",
+    "signOut": "로그아웃",
+    "plan": "요금제: {{plan}}",
+    "titleSignIn": "Engclaw에 로그인",
+    "titleSignUp": "Engclaw 계정 만들기",
+    "titleConfirm": "이메일을 확인하세요",
+    "titleForgot": "비밀번호 재설정",
+    "titleReset": "새 비밀번호 선택",
+    "hintForgot": "새 비밀번호를 설정할 수 있도록 이메일로 코드를 보내 드립니다.",
+    "error": {
+      "BAD_CREDENTIALS": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "UNCONFIRMED": "이 이메일은 아직 확인되지 않았습니다. 새 코드를 보내 드릴 수 있습니다.",
+      "ACCOUNT_EXISTS": "이 이메일로 만든 계정이 이미 있습니다. 대신 로그인하세요.",
+      "USE_GOOGLE": "이 이메일은 이미 Google로 로그인합니다. Google로 계속하세요.",
+      "WEAK_PASSWORD": "더 강한 비밀번호를 선택하세요. 대문자와 소문자, 숫자, 기호를 포함해 8자 이상이어야 합니다.",
+      "CODE_WRONG": "코드가 올바르지 않습니다. 이메일을 확인하고 다시 시도하세요.",
+      "CODE_EXPIRED": "코드가 만료되었습니다. 새 코드를 보내세요.",
+      "TOO_MANY": "시도 횟수가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.",
+      "INVALID_INPUT": "이메일 주소를 확인하고 다시 시도하세요.",
+      "NETWORK": "Engclaw에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
+      "SECURE_STORAGE_UNAVAILABLE": "이 컴퓨터는 로그인 정보를 안전하게 저장할 수 없어 로그인이 꺼져 있습니다.",
+      "NOT_CONFIGURED": "이 버전에서는 로그인을 사용할 수 없습니다.",
+      "BUSY": "다른 로그인이 진행 중입니다.",
+      "PORT_UNAVAILABLE": "Engclaw가 로그인 포트를 열지 못했습니다. 다른 Engclaw 창을 닫고 다시 시도하세요.",
+      "DENIED": "로그인이 완료되지 않았습니다. 다시 시도하세요.",
+      "SESSION_EXPIRED": "세션이 종료되었습니다. 다시 로그인하세요.",
+      "SERVER": "저희 쪽에서 문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+      "required": "이 항목을 입력하세요."
     }
   }
 }

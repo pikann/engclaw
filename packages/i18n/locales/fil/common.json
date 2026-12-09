@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Mga hakbang sa setup",
       "step": {
+        "account": "Account",
         "languages": "Mga wika",
         "models": "Mga modelo ng pagsasalita",
         "dictionary": "Mga diksyunaryo",
@@ -804,6 +805,7 @@
         "body": "Maaari mong baguhin ang lahat ng ito sa Mga setting.",
         "home": "Pumunta sa Home",
         "row": {
+          "account": "Account",
           "app": "Wika ng app",
           "learn": "Pag-aaral",
           "models": "Mga modelo ng pagsasalita",
@@ -818,6 +820,12 @@
           "one": "{{name}} (default)",
           "more": "{{name}} (default), dagdag pa ang {{n}}"
         }
+      },
+      "account": {
+        "title": "Mag-sign in para i-sync ang iyong data",
+        "body": "Opsyonal. Naka-save ang iyong data sa iyong account at available sa iba mong device. Puwede mo itong laktawan at mag-sign in mamaya sa Mga Setting.",
+        "signedTitle": "Naka-sign in ka na",
+        "signedBody": "Isi-save ang iyong data sa iyong account at magiging available sa iba mong device."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Susunod na patlang",
       "app.shortcuts": "Mga shortcut sa keyboard",
       "translate.analyze": "Suriin"
+    }
+  },
+  "account": {
+    "title": "Engclaw account",
+    "intro": "Opsyonal. Gumagana ang lahat sa Engclaw kahit walang account.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Bagong password",
+    "passwordHint": "Hindi bababa sa 8 character na may malalaki at maliliit na letra, isang numero, at isang simbolo.",
+    "code": "Code",
+    "codeHint": "Ilagay ang 6-digit na code na ipinadala namin sa {{email}}.",
+    "showPassword": "Ipakita ang password",
+    "signIn": "Mag-sign in",
+    "signUp": "Gumawa ng account",
+    "sendCode": "Ipadala ang code",
+    "resendCode": "Magpadala ng bagong code",
+    "confirm": "Kumpirmahin",
+    "setPassword": "Itakda ang password",
+    "forgot": "Nakalimutan ang password?",
+    "haveAccount": "May account ka na? Mag-sign in",
+    "noAccount": "Bago sa Engclaw? Gumawa ng account",
+    "google": "Magpatuloy gamit ang Google",
+    "browserWaiting": "Tapusin ang pag-sign in sa iyong browser.",
+    "signedInAs": "Naka-sign in bilang {{email}}",
+    "signOut": "Mag-sign out",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Mag-sign in sa Engclaw",
+    "titleSignUp": "Gawin ang iyong Engclaw account",
+    "titleConfirm": "Tingnan ang iyong email",
+    "titleForgot": "I-reset ang iyong password",
+    "titleReset": "Pumili ng bagong password",
+    "hintForgot": "Magpapadala kami ng code sa email mo para makapagtakda ng bagong password.",
+    "error": {
+      "BAD_CREDENTIALS": "Maling email o password.",
+      "UNCONFIRMED": "Hindi pa kumpirmado ang email na ito. Maaari kaming magpadala ng bagong code.",
+      "ACCOUNT_EXISTS": "May account na gamit ang email na ito. Mag-sign in na lang.",
+      "USE_GOOGLE": "Nagsa-sign in na ang email na ito gamit ang Google. Magpatuloy gamit ang Google.",
+      "WEAK_PASSWORD": "Pumili ng mas matibay na password: hindi bababa sa 8 character na may malalaki at maliliit na letra, isang numero, at isang simbolo.",
+      "CODE_WRONG": "Mali ang code. Tingnan ang email at subukan ulit.",
+      "CODE_EXPIRED": "Nag-expire na ang code. Magpadala ng bago.",
+      "TOO_MANY": "Masyadong maraming pagsubok. Maghintay ng ilang minuto at subukan ulit.",
+      "INVALID_INPUT": "Tingnan ang email address at subukan ulit.",
+      "NETWORK": "Hindi maabot ang Engclaw. Tingnan ang koneksyon mo at subukan ulit.",
+      "SECURE_STORAGE_UNAVAILABLE": "Hindi ligtas na maitatabi ng computer na ito ang mga detalye ng pag-sign in, kaya naka-off ang pag-sign in.",
+      "NOT_CONFIGURED": "Hindi available ang pag-sign in sa bersyong ito.",
+      "BUSY": "May ibang pag-sign in na isinasagawa.",
+      "PORT_UNAVAILABLE": "Hindi nabuksan ng Engclaw ang sign-in port nito. Isara ang iba pang kopya ng Engclaw at subukan ulit.",
+      "DENIED": "Hindi natapos ang pag-sign in. Subukan ulit.",
+      "SESSION_EXPIRED": "Natapos na ang session mo. Mag-sign in ulit.",
+      "SERVER": "May nangyaring mali sa panig namin. Subukan ulit pagkatapos ng sandali.",
+      "required": "Punan ang field na ito."
     }
   }
 }

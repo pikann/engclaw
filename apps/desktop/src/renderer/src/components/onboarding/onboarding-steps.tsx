@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckCircle2, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { isLocale, localeName, pickerLocales } from '@engclaw/i18n'
-import type { OnboardingStepId } from '@engclaw/ipc-contract'
+import type { EngclawStatus, OnboardingStepId } from '@engclaw/ipc-contract'
 import { PackStatus } from '@/components/dictionaries/pack-download'
 import { LanguagesStepView } from '@/components/onboarding/languages-step-view'
 import { useDictionaries } from '@/lib/use-dictionaries'
@@ -101,8 +101,22 @@ export function DoneScreen({
   const downloads = useDictionaryPacks(learning, () => void dictionaries.refresh())
   const inUse = dictionaries.list?.filter((d) => d.enabled) ?? []
   const preferred = inUse.find((d) => d.isDefault)
+  const [account, setAccount] = useState<EngclawStatus | null>(null)
+  useEffect(() => {
+    void window.engclaw.engclaw.status().then(setAccount)
+  }, [])
   const arriving = downloads.packs?.filter((p) => p.downloading || downloads.errors[p.id]) ?? []
   const rows = [
+    // Only said when there is an account to mention; setup never asks about it again.
+    ...(account?.state === 'signed-in'
+      ? [
+          {
+            key: 'account',
+            value: t('account.signedInAs', { email: account.email ?? '' }),
+            ok: true,
+          },
+        ]
+      : []),
     { key: 'app', value: localeName(i18n.resolvedLanguage ?? i18n.language), ok: true },
     { key: 'learn', value: t(`learning.${learning}`), ok: true },
     {

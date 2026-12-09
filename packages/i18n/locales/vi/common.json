@@ -717,6 +717,7 @@
     "onboarding": {
       "steps": "Các bước thiết lập",
       "step": {
+        "account": "Tài khoản",
         "languages": "Ngôn ngữ",
         "models": "Mô hình giọng nói",
         "dictionary": "Từ điển",
@@ -801,6 +802,7 @@
         "body": "Bạn có thể đổi mọi lựa chọn trong Cài đặt.",
         "home": "Về Trang chủ",
         "row": {
+          "account": "Tài khoản",
           "app": "Ngôn ngữ ứng dụng",
           "learn": "Đang học",
           "models": "Mô hình giọng nói",
@@ -815,6 +817,12 @@
           "one": "{{name}} (mặc định)",
           "more": "{{name}} (mặc định) và {{n}} từ điển khác"
         }
+      },
+      "account": {
+        "title": "Đăng nhập để đồng bộ dữ liệu",
+        "body": "Không bắt buộc. Dữ liệu của bạn được lưu vào tài khoản và có sẵn trên các thiết bị khác. Bạn có thể bỏ qua và đăng nhập sau trong Cài đặt.",
+        "signedTitle": "Bạn đã đăng nhập",
+        "signedBody": "Dữ liệu của bạn sẽ được lưu vào tài khoản và có sẵn trên các thiết bị khác."
       }
     }
   },
@@ -1646,6 +1654,57 @@
       "dictation.nextBlank": "Ô trống tiếp theo",
       "app.shortcuts": "Phím tắt",
       "translate.analyze": "Phân tích"
+    }
+  },
+  "account": {
+    "title": "Tài khoản Engclaw",
+    "intro": "Không bắt buộc. Mọi tính năng của Engclaw đều dùng được khi chưa có tài khoản.",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "passwordHint": "Ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "code": "Mã",
+    "codeHint": "Nhập mã gồm 6 chữ số chúng tôi đã gửi tới {{email}}.",
+    "showPassword": "Hiện mật khẩu",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "sendCode": "Gửi mã",
+    "resendCode": "Gửi mã mới",
+    "confirm": "Xác nhận",
+    "setPassword": "Đặt mật khẩu",
+    "forgot": "Quên mật khẩu?",
+    "haveAccount": "Đã có tài khoản? Đăng nhập",
+    "noAccount": "Mới dùng Engclaw? Tạo tài khoản",
+    "google": "Tiếp tục với Google",
+    "browserWaiting": "Hãy hoàn tất đăng nhập trong trình duyệt.",
+    "signedInAs": "Đã đăng nhập bằng {{email}}",
+    "signOut": "Đăng xuất",
+    "plan": "Gói: {{plan}}",
+    "titleSignIn": "Đăng nhập Engclaw",
+    "titleSignUp": "Tạo tài khoản Engclaw",
+    "titleConfirm": "Kiểm tra email của bạn",
+    "titleForgot": "Đặt lại mật khẩu",
+    "titleReset": "Chọn mật khẩu mới",
+    "hintForgot": "Chúng tôi sẽ gửi email kèm mã để bạn đặt mật khẩu mới.",
+    "error": {
+      "BAD_CREDENTIALS": "Email hoặc mật khẩu không đúng.",
+      "UNCONFIRMED": "Email này chưa được xác nhận. Chúng tôi có thể gửi mã mới cho bạn.",
+      "ACCOUNT_EXISTS": "Đã có tài khoản dùng email này. Hãy đăng nhập.",
+      "USE_GOOGLE": "Email này đã đăng nhập bằng Google. Hãy tiếp tục với Google.",
+      "WEAK_PASSWORD": "Hãy chọn mật khẩu mạnh hơn: ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+      "CODE_WRONG": "Mã chưa đúng. Hãy kiểm tra email và thử lại.",
+      "CODE_EXPIRED": "Mã đã hết hạn. Hãy gửi mã mới.",
+      "TOO_MANY": "Bạn đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "INVALID_INPUT": "Hãy kiểm tra địa chỉ email rồi thử lại.",
+      "NETWORK": "Không kết nối được tới Engclaw. Hãy kiểm tra mạng rồi thử lại.",
+      "SECURE_STORAGE_UNAVAILABLE": "Máy tính này không thể lưu thông tin đăng nhập an toàn, nên đăng nhập bị tắt.",
+      "NOT_CONFIGURED": "Bản này chưa hỗ trợ đăng nhập.",
+      "BUSY": "Một lần đăng nhập khác đang diễn ra.",
+      "PORT_UNAVAILABLE": "Engclaw không mở được cổng đăng nhập. Hãy đóng các cửa sổ Engclaw khác rồi thử lại.",
+      "DENIED": "Đăng nhập chưa hoàn tất. Hãy thử lại.",
+      "SESSION_EXPIRED": "Phiên đăng nhập đã kết thúc. Hãy đăng nhập lại.",
+      "SERVER": "Có lỗi ở phía chúng tôi. Hãy thử lại sau ít phút.",
+      "required": "Hãy điền vào ô này."
     }
   }
 }

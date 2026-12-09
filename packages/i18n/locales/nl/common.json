@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Installatiestappen",
       "step": {
+        "account": "Account",
         "languages": "Talen",
         "models": "Spraakmodellen",
         "dictionary": "Woordenboeken",
@@ -804,6 +805,7 @@
         "body": "Je kunt dit alles wijzigen in Instellingen.",
         "home": "Naar Home",
         "row": {
+          "account": "Account",
           "app": "App-taal",
           "learn": "Leertaal",
           "models": "Spraakmodellen",
@@ -818,6 +820,12 @@
           "one": "{{name}} (standaard)",
           "more": "{{name}} (standaard), plus {{n}} meer"
         }
+      },
+      "account": {
+        "title": "Log in om je gegevens te synchroniseren",
+        "body": "Optioneel. Je gegevens worden bewaard in je account en zijn beschikbaar op je andere apparaten. Je kunt dit overslaan en later inloggen via Instellingen.",
+        "signedTitle": "Je bent ingelogd",
+        "signedBody": "Je gegevens worden bewaard in je account en zijn beschikbaar op je andere apparaten."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Volgende open plek",
       "app.shortcuts": "Sneltoetsen",
       "translate.analyze": "Analyseren"
+    }
+  },
+  "account": {
+    "title": "Engclaw-account",
+    "intro": "Optioneel. Alles in Engclaw werkt ook zonder account.",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "newPassword": "Nieuw wachtwoord",
+    "passwordHint": "Minstens 8 tekens met hoofd- en kleine letters, een cijfer en een symbool.",
+    "code": "Code",
+    "codeHint": "Voer de code van 6 cijfers in die we naar {{email}} hebben gestuurd.",
+    "showPassword": "Wachtwoord tonen",
+    "signIn": "Inloggen",
+    "signUp": "Account maken",
+    "sendCode": "Code versturen",
+    "resendCode": "Nieuwe code versturen",
+    "confirm": "Bevestigen",
+    "setPassword": "Wachtwoord instellen",
+    "forgot": "Wachtwoord vergeten?",
+    "haveAccount": "Heb je al een account? Log in",
+    "noAccount": "Nieuw bij Engclaw? Maak een account",
+    "google": "Doorgaan met Google",
+    "browserWaiting": "Rond het inloggen af in je browser.",
+    "signedInAs": "Ingelogd als {{email}}",
+    "signOut": "Uitloggen",
+    "plan": "Abonnement: {{plan}}",
+    "titleSignIn": "Inloggen bij Engclaw",
+    "titleSignUp": "Maak je Engclaw-account",
+    "titleConfirm": "Controleer je e-mail",
+    "titleForgot": "Wachtwoord opnieuw instellen",
+    "titleReset": "Kies een nieuw wachtwoord",
+    "hintForgot": "We sturen je een code per e-mail om een nieuw wachtwoord in te stellen.",
+    "error": {
+      "BAD_CREDENTIALS": "Onjuist e-mailadres of wachtwoord.",
+      "UNCONFIRMED": "Dit e-mailadres is nog niet bevestigd. We kunnen je een nieuwe code sturen.",
+      "ACCOUNT_EXISTS": "Er bestaat al een account met dit e-mailadres. Log in.",
+      "USE_GOOGLE": "Dit e-mailadres logt al in met Google. Ga door met Google.",
+      "WEAK_PASSWORD": "Kies een sterker wachtwoord: minstens 8 tekens met hoofd- en kleine letters, een cijfer en een symbool.",
+      "CODE_WRONG": "De code klopt niet. Controleer je e-mail en probeer het opnieuw.",
+      "CODE_EXPIRED": "De code is verlopen. Stuur een nieuwe.",
+      "TOO_MANY": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+      "INVALID_INPUT": "Controleer het e-mailadres en probeer het opnieuw.",
+      "NETWORK": "Engclaw is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+      "SECURE_STORAGE_UNAVAILABLE": "Deze computer kan inloggegevens niet veilig opslaan, dus inloggen staat uit.",
+      "NOT_CONFIGURED": "Inloggen is niet beschikbaar in deze versie.",
+      "BUSY": "Er is al een andere inlogpoging bezig.",
+      "PORT_UNAVAILABLE": "Engclaw kon zijn inlogpoort niet openen. Sluit andere exemplaren van Engclaw en probeer het opnieuw.",
+      "DENIED": "Het inloggen is niet voltooid. Probeer het opnieuw.",
+      "SESSION_EXPIRED": "Je sessie is beëindigd. Log opnieuw in.",
+      "SERVER": "Er ging iets mis aan onze kant. Probeer het zo meteen opnieuw.",
+      "required": "Vul dit veld in."
     }
   }
 }

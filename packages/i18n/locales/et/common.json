@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Seadistussammud",
       "step": {
+        "account": "Konto",
         "languages": "Keeled",
         "models": "Kõnemudelid",
         "dictionary": "Sõnastikud",
@@ -804,6 +805,7 @@
         "body": "Seda kõike saate muuta Sätetes.",
         "home": "Mine Avalehele",
         "row": {
+          "account": "Konto",
           "app": "Rakenduse keel",
           "learn": "Õppimine",
           "models": "Kõnemudelid",
@@ -818,6 +820,12 @@
           "one": "{{name}} (vaikimisi)",
           "more": "{{name}} (vaikimisi), pluss veel {{n}}"
         }
+      },
+      "account": {
+        "title": "Logi sisse, et andmeid sünkroonida",
+        "body": "Valikuline. Sinu andmed salvestatakse kontole ja on saadaval ka teistes seadmetes. Võid selle vahele jätta ja hiljem seadetes sisse logida.",
+        "signedTitle": "Oled sisse logitud",
+        "signedBody": "Sinu andmed salvestatakse kontole ja on saadaval ka teistes seadmetes."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Järgmine tühik",
       "app.shortcuts": "Klaviatuuri otseteed",
       "translate.analyze": "Analüüsi"
+    }
+  },
+  "account": {
+    "title": "Engclaw'i konto",
+    "intro": "Valikuline. Kõik Engclaw'is töötab ka ilma kontota.",
+    "email": "E-post",
+    "password": "Parool",
+    "newPassword": "Uus parool",
+    "passwordHint": "Vähemalt 8 märki, sh suur- ja väiketähed, number ja sümbol.",
+    "code": "Kood",
+    "codeHint": "Sisesta 6-kohaline kood, mille saatsime aadressile {{email}}.",
+    "showPassword": "Näita parooli",
+    "signIn": "Logi sisse",
+    "signUp": "Loo konto",
+    "sendCode": "Saada kood",
+    "resendCode": "Saada uus kood",
+    "confirm": "Kinnita",
+    "setPassword": "Määra parool",
+    "forgot": "Unustasid parooli?",
+    "haveAccount": "Konto juba olemas? Logi sisse",
+    "noAccount": "Engclaw'is uus? Loo konto",
+    "google": "Jätka Google'iga",
+    "browserWaiting": "Lõpeta sisselogimine brauseris.",
+    "signedInAs": "Sisse logitud kui {{email}}",
+    "signOut": "Logi välja",
+    "plan": "Plaan: {{plan}}",
+    "titleSignIn": "Logi Engclaw'i sisse",
+    "titleSignUp": "Loo oma Engclaw'i konto",
+    "titleConfirm": "Vaata oma e-posti",
+    "titleForgot": "Lähtesta parool",
+    "titleReset": "Vali uus parool",
+    "hintForgot": "Saadame sulle e-kirjaga koodi uue parooli määramiseks.",
+    "error": {
+      "BAD_CREDENTIALS": "Vale e-post või parool.",
+      "UNCONFIRMED": "See e-post pole veel kinnitatud. Saame sulle saata uue koodi.",
+      "ACCOUNT_EXISTS": "Selle e-posti aadressiga konto on juba olemas. Logi hoopis sisse.",
+      "USE_GOOGLE": "See e-post logib juba sisse Google'iga. Jätka Google'iga.",
+      "WEAK_PASSWORD": "Vali tugevam parool: vähemalt 8 märki, sh suur- ja väiketähed, number ja sümbol.",
+      "CODE_WRONG": "Kood ei ole õige. Kontrolli e-posti ja proovi uuesti.",
+      "CODE_EXPIRED": "Kood on aegunud. Saada uus.",
+      "TOO_MANY": "Liiga palju katseid. Oota paar minutit ja proovi uuesti.",
+      "INVALID_INPUT": "Kontrolli e-posti aadressi ja proovi uuesti.",
+      "NETWORK": "Engclaw'iga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.",
+      "SECURE_STORAGE_UNAVAILABLE": "See arvuti ei saa sisselogimisandmeid turvaliselt salvestada, seetõttu on sisselogimine välja lülitatud.",
+      "NOT_CONFIGURED": "Sisselogimine pole selles versioonis saadaval.",
+      "BUSY": "Mõni teine sisselogimine on pooleli.",
+      "PORT_UNAVAILABLE": "Engclaw ei saanud sisselogimise porti avada. Sulge teised Engclaw'i koopiad ja proovi uuesti.",
+      "DENIED": "Sisselogimine ei lõppenud. Proovi uuesti.",
+      "SESSION_EXPIRED": "Sinu seanss lõppes. Logi uuesti sisse.",
+      "SERVER": "Meie poolel läks midagi valesti. Proovi hetke pärast uuesti.",
+      "required": "Täida see väli."
     }
   }
 }

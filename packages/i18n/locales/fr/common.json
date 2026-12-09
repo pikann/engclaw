@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Étapes de la configuration",
       "step": {
+        "account": "Compte",
         "languages": "Langues",
         "models": "Modèles vocaux",
         "dictionary": "Dictionnaires",
@@ -809,6 +810,7 @@
         "body": "Vous pouvez modifier tout cela dans les Réglages.",
         "home": "Aller à l’Accueil",
         "row": {
+          "account": "Compte",
           "app": "Langue de l’application",
           "learn": "Apprentissage",
           "models": "Modèles vocaux",
@@ -823,6 +825,12 @@
           "one": "{{name}} (par défaut)",
           "more": "{{name}} (par défaut), plus {{n}} autres"
         }
+      },
+      "account": {
+        "title": "Connectez-vous pour synchroniser vos données",
+        "body": "Facultatif. Vos données sont enregistrées dans votre compte et disponibles sur vos autres appareils. Vous pouvez passer cette étape et vous connecter plus tard dans les Réglages.",
+        "signedTitle": "Vous êtes connecté",
+        "signedBody": "Vos données seront enregistrées dans votre compte et disponibles sur vos autres appareils."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Trou suivant",
       "app.shortcuts": "Raccourcis clavier",
       "translate.analyze": "Analyser"
+    }
+  },
+  "account": {
+    "title": "Compte Engclaw",
+    "intro": "Facultatif. Tout fonctionne dans Engclaw sans compte.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "passwordHint": "Au moins 8 caractères avec majuscules et minuscules, un chiffre et un symbole.",
+    "code": "Code",
+    "codeHint": "Saisissez le code à 6 chiffres envoyé à {{email}}.",
+    "showPassword": "Afficher le mot de passe",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "sendCode": "Envoyer le code",
+    "resendCode": "Envoyer un nouveau code",
+    "confirm": "Confirmer",
+    "setPassword": "Définir le mot de passe",
+    "forgot": "Mot de passe oublié ?",
+    "haveAccount": "Vous avez déjà un compte ? Connectez-vous",
+    "noAccount": "Nouveau sur Engclaw ? Créez un compte",
+    "google": "Continuer avec Google",
+    "browserWaiting": "Terminez la connexion dans votre navigateur.",
+    "signedInAs": "Connecté en tant que {{email}}",
+    "signOut": "Se déconnecter",
+    "plan": "Offre : {{plan}}",
+    "titleSignIn": "Connexion à Engclaw",
+    "titleSignUp": "Créez votre compte Engclaw",
+    "titleConfirm": "Consultez votre messagerie",
+    "titleForgot": "Réinitialiser votre mot de passe",
+    "titleReset": "Choisissez un nouveau mot de passe",
+    "hintForgot": "Nous vous enverrons un code par e-mail pour définir un nouveau mot de passe.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+      "UNCONFIRMED": "Cet e-mail n'est pas encore confirmé. Nous pouvons vous envoyer un nouveau code.",
+      "ACCOUNT_EXISTS": "Un compte existe déjà avec cet e-mail. Connectez-vous plutôt.",
+      "USE_GOOGLE": "Cet e-mail se connecte déjà avec Google. Continuez avec Google.",
+      "WEAK_PASSWORD": "Choisissez un mot de passe plus solide : au moins 8 caractères avec majuscules et minuscules, un chiffre et un symbole.",
+      "CODE_WRONG": "Ce code n'est pas correct. Vérifiez l'e-mail et réessayez.",
+      "CODE_EXPIRED": "Ce code a expiré. Envoyez-en un nouveau.",
+      "TOO_MANY": "Trop de tentatives. Attendez quelques minutes et réessayez.",
+      "INVALID_INPUT": "Vérifiez l'adresse e-mail et réessayez.",
+      "NETWORK": "Impossible de joindre Engclaw. Vérifiez votre connexion et réessayez.",
+      "SECURE_STORAGE_UNAVAILABLE": "Cet ordinateur ne peut pas stocker les identifiants de connexion en toute sécurité, la connexion est donc désactivée.",
+      "NOT_CONFIGURED": "La connexion n'est pas disponible dans cette version.",
+      "BUSY": "Une autre connexion est en cours.",
+      "PORT_UNAVAILABLE": "Engclaw n'a pas pu ouvrir son port de connexion. Fermez les autres copies d'Engclaw et réessayez.",
+      "DENIED": "La connexion n'a pas abouti. Réessayez.",
+      "SESSION_EXPIRED": "Votre session est terminée. Reconnectez-vous.",
+      "SERVER": "Un problème est survenu de notre côté. Réessayez dans un instant.",
+      "required": "Renseignez ce champ."
     }
   }
 }

@@ -47,5 +47,19 @@
     "closedTitle": "„Engclaw“ tebeveikia",
     "closedBody": "Atverkite ar uždarykite per piktogramą meniu juostoje ar dėkle.",
     "ok": "Supratau"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Esate prisijungę",
+      "body": "Jūsų Engclaw paskyra prijungta. Galite uždaryti šį skirtuką ir grįžti į programą."
+    },
+    "notFinished": {
+      "title": "Prisijungimas nebuvo baigtas",
+      "body": "Nieko nepakeista. Grįžkite į Engclaw ir bandykite dar kartą. Galite uždaryti šį skirtuką."
+    },
+    "failed": {
+      "title": "Prisijungti nepavyko",
+      "body": "Grįžkite į Engclaw ir pradėkite prisijungimą iš naujo. Galite uždaryti šį skirtuką."
+    }
   }
 }

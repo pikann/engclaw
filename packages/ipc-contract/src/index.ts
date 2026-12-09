@@ -716,6 +716,87 @@ export const LlmSaveResult = z.discriminatedUnion('ok', [
 ])
 export type LlmSaveResult = z.infer<typeof LlmSaveResult>
 
+/** The Engclaw account (optional cloud sign-in). The renderer sees state and entitlements only, never a token. */
+export const EngclawEntitlements = z
+  .object({
+    planId: z.string(),
+    status: z.string(),
+    subscription: z.record(z.string(), z.unknown()).optional(),
+    entitlements: z.record(z.string(), z.unknown()),
+  })
+  .strict()
+export type EngclawEntitlements = z.infer<typeof EngclawEntitlements>
+export const EngclawStatus = z
+  .object({
+    state: z.enum(['signed-out', 'signing-in', 'signed-in']),
+    /** False when this build has no Engclaw cloud address or client id. */
+    configured: z.boolean(),
+    /** False when the OS cannot encrypt secrets; sign-in is then refused. */
+    secureStorage: z.boolean(),
+    email: z.string().nullable(),
+    entitlements: EngclawEntitlements.nullable(),
+  })
+  .strict()
+export type EngclawStatus = z.infer<typeof EngclawStatus>
+export const EngclawErrorCode = z.enum([
+  'NOT_CONFIGURED',
+  'SECURE_STORAGE_UNAVAILABLE',
+  'BUSY',
+  'CANCELLED',
+  'TIMEOUT',
+  'PORT_UNAVAILABLE',
+  'DENIED',
+  'NETWORK',
+  'SESSION_EXPIRED',
+  'SERVER',
+  /** Account form: wrong email or password (Cognito does not say which). */
+  'BAD_CREDENTIALS',
+  'UNCONFIRMED',
+  'ACCOUNT_EXISTS',
+  /** The address already signs in with Google. */
+  'USE_GOOGLE',
+  'WEAK_PASSWORD',
+  'CODE_WRONG',
+  'CODE_EXPIRED',
+  'TOO_MANY',
+  'INVALID_INPUT',
+])
+export type EngclawErrorCode = z.infer<typeof EngclawErrorCode>
+export const EngclawResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), status: EngclawStatus }),
+  z.object({ ok: z.literal(false), code: EngclawErrorCode, status: EngclawStatus }),
+])
+export type EngclawResult = z.infer<typeof EngclawResult>
+
+const EngclawEmail = z
+  .string()
+  .trim()
+  .min(3)
+  .max(254)
+  .regex(/^[^\s@]+@[^\s@]+$/)
+const EngclawPassword = z.string().min(1).max(256)
+const EngclawCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/)
+export const EngclawSignInPasswordRequest = z
+  .object({ email: EngclawEmail, password: EngclawPassword })
+  .strict()
+export const EngclawEmailRequest = z.object({ email: EngclawEmail }).strict()
+export const EngclawConfirmRequest = z
+  .object({ email: EngclawEmail, code: EngclawCode, password: EngclawPassword })
+  .strict()
+/** What the account form does next after a step: show the code box, the new-password box, or finish. */
+export const EngclawFlowResult = z.discriminatedUnion('ok', [
+  z.object({
+    ok: z.literal(true),
+    next: z.enum(['signed-in', 'confirm', 'reset', 'sign-in']),
+    status: EngclawStatus,
+  }),
+  z.object({ ok: z.literal(false), code: EngclawErrorCode, status: EngclawStatus }),
+])
+export type EngclawFlowResult = z.infer<typeof EngclawFlowResult>
+
 export const AgentErrorCode = z.enum([
   'NO_PROVIDER',
   'AUTH_EXPIRED',
@@ -1532,7 +1613,14 @@ export type StarPromptState = z.infer<typeof StarPromptState>
 export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
-export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary', 'quick', 'provider'])
+export const OnboardingStepId = z.enum([
+  'account',
+  'languages',
+  'models',
+  'dictionary',
+  'quick',
+  'provider',
+])
 export type OnboardingStepId = z.infer<typeof OnboardingStepId>
 
 /** First-run setup. A new profile sees every step; an upgraded one only what needs action. */
@@ -2170,6 +2258,17 @@ export const IPC = {
   llmSave: 'llm:save',
   llmTest: 'llm:test',
   llmRemove: 'llm:remove',
+  engclawStatus: 'engclaw:status',
+  engclawSignIn: 'engclaw:signIn',
+  engclawCancelSignIn: 'engclaw:cancelSignIn',
+  engclawSignOut: 'engclaw:signOut',
+  engclawRefresh: 'engclaw:refresh',
+  engclawSignInPassword: 'engclaw:signInPassword',
+  engclawSignUp: 'engclaw:signUp',
+  engclawConfirmSignUp: 'engclaw:confirmSignUp',
+  engclawResendCode: 'engclaw:resendCode',
+  engclawForgotPassword: 'engclaw:forgotPassword',
+  engclawResetPassword: 'engclaw:resetPassword',
   agentSend: 'agent:send',
   agentCancel: 'agent:cancel',
   agentMessages: 'agent:messages',
@@ -2394,6 +2493,25 @@ export const invokeChannels = {
   /** Lists `/models` on the draft settings; secrets stay in main. */
   [IPC.llmTest]: { request: LlmProviderTestRequest, response: LlmTestResult },
   [IPC.llmRemove]: { request: noArgs, response: LlmProviderStatus },
+  [IPC.engclawStatus]: { request: noArgs, response: EngclawStatus },
+  /** Opens the system browser at the Engclaw login; resolves when sign-in ends. */
+  [IPC.engclawSignIn]: { request: noArgs, response: EngclawResult },
+  [IPC.engclawCancelSignIn]: { request: noArgs, response: EngclawStatus },
+  [IPC.engclawSignOut]: { request: noArgs, response: EngclawStatus },
+  /** Renews the session and the entitlements. */
+  [IPC.engclawRefresh]: { request: noArgs, response: EngclawResult },
+  /** Email and password through SRP in the main process; the password is never stored or logged. */
+  [IPC.engclawSignInPassword]: {
+    request: EngclawSignInPasswordRequest,
+    response: EngclawFlowResult,
+  },
+  [IPC.engclawSignUp]: { request: EngclawSignInPasswordRequest, response: EngclawFlowResult },
+  /** Confirms the address with the emailed code, then signs in with the same password. */
+  [IPC.engclawConfirmSignUp]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
+  [IPC.engclawResendCode]: { request: EngclawEmailRequest, response: EngclawFlowResult },
+  [IPC.engclawForgotPassword]: { request: EngclawEmailRequest, response: EngclawFlowResult },
+  /** Sets the new password with the emailed code, then signs in. */
+  [IPC.engclawResetPassword]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
   /** Starts a streamed reply; deltas arrive on `agent:event`. Refuses (BUSY) while one is running. */
   [IPC.agentSend]: { request: AgentSendRequest, response: AgentSendResult },
   [IPC.agentCancel]: { request: AgentCancelRequest, response: z.null() },
@@ -2650,6 +2768,19 @@ export interface EngclawApi {
     save(req: LlmProviderSaveRequest): Promise<LlmSaveResult>
     test(req: LlmProviderTestRequest): Promise<LlmTestResult>
     remove(): Promise<LlmProviderStatus>
+  }
+  engclaw: {
+    status(): Promise<EngclawStatus>
+    signIn(): Promise<EngclawResult>
+    cancelSignIn(): Promise<EngclawStatus>
+    signOut(): Promise<EngclawStatus>
+    refresh(): Promise<EngclawResult>
+    signInPassword(req: z.infer<typeof EngclawSignInPasswordRequest>): Promise<EngclawFlowResult>
+    signUp(req: z.infer<typeof EngclawSignInPasswordRequest>): Promise<EngclawFlowResult>
+    confirmSignUp(req: z.infer<typeof EngclawConfirmRequest>): Promise<EngclawFlowResult>
+    resendCode(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
+    forgotPassword(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
+    resetPassword(req: z.infer<typeof EngclawConfirmRequest>): Promise<EngclawFlowResult>
   }
   agent: {
     send(req: AgentSendRequest): Promise<AgentSendResult>

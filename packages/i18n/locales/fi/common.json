@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Käyttöönoton vaiheet",
       "step": {
+        "account": "Tili",
         "languages": "Kielet",
         "models": "Puhemallit",
         "dictionary": "Sanakirjat",
@@ -804,6 +805,7 @@
         "body": "Voit muuttaa kaiken tämän Asetuksissa.",
         "home": "Siirry Etusivulle",
         "row": {
+          "account": "Tili",
           "app": "Sovelluksen kieli",
           "learn": "Opiskelu",
           "models": "Puhemallit",
@@ -818,6 +820,12 @@
           "one": "{{name}} (oletus)",
           "more": "{{name}} (oletus) ja {{n}} muuta"
         }
+      },
+      "account": {
+        "title": "Kirjaudu sisään tietojen synkronoimiseksi",
+        "body": "Valinnainen. Tietosi tallennetaan tilillesi ja ovat käytettävissä muilla laitteillasi. Voit ohittaa tämän ja kirjautua sisään myöhemmin asetuksissa.",
+        "signedTitle": "Olet kirjautunut sisään",
+        "signedBody": "Tietosi tallennetaan tilillesi ja ovat käytettävissä muilla laitteillasi."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Seuraava aukko",
       "app.shortcuts": "Pikanäppäimet",
       "translate.analyze": "Analysoi"
+    }
+  },
+  "account": {
+    "title": "Engclaw-tili",
+    "intro": "Valinnainen. Kaikki Engclaw'ssa toimii ilman tiliä.",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "newPassword": "Uusi salasana",
+    "passwordHint": "Vähintään 8 merkkiä, joissa isoja ja pieniä kirjaimia, numero ja erikoismerkki.",
+    "code": "Koodi",
+    "codeHint": "Anna 6-numeroinen koodi, jonka lähetimme osoitteeseen {{email}}.",
+    "showPassword": "Näytä salasana",
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Luo tili",
+    "sendCode": "Lähetä koodi",
+    "resendCode": "Lähetä uusi koodi",
+    "confirm": "Vahvista",
+    "setPassword": "Aseta salasana",
+    "forgot": "Unohtuiko salasana?",
+    "haveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
+    "noAccount": "Uusi Engclaw'ssa? Luo tili",
+    "google": "Jatka Googlella",
+    "browserWaiting": "Viimeistele kirjautuminen selaimessa.",
+    "signedInAs": "Kirjautuneena: {{email}}",
+    "signOut": "Kirjaudu ulos",
+    "plan": "Paketti: {{plan}}",
+    "titleSignIn": "Kirjaudu Engclaw'iin",
+    "titleSignUp": "Luo Engclaw-tilisi",
+    "titleConfirm": "Tarkista sähköpostisi",
+    "titleForgot": "Nollaa salasana",
+    "titleReset": "Valitse uusi salasana",
+    "hintForgot": "Lähetämme sinulle sähköpostilla koodin, jolla voit asettaa uuden salasanan.",
+    "error": {
+      "BAD_CREDENTIALS": "Väärä sähköposti tai salasana.",
+      "UNCONFIRMED": "Tätä sähköpostia ei ole vielä vahvistettu. Voimme lähettää sinulle uuden koodin.",
+      "ACCOUNT_EXISTS": "Tällä sähköpostilla on jo tili. Kirjaudu sen sijaan sisään.",
+      "USE_GOOGLE": "Tämä sähköposti kirjautuu jo Googlella. Jatka Googlella.",
+      "WEAK_PASSWORD": "Valitse vahvempi salasana: vähintään 8 merkkiä, joissa isoja ja pieniä kirjaimia, numero ja erikoismerkki.",
+      "CODE_WRONG": "Koodi ei ole oikea. Tarkista sähköposti ja yritä uudelleen.",
+      "CODE_EXPIRED": "Koodi on vanhentunut. Lähetä uusi.",
+      "TOO_MANY": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
+      "INVALID_INPUT": "Tarkista sähköpostiosoite ja yritä uudelleen.",
+      "NETWORK": "Engclaw'iin ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
+      "SECURE_STORAGE_UNAVAILABLE": "Tämä tietokone ei voi tallentaa kirjautumistietoja turvallisesti, joten kirjautuminen on pois käytöstä.",
+      "NOT_CONFIGURED": "Kirjautuminen ei ole käytettävissä tässä versiossa.",
+      "BUSY": "Toinen kirjautuminen on käynnissä.",
+      "PORT_UNAVAILABLE": "Engclaw ei voinut avata kirjautumisporttiaan. Sulje muut Engclaw-kopiot ja yritä uudelleen.",
+      "DENIED": "Kirjautuminen ei valmistunut. Yritä uudelleen.",
+      "SESSION_EXPIRED": "Istuntosi päättyi. Kirjaudu sisään uudelleen.",
+      "SERVER": "Meidän päässämme tapahtui virhe. Yritä hetken kuluttua uudelleen.",
+      "required": "Täytä tämä kenttä."
     }
   }
 }

@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw가 계속 실행 중입니다",
     "closedBody": "메뉴 막대나 트레이 아이콘에서 열거나 종료하세요.",
     "ok": "확인"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "로그인되었습니다",
+      "body": "Engclaw 계정이 연결되었습니다. 이 탭을 닫고 앱으로 돌아가세요."
+    },
+    "notFinished": {
+      "title": "로그인이 완료되지 않았습니다",
+      "body": "변경된 것은 없습니다. Engclaw로 돌아가 다시 시도하세요. 이 탭은 닫아도 됩니다."
+    },
+    "failed": {
+      "title": "로그인에 실패했습니다",
+      "body": "Engclaw로 돌아가 로그인을 다시 시작하세요. 이 탭은 닫아도 됩니다."
+    }
   }
 }

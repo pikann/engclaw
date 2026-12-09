@@ -730,6 +730,7 @@
     "onboarding": {
       "steps": "Kroky nastavení",
       "step": {
+        "account": "Účet",
         "languages": "Jazyky",
         "models": "Řečové modely",
         "dictionary": "Slovníky",
@@ -814,6 +815,7 @@
         "body": "Vše z toho můžete změnit v Nastavení.",
         "home": "Přejít Domů",
         "row": {
+          "account": "Účet",
           "app": "Jazyk aplikace",
           "learn": "Učení",
           "models": "Řečové modely",
@@ -828,6 +830,12 @@
           "one": "{{name}} (výchozí)",
           "more": "{{name}} (výchozí) a dalších: {{n}}"
         }
+      },
+      "account": {
+        "title": "Přihlaste se a synchronizujte data",
+        "body": "Volitelné. Vaše data se ukládají do účtu a jsou dostupná na dalších zařízeních. Můžete to přeskočit a přihlásit se později v Nastavení.",
+        "signedTitle": "Jste přihlášeni",
+        "signedBody": "Vaše data se budou ukládat do účtu a budou dostupná na dalších zařízeních."
       }
     }
   },
@@ -1685,6 +1693,57 @@
       "dictation.nextBlank": "Další prázdné pole",
       "app.shortcuts": "Klávesové zkratky",
       "translate.analyze": "Analyzovat"
+    }
+  },
+  "account": {
+    "title": "Účet Engclaw",
+    "intro": "Volitelné. Vše v Engclaw funguje i bez účtu.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "newPassword": "Nové heslo",
+    "passwordHint": "Alespoň 8 znaků včetně velkých a malých písmen, číslice a symbolu.",
+    "code": "Kód",
+    "codeHint": "Zadejte 6místný kód, který jsme poslali na {{email}}.",
+    "showPassword": "Zobrazit heslo",
+    "signIn": "Přihlásit se",
+    "signUp": "Vytvořit účet",
+    "sendCode": "Odeslat kód",
+    "resendCode": "Odeslat nový kód",
+    "confirm": "Potvrdit",
+    "setPassword": "Nastavit heslo",
+    "forgot": "Zapomněli jste heslo?",
+    "haveAccount": "Už máte účet? Přihlaste se",
+    "noAccount": "Jste v Engclaw noví? Vytvořte si účet",
+    "google": "Pokračovat přes Google",
+    "browserWaiting": "Dokončete přihlášení v prohlížeči.",
+    "signedInAs": "Přihlášen jako {{email}}",
+    "signOut": "Odhlásit se",
+    "plan": "Tarif: {{plan}}",
+    "titleSignIn": "Přihlášení do Engclaw",
+    "titleSignUp": "Vytvořte si účet Engclaw",
+    "titleConfirm": "Zkontrolujte e-mail",
+    "titleForgot": "Obnovení hesla",
+    "titleReset": "Zvolte nové heslo",
+    "hintForgot": "Pošleme vám e-mailem kód pro nastavení nového hesla.",
+    "error": {
+      "BAD_CREDENTIALS": "Nesprávný e-mail nebo heslo.",
+      "UNCONFIRMED": "Tento e-mail ještě není potvrzen. Můžeme vám poslat nový kód.",
+      "ACCOUNT_EXISTS": "Účet s tímto e-mailem už existuje. Přihlaste se.",
+      "USE_GOOGLE": "Tento e-mail se už přihlašuje přes Google. Pokračujte přes Google.",
+      "WEAK_PASSWORD": "Zvolte silnější heslo: alespoň 8 znaků včetně velkých a malých písmen, číslice a symbolu.",
+      "CODE_WRONG": "Kód není správný. Zkontrolujte e-mail a zkuste to znovu.",
+      "CODE_EXPIRED": "Platnost kódu vypršela. Pošlete si nový.",
+      "TOO_MANY": "Příliš mnoho pokusů. Počkejte pár minut a zkuste to znovu.",
+      "INVALID_INPUT": "Zkontrolujte e-mailovou adresu a zkuste to znovu.",
+      "NETWORK": "Engclaw se nepodařilo spojit. Zkontrolujte připojení a zkuste to znovu.",
+      "SECURE_STORAGE_UNAVAILABLE": "Tento počítač neumí bezpečně uložit přihlašovací údaje, proto je přihlášení vypnuté.",
+      "NOT_CONFIGURED": "Přihlášení není v této verzi dostupné.",
+      "BUSY": "Probíhá jiné přihlášení.",
+      "PORT_UNAVAILABLE": "Engclaw nemohl otevřít port pro přihlášení. Zavřete ostatní kopie Engclaw a zkuste to znovu.",
+      "DENIED": "Přihlášení nebylo dokončeno. Zkuste to znovu.",
+      "SESSION_EXPIRED": "Vaše relace skončila. Přihlaste se znovu.",
+      "SERVER": "Na naší straně se něco pokazilo. Zkuste to za chvíli znovu.",
+      "required": "Vyplňte toto pole."
     }
   }
 }

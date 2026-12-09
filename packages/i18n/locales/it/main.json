@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw è ancora in esecuzione",
     "closedBody": "Aprilo o chiudilo dall’icona nella barra dei menu o nell’area di notifica.",
     "ok": "Ho capito"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Hai effettuato l'accesso",
+      "body": "Il tuo account Engclaw è collegato. Puoi chiudere questa scheda e tornare all'app."
+    },
+    "notFinished": {
+      "title": "L'accesso non è stato completato",
+      "body": "Non è cambiato nulla. Torna a Engclaw per riprovare. Puoi chiudere questa scheda."
+    },
+    "failed": {
+      "title": "Accesso non riuscito",
+      "body": "Torna a Engclaw e avvia di nuovo l'accesso. Puoi chiudere questa scheda."
+    }
   }
 }

@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Pasos de la configuración",
       "step": {
+        "account": "Cuenta",
         "languages": "Idiomas",
         "models": "Modelos de voz",
         "dictionary": "Diccionarios",
@@ -809,6 +810,7 @@
         "body": "Puedes cambiar cualquiera de estos ajustes en Ajustes.",
         "home": "Ir al Inicio",
         "row": {
+          "account": "Cuenta",
           "app": "Idioma de la aplicación",
           "learn": "Aprendizaje",
           "models": "Modelos de voz",
@@ -823,6 +825,12 @@
           "one": "{{name}} (predeterminado)",
           "more": "{{name}} (predeterminado), y {{n}} más"
         }
+      },
+      "account": {
+        "title": "Inicia sesión para sincronizar tus datos",
+        "body": "Opcional. Tus datos se guardan en tu cuenta y están disponibles en tus otros dispositivos. Puedes omitirlo e iniciar sesión más tarde en Ajustes.",
+        "signedTitle": "Has iniciado sesión",
+        "signedBody": "Tus datos se guardarán en tu cuenta y estarán disponibles en tus otros dispositivos."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Siguiente hueco",
       "app.shortcuts": "Atajos de teclado",
       "translate.analyze": "Analizar"
+    }
+  },
+  "account": {
+    "title": "Cuenta de Engclaw",
+    "intro": "Opcional. Todo en Engclaw funciona sin cuenta.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "newPassword": "Contraseña nueva",
+    "passwordHint": "Al menos 8 caracteres con mayúsculas y minúsculas, un número y un símbolo.",
+    "code": "Código",
+    "codeHint": "Introduce el código de 6 dígitos que enviamos a {{email}}.",
+    "showPassword": "Mostrar contraseña",
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear cuenta",
+    "sendCode": "Enviar código",
+    "resendCode": "Enviar un código nuevo",
+    "confirm": "Confirmar",
+    "setPassword": "Establecer contraseña",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "haveAccount": "¿Ya tienes una cuenta? Inicia sesión",
+    "noAccount": "¿Eres nuevo en Engclaw? Crea una cuenta",
+    "google": "Continuar con Google",
+    "browserWaiting": "Termina de iniciar sesión en tu navegador.",
+    "signedInAs": "Sesión iniciada como {{email}}",
+    "signOut": "Cerrar sesión",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Inicia sesión en Engclaw",
+    "titleSignUp": "Crea tu cuenta de Engclaw",
+    "titleConfirm": "Revisa tu correo",
+    "titleForgot": "Restablece tu contraseña",
+    "titleReset": "Elige una contraseña nueva",
+    "hintForgot": "Te enviaremos un código por correo para establecer una contraseña nueva.",
+    "error": {
+      "BAD_CREDENTIALS": "Correo o contraseña incorrectos.",
+      "UNCONFIRMED": "Este correo aún no está confirmado. Podemos enviarte un código nuevo.",
+      "ACCOUNT_EXISTS": "Ya existe una cuenta con este correo. Inicia sesión.",
+      "USE_GOOGLE": "Este correo ya inicia sesión con Google. Continúa con Google.",
+      "WEAK_PASSWORD": "Elige una contraseña más segura: al menos 8 caracteres con mayúsculas y minúsculas, un número y un símbolo.",
+      "CODE_WRONG": "El código no es correcto. Revisa el correo e inténtalo de nuevo.",
+      "CODE_EXPIRED": "El código ha caducado. Envía uno nuevo.",
+      "TOO_MANY": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "INVALID_INPUT": "Revisa la dirección de correo e inténtalo de nuevo.",
+      "NETWORK": "No se puede conectar con Engclaw. Revisa tu conexión e inténtalo de nuevo.",
+      "SECURE_STORAGE_UNAVAILABLE": "Este equipo no puede guardar los datos de inicio de sesión de forma segura, así que el inicio de sesión está desactivado.",
+      "NOT_CONFIGURED": "El inicio de sesión no está disponible en esta versión.",
+      "BUSY": "Ya hay otro inicio de sesión en curso.",
+      "PORT_UNAVAILABLE": "Engclaw no pudo abrir su puerto de inicio de sesión. Cierra las demás copias de Engclaw e inténtalo de nuevo.",
+      "DENIED": "El inicio de sesión no se completó. Inténtalo de nuevo.",
+      "SESSION_EXPIRED": "Tu sesión ha terminado. Inicia sesión de nuevo.",
+      "SERVER": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
+      "required": "Rellena este campo."
     }
   }
 }

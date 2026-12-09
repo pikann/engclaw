@@ -47,5 +47,19 @@
     "closedTitle": "O Engclaw continua a funcionar",
     "closedBody": "Abra ou termine-o através do ícone na barra de menus ou no tabuleiro.",
     "ok": "Percebido"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Sessão iniciada",
+      "body": "A sua conta Engclaw está ligada. Pode fechar este separador e voltar à aplicação."
+    },
+    "notFinished": {
+      "title": "O início de sessão não foi concluído",
+      "body": "Nada foi alterado. Volte ao Engclaw para tentar novamente. Pode fechar este separador."
+    },
+    "failed": {
+      "title": "Falha no início de sessão",
+      "body": "Volte ao Engclaw e comece o início de sessão novamente. Pode fechar este separador."
+    }
   }
 }

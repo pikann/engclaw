@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Opsætningstrin",
       "step": {
+        "account": "Konto",
         "languages": "Sprog",
         "models": "Talemodeller",
         "dictionary": "Ordbøger",
@@ -804,6 +805,7 @@
         "body": "Du kan ændre alt dette i Indstillinger.",
         "home": "Gå til Hjem",
         "row": {
+          "account": "Konto",
           "app": "Appsprog",
           "learn": "Læring",
           "models": "Talemodeller",
@@ -818,6 +820,12 @@
           "one": "{{name}} (standard)",
           "more": "{{name}} (standard) plus {{n}} mere"
         }
+      },
+      "account": {
+        "title": "Log ind for at synkronisere dine data",
+        "body": "Valgfrit. Dine data gemmes på din konto og er tilgængelige på dine andre enheder. Du kan springe over og logge ind senere under Indstillinger.",
+        "signedTitle": "Du er logget ind",
+        "signedBody": "Dine data gemmes på din konto og er tilgængelige på dine andre enheder."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Næste tomme felt",
       "app.shortcuts": "Tastaturgenveje",
       "translate.analyze": "Analysér"
+    }
+  },
+  "account": {
+    "title": "Engclaw-konto",
+    "intro": "Valgfrit. Alt i Engclaw virker uden en konto.",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "newPassword": "Ny adgangskode",
+    "passwordHint": "Mindst 8 tegn med store og små bogstaver, et tal og et symbol.",
+    "code": "Kode",
+    "codeHint": "Indtast den 6-cifrede kode, vi sendte til {{email}}.",
+    "showPassword": "Vis adgangskode",
+    "signIn": "Log ind",
+    "signUp": "Opret konto",
+    "sendCode": "Send kode",
+    "resendCode": "Send en ny kode",
+    "confirm": "Bekræft",
+    "setPassword": "Angiv adgangskode",
+    "forgot": "Glemt adgangskode?",
+    "haveAccount": "Har du allerede en konto? Log ind",
+    "noAccount": "Ny i Engclaw? Opret en konto",
+    "google": "Fortsæt med Google",
+    "browserWaiting": "Færdiggør login i din browser.",
+    "signedInAs": "Logget ind som {{email}}",
+    "signOut": "Log ud",
+    "plan": "Abonnement: {{plan}}",
+    "titleSignIn": "Log ind på Engclaw",
+    "titleSignUp": "Opret din Engclaw-konto",
+    "titleConfirm": "Tjek din e-mail",
+    "titleForgot": "Nulstil din adgangskode",
+    "titleReset": "Vælg en ny adgangskode",
+    "hintForgot": "Vi sender dig en kode på e-mail, så du kan angive en ny adgangskode.",
+    "error": {
+      "BAD_CREDENTIALS": "Forkert e-mail eller adgangskode.",
+      "UNCONFIRMED": "Denne e-mail er ikke bekræftet endnu. Vi kan sende dig en ny kode.",
+      "ACCOUNT_EXISTS": "Der findes allerede en konto med denne e-mail. Log ind i stedet.",
+      "USE_GOOGLE": "Denne e-mail logger allerede ind med Google. Fortsæt med Google.",
+      "WEAK_PASSWORD": "Vælg en stærkere adgangskode: mindst 8 tegn med store og små bogstaver, et tal og et symbol.",
+      "CODE_WRONG": "Koden er ikke korrekt. Tjek din e-mail, og prøv igen.",
+      "CODE_EXPIRED": "Koden er udløbet. Send en ny.",
+      "TOO_MANY": "For mange forsøg. Vent et par minutter, og prøv igen.",
+      "INVALID_INPUT": "Tjek e-mailadressen, og prøv igen.",
+      "NETWORK": "Kan ikke nå Engclaw. Tjek din forbindelse, og prøv igen.",
+      "SECURE_STORAGE_UNAVAILABLE": "Denne computer kan ikke gemme loginoplysninger sikkert, så login er slået fra.",
+      "NOT_CONFIGURED": "Login er ikke tilgængeligt i denne version.",
+      "BUSY": "Et andet login er i gang.",
+      "PORT_UNAVAILABLE": "Engclaw kunne ikke åbne sin loginport. Luk andre kopier af Engclaw, og prøv igen.",
+      "DENIED": "Login blev ikke gennemført. Prøv igen.",
+      "SESSION_EXPIRED": "Din session er udløbet. Log ind igen.",
+      "SERVER": "Noget gik galt hos os. Prøv igen om lidt.",
+      "required": "Udfyld dette felt."
     }
   }
 }

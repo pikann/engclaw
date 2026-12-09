@@ -730,6 +730,7 @@
     "onboarding": {
       "steps": "Kroki konfiguracji",
       "step": {
+        "account": "Konto",
         "languages": "Języki",
         "models": "Modele mowy",
         "dictionary": "Słowniki",
@@ -814,6 +815,7 @@
         "body": "Możesz zmienić wszystko w Ustawieniach.",
         "home": "Przejdź do Startu",
         "row": {
+          "account": "Konto",
           "app": "Język aplikacji",
           "learn": "Nauka",
           "models": "Modele mowy",
@@ -828,6 +830,12 @@
           "one": "{{name}} (domyślny)",
           "more": "{{name}} (domyślny) i {{n}} więcej"
         }
+      },
+      "account": {
+        "title": "Zaloguj się, aby synchronizować dane",
+        "body": "Opcjonalnie. Twoje dane są zapisywane na koncie i dostępne na innych Twoich urządzeniach. Możesz to pominąć i zalogować się później w Ustawieniach.",
+        "signedTitle": "Jesteś zalogowany",
+        "signedBody": "Twoje dane będą zapisywane na koncie i dostępne na innych Twoich urządzeniach."
       }
     }
   },
@@ -1685,6 +1693,57 @@
       "dictation.nextBlank": "Następna luka",
       "app.shortcuts": "Skróty klawiszowe",
       "translate.analyze": "Analizuj"
+    }
+  },
+  "account": {
+    "title": "Konto Engclaw",
+    "intro": "Opcjonalnie. Wszystko w Engclaw działa także bez konta.",
+    "email": "E-mail",
+    "password": "Hasło",
+    "newPassword": "Nowe hasło",
+    "passwordHint": "Co najmniej 8 znaków, w tym wielkie i małe litery, cyfra i symbol.",
+    "code": "Kod",
+    "codeHint": "Wpisz 6-cyfrowy kod, który wysłaliśmy na adres {{email}}.",
+    "showPassword": "Pokaż hasło",
+    "signIn": "Zaloguj się",
+    "signUp": "Utwórz konto",
+    "sendCode": "Wyślij kod",
+    "resendCode": "Wyślij nowy kod",
+    "confirm": "Potwierdź",
+    "setPassword": "Ustaw hasło",
+    "forgot": "Nie pamiętasz hasła?",
+    "haveAccount": "Masz już konto? Zaloguj się",
+    "noAccount": "Nowy w Engclaw? Utwórz konto",
+    "google": "Kontynuuj przez Google",
+    "browserWaiting": "Dokończ logowanie w przeglądarce.",
+    "signedInAs": "Zalogowano jako {{email}}",
+    "signOut": "Wyloguj się",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Zaloguj się do Engclaw",
+    "titleSignUp": "Utwórz konto Engclaw",
+    "titleConfirm": "Sprawdź pocztę",
+    "titleForgot": "Zresetuj hasło",
+    "titleReset": "Wybierz nowe hasło",
+    "hintForgot": "Wyślemy Ci e-mailem kod do ustawienia nowego hasła.",
+    "error": {
+      "BAD_CREDENTIALS": "Nieprawidłowy e-mail lub hasło.",
+      "UNCONFIRMED": "Ten adres e-mail nie został jeszcze potwierdzony. Możemy wysłać nowy kod.",
+      "ACCOUNT_EXISTS": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
+      "USE_GOOGLE": "Ten adres e-mail loguje się już przez Google. Kontynuuj przez Google.",
+      "WEAK_PASSWORD": "Wybierz silniejsze hasło: co najmniej 8 znaków, w tym wielkie i małe litery, cyfra i symbol.",
+      "CODE_WRONG": "Kod jest nieprawidłowy. Sprawdź pocztę i spróbuj ponownie.",
+      "CODE_EXPIRED": "Kod wygasł. Wyślij nowy.",
+      "TOO_MANY": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
+      "INVALID_INPUT": "Sprawdź adres e-mail i spróbuj ponownie.",
+      "NETWORK": "Nie można połączyć się z Engclaw. Sprawdź połączenie i spróbuj ponownie.",
+      "SECURE_STORAGE_UNAVAILABLE": "Ten komputer nie może bezpiecznie przechowywać danych logowania, więc logowanie jest wyłączone.",
+      "NOT_CONFIGURED": "Logowanie nie jest dostępne w tej wersji.",
+      "BUSY": "Trwa inne logowanie.",
+      "PORT_UNAVAILABLE": "Engclaw nie mógł otworzyć portu logowania. Zamknij inne kopie Engclaw i spróbuj ponownie.",
+      "DENIED": "Logowanie nie zostało ukończone. Spróbuj ponownie.",
+      "SESSION_EXPIRED": "Twoja sesja zakończyła się. Zaloguj się ponownie.",
+      "SERVER": "Po naszej stronie coś poszło nie tak. Spróbuj ponownie za chwilę.",
+      "required": "Wypełnij to pole."
     }
   }
 }

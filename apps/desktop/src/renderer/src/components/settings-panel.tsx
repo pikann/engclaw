@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Trash2,
+  UserRound,
   Zap,
 } from 'lucide-react'
 import { PronunciationFeedback } from '@engclaw/ipc-contract'
@@ -23,6 +24,7 @@ import { HearReference } from '@/components/hear-reference'
 import { PracticeVoiceSwitch } from '@/components/practice-voice'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { LlmProviderPanel } from '@/components/llm-provider-panel'
+import { AccountPanel } from '@/components/account/account-form'
 import { DictionariesPanel } from '@/components/dictionaries/dictionaries-panel'
 import { LicensesPanel } from '@/components/licenses-panel'
 import { ModelsPanel } from '@/components/models-panel'
@@ -46,6 +48,7 @@ const THEMES = ['system', 'light', 'dark'] as const satisfies readonly ThemePref
 
 const SECTIONS = [
   { id: 'general', icon: SlidersHorizontal, label: 'settings.general' },
+  { id: 'account', icon: UserRound, label: 'account.title' },
   { id: 'quick', icon: Zap, label: 'translator.access.title' },
   { id: 'models', icon: Mic, label: 'models.title' },
   { id: 'dictionaries', icon: BookOpen, label: 'screens.onboarding.done.row.dictionary' },
@@ -178,6 +181,11 @@ export function SettingsPanel() {
           ))}
         </TabsList>
 
+        <TabsContent value="account" className="min-w-0 outline-none">
+          <Section title={t('account.title')}>
+            <AccountPanel />
+          </Section>
+        </TabsContent>
         <TabsContent value="quick" className="min-w-0 outline-none">
           <QuickAccessCard />
         </TabsContent>

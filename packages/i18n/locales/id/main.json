@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw masih berjalan",
     "closedBody": "Buka atau keluar lewat ikon di bilah menu atau baki.",
     "ok": "Mengerti"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Anda sudah masuk",
+      "body": "Akun Engclaw Anda sudah terhubung. Anda dapat menutup tab ini dan kembali ke aplikasi."
+    },
+    "notFinished": {
+      "title": "Proses masuk belum selesai",
+      "body": "Tidak ada yang berubah. Kembali ke Engclaw untuk mencoba lagi. Anda dapat menutup tab ini."
+    },
+    "failed": {
+      "title": "Gagal masuk",
+      "body": "Kembali ke Engclaw dan mulai proses masuk lagi. Anda dapat menutup tab ini."
+    }
   }
 }

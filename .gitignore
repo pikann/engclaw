@@ -4,6 +4,7 @@ dist
 release
 test-results
 *.log
+.env
 .DS_Store
 .cache
 

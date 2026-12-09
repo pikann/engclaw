@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Kurulum adımları",
       "step": {
+        "account": "Hesap",
         "languages": "Diller",
         "models": "Konuşma modelleri",
         "dictionary": "Sözlükler",
@@ -804,6 +805,7 @@
         "body": "Bunların hepsini Ayarlar'dan değiştirebilirsiniz.",
         "home": "Ana sayfaya git",
         "row": {
+          "account": "Hesap",
           "app": "Uygulama dili",
           "learn": "Öğrenilen dil",
           "models": "Konuşma modelleri",
@@ -818,6 +820,12 @@
           "one": "{{name}} (varsayılan)",
           "more": "{{name}} (varsayılan) ve {{n}} tane daha"
         }
+      },
+      "account": {
+        "title": "Verilerinizi eşitlemek için giriş yapın",
+        "body": "İsteğe bağlı. Verileriniz hesabınıza kaydedilir ve diğer cihazlarınızda kullanılabilir. Bunu atlayıp daha sonra Ayarlar'dan giriş yapabilirsiniz.",
+        "signedTitle": "Giriş yaptınız",
+        "signedBody": "Verileriniz hesabınıza kaydedilecek ve diğer cihazlarınızda kullanılabilir olacak."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Sonraki boşluk",
       "app.shortcuts": "Klavye kısayolları",
       "translate.analyze": "Analiz et"
+    }
+  },
+  "account": {
+    "title": "Engclaw hesabı",
+    "intro": "İsteğe bağlı. Engclaw'daki her şey hesap olmadan da çalışır.",
+    "email": "E-posta",
+    "password": "Parola",
+    "newPassword": "Yeni parola",
+    "passwordHint": "En az 8 karakter; büyük ve küçük harf, bir rakam ve bir simge içermeli.",
+    "code": "Kod",
+    "codeHint": "{{email}} adresine gönderdiğimiz 6 haneli kodu girin.",
+    "showPassword": "Parolayı göster",
+    "signIn": "Giriş yap",
+    "signUp": "Hesap oluştur",
+    "sendCode": "Kod gönder",
+    "resendCode": "Yeni kod gönder",
+    "confirm": "Onayla",
+    "setPassword": "Parolayı belirle",
+    "forgot": "Parolanızı mı unuttunuz?",
+    "haveAccount": "Zaten hesabınız var mı? Giriş yapın",
+    "noAccount": "Engclaw'a yeni misiniz? Hesap oluşturun",
+    "google": "Google ile devam et",
+    "browserWaiting": "Girişi tarayıcınızda tamamlayın.",
+    "signedInAs": "{{email}} olarak giriş yapıldı",
+    "signOut": "Çıkış yap",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Engclaw'a giriş yapın",
+    "titleSignUp": "Engclaw hesabınızı oluşturun",
+    "titleConfirm": "E-postanızı kontrol edin",
+    "titleForgot": "Parolanızı sıfırlayın",
+    "titleReset": "Yeni bir parola seçin",
+    "hintForgot": "Yeni parola belirlemeniz için e-postayla bir kod göndereceğiz.",
+    "error": {
+      "BAD_CREDENTIALS": "E-posta veya parola yanlış.",
+      "UNCONFIRMED": "Bu e-posta henüz onaylanmadı. Size yeni bir kod gönderebiliriz.",
+      "ACCOUNT_EXISTS": "Bu e-postayla zaten bir hesap var. Bunun yerine giriş yapın.",
+      "USE_GOOGLE": "Bu e-posta zaten Google ile giriş yapıyor. Google ile devam edin.",
+      "WEAK_PASSWORD": "Daha güçlü bir parola seçin: en az 8 karakter; büyük ve küçük harf, bir rakam ve bir simge içermeli.",
+      "CODE_WRONG": "Kod doğru değil. E-postayı kontrol edip tekrar deneyin.",
+      "CODE_EXPIRED": "Kodun süresi doldu. Yeni bir kod gönderin.",
+      "TOO_MANY": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
+      "INVALID_INPUT": "E-posta adresini kontrol edip tekrar deneyin.",
+      "NETWORK": "Engclaw'a ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+      "SECURE_STORAGE_UNAVAILABLE": "Bu bilgisayar giriş bilgilerini güvenli biçimde saklayamıyor, bu yüzden giriş kapalı.",
+      "NOT_CONFIGURED": "Giriş bu sürümde kullanılamıyor.",
+      "BUSY": "Başka bir giriş sürüyor.",
+      "PORT_UNAVAILABLE": "Engclaw giriş bağlantı noktasını açamadı. Engclaw'ın diğer kopyalarını kapatıp tekrar deneyin.",
+      "DENIED": "Giriş tamamlanamadı. Tekrar deneyin.",
+      "SESSION_EXPIRED": "Oturumunuz sona erdi. Yeniden giriş yapın.",
+      "SERVER": "Bizim tarafımızda bir sorun oluştu. Biraz sonra tekrar deneyin.",
+      "required": "Bu alanı doldurun."
     }
   }
 }

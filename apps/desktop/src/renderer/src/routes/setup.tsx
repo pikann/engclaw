@@ -5,6 +5,7 @@ import { DictionaryStep } from '@/components/onboarding/dictionary-step'
 import { ModelsStep } from '@/components/onboarding/models-step'
 import { ProviderStep, QuickAccessStep } from '@/components/onboarding/settings-steps'
 import { isForReader } from '@/lib/dictionary-packs'
+import { AccountStep } from '@/components/onboarding/account-step'
 import { DoneScreen, LanguagesStep, type StepProps } from '@/components/onboarding/onboarding-steps'
 import { LearningLanguageProvider } from '@/lib/learning-language'
 import {
@@ -17,6 +18,7 @@ import {
 } from '@/lib/onboarding'
 
 const SCREENS: Record<OnboardingStepId, ComponentType<StepProps>> = {
+  account: AccountStep,
   languages: LanguagesStep,
   models: ModelsStep,
   dictionary: DictionaryStep,
@@ -61,7 +63,10 @@ function OnboardingFlow() {
         .catch(() => [])
       const language = await window.engclaw.settings.getLanguage()
       if (packs.some((p) => !p.installed && isForReader(p, language))) needAction.push('dictionary')
-      const steps = plannedSteps(state.flow, needAction)
+      // The account step is optional: offered while signed out, and absent from a build without it.
+      const account = await window.engclaw.engclaw.status().catch(() => null)
+      if (account?.configured && account.state !== 'signed-in') needAction.push('account')
+      const steps = plannedSteps(state.flow, needAction, account?.configured ? [] : ['account'])
       const first = resumeStep(steps, state.step)
       if (!first) {
         await save(state.flow, null, true)

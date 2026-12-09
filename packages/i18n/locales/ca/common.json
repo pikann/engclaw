@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Passos de configuració",
       "step": {
+        "account": "Compte",
         "languages": "Llengües",
         "models": "Models de veu",
         "dictionary": "Diccionaris",
@@ -809,6 +810,7 @@
         "body": "Podeu canviar tot això a Configuració.",
         "home": "Vés a Inici",
         "row": {
+          "account": "Compte",
           "app": "Llengua de l'aplicació",
           "learn": "Aprenentatge",
           "models": "Models de veu",
@@ -823,6 +825,12 @@
           "one": "{{name}} (predeterminat)",
           "more": "{{name}} (predeterminat), més {{n}}"
         }
+      },
+      "account": {
+        "title": "Inicia la sessió per sincronitzar les dades",
+        "body": "Opcional. Les dades es desen al teu compte i estan disponibles als altres dispositius. Pots ometre-ho i iniciar la sessió més tard a Configuració.",
+        "signedTitle": "Has iniciat la sessió",
+        "signedBody": "Les dades es desaran al teu compte i estaran disponibles als altres dispositius."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Següent espai en blanc",
       "app.shortcuts": "Dreceres de teclat",
       "translate.analyze": "Analitza"
+    }
+  },
+  "account": {
+    "title": "Compte d'Engclaw",
+    "intro": "Opcional. Tot a Engclaw funciona sense compte.",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "newPassword": "Contrasenya nova",
+    "passwordHint": "Almenys 8 caràcters amb majúscules i minúscules, un número i un símbol.",
+    "code": "Codi",
+    "codeHint": "Introdueix el codi de 6 dígits que hem enviat a {{email}}.",
+    "showPassword": "Mostra la contrasenya",
+    "signIn": "Inicia la sessió",
+    "signUp": "Crea un compte",
+    "sendCode": "Envia el codi",
+    "resendCode": "Envia un codi nou",
+    "confirm": "Confirma",
+    "setPassword": "Defineix la contrasenya",
+    "forgot": "Has oblidat la contrasenya?",
+    "haveAccount": "Ja tens un compte? Inicia la sessió",
+    "noAccount": "Nou a Engclaw? Crea un compte",
+    "google": "Continua amb Google",
+    "browserWaiting": "Acaba d'iniciar la sessió al navegador.",
+    "signedInAs": "Sessió iniciada com a {{email}}",
+    "signOut": "Tanca la sessió",
+    "plan": "Pla: {{plan}}",
+    "titleSignIn": "Inicia la sessió a Engclaw",
+    "titleSignUp": "Crea el teu compte d'Engclaw",
+    "titleConfirm": "Revisa el correu",
+    "titleForgot": "Restableix la contrasenya",
+    "titleReset": "Tria una contrasenya nova",
+    "hintForgot": "T'enviarem un codi per correu perquè defineixis una contrasenya nova.",
+    "error": {
+      "BAD_CREDENTIALS": "Correu o contrasenya incorrectes.",
+      "UNCONFIRMED": "Aquest correu encara no està confirmat. Et podem enviar un codi nou.",
+      "ACCOUNT_EXISTS": "Ja existeix un compte amb aquest correu. Inicia la sessió.",
+      "USE_GOOGLE": "Aquest correu ja inicia la sessió amb Google. Continua amb Google.",
+      "WEAK_PASSWORD": "Tria una contrasenya més segura: almenys 8 caràcters amb majúscules i minúscules, un número i un símbol.",
+      "CODE_WRONG": "El codi no és correcte. Revisa el correu i torna-ho a provar.",
+      "CODE_EXPIRED": "El codi ha caducat. Envia'n un de nou.",
+      "TOO_MANY": "Massa intents. Espera uns minuts i torna-ho a provar.",
+      "INVALID_INPUT": "Revisa l'adreça de correu i torna-ho a provar.",
+      "NETWORK": "No es pot arribar a Engclaw. Revisa la connexió i torna-ho a provar.",
+      "SECURE_STORAGE_UNAVAILABLE": "Aquest ordinador no pot desar de manera segura les dades d'inici de sessió, així que l'inici de sessió està desactivat.",
+      "NOT_CONFIGURED": "L'inici de sessió no està disponible en aquesta versió.",
+      "BUSY": "Ja hi ha un altre inici de sessió en curs.",
+      "PORT_UNAVAILABLE": "Engclaw no ha pogut obrir el port d'inici de sessió. Tanca les altres còpies d'Engclaw i torna-ho a provar.",
+      "DENIED": "L'inici de sessió no s'ha completat. Torna-ho a provar.",
+      "SESSION_EXPIRED": "La sessió ha acabat. Torna a iniciar la sessió.",
+      "SERVER": "Alguna cosa ha anat malament pel nostre costat. Torna-ho a provar d'aquí a una estona.",
+      "required": "Omple aquest camp."
     }
   }
 }

@@ -725,6 +725,7 @@
     "onboarding": {
       "steps": "Passaggi della configurazione",
       "step": {
+        "account": "Account",
         "languages": "Lingue",
         "models": "Modelli vocali",
         "dictionary": "Dizionari",
@@ -809,6 +810,7 @@
         "body": "Puoi cambiare tutto questo nelle Impostazioni.",
         "home": "Vai alla Home",
         "row": {
+          "account": "Account",
           "app": "Lingua dell'app",
           "learn": "Apprendimento",
           "models": "Modelli vocali",
@@ -823,6 +825,12 @@
           "one": "{{name}} (predefinito)",
           "more": "{{name}} (predefinito), più altri {{n}}"
         }
+      },
+      "account": {
+        "title": "Accedi per sincronizzare i tuoi dati",
+        "body": "Facoltativo. I tuoi dati vengono salvati nel tuo account e sono disponibili sugli altri tuoi dispositivi. Puoi saltare e accedere più tardi da Impostazioni.",
+        "signedTitle": "Hai effettuato l'accesso",
+        "signedBody": "I tuoi dati verranno salvati nel tuo account e saranno disponibili sugli altri tuoi dispositivi."
       }
     }
   },
@@ -1656,6 +1664,57 @@
       "dictation.nextBlank": "Spazio vuoto successivo",
       "app.shortcuts": "Scorciatoie da tastiera",
       "translate.analyze": "Analizza"
+    }
+  },
+  "account": {
+    "title": "Account Engclaw",
+    "intro": "Facoltativo. Tutto in Engclaw funziona anche senza account.",
+    "email": "E-mail",
+    "password": "Password",
+    "newPassword": "Nuova password",
+    "passwordHint": "Almeno 8 caratteri con maiuscole e minuscole, un numero e un simbolo.",
+    "code": "Codice",
+    "codeHint": "Inserisci il codice di 6 cifre che abbiamo inviato a {{email}}.",
+    "showPassword": "Mostra password",
+    "signIn": "Accedi",
+    "signUp": "Crea account",
+    "sendCode": "Invia codice",
+    "resendCode": "Invia un nuovo codice",
+    "confirm": "Conferma",
+    "setPassword": "Imposta password",
+    "forgot": "Password dimenticata?",
+    "haveAccount": "Hai già un account? Accedi",
+    "noAccount": "Nuovo su Engclaw? Crea un account",
+    "google": "Continua con Google",
+    "browserWaiting": "Completa l'accesso nel browser.",
+    "signedInAs": "Accesso eseguito come {{email}}",
+    "signOut": "Esci",
+    "plan": "Piano: {{plan}}",
+    "titleSignIn": "Accedi a Engclaw",
+    "titleSignUp": "Crea il tuo account Engclaw",
+    "titleConfirm": "Controlla la tua e-mail",
+    "titleForgot": "Reimposta la password",
+    "titleReset": "Scegli una nuova password",
+    "hintForgot": "Ti invieremo un codice via e-mail per impostare una nuova password.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mail o password errata.",
+      "UNCONFIRMED": "Questa e-mail non è ancora confermata. Possiamo inviarti un nuovo codice.",
+      "ACCOUNT_EXISTS": "Esiste già un account con questa e-mail. Accedi invece.",
+      "USE_GOOGLE": "Questa e-mail accede già con Google. Continua con Google.",
+      "WEAK_PASSWORD": "Scegli una password più sicura: almeno 8 caratteri con maiuscole e minuscole, un numero e un simbolo.",
+      "CODE_WRONG": "Il codice non è corretto. Controlla l'e-mail e riprova.",
+      "CODE_EXPIRED": "Il codice è scaduto. Inviane uno nuovo.",
+      "TOO_MANY": "Troppi tentativi. Attendi qualche minuto e riprova.",
+      "INVALID_INPUT": "Controlla l'indirizzo e-mail e riprova.",
+      "NETWORK": "Impossibile raggiungere Engclaw. Controlla la connessione e riprova.",
+      "SECURE_STORAGE_UNAVAILABLE": "Questo computer non può salvare in modo sicuro i dati di accesso, quindi l'accesso è disattivato.",
+      "NOT_CONFIGURED": "L'accesso non è disponibile in questa versione.",
+      "BUSY": "Un altro accesso è in corso.",
+      "PORT_UNAVAILABLE": "Engclaw non è riuscito ad aprire la sua porta di accesso. Chiudi le altre copie di Engclaw e riprova.",
+      "DENIED": "L'accesso non è stato completato. Riprova.",
+      "SESSION_EXPIRED": "La sessione è terminata. Accedi di nuovo.",
+      "SERVER": "Qualcosa è andato storto da parte nostra. Riprova tra un momento.",
+      "required": "Compila questo campo."
     }
   }
 }

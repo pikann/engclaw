@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw i dalje radi",
     "closedBody": "Otvorite ga ili zatvorite putem ikone na traci izbornika ili u paleti.",
     "ok": "U redu"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Prijavljeni ste",
+      "body": "Vaš Engclaw račun je povezan. Možete zatvoriti ovu karticu i vratiti se u aplikaciju."
+    },
+    "notFinished": {
+      "title": "Prijava nije dovršena",
+      "body": "Ništa nije promijenjeno. Vratite se u Engclaw i pokušajte ponovo. Možete zatvoriti ovu karticu."
+    },
+    "failed": {
+      "title": "Prijava nije uspjela",
+      "body": "Vratite se u Engclaw i ponovno pokrenite prijavu. Možete zatvoriti ovu karticu."
+    }
   }
 }

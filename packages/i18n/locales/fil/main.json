@@ -47,5 +47,19 @@
     "closedTitle": "Tumatakbo pa ang Engclaw",
     "closedBody": "Buksan o isara ito mula sa icon sa menu bar o tray.",
     "ok": "Sige"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Naka-sign in ka na",
+      "body": "Nakakonekta na ang iyong Engclaw account. Maaari mong isara ang tab na ito at bumalik sa app."
+    },
+    "notFinished": {
+      "title": "Hindi natapos ang pag-sign in",
+      "body": "Walang binago. Bumalik sa Engclaw para subukan ulit. Maaari mong isara ang tab na ito."
+    },
+    "failed": {
+      "title": "Nabigo ang pag-sign in",
+      "body": "Bumalik sa Engclaw at simulan ulit ang pag-sign in. Maaari mong isara ang tab na ito."
+    }
   }
 }

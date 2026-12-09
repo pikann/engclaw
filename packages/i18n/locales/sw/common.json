@@ -720,6 +720,7 @@
     "onboarding": {
       "steps": "Hatua za usanidi",
       "step": {
+        "account": "Akaunti",
         "languages": "Lugha",
         "models": "Miundo ya usemi",
         "dictionary": "Kamusi",
@@ -804,6 +805,7 @@
         "body": "Unaweza kubadilisha haya yote katika Mipangilio.",
         "home": "Nenda mwanzo",
         "row": {
+          "account": "Akaunti",
           "app": "Lugha ya programu",
           "learn": "Kujifunza",
           "models": "Miundo ya usemi",
@@ -818,6 +820,12 @@
           "one": "{{name}} (chaguomsingi)",
           "more": "{{name}} (chaguomsingi), na {{n}} zaidi"
         }
+      },
+      "account": {
+        "title": "Ingia ili usawazishe data yako",
+        "body": "Si lazima. Data yako huhifadhiwa kwenye akaunti yako na hupatikana kwenye vifaa vyako vingine. Unaweza kuruka na kuingia baadaye katika Mipangilio.",
+        "signedTitle": "Umeingia",
+        "signedBody": "Data yako itahifadhiwa kwenye akaunti yako na itapatikana kwenye vifaa vyako vingine."
       }
     }
   },
@@ -1627,6 +1635,57 @@
       "dictation.nextBlank": "Nafasi tupu inayofuata",
       "app.shortcuts": "Njia za mkato za kibodi",
       "translate.analyze": "Changanua"
+    }
+  },
+  "account": {
+    "title": "Akaunti ya Engclaw",
+    "intro": "Si lazima. Kila kitu katika Engclaw hufanya kazi bila akaunti.",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "newPassword": "Nenosiri jipya",
+    "passwordHint": "Angalau herufi 8 zenye herufi kubwa na ndogo, nambari moja na alama moja.",
+    "code": "Msimbo",
+    "codeHint": "Weka msimbo wa tarakimu 6 tuliotuma kwa {{email}}.",
+    "showPassword": "Onyesha nenosiri",
+    "signIn": "Ingia",
+    "signUp": "Fungua akaunti",
+    "sendCode": "Tuma msimbo",
+    "resendCode": "Tuma msimbo mpya",
+    "confirm": "Thibitisha",
+    "setPassword": "Weka nenosiri",
+    "forgot": "Umesahau nenosiri?",
+    "haveAccount": "Una akaunti tayari? Ingia",
+    "noAccount": "Mgeni wa Engclaw? Fungua akaunti",
+    "google": "Endelea na Google",
+    "browserWaiting": "Kamilisha kuingia kwenye kivinjari chako.",
+    "signedInAs": "Umeingia kama {{email}}",
+    "signOut": "Toka",
+    "plan": "Mpango: {{plan}}",
+    "titleSignIn": "Ingia kwenye Engclaw",
+    "titleSignUp": "Fungua akaunti yako ya Engclaw",
+    "titleConfirm": "Angalia barua pepe yako",
+    "titleForgot": "Weka upya nenosiri lako",
+    "titleReset": "Chagua nenosiri jipya",
+    "hintForgot": "Tutakutumia msimbo kwa barua pepe ili uweke nenosiri jipya.",
+    "error": {
+      "BAD_CREDENTIALS": "Barua pepe au nenosiri si sahihi.",
+      "UNCONFIRMED": "Barua pepe hii bado haijathibitishwa. Tunaweza kukutumia msimbo mpya.",
+      "ACCOUNT_EXISTS": "Tayari kuna akaunti yenye barua pepe hii. Ingia badala yake.",
+      "USE_GOOGLE": "Barua pepe hii tayari huingia kwa Google. Endelea na Google.",
+      "WEAK_PASSWORD": "Chagua nenosiri imara zaidi: angalau herufi 8 zenye herufi kubwa na ndogo, nambari moja na alama moja.",
+      "CODE_WRONG": "Msimbo si sahihi. Angalia barua pepe na ujaribu tena.",
+      "CODE_EXPIRED": "Msimbo umeisha muda. Tuma mpya.",
+      "TOO_MANY": "Majaribio mengi mno. Subiri dakika chache kisha ujaribu tena.",
+      "INVALID_INPUT": "Angalia anwani ya barua pepe na ujaribu tena.",
+      "NETWORK": "Haiwezekani kufikia Engclaw. Angalia muunganisho wako na ujaribu tena.",
+      "SECURE_STORAGE_UNAVAILABLE": "Kompyuta hii haiwezi kuhifadhi maelezo ya kuingia kwa usalama, kwa hivyo kuingia kumezimwa.",
+      "NOT_CONFIGURED": "Kuingia hakupatikani katika toleo hili.",
+      "BUSY": "Kuingia kwingine kunaendelea.",
+      "PORT_UNAVAILABLE": "Engclaw haikuweza kufungua mlango wake wa kuingia. Funga nakala nyingine za Engclaw kisha ujaribu tena.",
+      "DENIED": "Kuingia hakukamilika. Jaribu tena.",
+      "SESSION_EXPIRED": "Kipindi chako kimeisha. Ingia tena.",
+      "SERVER": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi.",
+      "required": "Jaza sehemu hii."
     }
   }
 }

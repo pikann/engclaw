@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw continua funcionant",
     "closedBody": "Obre’l o tanca’l des de la icona de la barra de menús o de la safata.",
     "ok": "Entesos"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Has iniciat la sessió",
+      "body": "El teu compte d'Engclaw està connectat. Pots tancar aquesta pestanya i tornar a l'aplicació."
+    },
+    "notFinished": {
+      "title": "L'inici de sessió no s'ha completat",
+      "body": "No s'ha canviat res. Torna a Engclaw per tornar-ho a provar. Pots tancar aquesta pestanya."
+    },
+    "failed": {
+      "title": "L'inici de sessió ha fallat",
+      "body": "Torna a Engclaw i comença de nou l'inici de sessió. Pots tancar aquesta pestanya."
+    }
   }
 }
