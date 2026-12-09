@@ -50,8 +50,9 @@ export class SyncStore {
   startTracking(accountId: string, epoch: number): void {
     this.db.transaction(() => {
       const state = this.state()
-      // Another account has its own positions and nothing of this journal is its.
-      if (state.accountId !== accountId) this.reset()
+      // Another account has its own positions and nothing of this journal is its; a reset cloud copy (a new epoch)
+      // has new positions too, so the old cursor must not carry over.
+      if (state.accountId !== accountId || (state.epoch !== null && state.epoch !== epoch)) this.reset()
       this.db
         .prepare('UPDATE sync_state SET journal = 1, account_id = ?, epoch = ? WHERE id = 1')
         .run(accountId, epoch)

@@ -248,10 +248,14 @@ export const MIGRATIONS: readonly string[] = [
    ALTER TABLE review_log_v2 RENAME TO review_log;
    CREATE INDEX review_log_time ON review_log (reviewed_at);
    CREATE INDEX review_log_card ON review_log (card_id);`,
-  // Sync (ENGC-285). Every synced row has an id that is the same on every device, and a trigger records each insert,
+  // Sync (ENGC-285). Every synced row has a stable id, and a trigger records each insert,
   // update and delete in `sync_journal` in the same transaction, while `sync_state.journal` is 1. A delete is a
   // journal entry, so no reader sees a tombstone. Settings: only the preferences that follow a person, not those of
   // a device (onboarding, llmSource, checkForUpdates, starPrompt, hotkeys, window places, dictionary packs).
+  // Ids: a card is its natural key (kind:language:text) and a review is its card plus the time, so the same card or
+  // review on two computers has one id and the engine merges them without a re-key; the default set is 'default'.
+  // A natural id already taken (a card renamed to free its old text) falls back to a random one. Rows with no natural
+  // identity (other sets, quizzes, messages) get a random id: each belongs to one computer until it syncs.
   `CREATE TABLE sync_state (
      id          INTEGER PRIMARY KEY CHECK (id = 1),
      device_id   TEXT NOT NULL,
@@ -275,9 +279,9 @@ export const MIGRATIONS: readonly string[] = [
    ALTER TABLE agent_message ADD COLUMN sync_id TEXT;
    ALTER TABLE card_set ADD COLUMN sync_id TEXT;
    ALTER TABLE set_game_progress ADD COLUMN sync_id TEXT;
-   UPDATE card SET sync_id = lower(hex(randomblob(16)));
-   UPDATE deck_set SET sync_id = lower(hex(randomblob(16)));
-   UPDATE review_log SET sync_id = lower(hex(randomblob(16)));
+   UPDATE card SET sync_id = kind || ':' || language || ':' || text;
+   UPDATE deck_set SET sync_id = CASE WHEN is_default = 1 THEN 'default' ELSE lower(hex(randomblob(16))) END;
+   UPDATE review_log SET sync_id = COALESCE((SELECT sync_id FROM card WHERE id = review_log.card_id) || '@' || reviewed_at, lower(hex(randomblob(16))));
    UPDATE quiz_log SET sync_id = lower(hex(randomblob(16)));
    UPDATE agent_message SET sync_id = lower(hex(randomblob(16)));
    UPDATE card_set SET sync_id = COALESCE((SELECT sync_id FROM deck_set WHERE id = card_set.set_id) || ':' || (SELECT sync_id FROM card WHERE id = card_set.card_id), lower(hex(randomblob(16))));
@@ -290,7 +294,7 @@ export const MIGRATIONS: readonly string[] = [
    CREATE UNIQUE INDEX card_set_sync ON card_set (sync_id);
    CREATE UNIQUE INDEX set_game_progress_sync ON set_game_progress (sync_id);
    CREATE TRIGGER card_sync_insert AFTER INSERT ON card BEGIN
-     UPDATE card SET sync_id = lower(hex(randomblob(16))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     UPDATE card SET sync_id = CASE WHEN EXISTS (SELECT 1 FROM card WHERE sync_id = NEW.kind || ':' || NEW.language || ':' || NEW.text) THEN lower(hex(randomblob(16))) ELSE NEW.kind || ':' || NEW.language || ':' || NEW.text END WHERE rowid = NEW.rowid AND sync_id IS NULL;
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM card WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
    END;
    CREATE TRIGGER card_sync_update AFTER UPDATE OF text, kind, language, meaning, note, ipa, examples, ease, interval, repetitions, lapses, due, added_at, last_reviewed_at ON card BEGIN
@@ -300,7 +304,7 @@ export const MIGRATIONS: readonly string[] = [
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
    END;
    CREATE TRIGGER deck_set_sync_insert AFTER INSERT ON deck_set BEGIN
-     UPDATE deck_set SET sync_id = lower(hex(randomblob(16))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     UPDATE deck_set SET sync_id = CASE WHEN NEW.is_default = 1 AND NOT EXISTS (SELECT 1 FROM deck_set WHERE sync_id = 'default') THEN 'default' ELSE lower(hex(randomblob(16))) END WHERE rowid = NEW.rowid AND sync_id IS NULL;
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'deck_set', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM deck_set WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
    END;
    CREATE TRIGGER deck_set_sync_update AFTER UPDATE OF name, description, source, is_default, created_at, updated_at ON deck_set BEGIN
@@ -310,7 +314,7 @@ export const MIGRATIONS: readonly string[] = [
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'deck_set', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
    END;
    CREATE TRIGGER review_log_sync_insert AFTER INSERT ON review_log BEGIN
-     UPDATE review_log SET sync_id = lower(hex(randomblob(16))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     UPDATE review_log SET sync_id = COALESCE((SELECT c.sync_id || '@' || NEW.reviewed_at FROM card c WHERE c.id = NEW.card_id AND NOT EXISTS (SELECT 1 FROM review_log r WHERE r.sync_id = c.sync_id || '@' || NEW.reviewed_at)), lower(hex(randomblob(16)))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'review_log', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM review_log WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
    END;
    CREATE TRIGGER review_log_sync_update AFTER UPDATE OF word, card_id, reviewed_at, grade, prev_interval, is_new ON review_log BEGIN

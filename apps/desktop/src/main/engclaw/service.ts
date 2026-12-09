@@ -59,6 +59,8 @@ export class EngclawAccountService {
   private email: string | null
   private entitlements: EngclawEntitlements | null = null
   private signing: AbortController | null = null
+  /** Bumped by sign-out and delete-all: token work that started before it must not store its result. */
+  private generation = 0
   private refreshing: Promise<boolean | 'network'> | null = null
   private readonly now: () => number
 
@@ -89,6 +91,12 @@ export class EngclawAccountService {
     if (this.signing) return this.fail('BUSY')
     const ctl = new AbortController()
     this.signing = ctl
+    const gen = this.generation
+    // The flow is over once a failure is reported, so the status it carries must not say it is running.
+    const fail = (code: EngclawErrorCode): EngclawResult => {
+      this.signing = null
+      return this.fail(code)
+    }
     try {
       const run = this.deps.login ?? runLoopbackLogin
       const attempt = (): Promise<LoginResult> =>
@@ -103,11 +111,13 @@ export class EngclawAccountService {
       let result = await attempt()
       // First Google sign-in on an existing email account fails once; starting again works.
       if (!result.ok && result.code === 'RETRY') result = await attempt()
-      if (!result.ok) return this.fail(result.code === 'RETRY' ? 'DENIED' : result.code)
+      if (!result.ok) return fail(result.code === 'RETRY' ? 'DENIED' : result.code)
+      // Signed out (or all data deleted) while the browser flow finished: the person's last word stands.
+      if (gen !== this.generation) return fail('CANCELLED')
       try {
         this.adopt(result.tokens)
       } catch {
-        return this.fail('SECURE_STORAGE_UNAVAILABLE')
+        return fail('SECURE_STORAGE_UNAVAILABLE')
       }
     } finally {
       this.signing = null
@@ -183,6 +193,8 @@ export class EngclawAccountService {
 
   async signOut(): Promise<EngclawStatus> {
     this.cancelSignIn()
+    // A renewal in flight rotates the refresh token: wait for it so the revocation names the current one.
+    await this.refreshing?.catch(() => undefined)
     const stored = this.deps.store.load()
     this.clear()
     // Best effort: the local sign-out stands even when the server cannot be reached.
@@ -204,6 +216,13 @@ export class EngclawAccountService {
 
   /** "Delete all data": forget the session without telling the server. */
   clear(): void {
+    // Whatever token work is in flight must not bring the session back.
+    this.generation++
+    this.signing?.abort()
+    this.forget()
+  }
+
+  private forget(): void {
     this.idToken = null
     this.email = null
     this.entitlements = null
@@ -231,8 +250,12 @@ export class EngclawAccountService {
     return {
       baseUrl: `${config.apiBase}/ai`,
       auth: () => this.getIdToken(),
-      refresh: async () =>
-        (await this.renew(true)) === true ? (this.idToken?.value ?? null) : null,
+      refresh: async () => {
+        const renewed = await this.renew(true)
+        // A failed renewal request is not an expired sign-in: let the caller report a network error.
+        if (renewed === 'network') throw new Error('network')
+        return renewed ? (this.idToken?.value ?? null) : null
+      },
     }
   }
 
@@ -264,22 +287,24 @@ export class EngclawAccountService {
     const { config, store } = this.deps
     const stored = store.load()
     if (!config || !stored) return false
+    const gen = this.generation
     const res = await postToken(this.deps.fetch, config, {
       grant_type: 'refresh_token',
       refresh_token: stored.refreshToken,
     })
     if (!res) return 'network'
     if (res.status >= 500) return 'network'
+    if (gen !== this.generation) return false
     const tokens = res.status === 200 ? readTokens(res.body, stored.refreshToken) : null
     if (!tokens) {
       // Refused (expired after 90 days, revoked, rotated away): the person must sign in again.
-      this.clear()
+      this.forget()
       return false
     }
     try {
       this.adopt(tokens)
     } catch {
-      this.clear()
+      this.forget()
       return false
     }
     return true

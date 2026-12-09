@@ -62,11 +62,52 @@ describe('the change journal', () => {
       syncId('review_log', 1),
       syncId('quiz_log', 1),
     ]
-    for (const id of ids) expect(id).toMatch(/^[0-9a-f]{32}$/)
+    // A card and a review are named by what they are, so two computers agree; a quiz answer has no such name.
+    expect(ids[0]).toBe('word:en:water')
+    expect(ids[1]).toBe('default')
+    expect(ids[2]).toBe(
+      `word:en:water@${(store.db.prepare('SELECT reviewed_at FROM review_log').get() as { reviewed_at: number }).reviewed_at}`,
+    )
+    expect(ids[3]).toMatch(/^[0-9a-f]{32}$/)
     expect(new Set(ids).size).toBe(4)
     // A link is named by the two rows it joins, the same on every device.
     const link = store.db.prepare('SELECT sync_id FROM card_set').get() as { sync_id: string }
     expect(link.sync_id).toBe(`${ids[1]}:${ids[0]}`) // set:card
+  })
+
+  it('names the same card the same on two computers, and survives a rename that frees its text', () => {
+    const other = openStore(':memory:')
+    other.deck.addCard({ text: 'water', kind: 'word', language: 'en' })
+    store.deck.addCard({ text: 'water', kind: 'word', language: 'en' })
+    const idOf = (s: typeof store) =>
+      (s.db.prepare("SELECT sync_id FROM card WHERE text = 'water'").get() as { sync_id: string })
+        .sync_id
+    expect(idOf(store)).toBe(idOf(other))
+    expect(
+      (
+        other.db.prepare('SELECT sync_id FROM deck_set WHERE is_default = 1').get() as {
+          sync_id: string
+        }
+      ).sync_id,
+    ).toBe('default')
+    // Renaming keeps the id; adding the old text again must not collide with it.
+    const card = store.deck.cards().find((c) => c.text === 'water')!
+    store.deck.updateCard(card.id, { text: 'liquid' })
+    store.deck.addCard({ text: 'water', kind: 'word', language: 'en' })
+    const ids = (store.db.prepare('SELECT sync_id FROM card').all() as { sync_id: string }[]).map(
+      (r) => r.sync_id,
+    )
+    expect(new Set(ids).size).toBe(2)
+    other.db.close()
+  })
+
+  it('starts the cursor again when the cloud copy of the same account was reset', () => {
+    store.sync.startTracking('acct', 1)
+    store.sync.setCursor(40, 1)
+    store.sync.startTracking('acct', 1)
+    expect(store.sync.state().pulledSeq).toBe(40)
+    store.sync.startTracking('acct', 2)
+    expect(store.sync.state()).toMatchObject({ pulledSeq: 0, epoch: 2 })
   })
 
   describe('while tracking', () => {
@@ -410,7 +451,7 @@ describe('upgrading a database that has data', () => {
       const found = ids(table)
       expect(found.length, table).toBeGreaterThan(0)
       expect(new Set(found).size, table).toBe(found.length)
-      for (const id of found) expect(id, table).toMatch(/^[0-9a-f:]{32,65}$/)
+      for (const id of found) expect(id, table).toBeTruthy()
     }
     expect(store.db.prepare('SELECT text, due FROM card ORDER BY id').all()).toEqual(before)
     expect(ids('review_log')).toHaveLength(2)

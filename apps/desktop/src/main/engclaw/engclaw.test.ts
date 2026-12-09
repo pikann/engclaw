@@ -87,6 +87,24 @@ describe('loadCloudConfig', () => {
     })
     expect(loadCloudConfig({ ...env, ENGCLAW_AUTH_BASE: 'http://evil.test' })).toBeNull()
   })
+
+  it('uses the values the build baked in, and lets the environment override them', () => {
+    vi.stubGlobal('__ENGCLAW_CLOUD__', {
+      clientId: 'bakedclientid1234567',
+      userPoolId: 'ap-southeast-1_Baked1',
+    })
+    try {
+      expect(loadCloudConfig({})).toMatchObject({
+        clientId: 'bakedclientid1234567',
+        userPoolId: 'ap-southeast-1_Baked1',
+      })
+      expect(loadCloudConfig({ ENGCLAW_CLIENT_ID: 'envclientid123456789' })?.clientId).toBe(
+        'envclientid123456789',
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })
 
 describe('runLoopbackLogin', () => {
@@ -341,7 +359,12 @@ describe('EngclawAccountService', () => {
     expect(slow.status().state).toBe('signing-in')
     expect(await slow.signIn()).toMatchObject({ ok: false, code: 'BUSY' })
     release()
-    expect(await first).toMatchObject({ ok: false, code: 'CANCELLED' })
+    // The failure reports the flow as over, not still running.
+    expect(await first).toMatchObject({
+      ok: false,
+      code: 'CANCELLED',
+      status: { state: 'signed-out' },
+    })
     expect(service.status().state).toBe('signed-out')
   })
 
@@ -427,6 +450,50 @@ describe('EngclawAccountService', () => {
       status: { state: 'signed-out' },
     })
     expect(store.load()).toBeNull()
+  })
+
+  it('a renewal or sign-in that finishes after sign-out does not bring the session back', async () => {
+    let release!: () => void
+    const gate = new Promise<void>((r) => (release = r))
+    let hold = false
+    const fetchFn: FetchLike = async (url) => {
+      if (url.endsWith('/oauth2/token')) {
+        if (hold) await gate
+        return json(200, {
+          id_token: jwt({ email: 'a@b.co' }),
+          refresh_token: 'late',
+          expires_in: 3600,
+        })
+      }
+      if (url.endsWith('/me/entitlements')) return json(200, entitlements)
+      return new Response(null, { status: 200 })
+    }
+    const { service, store } = setup({ fetch: fetchFn })
+    await service.signIn()
+    hold = true
+    const renewing = service.refresh()
+    const out = service.signOut()
+    release()
+    await out
+    await renewing
+    expect(service.status().state).toBe('signed-out')
+    expect(store.load()).toBeNull()
+  })
+
+  it('reports a network failure on a forced renewal as such, not as an expired sign-in', async () => {
+    let down = false
+    const fetchFn: FetchLike = (url) => {
+      if (url.endsWith('/oauth2/token') && down) return Promise.reject(new Error('offline'))
+      if (url.endsWith('/me/entitlements')) return Promise.resolve(json(200, entitlements))
+      return Promise.resolve(
+        json(200, { id_token: jwt({ email: 'a@b.co' }), refresh_token: 'r', expires_in: 3600 }),
+      )
+    }
+    const { service } = setup({ fetch: fetchFn })
+    await service.signIn()
+    down = true
+    await expect(service.aiProvider()?.refresh()).rejects.toThrow('network')
+    expect(service.status().state).toBe('signed-in')
   })
 
   it('sign-out and clear remove the stored token', async () => {

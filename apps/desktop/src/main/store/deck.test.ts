@@ -689,7 +689,8 @@ describe('importing many cards (ENGC-279 review)', () => {
     const started = performance.now()
     expect(deck.importPreview(theirs)).toEqual({ fresh: 5000, existing: 0 })
     expect(deck.importSet('Theirs', theirs).created).toBe(5000)
-    // A scan per card took several seconds here; a lookup takes well under one.
-    expect(performance.now() - started).toBeLessThan(3000)
-  })
+    // A scan per card took tens of seconds here (5,000 x 10,000 rows); a lookup takes about a second. The bound is
+    // loose because CI machines are several times slower than a laptop, and every insert also runs the sync triggers.
+    expect(performance.now() - started).toBeLessThan(8000)
+  }, 30_000)
 })

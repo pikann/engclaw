@@ -143,7 +143,14 @@ export function AccountForm({
         show(null, m)
         setValues((v) => ({ ...v, code: '', password: m === 'forgot' ? '' : v.password }))
       }}
-      onResend={() => void run(mode, () => api.resendCode({ email: values.email.trim() }))}
+      onResend={() =>
+        void run(mode, () =>
+          // The reset step asks for a new password code; only the sign-up step resends a confirmation.
+          mode === 'reset'
+            ? api.forgotPassword({ email: values.email.trim() })
+            : api.resendCode({ email: values.email.trim() }),
+        )
+      }
       onGoogle={() => void google()}
       onCancelGoogle={() => void api.cancelSignIn().then(onStatus)}
       busy={busy}

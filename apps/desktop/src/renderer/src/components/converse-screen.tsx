@@ -25,6 +25,14 @@ import { cn } from '@/lib/utils'
 const platformOf = (p: string): string =>
   /mac/i.test(p) ? 'darwin' : /win/i.test(p) ? 'win32' : 'linux'
 
+/** A quota error carries the time the allowance returns as an ISO timestamp; show it in the person's own format. */
+function readableDetail(detail: string): string {
+  return /^\d{4}-\d{2}-\d{2}T[\d:.]+(Z|[+-]\d{2}:\d{2})$/.test(detail) &&
+    !Number.isNaN(Date.parse(detail))
+    ? new Date(detail).toLocaleString()
+    : detail
+}
+
 function Unchecked() {
   const { t } = useTranslation()
   return (
@@ -309,7 +317,7 @@ export function ConverseScreen() {
                   className="text-muted-foreground block text-xs"
                   data-testid="converse-error-detail"
                 >
-                  {state.errorDetail}
+                  {readableDetail(state.errorDetail)}
                 </span>
               )}
             </span>
