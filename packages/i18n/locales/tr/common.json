@@ -119,7 +119,9 @@
     "failed": "Çeviri başarısız oldu. Yeniden deneyin.",
     "providerHint": "Açıkken, görüntülenen altyazıyı yapılandırdığınız yapay zekâ sağlayıcısına gönderir.",
     "toggle": "Çeviri",
-    "sameLanguage": "Bu altyazı zaten arayüz dilinde."
+    "sameLanguage": "Bu altyazı zaten arayüz dilinde.",
+    "quota": "Engclaw AI kotanız şimdilik doldu. Planınıza bakın veya kendi sağlayıcınızı kullanın.",
+    "unavailable": "Engclaw AI şu an kullanılamıyor. Birazdan tekrar deneyin."
   },
   "voice": {
     "label": "Alıştırma sesi (İngilizce)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Asistan takıldı. Yeniden deneyin.",
       "BUSY": "Son iletiye hâlâ yanıt veriliyor.",
       "NOT_FOUND": "Bu sohbet artık yok.",
-      "FAILED": "Bir şeyler ters gitti. Yeniden deneyin."
+      "FAILED": "Bir şeyler ters gitti. Yeniden deneyin.",
+      "QUOTA_EXCEEDED": "Engclaw AI kotanız şimdilik doldu. Planınızın bir sonraki sıfırlanmasında yenilenir veya ayarlardan kendi sağlayıcınıza geçin.",
+      "UNAVAILABLE": "Engclaw AI şu an meşgul veya kullanılamıyor. Birazdan tekrar deneyin."
     },
     "feedbackOffTitle": "Telaffuz geri bildirimi kapalı",
     "feedbackOffBody": "Konuşmaya devam edebilirsiniz. Geri bildirim almak için telaffuz modellerini indirin.",

@@ -13,7 +13,7 @@ export interface ResolverDeps {
   /** The switch in app settings. */
   source: () => LlmSource
   /** Engclaw AI endpoint and token, only while signed in; null otherwise. */
-  engclaw: () => Pick<ProviderConfig, 'baseUrl' | 'auth'> | null
+  engclaw: () => Pick<ProviderConfig, 'baseUrl' | 'auth' | 'refresh'> | null
 }
 
 /**
@@ -39,6 +39,7 @@ export class LlmProviderResolver {
           apiKey: '',
           headers: [],
           auth: engclaw.auth,
+          refresh: engclaw.refresh,
         }
       }
     }

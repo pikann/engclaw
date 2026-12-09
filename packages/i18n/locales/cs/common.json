@@ -121,7 +121,9 @@
     "failed": "Překlad se nezdařil. Zkuste to znovu.",
     "providerHint": "Je-li zapnuto, zobrazený titulek se odesílá vámi nastavenému poskytovateli AI.",
     "toggle": "Překlad",
-    "sameLanguage": "Tento titulek je již v jazyce rozhraní."
+    "sameLanguage": "Tento titulek je již v jazyce rozhraní.",
+    "quota": "Zatím jste vyčerpali svůj limit Engclaw AI. Zkontrolujte svůj tarif nebo použijte vlastního poskytovatele.",
+    "unavailable": "Engclaw AI je teď nedostupná. Zkuste to za chvíli znovu."
   },
   "voice": {
     "label": "Hlas pro procvičování (angličtina)",
@@ -1256,7 +1258,9 @@
       "TOOL_ROUND_LIMIT": "Asistent uvízl. Zkuste to znovu.",
       "BUSY": "Stále odpovídám na poslední zprávu.",
       "NOT_FOUND": "Tato konverzace už neexistuje.",
-      "FAILED": "Něco se pokazilo. Zkuste to znovu."
+      "FAILED": "Něco se pokazilo. Zkuste to znovu.",
+      "QUOTA_EXCEEDED": "Zatím jste vyčerpali svůj limit Engclaw AI. Obnoví se při dalším obnovení vašeho tarifu, nebo v nastavení přepněte na vlastního poskytovatele.",
+      "UNAVAILABLE": "Engclaw AI je teď vytížená nebo nedostupná. Zkuste to za chvíli znovu."
     },
     "feedbackOffTitle": "Zpětná vazba k výslovnosti je vypnutá",
     "feedbackOffBody": "Můžete mluvit dál. Chcete-li zpětnou vazbu, stáhněte modely výslovnosti.",

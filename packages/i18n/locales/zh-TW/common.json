@@ -118,7 +118,9 @@
     "failed": "翻譯失敗。請再試一次。",
     "providerHint": "開啟期間，會將顯示的字幕傳送給您設定的 AI 服務供應商。",
     "toggle": "翻譯",
-    "sameLanguage": "此字幕已是介面語言。"
+    "sameLanguage": "此字幕已是介面語言。",
+    "quota": "你的 Engclaw AI 額度暫時用完了。請查看你的方案，或使用你自己的供應商。",
+    "unavailable": "Engclaw AI 目前無法使用。請稍後再試。"
   },
   "voice": {
     "label": "練習語音（英語）",
@@ -1178,7 +1180,9 @@
       "TOOL_ROUND_LIMIT": "助理卡住了。請再試一次。",
       "BUSY": "仍在回覆上一則訊息。",
       "NOT_FOUND": "該對話已不存在。",
-      "FAILED": "發生了一些問題。請再試一次。"
+      "FAILED": "發生了一些問題。請再試一次。",
+      "QUOTA_EXCEEDED": "你的 Engclaw AI 額度暫時用完了。額度會在方案下次重置時更新，也可以在設定中改用你自己的供應商。",
+      "UNAVAILABLE": "Engclaw AI 目前忙碌或無法使用。請稍後再試。"
     },
     "feedbackOffTitle": "發音回饋已關閉",
     "feedbackOffBody": "您可以繼續對話。下載發音模型即可取得回饋。",

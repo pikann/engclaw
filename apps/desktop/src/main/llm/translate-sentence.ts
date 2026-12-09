@@ -108,6 +108,8 @@ export async function translateSentence(
     const { code } = toAgentError(error, false)
     if (code === 'AUTH_EXPIRED') return { ok: false, code: 'UNAUTHORIZED' }
     if (code === 'RATE_LIMIT') return { ok: false, code: 'RATE_LIMIT' }
+    if (code === 'QUOTA_EXCEEDED') return { ok: false, code: 'QUOTA' }
+    if (code === 'UNAVAILABLE') return { ok: false, code: 'UNAVAILABLE' }
     if (code === 'TIMEOUT') return { ok: false, code: 'TIMEOUT' }
     if (code === 'NO_PROVIDER') return { ok: false, code: 'NO_PROVIDER' }
     return { ok: false, code: 'FAILED' }

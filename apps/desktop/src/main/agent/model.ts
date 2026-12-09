@@ -3,6 +3,10 @@ import { APICallError, type LanguageModel } from 'ai'
 import { parseBaseUrl, requestHeaders, type FetchLike, type ProviderConfig } from '../llm/provider'
 import { AgentError } from './types'
 
+/** A body that can be sent twice: the AI SDK sends JSON text. */
+const replayable = (body: BodyInit | null | undefined): boolean =>
+  body === undefined || body === null || typeof body === 'string'
+
 /** Time to first response headers; reasoning models can think for a long while before streaming. */
 const CONNECT_TIMEOUT_MS = 120_000
 
@@ -20,6 +24,31 @@ export function providerMessage(body: string): string | undefined {
   return text === '' ? undefined : text.slice(0, 300)
 }
 
+/** The codes of the Engclaw gateway's error body, `{ error: { code, details } }`. */
+function gatewayError(body: string): AgentError | null {
+  let error: { code?: unknown; details?: { resetsAt?: unknown } } | undefined
+  try {
+    error = (JSON.parse(body) as { error?: typeof error }).error
+  } catch {
+    return null
+  }
+  switch (error?.code) {
+    case 'QUOTA_EXCEEDED':
+      return new AgentError(
+        'QUOTA_EXCEEDED',
+        typeof error.details?.resetsAt === 'string' ? error.details.resetsAt : undefined,
+      )
+    case 'AI_UNAVAILABLE':
+      return new AgentError('UNAVAILABLE')
+    case 'RATE_LIMITED':
+      return new AgentError('RATE_LIMIT')
+    case 'AUTH_TOKEN_INVALID':
+      return new AgentError('AUTH_EXPIRED')
+    default:
+      return null
+  }
+}
+
 function statusError(status: number, detail?: string): AgentError {
   if (status === 401 || status === 403) return new AgentError('AUTH_EXPIRED', detail)
   if (status === 429) return new AgentError('RATE_LIMIT', detail)
@@ -31,6 +60,8 @@ function statusError(status: number, detail?: string): AgentError {
 export function toAgentError(e: unknown, timedOut: boolean): AgentError {
   if (e instanceof AgentError) return e
   if (APICallError.isInstance(e)) {
+    const gateway = e.statusCode === undefined ? null : gatewayError(e.responseBody ?? '')
+    if (gateway) return gateway
     if (e.statusCode !== undefined)
       return statusError(e.statusCode, providerMessage(e.responseBody ?? '') ?? undefined)
     return new AgentError(timedOut ? 'TIMEOUT' : 'NETWORK')
@@ -65,12 +96,24 @@ export function createModel(
         if (token === null) throw new AgentError('AUTH_EXPIRED')
         headers.set('Authorization', `Bearer ${token}`)
       }
-      return await fetchFn(String(input), {
-        ...init,
-        headers,
-        redirect: 'error',
-        signal: init?.signal ? AbortSignal.any([init.signal, connect.signal]) : connect.signal,
-      })
+      const send = (sent: Headers): Promise<Response> =>
+        fetchFn(String(input), {
+          ...init,
+          headers: sent,
+          redirect: 'error',
+          signal: init?.signal ? AbortSignal.any([init.signal, connect.signal]) : connect.signal,
+        })
+      const response = await send(headers)
+      // The token was refused (revoked, or it expired on the way): renew it and send the request once more.
+      if (response.status === 401 && cfg.auth && cfg.refresh && replayable(init?.body)) {
+        await response.body?.cancel().catch(() => undefined)
+        const token = await cfg.refresh()
+        if (token === null) throw new AgentError('AUTH_EXPIRED')
+        const again = new Headers(headers)
+        again.set('Authorization', `Bearer ${token}`)
+        return await send(again)
+      }
+      return response
     } finally {
       clearTimeout(timer)
     }

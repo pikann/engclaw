@@ -383,6 +383,23 @@ describe('EngclawAccountService', () => {
     expect(store.load()?.refreshToken).toMatch(/^rot-/)
   })
 
+  it('offers the AI gateway only while signed in, with a token and a way to renew it', async () => {
+    const { service, calls } = setup()
+    expect(service.aiProvider()).toBeNull()
+    await service.signIn()
+    const ai = service.aiProvider()
+    expect(ai?.baseUrl).toBe('https://api.test.engclaw.org/v1/ai')
+    expect(await ai?.auth()).toMatch(/^h\./)
+    const before = calls.filter((c) => String(c.init.body).includes('refresh_token')).length
+    // A renewal on demand, even though the token has not expired.
+    expect(await ai?.refresh()).toMatch(/^h\./)
+    expect(calls.filter((c) => String(c.init.body).includes('refresh_token'))).toHaveLength(
+      before + 1,
+    )
+    await service.signOut()
+    expect(service.aiProvider()).toBeNull()
+  })
+
   it('ends the session when the refresh token is refused, but keeps it on a network error', async () => {
     let mode: 'ok' | 'refused' | 'down' = 'ok'
     const fetchFn: FetchLike = (url) => {

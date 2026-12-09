@@ -120,7 +120,9 @@
     "failed": "Prijevod nije uspio. Pokušajte ponovno.",
     "providerHint": "Dok je uključeno, prikazani se titl šalje AI pružatelju kojeg ste postavili.",
     "toggle": "Prijevod",
-    "sameLanguage": "Ovaj je titl već na jeziku sučelja."
+    "sameLanguage": "Ovaj je titl već na jeziku sučelja.",
+    "quota": "Trenutačno ste iskoristili svoju Engclaw AI kvotu. Provjerite svoj paket ili upotrijebite vlastitog pružatelja.",
+    "unavailable": "Engclaw AI trenutačno nije dostupan. Pokušajte ponovno za trenutak."
   },
   "voice": {
     "label": "Glas za vježbu (engleski)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "Asistent se zapetljao. Pokušajte ponovno.",
       "BUSY": "Još odgovaram na zadnju poruku.",
       "NOT_FOUND": "Taj razgovor više ne postoji.",
-      "FAILED": "Nešto je pošlo po zlu. Pokušajte ponovno."
+      "FAILED": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+      "QUOTA_EXCEEDED": "Trenutačno ste iskoristili svoju Engclaw AI kvotu. Obnavlja se pri sljedećem resetu vašeg paketa, ili u postavkama prijeđite na vlastitog pružatelja.",
+      "UNAVAILABLE": "Engclaw AI je zauzet ili trenutačno nedostupan. Pokušajte ponovno za trenutak."
     },
     "feedbackOffTitle": "Povratne informacije o izgovoru isključene su",
     "feedbackOffBody": "Možete nastaviti govoriti. Preuzmite modele izgovora da biste dobivali povratne informacije.",

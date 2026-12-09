@@ -119,7 +119,9 @@
     "failed": "Tafsiri imeshindwa. Jaribu tena.",
     "providerHint": "Ikiwa imewashwa, manukuu yanayoonyeshwa hutumwa kwa mtoa huduma wa AI uliyemweka.",
     "toggle": "Tafsiri",
-    "sameLanguage": "Manukuu haya tayari yako katika lugha ya kiolesura."
+    "sameLanguage": "Manukuu haya tayari yako katika lugha ya kiolesura.",
+    "quota": "Kikomo chako cha Engclaw AI kimeisha kwa sasa. Angalia mpango wako au tumia mtoa huduma wako mwenyewe.",
+    "unavailable": "Engclaw AI haipatikani sasa hivi. Jaribu tena baada ya muda mfupi."
   },
   "voice": {
     "label": "Sauti ya mazoezi (Kiingereza)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Msaidizi alikwama. Jaribu tena.",
       "BUSY": "Bado ninajibu ujumbe wa mwisho.",
       "NOT_FOUND": "Mazungumzo hayo hayapo tena.",
-      "FAILED": "Kuna kitu kimeharibika. Jaribu tena."
+      "FAILED": "Kuna kitu kimeharibika. Jaribu tena.",
+      "QUOTA_EXCEEDED": "Kikomo chako cha Engclaw AI kimeisha kwa sasa. Kitafanywa upya katika uwekaji upya ujao wa mpango wako, au badilisha hadi mtoa huduma wako mwenyewe kwenye mipangilio.",
+      "UNAVAILABLE": "Engclaw AI iko bize au haipatikani sasa hivi. Jaribu tena baada ya muda mfupi."
     },
     "feedbackOffTitle": "Maoni ya matamshi yamezimwa",
     "feedbackOffBody": "Unaweza kuendelea kuongea. Pakua mifumo ya matamshi ili upate maoni.",

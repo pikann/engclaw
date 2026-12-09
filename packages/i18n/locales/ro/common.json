@@ -120,7 +120,9 @@
     "failed": "Traducerea a eșuat. Încercați din nou.",
     "providerHint": "Cât timp este activat, subtitrarea afișată este trimisă furnizorului IA configurat de dvs.",
     "toggle": "Traducere",
-    "sameLanguage": "Această subtitrare este deja în limba interfeței."
+    "sameLanguage": "Această subtitrare este deja în limba interfeței.",
+    "quota": "Ți-ai epuizat cota Engclaw AI pentru moment. Verifică-ți planul sau folosește furnizorul tău propriu.",
+    "unavailable": "Engclaw AI este indisponibil acum. Încearcă din nou peste puțin timp."
   },
   "voice": {
     "label": "Voce de exersare (engleză)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "Asistentul s-a blocat. Încercați din nou.",
       "BUSY": "Încă răspund la ultimul mesaj.",
       "NOT_FOUND": "Acea conversație nu mai există.",
-      "FAILED": "Ceva nu a mers bine. Încercați din nou."
+      "FAILED": "Ceva nu a mers bine. Încercați din nou.",
+      "QUOTA_EXCEEDED": "Ți-ai epuizat cota Engclaw AI pentru moment. Se reînnoiește la următoarea resetare a planului tău, sau treci la furnizorul tău propriu din setări.",
+      "UNAVAILABLE": "Engclaw AI este ocupat sau indisponibil acum. Încearcă din nou peste puțin timp."
     },
     "feedbackOffTitle": "Feedbackul de pronunție este dezactivat",
     "feedbackOffBody": "Poți vorbi în continuare. Descarcă modelele de pronunție pentru a primi feedback.",

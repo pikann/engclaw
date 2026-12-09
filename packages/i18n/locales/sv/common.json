@@ -119,7 +119,9 @@
     "failed": "Översättningen misslyckades. Försök igen.",
     "providerHint": "När den är på skickas den visade undertexten till din konfigurerade AI-leverantör.",
     "toggle": "Översättning",
-    "sameLanguage": "Den här undertexten är redan på gränssnittets språk."
+    "sameLanguage": "Den här undertexten är redan på gränssnittets språk.",
+    "quota": "Din Engclaw AI-kvot är slut för tillfället. Kontrollera din plan eller använd din egen leverantör.",
+    "unavailable": "Engclaw AI är otillgänglig just nu. Försök igen om en stund."
   },
   "voice": {
     "label": "Övningsröst (engelska)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Assistenten fastnade. Försök igen.",
       "BUSY": "Svarar fortfarande på det senaste meddelandet.",
       "NOT_FOUND": "Samtalet finns inte längre.",
-      "FAILED": "Något gick fel. Försök igen."
+      "FAILED": "Något gick fel. Försök igen.",
+      "QUOTA_EXCEEDED": "Din Engclaw AI-kvot är slut för tillfället. Den förnyas vid nästa nollställning av din plan, eller byt till din egen leverantör i inställningarna.",
+      "UNAVAILABLE": "Engclaw AI är upptagen eller otillgänglig just nu. Försök igen om en stund."
     },
     "feedbackOffTitle": "Återkoppling på uttal är avstängd",
     "feedbackOffBody": "Du kan fortsätta prata. Ladda ner uttalsmodellerna för att få återkoppling.",

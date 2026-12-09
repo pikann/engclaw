@@ -228,9 +228,22 @@ export function withTokenLimitName(fetchFn: FetchLike): FetchLike {
   }
 }
 
+/** The code of an Engclaw gateway error body, `{ error: { code } }`, or undefined for anyone else's. */
+function gatewayCode(body: string): string | undefined {
+  try {
+    const code = (JSON.parse(body) as { error?: { code?: unknown } }).error?.code
+    return typeof code === 'string' ? code : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export function errorCode(error: unknown): TranslateErrorCode {
   if (!APICallError.isInstance(error)) return 'FAILED'
   const { statusCode } = error
+  const gateway = gatewayCode(error.responseBody ?? '')
+  if (gateway === 'QUOTA_EXCEEDED') return 'QUOTA'
+  if (gateway === 'RATE_LIMITED') return 'RATE_LIMIT'
   if (statusCode === 401 || statusCode === 403) return 'UNAUTHORIZED'
   if (statusCode === 402) return 'QUOTA'
   if (statusCode === 429)

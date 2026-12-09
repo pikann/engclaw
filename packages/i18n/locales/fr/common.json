@@ -120,7 +120,9 @@
     "failed": "La traduction a échoué. Réessayez.",
     "providerHint": "Lorsqu’elle est activée, envoie le sous-titre affiché à votre fournisseur d’IA configuré.",
     "toggle": "Traduction",
-    "sameLanguage": "Ce sous-titre est déjà dans la langue de l’interface."
+    "sameLanguage": "Ce sous-titre est déjà dans la langue de l’interface.",
+    "quota": "Vous avez épuisé votre quota Engclaw AI pour le moment. Vérifiez votre formule ou utilisez votre propre fournisseur.",
+    "unavailable": "Engclaw AI est indisponible pour le moment. Réessayez dans un instant."
   },
   "voice": {
     "label": "Voix d’entraînement (anglais)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "L’assistant s’est bloqué. Réessayez.",
       "BUSY": "Réponse au dernier message toujours en cours.",
       "NOT_FOUND": "Cette conversation n’existe plus.",
-      "FAILED": "Une erreur s’est produite. Réessayez."
+      "FAILED": "Une erreur s’est produite. Réessayez.",
+      "QUOTA_EXCEEDED": "Vous avez épuisé votre quota Engclaw AI pour le moment. Il se renouvelle à la prochaine réinitialisation de votre formule, ou passez à votre propre fournisseur dans les réglages.",
+      "UNAVAILABLE": "Engclaw AI est occupé ou indisponible pour le moment. Réessayez dans un instant."
     },
     "feedbackOffTitle": "Les retours sur la prononciation sont désactivés",
     "feedbackOffBody": "Vous pouvez continuer à parler. Téléchargez les modèles de prononciation pour obtenir des retours.",

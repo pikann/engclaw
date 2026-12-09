@@ -119,7 +119,9 @@
     "failed": "A fordítás sikertelen. Próbálja újra.",
     "providerHint": "Bekapcsolt állapotban a megjelenített felirat a beállított MI-szolgáltatóhoz kerül.",
     "toggle": "Fordítás",
-    "sameLanguage": "Ez a felirat már a felület nyelvén van."
+    "sameLanguage": "Ez a felirat már a felület nyelvén van.",
+    "quota": "Egyelőre elfogyott az Engclaw AI-kereted. Nézd meg a csomagodat, vagy használd a saját szolgáltatódat.",
+    "unavailable": "Az Engclaw AI most nem érhető el. Próbáld újra egy pillanat múlva."
   },
   "voice": {
     "label": "Gyakorlóhang (angol)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Az asszisztens elakadt. Próbálja újra.",
       "BUSY": "Még az utolsó üzenetre válaszol.",
       "NOT_FOUND": "Ez a beszélgetés már nem létezik.",
-      "FAILED": "Valami hiba történt. Próbálja újra."
+      "FAILED": "Valami hiba történt. Próbálja újra.",
+      "QUOTA_EXCEEDED": "Egyelőre elfogyott az Engclaw AI-kereted. A csomagod következő újraindulásakor megújul, vagy a beállításokban válts a saját szolgáltatódra.",
+      "UNAVAILABLE": "Az Engclaw AI most foglalt vagy nem érhető el. Próbáld újra egy pillanat múlva."
     },
     "feedbackOffTitle": "A kiejtési visszajelzés ki van kapcsolva",
     "feedbackOffBody": "Folytathatja a beszédet. A visszajelzéshez töltse le a kiejtési modelleket.",

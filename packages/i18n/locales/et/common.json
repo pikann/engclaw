@@ -119,7 +119,9 @@
     "failed": "Tõlkimine ebaõnnestus. Proovige uuesti.",
     "providerHint": "Kui see on sisse lülitatud, saadetakse kuvatav subtiiter teie seadistatud TI-teenusepakkujale.",
     "toggle": "Tõlge",
-    "sameLanguage": "See subtiiter on juba liidese keeles."
+    "sameLanguage": "See subtiiter on juba liidese keeles.",
+    "quota": "Sinu Engclaw AI kvoot on praegu otsas. Vaata oma paketti või kasuta oma pakkujat.",
+    "unavailable": "Engclaw AI pole praegu kättesaadav. Proovi hetke pärast uuesti."
   },
   "voice": {
     "label": "Harjutushääl (inglise keel)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Assistent jäi lõksu. Proovige uuesti.",
       "BUSY": "Vastan veel viimasele sõnumile.",
       "NOT_FOUND": "Seda vestlust enam pole.",
-      "FAILED": "Midagi läks valesti. Proovige uuesti."
+      "FAILED": "Midagi läks valesti. Proovige uuesti.",
+      "QUOTA_EXCEEDED": "Sinu Engclaw AI kvoot on praegu otsas. See uueneb sinu paketi järgmisel lähtestamisel, või lülitu seadetes oma pakkujale.",
+      "UNAVAILABLE": "Engclaw AI on hõivatud või praegu kättesaamatu. Proovi hetke pärast uuesti."
     },
     "feedbackOffTitle": "Häälduse tagasiside on väljas",
     "feedbackOffBody": "Võid edasi rääkida. Tagasiside saamiseks laadi alla häälduse mudelid.",

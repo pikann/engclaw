@@ -120,7 +120,9 @@
     "failed": "La traducció ha fallat. Torneu-ho a provar.",
     "providerHint": "Mentre estigui activat, el subtítol que es mostra s'envia al proveïdor d'IA que heu configurat.",
     "toggle": "Traducció",
-    "sameLanguage": "Aquest subtítol ja és a la llengua de la interfície."
+    "sameLanguage": "Aquest subtítol ja és a la llengua de la interfície.",
+    "quota": "Has esgotat la quota d'Engclaw AI per ara. Revisa el teu pla o fes servir el teu proveïdor propi.",
+    "unavailable": "Engclaw AI no està disponible ara mateix. Torna-ho a provar d'aquí a un moment."
   },
   "voice": {
     "label": "Veu de pràctica (anglès)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "L'assistent s'ha encallat. Torneu-ho a provar.",
       "BUSY": "Encara responc l'últim missatge.",
       "NOT_FOUND": "Aquesta conversa ja no existeix.",
-      "FAILED": "Alguna cosa ha anat malament. Torneu-ho a provar."
+      "FAILED": "Alguna cosa ha anat malament. Torneu-ho a provar.",
+      "QUOTA_EXCEEDED": "Has esgotat la quota d'Engclaw AI per ara. Es renova amb el proper reinici del teu pla, o canvia al teu proveïdor propi a la configuració.",
+      "UNAVAILABLE": "Engclaw AI està ocupat o no disponible ara mateix. Torna-ho a provar d'aquí a un moment."
     },
     "feedbackOffTitle": "Els comentaris de pronunciació estan desactivats",
     "feedbackOffBody": "Pots continuar parlant. Baixa els models de pronunciació per rebre comentaris.",

@@ -10,7 +10,8 @@ const custom: ProviderConfig = {
   headers: [],
 }
 const auth = async (): Promise<string | null> => 'token'
-const cloud = { baseUrl: 'https://api.engclaw.org/v1/ai', auth }
+const refresh = async (): Promise<string | null> => 'renewed'
+const cloud = { baseUrl: 'https://api.engclaw.org/v1/ai', auth, refresh }
 
 function resolver(o: { signedIn: boolean; source: LlmSource; saved: boolean }) {
   return new LlmProviderResolver({
@@ -45,6 +46,7 @@ describe('LlmProviderResolver', () => {
       if (active === 'engclaw') {
         expect(config).toMatchObject({ baseUrl: cloud.baseUrl, model: ENGCLAW_MODEL, apiKey: '' })
         expect(config?.auth).toBe(auth)
+        expect(config?.refresh).toBe(refresh)
       } else if (active === 'custom') {
         expect(config).toBe(custom)
       } else {

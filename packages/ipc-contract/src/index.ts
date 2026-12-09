@@ -807,6 +807,10 @@ export const AgentErrorCode = z.enum([
   'NO_PROVIDER',
   'AUTH_EXPIRED',
   'RATE_LIMIT',
+  /** Engclaw AI: the plan's token allowance is used up (the reset time is the detail). */
+  'QUOTA_EXCEEDED',
+  /** Engclaw AI: the service cannot take the request right now. */
+  'UNAVAILABLE',
   'NETWORK',
   'TIMEOUT',
   'SERVER',
@@ -1705,7 +1709,15 @@ export const SentenceTranslationResult = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(true), text: z.string().min(1).max(5000) }),
   z.object({
     ok: z.literal(false),
-    code: z.enum(['NO_PROVIDER', 'UNAUTHORIZED', 'RATE_LIMIT', 'TIMEOUT', 'FAILED']),
+    code: z.enum([
+      'NO_PROVIDER',
+      'UNAUTHORIZED',
+      'RATE_LIMIT',
+      'QUOTA',
+      'UNAVAILABLE',
+      'TIMEOUT',
+      'FAILED',
+    ]),
   }),
 ])
 export type SentenceTranslationResult = z.infer<typeof SentenceTranslationResult>

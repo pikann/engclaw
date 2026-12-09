@@ -118,7 +118,9 @@
     "failed": "Dịch chưa thành công. Hãy thử lại.",
     "providerHint": "Khi bật, gửi phụ đề đang hiển thị đến nhà cung cấp AI đã cấu hình.",
     "toggle": "Dịch",
-    "sameLanguage": "Phụ đề này đã cùng ngôn ngữ với giao diện."
+    "sameLanguage": "Phụ đề này đã cùng ngôn ngữ với giao diện.",
+    "quota": "Bạn đã dùng hết hạn mức Engclaw AI lúc này. Hãy xem gói của bạn hoặc dùng nhà cung cấp riêng.",
+    "unavailable": "Engclaw AI hiện không khả dụng. Hãy thử lại sau giây lát."
   },
   "voice": {
     "label": "Giọng luyện tập (tiếng Anh)",
@@ -1224,7 +1226,9 @@
       "TOOL_ROUND_LIMIT": "Trợ lý bị kẹt. Hãy thử lại.",
       "BUSY": "Vẫn đang trả lời tin nhắn trước.",
       "NOT_FOUND": "Cuộc trò chuyện này không còn nữa.",
-      "FAILED": "Đã xảy ra lỗi. Hãy thử lại."
+      "FAILED": "Đã xảy ra lỗi. Hãy thử lại.",
+      "QUOTA_EXCEEDED": "Bạn đã dùng hết hạn mức Engclaw AI lúc này. Hạn mức sẽ được làm mới theo gói của bạn, hoặc chuyển sang nhà cung cấp riêng trong cài đặt.",
+      "UNAVAILABLE": "Engclaw AI đang bận hoặc không khả dụng. Hãy thử lại sau giây lát."
     },
     "feedbackOffTitle": "Phản hồi phát âm đang tắt",
     "feedbackOffBody": "Bạn vẫn có thể tiếp tục nói. Hãy tải mô hình phát âm để nhận phản hồi.",

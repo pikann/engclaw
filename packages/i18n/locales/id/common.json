@@ -118,7 +118,9 @@
     "failed": "Terjemahan gagal. Coba lagi.",
     "providerHint": "Saat aktif, mengirim subjudul yang ditampilkan ke penyedia AI yang Anda atur.",
     "toggle": "Terjemahan",
-    "sameLanguage": "Subjudul ini sudah dalam bahasa antarmuka."
+    "sameLanguage": "Subjudul ini sudah dalam bahasa antarmuka.",
+    "quota": "Kuota Engclaw AI Anda habis untuk saat ini. Periksa paket Anda atau gunakan penyedia sendiri.",
+    "unavailable": "Engclaw AI sedang tidak tersedia. Coba lagi sebentar lagi."
   },
   "voice": {
     "label": "Suara latihan (Inggris)",
@@ -1178,7 +1180,9 @@
       "TOOL_ROUND_LIMIT": "Asisten macet. Coba lagi.",
       "BUSY": "Masih menjawab pesan terakhir.",
       "NOT_FOUND": "Percakapan itu sudah tidak ada.",
-      "FAILED": "Terjadi kesalahan. Coba lagi."
+      "FAILED": "Terjadi kesalahan. Coba lagi.",
+      "QUOTA_EXCEEDED": "Kuota Engclaw AI Anda habis untuk saat ini. Kuota diperbarui pada reset paket berikutnya, atau beralih ke penyedia Anda sendiri di pengaturan.",
+      "UNAVAILABLE": "Engclaw AI sedang sibuk atau tidak tersedia. Coba lagi sebentar lagi."
     },
     "feedbackOffTitle": "Masukan pelafalan nonaktif",
     "feedbackOffBody": "Anda bisa terus berbicara. Unduh model pelafalan untuk mendapatkan masukan.",

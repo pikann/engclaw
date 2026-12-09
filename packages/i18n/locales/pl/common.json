@@ -121,7 +121,9 @@
     "failed": "Tłumaczenie nie powiodło się. Spróbuj ponownie.",
     "providerHint": "Gdy jest włączone, wysyła wyświetlany napis do skonfigurowanego dostawcy AI.",
     "toggle": "Tłumaczenie",
-    "sameLanguage": "Ten napis jest już w języku interfejsu."
+    "sameLanguage": "Ten napis jest już w języku interfejsu.",
+    "quota": "Twój limit Engclaw AI jest na razie wyczerpany. Sprawdź swój plan lub użyj własnego dostawcy.",
+    "unavailable": "Engclaw AI jest chwilowo niedostępne. Spróbuj ponownie za chwilę."
   },
   "voice": {
     "label": "Głos do ćwiczeń (angielski)",
@@ -1256,7 +1258,9 @@
       "TOOL_ROUND_LIMIT": "Asystent utknął. Spróbuj ponownie.",
       "BUSY": "Wciąż trwa odpowiadanie na ostatnią wiadomość.",
       "NOT_FOUND": "Ta rozmowa już nie istnieje.",
-      "FAILED": "Coś poszło nie tak. Spróbuj ponownie."
+      "FAILED": "Coś poszło nie tak. Spróbuj ponownie.",
+      "QUOTA_EXCEEDED": "Twój limit Engclaw AI jest na razie wyczerpany. Odnowi się przy następnym resecie planu, albo w ustawieniach przełącz się na własnego dostawcę.",
+      "UNAVAILABLE": "Engclaw AI jest zajęte lub chwilowo niedostępne. Spróbuj ponownie za chwilę."
     },
     "feedbackOffTitle": "Informacje zwrotne o wymowie są wyłączone",
     "feedbackOffBody": "Możesz dalej mówić. Pobierz modele wymowy, aby otrzymywać informacje zwrotne.",

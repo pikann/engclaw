@@ -119,7 +119,9 @@
     "failed": "Vertalen is mislukt. Probeer het opnieuw.",
     "providerHint": "Zolang dit aanstaat, wordt de getoonde ondertitel naar je ingestelde AI-aanbieder gestuurd.",
     "toggle": "Vertaling",
-    "sameLanguage": "Deze ondertitel is al in de taal van de interface."
+    "sameLanguage": "Deze ondertitel is al in de taal van de interface.",
+    "quota": "Je Engclaw AI-tegoed is voorlopig op. Bekijk je abonnement of gebruik je eigen aanbieder.",
+    "unavailable": "Engclaw AI is nu niet beschikbaar. Probeer het zo meteen opnieuw."
   },
   "voice": {
     "label": "Oefenstem (Engels)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "De assistent is vastgelopen. Probeer het opnieuw.",
       "BUSY": "Nog bezig met het laatste bericht te beantwoorden.",
       "NOT_FOUND": "Dat gesprek bestaat niet meer.",
-      "FAILED": "Er ging iets mis. Probeer het opnieuw."
+      "FAILED": "Er ging iets mis. Probeer het opnieuw.",
+      "QUOTA_EXCEEDED": "Je Engclaw AI-tegoed is voorlopig op. Het wordt vernieuwd bij de volgende reset van je abonnement, of schakel in de instellingen over op je eigen aanbieder.",
+      "UNAVAILABLE": "Engclaw AI is bezet of nu niet beschikbaar. Probeer het zo meteen opnieuw."
     },
     "feedbackOffTitle": "Feedback op uitspraak staat uit",
     "feedbackOffBody": "Je kunt blijven praten. Download de uitspraakmodellen om feedback te krijgen.",

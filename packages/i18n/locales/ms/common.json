@@ -118,7 +118,9 @@
     "failed": "Terjemahan gagal. Cuba lagi.",
     "providerHint": "Semasa dihidupkan, sari kata yang dipaparkan dihantar kepada pembekal AI yang anda sediakan.",
     "toggle": "Terjemahan",
-    "sameLanguage": "Sari kata ini sudah dalam bahasa antara muka."
+    "sameLanguage": "Sari kata ini sudah dalam bahasa antara muka.",
+    "quota": "Kuota Engclaw AI anda telah habis buat masa ini. Semak pelan anda atau guna pembekal anda sendiri.",
+    "unavailable": "Engclaw AI tidak tersedia sekarang. Cuba lagi sebentar lagi."
   },
   "voice": {
     "label": "Suara latihan (Inggeris)",
@@ -1178,7 +1180,9 @@
       "TOOL_ROUND_LIMIT": "Pembantu tersangkut. Cuba lagi.",
       "BUSY": "Masih menjawab mesej terakhir.",
       "NOT_FOUND": "Perbualan itu tidak lagi wujud.",
-      "FAILED": "Sesuatu telah berlaku. Cuba lagi."
+      "FAILED": "Sesuatu telah berlaku. Cuba lagi.",
+      "QUOTA_EXCEEDED": "Kuota Engclaw AI anda telah habis buat masa ini. Ia diperbaharui pada tetapan semula pelan anda yang seterusnya, atau tukar ke pembekal anda sendiri dalam tetapan.",
+      "UNAVAILABLE": "Engclaw AI sibuk atau tidak tersedia sekarang. Cuba lagi sebentar lagi."
     },
     "feedbackOffTitle": "Maklum balas sebutan dimatikan",
     "feedbackOffBody": "Anda boleh terus bercakap. Muat turun model sebutan untuk mendapatkan maklum balas.",

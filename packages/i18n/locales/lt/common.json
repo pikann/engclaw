@@ -121,7 +121,9 @@
     "failed": "Vertimas nepavyko. Bandykite dar kartą.",
     "providerHint": "Kol įjungta, rodomi subtitrai siunčiami jūsų nustatytam DI teikėjui.",
     "toggle": "Vertimas",
-    "sameLanguage": "Šie subtitrai jau sąsajos kalba."
+    "sameLanguage": "Šie subtitrai jau sąsajos kalba.",
+    "quota": "Jūsų Engclaw AI kvota kol kas išnaudota. Patikrinkite savo planą arba naudokite savo teikėją.",
+    "unavailable": "Engclaw AI šiuo metu nepasiekiama. Pabandykite dar kartą po akimirkos."
   },
   "voice": {
     "label": "Pratybų balsas (anglų)",
@@ -1256,7 +1258,9 @@
       "TOOL_ROUND_LIMIT": "Asistentas įstrigo. Bandykite dar kartą.",
       "BUSY": "Dar atsakau į paskutinį pranešimą.",
       "NOT_FOUND": "To pokalbio nebėra.",
-      "FAILED": "Kažkas nepavyko. Bandykite dar kartą."
+      "FAILED": "Kažkas nepavyko. Bandykite dar kartą.",
+      "QUOTA_EXCEEDED": "Jūsų Engclaw AI kvota kol kas išnaudota. Ji atsinaujins kitą kartą atsinaujinus jūsų planui, arba nustatymuose pereikite prie savo teikėjo.",
+      "UNAVAILABLE": "Engclaw AI užimta arba šiuo metu nepasiekiama. Pabandykite dar kartą po akimirkos."
     },
     "feedbackOffTitle": "Tarimo atsiliepimai išjungti",
     "feedbackOffBody": "Galite kalbėti toliau. Norėdami gauti atsiliepimų, atsisiųskite tarimo modelius.",

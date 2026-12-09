@@ -120,7 +120,9 @@
     "failed": "Traduzione non riuscita. Riprova.",
     "providerHint": "Finché è attiva, invia il sottotitolo mostrato al provider IA configurato.",
     "toggle": "Traduzione",
-    "sameLanguage": "Questo sottotitolo è già nella lingua dell'interfaccia."
+    "sameLanguage": "Questo sottotitolo è già nella lingua dell'interfaccia.",
+    "quota": "Hai esaurito la quota di Engclaw AI per ora. Controlla il tuo piano o usa il tuo provider.",
+    "unavailable": "Engclaw AI non è disponibile in questo momento. Riprova tra poco."
   },
   "voice": {
     "label": "Voce di esercizio (inglese)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "L'assistente si è bloccato. Riprova.",
       "BUSY": "Sto ancora rispondendo all'ultimo messaggio.",
       "NOT_FOUND": "Questa conversazione non esiste più.",
-      "FAILED": "Qualcosa è andato storto. Riprova."
+      "FAILED": "Qualcosa è andato storto. Riprova.",
+      "QUOTA_EXCEEDED": "Hai esaurito la quota di Engclaw AI per ora. Si rinnova al prossimo azzeramento del tuo piano, oppure passa al tuo provider nelle impostazioni.",
+      "UNAVAILABLE": "Engclaw AI è occupato o non disponibile in questo momento. Riprova tra poco."
     },
     "feedbackOffTitle": "Il riscontro sulla pronuncia è disattivato",
     "feedbackOffBody": "Puoi continuare a parlare. Scarica i modelli di pronuncia per ricevere un riscontro.",

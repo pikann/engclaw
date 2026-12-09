@@ -1384,7 +1384,11 @@
     "settings.llm.engclaw.on",
     "settings.llm.engclaw.off",
     "settings.llm.engclaw.signedOutBody",
-    "settings.llm.engclaw.kept"
+    "settings.llm.engclaw.kept",
+    "converse.error.QUOTA_EXCEEDED",
+    "converse.error.UNAVAILABLE",
+    "translation.quota",
+    "translation.unavailable"
   ],
   "guide": [
     "englishGuide.vowelComparison",

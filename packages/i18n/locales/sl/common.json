@@ -121,7 +121,9 @@
     "failed": "Prevod ni uspel. Poskusite znova.",
     "providerHint": "Ko je vklopljeno, se prikazani podnapis pošlje ponudniku UI, ki ste ga nastavili.",
     "toggle": "Prevod",
-    "sameLanguage": "Ta podnapis je že v jeziku vmesnika."
+    "sameLanguage": "Ta podnapis je že v jeziku vmesnika.",
+    "quota": "Vaša kvota Engclaw AI je zaenkrat porabljena. Preverite svoj paket ali uporabite lastnega ponudnika.",
+    "unavailable": "Engclaw AI trenutno ni na voljo. Poskusite znova čez trenutek."
   },
   "voice": {
     "label": "Glas za vadbo (angleščina)",
@@ -1256,7 +1258,9 @@
       "TOOL_ROUND_LIMIT": "Pomočnik se je zataknil. Poskusite znova.",
       "BUSY": "Še odgovarjam na zadnje sporočilo.",
       "NOT_FOUND": "Tega pogovora ni več.",
-      "FAILED": "Nekaj je šlo narobe. Poskusite znova."
+      "FAILED": "Nekaj je šlo narobe. Poskusite znova.",
+      "QUOTA_EXCEEDED": "Vaša kvota Engclaw AI je zaenkrat porabljena. Obnovi se ob naslednji ponastavitvi vašega paketa, ali v nastavitvah preklopite na lastnega ponudnika.",
+      "UNAVAILABLE": "Engclaw AI je zaseden ali trenutno ni na voljo. Poskusite znova čez trenutek."
     },
     "feedbackOffTitle": "Povratne informacije o izgovorjavi so izklopljene",
     "feedbackOffBody": "Lahko govorite naprej. Za povratne informacije prenesite modele izgovorjave.",

@@ -10,6 +10,8 @@ export interface ProviderConfig {
    * is renewed). Never stored; null means there is no valid sign-in.
    */
   auth?: () => Promise<string | null>
+  /** Forces a new token after the server refused the last one (401); null when the sign-in is gone. */
+  refresh?: () => Promise<string | null>
 }
 
 const MAX_MODELS = 200

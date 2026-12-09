@@ -119,7 +119,9 @@
     "failed": "Käännös epäonnistui. Yritä uudelleen.",
     "providerHint": "Kun tämä on päällä, näkyvä tekstitys lähetetään määrittämällesi tekoälypalvelulle.",
     "toggle": "Käännös",
-    "sameLanguage": "Tämä tekstitys on jo käyttöliittymän kielellä."
+    "sameLanguage": "Tämä tekstitys on jo käyttöliittymän kielellä.",
+    "quota": "Engclaw AI -kiintiösi on toistaiseksi käytetty. Tarkista tilauksesi tai käytä omaa palveluntarjoajaa.",
+    "unavailable": "Engclaw AI ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen."
   },
   "voice": {
     "label": "Harjoitusääni (englanti)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Avustaja jäi jumiin. Yritä uudelleen.",
       "BUSY": "Vastataan yhä edelliseen viestiin.",
       "NOT_FOUND": "Tuota keskustelua ei enää ole.",
-      "FAILED": "Jokin meni pieleen. Yritä uudelleen."
+      "FAILED": "Jokin meni pieleen. Yritä uudelleen.",
+      "QUOTA_EXCEEDED": "Engclaw AI -kiintiösi on toistaiseksi käytetty. Se uudistuu tilauksesi seuraavassa nollauksessa, tai vaihda asetuksissa omaan palveluntarjoajaan.",
+      "UNAVAILABLE": "Engclaw AI on varattu tai ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen."
     },
     "feedbackOffTitle": "Ääntämispalaute ei ole käytössä",
     "feedbackOffBody": "Voit jatkaa puhumista. Lataa ääntämismallit saadaksesi palautetta.",

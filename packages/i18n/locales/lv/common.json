@@ -120,7 +120,9 @@
     "failed": "Tulkošana neizdevās. Mēģiniet vēlreiz.",
     "providerHint": "Kamēr tas ir ieslēgts, redzamie subtitri tiek sūtīti jūsu iestatītajam MI nodrošinātājam.",
     "toggle": "Tulkojums",
-    "sameLanguage": "Šie subtitri jau ir saskarnes valodā."
+    "sameLanguage": "Šie subtitri jau ir saskarnes valodā.",
+    "quota": "Jūsu Engclaw AI kvota pagaidām izmantota. Pārbaudiet savu plānu vai izmantojiet savu nodrošinātāju.",
+    "unavailable": "Engclaw AI pašlaik nav pieejama. Mēģiniet vēlreiz pēc brīža."
   },
   "voice": {
     "label": "Vingrinājumu balss (angļu)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "Asistents iestrēga. Mēģiniet vēlreiz.",
       "BUSY": "Vēl atbildu uz pēdējo ziņojumu.",
       "NOT_FOUND": "Šīs sarunas vairs nav.",
-      "FAILED": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+      "FAILED": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+      "QUOTA_EXCEEDED": "Jūsu Engclaw AI kvota pagaidām izmantota. Tā atjaunosies nākamajā jūsu plāna atiestatē, vai iestatījumos pārslēdzieties uz savu nodrošinātāju.",
+      "UNAVAILABLE": "Engclaw AI ir aizņemta vai pašlaik nav pieejama. Mēģiniet vēlreiz pēc brīža."
     },
     "feedbackOffTitle": "Izrunas atsauksmes ir izslēgtas",
     "feedbackOffBody": "Varat turpināt runāt. Lai saņemtu atsauksmes, lejupielādējiet izrunas modeļus.",

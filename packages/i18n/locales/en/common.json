@@ -119,7 +119,9 @@
     "failed": "Translation failed. Try again.",
     "providerHint": "Sends the displayed subtitle to your configured AI provider while on.",
     "toggle": "Translation",
-    "sameLanguage": "This subtitle is already in the interface language."
+    "sameLanguage": "This subtitle is already in the interface language.",
+    "quota": "You've used your Engclaw AI allowance for now. Check your plan or use your own provider.",
+    "unavailable": "Engclaw AI is unavailable right now. Try again in a moment."
   },
   "voice": {
     "label": "Practice voice (English)",
@@ -1259,7 +1261,9 @@
       "TOOL_ROUND_LIMIT": "The assistant got stuck. Try again.",
       "BUSY": "Still answering the last message.",
       "NOT_FOUND": "That conversation no longer exists.",
-      "FAILED": "Something went wrong. Try again."
+      "FAILED": "Something went wrong. Try again.",
+      "QUOTA_EXCEEDED": "You've used your Engclaw AI allowance for now. It renews at your plan's next reset, or switch to your own provider in settings.",
+      "UNAVAILABLE": "Engclaw AI is busy or unavailable right now. Try again in a moment."
     },
     "feedbackOffTitle": "Pronunciation feedback is off",
     "feedbackOffBody": "You can keep talking. Download the pronunciation models to get feedback.",

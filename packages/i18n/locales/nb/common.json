@@ -119,7 +119,9 @@
     "failed": "Oversettelsen mislyktes. Prøv igjen.",
     "providerHint": "Mens den er på, sendes den viste undertittelen til KI-leverandøren du har satt opp.",
     "toggle": "Oversettelse",
-    "sameLanguage": "Denne undertittelen er allerede på grensesnittspråket."
+    "sameLanguage": "Denne undertittelen er allerede på grensesnittspråket.",
+    "quota": "Du har brukt opp Engclaw AI-kvoten din for nå. Sjekk planen din eller bruk din egen leverandør.",
+    "unavailable": "Engclaw AI er utilgjengelig akkurat nå. Prøv igjen om litt."
   },
   "voice": {
     "label": "Øvestemme (engelsk)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Assistenten satt seg fast. Prøv igjen.",
       "BUSY": "Svarer fortsatt på den siste meldingen.",
       "NOT_FOUND": "Den samtalen finnes ikke lenger.",
-      "FAILED": "Noe gikk galt. Prøv igjen."
+      "FAILED": "Noe gikk galt. Prøv igjen.",
+      "QUOTA_EXCEEDED": "Du har brukt opp Engclaw AI-kvoten din for nå. Den fornyes ved neste nullstilling av planen din, eller bytt til din egen leverandør i innstillingene.",
+      "UNAVAILABLE": "Engclaw AI er opptatt eller utilgjengelig akkurat nå. Prøv igjen om litt."
     },
     "feedbackOffTitle": "Tilbakemelding på uttale er av",
     "feedbackOffBody": "Du kan fortsette å snakke. Last ned uttalemodellene for å få tilbakemelding.",

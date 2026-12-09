@@ -120,7 +120,9 @@
     "failed": "A tradução falhou. Tente de novo.",
     "providerHint": "Enquanto ativado, envia a legenda exibida ao provedor de IA configurado.",
     "toggle": "Tradução",
-    "sameLanguage": "Esta legenda já está no idioma da interface."
+    "sameLanguage": "Esta legenda já está no idioma da interface.",
+    "quota": "Você usou toda a sua cota do Engclaw AI por enquanto. Veja seu plano ou use seu provedor próprio.",
+    "unavailable": "O Engclaw AI está indisponível agora. Tente de novo em instantes."
   },
   "voice": {
     "label": "Voz de prática (inglês)",
@@ -1230,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "O assistente travou. Tente de novo.",
       "BUSY": "Ainda respondendo à última mensagem.",
       "NOT_FOUND": "Essa conversa não existe mais.",
-      "FAILED": "Algo deu errado. Tente de novo."
+      "FAILED": "Algo deu errado. Tente de novo.",
+      "QUOTA_EXCEEDED": "Você usou toda a sua cota do Engclaw AI por enquanto. Ela renova no próximo reinício do seu plano, ou troque para seu provedor próprio nas configurações.",
+      "UNAVAILABLE": "O Engclaw AI está ocupado ou indisponível agora. Tente de novo em instantes."
     },
     "feedbackOffTitle": "O retorno sobre pronúncia está desativado",
     "feedbackOffBody": "Você pode continuar falando. Baixe os modelos de pronúncia para receber retorno.",

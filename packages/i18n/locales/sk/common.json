@@ -121,7 +121,9 @@
     "failed": "Preklad zlyhal. Skúste to znova.",
     "providerHint": "Keď je zapnuté, zobrazený titulok sa odosiela vami nastavenému poskytovateľovi AI.",
     "toggle": "Preklad",
-    "sameLanguage": "Tento titulok je už v jazyku rozhrania."
+    "sameLanguage": "Tento titulok je už v jazyku rozhrania.",
+    "quota": "Váš limit Engclaw AI je zatiaľ vyčerpaný. Skontrolujte svoj plán alebo použite vlastného poskytovateľa.",
+    "unavailable": "Engclaw AI je teraz nedostupná. Skúste to o chvíľu znova."
   },
   "voice": {
     "label": "Hlas na precvičovanie (angličtina)",
@@ -1256,7 +1258,9 @@
       "TOOL_ROUND_LIMIT": "Asistent uviazol. Skúste to znova.",
       "BUSY": "Stále odpovedám na poslednú správu.",
       "NOT_FOUND": "Táto konverzácia už neexistuje.",
-      "FAILED": "Niečo sa pokazilo. Skúste to znova."
+      "FAILED": "Niečo sa pokazilo. Skúste to znova.",
+      "QUOTA_EXCEEDED": "Váš limit Engclaw AI je zatiaľ vyčerpaný. Obnoví sa pri ďalšom obnovení vášho plánu, alebo v nastaveniach prejdite na vlastného poskytovateľa.",
+      "UNAVAILABLE": "Engclaw AI je teraz vyťažená alebo nedostupná. Skúste to o chvíľu znova."
     },
     "feedbackOffTitle": "Spätná väzba k výslovnosti je vypnutá",
     "feedbackOffBody": "Môžete hovoriť ďalej. Ak chcete spätnú väzbu, stiahnite modely výslovnosti.",

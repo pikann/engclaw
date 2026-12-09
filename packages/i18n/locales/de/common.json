@@ -119,7 +119,9 @@
     "failed": "Die Übersetzung ist fehlgeschlagen. Versuche es erneut.",
     "providerHint": "Sendet den angezeigten Untertitel an deinen eingerichteten KI-Anbieter, solange die Funktion aktiv ist.",
     "toggle": "Übersetzung",
-    "sameLanguage": "Dieser Untertitel ist bereits in der Sprache der Oberfläche."
+    "sameLanguage": "Dieser Untertitel ist bereits in der Sprache der Oberfläche.",
+    "quota": "Dein Engclaw-AI-Kontingent ist vorerst aufgebraucht. Prüfe deinen Tarif oder nutze deinen eigenen Anbieter.",
+    "unavailable": "Engclaw AI ist gerade nicht verfügbar. Versuche es gleich noch einmal."
   },
   "voice": {
     "label": "Übungsstimme (Englisch)",
@@ -1204,7 +1206,9 @@
       "TOOL_ROUND_LIMIT": "Der Assistent hat sich festgefahren. Versuche es erneut.",
       "BUSY": "Die letzte Nachricht wird noch beantwortet.",
       "NOT_FOUND": "Diese Unterhaltung existiert nicht mehr.",
-      "FAILED": "Etwas ist schiefgelaufen. Versuche es erneut."
+      "FAILED": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "QUOTA_EXCEEDED": "Dein Engclaw-AI-Kontingent ist vorerst aufgebraucht. Es erneuert sich mit dem nächsten Zurücksetzen deines Tarifs, oder wechsle in den Einstellungen zu deinem eigenen Anbieter.",
+      "UNAVAILABLE": "Engclaw AI ist gerade ausgelastet oder nicht verfügbar. Versuche es gleich noch einmal."
     },
     "feedbackOffTitle": "Aussprache-Feedback ist aus",
     "feedbackOffBody": "Du kannst weitersprechen. Lade die Aussprachemodelle herunter, um Feedback zu erhalten.",
