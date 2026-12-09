@@ -1,4 +1,5 @@
-import { BrowserWindow, net } from 'electron'
+import { app, BrowserWindow, net } from 'electron'
+import { join } from 'node:path'
 import { IPC } from '@engclaw/ipc-contract'
 import { handle } from '../ipc'
 import type { EngclawAccountService } from '../engclaw/service'
@@ -43,5 +44,24 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
   }, CHECK_MS).unref()
   handle(IPC.syncStatus, () => engine.status())
   handle(IPC.syncNow, () => engine.syncNow())
+  handle(IPC.syncInspect, async () => {
+    if (!account.accountId()) return { ok: false as const, error: 'NOT_SIGNED_IN' as const }
+    const res = await engine.inspect()
+    return 'cloud' in res
+      ? { ok: true as const, cloud: res.cloud, local: res.local }
+      : { ok: false as const, error: res.code }
+  })
+  handle(IPC.syncJoin, async () => {
+    const id = account.accountId()
+    if (!id) return { ok: false as const, error: 'NOT_SIGNED_IN' as const, status: engine.status() }
+    const failure = await engine.join(id, () =>
+      store.db
+        .backup(join(app.getPath('userData'), `engclaw.db.backup-${Date.now()}`))
+        .then(() => undefined),
+    )
+    return failure
+      ? { ok: false as const, error: failure.code, status: engine.status() }
+      : { ok: true as const, status: engine.status() }
+  })
   return engine
 }

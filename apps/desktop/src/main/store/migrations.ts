@@ -262,7 +262,8 @@ export const MIGRATIONS: readonly string[] = [
      journal     INTEGER NOT NULL DEFAULT 0,
      account_id  TEXT,
      epoch       INTEGER,
-     pulled_seq  INTEGER NOT NULL DEFAULT 0
+     pulled_seq  INTEGER NOT NULL DEFAULT 0,
+     merging     INTEGER NOT NULL DEFAULT 0
    );
    INSERT INTO sync_state (id, device_id) VALUES (1, lower(hex(randomblob(16))));
    CREATE TABLE sync_journal (

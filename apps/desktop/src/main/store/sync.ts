@@ -17,6 +17,8 @@ export interface SyncState {
   epoch: number | null
   /** The last server position pulled. */
   pulledSeq: number
+  /** True from joining an account until the first pull has merged what the cloud already holds. */
+  merging: boolean
 }
 
 interface StateRow {
@@ -25,6 +27,7 @@ interface StateRow {
   account_id: string | null
   epoch: number | null
   pulled_seq: number
+  merging: number
 }
 
 /**
@@ -43,19 +46,23 @@ export class SyncStore {
       accountId: row.account_id,
       epoch: row.epoch,
       pulledSeq: row.pulled_seq,
+      merging: row.merging === 1,
     }
   }
 
   /** Starts recording changes for an account. The caller merges what is already stored (the first sync). */
-  startTracking(accountId: string, epoch: number): void {
+  startTracking(accountId: string, epoch: number, merge = false): void {
     this.db.transaction(() => {
       const state = this.state()
       // Another account has its own positions and nothing of this journal is its; a reset cloud copy (a new epoch)
-      // has new positions too, so the old cursor must not carry over.
-      if (state.accountId !== accountId || (state.epoch !== null && state.epoch !== epoch)) this.reset()
+      // has new positions too, so the old cursor must not carry over. Joining starts from nothing as well.
+      if (merge || state.accountId !== accountId || (state.epoch !== null && state.epoch !== epoch))
+        this.reset()
       this.db
-        .prepare('UPDATE sync_state SET journal = 1, account_id = ?, epoch = ? WHERE id = 1')
-        .run(accountId, epoch)
+        .prepare(
+          'UPDATE sync_state SET journal = 1, account_id = ?, epoch = ?, merging = ? WHERE id = 1',
+        )
+        .run(accountId, epoch, merge ? 1 : 0)
     })()
   }
 
@@ -64,7 +71,9 @@ export class SyncStore {
     this.db.transaction(() => {
       this.reset()
       this.db
-        .prepare('UPDATE sync_state SET journal = 0, account_id = NULL, epoch = NULL WHERE id = 1')
+        .prepare(
+          'UPDATE sync_state SET journal = 0, account_id = NULL, epoch = NULL, merging = 0 WHERE id = 1',
+        )
         .run()
     })()
   }
@@ -103,6 +112,16 @@ export class SyncStore {
       key: string
     }[]
     return new Set(rows.map((r) => `${r.tbl}\u0000${r.key}`))
+  }
+
+  /** The cloud's copy of a row was taken as it is: nothing of it is left to push. */
+  settle(table: string, key: string): void {
+    this.db.prepare('DELETE FROM sync_journal WHERE tbl = ? AND key = ?').run(table, key)
+  }
+
+  /** The first pull has merged what the cloud held. */
+  finishMerge(): void {
+    this.db.prepare('UPDATE sync_state SET merging = 0 WHERE id = 1').run()
   }
 
   /** Records a change of a row that a pulled change altered (a merge), so that the merged result is pushed. */

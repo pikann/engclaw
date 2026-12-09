@@ -3,12 +3,20 @@ import type { SyncStore } from '../store/sync'
 import type { SyncClient, SyncFailure } from './client'
 import {
   APPLY_ORDER,
+  TABLES,
   TABLE_BY_NAME,
   requeueAll,
   wireKey,
   type Applied,
   type WireChange,
 } from './tables'
+
+/** How much is on one side: for the first-sync question. */
+export interface Counts {
+  cards: number
+  sets: number
+  items: number
+}
 
 export type SyncState = 'off' | 'idle' | 'syncing' | 'offline' | 'error'
 
@@ -80,6 +88,74 @@ export class SyncEngine {
     this.stopped = false
     this.state = 'idle'
     this.request(0)
+  }
+
+  /**
+   * Joins an account on a computer that may already have data (the first sync). Everything here is queued, the
+   * cloud's copy is pulled and merged first (the better copy of a card stays, sets of the same name become one,
+   * progress and logs are combined, nothing is deleted), what the cloud already has is dropped from the queue, and the
+   * rest goes up. A backup of the database is made before anything changes. Safe to repeat; it continues if stopped.
+   */
+  async join(accountId: string, backup: () => Promise<void>): Promise<SyncFailure | null> {
+    const { sync, client, db } = this.deps
+    const status = await client.status()
+    if (!status.ok) return status
+    // A computer with nothing on it has nothing to lose.
+    // The default set and the settings are on every computer: they are not what is worth a backup.
+    const hasData = TABLES.some(
+      (t) =>
+        t.name !== 'settings' &&
+        (
+          db
+            .prepare(
+              `SELECT COUNT(*) n FROM ${t.name}${t.name === 'deck_set' ? ' WHERE is_default = 0' : ''}`,
+            )
+            .get() as { n: number }
+        ).n > 0,
+    )
+    if (hasData) await backup()
+    db.transaction(() => {
+      sync.startTracking(accountId, status.value.epoch, true)
+      requeueAll(db)
+    })()
+    this.start()
+    return null
+  }
+
+  /** What is on each side, as counts: for the question "Combine them?". Changes nothing. */
+  async inspect(): Promise<{ cloud: Counts; local: Counts } | SyncFailure> {
+    const { client, db } = this.deps
+    const cloud: Counts = { cards: 0, sets: 0, items: 0 }
+    const live = new Map<string, string>()
+    let since = 0
+    for (;;) {
+      const res = await client.pull(since, 500)
+      if (!res.ok) return res
+      for (const c of res.value.changes) {
+        const id = `${c.table}\u0000${c.key}`
+        if (c.deleted) live.delete(id)
+        else live.set(id, c.table)
+      }
+      since = res.value.nextSeq
+      if (!res.value.more) break
+    }
+    for (const [id, table] of live) {
+      cloud.items++
+      if (table === 'card') cloud.cards++
+      // The default set exists on every computer, so it is not "a set" of the account.
+      if (table === 'deck_set' && !id.endsWith('\u0000default')) cloud.sets++
+    }
+    const count = (sql: string): number => (db.prepare(sql).get() as { n: number }).n
+    let items = 0
+    for (const t of TABLES) items += count(`SELECT COUNT(*) n FROM ${t.name}`)
+    return {
+      cloud,
+      local: {
+        cards: count('SELECT COUNT(*) n FROM card'),
+        sets: count('SELECT COUNT(*) n FROM deck_set WHERE is_default = 0'),
+        items,
+      },
+    }
   }
 
   /** Sign-out: nothing more runs. A run in progress is let finish its step but sends nothing further. */
@@ -238,6 +314,7 @@ export class SyncEngine {
         })()
         return { touched: touched + 1 }
       }
+      const first = state.merging
       const skip = this.deps.skip?.() ?? new Set<string>()
       const pending = sync.pendingKeys()
       const merged: { table: string; key: string }[] = []
@@ -253,6 +330,8 @@ export class SyncEngine {
           const spec = TABLE_BY_NAME.get(c.table)
           if (!spec || skip.has(c.table)) continue
           if (c.deleted) {
+            // Joining never removes what is on this computer: a delete in the cloud is only news after the merge.
+            if (first) continue
             const key = this.localKey(wireToLocal, c.table, c.key)
             // Something here changed since: it is the later word, and it is pushed next.
             if (key !== null && !pending.has(`${c.table}\u0000${key}`)) spec.remove(db, key)
@@ -262,11 +341,14 @@ export class SyncEngine {
           const key = typeof data['key'] === 'string' ? data['key'] : c.key
           if (wireKey(key) !== c.key) continue
           // A record changed here and not yet pushed is newer than any copy of it that comes back.
-          if (spec.kind === 'record' && pending.has(`${c.table}\u0000${key}`)) continue
-          const result: Applied = spec.put(db, key, data)
-          if (result === 'merged') merged.push({ table: c.table, key })
+          if (!first && spec.kind === 'record' && pending.has(`${c.table}\u0000${key}`)) continue
+          const result: Applied = spec.put(db, key, data, first)
+          if (result === 'merged' || result === 'kept') merged.push({ table: c.table, key })
+          // Taken as the cloud has it: this computer has nothing more to say about it.
+          else if (first && result === 'put') sync.settle(c.table, key)
         }
         sync.setCursor(page.nextSeq, page.epoch)
+        if (first && !page.more) sync.finishMerge()
       })
       for (const m of merged) sync.touch(m.table, m.key)
       touched += merged.length

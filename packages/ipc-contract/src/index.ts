@@ -759,6 +759,19 @@ export const SyncStatus = z
   })
   .strict()
 export type SyncStatus = z.infer<typeof SyncStatus>
+const SyncError = z.enum(['NETWORK', 'AUTH', 'QUOTA', 'BUSY', 'FAILED', 'NOT_SIGNED_IN'])
+const SyncCounts = z.object({ cards: z.number(), sets: z.number(), items: z.number() }).strict()
+/** What is on each side before the first sync, as counts. */
+export const SyncInspectResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), cloud: SyncCounts, local: SyncCounts }).strict(),
+  z.object({ ok: z.literal(false), error: SyncError }).strict(),
+])
+export type SyncInspectResult = z.infer<typeof SyncInspectResult>
+export const SyncJoinResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), status: SyncStatus }).strict(),
+  z.object({ ok: z.literal(false), error: SyncError, status: SyncStatus }).strict(),
+])
+export type SyncJoinResult = z.infer<typeof SyncJoinResult>
 export const EngclawErrorCode = z.enum([
   'NOT_CONFIGURED',
   'SECURE_STORAGE_UNAVAILABLE',
@@ -2306,6 +2319,8 @@ export const IPC = {
   engclawResetPassword: 'engclaw:resetPassword',
   syncStatus: 'sync:status',
   syncNow: 'sync:now',
+  syncInspect: 'sync:inspect',
+  syncJoin: 'sync:join',
   syncChanged: 'sync:changed',
   agentSend: 'agent:send',
   agentCancel: 'agent:cancel',
@@ -2551,6 +2566,10 @@ export const invokeChannels = {
   /** Sets the new password with the emailed code, then signs in. */
   [IPC.engclawResetPassword]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
   [IPC.syncStatus]: { request: noArgs, response: SyncStatus },
+  /** Counts of what the account holds and what this computer holds, for "Combine them?". Changes nothing. */
+  [IPC.syncInspect]: { request: noArgs, response: SyncInspectResult },
+  /** Combines this computer with the account (after a backup) and starts syncing. Never removes data here. */
+  [IPC.syncJoin]: { request: noArgs, response: SyncJoinResult },
   /** Runs a sync now and answers when it is over. */
   [IPC.syncNow]: { request: noArgs, response: SyncStatus },
   /** Starts a streamed reply; deltas arrive on `agent:event`. Refuses (BUSY) while one is running. */
@@ -2827,6 +2846,8 @@ export interface EngclawApi {
   sync: {
     status(): Promise<SyncStatus>
     syncNow(): Promise<SyncStatus>
+    inspect(): Promise<SyncInspectResult>
+    join(): Promise<SyncJoinResult>
     onChanged(cb: (status: SyncStatus) => void): () => void
   }
   agent: {

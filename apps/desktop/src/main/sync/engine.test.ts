@@ -71,6 +71,15 @@ class FakeCloud {
         more: all.length > limit,
       })
     }
+    if (route === 'GET /sync/status')
+      return json({
+        epoch: this.epoch,
+        head: this.head,
+        items: this.items.size,
+        bytes: 0,
+        recordingBytes: 0,
+        limits: { items: 20000, bytes: 20 << 20, recordingBytes: 0 },
+      })
     if (route === 'DELETE /sync') {
       this.items.clear()
       this.epoch++
@@ -465,5 +474,164 @@ describe('synced settings', () => {
       .sort()
     expect(journaled).toEqual([...SYNCED_SETTINGS].sort())
     store.db.close()
+  })
+})
+
+describe('joining an account that already has data (first sync)', () => {
+  let cloud: FakeCloud
+  let a: Device
+  let b: Device
+  let backups: number
+  const backup = async (): Promise<void> => void backups++
+
+  const join = async (d: Device) => {
+    const res = await d.engine.join('acct', backup)
+    expect(res).toBeNull()
+    await d.engine.syncNow()
+  }
+  const addCard = (
+    d: Device,
+    text: string,
+    repetitions = 0,
+    lastReviewedAt: number | null = null,
+  ) => {
+    d.store.deck.addCard({ text, kind: 'word', language: 'en' })
+    d.store.db
+      .prepare('UPDATE card SET repetitions = ?, last_reviewed_at = ?, meaning = ? WHERE text = ?')
+      .run(repetitions, lastReviewedAt, `${text} on ${d === a ? 'a' : 'b'}`, text)
+  }
+  const progress = (d: Device, stars: number) =>
+    d.store.db
+      .prepare(
+        `INSERT INTO game_progress (chapter_order, stars, avg_score, best_score, attempts, first_passed_at, last_passed_at)
+         VALUES (1, ?, 70, 80, 2, 100, 200)`,
+      )
+      .run(stars)
+  const sets = (d: Device) =>
+    d.store.db
+      .prepare(
+        `SELECT s.name, group_concat(c.text) AS cards FROM deck_set s
+         LEFT JOIN card_set l ON l.set_id = s.id LEFT JOIN card c ON c.id = l.card_id
+         WHERE s.is_default = 0 GROUP BY s.id`,
+      )
+      .all() as { name: string; cards: string | null }[]
+  const meaning = (d: Device, text: string) =>
+    (d.store.db.prepare('SELECT meaning FROM card WHERE text = ?').get(text) as { meaning: string })
+      .meaning
+
+  beforeEach(() => {
+    cloud = new FakeCloud()
+    backups = 0
+    a = device(cloud, { tracking: false })
+    b = device(cloud, { tracking: false })
+    addCard(a, 'water', 3, 5000)
+    addCard(a, 'fire')
+    addCard(b, 'water', 1, 4000)
+    addCard(b, 'earth')
+    const sa = a.store.deck.createSet({ name: 'Trip' })
+    a.store.deck.addToSet([a.store.deck.cards().find((c) => c.text === 'water')!.id], sa.id)
+    const sb = b.store.deck.createSet({ name: 'Trip' })
+    b.store.deck.addToSet([b.store.deck.cards().find((c) => c.text === 'earth')!.id], sb.id)
+    progress(a, 2)
+    progress(b, 3)
+  })
+  afterEach(() => {
+    a.store.db.close()
+    b.store.db.close()
+  })
+
+  it('shows what is on each side first, and changes nothing', async () => {
+    await join(a)
+    const res = await b.engine.inspect()
+    expect(res).toEqual({
+      cloud: { cards: 2, sets: 1, items: expect.any(Number) },
+      local: { cards: 2, sets: 1, items: expect.any(Number) },
+    })
+    expect(b.store.sync.state().tracking).toBe(false)
+    expect(b.store.sync.pendingCount()).toBe(0)
+    expect(backups).toBe(1) // a only
+  })
+
+  it('combines two computers that both have data: nothing lost, the better copy kept, one set', async () => {
+    await join(a)
+    await join(b)
+    await sync(a)
+    expect(backups).toBe(2)
+    for (const d of [a, b]) {
+      expect(cards(d).map((c) => c.text)).toEqual(['earth', 'fire', 'water'])
+      // The card reviewed more is the one kept, on both.
+      expect(meaning(d, 'water')).toBe('water on a')
+      expect(
+        d.store.db.prepare('SELECT repetitions FROM card WHERE text = ?').get('water'),
+      ).toEqual({
+        repetitions: 3,
+      })
+      expect(sets(d)).toHaveLength(1)
+      expect(sets(d)[0]!.name).toBe('Trip')
+      expect(sets(d)[0]!.cards!.split(',').sort()).toEqual(['earth', 'water'])
+      expect(d.store.db.prepare('SELECT stars FROM game_progress').get()).toEqual({ stars: 3 })
+      expect(d.store.sync.state().merging).toBe(false)
+      expect(d.store.sync.pendingCount()).toBe(0)
+    }
+  })
+
+  it("keeps this computer's card when it was reviewed more, and sends it up", async () => {
+    await join(a)
+    b.store.db
+      .prepare("UPDATE card SET repetitions = 9, meaning = 'best' WHERE text = 'water'")
+      .run()
+    await join(b)
+    await sync(a)
+    expect(meaning(b, 'water')).toBe('best')
+    expect(meaning(a, 'water')).toBe('best')
+  })
+
+  it('never deletes on this computer because the cloud has a delete', async () => {
+    await join(a)
+    a.store.sync.startTracking('acct', 1)
+    // The account once had "earth" and removed it.
+    cloud.items.set('card#word:en:earth', {
+      seq: ++cloud.head,
+      table: 'card',
+      key: 'word:en:earth',
+      deleted: true,
+    })
+    await join(b)
+    expect(cards(b).map((c) => c.text)).toContain('earth')
+    await sync(a)
+    expect(cards(a).map((c) => c.text)).toContain('earth')
+  })
+
+  it('backs up first, and not at all when this computer is empty', async () => {
+    const empty = device(cloud, { tracking: false })
+    await join(a)
+    expect(backups).toBe(1)
+    await join(empty)
+    expect(backups).toBe(1)
+    await sync(empty)
+    expect(cards(empty).map((c) => c.text)).toEqual(['fire', 'water'])
+    empty.store.db.close()
+  })
+
+  it('continues where it stopped when the first pull is interrupted', async () => {
+    for (let i = 0; i < 450; i++) addCard(a, `w${i}`)
+    await join(a)
+    let pulls = 0
+    cloud.fail = (call) => (call === 'GET /sync/pull' && ++pulls === 2 ? { status: 503 } : null)
+    expect(await b.engine.join('acct', backup)).toBeNull()
+    await b.engine.syncNow()
+    expect(b.store.sync.state().merging).toBe(true)
+    cloud.fail = null
+    await b.engine.syncNow()
+    expect(b.store.sync.state().merging).toBe(false)
+    expect(cards(b)).toHaveLength(453)
+    expect(sets(b)).toHaveLength(1)
+  })
+
+  it('fails without changing anything when the cloud cannot be reached', async () => {
+    cloud.fail = () => ({ status: 503 })
+    expect(await b.engine.join('acct', backup)).toMatchObject({ code: 'BUSY' })
+    expect(b.store.sync.state().tracking).toBe(false)
+    expect(backups).toBe(0)
   })
 })

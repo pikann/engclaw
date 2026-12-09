@@ -14,7 +14,13 @@ import { mergeProgress, type ChapterProgress, type Stars } from '@engclaw/game'
 export type Kind = 'record' | 'log' | 'progress' | 'link'
 
 /** What a pulled change did to this database. */
-export type Applied = 'put' | 'delete' | 'skipped' | 'merged'
+export type Applied =
+  | 'put'
+  | 'delete'
+  | 'skipped'
+  | 'merged'
+  /** First sync only: this computer's copy is the better one and stays; it is sent to the cloud. */
+  | 'kept'
 
 export interface WireChange {
   table: string
@@ -33,8 +39,8 @@ export interface TableSpec {
   key: string
   /** Reads a row by its local key as JSON; null when it is not there. */
   read(db: Db, key: string): Row | null
-  /** Applies a pulled row. */
-  put(db: Db, key: string, data: Row): Applied
+  /** Applies a pulled row. `first` is the first pull after joining: nothing here is replaced by a worse copy. */
+  put(db: Db, key: string, data: Row, first?: boolean): Applied
   /** Removes a row by its local key. */
   remove(db: Db, key: string): boolean
 }
@@ -162,7 +168,7 @@ export const TABLES: TableSpec[] = [
       if (!r) return null
       return { ...without(r, 'id', 'sync_id'), key: k }
     },
-    put: (db, k, d) => {
+    put: (db, k, d, first) => {
       const fields = {
         text: str(d['text']),
         kind: str(d['kind'], 'word'),
@@ -190,6 +196,21 @@ export const TABLES: TableSpec[] = [
           .get(fields.text, fields.kind, fields.language) as
           { id: number; sync_id: string } | undefined)
       if (byText) {
+        if (first) {
+          // The same word on both: the one that was reviewed more is kept, whichever side it is on.
+          const local = db
+            .prepare('SELECT repetitions, last_reviewed_at FROM card WHERE id = ?')
+            .get(byText.id) as { repetitions: number; last_reviewed_at: number | null }
+          const better =
+            local.repetitions !== fields.repetitions
+              ? local.repetitions > fields.repetitions
+              : (local.last_reviewed_at ?? 0) > (fields.last_reviewed_at ?? 0)
+          if (better) {
+            // Same word, same id from now on; the content here is what goes up.
+            db.prepare('UPDATE card SET sync_id = ? WHERE id = ?').run(k, byText.id)
+            return 'kept'
+          }
+        }
         db.prepare(
           `UPDATE card SET text = @text, kind = @kind, language = @language, meaning = @meaning, note = @note,
              ipa = @ipa, examples = @examples, ease = @ease, interval = @interval, repetitions = @repetitions,
@@ -226,7 +247,7 @@ export const TABLES: TableSpec[] = [
       if (!r) return null
       return { ...without(r, 'id', 'sync_id'), key: k }
     },
-    put: (db, k, d) => {
+    put: (db, k, d, first) => {
       const fields = {
         name: str(d['name']),
         description: str(d['description']),
@@ -238,6 +259,31 @@ export const TABLES: TableSpec[] = [
       if (!fields.name) return 'skipped'
       const cur = db.prepare('SELECT id FROM deck_set WHERE sync_id = ?').get(k) as
         { id: number } | undefined
+      if (!cur && first && k !== 'default') {
+        // The same name on both: one set. This computer's set takes the cloud's id, and its links with it.
+        const same = db
+          .prepare('SELECT id, description FROM deck_set WHERE name = ? AND is_default = 0')
+          .get(fields.name) as { id: number; description: string } | undefined
+        if (same) {
+          db.prepare('UPDATE deck_set SET sync_id = ?, description = ? WHERE id = ?').run(
+            k,
+            same.description || fields.description,
+            same.id,
+          )
+          for (const table of ['card_set', 'set_game_progress']) {
+            db.prepare(
+              `UPDATE ${table} SET sync_id = ? || ':' || (SELECT sync_id FROM card WHERE id = ${table}.card_id)
+               WHERE set_id = ?`,
+            ).run(k, same.id)
+            db.prepare(
+              `INSERT INTO sync_journal (tbl, key, op, at)
+               SELECT '${table}', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)
+               FROM ${table} WHERE set_id = ?`,
+            ).run(same.id)
+          }
+          return 'merged'
+        }
+      }
       if (cur) {
         db.prepare(
           `UPDATE deck_set SET name = @name, description = @description, source = @source, created_at = @created_at,
