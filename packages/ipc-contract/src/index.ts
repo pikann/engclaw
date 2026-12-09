@@ -744,6 +744,21 @@ export const EngclawStatus = z
   })
   .strict()
 export type EngclawStatus = z.infer<typeof EngclawStatus>
+/** How cloud sync is going (ENGC-287). Status only: no data and no tokens cross to the renderer. */
+export const SyncStatus = z
+  .object({
+    /** `off` while signed out or not joined. */
+    state: z.enum(['off', 'idle', 'syncing', 'offline', 'error']),
+    /** When the last sync finished without an error, in ms since the epoch. */
+    lastSyncedAt: z.number().nullable(),
+    /** Changes on this computer that are not in the cloud yet. */
+    pending: z.number(),
+    error: z.enum(['NETWORK', 'AUTH', 'QUOTA', 'BUSY', 'FAILED']).nullable(),
+    /** Which limit of the plan is full, with its value. */
+    quota: z.object({ limit: z.string(), max: z.number() }).nullable(),
+  })
+  .strict()
+export type SyncStatus = z.infer<typeof SyncStatus>
 export const EngclawErrorCode = z.enum([
   'NOT_CONFIGURED',
   'SECURE_STORAGE_UNAVAILABLE',
@@ -2289,6 +2304,9 @@ export const IPC = {
   engclawResendCode: 'engclaw:resendCode',
   engclawForgotPassword: 'engclaw:forgotPassword',
   engclawResetPassword: 'engclaw:resetPassword',
+  syncStatus: 'sync:status',
+  syncNow: 'sync:now',
+  syncChanged: 'sync:changed',
   agentSend: 'agent:send',
   agentCancel: 'agent:cancel',
   agentMessages: 'agent:messages',
@@ -2532,6 +2550,9 @@ export const invokeChannels = {
   [IPC.engclawForgotPassword]: { request: EngclawEmailRequest, response: EngclawFlowResult },
   /** Sets the new password with the emailed code, then signs in. */
   [IPC.engclawResetPassword]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
+  [IPC.syncStatus]: { request: noArgs, response: SyncStatus },
+  /** Runs a sync now and answers when it is over. */
+  [IPC.syncNow]: { request: noArgs, response: SyncStatus },
   /** Starts a streamed reply; deltas arrive on `agent:event`. Refuses (BUSY) while one is running. */
   [IPC.agentSend]: { request: AgentSendRequest, response: AgentSendResult },
   [IPC.agentCancel]: { request: AgentCancelRequest, response: z.null() },
@@ -2631,6 +2652,7 @@ export const invokeChannels = {
 export const eventChannels = {
   [IPC.dictionaryPackProgress]: ModelProgress,
   [IPC.quickAccessChanged]: QuickAccessState,
+  [IPC.syncChanged]: SyncStatus,
   [IPC.appNavigate]: AppNavigateEvent,
   [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
@@ -2801,6 +2823,11 @@ export interface EngclawApi {
     resendCode(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
     forgotPassword(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
     resetPassword(req: z.infer<typeof EngclawConfirmRequest>): Promise<EngclawFlowResult>
+  }
+  sync: {
+    status(): Promise<SyncStatus>
+    syncNow(): Promise<SyncStatus>
+    onChanged(cb: (status: SyncStatus) => void): () => void
   }
   agent: {
     send(req: AgentSendRequest): Promise<AgentSendResult>

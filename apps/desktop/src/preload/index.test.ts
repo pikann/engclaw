@@ -51,6 +51,7 @@ describe('preload bridge', () => {
       'quick',
       'settings',
       'sounds',
+      'sync',
       'transcript',
       'translate',
       'tts',

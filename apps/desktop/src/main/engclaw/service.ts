@@ -36,6 +36,17 @@ export interface ServiceDeps {
 /** Renew this long before the ID token expires. */
 const SKEW_MS = 60_000
 
+const claimOf = (idToken: string, claim: 'email' | 'sub'): string | null => {
+  try {
+    const payload = JSON.parse(
+      Buffer.from(idToken.split('.')[1] ?? '', 'base64url').toString('utf8'),
+    ) as Record<string, unknown>
+    return typeof payload[claim] === 'string' ? (payload[claim] as string) : null
+  } catch {
+    return null
+  }
+}
+
 const emailOf = (idToken: string): string | null => {
   try {
     const payload = JSON.parse(
@@ -59,6 +70,7 @@ export class EngclawAccountService {
   private email: string | null
   private entitlements: EngclawEntitlements | null = null
   private signing: AbortController | null = null
+  private readonly ended = new Set<() => void>()
   /** Bumped by sign-out and delete-all: token work that started before it must not store its result. */
   private generation = 0
   private refreshing: Promise<boolean | 'network'> | null = null
@@ -222,7 +234,34 @@ export class EngclawAccountService {
     this.forget()
   }
 
+  /** Called when the session ends: sign-out, delete-all, or a refresh token that was refused. */
+  onSessionEnd(fn: () => void): void {
+    this.ended.add(fn)
+  }
+
+  /** The account's id (the `sub` of its ID token), while signed in; what the cloud copy belongs to. */
+  accountId(): string | null {
+    return this.idToken ? claimOf(this.idToken.value, 'sub') : null
+  }
+
+  /** What the sync client needs: where the API is and how to authenticate; null while signed out. */
+  cloudApi(): {
+    apiBase: string
+    token: () => Promise<string | null>
+    renew: () => Promise<string | null>
+  } | null {
+    const ai = this.aiProvider()
+    const { config } = this.deps
+    if (!ai || !config) return null
+    return {
+      apiBase: config.apiBase,
+      token: ai.auth,
+      renew: () => ai.refresh().catch(() => null),
+    }
+  }
+
   private forget(): void {
+    for (const fn of this.ended) fn()
     this.idToken = null
     this.email = null
     this.entitlements = null

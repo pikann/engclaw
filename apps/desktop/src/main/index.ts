@@ -26,6 +26,7 @@ import type { ProviderConfig } from './llm/provider'
 import { LlmProviderResolver } from './llm/resolver'
 import { registerLlmHandlers } from './llm/register'
 import { registerEngclawHandlers } from './engclaw/register'
+import { registerSync } from './sync/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
@@ -238,6 +239,7 @@ void app.whenReady().then(async () => {
     engclaw: () => engclawAccount.aiProvider(),
   })
   const providerConfig = (): ProviderConfig | null => resolver().resolve()
+  registerSync(store, engclawAccount)
   const chineseDictionary = new ChineseDictionary(() =>
     readCedict(
       app.isPackaged

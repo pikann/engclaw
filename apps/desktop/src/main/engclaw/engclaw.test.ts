@@ -496,6 +496,20 @@ describe('EngclawAccountService', () => {
     expect(service.status().state).toBe('signed-in')
   })
 
+  it('tells the sync engine the account, the API and when the session ends', async () => {
+    const { service } = setup()
+    expect(service.cloudApi()).toBeNull()
+    expect(service.accountId()).toBeNull()
+    let ended = 0
+    service.onSessionEnd(() => ended++)
+    await service.signIn()
+    expect(service.cloudApi()?.apiBase).toBe('https://api.test.engclaw.org/v1')
+    expect(await service.cloudApi()?.token()).toMatch(/^h\./)
+    await service.signOut()
+    expect(ended).toBe(1)
+    expect(service.cloudApi()).toBeNull()
+  })
+
   it('sign-out and clear remove the stored token', async () => {
     const { service, f } = setup()
     await service.signIn()

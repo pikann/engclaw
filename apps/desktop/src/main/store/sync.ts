@@ -96,6 +96,24 @@ export class SyncStore {
     return rows
   }
 
+  /** The `table:key` of every row with a change not yet pushed. */
+  pendingKeys(): Set<string> {
+    const rows = this.db.prepare('SELECT DISTINCT tbl, key FROM sync_journal').all() as {
+      tbl: string
+      key: string
+    }[]
+    return new Set(rows.map((r) => `${r.tbl}\u0000${r.key}`))
+  }
+
+  /** Records a change of a row that a pulled change altered (a merge), so that the merged result is pushed. */
+  touch(table: string, key: string): void {
+    this.db
+      .prepare(
+        `INSERT INTO sync_journal (tbl, key, op, at) VALUES (?, ?, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER))`,
+      )
+      .run(table, key)
+  }
+
   pendingCount(): number {
     return (
       this.db

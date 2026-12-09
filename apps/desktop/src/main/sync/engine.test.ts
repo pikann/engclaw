@@ -1,0 +1,469 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { openStore, type Store } from '../store'
+import { SyncClient } from './client'
+import { SyncEngine, type SyncStatus } from './engine'
+import { SYNCED_SETTINGS, wireKey } from './tables'
+
+/** The sync API as engclaw-infra serves it, in memory: a sequence, an epoch, entities, and the same limits. */
+class FakeCloud {
+  epoch = 1
+  head = 0
+  items = new Map<
+    string,
+    { seq: number; table: string; key: string; deleted: boolean; data?: unknown }
+  >()
+  calls: string[] = []
+  /** Fails the call with this status when it returns one. */
+  fail:
+    | ((
+        call: string,
+      ) => { status: number; body?: unknown; headers?: Record<string, string> } | null)
+    | null = null
+
+  fetch = async (url: string, init: RequestInit): Promise<Response> => {
+    const u = new URL(url)
+    const route = `${init.method} ${u.pathname.replace('/v1', '')}`
+    this.calls.push(route)
+    const failure = this.fail?.(route)
+    if (failure)
+      return new Response(JSON.stringify(failure.body ?? {}), {
+        status: failure.status,
+        headers: failure.headers,
+      })
+    const json = (body: unknown, status = 200): Response =>
+      new Response(JSON.stringify(body), { status })
+    if (route === 'POST /sync/push') {
+      const { changes } = JSON.parse(String(init.body)) as {
+        changes: { table: string; key: string; deleted?: boolean; data?: unknown }[]
+      }
+      if (changes.length > 99) return json({ error: { code: 'BAD_REQUEST' } }, 400)
+      for (const c of changes) {
+        if (!/^[A-Za-z0-9._:@+-]{1,128}$/.test(c.key))
+          return json({ error: { code: 'BAD_REQUEST' } }, 400)
+        this.head++
+        this.items.set(`${c.table}#${c.key}`, {
+          seq: this.head,
+          table: c.table,
+          key: c.key,
+          deleted: c.deleted === true,
+          data: c.deleted ? undefined : c.data,
+        })
+      }
+      return json({ epoch: this.epoch, head: this.head, accepted: changes.length })
+    }
+    if (route === 'GET /sync/pull') {
+      const since = Number(u.searchParams.get('since'))
+      const limit = Number(u.searchParams.get('limit'))
+      const all = [...this.items.values()]
+        .filter((i) => i.seq > since)
+        .sort((a, b) => a.seq - b.seq)
+      const page = all.slice(0, limit)
+      return json({
+        epoch: this.epoch,
+        head: this.head,
+        changes: page.map((i) => ({
+          table: i.table,
+          key: i.key,
+          seq: i.seq,
+          ...(i.deleted ? { deleted: true } : { data: i.data }),
+        })),
+        nextSeq: page.length ? page[page.length - 1]!.seq : since,
+        more: all.length > limit,
+      })
+    }
+    if (route === 'DELETE /sync') {
+      this.items.clear()
+      this.epoch++
+      this.head = 0
+      return json({ epoch: this.epoch, head: this.head })
+    }
+    return json({}, 404)
+  }
+}
+
+interface Device {
+  store: Store
+  engine: SyncEngine
+  statuses: SyncStatus[]
+  timers: { fn: () => void; ms: number }[]
+}
+
+function device(cloud: FakeCloud, opts: { tracking?: boolean; skip?: string[] } = {}): Device {
+  const store = openStore(':memory:')
+  const statuses: SyncStatus[] = []
+  const timers: Device['timers'] = []
+  if (opts.tracking !== false) store.sync.startTracking('acct', 1)
+  const engine = new SyncEngine({
+    db: store.db,
+    sync: store.sync,
+    client: new SyncClient({
+      apiBase: 'https://api.test/v1',
+      fetch: cloud.fetch,
+      token: async () => 'token',
+      renew: async () => 'token2',
+    }),
+    skip: () => new Set(opts.skip ?? []),
+    onStatus: (s) => statuses.push(s),
+    now: () => 1_000_000,
+    setTimer: (fn, ms) => {
+      const t = { fn, ms }
+      timers.push(t)
+      return t
+    },
+    clearTimer: (t) => {
+      const i = timers.indexOf(t as (typeof timers)[number])
+      if (i >= 0) timers.splice(i, 1)
+    },
+  })
+  return { store, engine, statuses, timers }
+}
+
+const cards = (d: Device) =>
+  d.store.db.prepare('SELECT text, due, sync_id FROM card ORDER BY text').all() as {
+    text: string
+    due: number
+    sync_id: string
+  }[]
+
+const start = (d: Device) => {
+  d.engine.start()
+  d.timers.length = 0
+}
+const sync = (d: Device) => d.engine.syncNow()
+
+describe('sync engine', () => {
+  let cloud: FakeCloud
+  let a: Device
+  let b: Device
+  beforeEach(() => {
+    cloud = new FakeCloud()
+    a = device(cloud)
+    b = device(cloud)
+    start(a)
+    start(b)
+  })
+  afterEach(() => {
+    a.store.db.close()
+    b.store.db.close()
+  })
+
+  it('a signed-out profile never touches the network', async () => {
+    const off = device(cloud, { tracking: false })
+    off.store.deck.addCard({ text: 'quiet', kind: 'word', language: 'en' })
+    off.engine.start()
+    expect(await off.engine.syncNow()).toMatchObject({ state: 'off', pending: 0 })
+    expect(cloud.calls).toEqual([])
+    off.store.db.close()
+  })
+
+  it('moves cards, reviews, sets and progress from one computer to another, without an echo', async () => {
+    const { card } = a.store.deck.addCard({ text: 'water', kind: 'word', language: 'en' })
+    a.store.deck.review(card.id, 'good')
+    const set = a.store.deck.createSet({ name: 'Trip' })
+    a.store.deck.addToSet([card.id], set.id)
+    await sync(a)
+    expect(a.store.sync.pendingCount()).toBe(0)
+
+    await sync(b)
+    expect(cards(b).map((c) => c.text)).toEqual(['water'])
+    expect(cards(b)[0]!.sync_id).toBe(cards(a)[0]!.sync_id)
+    expect(b.store.db.prepare('SELECT COUNT(*) n FROM review_log').get()).toEqual({ n: 1 })
+    expect(
+      b.store.db
+        .prepare(
+          'SELECT d.name FROM card_set l JOIN deck_set d ON d.id = l.set_id WHERE d.is_default = 0',
+        )
+        .all(),
+    ).toEqual([{ name: 'Trip' }])
+    // What arrived is not sent back.
+    expect(b.store.sync.pendingCount()).toBe(0)
+    const before = cloud.head
+    await sync(b)
+    expect(cloud.head).toBe(before)
+    expect(b.engine.status()).toMatchObject({ state: 'idle', lastSyncedAt: 1_000_000, error: null })
+  })
+
+  it('records: the later accepted change wins on both computers', async () => {
+    a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
+    await sync(a)
+    await sync(b)
+    const id = (d: Device) => cards(d)[0]!.sync_id
+    expect(id(a)).toBe(id(b))
+    const edit = (d: Device, meaning: string) =>
+      d.store.deck.updateCard(d.store.deck.cards()[0]!.id, { meaning })
+    edit(a, 'from a')
+    edit(b, 'from b')
+    await sync(a) // accepted first
+    await sync(b) // accepted second, wins
+    await sync(a)
+    const meaning = (d: Device) => d.store.deck.cards()[0]!.meaning
+    expect(meaning(a)).toBe('from b')
+    expect(meaning(b)).toBe('from b')
+  })
+
+  it('an edit made here and not yet sent is not undone by an older copy coming back', async () => {
+    a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
+    await sync(a)
+    await sync(b)
+    a.store.deck.updateCard(a.store.deck.cards()[0]!.id, { meaning: 'first' })
+    await sync(a)
+    // b edits, and a pull that carries a's older change arrives before b's push.
+    b.store.deck.updateCard(b.store.deck.cards()[0]!.id, { meaning: 'newer on b' })
+    await sync(b)
+    await sync(a)
+    expect(b.store.deck.cards()[0]!.meaning).toBe('newer on b')
+    expect(a.store.deck.cards()[0]!.meaning).toBe('newer on b')
+  })
+
+  it('logs: every row from both computers ends up on both, once', async () => {
+    const ca = a.store.deck.addCard({ text: 'one', kind: 'word', language: 'en' }).card
+    const cb = b.store.deck.addCard({ text: 'two', kind: 'word', language: 'en' }).card
+    a.store.deck.review(ca.id, 'good')
+    b.store.deck.review(cb.id, 'easy')
+    await sync(a)
+    await sync(b)
+    await sync(a)
+    await sync(b)
+    for (const d of [a, b]) {
+      expect(d.store.db.prepare('SELECT COUNT(*) n FROM review_log').get()).toEqual({ n: 2 })
+      expect(cards(d).map((c) => c.text)).toEqual(['one', 'two'])
+    }
+    expect(cloud.head).toBeLessThan(30)
+  })
+
+  it('progress: the best of both is kept, and sent back to the one that was behind', async () => {
+    const insert = (d: Device, stars: number, attempts: number) =>
+      d.store.db
+        .prepare(
+          `INSERT INTO game_progress (chapter_order, stars, avg_score, best_score, attempts, first_passed_at, last_passed_at)
+           VALUES (1, ?, 70, 80, ?, 100, 200)`,
+        )
+        .run(stars, attempts)
+    insert(a, 2, 5)
+    insert(b, 3, 2)
+    await sync(a)
+    await sync(b)
+    await sync(a)
+    const read = (d: Device) =>
+      d.store.db.prepare('SELECT stars, attempts FROM game_progress').get()
+    expect(read(a)).toEqual({ stars: 3, attempts: 5 })
+    expect(read(b)).toEqual({ stars: 3, attempts: 5 })
+  })
+
+  it('deletes: a removal reaches the other computer, and a later edit brings the card back', async () => {
+    a.store.deck.addCard({ text: 'gone', kind: 'word', language: 'en' })
+    a.store.deck.addCard({ text: 'kept', kind: 'word', language: 'en' })
+    await sync(a)
+    await sync(b)
+    a.store.deck.deleteCard(a.store.deck.cards().find((c) => c.text === 'gone')!.id)
+    await sync(a)
+    await sync(b)
+    expect(cards(b).map((c) => c.text)).toEqual(['kept'])
+
+    // b edits the card a deleted, after the delete reached it: the edit is the later word.
+    b.store.deck.addCard({ text: 'gone', kind: 'word', language: 'en' })
+    await sync(b)
+    await sync(a)
+    expect(cards(a).map((c) => c.text)).toEqual(['gone', 'kept'])
+  })
+
+  it('settings: only the preferences that follow a person are taken from the cloud', async () => {
+    const key = wireKey('llmSource')
+    cloud.items.set(`settings#${key}`, {
+      seq: ++cloud.head,
+      table: 'settings',
+      key,
+      deleted: false,
+      data: { key: 'llmSource', value: '"custom"' },
+    })
+    cloud.items.set('settings#theme', {
+      seq: ++cloud.head,
+      table: 'settings',
+      key: 'theme',
+      deleted: false,
+      data: { key: 'theme', value: '"dark"' },
+    })
+    await sync(a)
+    const get = (k: string) => a.store.db.prepare('SELECT value FROM settings WHERE key = ?').get(k)
+    expect(get('theme')).toEqual({ value: '"dark"' })
+    expect(get('llmSource')).toBeUndefined()
+  })
+
+  it('names a card whose text the server cannot hold as a key by its hash', async () => {
+    const text = 'a very long phrase, with commas and spaces and more '.repeat(5)
+    a.store.deck.addCard({ text, kind: 'phrase', language: 'en' })
+    await sync(a) // the fake server refuses a key outside [A-Za-z0-9._:@+-]{1,128}
+    expect(a.engine.status().error).toBeNull()
+    await sync(b)
+    expect(cards(b).map((c) => c.text)).toEqual([text.trim()])
+    // ...and a delete finds it again by the same hash.
+    a.store.deck.deleteCard(a.store.deck.cards().find((c) => c.text === text.trim())!.id)
+    await sync(a)
+    await sync(b)
+    expect(cards(b)).toEqual([])
+  })
+
+  it('pushes in batches the server accepts', async () => {
+    for (let i = 0; i < 250; i++)
+      a.store.deck.addCard({ text: `w${i}`, kind: 'word', language: 'en' })
+    await sync(a)
+    expect(cloud.calls.filter((c) => c === 'POST /sync/push').length).toBeGreaterThanOrEqual(3)
+    await sync(b)
+    expect(cards(b)).toHaveLength(250)
+  })
+
+  it('resumes after being stopped half way: nothing lost, nothing sent twice that matters', async () => {
+    for (let i = 0; i < 250; i++)
+      a.store.deck.addCard({ text: `w${i}`, kind: 'word', language: 'en' })
+    const before = a.store.sync.pendingCount()
+    let pushes = 0
+    cloud.fail = (call) => (call === 'POST /sync/push' && ++pushes === 2 ? { status: 500 } : null)
+    await sync(a)
+    // The first batch is in, the second failed: the rest is still pending, and a retry is scheduled.
+    expect(a.engine.status().error).toBe('BUSY')
+    expect(a.store.sync.pendingCount()).toBeGreaterThan(0)
+    expect(a.store.sync.pendingCount()).toBeLessThan(before)
+    expect(a.timers.length).toBe(1)
+    cloud.fail = null
+    // A new process: a fresh engine on the same database continues.
+    const again = new SyncEngine({
+      db: a.store.db,
+      sync: a.store.sync,
+      client: new SyncClient({
+        apiBase: 'https://api.test/v1',
+        fetch: cloud.fetch,
+        token: async () => 't',
+        renew: async () => 't',
+      }),
+      setTimer: () => 0,
+      clearTimer: () => undefined,
+    })
+    again.start()
+    await again.syncNow()
+    expect(a.store.sync.pendingCount()).toBe(0)
+    await sync(b)
+    expect(cards(b)).toHaveLength(250)
+  })
+
+  it('resumes a pull from the stored position, page by page', async () => {
+    for (let i = 0; i < 450; i++)
+      a.store.deck.addCard({ text: `w${i}`, kind: 'word', language: 'en' })
+    await sync(a)
+    let pulls = 0
+    cloud.fail = (call) => (call === 'GET /sync/pull' && ++pulls === 2 ? { status: 503 } : null)
+    await sync(b)
+    expect(b.engine.status().error).toBe('BUSY')
+    const half = cards(b).length
+    expect(half).toBeGreaterThan(0)
+    expect(half).toBeLessThan(450)
+    expect(b.store.sync.state().pulledSeq).toBeGreaterThan(0)
+    cloud.fail = null
+    await sync(b)
+    expect(cards(b)).toHaveLength(450)
+    expect(b.engine.status().error).toBeNull()
+  })
+
+  it('goes offline, keeps the changes, and catches up with a growing wait', async () => {
+    a.store.deck.addCard({ text: 'later', kind: 'word', language: 'en' })
+    cloud.fail = () => ({ status: 503, headers: { 'retry-after': '2' } })
+    await sync(a)
+    expect(a.engine.status()).toMatchObject({ state: 'error', error: 'BUSY' })
+    expect(a.timers.map((t) => t.ms)).toEqual([5000])
+    await sync(a)
+    expect(a.timers.map((t) => t.ms)).toEqual([10_000])
+    cloud.fail = null
+    await sync(a)
+    expect(a.engine.status()).toMatchObject({ state: 'idle', error: null, pending: 0 })
+    expect(a.timers).toEqual([])
+    await sync(b)
+    expect(cards(b).map((c) => c.text)).toEqual(['later'])
+  })
+
+  it('reports a network failure as offline', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    const dead = new SyncEngine({
+      db: a.store.db,
+      sync: a.store.sync,
+      client: new SyncClient({
+        apiBase: 'https://api.test/v1',
+        fetch: () => Promise.reject(new Error('offline')),
+        token: async () => 't',
+        renew: async () => 't',
+      }),
+      setTimer: () => 0,
+      clearTimer: () => undefined,
+    })
+    dead.start()
+    expect(await dead.syncNow()).toMatchObject({ state: 'offline', error: 'NETWORK' })
+    expect(a.store.sync.pendingCount()).toBeGreaterThan(0)
+  })
+
+  it('stops for a refused sign-in or a full plan, and says which', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    cloud.fail = () => ({ status: 401 })
+    await sync(a)
+    expect(a.engine.status()).toMatchObject({ state: 'error', error: 'AUTH' })
+    expect(a.timers).toEqual([])
+    cloud.fail = () => ({
+      status: 413,
+      body: {
+        error: { code: 'SYNC_QUOTA_EXCEEDED', details: { limit: 'sync.items', max: 20000 } },
+      },
+    })
+    await sync(a)
+    expect(a.engine.status()).toMatchObject({
+      error: 'QUOTA',
+      quota: { limit: 'sync.items', max: 20000 },
+    })
+    expect(a.timers).toEqual([])
+    // Nothing is lost: the changes wait.
+    expect(a.store.sync.pendingCount()).toBeGreaterThan(0)
+  })
+
+  it('starts over when the cloud copy was erased: this computer sends everything again', async () => {
+    a.store.deck.addCard({ text: 'mine', kind: 'word', language: 'en' })
+    await sync(a)
+    await sync(b)
+    cloud.items.clear()
+    cloud.epoch = 2
+    cloud.head = 0
+    await sync(b)
+    expect(cloud.items.size).toBeGreaterThan(0)
+    await sync(a)
+    expect(cards(a).map((c) => c.text)).toEqual(['mine'])
+    expect(b.store.sync.state().epoch).toBe(2)
+  })
+
+  it('changes made here wait out a burst, and one request while a run goes makes one more run', async () => {
+    a.engine.changed()
+    a.engine.changed()
+    expect(a.timers).toHaveLength(1)
+    expect(a.timers[0]!.ms).toBe(5000)
+  })
+
+  it('stop() ends it: nothing is sent after sign-out', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    a.engine.stop()
+    a.store.sync.stopTracking()
+    const calls = cloud.calls.length
+    expect(await a.engine.syncNow()).toMatchObject({ state: 'off' })
+    expect(cloud.calls.length).toBe(calls)
+  })
+})
+
+describe('synced settings', () => {
+  it('are the settings the database triggers journal, no more and no fewer', () => {
+    const store = openStore(':memory:')
+    store.sync.startTracking('acct', 1)
+    const keys = [...SYNCED_SETTINGS, 'onboarding', 'llmSource', 'checkForUpdates']
+    for (const k of keys)
+      store.db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(k, '1')
+    const journaled = store.sync
+      .pending(100)
+      .filter((e) => e.table === 'settings')
+      .map((e) => e.key)
+      .sort()
+    expect(journaled).toEqual([...SYNCED_SETTINGS].sort())
+    store.db.close()
+  })
+})

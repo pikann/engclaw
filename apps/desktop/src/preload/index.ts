@@ -133,6 +133,11 @@ const api: EngclawApi = {
     forgotPassword: (req) => invoke(IPC.engclawForgotPassword, req),
     resetPassword: (req) => invoke(IPC.engclawResetPassword, req),
   },
+  sync: {
+    status: () => invoke(IPC.syncStatus),
+    syncNow: () => invoke(IPC.syncNow),
+    onChanged: (cb) => subscribe(IPC.syncChanged, cb),
+  },
   agent: {
     send: (req) => invoke(IPC.agentSend, req),
     cancel: (req) => invoke(IPC.agentCancel, req),
