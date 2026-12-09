@@ -101,6 +101,13 @@ export class SyncEngine {
    */
   async join(accountId: string, backup: () => Promise<void>): Promise<SyncFailure | null> {
     const { sync, client, db } = this.deps
+    const was = sync.state()
+    // Already joined with this account and merged: joining again would only redo the merge and bring back what was
+    // deleted since. Sync as usual instead.
+    if (was.tracking && was.accountId === accountId && !was.merging) {
+      this.start()
+      return null
+    }
     const status = await client.status()
     if (!status.ok) return status
     // A computer with nothing on it has nothing to lose.
@@ -226,7 +233,8 @@ export class SyncEngine {
   private async cycle(): Promise<void> {
     this.state = 'syncing'
     this.emit()
-    const failure = await this.sync()
+    // A change that cannot be applied or sent is a failure to report and to retry, not a run that never ends.
+    const failure = await this.sync().catch((): SyncFailure => ({ code: 'FAILED', status: 0 }))
     if (this.stopped) return
     if (!failure) {
       this.failures = 0
@@ -354,7 +362,8 @@ export class SyncEngine {
           const result: Applied = spec.put(db, key, data, first)
           if (result === 'merged' || result === 'kept') merged.push({ table: c.table, key })
           // Taken as the cloud has it: this computer has nothing more to say about it.
-          else if (first && result === 'put') sync.settle(c.table, key)
+          else if (first && (result === 'put' || (spec.kind === 'log' && result === 'skipped')))
+            sync.settle(c.table, key)
           // An attempt that has a recording in the cloud (its row says so) and none here.
           if (c.table === 'attempts' && data['has_audio'] === 1)
             this.deps.recordings?.noteRemote(key)

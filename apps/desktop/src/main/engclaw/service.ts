@@ -255,8 +255,13 @@ export class EngclawAccountService {
     if (!ai || !config) return null
     return {
       apiBase: config.apiBase,
-      token: ai.auth,
-      renew: () => ai.refresh().catch(() => null),
+      // A renewal that failed on the network is not a refused sign-in: it throws, and the client reports NETWORK.
+      token: async () => {
+        const token = await ai.auth()
+        if (token === null && this.deps.store.load() !== null) throw new Error('network')
+        return token
+      },
+      renew: () => ai.refresh(),
     }
   }
 

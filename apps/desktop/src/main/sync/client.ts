@@ -122,7 +122,13 @@ export class SyncClient {
 
   private async call<T>(method: string, path: string, body?: unknown): Promise<SyncResult<T>> {
     const base = typeof this.deps.apiBase === 'function' ? this.deps.apiBase() : this.deps.apiBase
-    let token = base ? await this.deps.token() : null
+    let token: string | null
+    try {
+      token = base ? await this.deps.token() : null
+    } catch {
+      // The sign-in is intact but could not be renewed just now: the network, not the person, is the problem.
+      return { ok: false, code: 'NETWORK' }
+    }
     if (base === null || base === '' || token === null) return { ok: false, code: 'AUTH' }
     for (let attempt = 0; attempt < 2; attempt++) {
       let res: Response

@@ -80,14 +80,24 @@ export class RecordingSync {
   private async download(): Promise<{ count: number; failure: SyncFailure | null }> {
     const { db, sync, client, audioDir } = this.deps
     const due = db
-      .prepare("SELECT attempt_id AS id FROM sync_recording WHERE state = 'remote' LIMIT ?")
+      // The ones asked about longest ago first: recordings that never come (the other computer kept it, or skipped it)
+      // must not fill every batch and starve those that do.
+      .prepare(
+        "SELECT attempt_id AS id FROM sync_recording WHERE state = 'remote' ORDER BY tried_at, attempt_id LIMIT ?",
+      )
       .all(BATCH) as { id: string }[]
     let count = 0
     for (const { id } of due) {
       const link = await client.downloadUrl(id)
       if (!link.ok) {
         // Not uploaded yet by the computer that made it: try again on a later sync.
-        if (link.code === 'FAILED' && link.status === 404) continue
+        if (link.code === 'FAILED' && link.status === 404) {
+          db.prepare('UPDATE sync_recording SET tried_at = ? WHERE attempt_id = ?').run(
+            Date.now(),
+            id,
+          )
+          continue
+        }
         return { count, failure: link }
       }
       const blob = await client.getBlob(link.value)

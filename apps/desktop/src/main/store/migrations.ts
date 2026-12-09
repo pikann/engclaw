@@ -268,7 +268,8 @@ export const MIGRATIONS: readonly string[] = [
    INSERT INTO sync_state (id, device_id) VALUES (1, lower(hex(randomblob(16))));
    CREATE TABLE sync_recording (
      attempt_id  TEXT PRIMARY KEY,
-     state       TEXT NOT NULL CHECK (state IN ('uploaded', 'remote', 'skipped'))
+     state       TEXT NOT NULL CHECK (state IN ('uploaded', 'remote', 'skipped')),
+     tried_at    INTEGER NOT NULL DEFAULT 0
    );
    CREATE TABLE sync_journal (
      seq  INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -285,6 +286,10 @@ export const MIGRATIONS: readonly string[] = [
    ALTER TABLE card_set ADD COLUMN sync_id TEXT;
    ALTER TABLE set_game_progress ADD COLUMN sync_id TEXT;
    UPDATE card SET sync_id = kind || ':' || language || ':' || text;
+   -- A ':' in a language can make two different cards name alike: the later one gets a random id.
+   UPDATE card SET sync_id = lower(hex(randomblob(16))) WHERE rowid IN (
+     SELECT c.rowid FROM card c WHERE EXISTS (SELECT 1 FROM card d WHERE d.sync_id = c.sync_id AND d.rowid < c.rowid));
+   CREATE INDEX card_fold ON card (kind, language, lower(text));
    UPDATE deck_set SET sync_id = CASE WHEN is_default = 1 THEN 'default' ELSE lower(hex(randomblob(16))) END;
    UPDATE review_log SET sync_id = COALESCE((SELECT sync_id FROM card WHERE id = review_log.card_id) || '@' || reviewed_at, lower(hex(randomblob(16))));
    UPDATE quiz_log SET sync_id = lower(hex(randomblob(16)));

@@ -127,7 +127,11 @@ function progressTable(
     read: (db, k) => {
       const row = locate(db, k)
       return row
-        ? { ...toWire(db, row), ...Object.fromEntries(PROGRESS.map((c) => [c, row[c]])) }
+        ? {
+            ...toWire(db, row),
+            ...Object.fromEntries(PROGRESS.map((c) => [c, row[c]])),
+            key: k,
+          }
         : null
     },
     put: (db, k, data) => {
@@ -144,7 +148,7 @@ function progressTable(
       db.prepare(
         `INSERT INTO ${name} (${cols.join(', ')}${name === 'set_game_progress' ? ', sync_id' : ''})
          VALUES (${cols.map((c) => '@' + c).join(', ')}${name === 'set_game_progress' ? ', @sync_id' : ''})
-         ON CONFLICT(${keyCols.map((c) => c.col).join(', ')}) DO UPDATE SET ${PROGRESS.map((c) => `${c} = excluded.${c}`).join(', ')}`,
+         ON CONFLICT(${keyCols.map((c) => c.col).join(', ')}) DO UPDATE SET ${PROGRESS.map((c) => `${c} = excluded.${c}`).join(', ')}${name === 'set_game_progress' ? ', sync_id = excluded.sync_id' : ''}`,
       ).run({ ...values, sync_id: k })
       return cur && sameProgress(toProgress(cur), merged) ? 'skipped' : 'merged'
     },
@@ -156,6 +160,51 @@ function progressTable(
       return true
     },
   }
+}
+
+const CARD_COLUMNS = `text = @text, kind = @kind, language = @language, meaning = @meaning, note = @note, ipa = @ipa,
+  examples = @examples, ease = @ease, interval = @interval, repetitions = @repetitions, lapses = @lapses, due = @due,
+  added_at = @added_at, last_reviewed_at = @last_reviewed_at, sync_id = @sync_id`
+
+const writeCard = (db: Db, id: number, key: string, fields: Row): void => {
+  db.prepare(`UPDATE card SET ${CARD_COLUMNS} WHERE id = @id`).run({ ...fields, sync_id: key, id })
+}
+
+const journal = (db: Db, table: string, key: string, op: 'put' | 'delete'): void => {
+  db.prepare(
+    `INSERT INTO sync_journal (tbl, key, op, at)
+     VALUES (?, ?, ?, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER))`,
+  ).run(table, key, op)
+}
+
+/** Folds a card into another one that is the same word: its sets, progress and history move over; it is deleted. */
+function foldCard(db: Db, fromId: number, fromKey: string, intoId: number, intoKey: string): void {
+  db.prepare(
+    `INSERT OR IGNORE INTO card_set (card_id, set_id, added_at, sync_id)
+     SELECT ?, l.set_id, l.added_at, (SELECT sync_id FROM deck_set WHERE id = l.set_id) || ':' || ?
+     FROM card_set l WHERE l.card_id = ?`,
+  ).run(intoId, intoKey, fromId)
+  db.prepare(
+    `INSERT OR IGNORE INTO set_game_progress (set_id, card_id, stars, avg_score, best_score, attempts, first_passed_at,
+       last_passed_at, sync_id)
+     SELECT p.set_id, ?, p.stars, p.avg_score, p.best_score, p.attempts, p.first_passed_at, p.last_passed_at,
+       (SELECT sync_id FROM deck_set WHERE id = p.set_id) || ':' || ?
+     FROM set_game_progress p WHERE p.card_id = ?`,
+  ).run(intoId, intoKey, fromId)
+  for (const table of ['card_set', 'set_game_progress']) {
+    const keys = db.prepare(`SELECT sync_id FROM ${table} WHERE card_id = ?`).all(intoId) as {
+      sync_id: string
+    }[]
+    for (const { sync_id } of keys) journal(db, table, sync_id, 'put')
+    db.prepare(`DELETE FROM ${table} WHERE card_id = ?`).run(fromId)
+  }
+  for (const table of ['review_log', 'quiz_log']) {
+    db.prepare(`UPDATE OR IGNORE ${table} SET card_id = ? WHERE card_id = ?`).run(intoId, fromId)
+    db.prepare(`UPDATE ${table} SET card_id = NULL WHERE card_id = ?`).run(fromId)
+  }
+  db.prepare('DELETE FROM card WHERE id = ?').run(fromId)
+  // The other computers hold this card under its old id: tell them it is gone.
+  journal(db, 'card', fromKey, 'delete')
 }
 
 export const TABLES: TableSpec[] = [
@@ -186,46 +235,63 @@ export const TABLES: TableSpec[] = [
         last_reviewed_at: nnum(d['last_reviewed_at']),
       }
       if (!fields.text) return 'skipped'
-      const same = db.prepare('SELECT id, sync_id FROM card WHERE sync_id = ?').get(k) as
+      const same = db.prepare('SELECT id FROM card WHERE sync_id = ?').get(k) as
+        { id: number } | undefined
+      // Another row that holds the same word here: the exact text first, then the same text in another case (the
+      // deck treats those as one card). `lower` is ASCII only, like the index `card_fold` that serves it.
+      const other = db
+        .prepare(
+          `SELECT id, sync_id FROM card WHERE kind = ? AND language = ? AND lower(text) = lower(?) AND id IS NOT ?
+           ORDER BY (text = ?) DESC LIMIT 1`,
+        )
+        .get(fields.kind, fields.language, fields.text, same?.id ?? -1, fields.text) as
         { id: number; sync_id: string } | undefined
-      // The same word on this computer under another id (renamed, or added before ids were shared): one card.
-      const byText =
-        same ??
-        (db
-          .prepare('SELECT id, sync_id FROM card WHERE text = ? AND kind = ? AND language = ?')
-          .get(fields.text, fields.kind, fields.language) as
-          { id: number; sync_id: string } | undefined)
-      if (byText) {
-        if (first) {
-          // The same word on both: the one that was reviewed more is kept, whichever side it is on.
-          const local = db
-            .prepare('SELECT repetitions, last_reviewed_at FROM card WHERE id = ?')
-            .get(byText.id) as { repetitions: number; last_reviewed_at: number | null }
-          const better =
-            local.repetitions !== fields.repetitions
-              ? local.repetitions > fields.repetitions
-              : (local.last_reviewed_at ?? 0) > (fields.last_reviewed_at ?? 0)
-          if (better) {
-            // Same word, same id from now on; the content here is what goes up.
-            db.prepare('UPDATE card SET sync_id = ? WHERE id = ?').run(k, byText.id)
-            return 'kept'
-          }
-        }
+      // A rename that lands on a word this computer holds under another id: the two become one card.
+      if (same && other) {
+        foldCard(db, other.id, other.sync_id, same.id, k)
+        writeCard(db, same.id, k, fields)
+        return 'merged'
+      }
+      const target = same ?? other
+      if (!target) {
         db.prepare(
-          `UPDATE card SET text = @text, kind = @kind, language = @language, meaning = @meaning, note = @note,
-             ipa = @ipa, examples = @examples, ease = @ease, interval = @interval, repetitions = @repetitions,
-             lapses = @lapses, due = @due, added_at = @added_at, last_reviewed_at = @last_reviewed_at,
-             sync_id = @sync_id WHERE id = @id`,
-        ).run({ ...fields, sync_id: k, id: byText.id })
+          `INSERT INTO card (text, kind, language, meaning, note, ipa, examples, ease, interval, repetitions, lapses,
+             due, added_at, last_reviewed_at, sync_id)
+           VALUES (@text, @kind, @language, @meaning, @note, @ipa, @examples, @ease, @interval, @repetitions, @lapses,
+             @due, @added_at, @last_reviewed_at, @sync_id)`,
+        ).run({ ...fields, sync_id: k })
         return 'put'
       }
-      db.prepare(
-        `INSERT INTO card (text, kind, language, meaning, note, ipa, examples, ease, interval, repetitions, lapses,
-           due, added_at, last_reviewed_at, sync_id)
-         VALUES (@text, @kind, @language, @meaning, @note, @ipa, @examples, @ease, @interval, @repetitions, @lapses,
-           @due, @added_at, @last_reviewed_at, @sync_id)`,
-      ).run({ ...fields, sync_id: k })
-      return 'put'
+      if (!first) {
+        writeCard(db, target.id, k, fields)
+        return 'put'
+      }
+      // First sync, the same word on both: the one reviewed more is kept, whichever side it is on, and what only
+      // the other copy has written (meaning, note, ipa, examples) is added to it, so nothing authored is lost.
+      const local = db.prepare('SELECT * FROM card WHERE id = ?').get(target.id) as Row & {
+        repetitions: number
+        last_reviewed_at: number | null
+      }
+      const localBetter =
+        local.repetitions !== fields.repetitions
+          ? local.repetitions > fields.repetitions
+          : (local.last_reviewed_at ?? 0) > (fields.last_reviewed_at ?? 0)
+      const fill = (mine: unknown, theirs: unknown, empty: unknown = null): unknown =>
+        mine !== null && mine !== undefined && mine !== '' && mine !== empty ? mine : theirs
+      const winner = localBetter ? local : fields
+      const loser = localBetter ? fields : local
+      const combined = {
+        ...(localBetter ? without(local, 'id', 'sync_id') : fields),
+        meaning: fill(winner['meaning'], loser['meaning']),
+        note: fill(winner['note'], loser['note']),
+        ipa: fill(winner['ipa'], loser['ipa']),
+        examples: fill(winner['examples'], loser['examples'], '[]') ?? '[]',
+      } as typeof fields
+      writeCard(db, target.id, k, combined)
+      const changed = (['meaning', 'note', 'ipa', 'examples'] as const).some(
+        (c) => combined[c] !== fields[c],
+      )
+      return localBetter ? 'kept' : changed ? 'merged' : 'put'
     },
     remove: (db, k) => {
       const id = idOf(db, 'card', k)
@@ -408,7 +474,19 @@ export const TABLES: TableSpec[] = [
     read: (db, k) => {
       const r = db.prepare('SELECT * FROM attempts WHERE id = ?').get(k) as Row | undefined
       if (!r) return null
-      return { ...without(r, 'id', 'set_id'), setKey: keyOf(db, 'deck_set', r['set_id']), key: k }
+      // A recording that is in the cloud, or is on its way here, is still "has audio" to the others: this computer's
+      // flag is 0 until the file arrives, and sending that would tell them there is none.
+      const known = db
+        .prepare(
+          "SELECT 1 FROM sync_recording WHERE attempt_id = ? AND state IN ('remote', 'uploaded')",
+        )
+        .get(k)
+      return {
+        ...without(r, 'id', 'set_id'),
+        has_audio: r['has_audio'] === 1 || known ? 1 : 0,
+        setKey: keyOf(db, 'deck_set', r['set_id']),
+        key: k,
+      }
     },
     put: (db, k, d) =>
       db

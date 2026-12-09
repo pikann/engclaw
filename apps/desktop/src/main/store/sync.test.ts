@@ -414,6 +414,23 @@ describe('upgrading a database that has data', () => {
   beforeEach(() => (dir = mkdtempSync(join(tmpdir(), 'engclaw-sync-upgrade-'))))
   afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
+  it('upgrades cards that would name alike (a colon in a language) without failing', () => {
+    const file = join(dir, 'engclaw.db')
+    const old = new Database(file)
+    migrate(old, MIGRATIONS.slice(0, MIGRATIONS.length - 1))
+    old.exec(`
+      INSERT INTO card (text, kind, language, ease, interval, repetitions, lapses, due, added_at)
+        VALUES ('foo', 'word', 'en:x', 2.5, 0, 0, 0, 1, 1), ('x:foo', 'word', 'en', 2.5, 0, 0, 0, 1, 1);
+    `)
+    old.close()
+    const store = openStore(file)
+    const ids = (store.db.prepare('SELECT sync_id FROM card').all() as { sync_id: string }[]).map(
+      (r) => r.sync_id,
+    )
+    expect(new Set(ids).size).toBe(2)
+    store.db.close()
+  })
+
   it('gives every existing row an id, keeps the data, and starts with no journal', () => {
     const file = join(dir, 'engclaw.db')
     const old = new Database(file)

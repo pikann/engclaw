@@ -813,3 +813,214 @@ describe('recordings', () => {
     expect(new Uint8Array(readFileSync(join(b.audioDir, 'one.wav')))).toEqual(data)
   })
 })
+
+describe('review findings', () => {
+  let cloud: FakeCloud
+  let a: Device
+  let b: Device
+  beforeEach(() => {
+    cloud = new FakeCloud()
+    a = device(cloud)
+    b = device(cloud)
+    start(a)
+    start(b)
+  })
+  afterEach(() => {
+    a.store.db.close()
+    b.store.db.close()
+  })
+
+  it('keeps set-game progress of a card whose key has to be hashed, on every computer', async () => {
+    const card = a.store.deck.addCard({ text: 'hello world', kind: 'phrase', language: 'en' }).card
+    const set = a.store.deck.createSet({ name: 'Trip' })
+    a.store.deck.addToSet([card.id], set.id)
+    a.store.db
+      .prepare(
+        `INSERT INTO set_game_progress (set_id, card_id, stars, avg_score, best_score, attempts, first_passed_at, last_passed_at, sync_id)
+         VALUES (?, ?, 2, 70, 80, 3, 100, 200, (SELECT sync_id FROM deck_set WHERE id = ?) || ':' || (SELECT sync_id FROM card WHERE id = ?))`,
+      )
+      .run(set.id, card.id, set.id, card.id)
+    await sync(a)
+    await sync(b)
+    await sync(a)
+    await sync(b)
+    for (const d of [a, b])
+      expect(d.store.db.prepare('SELECT stars, attempts FROM set_game_progress').all()).toEqual([
+        { stars: 2, attempts: 3 },
+      ])
+  })
+
+  it('a rename onto a word this computer already holds merges the two cards instead of wedging', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    await sync(a)
+    await sync(b)
+    b.store.deck.addCard({ text: 'y', kind: 'word', language: 'en' })
+    const set = b.store.deck.createSet({ name: 'Mine' })
+    b.store.deck.addToSet([b.store.deck.cards().find((c) => c.text === 'y')!.id], set.id)
+    a.store.deck.updateCard(a.store.deck.cards()[0]!.id, { text: 'y' })
+    await sync(a)
+    await sync(b)
+    await sync(a)
+    await sync(b)
+    expect(b.engine.status().error).toBeNull()
+    for (const d of [a, b]) expect(cards(d).map((c) => c.text)).toEqual(['y'])
+    // The set of the card that was folded away still holds the word.
+    expect(
+      b.store.db
+        .prepare(
+          'SELECT c.text FROM card_set l JOIN card c ON c.id = l.card_id JOIN deck_set s ON s.id = l.set_id WHERE s.name = ?',
+        )
+        .all('Mine'),
+    ).toEqual([{ text: 'y' }])
+  })
+
+  it('a change that cannot be applied is an error with a retry, not a run that never ends', async () => {
+    const broken = new SyncEngine({
+      db: a.store.db,
+      sync: a.store.sync,
+      client: {
+        status: async () => ({ ok: false, code: 'NETWORK' }),
+        push: async () => ({ ok: true, value: { epoch: 1, head: 0, accepted: 0 } }),
+        pull: async () => {
+          throw new Error('constraint')
+        },
+      } as unknown as SyncClient,
+      setTimer: (fn, ms) => a.timers.push({ fn, ms }),
+      clearTimer: () => undefined,
+    })
+    broken.start()
+    expect(await broken.syncNow()).toMatchObject({ state: 'error', error: 'FAILED' })
+    expect(a.timers.length).toBeGreaterThan(0)
+  })
+
+  it('a renewal that failed on the network is offline, not a refused sign-in', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    const eng = new SyncEngine({
+      db: a.store.db,
+      sync: a.store.sync,
+      client: new SyncClient({
+        apiBase: 'https://api.test/v1',
+        fetch: cloud.fetch,
+        token: async () => {
+          throw new Error('network')
+        },
+        renew: async () => null,
+      }),
+      setTimer: () => 0,
+      clearTimer: () => undefined,
+    })
+    eng.start()
+    expect(await eng.syncNow()).toMatchObject({ state: 'offline', error: 'NETWORK' })
+  })
+
+  it('joining again after a completed join only syncs: nothing deleted since comes back', async () => {
+    const empty = device(cloud, { tracking: false })
+    empty.store.deck.addCard({ text: 'old', kind: 'word', language: 'en' })
+    expect(await empty.engine.join('acct', async () => undefined)).toBeNull()
+    await empty.engine.syncNow()
+    expect(empty.store.sync.state().merging).toBe(false)
+    empty.store.deck.deleteCard(empty.store.deck.cards()[0]!.id)
+    await empty.engine.syncNow()
+    expect(await empty.engine.join('acct', async () => undefined)).toBeNull()
+    await empty.engine.syncNow()
+    expect(cards(empty)).toEqual([])
+    empty.store.db.close()
+  })
+
+  it('first sync: a card that differs only in case is one card, and nothing authored is lost', async () => {
+    const x = device(cloud, { tracking: false })
+    const y = device(cloud, { tracking: false })
+    x.store.deck.addCard({ text: 'Water', kind: 'word', language: 'en' })
+    x.store.db.prepare('UPDATE card SET repetitions = 5, meaning = NULL').run()
+    y.store.deck.addCard({ text: 'water', kind: 'word', language: 'en' })
+    y.store.db
+      .prepare("UPDATE card SET repetitions = 0, meaning = 'my own note', note = 'mine'")
+      .run()
+    await x.engine.join('acct', async () => undefined)
+    await x.engine.syncNow()
+    await y.engine.join('acct', async () => undefined)
+    await y.engine.syncNow()
+    await x.engine.syncNow()
+    for (const d of [x, y]) {
+      const rows = d.store.db.prepare('SELECT repetitions, meaning, note FROM card').all()
+      expect(rows).toEqual([{ repetitions: 5, meaning: 'my own note', note: 'mine' }])
+    }
+    x.store.db.close()
+    y.store.db.close()
+  })
+
+  it('a recording the origin skipped does not starve the ones that can be downloaded', async () => {
+    b.recordings.on = true
+    // 25 attempts whose rows say they have audio that was never uploaded, then one that was.
+    for (let i = 0; i < 25; i++) {
+      const id = `ghost${String(i).padStart(2, '0')}`
+      cloud.items.set(`attempts#${id}`, {
+        seq: ++cloud.head,
+        table: 'attempts',
+        key: id,
+        deleted: false,
+        data: {
+          key: id,
+          created_at: 1,
+          mode: 'sentence',
+          text: 't',
+          language: 'en',
+          score: 1,
+          errors: '[]',
+          has_audio: 1,
+        },
+      })
+    }
+    cloud.items.set('attempts#real', {
+      seq: ++cloud.head,
+      table: 'attempts',
+      key: 'real',
+      deleted: false,
+      data: {
+        key: 'real',
+        created_at: 1,
+        mode: 'sentence',
+        text: 't',
+        language: 'en',
+        score: 1,
+        errors: '[]',
+        has_audio: 1,
+      },
+    })
+    cloud.registered.add('real')
+    cloud.blobs.set('real', Uint8Array.from([1, 2, 3]))
+    await sync(b)
+    await sync(b)
+    expect(
+      (
+        b.store.db.prepare("SELECT has_audio FROM attempts WHERE id = 'real'").get() as {
+          has_audio: number
+        }
+      ).has_audio,
+    ).toBe(1)
+  })
+
+  it('a computer that has not downloaded a recording yet does not tell the cloud there is none', async () => {
+    a.recordings.on = true
+    attempt2(a, 'one')
+    await sync(a)
+    b.recordings.on = false
+    await sync(b) // the row arrives, the audio does not
+    expect(cloud.items.get('attempts#one')?.data).toMatchObject({ has_audio: 1 })
+    // b signs out and joins again: everything it holds is sent, and the row must still say there is audio.
+    b.store.sync.stopTracking()
+    expect(await b.engine.join('acct', async () => undefined)).toBeNull()
+    await sync(b)
+    expect(cloud.items.get('attempts#one')?.data).toMatchObject({ has_audio: 1 })
+  })
+})
+
+const attempt2 = (d: Device, id: string): void => {
+  d.store.db
+    .prepare(
+      `INSERT INTO attempts (id, created_at, mode, text, language, score, errors, has_audio)
+       VALUES (?, 1000, 'sentence', 'Hello there', 'en', 80, '[]', 1)`,
+    )
+    .run(id)
+  writeFileSync(join(d.audioDir, `${id}.wav`), Uint8Array.from([1, 2, 3, 4]))
+}
