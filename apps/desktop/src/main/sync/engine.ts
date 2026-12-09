@@ -1,6 +1,6 @@
 import type Database from 'better-sqlite3'
 import type { SyncStore } from '../store/sync'
-import type { SyncClient, SyncFailure } from './client'
+import type { CloudStatus, SyncClient, SyncFailure } from './client'
 import type { RecordingSync } from './recordings'
 import {
   APPLY_ORDER,
@@ -11,13 +11,6 @@ import {
   type Applied,
   type WireChange,
 } from './tables'
-
-/** How much is on one side: for the first-sync question. */
-export interface Counts {
-  cards: number
-  sets: number
-  items: number
-}
 
 export type SyncState = 'off' | 'idle' | 'syncing' | 'offline' | 'error'
 
@@ -132,40 +125,16 @@ export class SyncEngine {
     return null
   }
 
-  /** What is on each side, as counts: for the question "Combine them?". Changes nothing. */
-  async inspect(): Promise<{ cloud: Counts; local: Counts } | SyncFailure> {
-    const { client, db } = this.deps
-    const cloud: Counts = { cards: 0, sets: 0, items: 0 }
-    const live = new Map<string, string>()
-    let since = 0
-    for (;;) {
-      const res = await client.pull(since, 500)
-      if (!res.ok) return res
-      for (const c of res.value.changes) {
-        const id = `${c.table}\u0000${c.key}`
-        if (c.deleted) live.delete(id)
-        else live.set(id, c.table)
-      }
-      since = res.value.nextSeq
-      if (!res.value.more) break
-    }
-    for (const [id, table] of live) {
-      cloud.items++
-      if (table === 'card') cloud.cards++
-      // The default set exists on every computer, so it is not "a set" of the account.
-      if (table === 'deck_set' && !id.endsWith('\u0000default')) cloud.sets++
-    }
-    const count = (sql: string): number => (db.prepare(sql).get() as { n: number }).n
-    let items = 0
-    for (const t of TABLES) items += count(`SELECT COUNT(*) n FROM ${t.name}`)
-    return {
-      cloud,
-      local: {
-        cards: count('SELECT COUNT(*) n FROM card'),
-        sets: count('SELECT COUNT(*) n FROM deck_set WHERE is_default = 0'),
-        items,
-      },
-    }
+  /** How much of the plan's storage is used. */
+  async usage(): Promise<CloudStatus | SyncFailure> {
+    const res = await this.deps.client.status()
+    return res.ok ? res.value : res
+  }
+
+  /** Deletes the account's copy. Nothing on this computer changes. */
+  async eraseCloud(): Promise<SyncFailure | null> {
+    const res = await this.deps.client.erase()
+    return res.ok ? null : res
   }
 
   /** Sign-out: nothing more runs. A run in progress is let finish its step but sends nothing further. */

@@ -316,7 +316,10 @@
     },
     "setup": "Penyiapan",
     "setupHint": "Pilih lagi bahasa dan model ucapan.",
-    "setupRun": "Jalankan penyiapan lagi"
+    "setupRun": "Jalankan penyiapan lagi",
+    "deleteCloud": "Hapus juga salinan di akun saya",
+    "deleteCloudHint": "Menghapus data tersinkron dan rekaman dari akun Anda. Komputer yang masih menyimpan data ini akan mengirimnya lagi saat sinkronisasi berikutnya.",
+    "deleteSignedIn": "Anda juga akan keluar dari akun Engclaw di komputer ini."
   },
   "ds": {
     "scoreRing": "Skor {{score}} dari 100",
@@ -1670,6 +1673,37 @@
       "SESSION_EXPIRED": "Sesi Anda berakhir. Silakan masuk lagi.",
       "SERVER": "Terjadi masalah di pihak kami. Coba lagi sebentar lagi.",
       "required": "Isi kolom ini."
+    },
+    "signOutHint": "Keluar akan menghentikan sinkronisasi di komputer ini. Data Anda tetap ada di sini dan di akun Anda."
+  },
+  "sync": {
+    "title": "Sinkronisasi",
+    "now": "Sinkronkan sekarang",
+    "syncing": "Menyinkronkan…",
+    "upToDate": "Terbaru",
+    "waiting": "Menunggu dikirim: {{count}}",
+    "offline": "Offline. Perubahan Anda disimpan dan dikirim saat kembali online.",
+    "lastSynced": "Terakhir disinkronkan {{time}}",
+    "never": "Belum disinkronkan",
+    "error": {
+      "AUTH": "Masuk lagi untuk terus menyinkronkan.",
+      "QUOTA": "Penyimpanan sinkronisasi paket Anda penuh. Perubahan tetap di komputer ini sampai ada ruang.",
+      "BUSY": "Sinkronisasi sedang sibuk. Akan dicoba lagi sebentar lagi.",
+      "FAILED": "Sinkronisasi mengalami masalah. Akan dicoba lagi sebentar lagi.",
+      "NETWORK": "Tidak dapat menjangkau akun Anda. Periksa koneksi dan coba lagi."
+    },
+    "usage": "Menggunakan {{items}} dari {{maxItems}} item dan {{bytes}} dari {{maxBytes}} penyimpanan.",
+    "whatTitle": "Yang disinkronkan",
+    "what": "Kartu dan set, hasil latihan dan kalimat yang dilatih, kemajuan permainan, percakapan pelatih dan terjemahan tersimpan, serta beberapa preferensi seperti bahasa, tema, dan batas harian.",
+    "notSynced": "Tidak disinkronkan: model suara, kamus, penyedia AI Anda beserta kuncinya, dan pengaturan milik komputer ini.",
+    "privacy": "Data tersinkron Anda disimpan di akun Engclaw, terenkripsi saat transit dan saat disimpan. Tidak dienkripsi ujung ke ujung.",
+    "recordings": "Sinkronkan rekaman latihan",
+    "recordingsHint": "Mengunggah rekaman Anda (maksimal 5 MB per rekaman) agar komputer lain dapat memutarnya. Komputer ini memiliki {{size}} rekaman. Nonaktif secara default.",
+    "starting": "Menyiapkan sinkronisasi…",
+    "footer": {
+      "ok": "Tersinkron",
+      "offline": "Sinkronisasi offline",
+      "error": "Sinkronisasi perlu perhatian"
     }
   }
 }

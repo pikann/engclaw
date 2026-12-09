@@ -136,8 +136,10 @@ const api: EngclawApi = {
   sync: {
     status: () => invoke(IPC.syncStatus),
     syncNow: () => invoke(IPC.syncNow),
-    inspect: () => invoke(IPC.syncInspect),
     join: () => invoke(IPC.syncJoin),
+    usage: () => invoke(IPC.syncUsage),
+    recordings: () => invoke(IPC.syncRecordings),
+    eraseCloud: () => invoke(IPC.syncEraseCloud),
     onChanged: (cb) => subscribe(IPC.syncChanged, cb),
   },
   agent: {

@@ -328,7 +328,10 @@
     },
     "setup": "První nastavení",
     "setupHint": "Znovu vyberte jazyky a řečové modely.",
-    "setupRun": "Spustit nastavení znovu"
+    "setupRun": "Spustit nastavení znovu",
+    "deleteCloud": "Smazat také kopii na mém účtu",
+    "deleteCloudHint": "Odstraní z vašeho účtu synchronizovaná data a nahrávky. Počítač, který tato data stále má, je při další synchronizaci odešle znovu.",
+    "deleteSignedIn": "Na tomto počítači budete také odhlášeni z účtu Engclaw."
   },
   "ds": {
     "scoreRing": "Skóre {{score}} ze 100",
@@ -1757,6 +1760,37 @@
       "SESSION_EXPIRED": "Vaše relace skončila. Přihlaste se znovu.",
       "SERVER": "Na naší straně se něco pokazilo. Zkuste to za chvíli znovu.",
       "required": "Vyplňte toto pole."
+    },
+    "signOutHint": "Odhlášení zastaví synchronizaci na tomto počítači. Vaše data zůstanou zde i na vašem účtu."
+  },
+  "sync": {
+    "title": "Synchronizace",
+    "now": "Synchronizovat hned",
+    "syncing": "Synchronizace…",
+    "upToDate": "Aktuální",
+    "waiting": "Čeká na odeslání: {{count}}",
+    "offline": "Offline. Vaše změny se uchovají a odešlou, jakmile budete zpět online.",
+    "lastSynced": "Naposledy synchronizováno {{time}}",
+    "never": "Zatím nesynchronizováno",
+    "error": {
+      "AUTH": "Přihlaste se znovu, aby synchronizace mohla pokračovat.",
+      "QUOTA": "Úložiště synchronizace ve vašem tarifu je plné. Změny zůstanou na tomto počítači, dokud se neuvolní místo.",
+      "BUSY": "Synchronizace je právě zaneprázdněná. Brzy to zkusíme znovu.",
+      "FAILED": "Při synchronizaci došlo k potížím. Brzy to zkusíme znovu.",
+      "NETWORK": "Váš účet se nepodařilo zastihnout. Zkontrolujte připojení a zkuste to znovu."
+    },
+    "usage": "Využito {{items}} z {{maxItems}} položek a {{bytes}} z {{maxBytes}} úložiště.",
+    "whatTitle": "Co se synchronizuje",
+    "what": "Kartičky a sady, výsledky procvičování a procvičené věty, pokrok ve hrách, konverzace s koučem a uložené překlady a několik předvoleb, například jazyk, motiv a denní limity.",
+    "notSynced": "Nesynchronizuje se: modely řeči, slovníky, váš poskytovatel AI a jeho klíče a nastavení patřící tomuto počítači.",
+    "privacy": "Synchronizovaná data jsou uložena ve vašem účtu Engclaw, šifrovaná při přenosu i v klidu. Nejsou šifrována end-to-end.",
+    "recordings": "Synchronizovat nahrávky z procvičování",
+    "recordingsHint": "Nahraje vaše nahrávky (každá do 5 MB), aby je mohly přehrát vaše další počítače. Tento počítač má nahrávky o velikosti {{size}}. Ve výchozím stavu vypnuto.",
+    "starting": "Příprava synchronizace…",
+    "footer": {
+      "ok": "Synchronizováno",
+      "offline": "Synchronizace offline",
+      "error": "Synchronizace vyžaduje pozornost"
     }
   }
 }

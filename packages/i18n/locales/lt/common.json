@@ -328,7 +328,10 @@
     },
     "setup": "Pirminė sąranka",
     "setupHint": "Dar kartą pasirinkite kalbas ir kalbos modelius.",
-    "setupRun": "Paleisti sąranką iš naujo"
+    "setupRun": "Paleisti sąranką iš naujo",
+    "deleteCloud": "Ištrinti ir kopiją mano paskyroje",
+    "deleteCloudHint": "Pašalina jūsų sinchronizuotus duomenis ir įrašus iš paskyros. Kompiuteris, kuriame šie duomenys dar yra, kitą kartą sinchronizuodamas išsiųs juos iš naujo.",
+    "deleteSignedIn": "Šiame kompiuteryje būsite atjungti ir nuo „Engclaw“ paskyros."
   },
   "ds": {
     "scoreRing": "Įvertis {{score}} iš 100",
@@ -1757,6 +1760,37 @@
       "SESSION_EXPIRED": "Jūsų sesija baigėsi. Prisijunkite iš naujo.",
       "SERVER": "Mūsų pusėje įvyko klaida. Bandykite dar kartą po akimirkos.",
       "required": "Užpildykite šį lauką."
+    },
+    "signOutHint": "Atsijungus sinchronizavimas šiame kompiuteryje sustabdomas. Jūsų duomenys lieka čia ir paskyroje."
+  },
+  "sync": {
+    "title": "Sinchronizavimas",
+    "now": "Sinchronizuoti dabar",
+    "syncing": "Sinchronizuojama…",
+    "upToDate": "Atnaujinta",
+    "waiting": "Laukia išsiuntimo: {{count}}",
+    "offline": "Neprisijungta. Jūsų pakeitimai išsaugomi ir bus išsiųsti, kai vėl prisijungsite.",
+    "lastSynced": "Paskutinį kartą sinchronizuota {{time}}",
+    "never": "Dar nesinchronizuota",
+    "error": {
+      "AUTH": "Prisijunkite iš naujo, kad sinchronizavimas tęstųsi.",
+      "QUOTA": "Jūsų plano sinchronizavimo saugykla pilna. Pakeitimai lieka šiame kompiuteryje, kol atsiras vietos.",
+      "BUSY": "Sinchronizavimas šiuo metu užimtas. Netrukus bandysime dar kartą.",
+      "FAILED": "Sinchronizuojant kilo problema. Netrukus bandysime dar kartą.",
+      "NETWORK": "Nepavyksta pasiekti jūsų paskyros. Patikrinkite ryšį ir bandykite dar kartą."
+    },
+    "usage": "Naudojama {{items}} iš {{maxItems}} elementų ir {{bytes}} iš {{maxBytes}} saugyklos.",
+    "whatTitle": "Kas sinchronizuojama",
+    "what": "Kortelės ir rinkiniai, pratybų rezultatai ir pratintos frazės, žaidimų pažanga, pokalbiai su treneriu ir išsaugoti vertimai, taip pat keli nustatymai, pvz., kalba, tema ir dienos limitai.",
+    "notSynced": "Nesinchronizuojama: kalbos modeliai, žodynai, jūsų DI teikėjas ir jo raktai bei šiam kompiuteriui priklausantys nustatymai.",
+    "privacy": "Jūsų sinchronizuoti duomenys saugomi jūsų „Engclaw“ paskyroje, šifruoti perduodant ir saugant. Jie nėra šifruoti nuo galo iki galo.",
+    "recordings": "Sinchronizuoti pratybų įrašus",
+    "recordingsHint": "Įkelia jūsų įrašus (iki 5 MB kiekvienas), kad kiti jūsų kompiuteriai galėtų juos groti. Šiame kompiuteryje yra {{size}} įrašų. Pagal numatytuosius nustatymus išjungta.",
+    "starting": "Ruošiamasi sinchronizuoti…",
+    "footer": {
+      "ok": "Sinchronizuota",
+      "offline": "Sinchronizavimas neprisijungus",
+      "error": "Sinchronizavimui reikia dėmesio"
     }
   }
 }

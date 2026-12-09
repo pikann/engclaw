@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { EngclawErrorCode, EngclawFlowResult, EngclawStatus } from '@engclaw/ipc-contract'
 import { Button } from '@/components/ui/button'
 import { notifyLlmChanged } from '@/lib/llm-events'
+import { SyncPanel } from '@/components/sync/sync-panel'
 import { AccountFormView } from './account-form-view'
 import {
   fieldOfError,
@@ -192,6 +193,7 @@ export function SignedInCard({
       >
         {t('account.signOut')}
       </Button>
+      <p className="text-muted-foreground text-xs">{t('account.signOutHint')}</p>
     </div>
   )
 }
@@ -207,13 +209,23 @@ export function AccountPanel() {
   const update = (s: EngclawStatus): void => {
     setStatus(s)
     notifyLlmChanged()
+    // Signed in means syncing: the join starts at once (a backup of this computer's data is made first).
+    if (s.state === 'signed-in') void window.engclaw.sync.join()
   }
   if (!status) return null
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-sm">{t('account.intro')}</p>
       {status.state === 'signed-in' ? (
-        <SignedInCard status={status} onStatus={update} />
+        <>
+          <SignedInCard status={status} onStatus={update} />
+          <section aria-labelledby="sync-heading" className="space-y-3 pt-2">
+            <h3 id="sync-heading" className="text-base font-semibold">
+              {t('sync.title')}
+            </h3>
+            <SyncPanel />
+          </section>
+        </>
       ) : (
         <AccountForm status={status} onStatus={update} />
       )}

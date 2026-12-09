@@ -320,7 +320,10 @@
     },
     "setup": "Ensimmäinen käyttöönotto",
     "setupHint": "Valitse kielesi ja puhemallisi uudelleen.",
-    "setupRun": "Suorita käyttöönotto uudelleen"
+    "setupRun": "Suorita käyttöönotto uudelleen",
+    "deleteCloud": "Poista myös tilini kopio",
+    "deleteCloudHint": "Poistaa synkronoidut tietosi ja äänitteesi tililtäsi. Tietokone, jolla nämä tiedot yhä ovat, lähettää ne uudelleen seuraavassa synkronoinnissa.",
+    "deleteSignedIn": "Sinut kirjataan myös ulos Engclaw-tililtäsi tällä tietokoneella."
   },
   "ds": {
     "scoreRing": "Pisteet {{score}} / 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Istuntosi päättyi. Kirjaudu sisään uudelleen.",
       "SERVER": "Meidän päässämme tapahtui virhe. Yritä hetken kuluttua uudelleen.",
       "required": "Täytä tämä kenttä."
+    },
+    "signOutHint": "Uloskirjautuminen lopettaa synkronoinnin tällä tietokoneella. Tietosi pysyvät täällä ja tililläsi."
+  },
+  "sync": {
+    "title": "Synkronointi",
+    "now": "Synkronoi nyt",
+    "syncing": "Synkronoidaan…",
+    "upToDate": "Ajan tasalla",
+    "waiting": "Odottaa lähetystä: {{count}}",
+    "offline": "Ei yhteyttä. Muutoksesi tallennetaan ja lähetetään, kun olet taas verkossa.",
+    "lastSynced": "Viimeksi synkronoitu {{time}}",
+    "never": "Ei vielä synkronoitu",
+    "error": {
+      "AUTH": "Kirjaudu uudelleen sisään jatkaaksesi synkronointia.",
+      "QUOTA": "Tilauksesi synkronointitila on täynnä. Muutokset pysyvät tällä tietokoneella, kunnes tilaa vapautuu.",
+      "BUSY": "Synkronointi on juuri nyt varattu. Yritetään pian uudelleen.",
+      "FAILED": "Synkronoinnissa tapahtui ongelma. Yritetään pian uudelleen.",
+      "NETWORK": "Tiliisi ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen."
+    },
+    "usage": "Käytössä {{items}} / {{maxItems}} kohdetta ja {{bytes}} / {{maxBytes}} tallennustilaa.",
+    "whatTitle": "Mitä synkronoidaan",
+    "what": "Kortit ja sarjat, harjoitustulokset ja harjoitellut lauseet, pelien edistyminen, valmentajakeskustelut ja tallennetut käännökset sekä muutama asetus, kuten kieli, teema ja päivärajat.",
+    "notSynced": "Ei synkronoida: puhemallit, sanakirjat, tekoälyn tarjoajasi ja sen avaimet sekä tähän tietokoneeseen kuuluvat asetukset.",
+    "privacy": "Synkronoidut tietosi tallennetaan Engclaw-tilillesi, salattuina siirrossa ja tallennuksessa. Ne eivät ole päästä päähän salattuja.",
+    "recordings": "Synkronoi harjoitusäänitteet",
+    "recordingsHint": "Lähettää äänitteesi (enintään 5 Mt kukin), jotta muut tietokoneesi voivat toistaa ne. Tällä tietokoneella on äänitteitä {{size}}. Oletuksena pois päältä.",
+    "starting": "Valmistellaan synkronointia…",
+    "footer": {
+      "ok": "Synkronoitu",
+      "offline": "Synkronointi offline-tilassa",
+      "error": "Synkronointi tarvitsee huomiota"
     }
   }
 }

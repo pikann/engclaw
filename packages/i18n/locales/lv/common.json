@@ -324,7 +324,10 @@
     },
     "setup": "Pirmā iestatīšana",
     "setupHint": "Vēlreiz izvēlieties valodas un runas modeļus.",
-    "setupRun": "Palaist iestatīšanu vēlreiz"
+    "setupRun": "Palaist iestatīšanu vēlreiz",
+    "deleteCloud": "Dzēst arī kopiju manā kontā",
+    "deleteCloudHint": "No jūsu konta noņem sinhronizētos datus un ierakstus. Dators, kurā šie dati vēl ir, nākamajā sinhronizēšanā tos nosūtīs atkal.",
+    "deleteSignedIn": "Šajā datorā jūs tiksiet izrakstīts arī no Engclaw konta."
   },
   "ds": {
     "scoreRing": "Rezultāts {{score}} no 100",
@@ -1728,6 +1731,37 @@
       "SESSION_EXPIRED": "Jūsu sesija beidzās. Piesakieties vēlreiz.",
       "SERVER": "Mūsu pusē radās kļūda. Mēģiniet vēlreiz pēc brīža.",
       "required": "Aizpildiet šo lauku."
+    },
+    "signOutHint": "Izrakstīšanās aptur sinhronizēšanu šajā datorā. Jūsu dati paliek šeit un kontā."
+  },
+  "sync": {
+    "title": "Sinhronizācija",
+    "now": "Sinhronizēt tagad",
+    "syncing": "Notiek sinhronizēšana…",
+    "upToDate": "Aktuāli",
+    "waiting": "Gaida nosūtīšanu: {{count}}",
+    "offline": "Nav savienojuma. Jūsu izmaiņas tiek saglabātas un tiks nosūtītas, kad atkal būsiet tiešsaistē.",
+    "lastSynced": "Pēdējā sinhronizācija {{time}}",
+    "never": "Vēl nav sinhronizēts",
+    "error": {
+      "AUTH": "Pierakstieties vēlreiz, lai turpinātu sinhronizāciju.",
+      "QUOTA": "Jūsu plāna sinhronizācijas krātuve ir pilna. Izmaiņas paliek šajā datorā, līdz būs vieta.",
+      "BUSY": "Sinhronizācija pašlaik ir aizņemta. Drīz mēģināsim vēlreiz.",
+      "FAILED": "Sinhronizācijā radās problēma. Drīz mēģināsim vēlreiz.",
+      "NETWORK": "Jūsu kontu nevar sasniegt. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    },
+    "usage": "Izmantoti {{items}} no {{maxItems}} vienumiem un {{bytes}} no {{maxBytes}} krātuves.",
+    "whatTitle": "Kas tiek sinhronizēts",
+    "what": "Kartītes un komplekti, vingrinājumu rezultāti un trenētie teikumi, spēļu progress, sarunas ar treneri un saglabātie tulkojumi, kā arī daži iestatījumi, piemēram, valoda, motīvs un dienas ierobežojumi.",
+    "notSynced": "Netiek sinhronizēts: runas modeļi, vārdnīcas, jūsu MI pakalpojumu sniedzējs un tā atslēgas, kā arī šim datoram piederošie iestatījumi.",
+    "privacy": "Jūsu sinhronizētie dati tiek glabāti jūsu Engclaw kontā, šifrēti gan pārsūtīšanas laikā, gan glabājot. Tie nav šifrēti no gala līdz galam.",
+    "recordings": "Sinhronizēt vingrinājumu ierakstus",
+    "recordingsHint": "Augšupielādē jūsu ierakstus (līdz 5 MB katrs), lai citi jūsu datori tos varētu atskaņot. Šajā datorā ir {{size}} ierakstu. Pēc noklusējuma izslēgts.",
+    "starting": "Sagatavo sinhronizāciju…",
+    "footer": {
+      "ok": "Sinhronizēts",
+      "offline": "Sinhronizācija bezsaistē",
+      "error": "Sinhronizācijai nepieciešama uzmanība"
     }
   }
 }

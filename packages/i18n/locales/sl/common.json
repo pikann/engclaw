@@ -328,7 +328,10 @@
     },
     "setup": "Prva nastavitev",
     "setupHint": "Znova izberite jezike in govorne modele.",
-    "setupRun": "Znova zaženi nastavitev"
+    "setupRun": "Znova zaženi nastavitev",
+    "deleteCloud": "Izbriši tudi kopijo v mojem računu",
+    "deleteCloudHint": "Iz vašega računa odstrani sinhronizirane podatke in posnetke. Računalnik, ki ima te podatke še vedno, jih bo ob naslednji sinhronizaciji znova poslal.",
+    "deleteSignedIn": "Na tem računalniku boste odjavljeni tudi iz računa Engclaw."
   },
   "ds": {
     "scoreRing": "Rezultat {{score}} od 100",
@@ -1757,6 +1760,37 @@
       "SESSION_EXPIRED": "Vaša seja se je končala. Prijavite se znova.",
       "SERVER": "Pri nas je šlo nekaj narobe. Poskusite znova čez trenutek.",
       "required": "Izpolnite to polje."
+    },
+    "signOutHint": "Z odjavo se sinhronizacija na tem računalniku ustavi. Vaši podatki ostanejo tukaj in v vašem računu."
+  },
+  "sync": {
+    "title": "Sinhronizacija",
+    "now": "Sinhroniziraj zdaj",
+    "syncing": "Sinhroniziranje …",
+    "upToDate": "Posodobljeno",
+    "waiting": "Čaka na pošiljanje: {{count}}",
+    "offline": "Brez povezave. Vaše spremembe se hranijo in bodo poslane, ko boste spet na spletu.",
+    "lastSynced": "Nazadnje sinhronizirano {{time}}",
+    "never": "Še ni sinhronizirano",
+    "error": {
+      "AUTH": "Znova se prijavite, da se sinhronizacija nadaljuje.",
+      "QUOTA": "Prostor za sinhronizacijo v vašem paketu je poln. Spremembe ostanejo na tem računalniku, dokler se ne sprosti prostor.",
+      "BUSY": "Sinhronizacija je trenutno zasedena. Kmalu bomo poskusili znova.",
+      "FAILED": "Pri sinhronizaciji je prišlo do težave. Kmalu bomo poskusili znova.",
+      "NETWORK": "Do vašega računa ni mogoče dostopati. Preverite povezavo in poskusite znova."
+    },
+    "usage": "Uporabljeno {{items}} od {{maxItems}} elementov in {{bytes}} od {{maxBytes}} prostora.",
+    "whatTitle": "Kaj se sinhronizira",
+    "what": "Kartice in kompleti, rezultati vadbe in vadeni stavki, napredek v igrah, pogovori s trenerjem in shranjeni prevodi ter nekaj nastavitev, kot so jezik, tema in dnevne omejitve.",
+    "notSynced": "Ne sinhronizirajo se: govorni modeli, slovarji, vaš ponudnik UI in njegovi ključi ter nastavitve, ki pripadajo temu računalniku.",
+    "privacy": "Vaši sinhronizirani podatki so shranjeni v vašem računu Engclaw, šifrirani med prenosom in v mirovanju. Niso šifrirani od konca do konca.",
+    "recordings": "Sinhroniziraj posnetke vadbe",
+    "recordingsHint": "Naloži vaše posnetke (do 5 MB vsak), da jih lahko predvajajo drugi računalniki. Ta računalnik ima {{size}} posnetkov. Privzeto izklopljeno.",
+    "starting": "Priprava sinhronizacije…",
+    "footer": {
+      "ok": "Sinhronizirano",
+      "offline": "Sinhronizacija brez povezave",
+      "error": "Sinhronizacija zahteva pozornost"
     }
   }
 }

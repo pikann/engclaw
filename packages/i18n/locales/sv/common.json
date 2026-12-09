@@ -320,7 +320,10 @@
     },
     "setup": "Konfiguration",
     "setupHint": "Välj språk och talmodeller igen.",
-    "setupRun": "Kör konfigurationen igen"
+    "setupRun": "Kör konfigurationen igen",
+    "deleteCloud": "Ta även bort kopian i mitt konto",
+    "deleteCloudHint": "Tar bort dina synkade data och inspelningar från ditt konto. En dator som fortfarande har data skickar dem igen vid nästa synkning.",
+    "deleteSignedIn": "Du loggas också ut från ditt Engclaw-konto på den här datorn."
   },
   "ds": {
     "scoreRing": "Poäng {{score}} av 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Din session har tagit slut. Logga in igen.",
       "SERVER": "Något gick fel hos oss. Försök igen om en stund.",
       "required": "Fyll i det här fältet."
+    },
+    "signOutHint": "Utloggning stoppar synkningen på den här datorn. Dina data finns kvar här och i ditt konto."
+  },
+  "sync": {
+    "title": "Synkning",
+    "now": "Synka nu",
+    "syncing": "Synkar …",
+    "upToDate": "Uppdaterad",
+    "waiting": "Väntar på att skickas: {{count}}",
+    "offline": "Offline. Dina ändringar sparas och skickas när du är online igen.",
+    "lastSynced": "Senast synkad {{time}}",
+    "never": "Inte synkad än",
+    "error": {
+      "AUTH": "Logga in igen för att fortsätta synka.",
+      "QUOTA": "Synklagringen i din plan är full. Ändringar blir kvar på den här datorn tills det finns plats.",
+      "BUSY": "Synkningen är upptagen just nu. Försöker igen snart.",
+      "FAILED": "Synkningen stötte på ett problem. Försöker igen snart.",
+      "NETWORK": "Det går inte att nå ditt konto. Kontrollera anslutningen och försök igen."
+    },
+    "usage": "Använder {{items}} av {{maxItems}} objekt och {{bytes}} av {{maxBytes}} lagring.",
+    "whatTitle": "Vad som synkas",
+    "what": "Flashcards och uppsättningar, övningsresultat och meningar du övat, spelframsteg, coachsamtal och sparade översättningar samt några inställningar som språk, tema och dagliga gränser.",
+    "notSynced": "Synkas inte: talmodeller, ordböcker, din AI-leverantör och dess nycklar samt inställningar som hör till den här datorn.",
+    "privacy": "Dina synkade data lagras i ditt Engclaw-konto, krypterade under överföring och vid lagring. De är inte end-to-end-krypterade.",
+    "recordings": "Synka övningsinspelningar",
+    "recordingsHint": "Laddar upp dina inspelningar (högst 5 MB var) så att dina andra datorer kan spela upp dem. Den här datorn har {{size}} inspelningar. Av som standard.",
+    "starting": "Förbereder synkning …",
+    "footer": {
+      "ok": "Synkad",
+      "offline": "Synkning offline",
+      "error": "Synkningen behöver uppmärksamhet"
     }
   }
 }

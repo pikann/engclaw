@@ -320,7 +320,10 @@
     },
     "setup": "Első beállítás",
     "setupHint": "Válassza ki újra a nyelveket és a beszédmodelleket.",
-    "setupRun": "Beállítás újrafuttatása"
+    "setupRun": "Beállítás újrafuttatása",
+    "deleteCloud": "A fiókomban lévő másolat törlése is",
+    "deleteCloudHint": "Eltávolítja a szinkronizált adataidat és felvételeidet a fiókodból. Az a számítógép, amelyen még megvannak ezek az adatok, a következő szinkronizáláskor újra elküldi őket.",
+    "deleteSignedIn": "Ezen a számítógépen az Engclaw-fiókból is kijelentkezel."
   },
   "ds": {
     "scoreRing": "Pontszám: {{score}} / 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "A munkamenet véget ért. Jelentkezz be újra.",
       "SERVER": "Valami elromlott nálunk. Próbáld újra egy kicsit később.",
       "required": "Töltsd ki ezt a mezőt."
+    },
+    "signOutHint": "A kijelentkezés leállítja a szinkronizálást ezen a számítógépen. Az adataid itt és a fiókodban megmaradnak."
+  },
+  "sync": {
+    "title": "Szinkronizálás",
+    "now": "Szinkronizálás most",
+    "syncing": "Szinkronizálás…",
+    "upToDate": "Naprakész",
+    "waiting": "Küldésre vár: {{count}}",
+    "offline": "Nincs kapcsolat. A módosításaid megmaradnak, és újra online állapotban elküldjük őket.",
+    "lastSynced": "Utolsó szinkronizálás: {{time}}",
+    "never": "Még nincs szinkronizálva",
+    "error": {
+      "AUTH": "Jelentkezz be újra a szinkronizálás folytatásához.",
+      "QUOTA": "A csomagod szinkrontárhelye megtelt. A módosítások ezen a számítógépen maradnak, amíg nem lesz hely.",
+      "BUSY": "A szinkronizálás most foglalt. Hamarosan újra próbáljuk.",
+      "FAILED": "A szinkronizálás hibába ütközött. Hamarosan újra próbáljuk.",
+      "NETWORK": "A fiókod nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra."
+    },
+    "usage": "{{items}} / {{maxItems}} elem és {{bytes}} / {{maxBytes}} tárhely használatban.",
+    "whatTitle": "Mi szinkronizálódik",
+    "what": "Kártyák és készletek, gyakorlási eredmények és a gyakorolt mondatok, játékhaladás, edzői beszélgetések és mentett fordítások, valamint néhány beállítás, például nyelv, téma és napi korlátok.",
+    "notSynced": "Nem szinkronizálódik: beszédmodellek, szótárak, az MI-szolgáltatód és kulcsai, valamint a számítógéphez tartozó beállítások.",
+    "privacy": "A szinkronizált adataid az Engclaw-fiókodban vannak tárolva, átvitel közben és tároláskor is titkosítva. Nem végpontok közötti titkosítású.",
+    "recordings": "Gyakorlási felvételek szinkronizálása",
+    "recordingsHint": "Feltölti a felvételeidet (egyenként legfeljebb 5 MB), hogy a többi számítógéped lejátszhassa őket. Ezen a számítógépen {{size}} felvétel van. Alapértelmezés szerint kikapcsolva.",
+    "starting": "Szinkronizálás előkészítése…",
+    "footer": {
+      "ok": "Szinkronizálva",
+      "offline": "Szinkronizálás offline",
+      "error": "A szinkronizálás figyelmet igényel"
     }
   }
 }

@@ -51,6 +51,7 @@ export function AccountStep(props: StepProps) {
   const update = (s: EngclawStatus): void => {
     setStatus(s)
     notifyLlmChanged()
+    if (s.state === 'signed-in') void window.engclaw.sync.join()
   }
   const signedIn = status?.state === 'signed-in'
   return (

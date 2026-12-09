@@ -320,7 +320,10 @@
     },
     "setup": "Installatie",
     "setupHint": "Kies talen en spraakmodellen opnieuw.",
-    "setupRun": "Installatie opnieuw uitvoeren"
+    "setupRun": "Installatie opnieuw uitvoeren",
+    "deleteCloud": "Ook de kopie in mijn account verwijderen",
+    "deleteCloudHint": "Verwijdert je gesynchroniseerde gegevens en opnames uit je account. Een computer die deze gegevens nog heeft, stuurt ze bij de volgende synchronisatie opnieuw.",
+    "deleteSignedIn": "Je wordt op deze computer ook afgemeld bij je Engclaw-account."
   },
   "ds": {
     "scoreRing": "Score {{score}} van 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Je sessie is beëindigd. Log opnieuw in.",
       "SERVER": "Er ging iets mis aan onze kant. Probeer het zo meteen opnieuw.",
       "required": "Vul dit veld in."
+    },
+    "signOutHint": "Afmelden stopt het synchroniseren op deze computer. Je gegevens blijven hier en in je account."
+  },
+  "sync": {
+    "title": "Synchronisatie",
+    "now": "Nu synchroniseren",
+    "syncing": "Synchroniseren…",
+    "upToDate": "Bijgewerkt",
+    "waiting": "Wacht op verzending: {{count}}",
+    "offline": "Offline. Je wijzigingen blijven bewaard en worden verstuurd zodra je weer online bent.",
+    "lastSynced": "Laatst gesynchroniseerd {{time}}",
+    "never": "Nog niet gesynchroniseerd",
+    "error": {
+      "AUTH": "Meld je opnieuw aan om te blijven synchroniseren.",
+      "QUOTA": "De synchronisatieopslag van je abonnement is vol. Wijzigingen blijven op deze computer tot er ruimte is.",
+      "BUSY": "Synchronisatie is momenteel bezig. Binnenkort een nieuwe poging.",
+      "FAILED": "Er ging iets mis met synchroniseren. Binnenkort een nieuwe poging.",
+      "NETWORK": "Je account is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
+    },
+    "usage": "{{items}} van {{maxItems}} items en {{bytes}} van {{maxBytes}} opslag in gebruik.",
+    "whatTitle": "Wat wordt gesynchroniseerd",
+    "what": "Flashcards en sets, oefenresultaten en de zinnen die je oefende, spelvoortgang, coachgesprekken en opgeslagen vertalingen, en een paar voorkeuren zoals taal, thema en dagelijkse limieten.",
+    "notSynced": "Niet gesynchroniseerd: spraakmodellen, woordenboeken, je AI-aanbieder en de sleutels daarvan, en instellingen die bij deze computer horen.",
+    "privacy": "Je gesynchroniseerde gegevens staan in je Engclaw-account, versleuteld tijdens verzending en opslag. Ze zijn niet end-to-end versleuteld.",
+    "recordings": "Oefenopnames synchroniseren",
+    "recordingsHint": "Uploadt je opnames (elk maximaal 5 MB) zodat je andere computers ze kunnen afspelen. Deze computer heeft {{size}} aan opnames. Standaard uit.",
+    "starting": "Synchronisatie voorbereiden…",
+    "footer": {
+      "ok": "Gesynchroniseerd",
+      "offline": "Sync offline",
+      "error": "Sync heeft aandacht nodig"
     }
   }
 }

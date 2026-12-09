@@ -318,7 +318,10 @@
     },
     "setup": "Thiết lập ban đầu",
     "setupHint": "Chọn lại ngôn ngữ và mô hình giọng nói.",
-    "setupRun": "Chạy lại thiết lập"
+    "setupRun": "Chạy lại thiết lập",
+    "deleteCloud": "Xóa luôn bản sao trong tài khoản của tôi",
+    "deleteCloudHint": "Xóa dữ liệu đã đồng bộ và các bản ghi âm khỏi tài khoản của bạn. Máy tính nào vẫn còn dữ liệu này sẽ gửi lại trong lần đồng bộ tiếp theo.",
+    "deleteSignedIn": "Bạn cũng sẽ bị đăng xuất khỏi tài khoản Engclaw trên máy tính này."
   },
   "ds": {
     "scoreRing": "Điểm {{score}} trên 100",
@@ -1718,6 +1721,37 @@
       "SESSION_EXPIRED": "Phiên đăng nhập đã kết thúc. Hãy đăng nhập lại.",
       "SERVER": "Có lỗi ở phía chúng tôi. Hãy thử lại sau ít phút.",
       "required": "Hãy điền vào ô này."
+    },
+    "signOutHint": "Đăng xuất sẽ dừng đồng bộ trên máy tính này. Dữ liệu của bạn vẫn còn ở đây và trong tài khoản."
+  },
+  "sync": {
+    "title": "Đồng bộ",
+    "now": "Đồng bộ ngay",
+    "syncing": "Đang đồng bộ…",
+    "upToDate": "Đã cập nhật",
+    "waiting": "Đang chờ gửi: {{count}}",
+    "offline": "Ngoại tuyến. Thay đổi của bạn được giữ lại và sẽ gửi khi có mạng trở lại.",
+    "lastSynced": "Đồng bộ lần cuối {{time}}",
+    "never": "Chưa đồng bộ",
+    "error": {
+      "AUTH": "Hãy đăng nhập lại để tiếp tục đồng bộ.",
+      "QUOTA": "Dung lượng đồng bộ của gói bạn đã đầy. Các thay đổi sẽ nằm trên máy tính này cho đến khi còn chỗ.",
+      "BUSY": "Đồng bộ đang bận. Sẽ thử lại sớm.",
+      "FAILED": "Đồng bộ gặp sự cố. Sẽ thử lại sớm.",
+      "NETWORK": "Không kết nối được tới tài khoản của bạn. Hãy kiểm tra kết nối và thử lại."
+    },
+    "usage": "Đang dùng {{items}} trên {{maxItems}} mục và {{bytes}} trên {{maxBytes}} dung lượng.",
+    "whatTitle": "Những gì được đồng bộ",
+    "what": "Thẻ ghi nhớ và bộ thẻ, kết quả luyện tập và các câu bạn đã luyện, tiến độ trò chơi, hội thoại với huấn luyện viên và bản dịch đã lưu, cùng một vài tùy chọn như ngôn ngữ, giao diện và giới hạn mỗi ngày.",
+    "notSynced": "Không đồng bộ: mô hình giọng nói, từ điển, nhà cung cấp AI cùng khóa của nó, và các cài đặt thuộc về máy tính này.",
+    "privacy": "Dữ liệu đồng bộ được lưu trong tài khoản Engclaw của bạn, được mã hóa khi truyền và khi lưu trữ. Dữ liệu không được mã hóa đầu cuối.",
+    "recordings": "Đồng bộ bản ghi âm luyện tập",
+    "recordingsHint": "Tải các bản ghi âm của bạn lên (tối đa 5 MB mỗi bản) để các máy tính khác phát được. Máy tính này có {{size}} bản ghi âm. Mặc định là tắt.",
+    "starting": "Đang chuẩn bị đồng bộ…",
+    "footer": {
+      "ok": "Đã đồng bộ",
+      "offline": "Đồng bộ ngoại tuyến",
+      "error": "Đồng bộ cần được chú ý"
     }
   }
 }

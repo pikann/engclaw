@@ -322,7 +322,10 @@
     },
     "setup": "Setup",
     "setupHint": "Choose languages and speech models again.",
-    "setupRun": "Run setup again"
+    "setupRun": "Run setup again",
+    "deleteCloud": "Also delete the copy in my account",
+    "deleteCloudHint": "Removes your synced data and recordings from your account. A computer that still has this data sends it again the next time it syncs.",
+    "deleteSignedIn": "You will also be signed out of your Engclaw account on this computer."
   },
   "ds": {
     "scoreRing": "Score {{score}} out of 100",
@@ -1756,6 +1759,37 @@
       "SESSION_EXPIRED": "Your session ended. Sign in again.",
       "SERVER": "Something went wrong on our side. Try again in a moment.",
       "required": "Fill in this field."
+    },
+    "signOutHint": "Signing out stops syncing on this computer. Your data stays here and in your account."
+  },
+  "sync": {
+    "title": "Sync",
+    "now": "Sync now",
+    "syncing": "Syncing…",
+    "upToDate": "Up to date",
+    "waiting": "Waiting to send: {{count}}",
+    "offline": "Offline. Your changes are kept and sent when you are back online.",
+    "lastSynced": "Last synced {{time}}",
+    "never": "Not synced yet",
+    "error": {
+      "AUTH": "Sign in again to keep syncing.",
+      "QUOTA": "Your plan's sync storage is full. Changes stay on this computer until there is room.",
+      "BUSY": "Sync is busy right now. Trying again soon.",
+      "FAILED": "Sync ran into a problem. Trying again soon.",
+      "NETWORK": "Cannot reach your account. Check your connection and try again."
+    },
+    "usage": "Using {{items}} of {{maxItems}} items and {{bytes}} of {{maxBytes}} of storage.",
+    "whatTitle": "What is synced",
+    "what": "Flashcards and sets, practice results and the sentences you practised, game progress, coach conversations and saved translations, and a few preferences such as language, theme and daily limits.",
+    "notSynced": "Not synced: speech models, dictionaries, your AI provider and its keys, and settings that belong to this computer.",
+    "privacy": "Your synced data is stored in your Engclaw account, encrypted in transit and at rest. It is not end-to-end encrypted.",
+    "recordings": "Sync practice recordings",
+    "recordingsHint": "Uploads your recordings (up to 5 MB each) so your other computers can play them. This computer has {{size}} of recordings. Off by default.",
+    "starting": "Getting ready to sync…",
+    "footer": {
+      "ok": "Synced",
+      "offline": "Sync offline",
+      "error": "Sync needs attention"
     }
   }
 }

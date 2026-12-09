@@ -320,7 +320,10 @@
     },
     "setup": "Unang setup",
     "setupHint": "Piliin muli ang iyong mga wika at mga modelo ng pagsasalita.",
-    "setupRun": "Patakbuhin muli ang setup"
+    "setupRun": "Patakbuhin muli ang setup",
+    "deleteCloud": "Burahin din ang kopya sa account ko",
+    "deleteCloudHint": "Inaalis ang na-sync mong data at mga recording sa iyong account. Ang computer na mayroon pa rin ng data na ito ay ipapadala itong muli sa susunod na sync.",
+    "deleteSignedIn": "Masa-sign out ka rin sa iyong Engclaw account sa computer na ito."
   },
   "ds": {
     "scoreRing": "Marka {{score}} sa 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Natapos na ang session mo. Mag-sign in ulit.",
       "SERVER": "May nangyaring mali sa panig namin. Subukan ulit pagkatapos ng sandali.",
       "required": "Punan ang field na ito."
+    },
+    "signOutHint": "Ang pag-sign out ay humihinto sa pag-sync sa computer na ito. Nananatili ang iyong data dito at sa iyong account."
+  },
+  "sync": {
+    "title": "Sync",
+    "now": "I-sync ngayon",
+    "syncing": "Nagsi-sync…",
+    "upToDate": "Napapanahon",
+    "waiting": "Naghihintay na maipadala: {{count}}",
+    "offline": "Offline. Itinatabi ang iyong mga pagbabago at ipapadala kapag online ka na ulit.",
+    "lastSynced": "Huling na-sync {{time}}",
+    "never": "Hindi pa na-sync",
+    "error": {
+      "AUTH": "Mag-sign in ulit para magpatuloy ang pag-sync.",
+      "QUOTA": "Puno na ang sync storage ng plan mo. Mananatili ang mga pagbabago sa computer na ito hanggang magkaroon ng espasyo.",
+      "BUSY": "Abala ang sync ngayon. Susubukan ulit sa lalong madaling panahon.",
+      "FAILED": "Nagkaproblema ang sync. Susubukan ulit sa lalong madaling panahon.",
+      "NETWORK": "Hindi maabot ang iyong account. Suriin ang iyong koneksyon at subukan ulit."
+    },
+    "usage": "Gumagamit ng {{items}} sa {{maxItems}} item at {{bytes}} sa {{maxBytes}} na storage.",
+    "whatTitle": "Ano ang sine-sync",
+    "what": "Mga flashcard at set, resulta ng pagsasanay at mga pangungusap na sinanay, progreso sa laro, usapan sa coach at naka-save na pagsasalin, at ilang kagustuhan tulad ng wika, tema, at pang-araw-araw na limitasyon.",
+    "notSynced": "Hindi sine-sync: mga speech model, diksyunaryo, ang iyong AI provider at ang mga key nito, at mga setting na pag-aari ng computer na ito.",
+    "privacy": "Ang na-sync mong data ay nakatago sa iyong Engclaw account, naka-encrypt habang ipinapadala at habang nakatago. Hindi ito end-to-end encrypted.",
+    "recordings": "I-sync ang mga recording ng pagsasanay",
+    "recordingsHint": "Ina-upload ang iyong mga recording (hanggang 5 MB bawat isa) para mapatugtog ito ng iba mong computer. Ang computer na ito ay may {{size}} na recording. Naka-off bilang default.",
+    "starting": "Inihahanda ang sync…",
+    "footer": {
+      "ok": "Naka-sync",
+      "offline": "Offline ang sync",
+      "error": "Kailangan ng pansin ang sync"
     }
   }
 }

@@ -599,18 +599,6 @@ describe('joining an account that already has data (first sync)', () => {
     b.store.db.close()
   })
 
-  it('shows what is on each side first, and changes nothing', async () => {
-    await join(a)
-    const res = await b.engine.inspect()
-    expect(res).toEqual({
-      cloud: { cards: 2, sets: 1, items: expect.any(Number) },
-      local: { cards: 2, sets: 1, items: expect.any(Number) },
-    })
-    expect(b.store.sync.state().tracking).toBe(false)
-    expect(b.store.sync.pendingCount()).toBe(0)
-    expect(backups).toBe(1) // a only
-  })
-
   it('combines two computers that both have data: nothing lost, the better copy kept, one set', async () => {
     await join(a)
     await join(b)

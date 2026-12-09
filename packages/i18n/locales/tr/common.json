@@ -320,7 +320,10 @@
     },
     "setup": "Kurulum",
     "setupHint": "Dilleri ve konuşma modellerini yeniden seçin.",
-    "setupRun": "Kurulumu yeniden çalıştır"
+    "setupRun": "Kurulumu yeniden çalıştır",
+    "deleteCloud": "Hesabımdaki kopyayı da sil",
+    "deleteCloudHint": "Eşitlenmiş verilerinizi ve kayıtlarınızı hesabınızdan kaldırır. Bu verileri hâlâ tutan bir bilgisayar, bir sonraki eşitlemede bunları yeniden gönderir.",
+    "deleteSignedIn": "Bu bilgisayarda Engclaw hesabınızdan da çıkış yapılacak."
   },
   "ds": {
     "scoreRing": "100 üzerinden {{score}} puan",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Oturumunuz sona erdi. Yeniden giriş yapın.",
       "SERVER": "Bizim tarafımızda bir sorun oluştu. Biraz sonra tekrar deneyin.",
       "required": "Bu alanı doldurun."
+    },
+    "signOutHint": "Çıkış yapmak bu bilgisayarda eşitlemeyi durdurur. Verileriniz burada ve hesabınızda kalır."
+  },
+  "sync": {
+    "title": "Eşitleme",
+    "now": "Şimdi eşitle",
+    "syncing": "Eşitleniyor…",
+    "upToDate": "Güncel",
+    "waiting": "Gönderilmeyi bekleyen: {{count}}",
+    "offline": "Çevrimdışı. Değişiklikleriniz saklanır ve çevrimiçi olunca gönderilir.",
+    "lastSynced": "Son eşitleme {{time}}",
+    "never": "Henüz eşitlenmedi",
+    "error": {
+      "AUTH": "Eşitlemeye devam etmek için yeniden oturum açın.",
+      "QUOTA": "Planınızın eşitleme depolama alanı dolu. Yer açılana kadar değişiklikler bu bilgisayarda kalır.",
+      "BUSY": "Eşitleme şu an meşgul. Birazdan yeniden denenecek.",
+      "FAILED": "Eşitleme bir sorunla karşılaştı. Birazdan yeniden denenecek.",
+      "NETWORK": "Hesabınıza ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin."
+    },
+    "usage": "{{maxItems}} öğenin {{items}} tanesi ve {{maxBytes}} depolamanın {{bytes}} kadarı kullanılıyor.",
+    "whatTitle": "Neler eşitlenir",
+    "what": "Bilgi kartları ve setler, çalışma sonuçları ve çalıştığınız cümleler, oyun ilerlemesi, koç sohbetleri ve kayıtlı çeviriler ile dil, tema ve günlük sınırlar gibi bazı tercihler.",
+    "notSynced": "Eşitlenmeyenler: konuşma modelleri, sözlükler, yapay zekâ sağlayıcınız ve anahtarları ile bu bilgisayara ait ayarlar.",
+    "privacy": "Eşitlenen verileriniz Engclaw hesabınızda, aktarım sırasında ve saklanırken şifrelenmiş olarak tutulur. Uçtan uca şifreli değildir.",
+    "recordings": "Çalışma kayıtlarını eşitle",
+    "recordingsHint": "Kayıtlarınızı (her biri en fazla 5 MB) yükler; böylece diğer bilgisayarlarınız bunları oynatabilir. Bu bilgisayarda {{size}} kayıt var. Varsayılan olarak kapalı.",
+    "starting": "Eşitleme hazırlanıyor…",
+    "footer": {
+      "ok": "Eşitlendi",
+      "offline": "Eşitleme çevrimdışı",
+      "error": "Eşitleme dikkat gerektiriyor"
     }
   }
 }

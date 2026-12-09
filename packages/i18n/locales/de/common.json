@@ -320,7 +320,10 @@
     },
     "setup": "Einrichtung",
     "setupHint": "Wähle Sprachen und Sprachmodelle erneut aus.",
-    "setupRun": "Einrichtung erneut ausführen"
+    "setupRun": "Einrichtung erneut ausführen",
+    "deleteCloud": "Auch die Kopie in meinem Konto löschen",
+    "deleteCloudHint": "Entfernt deine synchronisierten Daten und Aufnahmen aus deinem Konto. Ein Computer, der diese Daten noch hat, sendet sie bei der nächsten Synchronisierung erneut.",
+    "deleteSignedIn": "Du wirst außerdem auf diesem Computer von deinem Engclaw-Konto abgemeldet."
   },
   "ds": {
     "scoreRing": "Bewertung {{score}} von 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Deine Sitzung ist beendet. Melde dich erneut an.",
       "SERVER": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal.",
       "required": "Fülle dieses Feld aus."
+    },
+    "signOutHint": "Beim Abmelden endet die Synchronisierung auf diesem Computer. Deine Daten bleiben hier und in deinem Konto."
+  },
+  "sync": {
+    "title": "Synchronisierung",
+    "now": "Jetzt synchronisieren",
+    "syncing": "Synchronisiere …",
+    "upToDate": "Auf dem neuesten Stand",
+    "waiting": "Warten auf Senden: {{count}}",
+    "offline": "Offline. Deine Änderungen bleiben erhalten und werden gesendet, sobald du wieder online bist.",
+    "lastSynced": "Zuletzt synchronisiert {{time}}",
+    "never": "Noch nicht synchronisiert",
+    "error": {
+      "AUTH": "Melde dich erneut an, um weiter zu synchronisieren.",
+      "QUOTA": "Der Sync-Speicher deines Tarifs ist voll. Änderungen bleiben auf diesem Computer, bis wieder Platz ist.",
+      "BUSY": "Die Synchronisierung ist gerade ausgelastet. Neuer Versuch in Kürze.",
+      "FAILED": "Bei der Synchronisierung ist ein Problem aufgetreten. Neuer Versuch in Kürze.",
+      "NETWORK": "Dein Konto ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
+    },
+    "usage": "{{items}} von {{maxItems}} Elementen und {{bytes}} von {{maxBytes}} Speicher belegt.",
+    "whatTitle": "Was synchronisiert wird",
+    "what": "Karteikarten und Sets, Übungsergebnisse und die geübten Sätze, Spielfortschritt, Coach-Gespräche und gespeicherte Übersetzungen sowie einige Einstellungen wie Sprache, Design und Tageslimits.",
+    "notSynced": "Nicht synchronisiert: Sprachmodelle, Wörterbücher, dein KI-Anbieter samt Schlüsseln und Einstellungen, die zu diesem Computer gehören.",
+    "privacy": "Deine synchronisierten Daten liegen in deinem Engclaw-Konto, bei der Übertragung und im Ruhezustand verschlüsselt. Sie sind nicht Ende-zu-Ende-verschlüsselt.",
+    "recordings": "Übungsaufnahmen synchronisieren",
+    "recordingsHint": "Lädt deine Aufnahmen (je bis 5 MB) hoch, damit deine anderen Computer sie abspielen können. Dieser Computer hat {{size}} an Aufnahmen. Standardmäßig aus.",
+    "starting": "Synchronisierung wird vorbereitet …",
+    "footer": {
+      "ok": "Synchronisiert",
+      "offline": "Sync offline",
+      "error": "Sync braucht Aufmerksamkeit"
     }
   }
 }

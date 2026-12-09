@@ -316,7 +316,10 @@
     },
     "setup": "Persediaan kali pertama",
     "setupHint": "Pilih semula bahasa dan model pertuturan anda.",
-    "setupRun": "Jalankan persediaan semula"
+    "setupRun": "Jalankan persediaan semula",
+    "deleteCloud": "Padam juga salinan dalam akaun saya",
+    "deleteCloudHint": "Mengeluarkan data tersegerak dan rakaman anda daripada akaun anda. Komputer yang masih mempunyai data ini akan menghantarnya semula pada penyegerakan seterusnya.",
+    "deleteSignedIn": "Anda juga akan dilog keluar daripada akaun Engclaw pada komputer ini."
   },
   "ds": {
     "scoreRing": "Skor {{score}} daripada 100",
@@ -1670,6 +1673,37 @@
       "SESSION_EXPIRED": "Sesi anda telah tamat. Log masuk semula.",
       "SERVER": "Ada masalah di pihak kami. Cuba lagi sebentar lagi.",
       "required": "Isi ruangan ini."
+    },
+    "signOutHint": "Log keluar menghentikan penyegerakan pada komputer ini. Data anda kekal di sini dan dalam akaun anda."
+  },
+  "sync": {
+    "title": "Penyegerakan",
+    "now": "Segerak sekarang",
+    "syncing": "Menyegerak…",
+    "upToDate": "Terkini",
+    "waiting": "Menunggu untuk dihantar: {{count}}",
+    "offline": "Luar talian. Perubahan anda disimpan dan dihantar apabila anda kembali dalam talian.",
+    "lastSynced": "Disegerakkan kali terakhir {{time}}",
+    "never": "Belum disegerakkan",
+    "error": {
+      "AUTH": "Log masuk semula untuk terus menyegerak.",
+      "QUOTA": "Storan penyegerakan pelan anda penuh. Perubahan kekal pada komputer ini sehingga ada ruang.",
+      "BUSY": "Penyegerakan sedang sibuk. Akan dicuba lagi tidak lama lagi.",
+      "FAILED": "Penyegerakan menghadapi masalah. Akan dicuba lagi tidak lama lagi.",
+      "NETWORK": "Tidak dapat mencapai akaun anda. Semak sambungan anda dan cuba lagi."
+    },
+    "usage": "Menggunakan {{items}} daripada {{maxItems}} item dan {{bytes}} daripada {{maxBytes}} storan.",
+    "whatTitle": "Apa yang disegerakkan",
+    "what": "Kad kilat dan set, keputusan latihan dan ayat yang dilatih, kemajuan permainan, perbualan jurulatih dan terjemahan tersimpan, serta beberapa pilihan seperti bahasa, tema dan had harian.",
+    "notSynced": "Tidak disegerakkan: model pertuturan, kamus, penyedia AI anda beserta kuncinya, dan tetapan yang tergolong pada komputer ini.",
+    "privacy": "Data tersegerak anda disimpan dalam akaun Engclaw anda, disulitkan semasa penghantaran dan penyimpanan. Ia tidak disulitkan hujung ke hujung.",
+    "recordings": "Segerakkan rakaman latihan",
+    "recordingsHint": "Memuat naik rakaman anda (maksimum 5 MB setiap satu) supaya komputer anda yang lain boleh memainkannya. Komputer ini mempunyai {{size}} rakaman. Dimatikan secara lalai.",
+    "starting": "Menyediakan penyegerakan…",
+    "footer": {
+      "ok": "Disegerakkan",
+      "offline": "Penyegerakan luar talian",
+      "error": "Penyegerakan perlu perhatian"
     }
   }
 }

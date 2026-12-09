@@ -324,7 +324,10 @@
     },
     "setup": "Configurare inițială",
     "setupHint": "Alegeți din nou limbile și modelele vocale.",
-    "setupRun": "Rulează din nou configurarea"
+    "setupRun": "Rulează din nou configurarea",
+    "deleteCloud": "Șterge și copia din contul meu",
+    "deleteCloudHint": "Elimină din contul tău datele sincronizate și înregistrările. Un computer care încă are aceste date le va trimite din nou la următoarea sincronizare.",
+    "deleteSignedIn": "Vei fi deconectat și de la contul Engclaw pe acest computer."
   },
   "ds": {
     "scoreRing": "Scor {{score}} din 100",
@@ -1728,6 +1731,37 @@
       "SESSION_EXPIRED": "Sesiunea ta s-a încheiat. Conectează-te din nou.",
       "SERVER": "Ceva nu a mers bine din partea noastră. Încearcă din nou peste puțin timp.",
       "required": "Completează acest câmp."
+    },
+    "signOutHint": "Deconectarea oprește sincronizarea pe acest computer. Datele tale rămân aici și în contul tău."
+  },
+  "sync": {
+    "title": "Sincronizare",
+    "now": "Sincronizează acum",
+    "syncing": "Se sincronizează…",
+    "upToDate": "La zi",
+    "waiting": "În așteptare pentru trimitere: {{count}}",
+    "offline": "Offline. Modificările tale sunt păstrate și trimise când ești din nou online.",
+    "lastSynced": "Ultima sincronizare {{time}}",
+    "never": "Încă nesincronizat",
+    "error": {
+      "AUTH": "Autentifică-te din nou pentru a continua sincronizarea.",
+      "QUOTA": "Spațiul de sincronizare al planului tău este plin. Modificările rămân pe acest computer până se face loc.",
+      "BUSY": "Sincronizarea este ocupată acum. Vom încerca din nou în curând.",
+      "FAILED": "Sincronizarea a întâmpinat o problemă. Vom încerca din nou în curând.",
+      "NETWORK": "Contul tău nu poate fi contactat. Verifică conexiunea și încearcă din nou."
+    },
+    "usage": "Se folosesc {{items}} din {{maxItems}} elemente și {{bytes}} din {{maxBytes}} de spațiu.",
+    "whatTitle": "Ce se sincronizează",
+    "what": "Carduri și seturi, rezultatele exercițiilor și propozițiile exersate, progresul în jocuri, conversațiile cu antrenorul și traducerile salvate, plus câteva preferințe precum limba, tema și limitele zilnice.",
+    "notSynced": "Nu se sincronizează: modelele vocale, dicționarele, furnizorul tău de IA și cheile lui, și setările care aparțin acestui computer.",
+    "privacy": "Datele tale sincronizate sunt stocate în contul tău Engclaw, criptate în tranzit și în repaus. Nu sunt criptate end-to-end.",
+    "recordings": "Sincronizează înregistrările de exercițiu",
+    "recordingsHint": "Încarcă înregistrările tale (până la 5 MB fiecare) ca celelalte computere ale tale să le poată reda. Acest computer are {{size}} de înregistrări. Dezactivat implicit.",
+    "starting": "Se pregătește sincronizarea…",
+    "footer": {
+      "ok": "Sincronizat",
+      "offline": "Sincronizare offline",
+      "error": "Sincronizarea necesită atenție"
     }
   }
 }

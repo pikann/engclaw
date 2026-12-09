@@ -324,7 +324,10 @@
     },
     "setup": "Configurazione iniziale",
     "setupHint": "Scegli di nuovo le lingue e i modelli vocali.",
-    "setupRun": "Esegui di nuovo la configurazione"
+    "setupRun": "Esegui di nuovo la configurazione",
+    "deleteCloud": "Elimina anche la copia nel mio account",
+    "deleteCloudHint": "Rimuove dal tuo account i dati sincronizzati e le registrazioni. Un computer che ha ancora questi dati li invierà di nuovo alla prossima sincronizzazione.",
+    "deleteSignedIn": "Verrai anche disconnesso dal tuo account Engclaw su questo computer."
   },
   "ds": {
     "scoreRing": "Punteggio {{score}} su 100",
@@ -1728,6 +1731,37 @@
       "SESSION_EXPIRED": "La sessione è terminata. Accedi di nuovo.",
       "SERVER": "Qualcosa è andato storto da parte nostra. Riprova tra un momento.",
       "required": "Compila questo campo."
+    },
+    "signOutHint": "Uscendo smetti di sincronizzare su questo computer. I tuoi dati restano qui e nel tuo account."
+  },
+  "sync": {
+    "title": "Sincronizzazione",
+    "now": "Sincronizza ora",
+    "syncing": "Sincronizzazione…",
+    "upToDate": "Aggiornato",
+    "waiting": "In attesa di invio: {{count}}",
+    "offline": "Offline. Le modifiche vengono conservate e inviate quando torni online.",
+    "lastSynced": "Ultima sincronizzazione {{time}}",
+    "never": "Non ancora sincronizzato",
+    "error": {
+      "AUTH": "Accedi di nuovo per continuare a sincronizzare.",
+      "QUOTA": "Lo spazio di sincronizzazione del tuo piano è pieno. Le modifiche restano su questo computer finché non c'è spazio.",
+      "BUSY": "La sincronizzazione è occupata. Nuovo tentativo a breve.",
+      "FAILED": "La sincronizzazione ha avuto un problema. Nuovo tentativo a breve.",
+      "NETWORK": "Impossibile raggiungere il tuo account. Controlla la connessione e riprova."
+    },
+    "usage": "Usati {{items}} di {{maxItems}} elementi e {{bytes}} di {{maxBytes}} di spazio.",
+    "whatTitle": "Cosa viene sincronizzato",
+    "what": "Schede e set, risultati degli esercizi e frasi esercitate, progressi nei giochi, conversazioni con il coach e traduzioni salvate, più alcune preferenze come lingua, tema e limiti giornalieri.",
+    "notSynced": "Non sincronizzati: modelli vocali, dizionari, il tuo provider di IA e le sue chiavi, e le impostazioni di questo computer.",
+    "privacy": "I dati sincronizzati sono conservati nel tuo account Engclaw, cifrati in transito e a riposo. Non sono cifrati end-to-end.",
+    "recordings": "Sincronizza le registrazioni degli esercizi",
+    "recordingsHint": "Carica le tue registrazioni (fino a 5 MB ciascuna) così gli altri computer possono riprodurle. Questo computer ha {{size}} di registrazioni. Disattivato per impostazione predefinita.",
+    "starting": "Preparazione della sincronizzazione…",
+    "footer": {
+      "ok": "Sincronizzato",
+      "offline": "Sincronizzazione offline",
+      "error": "La sincronizzazione richiede attenzione"
     }
   }
 }

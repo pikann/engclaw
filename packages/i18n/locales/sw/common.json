@@ -320,7 +320,10 @@
     },
     "setup": "Usanidi wa kwanza",
     "setupHint": "Chagua tena lugha zako na miundo ya usemi.",
-    "setupRun": "Endesha usanidi tena"
+    "setupRun": "Endesha usanidi tena",
+    "deleteCloud": "Futa pia nakala iliyo kwenye akaunti yangu",
+    "deleteCloudHint": "Huondoa data na rekodi zako zilizosawazishwa kwenye akaunti yako. Kompyuta inayoendelea kuwa na data hii itazituma tena wakati wa usawazishaji unaofuata.",
+    "deleteSignedIn": "Pia utatolewa kwenye akaunti yako ya Engclaw kwenye kompyuta hii."
   },
   "ds": {
     "scoreRing": "Alama {{score}} kati ya 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Kipindi chako kimeisha. Ingia tena.",
       "SERVER": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi.",
       "required": "Jaza sehemu hii."
+    },
+    "signOutHint": "Kutoka kwenye akaunti husimamisha usawazishaji kwenye kompyuta hii. Data yako hubaki hapa na kwenye akaunti yako."
+  },
+  "sync": {
+    "title": "Usawazishaji",
+    "now": "Sawazisha sasa",
+    "syncing": "Inasawazisha…",
+    "upToDate": "Imesasishwa",
+    "waiting": "Zinasubiri kutumwa: {{count}}",
+    "offline": "Nje ya mtandao. Mabadiliko yako yanahifadhiwa na kutumwa utakaporudi mtandaoni.",
+    "lastSynced": "Ilisawazishwa mara ya mwisho {{time}}",
+    "never": "Bado haijasawazishwa",
+    "error": {
+      "AUTH": "Ingia tena ili kuendelea kusawazisha.",
+      "QUOTA": "Hifadhi ya usawazishaji ya mpango wako imejaa. Mabadiliko yanabaki kwenye kompyuta hii hadi nafasi ipatikane.",
+      "BUSY": "Usawazishaji una shughuli nyingi sasa. Tutajaribu tena hivi karibuni.",
+      "FAILED": "Usawazishaji umekumbwa na tatizo. Tutajaribu tena hivi karibuni.",
+      "NETWORK": "Akaunti yako haipatikani. Angalia muunganisho wako kisha ujaribu tena."
+    },
+    "usage": "Inatumia vipengee {{items}} kati ya {{maxItems}} na {{bytes}} kati ya {{maxBytes}} za hifadhi.",
+    "whatTitle": "Kinachosawazishwa",
+    "what": "Kadi na seti, matokeo ya mazoezi na sentensi ulizofanyia mazoezi, maendeleo ya michezo, mazungumzo na kocha na tafsiri zilizohifadhiwa, pamoja na mapendeleo machache kama lugha, mandhari na mipaka ya kila siku.",
+    "notSynced": "Haisawazishwi: miundo ya usemi, kamusi, mtoa huduma wako wa AI na funguo zake, na mipangilio inayohusu kompyuta hii.",
+    "privacy": "Data yako iliyosawazishwa huhifadhiwa kwenye akaunti yako ya Engclaw, ikiwa imefichwa wakati wa kusafirishwa na wakati wa kuhifadhiwa. Haijafichwa kutoka mwanzo hadi mwisho.",
+    "recordings": "Sawazisha rekodi za mazoezi",
+    "recordingsHint": "Hupakia rekodi zako (hadi MB 5 kila moja) ili kompyuta zako nyingine ziweze kuzicheza. Kompyuta hii ina rekodi za {{size}}. Imezimwa kwa chaguo-msingi.",
+    "starting": "Inaandaa usawazishaji…",
+    "footer": {
+      "ok": "Imesawazishwa",
+      "offline": "Usawazishaji nje ya mtandao",
+      "error": "Usawazishaji unahitaji uangalizi"
     }
   }
 }

@@ -12,6 +12,7 @@ import { WordLookupProvider } from '@/components/word-lookup-dialog'
 import { AppShell, useLayout, type NavKey } from '@/components/screens/shell'
 import { footerModelsStatus, modelsSummary } from '@/lib/model-download'
 import { useLlmStatus } from '@/lib/use-llm-status'
+import { useSyncStatus } from '@/lib/use-sync-status'
 import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
 
@@ -83,6 +84,7 @@ function LearningAppLayout() {
   const layout = useLayout()
   const models = useModelsStatus()
   const mic = useMic()
+  const sync = useSyncStatus()
   // Re-read on navigation, and after Settings changes it.
   const llm = useLlmStatus(pathname)
   const provider =
@@ -126,6 +128,7 @@ function LearningAppLayout() {
           hidden={learningLanguage === 'en' ? [] : ['sounds']}
           mic={mic}
           provider={provider}
+          sync={sync}
           modelsPercent={models.percent}
           modelsMissing={models.missing}
           modelsOutdated={models.outdated}

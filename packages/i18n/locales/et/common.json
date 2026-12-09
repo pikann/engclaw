@@ -320,7 +320,10 @@
     },
     "setup": "Esmane seadistus",
     "setupHint": "Valige oma keeled ja kõnemudelid uuesti.",
-    "setupRun": "Käivita seadistus uuesti"
+    "setupRun": "Käivita seadistus uuesti",
+    "deleteCloud": "Kustuta ka minu konto koopia",
+    "deleteCloudHint": "Eemaldab sinu kontolt sünkroonitud andmed ja salvestised. Arvuti, kus need andmed alles on, saadab need järgmisel sünkroonimisel uuesti.",
+    "deleteSignedIn": "Sind logitakse sellest arvutist välja ka Engclawi kontolt."
   },
   "ds": {
     "scoreRing": "Tulemus {{score}} / 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Sinu seanss lõppes. Logi uuesti sisse.",
       "SERVER": "Meie poolel läks midagi valesti. Proovi hetke pärast uuesti.",
       "required": "Täida see väli."
+    },
+    "signOutHint": "Väljalogimine peatab sünkroonimise sellel arvutil. Sinu andmed jäävad siia ja kontole."
+  },
+  "sync": {
+    "title": "Sünkroonimine",
+    "now": "Sünkrooni kohe",
+    "syncing": "Sünkroonin…",
+    "upToDate": "Ajakohane",
+    "waiting": "Saatmist ootab: {{count}}",
+    "offline": "Võrguühendus puudub. Sinu muudatused säilivad ja saadetakse, kui oled taas võrgus.",
+    "lastSynced": "Viimati sünkroonitud {{time}}",
+    "never": "Pole veel sünkroonitud",
+    "error": {
+      "AUTH": "Logi uuesti sisse, et sünkroonimist jätkata.",
+      "QUOTA": "Sinu paketi sünkroonimisruum on täis. Muudatused jäävad sellesse arvutisse, kuni ruumi tekib.",
+      "BUSY": "Sünkroonimine on praegu hõivatud. Proovime varsti uuesti.",
+      "FAILED": "Sünkroonimisel tekkis probleem. Proovime varsti uuesti.",
+      "NETWORK": "Sinu kontoga ei saa ühendust. Kontrolli ühendust ja proovi uuesti."
+    },
+    "usage": "Kasutusel {{items}} / {{maxItems}} üksust ja {{bytes}} / {{maxBytes}} salvestusruumi.",
+    "whatTitle": "Mida sünkroonitakse",
+    "what": "Kaardid ja komplektid, harjutustulemused ja harjutatud laused, mängude edenemine, treeneri vestlused ja salvestatud tõlked ning mõned eelistused, nagu keel, teema ja päevapiirangud.",
+    "notSynced": "Ei sünkroonita: kõnemudelid, sõnaraamatud, sinu tehisintellekti pakkuja ja selle võtmed ning sellele arvutile kuuluvad seaded.",
+    "privacy": "Sinu sünkroonitud andmeid hoitakse sinu Engclawi kontol, krüptituna edastamisel ja salvestamisel. Need ei ole otsast lõpuni krüptitud.",
+    "recordings": "Sünkrooni harjutussalvestised",
+    "recordingsHint": "Laadib sinu salvestised (kuni 5 MB igaüks) üles, et teised arvutid saaksid neid esitada. Sellel arvutil on salvestisi {{size}}. Vaikimisi väljas.",
+    "starting": "Sünkroonimise ettevalmistus…",
+    "footer": {
+      "ok": "Sünkroonitud",
+      "offline": "Sünkroonimine võrguühenduseta",
+      "error": "Sünkroonimine vajab tähelepanu"
     }
   }
 }

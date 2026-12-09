@@ -320,7 +320,10 @@
     },
     "setup": "Førstegangsopsætning",
     "setupHint": "Vælg dine sprog og talemodeller igen.",
-    "setupRun": "Kør opsætningen igen"
+    "setupRun": "Kør opsætningen igen",
+    "deleteCloud": "Slet også kopien på min konto",
+    "deleteCloudHint": "Fjerner dine synkroniserede data og optagelser fra din konto. En computer, der stadig har disse data, sender dem igen ved næste synkronisering.",
+    "deleteSignedIn": "Du bliver også logget ud af din Engclaw-konto på denne computer."
   },
   "ds": {
     "scoreRing": "Score {{score}} af 100",
@@ -1699,6 +1702,37 @@
       "SESSION_EXPIRED": "Din session er udløbet. Log ind igen.",
       "SERVER": "Noget gik galt hos os. Prøv igen om lidt.",
       "required": "Udfyld dette felt."
+    },
+    "signOutHint": "Når du logger ud, stopper synkroniseringen på denne computer. Dine data bliver her og på din konto."
+  },
+  "sync": {
+    "title": "Synkronisering",
+    "now": "Synkroniser nu",
+    "syncing": "Synkroniserer …",
+    "upToDate": "Opdateret",
+    "waiting": "Venter på at blive sendt: {{count}}",
+    "offline": "Offline. Dine ændringer gemmes og sendes, når du er online igen.",
+    "lastSynced": "Sidst synkroniseret {{time}}",
+    "never": "Ikke synkroniseret endnu",
+    "error": {
+      "AUTH": "Log ind igen for at fortsætte synkroniseringen.",
+      "QUOTA": "Synkroniseringslageret i dit abonnement er fuldt. Ændringer bliver på denne computer, til der er plads.",
+      "BUSY": "Synkroniseringen er optaget lige nu. Prøver igen snart.",
+      "FAILED": "Synkroniseringen løb ind i et problem. Prøver igen snart.",
+      "NETWORK": "Din konto kan ikke nås. Tjek din forbindelse, og prøv igen."
+    },
+    "usage": "Bruger {{items}} af {{maxItems}} elementer og {{bytes}} af {{maxBytes}} lager.",
+    "whatTitle": "Hvad der synkroniseres",
+    "what": "Flashcards og sæt, øveresultater og de sætninger, du har øvet, spilfremskridt, coachsamtaler og gemte oversættelser samt nogle indstillinger som sprog, tema og daglige grænser.",
+    "notSynced": "Synkroniseres ikke: talemodeller, ordbøger, din AI-udbyder og dens nøgler samt indstillinger, der hører til denne computer.",
+    "privacy": "Dine synkroniserede data gemmes på din Engclaw-konto, krypteret under overførsel og i hvile. De er ikke end-to-end-krypterede.",
+    "recordings": "Synkroniser øveoptagelser",
+    "recordingsHint": "Uploader dine optagelser (op til 5 MB hver), så dine andre computere kan afspille dem. Denne computer har {{size}} optagelser. Slået fra som standard.",
+    "starting": "Gør klar til synkronisering …",
+    "footer": {
+      "ok": "Synkroniseret",
+      "offline": "Synkronisering offline",
+      "error": "Synkroniseringen kræver opmærksomhed"
     }
   }
 }
