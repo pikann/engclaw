@@ -668,6 +668,13 @@ describe('joining an account that already has data (first sync)', () => {
     expect(await b.engine.join('acct', backup)).toBeNull()
     await b.engine.syncNow()
     expect(b.store.sync.state().merging).toBe(true)
+    // Joining again meanwhile takes no further backup and does not start the first sync over.
+    const taken = backups
+    const { pulledSeq } = b.store.sync.state()
+    expect(pulledSeq).toBeGreaterThan(0)
+    expect(await b.engine.join('acct', backup)).toBeNull()
+    expect(backups).toBe(taken)
+    expect(b.store.sync.state().pulledSeq).toBe(pulledSeq)
     cloud.fail = null
     await b.engine.syncNow()
     expect(b.store.sync.state().merging).toBe(false)

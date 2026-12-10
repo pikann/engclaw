@@ -9,10 +9,9 @@ export interface PlanView {
   tokens: { usedPercent: number; resetsAt: number | null } | null
   /** This plan's AI usage as a multiple of the free plan's; null when the server did not say. */
   timesFree: number | null
-  /** When the current period (or pass) ends, and whether it will renew. */
+  /** When the current period (or pass, or the grace after a failed payment) ends, and whether it will renew. */
   periodEnd: number | null
   renews: boolean
-  graceEndsAt: number | null
 }
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
@@ -29,6 +28,8 @@ export function planOf(e: EngclawEntitlements): PlanView {
   const sub = e.subscription ?? {}
   const timesFree = metered ? num(metered['timesFree']) : null
   const pass = time(sub['passEndsAt'])
+  // After a failed payment nothing renews: the date that matters is when the grace period ends.
+  const pastDue = e.status === 'past_due'
   return {
     planId: e.planId,
     status: e.status,
@@ -40,11 +41,13 @@ export function planOf(e: EngclawEntitlements): PlanView {
           }
         : null,
     timesFree,
-    periodEnd: pass ?? time(sub['currentPeriodEnd']),
+    periodEnd: pastDue ? time(sub['graceEndsAt']) : (pass ?? time(sub['currentPeriodEnd'])),
     // A pass ends; a subscription renews unless it was cancelled.
     renews:
-      pass === null && sub['cancelAtPeriodEnd'] !== true && time(sub['currentPeriodEnd']) !== null,
-    graceEndsAt: time(sub['graceEndsAt']),
+      !pastDue &&
+      pass === null &&
+      sub['cancelAtPeriodEnd'] !== true &&
+      time(sub['currentPeriodEnd']) !== null,
   }
 }
 

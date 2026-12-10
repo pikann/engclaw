@@ -81,6 +81,21 @@ describe('PlanCardView', () => {
     expect(html).toContain('data-testid="account-manage"')
   })
 
+  it('payment failed: never says it renews, and gives the date the grace period ends', () => {
+    const html = render(
+      grant({
+        planId: 'plus',
+        status: 'past_due',
+        subscription: {
+          currentPeriodEnd: '2027-01-15T00:00:00Z',
+          graceEndsAt: '2026-12-20T00:00:00Z',
+        },
+      }),
+    )
+    expect(html).not.toContain('Renews')
+    expect(html).toMatch(/Ends Dec (19|20), 2026/)
+  })
+
   it('a subscription renews, a cancelled one and a pass end; the top plan has no Upgrade', () => {
     const renewing = render(
       grant({

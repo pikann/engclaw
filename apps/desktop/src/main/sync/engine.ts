@@ -95,9 +95,10 @@ export class SyncEngine {
   async join(accountId: string, backup: () => Promise<void>): Promise<SyncFailure | null> {
     const { sync, client, db } = this.deps
     const was = sync.state()
-    // Already joined with this account and merged: joining again would only redo the merge and bring back what was
-    // deleted since. Sync as usual instead.
-    if (was.tracking && was.accountId === accountId && !was.merging) {
+    // Already joined with this account: joining again would only redo the merge (another backup, the pull from the
+    // start, and what was deleted since brought back). Sync as usual instead; a first sync that is not finished
+    // keeps its place and goes on.
+    if (was.tracking && was.accountId === accountId) {
       this.start()
       return null
     }

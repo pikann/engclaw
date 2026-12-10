@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import type { EngclawEntitlements } from '@engclaw/ipc-contract'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
+import { refreshPlan } from '@/lib/use-engclaw-status'
 import { cn } from '@/lib/utils'
 import { planOf, usageLevel } from './plan-state'
 
@@ -25,7 +26,14 @@ export function UsageFooterStatus({ entitlements }: { entitlements: EngclawEntit
   const used = t('account.usage.used', { percent })
   const label = `${t('account.usage.title')}: ${used}`
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        // Someone looking at the number gets a fresh one.
+        if (next) refreshPlan()
+      }}
+    >
       <PopoverTrigger asChild>
         <button
           type="button"

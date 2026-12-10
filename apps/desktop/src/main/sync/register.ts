@@ -69,7 +69,7 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
   let ticks = 0
   setInterval(() => {
     const state = store.sync.state()
-    if (!state.tracking || state.merging) void autoJoin()
+    if (!state.tracking) void autoJoin()
     if (++ticks % PULL_EVERY === 0 || store.sync.pendingCount() > 0) engine.changed()
   }, CHECK_MS).unref()
   handle(IPC.syncStatus, () => engine.status())

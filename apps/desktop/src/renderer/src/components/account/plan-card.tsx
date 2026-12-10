@@ -34,9 +34,7 @@ export function PlanCardView({
   const canUpgrade = plan.planId !== 'pro'
   const notice =
     plan.status === 'past_due'
-      ? t('account.pastDue', {
-          date: plan.graceEndsAt ? date(plan.graceEndsAt, locale) : '',
-        })
+      ? t('account.pastDue')
       : level === 'empty'
         ? t('account.usage.empty', {
             date: plan.tokens?.resetsAt ? date(plan.tokens.resetsAt, locale) : '',
