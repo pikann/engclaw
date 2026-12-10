@@ -291,9 +291,9 @@
     "privacy": "Privasi",
     "licenses": "Lisensi",
     "privacyPage": {
-      "intro": "Engclaw tidak memiliki akun, telemetri, maupun analitik. Rekaman, riwayat, dan pengaturan Anda tetap di komputer ini.",
+      "intro": "Berlatih tidak perlu akun, dan Engclaw tidak memiliki telemetri atau analitik. Rekaman, riwayat, dan pengaturan Anda tetap di komputer ini kecuali Anda masuk dan menyinkronkannya.",
       "localTitle": "Tetap di perangkat Anda",
-      "localBody": "Pengenalan ucapan, penilaian pelafalan, dan teks-ke-ucapan berjalan secara lokal. Audio Anda tidak pernah diunggah.",
+      "localBody": "Pengenalan ucapan, penilaian pelafalan, dan teks-ke-ucapan berjalan secara lokal. Audio Anda tidak diunggah kecuali Anda mengaktifkan sinkronisasi rekaman.",
       "leavesTitle": "Apa yang dapat keluar dari perangkat Anda",
       "leavesHint": "Hanya koneksi ini yang dibuat, dan hanya untuk alasan yang disebutkan.",
       "hf": "Hugging Face",
@@ -306,6 +306,8 @@
       "wikimediaBody": "Mengambil ilustrasi kata di kamus. Matikan di Umum > Ilustrasi kamus.",
       "llm": "Penyedia AI yang Anda atur",
       "llmBody": "Pesan percakapan dikirim ke penyedia AI yang Anda atur. Terjemahkan mengirim teks dan konteks yang Anda jalankan ke penyedia itu, dan tidak ada sebelum dijalankan. Jika terjemahan di Shadowing diaktifkan, takarir yang tampil juga dikirim.",
+      "engclaw": "Akun Engclaw",
+      "engclawBody": "Hanya jika Anda masuk. Sinkronisasi menyimpan kartu, hasil dan kalimat latihan, progres permainan, percakapan dengan pelatih, terjemahan tersimpan, dan beberapa preferensi di akun Anda, serta rekaman hanya jika Anda mengaktifkannya. Dengan Engclaw AI, teks percakapan, ringkasan pelafalan, dan kalimat untuk diterjemahkan dikirim ke Engclaw dan Amazon Bedrock, yang dapat memprosesnya di wilayah mana pun; kami menyimpan jumlah token, tidak pernah teksnya.",
       "deleteTitle": "Kendali ada pada Anda",
       "deleteBody": "Anda dapat menghapus semua yang disimpan Engclaw di Data Anda kapan saja."
     },

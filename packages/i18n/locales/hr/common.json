@@ -299,9 +299,9 @@
     "privacy": "Privatnost",
     "licenses": "Licence",
     "privacyPage": {
-      "intro": "Engclaw nema račune, telemetriju ni analitiku. Vaše snimke, povijest i postavke ostaju na ovom računalu.",
+      "intro": "Za vježbanje ne treba račun, a Engclaw nema telemetriju ni analitiku. Vaše snimke, povijest i postavke ostaju na ovom računalu, osim ako se prijavite i sinkronizirate ih.",
       "localTitle": "Ostaje na vašem uređaju",
-      "localBody": "Prepoznavanje govora, ocjenjivanje izgovora i sinteza govora rade lokalno. Vaš se zvuk nikada ne učitava.",
+      "localBody": "Prepoznavanje govora, ocjenjivanje izgovora i sinteza govora rade lokalno. Vaš se zvuk ne prenosi osim ako uključite sinkronizaciju snimki.",
       "leavesTitle": "Što može napustiti uređaj",
       "leavesHint": "Ostvaruju se samo ove veze, i to samo iz navedenog razloga.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Dohvaća ilustracije riječi u rječniku. Isključite u Općenito > Ilustracije u rječniku.",
       "llm": "AI pružatelj koji postavite",
       "llmBody": "Poruke iz razgovora idu pružatelju AI-ja kojeg postavite. Prijevod mu šalje tekst i kontekst koje pokrenete, i ništa prije toga. Ako uključite prijevod u Shadowingu, šalje se i prikazani titl.",
+      "engclaw": "Engclaw račun",
+      "engclawBody": "Samo ako se prijavite. Sinkronizacija u računu čuva kartice, rezultate i rečenice vježbi, napredak u igri, razgovore s trenerom, spremljene prijevode i nekoliko postavki, a snimke samo ako to uključite. Uz Engclaw AI tekst razgovora, sažetak izgovora i rečenice za prijevod idu na Engclaw i Amazon Bedrock, koji ih može obrađivati u bilo kojoj svojoj regiji; pohranjujemo broj tokena, nikada tekst.",
       "deleteTitle": "Vi imate kontrolu",
       "deleteBody": "Sve što Engclaw pohranjuje možete u svakom trenutku izbrisati u odjeljku Vaši podaci."
     },

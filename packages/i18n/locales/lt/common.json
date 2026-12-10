@@ -303,9 +303,9 @@
     "privacy": "Privatumas",
     "licenses": "Licencijos",
     "privacyPage": {
-      "intro": "„Engclaw“ neturi paskyrų, telemetrijos ar analitikos. Jūsų įrašai, istorija ir nustatymai lieka šiame kompiuteryje.",
+      "intro": "Mokantis paskyros nereikia, o Engclaw neturi telemetrijos ar analitikos. Jūsų įrašai, istorija ir nustatymai lieka šiame kompiuteryje, nebent prisijungsite ir juos sinchronizuosite.",
       "localTitle": "Lieka jūsų įrenginyje",
-      "localBody": "Kalbos atpažinimas, tarimo vertinimas ir kalbos sintezė veikia vietoje. Jūsų garsas niekada neįkeliamas.",
+      "localBody": "Kalbos atpažinimas, tarimo vertinimas ir kalbos sintezė veikia vietoje. Jūsų garsas neįkeliamas, nebent įjungsite įrašų sinchronizavimą.",
       "leavesTitle": "Kas gali palikti jūsų įrenginį",
       "leavesHint": "Užmezgami tik šie ryšiai, ir tik nurodytu tikslu.",
       "hf": "Hugging Face",
@@ -318,6 +318,8 @@
       "wikimediaBody": "Gauna žodžių iliustracijas žodyne. Išjunkite skiltyje Bendra > Žodyno iliustracijos.",
       "llm": "Jūsų nustatytas DI teikėjas",
       "llmBody": "Pokalbių žinutės siunčiamos jūsų nustatytam DI teikėjui. Vertimas jam siunčia tekstą ir kontekstą, kuriuos paleidžiate, ir nieko anksčiau. Jei įjungsite vertimą „Shadowing“, siunčiami ir rodomi subtitrai.",
+      "engclaw": "Engclaw paskyra",
+      "engclawBody": "Tik jei prisijungsite. Sinchronizavimas paskyroje saugo korteles, pratybų rezultatus ir sakinius, žaidimo pažangą, pokalbius su treneriu, išsaugotus vertimus ir kelias nuostatas, o įrašus tik jei tai įjungsite. Naudojant Engclaw AI pokalbio tekstas, tarimo santrauka ir verčiami sakiniai siunčiami Engclaw ir Amazon Bedrock, kuri gali juos apdoroti bet kuriame savo regione; saugome žetonų skaičių, niekada ne tekstą.",
       "deleteTitle": "Kontrolė jūsų rankose",
       "deleteBody": "Bet kada galite ištrinti viską, ką saugo „Engclaw“, skiltyje Jūsų duomenys."
     },

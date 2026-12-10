@@ -295,9 +295,9 @@
     "privacy": "Privaatsus",
     "licenses": "Litsentsid",
     "privacyPage": {
-      "intro": "Engclawil pole kontosid, telemeetriat ega analüütikat. Teie salvestused, ajalugu ja sätted jäävad sellesse arvutisse.",
+      "intro": "Harjutamiseks pole kontot vaja ning Engclaw'l pole telemeetriat ega analüütikat. Sinu salvestised, ajalugu ja seaded jäävad sellesse arvutisse, kui sa ei logi sisse ja neid ei sünkrooni.",
       "localTitle": "Jääb teie seadmesse",
-      "localBody": "Kõnetuvastus, hääldushindamine ja kõnesüntees töötavad kohapeal. Teie heli ei laadita kunagi üles.",
+      "localBody": "Kõnetuvastus, hääldushindamine ja kõnesüntees töötavad kohapeal. Sinu heli ei laadita üles, kui sa ei lülita sisse salvestiste sünkroonimist.",
       "leavesTitle": "Mis võib seadmest lahkuda",
       "leavesHint": "Luuakse ainult need ühendused ja ainult nimetatud põhjusel.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Toob sõnastiku sõnaillustratsioonid. Lülitage välja jaotises Üldine > Sõnastiku illustratsioonid.",
       "llm": "Teie seadistatud TI-teenusepakkuja",
       "llmBody": "Vestluse sõnumid lähevad sinu seadistatud tehisaru teenusepakkujale. Tõlkimine saadab talle teksti ja konteksti, mille käivitad, ja enne seda mitte midagi. Kui lülitad Shadowingus tõlke sisse, saadetakse ka kuvatav subtiiter.",
+      "engclaw": "Engclaw'i konto",
+      "engclawBody": "Ainult siis, kui logid sisse. Sünkroonimine hoiab kontol õppekaarte, harjutamise tulemusi ja lauseid, mängu edenemist, vestlusi treeneriga, salvestatud tõlkeid ja mõnda eelistust; salvestisi ainult siis, kui selle sisse lülitad. Engclaw AI puhul saadetakse vestluse tekst, häälduse kokkuvõte ja tõlgitavad laused Engclaw'le ja Amazon Bedrockile, mis võib neid töödelda mis tahes piirkonnas; salvestame märgiarvud (token), mitte kunagi teksti.",
       "deleteTitle": "Kontroll on teie käes",
       "deleteBody": "Kõik, mida Engclaw salvestab, saate igal ajal kustutada jaotises Teie andmed."
     },

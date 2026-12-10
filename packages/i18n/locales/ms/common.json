@@ -291,9 +291,9 @@
     "privacy": "Privasi",
     "licenses": "Lesen",
     "privacyPage": {
-      "intro": "Engclaw tidak mempunyai akaun, telemetri atau analitik. Rakaman, sejarah dan tetapan anda kekal pada komputer ini.",
+      "intro": "Latihan tidak memerlukan akaun, dan Engclaw tiada telemetri atau analitik. Rakaman, sejarah dan tetapan anda kekal pada komputer ini melainkan anda log masuk dan menyegerakkannya.",
       "localTitle": "Kekal pada peranti anda",
-      "localBody": "Pengecaman pertuturan, penilaian sebutan dan sintesis pertuturan berjalan secara setempat. Audio anda tidak pernah dimuat naik.",
+      "localBody": "Pengecaman pertuturan, penilaian sebutan dan sintesis pertuturan berjalan secara setempat. Audio anda tidak dimuat naik melainkan anda menghidupkan penyegerakan rakaman.",
       "leavesTitle": "Apa yang boleh meninggalkan peranti anda",
       "leavesHint": "Hanya sambungan ini dibuat, dan hanya atas sebab yang dinyatakan.",
       "hf": "Hugging Face",
@@ -306,6 +306,8 @@
       "wikimediaBody": "Mengambil ilustrasi perkataan kamus. Matikan di Umum > Ilustrasi kamus.",
       "llm": "Pembekal AI yang anda sediakan",
       "llmBody": "Mesej perbualan dihantar kepada pembekal AI yang anda tetapkan. Terjemah menghantar teks dan konteks yang anda jalankan kepada pembekal itu, dan tiada apa-apa sebelum itu. Jika terjemahan Shadowing dihidupkan, sari kata yang dipaparkan turut dihantar.",
+      "engclaw": "Akaun Engclaw",
+      "engclawBody": "Hanya jika anda log masuk. Penyegerakan menyimpan kad, keputusan dan ayat latihan, kemajuan permainan, perbualan dengan jurulatih, terjemahan tersimpan dan beberapa keutamaan dalam akaun anda, serta rakaman hanya jika anda menghidupkannya. Dengan Engclaw AI, teks perbualan, ringkasan sebutan dan ayat untuk diterjemah dihantar ke Engclaw dan Amazon Bedrock, yang mungkin memprosesnya di mana-mana wilayahnya; kami menyimpan bilangan token, tidak sekali-kali teksnya.",
       "deleteTitle": "Anda yang mengawal",
       "deleteBody": "Anda boleh memadam semua yang disimpan oleh Engclaw pada bila-bila masa di bawah Data anda."
     },

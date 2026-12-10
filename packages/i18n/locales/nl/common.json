@@ -295,9 +295,9 @@
     "privacy": "Privacy",
     "licenses": "Licenties",
     "privacyPage": {
-      "intro": "Engclaw heeft geen accounts en geen telemetrie of analyses. Je opnamen, geschiedenis en instellingen blijven op deze computer.",
+      "intro": "Oefenen kan zonder account, en Engclaw heeft geen telemetrie of analyse. Je opnames, geschiedenis en instellingen blijven op deze computer, tenzij je inlogt en ze synchroniseert.",
       "localTitle": "Blijft op je apparaat",
-      "localBody": "Spraakherkenning, uitspraakbeoordeling en spraaksynthese draaien lokaal. Je audio wordt nooit geüpload.",
+      "localBody": "Spraakherkenning, uitspraakbeoordeling en spraaksynthese draaien lokaal. Je audio wordt niet geüpload, tenzij je het synchroniseren van opnames aanzet.",
       "leavesTitle": "Wat je apparaat kan verlaten",
       "leavesHint": "Alleen deze verbindingen worden gemaakt, en alleen om de genoemde reden.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Haalt woordillustraties op in het woordenboek. Zet dit uit bij Algemeen > Woordenboekillustraties.",
       "llm": "AI-aanbieder die je instelt",
       "llmBody": "Gespreksberichten gaan naar de AI-aanbieder die je instelt. Vertalen stuurt de tekst en context die je uitvoert naar die aanbieder, en niets eerder. Zet je vertaling bij Shadowing aan, dan wordt ook de getoonde ondertitel verzonden.",
+      "engclaw": "Engclaw-account",
+      "engclawBody": "Alleen als je inlogt. Synchronisatie bewaart je kaarten, oefenresultaten en -zinnen, spelvoortgang, gesprekken met de coach, opgeslagen vertalingen en enkele voorkeuren in je account, en opnames alleen als je dat aanzet. Met Engclaw AI gaan de gesprekstekst, de uitspraaksamenvatting en te vertalen zinnen naar Engclaw en Amazon Bedrock, dat ze in al zijn regio's kan verwerken; we bewaren aantallen tokens, nooit de tekst.",
       "deleteTitle": "Jij hebt de controle",
       "deleteBody": "Je kunt alles wat Engclaw onder Jouw gegevens opslaat op elk moment wissen."
     },

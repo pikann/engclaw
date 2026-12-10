@@ -295,9 +295,9 @@
     "privacy": "Privacy",
     "licenses": "Mga lisensya",
     "privacyPage": {
-      "intro": "Walang mga account, telemetry, o analytics ang Engclaw. Nananatili sa computer na ito ang iyong mga recording, kasaysayan, at mga setting.",
+      "intro": "Hindi kailangan ng account para magsanay, at walang telemetry o analytics ang Engclaw. Nananatili sa computer na ito ang iyong mga recording, history at setting maliban kung mag-sign in ka at i-sync ang mga ito.",
       "localTitle": "Nananatili sa iyong device",
-      "localBody": "Lokal na tumatakbo ang speech recognition, pagsusuri ng pagbigkas, at speech synthesis. Hindi kailanman ina-upload ang iyong audio.",
+      "localBody": "Lokal na tumatakbo ang speech recognition, pagsusuri ng pagbigkas, at speech synthesis. Hindi ina-upload ang iyong audio maliban kung buksan mo ang pag-sync ng recording.",
       "leavesTitle": "Ano ang maaaring umalis sa iyong device",
       "leavesHint": "Ang mga koneksyong ito lang ang ginagawa, at para lang sa nakasaad na dahilan.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Kumukuha ng mga guhit ng salita sa diksyunaryo. I-off sa Pangkalahatan > Mga guhit sa diksyunaryo.",
       "llm": "AI provider na ise-set up mo",
       "llmBody": "Ang mga mensahe sa usapan ay napupunta sa AI provider na isinet mo. Ipinapadala ng Isalin sa provider na iyon ang teksto at konteksto na pinatakbo mo, at wala bago iyon. Kapag in-on mo ang pagsasalin sa Shadowing, ipinapadala rin ang ipinapakitang subtitle.",
+      "engclaw": "Engclaw account",
+      "engclawBody": "Kapag nag-sign in ka lang. Iniimbak ng sync sa iyong account ang mga flashcard, resulta at pangungusap sa pagsasanay, progreso sa laro, usapan sa coach, naka-save na salin at ilang preference, at ang mga recording kung bubuksan mo lang. Sa Engclaw AI, ipinapadala sa Engclaw at Amazon Bedrock ang teksto ng usapan, buod ng bigkas at mga isasaling pangungusap, na maaaring iproseso sa alinmang rehiyon nito; bilang ng token ang iniimbak namin, hindi kailanman ang teksto.",
       "deleteTitle": "Ikaw ang may kontrol",
       "deleteBody": "Maaari mong burahin anumang oras ang lahat ng iniimbak ng Engclaw sa ilalim ng Ang iyong data."
     },

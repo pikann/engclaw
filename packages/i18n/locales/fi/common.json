@@ -295,9 +295,9 @@
     "privacy": "Tietosuoja",
     "licenses": "Lisenssit",
     "privacyPage": {
-      "intro": "Engclawissa ei ole tilejä, telemetriaa eikä analytiikkaa. Nauhoituksesi, historiasi ja asetuksesi pysyvät tällä tietokoneella.",
+      "intro": "Harjoittelu ei vaadi tiliä, eikä Engclawissa ole telemetriaa tai analytiikkaa. Tallenteesi, historiasi ja asetuksesi pysyvät tällä tietokoneella, ellet kirjaudu sisään ja synkronoi niitä.",
       "localTitle": "Pysyy laitteellasi",
-      "localBody": "Puheentunnistus, ääntämisen arviointi ja puhesynteesi toimivat paikallisesti. Äänesi ei koskaan lähde verkkoon.",
+      "localBody": "Puheentunnistus, ääntämisen arviointi ja puhesynteesi toimivat paikallisesti. Ääntäsi ei lähetetä palvelimelle, ellet ota tallenteiden synkronointia käyttöön.",
       "leavesTitle": "Mikä voi poistua laitteeltasi",
       "leavesHint": "Vain nämä yhteydet muodostetaan, ja vain mainitusta syystä.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Hakee sanakirjan sanakuvitukset. Voit poistaa käytöstä kohdasta Yleiset > Sanakirjan kuvitukset.",
       "llm": "Määrittämäsi tekoälypalvelu",
       "llmBody": "Keskusteluviestit lähetetään määrittämällesi tekoälypalveluntarjoajalle. Käännä lähettää sille tekstin ja asiayhteyden, jotka suoritat, eikä mitään sitä ennen. Jos otat käännöksen käyttöön Shadowingissa, myös näytetty tekstitys lähetetään.",
+      "engclaw": "Engclaw-tili",
+      "engclawBody": "Vain jos kirjaudut sisään. Synkronointi säilyttää tilillä muistikortit, harjoitustulokset ja -lauseet, pelin edistymisen, valmentajakeskustelut, tallennetut käännökset ja muutaman asetuksen, ja tallenteet vain jos otat sen käyttöön. Engclaw AI:ta käytettäessä keskusteluteksti, ääntämisen yhteenveto ja käännettävät lauseet lähetetään Engclawille ja Amazon Bedrockille, joka voi käsitellä niitä millä tahansa alueellaan; tallennamme token-määrät, emme koskaan tekstiä.",
       "deleteTitle": "Sinä päätät",
       "deleteBody": "Voit milloin tahansa poistaa kaiken, mitä Engclaw tallentaa, kohdassa Tietosi."
     },
