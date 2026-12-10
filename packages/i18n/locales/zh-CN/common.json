@@ -1674,7 +1674,27 @@
       "SERVER": "我们这边出了点问题，请稍后重试。",
       "required": "请填写此项。"
     },
-    "signOutHint": "退出登录会停止这台电脑上的同步。你的数据会保留在这台电脑和你的账户中。"
+    "signOutHint": "退出登录会停止这台电脑上的同步。你的数据会保留在这台电脑和你的账户中。",
+    "planName": {
+      "free": "免费版",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "本月 AI 用量",
+      "used": "已使用 {{percent}}%",
+      "details": "查看详情",
+      "resets": "{{date}} 重置",
+      "empty": "你已用完本周期的全部 AI 令牌。请升级获取更多，或等待重置。",
+      "low": "你的 AI 令牌所剩不多。"
+    },
+    "renews": "{{date}} 续订",
+    "ends": "{{date}} 到期",
+    "pastDue": "上次付款未成功。请更新付款方式以保留你的套餐。",
+    "upgrade": "升级",
+    "manage": "管理账户",
+    "planTitle": "套餐与用量",
+    "timesFree": "AI 用量是免费套餐的 {{times}} 倍"
   },
   "sync": {
     "title": "同步",

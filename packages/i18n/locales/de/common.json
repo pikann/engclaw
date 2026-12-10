@@ -1703,7 +1703,27 @@
       "SERVER": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal.",
       "required": "Fülle dieses Feld aus."
     },
-    "signOutHint": "Beim Abmelden endet die Synchronisierung auf diesem Computer. Deine Daten bleiben hier und in deinem Konto."
+    "signOutHint": "Beim Abmelden endet die Synchronisierung auf diesem Computer. Deine Daten bleiben hier und in deinem Konto.",
+    "planName": {
+      "free": "Kostenlos",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "KI-Nutzung diesen Monat",
+      "used": "{{percent}} % verbraucht",
+      "details": "Details ansehen",
+      "resets": "Wird am {{date}} zurückgesetzt",
+      "empty": "Du hast alle KI-Tokens dieses Zeitraums verbraucht. Wechsle auf einen größeren Tarif oder warte auf das Zurücksetzen.",
+      "low": "Deine KI-Tokens werden knapp."
+    },
+    "renews": "Verlängert sich am {{date}}",
+    "ends": "Endet am {{date}}",
+    "pastDue": "Deine letzte Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um deinen Tarif zu behalten.",
+    "upgrade": "Upgraden",
+    "manage": "Konto verwalten",
+    "planTitle": "Tarif und Nutzung",
+    "timesFree": "{{times}}× die KI-Nutzung des Gratis-Tarifs"
   },
   "sync": {
     "title": "Synchronisierung",

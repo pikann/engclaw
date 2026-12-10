@@ -1703,7 +1703,27 @@
       "SERVER": "Meie poolel läks midagi valesti. Proovi hetke pärast uuesti.",
       "required": "Täida see väli."
     },
-    "signOutHint": "Väljalogimine peatab sünkroonimise sellel arvutil. Sinu andmed jäävad siia ja kontole."
+    "signOutHint": "Väljalogimine peatab sünkroonimise sellel arvutil. Sinu andmed jäävad siia ja kontole.",
+    "planName": {
+      "free": "Tasuta",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Tehisintellekti kasutus sel kuul",
+      "used": "Kasutatud {{percent}}%",
+      "details": "Vaata üksikasju",
+      "resets": "Lähtestub {{date}}",
+      "empty": "Oled kasutanud selle perioodi kõik tehisintellekti märgid. Uuenda paketti või oota lähtestamist.",
+      "low": "Sinu tehisintellekti märgid hakkavad otsa saama."
+    },
+    "renews": "Uueneb {{date}}",
+    "ends": "Lõpeb {{date}}",
+    "pastDue": "Sinu viimane makse ei õnnestunud. Uuenda makseviisi, et pakett säiliks.",
+    "upgrade": "Uuenda pakett",
+    "manage": "Halda kontot",
+    "planTitle": "Pakett ja kasutus",
+    "timesFree": "{{times}}× tasuta paketi tehisintellekti kasutus"
   },
   "sync": {
     "title": "Sünkroonimine",

@@ -1732,7 +1732,27 @@
       "SERVER": "Mūsu pusē radās kļūda. Mēģiniet vēlreiz pēc brīža.",
       "required": "Aizpildiet šo lauku."
     },
-    "signOutHint": "Izrakstīšanās aptur sinhronizēšanu šajā datorā. Jūsu dati paliek šeit un kontā."
+    "signOutHint": "Izrakstīšanās aptur sinhronizēšanu šajā datorā. Jūsu dati paliek šeit un kontā.",
+    "planName": {
+      "free": "Bezmaksas",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "MI izmantošana šomēnes",
+      "used": "Izmantoti {{percent}} %",
+      "details": "Skatīt detaļas",
+      "resets": "Atiestatīsies {{date}}",
+      "empty": "Esat izmantojis visus šī perioda MI žetonus. Jauniniet plānu vai gaidiet atiestatīšanu.",
+      "low": "Jūsu MI žetoni izbeidzas."
+    },
+    "renews": "Atjaunosies {{date}}",
+    "ends": "Beigsies {{date}}",
+    "pastDue": "Pēdējais maksājums neizdevās. Atjauniniet maksājuma veidu, lai saglabātu plānu.",
+    "upgrade": "Jaunināt",
+    "manage": "Pārvaldīt kontu",
+    "planTitle": "Plāns un izmantošana",
+    "timesFree": "{{times}}× bezmaksas plāna MI apjoms"
   },
   "sync": {
     "title": "Sinhronizācija",

@@ -1732,7 +1732,27 @@
       "SERVER": "Alguna cosa ha anat malament pel nostre costat. Torna-ho a provar d'aquí a una estona.",
       "required": "Omple aquest camp."
     },
-    "signOutHint": "Tancar la sessió atura la sincronització en aquest ordinador. Les teves dades es queden aquí i al teu compte."
+    "signOutHint": "Tancar la sessió atura la sincronització en aquest ordinador. Les teves dades es queden aquí i al teu compte.",
+    "planName": {
+      "free": "Gratuït",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Ús de la IA aquest mes",
+      "used": "{{percent}}% usat",
+      "details": "Veure detalls",
+      "resets": "Es reinicia el {{date}}",
+      "empty": "Has fet servir tots els tokens d'IA d'aquest període. Millora el pla per tenir-ne més o espera el reinici.",
+      "low": "Et queden pocs tokens d'IA."
+    },
+    "renews": "Es renova el {{date}}",
+    "ends": "Acaba el {{date}}",
+    "pastDue": "L'últim pagament no s'ha completat. Actualitza el mètode de pagament per conservar el pla.",
+    "upgrade": "Millora el pla",
+    "manage": "Gestiona el compte",
+    "planTitle": "Pla i ús",
+    "timesFree": "{{times}}× l'ús d'IA del pla gratuït"
   },
   "sync": {
     "title": "Sincronització",

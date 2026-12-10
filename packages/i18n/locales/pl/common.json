@@ -1761,7 +1761,27 @@
       "SERVER": "Po naszej stronie coś poszło nie tak. Spróbuj ponownie za chwilę.",
       "required": "Wypełnij to pole."
     },
-    "signOutHint": "Wylogowanie wstrzymuje synchronizację na tym komputerze. Twoje dane zostają tutaj i na koncie."
+    "signOutHint": "Wylogowanie wstrzymuje synchronizację na tym komputerze. Twoje dane zostają tutaj i na koncie.",
+    "planName": {
+      "free": "Darmowy",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Użycie AI w tym miesiącu",
+      "used": "Wykorzystano {{percent}}%",
+      "details": "Zobacz szczegóły",
+      "resets": "Odnowi się {{date}}",
+      "empty": "Zużyto wszystkie tokeny AI z tego okresu. Przejdź na wyższy plan lub poczekaj na odnowienie.",
+      "low": "Kończą Ci się tokeny AI."
+    },
+    "renews": "Odnawia się {{date}}",
+    "ends": "Kończy się {{date}}",
+    "pastDue": "Ostatnia płatność nie powiodła się. Zaktualizuj metodę płatności, aby zachować plan.",
+    "upgrade": "Ulepsz plan",
+    "manage": "Zarządzaj kontem",
+    "planTitle": "Plan i użycie",
+    "timesFree": "{{times}}× więcej użycia AI niż w planie darmowym"
   },
   "sync": {
     "title": "Synchronizacja",

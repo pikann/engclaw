@@ -1722,7 +1722,27 @@
       "SERVER": "Có lỗi ở phía chúng tôi. Hãy thử lại sau ít phút.",
       "required": "Hãy điền vào ô này."
     },
-    "signOutHint": "Đăng xuất sẽ dừng đồng bộ trên máy tính này. Dữ liệu của bạn vẫn còn ở đây và trong tài khoản."
+    "signOutHint": "Đăng xuất sẽ dừng đồng bộ trên máy tính này. Dữ liệu của bạn vẫn còn ở đây và trong tài khoản.",
+    "planName": {
+      "free": "Miễn phí",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Mức dùng AI tháng này",
+      "used": "Đã dùng {{percent}}%",
+      "details": "Xem chi tiết",
+      "resets": "Đặt lại vào {{date}}",
+      "empty": "Bạn đã dùng hết token AI của kỳ này. Hãy nâng cấp để có thêm hoặc chờ đến lúc đặt lại.",
+      "low": "Token AI của bạn sắp hết."
+    },
+    "renews": "Gia hạn vào {{date}}",
+    "ends": "Kết thúc vào {{date}}",
+    "pastDue": "Lần thanh toán gần nhất không thành công. Hãy cập nhật phương thức thanh toán để giữ gói của bạn.",
+    "upgrade": "Nâng cấp",
+    "manage": "Quản lý tài khoản",
+    "planTitle": "Gói và mức dùng",
+    "timesFree": "Gấp {{times}}× mức dùng AI của gói Miễn phí"
   },
   "sync": {
     "title": "Đồng bộ",

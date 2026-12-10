@@ -1732,7 +1732,27 @@
       "SERVER": "Un problème est survenu de notre côté. Réessayez dans un instant.",
       "required": "Renseignez ce champ."
     },
-    "signOutHint": "Se déconnecter arrête la synchronisation sur cet ordinateur. Vos données restent ici et dans votre compte."
+    "signOutHint": "Se déconnecter arrête la synchronisation sur cet ordinateur. Vos données restent ici et dans votre compte.",
+    "planName": {
+      "free": "Gratuit",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Utilisation de l'IA ce mois-ci",
+      "used": "{{percent}} % utilisé",
+      "details": "Voir les détails",
+      "resets": "Réinitialisation le {{date}}",
+      "empty": "Vous avez utilisé tous vos jetons d'IA pour cette période. Passez à l'offre supérieure ou attendez la réinitialisation.",
+      "low": "Il vous reste peu de jetons d'IA."
+    },
+    "renews": "Renouvellement le {{date}}",
+    "ends": "Se termine le {{date}}",
+    "pastDue": "Votre dernier paiement n'a pas abouti. Mettez à jour votre moyen de paiement pour garder votre offre.",
+    "upgrade": "Passer à l'offre supérieure",
+    "manage": "Gérer le compte",
+    "planTitle": "Offre et utilisation",
+    "timesFree": "{{times}}× l'utilisation d'IA de l'offre gratuite"
   },
   "sync": {
     "title": "Synchronisation",

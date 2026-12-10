@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button'
 import { LiveRegion } from '@/components/ui/live-region'
 import { Switch } from '@/components/ui/switch'
 import { formatBytes, formatNumber } from '@/lib/format'
-import { cn } from '@/lib/utils'
 import { ago, lineOf } from './sync-state'
 
 const rows =
@@ -95,7 +94,31 @@ export function SyncView(p: SyncViewProps) {
   return (
     <div className="space-y-4" data-testid="sync-on" data-state={line.kind}>
       <div className={rows}>
-        <Row label={t('sync.title')} hint={last ?? undefined}>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5">
+          <div className="min-w-0 flex-1 basis-56 space-y-0.5">
+            <LiveRegion className="text-sm font-medium">
+              <span data-testid="sync-line" className="flex items-center gap-2">
+                {icon}
+                <span>{text}</span>
+              </span>
+            </LiveRegion>
+            {last && <p className="text-muted-foreground ps-6 text-xs">{last}</p>}
+            {p.status.pending > 0 && (
+              <p className="text-muted-foreground ps-6 text-xs" data-testid="sync-pending">
+                {t('sync.waiting', { count: p.status.pending })}
+              </p>
+            )}
+            {u && (
+              <p className="text-muted-foreground ps-6 text-xs" data-testid="sync-usage">
+                {t('sync.usage', {
+                  items: formatNumber(u.items),
+                  maxItems: formatNumber(u.limits.items),
+                  bytes: formatBytes(u.bytes),
+                  maxBytes: formatBytes(u.limits.bytes),
+                })}
+              </p>
+            )}
+          </div>
           <Button
             variant="outline"
             onClick={p.onSyncNow}
@@ -104,29 +127,6 @@ export function SyncView(p: SyncViewProps) {
           >
             {t('sync.now')}
           </Button>
-        </Row>
-        <div className="space-y-1 px-4 py-3">
-          <LiveRegion className="flex items-start gap-2 text-sm">
-            <span data-testid="sync-line" className={cn('flex items-start gap-2')}>
-              {icon}
-              <span>{text}</span>
-            </span>
-          </LiveRegion>
-          {p.status.pending > 0 && (
-            <p className="text-muted-foreground ps-6 text-xs" data-testid="sync-pending">
-              {t('sync.waiting', { count: p.status.pending })}
-            </p>
-          )}
-          {u && (
-            <p className="text-muted-foreground ps-6 text-xs" data-testid="sync-usage">
-              {t('sync.usage', {
-                items: formatNumber(u.items),
-                maxItems: formatNumber(u.limits.items),
-                bytes: formatBytes(u.bytes),
-                maxBytes: formatBytes(u.limits.bytes),
-              })}
-            </p>
-          )}
         </div>
         <Row
           label={t('sync.recordings')}
@@ -142,12 +142,16 @@ export function SyncView(p: SyncViewProps) {
         </Row>
       </div>
 
-      <div className="space-y-1 text-sm">
-        <h3 className="font-medium">{t('sync.whatTitle')}</h3>
-        <p className="text-muted-foreground text-xs">{t('sync.what')}</p>
-        <p className="text-muted-foreground text-xs">{t('sync.notSynced')}</p>
-        <p className="text-muted-foreground text-xs">{t('sync.privacy')}</p>
-      </div>
+      <details className="group text-sm" data-testid="sync-what">
+        <summary className="focus-visible:ring-ring/50 cursor-pointer rounded-md font-medium outline-none focus-visible:ring-[3px]">
+          {t('sync.whatTitle')}
+        </summary>
+        <div className="mt-2 space-y-1">
+          <p className="text-muted-foreground text-xs">{t('sync.what')}</p>
+          <p className="text-muted-foreground text-xs">{t('sync.notSynced')}</p>
+          <p className="text-muted-foreground text-xs">{t('sync.privacy')}</p>
+        </div>
+      </details>
     </div>
   )
 }

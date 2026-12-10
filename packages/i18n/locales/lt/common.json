@@ -1761,7 +1761,27 @@
       "SERVER": "Mūsų pusėje įvyko klaida. Bandykite dar kartą po akimirkos.",
       "required": "Užpildykite šį lauką."
     },
-    "signOutHint": "Atsijungus sinchronizavimas šiame kompiuteryje sustabdomas. Jūsų duomenys lieka čia ir paskyroje."
+    "signOutHint": "Atsijungus sinchronizavimas šiame kompiuteryje sustabdomas. Jūsų duomenys lieka čia ir paskyroje.",
+    "planName": {
+      "free": "Nemokamas",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "DI naudojimas šį mėnesį",
+      "used": "Panaudota {{percent}} %",
+      "details": "Peržiūrėti išsamiau",
+      "resets": "Atstatoma {{date}}",
+      "empty": "Panaudojote visus šio laikotarpio DI žetonus. Pereikite į aukštesnį planą arba palaukite atstatymo.",
+      "low": "Jūsų DI žetonai baigiasi."
+    },
+    "renews": "Pratęsiama {{date}}",
+    "ends": "Baigiasi {{date}}",
+    "pastDue": "Paskutinis mokėjimas nepavyko. Atnaujinkite mokėjimo būdą, kad išsaugotumėte planą.",
+    "upgrade": "Atnaujinti planą",
+    "manage": "Tvarkyti paskyrą",
+    "planTitle": "Planas ir naudojimas",
+    "timesFree": "{{times}}× daugiau DI nei nemokamame plane"
   },
   "sync": {
     "title": "Sinchronizavimas",

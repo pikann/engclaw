@@ -1703,7 +1703,27 @@
       "SERVER": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi.",
       "required": "Jaza sehemu hii."
     },
-    "signOutHint": "Kutoka kwenye akaunti husimamisha usawazishaji kwenye kompyuta hii. Data yako hubaki hapa na kwenye akaunti yako."
+    "signOutHint": "Kutoka kwenye akaunti husimamisha usawazishaji kwenye kompyuta hii. Data yako hubaki hapa na kwenye akaunti yako.",
+    "planName": {
+      "free": "Bila malipo",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Matumizi ya AI mwezi huu",
+      "used": "Imetumika {{percent}}%",
+      "details": "Angalia maelezo",
+      "resets": "Itawekwa upya {{date}}",
+      "empty": "Umetumia tokeni zote za AI za kipindi hiki. Pandisha mpango upate zaidi, au subiri kuwekwa upya.",
+      "low": "Tokeni zako za AI zinakaribia kuisha."
+    },
+    "renews": "Itasasishwa {{date}}",
+    "ends": "Itaisha {{date}}",
+    "pastDue": "Malipo yako ya mwisho hayakufanikiwa. Sasisha njia ya kulipa ili kuendelea na mpango wako.",
+    "upgrade": "Pandisha mpango",
+    "manage": "Dhibiti akaunti",
+    "planTitle": "Mpango na matumizi",
+    "timesFree": "Matumizi ya AI mara {{times}} ya mpango wa Bure"
   },
   "sync": {
     "title": "Usawazishaji",

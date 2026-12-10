@@ -1703,7 +1703,27 @@
       "SERVER": "May nangyaring mali sa panig namin. Subukan ulit pagkatapos ng sandali.",
       "required": "Punan ang field na ito."
     },
-    "signOutHint": "Ang pag-sign out ay humihinto sa pag-sync sa computer na ito. Nananatili ang iyong data dito at sa iyong account."
+    "signOutHint": "Ang pag-sign out ay humihinto sa pag-sync sa computer na ito. Nananatili ang iyong data dito at sa iyong account.",
+    "planName": {
+      "free": "Libre",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Paggamit ng AI ngayong buwan",
+      "used": "{{percent}}% ang nagamit",
+      "details": "Tingnan ang mga detalye",
+      "resets": "Magre-reset sa {{date}}",
+      "empty": "Naubos mo na ang lahat ng AI token para sa panahong ito. Mag-upgrade para sa higit pa, o hintayin ang reset.",
+      "low": "Paubos na ang iyong mga AI token."
+    },
+    "renews": "Magre-renew sa {{date}}",
+    "ends": "Magtatapos sa {{date}}",
+    "pastDue": "Hindi natuloy ang huli mong bayad. I-update ang paraan ng pagbabayad para mapanatili ang iyong plan.",
+    "upgrade": "Mag-upgrade",
+    "manage": "Pamahalaan ang account",
+    "planTitle": "Plan at paggamit",
+    "timesFree": "{{times}}× ng paggamit ng AI sa Libreng plan"
   },
   "sync": {
     "title": "Sync",

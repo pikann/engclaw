@@ -1703,7 +1703,27 @@
       "SERVER": "Bizim tarafımızda bir sorun oluştu. Biraz sonra tekrar deneyin.",
       "required": "Bu alanı doldurun."
     },
-    "signOutHint": "Çıkış yapmak bu bilgisayarda eşitlemeyi durdurur. Verileriniz burada ve hesabınızda kalır."
+    "signOutHint": "Çıkış yapmak bu bilgisayarda eşitlemeyi durdurur. Verileriniz burada ve hesabınızda kalır.",
+    "planName": {
+      "free": "Ücretsiz",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Bu ayki yapay zekâ kullanımı",
+      "used": "%{{percent}} kullanıldı",
+      "details": "Ayrıntıları gör",
+      "resets": "{{date}} tarihinde sıfırlanır",
+      "empty": "Bu dönemin tüm yapay zekâ jetonlarını kullandınız. Daha fazlası için yükseltin veya sıfırlanmayı bekleyin.",
+      "low": "Yapay zekâ jetonlarınız azalıyor."
+    },
+    "renews": "{{date}} tarihinde yenilenir",
+    "ends": "{{date}} tarihinde sona erer",
+    "pastDue": "Son ödemeniz alınamadı. Planınızı korumak için ödeme yönteminizi güncelleyin.",
+    "upgrade": "Yükselt",
+    "manage": "Hesabı yönet",
+    "planTitle": "Plan ve kullanım",
+    "timesFree": "Ücretsiz planın {{times}} katı yapay zekâ kullanımı"
   },
   "sync": {
     "title": "Eşitleme",

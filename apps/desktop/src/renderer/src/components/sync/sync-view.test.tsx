@@ -120,6 +120,13 @@ describe('SyncView states', () => {
     expect(tag(render({ recordingsOn: true }), 'sync-recordings')).toContain('aria-checked="true"')
   })
 
+  it('keeps what is synced in a disclosure, closed by default, with its summary as the label', () => {
+    const html = render()
+    expect(html).toMatch(/<details[^>]*data-testid="sync-what"/)
+    expect(html).not.toMatch(/<details[^>]*\sopen/)
+    expect(html).toMatch(/<summary[^>]*>What is synced<\/summary>/)
+  })
+
   it('lists what is synced and what is not, and the privacy note, in plain words', () => {
     const html = render()
     expect(html).toContain('What is synced')

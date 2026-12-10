@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { EngclawErrorCode, EngclawFlowResult, EngclawStatus } from '@engclaw/ipc-contract'
 import { Button } from '@/components/ui/button'
-import { notifyLlmChanged } from '@/lib/llm-events'
+import { useEngclawStatus } from '@/lib/use-engclaw-status'
 import { SyncPanel } from '@/components/sync/sync-panel'
+import { PlanCard } from './plan-card'
 import { AccountFormView } from './account-form-view'
 import {
   fieldOfError,
@@ -167,7 +168,7 @@ export function AccountForm({
   )
 }
 
-/** The signed-in state of the account: who, plan, and Sign out. */
+/** The signed-in account: who, which plan, and Sign out. */
 export function SignedInCard({
   status,
   onStatus,
@@ -176,59 +177,91 @@ export function SignedInCard({
   onStatus: (s: EngclawStatus) => void
 }) {
   const { t } = useTranslation()
+  const email = status.email ?? ''
+  const plan = status.entitlements?.planId
   return (
-    <div className="space-y-3" data-testid="account-signed-in">
-      <p className="text-sm font-medium">
-        {t('account.signedInAs', { email: status.email ?? '' })}
-      </p>
-      {status.entitlements && (
-        <p className="text-muted-foreground text-sm">
-          {t('account.plan', { plan: status.entitlements.planId })}
-        </p>
-      )}
-      <Button
-        variant="outline"
-        onClick={() => void window.engclaw.engclaw.signOut().then(onStatus)}
-        data-testid="account-signout"
+    <div className="space-y-2">
+      <div
+        className="border-border bg-card flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border p-4 shadow-xs"
+        data-testid="account-signed-in"
       >
-        {t('account.signOut')}
-      </Button>
-      <p className="text-muted-foreground text-xs">{t('account.signOutHint')}</p>
+        <span
+          aria-hidden="true"
+          className="bg-primary-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-full text-base font-semibold uppercase"
+        >
+          {email.charAt(0) || '?'}
+        </span>
+        <div className="min-w-0 flex-1 basis-48">
+          <p className="truncate text-sm font-medium" data-testid="account-email">
+            {email}
+          </p>
+          {plan && (
+            <p className="text-muted-foreground text-xs">
+              {t('account.plan', {
+                plan: t(`account.planName.${plan}`, {
+                  defaultValue: plan.charAt(0).toUpperCase() + plan.slice(1),
+                }),
+              })}
+            </p>
+          )}
+        </div>
+        <Button
+          variant="outline"
+          onClick={() => void window.engclaw.engclaw.signOut().then(onStatus)}
+          data-testid="account-signout"
+        >
+          {t('account.signOut')}
+        </Button>
+      </div>
+      <p className="text-muted-foreground px-1 text-xs">{t('account.signOutHint')}</p>
     </div>
   )
 }
 
-/** Settings → Account: the form when signed out, the account when signed in. */
+/** A titled block of the signed-in account page. */
+function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      <h3 id={id} className="text-sm font-semibold">
+        {title}
+      </h3>
+      {children}
+    </section>
+  )
+}
+
+/** Settings → Account: the form when signed out; when signed in the account, the plan and use, and sync. */
 export function AccountPanel() {
   const { t } = useTranslation()
-  const [status, setStatus] = useState<EngclawStatus | null>(null)
-  useEffect(() => {
-    void window.engclaw.engclaw.status().then(setStatus)
-  }, [])
+  const [status, setStatus] = useEngclawStatus()
   // Signing in or out changes which provider the AI features use.
   const update = (s: EngclawStatus): void => {
     setStatus(s)
-    notifyLlmChanged()
     // Signed in means syncing: the join starts at once (a backup of this computer's data is made first).
     if (s.state === 'signed-in') void window.engclaw.sync.join()
   }
   if (!status) return null
+  if (status.state !== 'signed-in') {
+    return (
+      <div className="space-y-4">
+        <p className="text-muted-foreground text-sm">{t('account.intro')}</p>
+        <div className="border-border bg-card rounded-xl border p-5 shadow-xs">
+          <AccountForm status={status} onStatus={update} />
+        </div>
+      </div>
+    )
+  }
   return (
-    <div className="space-y-4">
-      <p className="text-muted-foreground text-sm">{t('account.intro')}</p>
-      {status.state === 'signed-in' ? (
-        <>
-          <SignedInCard status={status} onStatus={update} />
-          <section aria-labelledby="sync-heading" className="space-y-3 pt-2">
-            <h3 id="sync-heading" className="text-base font-semibold">
-              {t('sync.title')}
-            </h3>
-            <SyncPanel />
-          </section>
-        </>
-      ) : (
-        <AccountForm status={status} onStatus={update} />
+    <div className="space-y-6">
+      <SignedInCard status={status} onStatus={update} />
+      {status.entitlements && (
+        <Block id="plan-heading" title={t('account.planTitle')}>
+          <PlanCard entitlements={status.entitlements} />
+        </Block>
       )}
+      <Block id="sync-heading" title={t('sync.title')}>
+        <SyncPanel />
+      </Block>
     </div>
   )
 }

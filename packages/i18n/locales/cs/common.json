@@ -1761,7 +1761,27 @@
       "SERVER": "Na naší straně se něco pokazilo. Zkuste to za chvíli znovu.",
       "required": "Vyplňte toto pole."
     },
-    "signOutHint": "Odhlášení zastaví synchronizaci na tomto počítači. Vaše data zůstanou zde i na vašem účtu."
+    "signOutHint": "Odhlášení zastaví synchronizaci na tomto počítači. Vaše data zůstanou zde i na vašem účtu.",
+    "planName": {
+      "free": "Zdarma",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Využití AI tento měsíc",
+      "used": "Využito {{percent}} %",
+      "details": "Zobrazit podrobnosti",
+      "resets": "Obnoví se {{date}}",
+      "empty": "Spotřebovali jste všechny tokeny AI za toto období. Přejděte na vyšší tarif nebo počkejte na obnovení.",
+      "low": "Tokenů AI vám dochází."
+    },
+    "renews": "Obnoví se {{date}}",
+    "ends": "Končí {{date}}",
+    "pastDue": "Vaše poslední platba neprošla. Aktualizujte platební metodu, abyste si tarif ponechali.",
+    "upgrade": "Upgradovat",
+    "manage": "Spravovat účet",
+    "planTitle": "Tarif a využití",
+    "timesFree": "{{times}}× více využití AI než v bezplatném tarifu"
   },
   "sync": {
     "title": "Synchronizace",

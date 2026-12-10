@@ -1732,7 +1732,27 @@
       "SERVER": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
       "required": "Rellena este campo."
     },
-    "signOutHint": "Al cerrar sesión se deja de sincronizar en este equipo. Tus datos siguen aquí y en tu cuenta."
+    "signOutHint": "Al cerrar sesión se deja de sincronizar en este equipo. Tus datos siguen aquí y en tu cuenta.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uso de IA este mes",
+      "used": "{{percent}}% usado",
+      "details": "Ver detalles",
+      "resets": "Se restablece el {{date}}",
+      "empty": "Has usado todos tus tokens de IA de este periodo. Mejora tu plan para tener más o espera al restablecimiento.",
+      "low": "Te quedan pocos tokens de IA."
+    },
+    "renews": "Se renueva el {{date}}",
+    "ends": "Termina el {{date}}",
+    "pastDue": "Tu último pago no se procesó. Actualiza tu método de pago para conservar tu plan.",
+    "upgrade": "Mejorar plan",
+    "manage": "Administrar cuenta",
+    "planTitle": "Plan y uso",
+    "timesFree": "{{times}}× el uso de IA del plan Gratis"
   },
   "sync": {
     "title": "Sincronización",

@@ -1732,7 +1732,27 @@
       "SERVER": "Nešto je pošlo po zlu s naše strane. Pokušajte ponovo za trenutak.",
       "required": "Ispunite ovo polje."
     },
-    "signOutHint": "Odjava zaustavlja sinkronizaciju na ovom računalu. Vaši podaci ostaju ovdje i na vašem računu."
+    "signOutHint": "Odjava zaustavlja sinkronizaciju na ovom računalu. Vaši podaci ostaju ovdje i na vašem računu.",
+    "planName": {
+      "free": "Besplatno",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Korištenje AI-ja ovaj mjesec",
+      "used": "Iskorišteno {{percent}} %",
+      "details": "Pogledaj detalje",
+      "resets": "Resetira se {{date}}",
+      "empty": "Iskoristili ste sve AI tokene za ovo razdoblje. Nadogradite za još ili pričekajte resetiranje.",
+      "low": "AI tokena vam ponestaje."
+    },
+    "renews": "Obnavlja se {{date}}",
+    "ends": "Završava {{date}}",
+    "pastDue": "Vaša posljednja uplata nije prošla. Ažurirajte način plaćanja kako biste zadržali paket.",
+    "upgrade": "Nadogradi",
+    "manage": "Upravljaj računom",
+    "planTitle": "Paket i korištenje",
+    "timesFree": "{{times}}× AI korištenje besplatnog paketa"
   },
   "sync": {
     "title": "Sinkronizacija",

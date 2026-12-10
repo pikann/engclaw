@@ -1732,7 +1732,27 @@
       "SERVER": "Algo deu errado do nosso lado. Tente novamente em instantes.",
       "required": "Preencha este campo."
     },
-    "signOutHint": "Sair interrompe a sincronização neste computador. Seus dados continuam aqui e na sua conta."
+    "signOutHint": "Sair interrompe a sincronização neste computador. Seus dados continuam aqui e na sua conta.",
+    "planName": {
+      "free": "Grátis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uso de IA neste mês",
+      "used": "{{percent}}% usado",
+      "details": "Ver detalhes",
+      "resets": "Reinicia em {{date}}",
+      "empty": "Você usou todos os tokens de IA deste período. Faça upgrade para ter mais ou aguarde a renovação do limite.",
+      "low": "Seus tokens de IA estão acabando."
+    },
+    "renews": "Renova em {{date}}",
+    "ends": "Termina em {{date}}",
+    "pastDue": "Seu último pagamento não foi concluído. Atualize a forma de pagamento para manter seu plano.",
+    "upgrade": "Fazer upgrade",
+    "manage": "Gerenciar conta",
+    "planTitle": "Plano e uso",
+    "timesFree": "{{times}}× o uso de IA do plano gratuito"
   },
   "sync": {
     "title": "Sincronização",

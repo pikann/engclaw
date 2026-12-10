@@ -1761,7 +1761,27 @@
       "SERVER": "Pri nas je šlo nekaj narobe. Poskusite znova čez trenutek.",
       "required": "Izpolnite to polje."
     },
-    "signOutHint": "Z odjavo se sinhronizacija na tem računalniku ustavi. Vaši podatki ostanejo tukaj in v vašem računu."
+    "signOutHint": "Z odjavo se sinhronizacija na tem računalniku ustavi. Vaši podatki ostanejo tukaj in v vašem računu.",
+    "planName": {
+      "free": "Brezplačno",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uporaba UI ta mesec",
+      "used": "Porabljeno {{percent}} %",
+      "details": "Ogled podrobnosti",
+      "resets": "Ponastavi se {{date}}",
+      "empty": "Porabili ste vse žetone UI za to obdobje. Nadgradite za več ali počakajte na ponastavitev.",
+      "low": "Žetonov UI vam zmanjkuje."
+    },
+    "renews": "Obnovi se {{date}}",
+    "ends": "Poteče {{date}}",
+    "pastDue": "Vaše zadnje plačilo ni uspelo. Posodobite način plačila, da obdržite paket.",
+    "upgrade": "Nadgradi",
+    "manage": "Upravljaj račun",
+    "planTitle": "Paket in uporaba",
+    "timesFree": "{{times}}× toliko UI kot v brezplačnem paketu"
   },
   "sync": {
     "title": "Sinhronizacija",

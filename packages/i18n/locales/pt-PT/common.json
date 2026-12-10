@@ -1732,7 +1732,27 @@
       "SERVER": "Algo correu mal do nosso lado. Tente novamente dentro de instantes.",
       "required": "Preencha este campo."
     },
-    "signOutHint": "Terminar sessão pára a sincronização neste computador. Os seus dados ficam aqui e na sua conta."
+    "signOutHint": "Terminar sessão pára a sincronização neste computador. Os seus dados ficam aqui e na sua conta.",
+    "planName": {
+      "free": "Grátis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Utilização de IA este mês",
+      "used": "{{percent}}% usado",
+      "details": "Ver detalhes",
+      "resets": "Repõe em {{date}}",
+      "empty": "Utilizou todos os tokens de IA deste período. Faça upgrade para ter mais ou aguarde a reposição.",
+      "low": "Os seus tokens de IA estão a acabar."
+    },
+    "renews": "Renova em {{date}}",
+    "ends": "Termina em {{date}}",
+    "pastDue": "O seu último pagamento não foi concluído. Atualize o método de pagamento para manter o plano.",
+    "upgrade": "Fazer upgrade",
+    "manage": "Gerir conta",
+    "planTitle": "Plano e utilização",
+    "timesFree": "{{times}}× a utilização de IA do plano gratuito"
   },
   "sync": {
     "title": "Sincronização",

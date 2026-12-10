@@ -13,6 +13,7 @@ import { AppShell, useLayout, type NavKey } from '@/components/screens/shell'
 import { footerModelsStatus, modelsSummary } from '@/lib/model-download'
 import { useLlmStatus } from '@/lib/use-llm-status'
 import { useSyncStatus } from '@/lib/use-sync-status'
+import { useEngclawStatus } from '@/lib/use-engclaw-status'
 import { useModelQueue } from '@/lib/use-model-queue'
 import { useModels } from '@/lib/use-models'
 
@@ -85,6 +86,7 @@ function LearningAppLayout() {
   const models = useModelsStatus()
   const mic = useMic()
   const sync = useSyncStatus()
+  const [account] = useEngclawStatus()
   // Re-read on navigation, and after Settings changes it.
   const llm = useLlmStatus(pathname)
   const provider =
@@ -129,6 +131,7 @@ function LearningAppLayout() {
           mic={mic}
           provider={provider}
           sync={sync}
+          usage={account?.state === 'signed-in' ? account.entitlements : null}
           modelsPercent={models.percent}
           modelsMissing={models.missing}
           modelsOutdated={models.outdated}

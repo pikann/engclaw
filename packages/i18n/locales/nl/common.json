@@ -1703,7 +1703,27 @@
       "SERVER": "Er ging iets mis aan onze kant. Probeer het zo meteen opnieuw.",
       "required": "Vul dit veld in."
     },
-    "signOutHint": "Afmelden stopt het synchroniseren op deze computer. Je gegevens blijven hier en in je account."
+    "signOutHint": "Afmelden stopt het synchroniseren op deze computer. Je gegevens blijven hier en in je account.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI-gebruik deze maand",
+      "used": "{{percent}}% gebruikt",
+      "details": "Details bekijken",
+      "resets": "Wordt gereset op {{date}}",
+      "empty": "Je hebt al je AI-tokens van deze periode gebruikt. Upgrade voor meer of wacht op de reset.",
+      "low": "Je AI-tokens raken op."
+    },
+    "renews": "Wordt verlengd op {{date}}",
+    "ends": "Eindigt op {{date}}",
+    "pastDue": "Je laatste betaling is niet gelukt. Werk je betaalmethode bij om je abonnement te behouden.",
+    "upgrade": "Upgraden",
+    "manage": "Account beheren",
+    "planTitle": "Abonnement en gebruik",
+    "timesFree": "{{times}}× het AI-gebruik van het gratis abonnement"
   },
   "sync": {
     "title": "Synchronisatie",

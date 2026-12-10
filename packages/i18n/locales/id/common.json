@@ -1674,7 +1674,27 @@
       "SERVER": "Terjadi masalah di pihak kami. Coba lagi sebentar lagi.",
       "required": "Isi kolom ini."
     },
-    "signOutHint": "Keluar akan menghentikan sinkronisasi di komputer ini. Data Anda tetap ada di sini dan di akun Anda."
+    "signOutHint": "Keluar akan menghentikan sinkronisasi di komputer ini. Data Anda tetap ada di sini dan di akun Anda.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Penggunaan AI bulan ini",
+      "used": "{{percent}}% terpakai",
+      "details": "Lihat detail",
+      "resets": "Direset pada {{date}}",
+      "empty": "Anda sudah memakai semua token AI periode ini. Tingkatkan paket untuk mendapat lebih banyak, atau tunggu hingga direset.",
+      "low": "Token AI Anda hampir habis."
+    },
+    "renews": "Diperpanjang pada {{date}}",
+    "ends": "Berakhir pada {{date}}",
+    "pastDue": "Pembayaran terakhir Anda tidak berhasil. Perbarui metode pembayaran agar paket Anda tetap aktif.",
+    "upgrade": "Tingkatkan",
+    "manage": "Kelola akun",
+    "planTitle": "Paket dan penggunaan",
+    "timesFree": "{{times}}× pemakaian AI paket Gratis"
   },
   "sync": {
     "title": "Sinkronisasi",

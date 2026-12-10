@@ -1674,7 +1674,27 @@
       "SERVER": "Ada masalah di pihak kami. Cuba lagi sebentar lagi.",
       "required": "Isi ruangan ini."
     },
-    "signOutHint": "Log keluar menghentikan penyegerakan pada komputer ini. Data anda kekal di sini dan dalam akaun anda."
+    "signOutHint": "Log keluar menghentikan penyegerakan pada komputer ini. Data anda kekal di sini dan dalam akaun anda.",
+    "planName": {
+      "free": "Percuma",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Penggunaan AI bulan ini",
+      "used": "{{percent}}% digunakan",
+      "details": "Lihat butiran",
+      "resets": "Ditetapkan semula pada {{date}}",
+      "empty": "Anda telah menggunakan semua token AI bagi tempoh ini. Naik taraf untuk mendapat lebih, atau tunggu penetapan semula.",
+      "low": "Token AI anda hampir habis."
+    },
+    "renews": "Diperbaharui pada {{date}}",
+    "ends": "Tamat pada {{date}}",
+    "pastDue": "Pembayaran terakhir anda tidak berjaya. Kemas kini kaedah pembayaran untuk mengekalkan pelan anda.",
+    "upgrade": "Naik taraf",
+    "manage": "Urus akaun",
+    "planTitle": "Pelan dan penggunaan",
+    "timesFree": "{{times}}× penggunaan AI pelan Percuma"
   },
   "sync": {
     "title": "Penyegerakan",

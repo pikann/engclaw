@@ -1732,7 +1732,27 @@
       "SERVER": "Qualcosa è andato storto da parte nostra. Riprova tra un momento.",
       "required": "Compila questo campo."
     },
-    "signOutHint": "Uscendo smetti di sincronizzare su questo computer. I tuoi dati restano qui e nel tuo account."
+    "signOutHint": "Uscendo smetti di sincronizzare su questo computer. I tuoi dati restano qui e nel tuo account.",
+    "planName": {
+      "free": "Gratuito",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uso dell'IA questo mese",
+      "used": "{{percent}}% usato",
+      "details": "Vedi dettagli",
+      "resets": "Si azzera il {{date}}",
+      "empty": "Hai usato tutti i token di IA di questo periodo. Passa a un piano superiore o attendi l'azzeramento.",
+      "low": "I token di IA stanno per finire."
+    },
+    "renews": "Si rinnova il {{date}}",
+    "ends": "Termina il {{date}}",
+    "pastDue": "L'ultimo pagamento non è andato a buon fine. Aggiorna il metodo di pagamento per mantenere il piano.",
+    "upgrade": "Passa a un piano superiore",
+    "manage": "Gestisci account",
+    "planTitle": "Piano e utilizzo",
+    "timesFree": "{{times}}× l'utilizzo di IA del piano gratuito"
   },
   "sync": {
     "title": "Sincronizzazione",

@@ -1703,7 +1703,27 @@
       "SERVER": "Något gick fel hos oss. Försök igen om en stund.",
       "required": "Fyll i det här fältet."
     },
-    "signOutHint": "Utloggning stoppar synkningen på den här datorn. Dina data finns kvar här och i ditt konto."
+    "signOutHint": "Utloggning stoppar synkningen på den här datorn. Dina data finns kvar här och i ditt konto.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI-användning den här månaden",
+      "used": "{{percent}} % använt",
+      "details": "Visa detaljer",
+      "resets": "Återställs {{date}}",
+      "empty": "Du har använt alla dina AI-tokens för den här perioden. Uppgradera för fler eller vänta på återställningen.",
+      "low": "Dina AI-tokens håller på att ta slut."
+    },
+    "renews": "Förnyas {{date}}",
+    "ends": "Slutar {{date}}",
+    "pastDue": "Din senaste betalning gick inte igenom. Uppdatera betalningsmetoden för att behålla din plan.",
+    "upgrade": "Uppgradera",
+    "manage": "Hantera konto",
+    "planTitle": "Plan och användning",
+    "timesFree": "{{times}}× gratisplanens AI-användning"
   },
   "sync": {
     "title": "Synkning",

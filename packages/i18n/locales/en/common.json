@@ -1760,7 +1760,27 @@
       "SERVER": "Something went wrong on our side. Try again in a moment.",
       "required": "Fill in this field."
     },
-    "signOutHint": "Signing out stops syncing on this computer. Your data stays here and in your account."
+    "signOutHint": "Signing out stops syncing on this computer. Your data stays here and in your account.",
+    "planName": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI usage this month",
+      "used": "{{percent}}% used",
+      "details": "View details",
+      "resets": "Resets {{date}}",
+      "empty": "You have used all your AI tokens for this period. Upgrade for more, or wait for the reset.",
+      "low": "You are running low on AI tokens."
+    },
+    "renews": "Renews {{date}}",
+    "ends": "Ends {{date}}",
+    "pastDue": "Your last payment did not go through. Update your payment method to keep your plan.",
+    "upgrade": "Upgrade",
+    "manage": "Manage account",
+    "planTitle": "Plan and usage",
+    "timesFree": "{{times}}× the AI usage of the Free plan"
   },
   "sync": {
     "title": "Sync",

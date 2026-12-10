@@ -1674,7 +1674,27 @@
       "SERVER": "我們這邊發生了問題，請稍後再試。",
       "required": "請填寫此欄位。"
     },
-    "signOutHint": "登出會停止這台電腦上的同步。你的資料會保留在這台電腦和你的帳號中。"
+    "signOutHint": "登出會停止這台電腦上的同步。你的資料會保留在這台電腦和你的帳號中。",
+    "planName": {
+      "free": "免費版",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "本月 AI 用量",
+      "used": "已使用 {{percent}}%",
+      "details": "查看詳情",
+      "resets": "{{date}} 重設",
+      "empty": "你已用完本期的全部 AI 代幣。請升級取得更多，或等待重設。",
+      "low": "你的 AI 代幣所剩不多。"
+    },
+    "renews": "{{date}} 續訂",
+    "ends": "{{date}} 到期",
+    "pastDue": "上次付款未成功。請更新付款方式以保留你的方案。",
+    "upgrade": "升級",
+    "manage": "管理帳號",
+    "planTitle": "方案與用量",
+    "timesFree": "AI 用量是免費方案的 {{times}} 倍"
   },
   "sync": {
     "title": "同步",

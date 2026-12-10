@@ -1732,7 +1732,27 @@
       "SERVER": "Ceva nu a mers bine din partea noastră. Încearcă din nou peste puțin timp.",
       "required": "Completează acest câmp."
     },
-    "signOutHint": "Deconectarea oprește sincronizarea pe acest computer. Datele tale rămân aici și în contul tău."
+    "signOutHint": "Deconectarea oprește sincronizarea pe acest computer. Datele tale rămân aici și în contul tău.",
+    "planName": {
+      "free": "Gratuit",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Utilizarea IA luna aceasta",
+      "used": "{{percent}}% folosit",
+      "details": "Vezi detalii",
+      "resets": "Se resetează pe {{date}}",
+      "empty": "Ai folosit toate jetoanele de IA din această perioadă. Fă upgrade pentru mai multe sau așteaptă resetarea.",
+      "low": "Ți se termină jetoanele de IA."
+    },
+    "renews": "Se reînnoiește pe {{date}}",
+    "ends": "Se încheie pe {{date}}",
+    "pastDue": "Ultima plată nu a reușit. Actualizează metoda de plată ca să îți păstrezi planul.",
+    "upgrade": "Fă upgrade",
+    "manage": "Gestionează contul",
+    "planTitle": "Plan și utilizare",
+    "timesFree": "{{times}}× utilizarea IA din planul gratuit"
   },
   "sync": {
     "title": "Sincronizare",

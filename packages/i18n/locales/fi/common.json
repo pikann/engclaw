@@ -1703,7 +1703,27 @@
       "SERVER": "Meidän päässämme tapahtui virhe. Yritä hetken kuluttua uudelleen.",
       "required": "Täytä tämä kenttä."
     },
-    "signOutHint": "Uloskirjautuminen lopettaa synkronoinnin tällä tietokoneella. Tietosi pysyvät täällä ja tililläsi."
+    "signOutHint": "Uloskirjautuminen lopettaa synkronoinnin tällä tietokoneella. Tietosi pysyvät täällä ja tililläsi.",
+    "planName": {
+      "free": "Ilmainen",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Tekoälyn käyttö tässä kuussa",
+      "used": "{{percent}} % käytetty",
+      "details": "Näytä tiedot",
+      "resets": "Nollautuu {{date}}",
+      "empty": "Olet käyttänyt kaikki tämän jakson tekoälytokenit. Päivitä saadaksesi lisää tai odota nollautumista.",
+      "low": "Tekoälytokenisi ovat loppumassa."
+    },
+    "renews": "Uusiutuu {{date}}",
+    "ends": "Päättyy {{date}}",
+    "pastDue": "Viimeisin maksusi ei mennyt läpi. Päivitä maksutapa säilyttääksesi tilauksesi.",
+    "upgrade": "Päivitä tilaus",
+    "manage": "Hallitse tiliä",
+    "planTitle": "Tilaus ja käyttö",
+    "timesFree": "{{times}}× ilmaisen tilauksen tekoälykäyttö"
   },
   "sync": {
     "title": "Synkronointi",

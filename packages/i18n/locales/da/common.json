@@ -1703,7 +1703,27 @@
       "SERVER": "Noget gik galt hos os. Prøv igen om lidt.",
       "required": "Udfyld dette felt."
     },
-    "signOutHint": "Når du logger ud, stopper synkroniseringen på denne computer. Dine data bliver her og på din konto."
+    "signOutHint": "Når du logger ud, stopper synkroniseringen på denne computer. Dine data bliver her og på din konto.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI-forbrug i denne måned",
+      "used": "{{percent}} % brugt",
+      "details": "Se detaljer",
+      "resets": "Nulstilles {{date}}",
+      "empty": "Du har brugt alle dine AI-tokens for denne periode. Opgrader for flere, eller vent på nulstillingen.",
+      "low": "Du er ved at løbe tør for AI-tokens."
+    },
+    "renews": "Fornyes {{date}}",
+    "ends": "Udløber {{date}}",
+    "pastDue": "Din seneste betaling gik ikke igennem. Opdater din betalingsmetode for at beholde din plan.",
+    "upgrade": "Opgrader",
+    "manage": "Administrer konto",
+    "planTitle": "Plan og forbrug",
+    "timesFree": "{{times}}× AI-forbruget i gratisplanen"
   },
   "sync": {
     "title": "Synkronisering",

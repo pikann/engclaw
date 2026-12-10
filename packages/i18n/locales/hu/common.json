@@ -1703,7 +1703,27 @@
       "SERVER": "Valami elromlott nálunk. Próbáld újra egy kicsit később.",
       "required": "Töltsd ki ezt a mezőt."
     },
-    "signOutHint": "A kijelentkezés leállítja a szinkronizálást ezen a számítógépen. Az adataid itt és a fiókodban megmaradnak."
+    "signOutHint": "A kijelentkezés leállítja a szinkronizálást ezen a számítógépen. Az adataid itt és a fiókodban megmaradnak.",
+    "planName": {
+      "free": "Ingyenes",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "MI-használat ebben a hónapban",
+      "used": "{{percent}}% felhasználva",
+      "details": "Részletek megtekintése",
+      "resets": "{{date}} napon áll vissza",
+      "empty": "Elhasználtad az időszak összes MI-tokenjét. Válts nagyobb csomagra, vagy várd meg a visszaállást.",
+      "low": "Fogynak az MI-tokenjeid."
+    },
+    "renews": "{{date}} napon megújul",
+    "ends": "{{date}} napon lejár",
+    "pastDue": "Az utolsó fizetésed nem sikerült. Frissítsd a fizetési módot, hogy megtarthasd a csomagodat.",
+    "upgrade": "Váltás magasabb csomagra",
+    "manage": "Fiók kezelése",
+    "planTitle": "Csomag és használat",
+    "timesFree": "Az ingyenes csomag MI-használatának {{times}}×-a"
   },
   "sync": {
     "title": "Szinkronizálás",
