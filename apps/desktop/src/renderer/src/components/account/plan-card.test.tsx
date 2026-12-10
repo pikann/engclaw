@@ -128,30 +128,21 @@ describe('PlanCardView', () => {
 })
 
 describe('how many times the free plan', () => {
-  const offers = [
-    { planId: 'plus', timesFree: 32 },
-    { planId: 'pro', timesFree: 90 },
-  ]
   const of = (planId: string, timesFree: number): EngclawEntitlements =>
     grant({
       planId,
-      offers,
       entitlements: { 'ai.tokens': { type: 'metered', usedPercent: 20, timesFree } },
     })
 
-  it('free: lists what each paid plan gives, and says nothing about itself', () => {
+  it('free: only the Upgrade button, no list of plans', () => {
     const html = render(of('free', 1))
-    expect(html).not.toContain('data-testid="account-plan-times"')
-    expect(html).toContain('32× the AI usage of the Free plan')
-    expect(html).toContain('90× the AI usage of the Free plan')
+    expect(tag(html, 'account-upgrade')).not.toBe('')
+    expect(html).not.toContain('×')
+    expect(html).not.toMatch(/Plus|Pro</)
   })
 
-  it('paid: says its own multiple and offers only bigger plans', () => {
-    const plus = render(of('plus', 32))
-    expect(tag(plus, 'account-plan-times')).not.toBe('')
-    expect(plus).toContain('90×')
-    expect(plus.match(/32×/g)).toHaveLength(1)
-    expect(render(of('pro', 90))).not.toContain('data-testid="account-offers"')
+  it('paid: says its own multiple', () => {
+    expect(render(of('plus', 32))).toContain('32× the AI usage of the Free plan')
   })
 })
 

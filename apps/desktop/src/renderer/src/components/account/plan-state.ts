@@ -9,8 +9,6 @@ export interface PlanView {
   tokens: { usedPercent: number; resetsAt: number | null } | null
   /** This plan's AI usage as a multiple of the free plan's; null when the server did not say. */
   timesFree: number | null
-  /** Paid plans that give more than this one. */
-  offers: { planId: string; timesFree: number }[]
   /** When the current period (or pass) ends, and whether it will renew. */
   periodEnd: number | null
   renews: boolean
@@ -42,12 +40,6 @@ export function planOf(e: EngclawEntitlements): PlanView {
           }
         : null,
     timesFree,
-    offers: (e.offers ?? []).flatMap((o) => {
-      const times = num(o['timesFree'])
-      return typeof o['planId'] === 'string' && times !== null && times > (timesFree ?? 1)
-        ? [{ planId: o['planId'], timesFree: times }]
-        : []
-    }),
     periodEnd: pass ?? time(sub['currentPeriodEnd']),
     // A pass ends; a subscription renews unless it was cancelled.
     renews:

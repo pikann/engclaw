@@ -101,17 +101,6 @@ export function PlanCardView({
           {notice}
         </p>
       )}
-      {canUpgrade && plan.status !== 'past_due' && plan.offers.length > 0 && (
-        <ul className="text-sm" data-testid="account-offers">
-          {plan.offers.map((offer) => (
-            <li key={offer.planId}>
-              <span className="font-medium">{nameOf(offer.planId)}</span>
-              {' · '}
-              {times(offer.timesFree)}
-            </li>
-          ))}
-        </ul>
-      )}
       <div className="flex flex-wrap gap-2">
         {canUpgrade && plan.status !== 'past_due' && (
           <Button onClick={onUpgrade} data-testid="account-upgrade">

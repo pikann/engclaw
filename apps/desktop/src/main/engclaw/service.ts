@@ -388,14 +388,10 @@ function zEntitlements(raw: unknown): EngclawEntitlements | null {
     typeof o['subscription'] === 'object' && o['subscription'] !== null
       ? o['subscription']
       : undefined
-  const offers = Array.isArray(o['offers'])
-    ? o['offers'].filter((v): v is Record<string, unknown> => typeof v === 'object' && v !== null)
-    : undefined
   return {
     planId: o['planId'],
     status: o['status'],
     entitlements: entitlements as Record<string, unknown>,
     ...(subscription ? { subscription: subscription as Record<string, unknown> } : {}),
-    ...(offers ? { offers } : {}),
   }
 }

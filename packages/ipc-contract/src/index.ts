@@ -729,8 +729,6 @@ export const EngclawEntitlements = z
     status: z.string(),
     subscription: z.record(z.string(), z.unknown()).optional(),
     entitlements: z.record(z.string(), z.unknown()),
-    /** Paid plans on offer, each with its AI usage as a multiple of the free plan's. */
-    offers: z.array(z.record(z.string(), z.unknown())).optional(),
   })
   .strict()
 export type EngclawEntitlements = z.infer<typeof EngclawEntitlements>
