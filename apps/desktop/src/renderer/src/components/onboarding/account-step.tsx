@@ -61,12 +61,14 @@ export function AccountStep(props: StepProps) {
           <SignedInCard status={status} onStatus={update} />
         ) : (
           // After signing in the flow goes straight on; the Google browser round trip included.
-          <AccountForm
-            status={status}
-            onStatus={update}
-            onSignedIn={props.onNext}
-            focusOnMount={false}
-          />
+          <div className="border-border bg-card rounded-xl border px-5 py-6 shadow-xs">
+            <AccountForm
+              status={status}
+              onStatus={update}
+              onSignedIn={props.onNext}
+              focusOnMount={false}
+            />
+          </div>
         ))}
     </AccountStepView>
   )

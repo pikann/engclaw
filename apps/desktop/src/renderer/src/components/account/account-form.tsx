@@ -245,7 +245,7 @@ export function AccountPanel() {
     return (
       <div className="space-y-4">
         <p className="text-muted-foreground text-sm">{t('account.intro')}</p>
-        <div className="border-border bg-card rounded-xl border p-5 shadow-xs">
+        <div className="border-border bg-card rounded-xl border px-5 py-8 shadow-xs">
           <AccountForm status={status} onStatus={update} />
         </div>
       </div>

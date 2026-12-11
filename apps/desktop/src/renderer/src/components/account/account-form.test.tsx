@@ -74,8 +74,19 @@ describe('AccountFormView states', () => {
     const html = render({ mode: 'signUp' })
     expect(html).toContain('Create your Engclaw account')
     expect(tag(html, 'account-password')).toContain('autoComplete="new-password"')
-    expect(html).toContain('At least 8 characters')
+    expect(html).toContain('Your password needs')
+    expect(html).toContain('8 characters or more')
+    expect(html).not.toContain('data-met="true"')
     expect(html).toContain('Already have an account? Sign in')
+  })
+
+  it('sign up: marks each password rule as it is met', () => {
+    const html = render({ mode: 'signUp', values: { email: '', password: 'abc1', code: '' } })
+    expect(html).toMatch(/data-rule="lower" data-met="true"/)
+    expect(html).toMatch(/data-rule="digit" data-met="true"/)
+    expect(html).toMatch(/data-rule="upper" data-met="false"/)
+    expect(html).toMatch(/data-rule="length" data-met="false"/)
+    expect(render()).not.toContain('data-rule=')
   })
 
   it('confirm: only the code, the address it went to, and a resend button', () => {

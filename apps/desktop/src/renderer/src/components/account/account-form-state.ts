@@ -19,6 +19,19 @@ export const FIELDS: Record<AccountMode, readonly FieldKey[]> = {
   reset: ['code', 'password'],
 }
 
+/**
+ * The user pool's password policy (engclaw-infra, AuthStack), ticked off while the person types.
+ * Cognito is what enforces it; the website shows the same list.
+ */
+export const PASSWORD_RULES = [
+  ['length', (v: string) => v.length >= 8],
+  ['lower', (v: string) => /[a-z]/.test(v)],
+  ['upper', (v: string) => /[A-Z]/.test(v)],
+  ['digit', (v: string) => /\d/.test(v)],
+  // Cognito's symbols; a space counts only inside the password.
+  ['symbol', (v: string) => /[\^$*.[\]{}()?\-"!@#%&/\\,><':;|_~`+=]|\S \S/.test(v)],
+] as const
+
 const EMAIL = /^[^\s@]+@[^\s@]+$/
 
 /** The fields that are empty or malformed before anything is sent; nothing secret is looked at beyond "is it empty". */
