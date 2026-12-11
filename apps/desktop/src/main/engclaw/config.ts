@@ -16,6 +16,12 @@ export const CALLBACK_PATH = '/auth/callback'
 const DEFAULT_AUTH_BASE = 'https://auth.engclaw.org'
 const DEFAULT_API_BASE = 'https://api.engclaw.org/v1'
 
+/** What each identifier must look like. The release workflow checks the same shapes before it builds. */
+export const IDENTIFIER_SHAPES = {
+  ENGCLAW_CLIENT_ID: /^[A-Za-z0-9]{10,64}$/,
+  ENGCLAW_USER_POOL_ID: /^[a-z]{2}-[a-z]+-\d_[A-Za-z0-9]+$/,
+} as const
+
 const httpsOrigin = (raw: string): string | null => {
   try {
     const u = new URL(raw)
@@ -46,7 +52,7 @@ export function loadCloudConfig(env: NodeJS.ProcessEnv): EngclawCloudConfig | nu
   const authBase = httpsOrigin(env['ENGCLAW_AUTH_BASE'] || b.authBase || DEFAULT_AUTH_BASE)
   const apiBase = httpsOrigin(env['ENGCLAW_API_BASE'] || b.apiBase || DEFAULT_API_BASE)
   const userPoolId = (env['ENGCLAW_USER_POOL_ID'] || b.userPoolId || '').trim()
-  if (!/^[A-Za-z0-9]{10,64}$/.test(clientId) || !authBase || !apiBase) return null
-  if (!/^[a-z]{2}-[a-z]+-\d_[A-Za-z0-9]+$/.test(userPoolId)) return null
+  if (!IDENTIFIER_SHAPES.ENGCLAW_CLIENT_ID.test(clientId) || !authBase || !apiBase) return null
+  if (!IDENTIFIER_SHAPES.ENGCLAW_USER_POOL_ID.test(userPoolId)) return null
   return { authBase, apiBase, clientId, userPoolId }
 }
