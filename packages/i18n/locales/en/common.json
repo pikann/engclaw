@@ -1144,6 +1144,7 @@
         "create_other": "Create set with {{count}} cards",
         "noProvider": "Set up an AI provider to make sets with AI.",
         "badOutput": "The suggestions could not be read. Try again.",
+        "cutOff": "That was too many cards to write in one go. Choose fewer cards and try again.",
         "refused": "The AI provider would not make a set for this topic. Try another topic."
       },
       "play": {
@@ -1343,6 +1344,7 @@
         "RATE_LIMIT": "The AI provider is busy. Wait a moment.",
         "QUOTA": "Your AI usage for now is used up.",
         "TIMEOUT": "The AI provider took too long.",
+        "CUT_OFF": "The AI’s reply was too long to finish.",
         "FAILED": "Something went wrong."
       },
       "good": "Looks good",
@@ -1587,6 +1589,8 @@
       "quotaBody": "There is no allowance left for now. Check your plan or choose another provider.",
       "timeoutTitle": "The AI provider took too long",
       "timeoutBody": "Nothing was lost. Try again.",
+      "cutOffTitle": "The reply was too long",
+      "cutOffBody": "The AI could not finish its reply in one go. Ask for less at a time.",
       "failedTitle": "That did not work",
       "failedBody": "The AI provider could not answer. Try again.",
       "tooLongTitle": "The text is too long to analyze",

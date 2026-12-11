@@ -1091,6 +1091,7 @@
         "create_other": "Set maken met {{count}} kaarten",
         "noProvider": "Stel een AI-provider in om sets met AI te maken.",
         "badOutput": "De voorstellen konden niet worden gelezen. Probeer het opnieuw.",
+        "cutOff": "Dat waren te veel kaarten om in één keer te schrijven. Kies minder kaarten en probeer het opnieuw.",
         "refused": "De AI-provider wilde geen set over dit onderwerp maken. Probeer een ander onderwerp."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "De AI-aanbieder is bezet. Wacht even.",
         "QUOTA": "Je AI-gebruik is voorlopig op.",
         "TIMEOUT": "De AI-aanbieder deed er te lang over.",
+        "CUT_OFF": "Het antwoord van de AI was te lang om af te maken.",
         "FAILED": "Er ging iets mis."
       },
       "good": "Ziet er goed uit",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Er is nu geen tegoed meer. Controleer je abonnement of kies een andere aanbieder.",
       "timeoutTitle": "De AI-aanbieder deed er te lang over",
       "timeoutBody": "Er is niets verloren. Probeer opnieuw.",
+      "cutOffTitle": "Het antwoord was te lang",
+      "cutOffBody": "De AI kon het antwoord niet in één keer afmaken. Vraag minder per keer.",
       "failedTitle": "Dat is niet gelukt",
       "failedBody": "De AI-aanbieder kon niet antwoorden. Probeer opnieuw.",
       "tooLongTitle": "De tekst is te lang om te analyseren",

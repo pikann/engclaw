@@ -256,7 +256,11 @@ function gatewayCode(body: string): string | undefined {
   }
 }
 
+/** A reply that stopped at the token limit (the model's, or what is left of the allowance). */
+export class CutOffError extends Error {}
+
 export function errorCode(error: unknown): TranslateErrorCode {
+  if (error instanceof CutOffError) return 'CUT_OFF'
   if (!APICallError.isInstance(error)) return 'FAILED'
   const { statusCode } = error
   const gateway = gatewayCode(error.responseBody ?? '')
@@ -333,9 +337,13 @@ export class Translator {
     return this.withModel(requestId, text, undefined, async (ask) => {
       const system = spokenInstructions(language, this.deps.appLanguage())
       for (const reminder of REMINDERS) {
-        const reply = jsonObject((await ask(system + reminder)).text)
+        const { text: answer, finishReason } = await ask(system + reminder)
+        const reply = jsonObject(answer)
         const parsed = reply && CorrectionReply.safeParse(reply)
-        if (!parsed?.success) continue
+        if (!parsed?.success) {
+          if (finishReason === 'length') throw new CutOffError()
+          continue
+        }
         const { corrected, reasons, rewrites } = parsed.data
         const same = spokenWords(corrected) === spokenWords(text)
         return {
@@ -462,5 +470,6 @@ const REMINDERS = ['', ' Your previous reply could not be read. Send only the JS
 /** The last resort when no structured reply could be read; a cut-off text is not offered. */
 async function plainText(ask: Ask, system: string): Promise<string | null> {
   const { text, finishReason } = await ask(system)
-  return finishReason === 'length' ? null : text.trim() || null
+  if (finishReason === 'length') throw new CutOffError()
+  return text.trim() || null
 }

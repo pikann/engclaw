@@ -1091,6 +1091,7 @@
         "create_other": "Loo kogu {{count}} kaardiga",
         "noProvider": "TI-ga kogude loomiseks seadistage TI-teenusepakkuja.",
         "badOutput": "Soovitusi ei õnnestunud lugeda. Proovige uuesti.",
+        "cutOff": "Neid kaarte oli ühe korraga kirjutamiseks liiga palju. Valige vähem kaarte ja proovige uuesti.",
         "refused": "TI-teenusepakkuja ei soovinud sellel teemal kogu luua. Proovige muud teemat."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "TI-teenusepakkuja on hõivatud. Oota hetk.",
         "QUOTA": "Sinu TI kasutus on praegu otsas.",
         "TIMEOUT": "TI-teenusepakkujal läks liiga kaua.",
+        "CUT_OFF": "Tehisaru vastus oli lõpetamiseks liiga pikk.",
         "FAILED": "Midagi läks valesti."
       },
       "good": "Tundub hea",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Praegu pole kvooti alles. Kontrolli paketti või vali teine teenusepakkuja.",
       "timeoutTitle": "Tehisaru teenusepakkuja vastas liiga kaua",
       "timeoutBody": "Midagi ei läinud kaotsi. Proovi uuesti.",
+      "cutOffTitle": "Vastus oli liiga pikk",
+      "cutOffBody": "Tehisaru ei suutnud vastust ühe korraga lõpetada. Küsige korraga vähem.",
       "failedTitle": "Ei õnnestunud",
       "failedBody": "Tehisaru teenusepakkuja ei suutnud vastata. Proovi uuesti.",
       "tooLongTitle": "Tekst on analüüsimiseks liiga pikk",

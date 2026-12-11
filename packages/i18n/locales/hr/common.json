@@ -1113,6 +1113,7 @@
         "create_other": "Stvori skup s {{count}} kartica",
         "noProvider": "Postavite AI pružatelja za stvaranje skupova s AI-jem.",
         "badOutput": "Prijedloge nije bilo moguće pročitati. Pokušajte ponovno.",
+        "cutOff": "Bilo je previše kartica da bi se napisale odjednom. Odaberite manje kartica i pokušajte ponovno.",
         "refused": "AI pružatelj nije htio stvoriti skup na ovu temu. Pokušajte s drugom temom."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "AI pružatelj je zauzet. Pričekajte trenutak.",
         "QUOTA": "Vaša potrošnja AI-ja zasad je iskorištena.",
         "TIMEOUT": "AI pružatelju trebalo je predugo.",
+        "CUT_OFF": "Odgovor AI-ja bio je predug da bi se dovršio.",
         "FAILED": "Nešto je pošlo po zlu."
       },
       "good": "Izgleda dobro",
@@ -1559,6 +1561,8 @@
       "quotaBody": "Trenutačno nema preostale kvote. Provjerite paket ili odaberite drugog pružatelja.",
       "timeoutTitle": "Pružatelj AI-ja predugo je odgovarao",
       "timeoutBody": "Ništa nije izgubljeno. Pokušajte ponovno.",
+      "cutOffTitle": "Odgovor je bio predug",
+      "cutOffBody": "AI nije uspio dovršiti odgovor odjednom. Tražite manje odjednom.",
       "failedTitle": "Nije uspjelo",
       "failedBody": "Pružatelj AI-ja nije mogao odgovoriti. Pokušajte ponovno.",
       "tooLongTitle": "Tekst je predug za analizu",

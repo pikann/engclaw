@@ -1135,6 +1135,7 @@
         "create_other": "Ustvari zbirko s {{count}} karticami",
         "noProvider": "Za ustvarjanje zbirk z UI nastavite ponudnika UI.",
         "badOutput": "Predlogov ni bilo mogoče prebrati. Poskusite znova.",
+        "cutOff": "Kartic je bilo preveč, da bi jih napisala naenkrat. Izberite jih manj in poskusite znova.",
         "refused": "Ponudnik UI ni želel ustvariti zbirke o tej temi. Poskusite drugo temo."
       },
       "play": {
@@ -1342,6 +1343,7 @@
         "RATE_LIMIT": "Ponudnik UI je zaseden. Počakajte trenutek.",
         "QUOTA": "Vaša poraba UI je za zdaj izčrpana.",
         "TIMEOUT": "Ponudnik UI je potreboval predolgo.",
+        "CUT_OFF": "Odgovor UI je bil predolg, da bi ga dokončala.",
         "FAILED": "Prišlo je do napake."
       },
       "good": "Videti je dobro",
@@ -1588,6 +1590,8 @@
       "quotaBody": "Trenutno ni več kvote. Preverite paket ali izberite drugega ponudnika.",
       "timeoutTitle": "Ponudnik UI je odgovarjal predolgo",
       "timeoutBody": "Nič ni izgubljeno. Poskusite znova.",
+      "cutOffTitle": "Odgovor je bil predolg",
+      "cutOffBody": "UI ni mogla dokončati odgovora naenkrat. Zahtevajte manj naenkrat.",
       "failedTitle": "Ni uspelo",
       "failedBody": "Ponudnik UI ni mogel odgovoriti. Poskusite znova.",
       "tooLongTitle": "Besedilo je predolgo za analizo",

@@ -1832,6 +1832,8 @@ export const TranslateErrorCode = z.enum([
   'QUOTA',
   'TIMEOUT',
   'CANCELLED',
+  /** The reply stopped at a token limit before it was complete. */
+  'CUT_OFF',
   'FAILED',
 ])
 export type TranslateErrorCode = z.infer<typeof TranslateErrorCode>

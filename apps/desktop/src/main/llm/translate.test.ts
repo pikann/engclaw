@@ -398,11 +398,11 @@ describe('unusable replies', () => {
   })
 
   it.each([
-    ['empty', completion('')],
-    ['cut off', completion('Bạn gửi', 'length')],
-  ])('fails when even the plain translation is %s', async (_name, plain) => {
+    ['empty', completion(''), 'FAILED'],
+    ['cut off', completion('Bạn gửi', 'length'), 'CUT_OFF'],
+  ])('fails when even the plain translation is %s', async (_name, plain, code) => {
     const { translator } = setup(completion('x'), completion('y'), completion('und'), plain)
-    expect(await translator.run(sentence)).toEqual({ ok: false, code: 'FAILED' })
+    expect(await translator.run(sentence)).toEqual({ ok: false, code })
   })
 })
 

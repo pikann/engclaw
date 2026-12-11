@@ -1113,6 +1113,7 @@
         "create_other": "Tạo bộ thẻ với {{count}} thẻ",
         "noProvider": "Hãy thiết lập nhà cung cấp AI để tạo bộ thẻ bằng AI.",
         "badOutput": "Không đọc được các gợi ý. Hãy thử lại.",
+        "cutOff": "Số thẻ quá nhiều để viết trong một lượt. Hãy chọn ít thẻ hơn rồi thử lại.",
         "refused": "Nhà cung cấp AI không tạo bộ thẻ cho chủ đề này. Hãy thử chủ đề khác."
       },
       "play": {
@@ -1307,6 +1308,7 @@
         "RATE_LIMIT": "Nhà cung cấp AI đang bận. Hãy đợi một chút.",
         "QUOTA": "Bạn đã dùng hết lượt AI trong lúc này.",
         "TIMEOUT": "Nhà cung cấp AI phản hồi quá lâu.",
+        "CUT_OFF": "Câu trả lời của AI quá dài nên chưa viết xong.",
         "FAILED": "Đã xảy ra lỗi."
       },
       "good": "Tốt rồi",
@@ -1549,6 +1551,8 @@
       "quotaBody": "Hiện không còn hạn mức. Kiểm tra gói hoặc chọn nhà cung cấp khác.",
       "timeoutTitle": "Nhà cung cấp AI trả lời quá lâu",
       "timeoutBody": "Không mất gì cả. Hãy thử lại.",
+      "cutOffTitle": "Câu trả lời quá dài",
+      "cutOffBody": "AI không thể viết xong câu trả lời trong một lượt. Hãy yêu cầu ít hơn mỗi lần.",
       "failedTitle": "Không thực hiện được",
       "failedBody": "Nhà cung cấp AI không trả lời được. Hãy thử lại.",
       "tooLongTitle": "Văn bản quá dài để phân tích",

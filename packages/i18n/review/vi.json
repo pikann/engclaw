@@ -337,7 +337,11 @@
     "account.upgrade",
     "account.manage",
     "account.planTitle",
-    "account.timesFree"
+    "account.timesFree",
+    "translator.error.cutOffTitle",
+    "translator.error.cutOffBody",
+    "dict.deck.aiSet.cutOff",
+    "converse.grammar.error.CUT_OFF"
   ],
   "main": [
     "signInPage.signedIn.title",

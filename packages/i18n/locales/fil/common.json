@@ -1091,6 +1091,7 @@
         "create_other": "Gumawa ng set na may {{count}} card",
         "noProvider": "Mag-set up ng AI provider para makagawa ng mga set gamit ang AI.",
         "badOutput": "Hindi mabasa ang mga mungkahi. Subukan ulit.",
+        "cutOff": "Masyadong maraming card para isulat nang isang bagsakan. Pumili ng mas kaunti at subukan muli.",
         "refused": "Ayaw gumawa ng AI provider ng set tungkol sa paksang ito. Sumubok ng ibang paksa."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Abala ang AI provider. Maghintay sandali.",
         "QUOTA": "Naubos na ang iyong paggamit ng AI sa ngayon.",
         "TIMEOUT": "Masyadong natagalan ang AI provider.",
+        "CUT_OFF": "Masyadong mahaba ang sagot ng AI para matapos.",
         "FAILED": "May nangyaring mali."
       },
       "good": "Mukhang maayos",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Wala nang natitirang quota sa ngayon. Suriin ang plano mo o pumili ng ibang provider.",
       "timeoutTitle": "Masyadong natagalan ang AI provider",
       "timeoutBody": "Walang nawala. Subukan ulit.",
+      "cutOffTitle": "Masyadong mahaba ang sagot",
+      "cutOffBody": "Hindi natapos ng AI ang sagot nito nang isang bagsakan. Humingi ng mas kaunti sa bawat beses.",
       "failedTitle": "Hindi gumana",
       "failedBody": "Hindi nakasagot ang AI provider. Subukan ulit.",
       "tooLongTitle": "Masyadong mahaba ang text para suriin",

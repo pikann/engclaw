@@ -1135,6 +1135,7 @@
         "create_other": "Utwórz zestaw z {{count}} fiszki",
         "noProvider": "Skonfiguruj dostawcę AI, aby tworzyć zestawy z AI.",
         "badOutput": "Nie udało się odczytać propozycji. Spróbuj ponownie.",
+        "cutOff": "To za dużo fiszek, by napisać je za jednym razem. Wybierz mniej i spróbuj ponownie.",
         "refused": "Dostawca AI odmówił utworzenia zestawu na ten temat. Spróbuj innego tematu."
       },
       "play": {
@@ -1342,6 +1343,7 @@
         "RATE_LIMIT": "Dostawca AI jest zajęty. Poczekaj chwilę.",
         "QUOTA": "Na razie wykorzystano limit AI.",
         "TIMEOUT": "Dostawca AI odpowiadał zbyt długo.",
+        "CUT_OFF": "Odpowiedź AI była za długa, by ją dokończyć.",
         "FAILED": "Coś poszło nie tak."
       },
       "good": "Wygląda dobrze",
@@ -1588,6 +1590,8 @@
       "quotaBody": "Na razie nie ma już limitu. Sprawdź plan lub wybierz innego dostawcę.",
       "timeoutTitle": "Dostawca AI odpowiadał zbyt długo",
       "timeoutBody": "Nic nie przepadło. Spróbuj ponownie.",
+      "cutOffTitle": "Odpowiedź była za długa",
+      "cutOffBody": "AI nie zdołała dokończyć odpowiedzi za jednym razem. Proś o mniej naraz.",
       "failedTitle": "Nie udało się",
       "failedBody": "Dostawca AI nie zdołał odpowiedzieć. Spróbuj ponownie.",
       "tooLongTitle": "Tekst jest za długi do analizy",

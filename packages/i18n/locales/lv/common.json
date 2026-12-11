@@ -1113,6 +1113,7 @@
         "create_other": "Izveidot kopu ar {{count}} kartītēm",
         "noProvider": "Iestatiet MI pakalpojumu sniedzēju, lai veidotu kopas ar MI.",
         "badOutput": "Ieteikumus neizdevās nolasīt. Mēģiniet vēlreiz.",
+        "cutOff": "Kartīšu bija par daudz, lai tās uzrakstītu vienā reizē. Izvēlieties mazāk un mēģiniet vēlreiz.",
         "refused": "MI pakalpojumu sniedzējs atteicās veidot kopu par šo tēmu. Izmēģiniet citu tēmu."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "MI nodrošinātājs ir aizņemts. Mazliet uzgaidiet.",
         "QUOTA": "Jūsu MI lietojums pagaidām ir izsmelts.",
         "TIMEOUT": "MI nodrošinātājam vajadzēja pārāk ilgu laiku.",
+        "CUT_OFF": "MI atbilde bija pārāk gara, lai to pabeigtu.",
         "FAILED": "Radās kļūda."
       },
       "good": "Izskatās labi",
@@ -1559,6 +1561,8 @@
       "quotaBody": "Pašlaik kvota ir izsmelta. Pārbaudiet plānu vai izvēlieties citu sniedzēju.",
       "timeoutTitle": "MI sniedzējs atbildēja pārāk ilgi",
       "timeoutBody": "Nekas nav zaudēts. Mēģiniet vēlreiz.",
+      "cutOffTitle": "Atbilde bija pārāk gara",
+      "cutOffBody": "MI nespēja pabeigt atbildi vienā reizē. Prasiet mazāk vienā reizē.",
       "failedTitle": "Neizdevās",
       "failedBody": "MI sniedzējs nespēja atbildēt. Mēģiniet vēlreiz.",
       "tooLongTitle": "Teksts ir pārāk garš analīzei",

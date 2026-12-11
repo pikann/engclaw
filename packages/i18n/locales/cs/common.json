@@ -1135,6 +1135,7 @@
         "create_other": "Vytvořit sadu s {{count}} kartami",
         "noProvider": "Pro vytváření sad pomocí AI nastavte poskytovatele AI.",
         "badOutput": "Návrhy se nepodařilo načíst. Zkuste to znovu.",
+        "cutOff": "Na jedno napsání to bylo příliš mnoho kartiček. Zvolte jich méně a zkuste to znovu.",
         "refused": "Poskytovatel AI odmítl vytvořit sadu na toto téma. Zkuste jiné téma."
       },
       "play": {
@@ -1342,6 +1343,7 @@
         "RATE_LIMIT": "Poskytovatel AI je vytížený. Chvíli počkejte.",
         "QUOTA": "Vaše využití AI je prozatím vyčerpané.",
         "TIMEOUT": "Poskytovateli AI to trvalo příliš dlouho.",
+        "CUT_OFF": "Odpověď AI byla příliš dlouhá na to, aby ji dokončila.",
         "FAILED": "Něco se pokazilo."
       },
       "good": "Vypadá to dobře",
@@ -1588,6 +1590,8 @@
       "quotaBody": "Momentálně nezbývá žádný limit. Zkontrolujte tarif nebo zvolte jiného poskytovatele.",
       "timeoutTitle": "Poskytovateli AI to trvalo příliš dlouho",
       "timeoutBody": "Nic se neztratilo. Zkuste to znovu.",
+      "cutOffTitle": "Odpověď byla příliš dlouhá",
+      "cutOffBody": "AI nedokázala odpověď dokončit najednou. Žádejte méně najednou.",
       "failedTitle": "Nepovedlo se",
       "failedBody": "Poskytovatel AI nedokázal odpovědět. Zkuste to znovu.",
       "tooLongTitle": "Text je na analýzu příliš dlouhý",

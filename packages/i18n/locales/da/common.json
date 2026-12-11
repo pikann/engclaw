@@ -1091,6 +1091,7 @@
         "create_other": "Opret samling med {{count}} kort",
         "noProvider": "Konfigurer en AI-udbyder for at oprette samlinger med AI.",
         "badOutput": "Forslagene kunne ikke læses. Prøv igen.",
+        "cutOff": "Det var for mange kort at skrive på én gang. Vælg færre kort, og prøv igen.",
         "refused": "AI-udbyderen ville ikke oprette en samling om dette emne. Prøv et andet emne."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "AI-udbyderen har travlt. Vent lidt.",
         "QUOTA": "Dit AI-forbrug er brugt op for nu.",
         "TIMEOUT": "AI-udbyderen var for længe om det.",
+        "CUT_OFF": "AI’ens svar var for langt til at blive færdigt.",
         "FAILED": "Noget gik galt."
       },
       "good": "Ser godt ud",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Der er ikke mere kvote lige nu. Tjek dit abonnement, eller vælg en anden udbyder.",
       "timeoutTitle": "AI-udbyderen var for længe om det",
       "timeoutBody": "Intet gik tabt. Prøv igen.",
+      "cutOffTitle": "Svaret var for langt",
+      "cutOffBody": "AI’en kunne ikke gøre sit svar færdigt på én gang. Bed om mindre ad gangen.",
       "failedTitle": "Det virkede ikke",
       "failedBody": "AI-udbyderen kunne ikke svare. Prøv igen.",
       "tooLongTitle": "Teksten er for lang til at analysere",

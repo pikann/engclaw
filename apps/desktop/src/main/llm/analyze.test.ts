@@ -192,6 +192,12 @@ describe('splitting sentences', () => {
 })
 
 describe('unusable replies and errors', () => {
+  it('reports a reply cut off at the token limit, without asking again', async () => {
+    const { analyzer, fetch } = setup(completion('{"overview":{"to', 'length'))
+    expect(await analyzer.run(request)).toEqual({ ok: false, code: 'CUT_OFF' })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
   it('retries once, then reports BAD_OUTPUT', async () => {
     const { analyzer, fetch } = setup(completion('Sorry!'), completion('{"overview": 3}'))
     expect(await analyzer.run(request)).toEqual({ ok: false, code: 'BAD_OUTPUT' })

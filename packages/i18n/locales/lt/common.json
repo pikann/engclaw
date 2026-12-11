@@ -1135,6 +1135,7 @@
         "create_other": "Sukurti rinkinį su {{count}} kortelių",
         "noProvider": "Nustatykite DI teikėją, kad galėtumėte kurti rinkinius su DI.",
         "badOutput": "Nepavyko nuskaityti pasiūlymų. Bandykite dar kartą.",
+        "cutOff": "Kortelių buvo per daug, kad būtų parašytos vienu kartu. Pasirinkite mažiau ir bandykite dar kartą.",
         "refused": "DI teikėjas atsisakė kurti rinkinį šia tema. Pabandykite kitą temą."
       },
       "play": {
@@ -1342,6 +1343,7 @@
         "RATE_LIMIT": "DI teikėjas užimtas. Palaukite akimirką.",
         "QUOTA": "Jūsų DI naudojimas kol kas išnaudotas.",
         "TIMEOUT": "DI teikėjas užtruko per ilgai.",
+        "CUT_OFF": "DI atsakymas buvo per ilgas, kad būtų užbaigtas.",
         "FAILED": "Kažkas nepavyko."
       },
       "good": "Atrodo gerai",
@@ -1588,6 +1590,8 @@
       "quotaBody": "Šiuo metu kvotos nebeliko. Patikrinkite planą arba pasirinkite kitą teikėją.",
       "timeoutTitle": "DI teikėjas per ilgai neatsakė",
       "timeoutBody": "Niekas neprarasta. Bandykite dar kartą.",
+      "cutOffTitle": "Atsakymas buvo per ilgas",
+      "cutOffBody": "DI nepavyko užbaigti atsakymo vienu kartu. Prašykite mažiau vienu kartu.",
       "failedTitle": "Nepavyko",
       "failedBody": "DI teikėjas negalėjo atsakyti. Bandykite dar kartą.",
       "tooLongTitle": "Tekstas per ilgas analizei",

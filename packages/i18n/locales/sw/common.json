@@ -1091,6 +1091,7 @@
         "create_other": "Unda kundi lenye kadi {{count}}",
         "noProvider": "Weka mtoa huduma wa AI ili kuunda makundi kwa AI.",
         "badOutput": "Mapendekezo hayakuweza kusomwa. Jaribu tena.",
+        "cutOff": "Kadi zilikuwa nyingi mno kuandikwa kwa mkupuo mmoja. Chagua kadi chache kisha ujaribu tena.",
         "refused": "Mtoa huduma wa AI amekataa kuunda kundi kuhusu mada hii. Jaribu mada nyingine."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Mtoa huduma wa AI ana shughuli nyingi. Subiri kidogo.",
         "QUOTA": "Matumizi yako ya AI yameisha kwa sasa.",
         "TIMEOUT": "Mtoa huduma wa AI amechukua muda mrefu mno.",
+        "CUT_OFF": "Jibu la AI lilikuwa refu mno kuweza kumalizika.",
         "FAILED": "Hitilafu imetokea."
       },
       "good": "Inaonekana vizuri",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Hakuna mgao uliobaki kwa sasa. Kagua mpango wako au chagua mtoa huduma mwingine.",
       "timeoutTitle": "Mtoa huduma wa AI alichukua muda mrefu mno",
       "timeoutBody": "Hakuna kilichopotea. Jaribu tena.",
+      "cutOffTitle": "Jibu lilikuwa refu mno",
+      "cutOffBody": "AI haikuweza kumaliza jibu lake kwa mkupuo mmoja. Omba kidogo kwa wakati mmoja.",
       "failedTitle": "Haikufanikiwa",
       "failedBody": "Mtoa huduma wa AI hakuweza kujibu. Jaribu tena.",
       "tooLongTitle": "Maandishi ni marefu mno kuchanganuliwa",

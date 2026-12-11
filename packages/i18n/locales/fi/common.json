@@ -1091,6 +1091,7 @@
         "create_other": "Luo kokoelma, jossa on {{count}} korttia",
         "noProvider": "Määritä tekoälypalvelu, jotta voit luoda kokoelmia tekoälyllä.",
         "badOutput": "Ehdotuksia ei voitu lukea. Yritä uudelleen.",
+        "cutOff": "Kortteja oli liian monta kirjoitettavaksi yhdellä kertaa. Valitse vähemmän kortteja ja yritä uudelleen.",
         "refused": "Tekoälypalvelu ei suostunut luomaan kokoelmaa tästä aiheesta. Kokeile toista aihetta."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Tekoälypalvelu on varattu. Odota hetki.",
         "QUOTA": "Tekoälyn käyttösi on toistaiseksi lopussa.",
         "TIMEOUT": "Tekoälypalvelulla kesti liian kauan.",
+        "CUT_OFF": "Tekoälyn vastaus oli liian pitkä valmistuakseen.",
         "FAILED": "Jokin meni vikaan."
       },
       "good": "Näyttää hyvältä",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Kiintiötä ei ole nyt jäljellä. Tarkista tilauksesi tai valitse toinen palveluntarjoaja.",
       "timeoutTitle": "Tekoälypalveluntarjoajan vastaus kesti liian kauan",
       "timeoutBody": "Mitään ei menetetty. Yritä uudelleen.",
+      "cutOffTitle": "Vastaus oli liian pitkä",
+      "cutOffBody": "Tekoäly ei saanut vastaustaan valmiiksi yhdellä kertaa. Pyydä vähemmän kerralla.",
       "failedTitle": "Se ei onnistunut",
       "failedBody": "Tekoälypalveluntarjoaja ei pystynyt vastaamaan. Yritä uudelleen.",
       "tooLongTitle": "Teksti on liian pitkä analysoitavaksi",

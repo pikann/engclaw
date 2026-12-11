@@ -1113,6 +1113,7 @@
         "create_other": "Criar conjunto com {{count}} cartões",
         "noProvider": "Configure um fornecedor de IA para criar conjuntos com IA.",
         "badOutput": "Não foi possível ler as sugestões. Tente novamente.",
+        "cutOff": "Eram demasiados cartões para escrever de uma só vez. Escolha menos cartões e tente novamente.",
         "refused": "O fornecedor de IA não quis criar um conjunto sobre este tema. Tente outro tema."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "O fornecedor de IA está ocupado. Aguarde um momento.",
         "QUOTA": "A sua utilização de IA esgotou-se por agora.",
         "TIMEOUT": "O fornecedor de IA demorou demasiado.",
+        "CUT_OFF": "A resposta da IA era demasiado longa para ser concluída.",
         "FAILED": "Algo correu mal."
       },
       "good": "Está bem",
@@ -1559,6 +1561,8 @@
       "quotaBody": "De momento não há mais quota. Verifique o seu plano ou escolha outro fornecedor.",
       "timeoutTitle": "O fornecedor de IA demorou demasiado",
       "timeoutBody": "Nada se perdeu. Tente novamente.",
+      "cutOffTitle": "A resposta era demasiado longa",
+      "cutOffBody": "A IA não conseguiu terminar a resposta de uma só vez. Peça menos de cada vez.",
       "failedTitle": "Não resultou",
       "failedBody": "O fornecedor de IA não conseguiu responder. Tente novamente.",
       "tooLongTitle": "O texto é longo demais para analisar",

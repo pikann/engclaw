@@ -1113,6 +1113,7 @@
         "create_other": "Creați setul cu {{count}} de carduri",
         "noProvider": "Configurați un furnizor IA pentru a crea seturi cu IA.",
         "badOutput": "Sugestiile nu au putut fi citite. Încercați din nou.",
+        "cutOff": "Erau prea multe cartonașe de scris dintr-o dată. Alege mai puține și încearcă din nou.",
         "refused": "Furnizorul IA nu a vrut să creeze un set pe această temă. Încercați altă temă."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "Furnizorul IA este ocupat. Așteaptă puțin.",
         "QUOTA": "Utilizarea IA s-a epuizat deocamdată.",
         "TIMEOUT": "Furnizorul IA a răspuns prea greu.",
+        "CUT_OFF": "Răspunsul IA era prea lung ca să fie terminat.",
         "FAILED": "Ceva n-a mers bine."
       },
       "good": "Arată bine",
@@ -1559,6 +1561,8 @@
       "quotaBody": "Momentan nu mai există cotă. Verifică abonamentul sau alege alt furnizor.",
       "timeoutTitle": "Furnizorului de IA i-a luat prea mult",
       "timeoutBody": "Nu s-a pierdut nimic. Încearcă din nou.",
+      "cutOffTitle": "Răspunsul a fost prea lung",
+      "cutOffBody": "IA nu a putut termina răspunsul dintr-o dată. Cere mai puțin o dată.",
       "failedTitle": "Nu a mers",
       "failedBody": "Furnizorul de IA nu a putut răspunde. Încearcă din nou.",
       "tooLongTitle": "Textul este prea lung pentru analiză",

@@ -357,6 +357,7 @@ const ERROR_KEYS: Record<ShownError, string> = {
   RATE_LIMIT: 'rate',
   QUOTA: 'quota',
   TIMEOUT: 'timeout',
+  CUT_OFF: 'cutOff',
   FAILED: 'failed',
   TOO_LONG: 'tooLong',
   BAD_OUTPUT: 'badOutput',

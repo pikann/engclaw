@@ -1091,6 +1091,7 @@
         "create_other": "Gyűjtemény létrehozása {{count}} kártyával",
         "noProvider": "Állítson be MI-szolgáltatót a gyűjtemények MI-vel való létrehozásához.",
         "badOutput": "A javaslatokat nem sikerült beolvasni. Próbálja újra.",
+        "cutOff": "Ennyi kártyát nem lehetett egyszerre megírni. Válassz kevesebbet, és próbáld újra.",
         "refused": "Az MI-szolgáltató nem hozott létre gyűjteményt erről a témáról. Próbáljon másik témát."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Az MI-szolgáltató foglalt. Várj egy kicsit.",
         "QUOTA": "Az MI-használatod egyelőre elfogyott.",
         "TIMEOUT": "Az MI-szolgáltató túl sokáig válaszolt.",
+        "CUT_OFF": "Az MI válasza túl hosszú volt ahhoz, hogy elkészüljön.",
         "FAILED": "Valami hiba történt."
       },
       "good": "Rendben van",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Jelenleg nincs több keret. Ellenőrizze a csomagját, vagy válasszon másik szolgáltatót.",
       "timeoutTitle": "Az MI-szolgáltató túl sokáig válaszolt",
       "timeoutBody": "Semmi nem veszett el. Próbálja újra.",
+      "cutOffTitle": "A válasz túl hosszú volt",
+      "cutOffBody": "Az MI nem tudta egyszerre befejezni a választ. Kérj egyszerre kevesebbet.",
       "failedTitle": "Ez nem sikerült",
       "failedBody": "Az MI-szolgáltató nem tudott válaszolni. Próbálja újra.",
       "tooLongTitle": "A szöveg túl hosszú az elemzéshez",

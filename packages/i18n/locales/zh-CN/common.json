@@ -1069,6 +1069,7 @@
         "create_other": "用 {{count}} 张卡片创建卡片集",
         "noProvider": "请设置 AI 服务商以用 AI 创建卡片集。",
         "badOutput": "无法读取推荐内容，请重试。",
+        "cutOff": "卡片太多，无法一次写完。请少选几张再试。",
         "refused": "AI 服务商拒绝就此主题创建卡片集。请换个主题试试。"
       },
       "play": {
@@ -1261,6 +1262,7 @@
         "RATE_LIMIT": "AI 服务提供商繁忙，请稍候。",
         "QUOTA": "你目前的 AI 用量已用完。",
         "TIMEOUT": "AI 服务提供商响应时间过长。",
+        "CUT_OFF": "AI 的回复太长，没能写完。",
         "FAILED": "出了点问题。"
       },
       "good": "没问题",
@@ -1501,6 +1503,8 @@
       "quotaBody": "目前没有剩余额度。请检查你的套餐或更换服务商。",
       "timeoutTitle": "AI 服务商响应超时",
       "timeoutBody": "没有任何内容丢失，请重试。",
+      "cutOffTitle": "回复太长了",
+      "cutOffBody": "AI 无法一次写完回复。请一次少要一些。",
       "failedTitle": "操作失败",
       "failedBody": "AI 服务商无法回复，请重试。",
       "tooLongTitle": "文本太长，无法分析",

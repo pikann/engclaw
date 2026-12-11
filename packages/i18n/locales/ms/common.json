@@ -1069,6 +1069,7 @@
         "create_other": "Cipta set dengan {{count}} kad",
         "noProvider": "Sediakan pembekal AI untuk mencipta set dengan AI.",
         "badOutput": "Cadangan tidak dapat dibaca. Cuba lagi.",
+        "cutOff": "Terlalu banyak kad untuk ditulis sekali gus. Pilih kad yang lebih sedikit dan cuba lagi.",
         "refused": "Pembekal AI enggan mencipta set tentang topik ini. Cuba topik lain."
       },
       "play": {
@@ -1261,6 +1262,7 @@
         "RATE_LIMIT": "Pembekal AI sibuk. Tunggu sebentar.",
         "QUOTA": "Penggunaan AI anda telah habis buat masa ini.",
         "TIMEOUT": "Pembekal AI mengambil masa terlalu lama.",
+        "CUT_OFF": "Balasan AI terlalu panjang untuk disiapkan.",
         "FAILED": "Sesuatu telah berlaku."
       },
       "good": "Nampak baik",
@@ -1501,6 +1503,8 @@
       "quotaBody": "Tiada kuota lagi buat masa ini. Semak pelan anda atau pilih pembekal lain.",
       "timeoutTitle": "Pembekal AI mengambil masa terlalu lama",
       "timeoutBody": "Tiada apa-apa yang hilang. Cuba lagi.",
+      "cutOffTitle": "Balasan terlalu panjang",
+      "cutOffBody": "AI tidak dapat menyiapkan balasannya sekali gus. Minta kurang pada satu-satu masa.",
       "failedTitle": "Tidak berjaya",
       "failedBody": "Pembekal AI tidak dapat menjawab. Cuba lagi.",
       "tooLongTitle": "Teks terlalu panjang untuk dianalisis",

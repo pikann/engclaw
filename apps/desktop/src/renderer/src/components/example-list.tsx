@@ -15,6 +15,7 @@ const ERRORS: Record<ExampleFailure, string> = {
   RATE_LIMIT: 'translation.rateLimit',
   QUOTA: 'translator.error.quotaBody',
   TIMEOUT: 'translation.timeout',
+  CUT_OFF: 'translator.error.cutOffBody',
   FAILED: 'translator.error.failedBody',
   BAD_OUTPUT: 'dict.deck.ai.badOutput',
   NOT_FOUND: 'dict.deck.ai.notFound',

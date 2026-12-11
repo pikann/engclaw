@@ -10,12 +10,12 @@ const config: ProviderConfig = {
   headers: [],
 }
 
-function completion(content: string): Response {
+function completion(content: string, finishReason = 'stop'): Response {
   return Response.json({
     id: 'examples',
     created: 0,
     model: config.model,
-    choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
+    choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: finishReason }],
   })
 }
 
@@ -135,6 +135,12 @@ describe('unusable replies and errors', () => {
     const { writer, fetch } = setup(completion('Sorry!'), completion(reply([])))
     expect(await writer.run(request)).toEqual({ ok: false, code: 'BAD_OUTPUT' })
     expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('reports a reply cut off at the token limit, without asking again', async () => {
+    const { writer, fetch } = setup(completion('{"examples":[{"te', 'length'))
+    expect(await writer.run(request)).toEqual({ ok: false, code: 'CUT_OFF' })
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
   it('needs a provider', async () => {

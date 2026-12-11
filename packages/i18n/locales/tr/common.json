@@ -1091,6 +1091,7 @@
         "create_other": "{{count}} kartla set oluştur",
         "noProvider": "Yapay zekâyla set oluşturmak için bir yapay zekâ sağlayıcısı ayarlayın.",
         "badOutput": "Öneriler okunamadı. Tekrar deneyin.",
+        "cutOff": "Tek seferde yazılamayacak kadar çok kart istendi. Daha az kart seçip yeniden deneyin.",
         "refused": "Yapay zekâ sağlayıcısı bu konuda set oluşturmak istemedi. Başka bir konu deneyin."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Yapay zekâ sağlayıcısı meşgul. Biraz bekle.",
         "QUOTA": "Yapay zekâ kullanımın şimdilik doldu.",
         "TIMEOUT": "Yapay zekâ sağlayıcısı çok uzun sürdü.",
+        "CUT_OFF": "Yapay zekânın yanıtı tamamlanamayacak kadar uzundu.",
         "FAILED": "Bir sorun oluştu."
       },
       "good": "İyi görünüyor",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Şimdilik kota kalmadı. Planınızı denetleyin veya başka sağlayıcı seçin.",
       "timeoutTitle": "Yapay zekâ sağlayıcısı çok geç kaldı",
       "timeoutBody": "Hiçbir şey kaybolmadı. Tekrar deneyin.",
+      "cutOffTitle": "Yanıt çok uzundu",
+      "cutOffBody": "Yapay zekâ yanıtını tek seferde bitiremedi. Tek seferde daha az isteyin.",
       "failedTitle": "Olmadı",
       "failedBody": "Yapay zekâ sağlayıcısı yanıt veremedi. Tekrar deneyin.",
       "tooLongTitle": "Metin analiz için çok uzun",

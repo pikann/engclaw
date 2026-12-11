@@ -1091,6 +1091,7 @@
         "create_other": "Skapa samling med {{count}} kort",
         "noProvider": "Ställ in en AI-leverantör för att skapa samlingar med AI.",
         "badOutput": "Förslagen kunde inte läsas. Försök igen.",
+        "cutOff": "Det var för många kort att skriva på en gång. Välj färre kort och försök igen.",
         "refused": "AI-leverantören ville inte skapa en samling om det här ämnet. Prova ett annat ämne."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "AI-leverantören är upptagen. Vänta en stund.",
         "QUOTA": "Din AI-användning är slut för tillfället.",
         "TIMEOUT": "AI-leverantören tog för lång tid på sig.",
+        "CUT_OFF": "AI:ns svar var för långt för att bli klart.",
         "FAILED": "Något gick fel."
       },
       "good": "Ser bra ut",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Det finns ingen kvot kvar just nu. Kontrollera ditt abonnemang eller välj en annan leverantör.",
       "timeoutTitle": "AI-leverantören tog för lång tid",
       "timeoutBody": "Inget gick förlorat. Försök igen.",
+      "cutOffTitle": "Svaret var för långt",
+      "cutOffBody": "AI:n kunde inte göra klart svaret på en gång. Be om mindre åt gången.",
       "failedTitle": "Det gick inte",
       "failedBody": "AI-leverantören kunde inte svara. Försök igen.",
       "tooLongTitle": "Texten är för lång för att analyseras",

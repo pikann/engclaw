@@ -1113,6 +1113,7 @@
         "create_other": "Crea un conjunt amb {{count}} targetes",
         "noProvider": "Configureu un proveïdor d'IA per crear conjunts amb IA.",
         "badOutput": "No s'han pogut llegir els suggeriments. Torneu-ho a provar.",
+        "cutOff": "Eren massa targetes per escriure-les d’un sol cop. Trieu-ne menys i torneu-ho a provar.",
         "refused": "El proveïdor d'IA no ha volgut crear un conjunt sobre aquest tema. Proveu-ne un altre."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "El proveïdor d’IA està ocupat. Espera una mica.",
         "QUOTA": "Has esgotat l’ús d’IA per ara.",
         "TIMEOUT": "El proveïdor d’IA ha trigat massa.",
+        "CUT_OFF": "La resposta de la IA era massa llarga per acabar-la.",
         "FAILED": "Alguna cosa ha anat malament."
       },
       "good": "Està bé",
@@ -1559,6 +1561,8 @@
       "quotaBody": "Ara no queda quota. Comprova el pla o tria un altre proveïdor.",
       "timeoutTitle": "El proveïdor d’IA ha trigat massa",
       "timeoutBody": "No s’ha perdut res. Torna-ho a provar.",
+      "cutOffTitle": "La resposta era massa llarga",
+      "cutOffBody": "La IA no ha pogut acabar la resposta d’un sol cop. Demaneu menys cada vegada.",
       "failedTitle": "No ha funcionat",
       "failedBody": "El proveïdor d’IA no ha pogut respondre. Torna-ho a provar.",
       "tooLongTitle": "El text és massa llarg per analitzar-lo",

@@ -1091,6 +1091,7 @@
         "create_other": "Opprett samling med {{count}} kort",
         "noProvider": "Sett opp en KI-leverandør for å lage samlinger med KI.",
         "badOutput": "Forslagene kunne ikke leses. Prøv igjen.",
+        "cutOff": "Det var for mange kort å skrive i én omgang. Velg færre kort og prøv igjen.",
         "refused": "KI-leverandøren ville ikke lage en samling om dette emnet. Prøv et annet emne."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "KI-leverandøren er opptatt. Vent litt.",
         "QUOTA": "KI-bruken din er oppbrukt for nå.",
         "TIMEOUT": "KI-leverandøren brukte for lang tid.",
+        "CUT_OFF": "Svaret fra KI-en var for langt til å bli ferdig.",
         "FAILED": "Noe gikk galt."
       },
       "good": "Ser bra ut",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Det er ingen kvote igjen nå. Sjekk abonnementet eller velg en annen leverandør.",
       "timeoutTitle": "KI-leverandøren brukte for lang tid",
       "timeoutBody": "Ingenting gikk tapt. Prøv igjen.",
+      "cutOffTitle": "Svaret ble for langt",
+      "cutOffBody": "KI-en klarte ikke å fullføre svaret i én omgang. Be om mindre om gangen.",
       "failedTitle": "Det virket ikke",
       "failedBody": "KI-leverandøren kunne ikke svare. Prøv igjen.",
       "tooLongTitle": "Teksten er for lang til å analyseres",

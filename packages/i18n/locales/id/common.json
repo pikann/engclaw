@@ -1069,6 +1069,7 @@
         "create_other": "Buat set dengan {{count}} kartu",
         "noProvider": "Siapkan penyedia AI untuk membuat set dengan AI.",
         "badOutput": "Saran tidak dapat dibaca. Coba lagi.",
+        "cutOff": "Kartunya terlalu banyak untuk ditulis sekaligus. Pilih lebih sedikit kartu lalu coba lagi.",
         "refused": "Penyedia AI tidak mau membuat set tentang topik ini. Coba topik lain."
       },
       "play": {
@@ -1261,6 +1262,7 @@
         "RATE_LIMIT": "Penyedia AI sedang sibuk. Tunggu sebentar.",
         "QUOTA": "Penggunaan AI Anda untuk saat ini sudah habis.",
         "TIMEOUT": "Penyedia AI terlalu lama merespons.",
+        "CUT_OFF": "Jawaban AI terlalu panjang untuk diselesaikan.",
         "FAILED": "Terjadi kesalahan."
       },
       "good": "Sudah bagus",
@@ -1501,6 +1503,8 @@
       "quotaBody": "Kuota habis untuk saat ini. Periksa paket Anda atau pilih penyedia lain.",
       "timeoutTitle": "Penyedia AI terlalu lama",
       "timeoutBody": "Tidak ada yang hilang. Coba lagi.",
+      "cutOffTitle": "Jawaban terlalu panjang",
+      "cutOffBody": "AI tidak bisa menyelesaikan jawabannya sekaligus. Minta lebih sedikit setiap kali.",
       "failedTitle": "Tidak berhasil",
       "failedBody": "Penyedia AI tidak dapat menjawab. Coba lagi.",
       "tooLongTitle": "Teks terlalu panjang untuk dianalisis",

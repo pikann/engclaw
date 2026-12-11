@@ -1113,6 +1113,7 @@
         "create_other": "Crea raccolta con {{count}} schede",
         "noProvider": "Configura un fornitore di IA per creare raccolte con l’IA.",
         "badOutput": "Non è stato possibile leggere i suggerimenti. Riprova.",
+        "cutOff": "Erano troppe schede da scrivere in una volta sola. Scegline di meno e riprova.",
         "refused": "Il fornitore di IA non crea una raccolta su questo argomento. Prova un altro argomento."
       },
       "play": {
@@ -1315,6 +1316,7 @@
         "RATE_LIMIT": "Il provider IA è occupato. Attendi un momento.",
         "QUOTA": "Per ora hai esaurito l’uso dell’IA.",
         "TIMEOUT": "Il provider IA ha impiegato troppo tempo.",
+        "CUT_OFF": "La risposta dell’IA era troppo lunga per essere completata.",
         "FAILED": "Qualcosa è andato storto."
       },
       "good": "Va bene",
@@ -1559,6 +1561,8 @@
       "quotaBody": "Per ora non resta quota. Controlla il piano o scegli un altro provider.",
       "timeoutTitle": "Il provider di IA ha impiegato troppo",
       "timeoutBody": "Non è andato perso nulla. Riprova.",
+      "cutOffTitle": "La risposta era troppo lunga",
+      "cutOffBody": "L’IA non è riuscita a finire la risposta in una volta sola. Chiedi meno per volta.",
       "failedTitle": "Non ha funzionato",
       "failedBody": "Il provider di IA non è riuscito a rispondere. Riprova.",
       "tooLongTitle": "Il testo è troppo lungo da analizzare",

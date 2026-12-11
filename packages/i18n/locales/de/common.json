@@ -1091,6 +1091,7 @@
         "create_other": "Set mit {{count}} Karten erstellen",
         "noProvider": "Richte einen KI-Anbieter ein, um Sets mit KI zu erstellen.",
         "badOutput": "Die Vorschläge konnten nicht gelesen werden. Versuch es noch einmal.",
+        "cutOff": "Das waren zu viele Karten für einen Durchgang. Wähle weniger Karten und versuche es erneut.",
         "refused": "Der KI-Anbieter erstellt kein Set zu diesem Thema. Versuch ein anderes Thema."
       },
       "play": {
@@ -1288,6 +1289,7 @@
         "RATE_LIMIT": "Der KI-Anbieter ist ausgelastet. Warte einen Moment.",
         "QUOTA": "Deine KI-Nutzung ist vorerst aufgebraucht.",
         "TIMEOUT": "Der KI-Anbieter hat zu lange gebraucht.",
+        "CUT_OFF": "Die Antwort der KI war zu lang, um fertig zu werden.",
         "FAILED": "Etwas ist schiefgelaufen."
       },
       "good": "Sieht gut aus",
@@ -1530,6 +1532,8 @@
       "quotaBody": "Derzeit ist kein Kontingent mehr übrig. Prüfe deinen Tarif oder wähle einen anderen Anbieter.",
       "timeoutTitle": "Der KI-Anbieter hat zu lange gebraucht",
       "timeoutBody": "Nichts ist verloren gegangen. Versuche es erneut.",
+      "cutOffTitle": "Die Antwort war zu lang",
+      "cutOffBody": "Die KI konnte ihre Antwort nicht in einem Durchgang fertigstellen. Fordere weniger auf einmal an.",
       "failedTitle": "Das hat nicht geklappt",
       "failedBody": "Der KI-Anbieter konnte nicht antworten. Versuche es erneut.",
       "tooLongTitle": "Der Text ist zu lang für eine Analyse",
