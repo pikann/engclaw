@@ -297,9 +297,9 @@
     "privacy": "Privacy",
     "licenses": "Licenses",
     "privacyPage": {
-      "intro": "Engclaw has no accounts and no telemetry or analytics. Your recordings, history and settings stay on this computer.",
+      "intro": "Practising needs no account, and Engclaw has no telemetry or analytics. Your recordings, history and settings stay on this computer unless you sign in and sync them.",
       "localTitle": "Stays on your device",
-      "localBody": "Speech recognition, pronunciation scoring and text-to-speech run locally. Your audio is never uploaded.",
+      "localBody": "Speech recognition, pronunciation scoring and text-to-speech run locally. Your audio is not uploaded unless you turn on recording sync.",
       "leavesTitle": "What can leave your device",
       "leavesHint": "Only these connections are ever made, and only for the reason given.",
       "hf": "Hugging Face",
@@ -312,6 +312,8 @@
       "wikimediaBody": "Fetches word illustrations in the dictionary. Turn this off under General > Dictionary illustrations.",
       "llm": "AI provider you configure",
       "llmBody": "Conversation messages go to the AI provider you configure. Translate sends the text and context you run to that provider, and nothing until you run it. If you enable Shadowing translation, the displayed subtitle text is sent there too.",
+      "engclaw": "Engclaw account",
+      "engclawBody": "Only if you sign in. Sync keeps your flashcards, practice results and sentences, game progress, coach conversations, saved translations and a few preferences in your account, and recordings only if you turn that on. With Engclaw AI, conversation text, the speech summary and sentences to translate go to Engclaw and Amazon Bedrock, which may process them in any of its regions; we store token counts, never the text.",
       "deleteTitle": "Your control",
       "deleteBody": "You can erase everything Engclaw stores under Your data at any time."
     },

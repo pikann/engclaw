@@ -303,9 +303,9 @@
     "privacy": "Prywatność",
     "licenses": "Licencje",
     "privacyPage": {
-      "intro": "Engclaw nie ma kont, telemetrii ani analityki. Twoje nagrania, historia i ustawienia zostają na tym komputerze.",
+      "intro": "Do ćwiczeń nie trzeba konta, a Engclaw nie ma telemetrii ani analityki. Twoje nagrania, historia i ustawienia zostają na tym komputerze, chyba że się zalogujesz i je zsynchronizujesz.",
       "localTitle": "Zostaje na Twoim urządzeniu",
-      "localBody": "Rozpoznawanie mowy, ocena wymowy i synteza mowy działają lokalnie. Twój dźwięk nigdy nie jest wysyłany.",
+      "localBody": "Rozpoznawanie mowy, ocena wymowy i synteza mowy działają lokalnie. Twój dźwięk nie jest przesyłany, chyba że włączysz synchronizację nagrań.",
       "leavesTitle": "Co może opuścić Twoje urządzenie",
       "leavesHint": "Nawiązywane są tylko te połączenia i tylko z podanego powodu.",
       "hf": "Hugging Face",
@@ -318,6 +318,8 @@
       "wikimediaBody": "Pobiera ilustracje słów w słowniku. Wyłącz w Ogólne > Ilustracje w słowniku.",
       "llm": "Dostawca AI, którego konfigurujesz",
       "llmBody": "Wiadomości z rozmów trafiają do skonfigurowanego przez Ciebie dostawcy AI. Tłumacz wysyła mu tekst i kontekst, które uruchomisz, i nic wcześniej. Jeśli włączysz tłumaczenie w Shadowing, wysyłany jest też wyświetlany napis.",
+      "engclaw": "Konto Engclaw",
+      "engclawBody": "Tylko po zalogowaniu. Synchronizacja przechowuje na koncie fiszki, wyniki i zdania z ćwiczeń, postępy w grze, rozmowy z trenerem, zapisane tłumaczenia i kilka preferencji, a nagrania tylko po włączeniu tej opcji. Z Engclaw AI tekst rozmowy, podsumowanie wymowy i zdania do tłumaczenia trafiają do Engclaw i Amazon Bedrock, który może je przetwarzać w dowolnym swoim regionie; przechowujemy liczbę tokenów, nigdy tekst.",
       "deleteTitle": "Ty decydujesz",
       "deleteBody": "W każdej chwili możesz usunąć wszystko, co Engclaw przechowuje w sekcji Twoje dane."
     },

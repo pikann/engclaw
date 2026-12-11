@@ -295,9 +295,9 @@
     "privacy": "Gizlilik",
     "licenses": "Lisanslar",
     "privacyPage": {
-      "intro": "Engclaw'ın hesapları, telemetrisi ve analitiği yoktur. Kayıtlarınız, geçmişiniz ve ayarlarınız bu bilgisayarda kalır.",
+      "intro": "Pratik için hesap gerekmez ve Engclaw'da telemetri ya da analiz yoktur. Oturum açıp eşitlemediğiniz sürece kayıtlarınız, geçmişiniz ve ayarlarınız bu bilgisayarda kalır.",
       "localTitle": "Cihazınızda kalır",
-      "localBody": "Konuşma tanıma, telaffuz puanlama ve metin okuma yerel olarak çalışır. Sesiniz asla yüklenmez.",
+      "localBody": "Konuşma tanıma, telaffuz puanlama ve metin okuma yerel olarak çalışır. Kayıt eşitlemeyi açmadığınız sürece sesiniz yüklenmez.",
       "leavesTitle": "Cihazınızdan neler çıkabilir",
       "leavesHint": "Yalnızca bu bağlantılar kurulur ve yalnızca belirtilen nedenle.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Sözlükteki kelime resimlerini getirir. Genel > Sözlük resimleri bölümünden kapatabilirsiniz.",
       "llm": "Yapılandırdığınız yapay zekâ sağlayıcısı",
       "llmBody": "Konuşma iletileri ayarladığınız yapay zekâ sağlayıcısına gider. Çeviri, çalıştırdığınız metni ve bağlamı bu sağlayıcıya gönderir; öncesinde hiçbir şey gönderilmez. Shadowing çevirisini açarsanız gösterilen altyazı da gönderilir.",
+      "engclaw": "Engclaw hesabı",
+      "engclawBody": "Yalnızca oturum açarsanız. Eşitleme, kartlarınızı, pratik sonuçlarını ve cümlelerini, oyun ilerlemesini, koçla konuşmaları, kayıtlı çevirileri ve birkaç tercihi hesabınızda tutar; ses kayıtlarını yalnızca açarsanız. Engclaw AI ile konuşma metni, telaffuz özeti ve çevrilecek cümleler Engclaw'a ve Amazon Bedrock'a gider; Bedrock bunları herhangi bir bölgesinde işleyebilir. Metni değil, yalnızca token sayılarını saklarız.",
       "deleteTitle": "Kontrol sizde",
       "deleteBody": "Engclaw'ın Verileriniz altında sakladığı her şeyi istediğiniz zaman silebilirsiniz."
     },

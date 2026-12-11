@@ -299,9 +299,9 @@
     "privacy": "Privacidade",
     "licenses": "Licenças",
     "privacyPage": {
-      "intro": "O Engclaw não tem contas, telemetria nem análises. Suas gravações, seu histórico e suas configurações ficam neste computador.",
+      "intro": "Praticar não exige conta, e o Engclaw não tem telemetria nem análises. Suas gravações, histórico e configurações ficam neste computador, a menos que você entre e os sincronize.",
       "localTitle": "Fica no seu dispositivo",
-      "localBody": "O reconhecimento de fala, a pontuação de pronúncia e a síntese de voz são executados localmente. Seu áudio nunca é enviado.",
+      "localBody": "O reconhecimento de fala, a pontuação de pronúncia e a síntese de voz são executados localmente. Seu áudio não é enviado, a menos que você ative a sincronização de gravações.",
       "leavesTitle": "O que pode sair do seu dispositivo",
       "leavesHint": "Somente estas conexões são feitas, e apenas pelo motivo indicado.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Obtém as ilustrações de palavras no dicionário. Desative em Geral > Ilustrações do dicionário.",
       "llm": "Provedor de IA que você configura",
       "llmBody": "As mensagens de conversa vão para o provedor de IA que você configurar. Traduzir envia a esse provedor o texto e o contexto que você executar, e nada antes disso. Se ativar a tradução no Shadowing, a legenda exibida também é enviada.",
+      "engclaw": "Conta Engclaw",
+      "engclawBody": "Somente se você entrar. A sincronização guarda na sua conta os cartões, resultados e frases praticadas, progresso no jogo, conversas com o treinador, traduções salvas e algumas preferências, e as gravações só se você ativar. Com o Engclaw AI, o texto da conversa, o resumo da pronúncia e as frases a traduzir vão para o Engclaw e o Amazon Bedrock, que pode processá-los em qualquer uma de suas regiões; guardamos a contagem de tokens, nunca o texto.",
       "deleteTitle": "Você no controle",
       "deleteBody": "Você pode apagar tudo o que o Engclaw armazena em Seus dados a qualquer momento."
     },

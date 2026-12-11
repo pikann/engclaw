@@ -299,9 +299,9 @@
     "privacy": "Privacidade",
     "licenses": "Licenças",
     "privacyPage": {
-      "intro": "O Engclaw não tem contas, telemetria nem análises. As suas gravações, histórico e definições ficam neste computador.",
+      "intro": "Praticar não exige conta, e o Engclaw não tem telemetria nem análises. As suas gravações, histórico e definições ficam neste computador, a menos que inicie sessão e os sincronize.",
       "localTitle": "Fica no seu dispositivo",
-      "localBody": "O reconhecimento de fala, a avaliação da pronúncia e a síntese de voz funcionam localmente. O seu áudio nunca é enviado.",
+      "localBody": "O reconhecimento de fala, a avaliação da pronúncia e a síntese de voz funcionam localmente. O seu áudio não é enviado, a menos que ative a sincronização de gravações.",
       "leavesTitle": "O que pode sair do dispositivo",
       "leavesHint": "Só estas ligações são feitas, e apenas pelo motivo indicado.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Obtém as ilustrações das palavras do dicionário. Desative em Geral > Ilustrações do dicionário.",
       "llm": "Fornecedor de IA que configurar",
       "llmBody": "As mensagens de conversa vão para o fornecedor de IA que configurar. Traduzir envia a esse fornecedor o texto e o contexto que executar, e nada antes disso. Se ativar a tradução no Shadowing, a legenda apresentada também é enviada.",
+      "engclaw": "Conta Engclaw",
+      "engclawBody": "Apenas se iniciar sessão. A sincronização guarda na sua conta os cartões, resultados e frases praticadas, progresso no jogo, conversas com o treinador, traduções guardadas e algumas preferências, e as gravações só se o ativar. Com o Engclaw AI, o texto da conversa, o resumo da pronúncia e as frases a traduzir vão para o Engclaw e o Amazon Bedrock, que pode processá-los em qualquer das suas regiões; guardamos a contagem de tokens, nunca o texto.",
       "deleteTitle": "O controlo é seu",
       "deleteBody": "Pode eliminar a qualquer momento tudo o que o Engclaw guarda em Os seus dados."
     },

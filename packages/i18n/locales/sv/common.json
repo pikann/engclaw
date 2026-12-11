@@ -295,9 +295,9 @@
     "privacy": "Integritet",
     "licenses": "Licenser",
     "privacyPage": {
-      "intro": "Engclaw har inga konton och ingen telemetri eller analys. Dina inspelningar, din historik och dina inställningar stannar på den här datorn.",
+      "intro": "Att öva kräver inget konto, och Engclaw har ingen telemetri eller analys. Dina inspelningar, historik och inställningar stannar på den här datorn om du inte loggar in och synkroniserar dem.",
       "localTitle": "Stannar på din enhet",
-      "localBody": "Taligenkänning, uttalsbedömning och talsyntes körs lokalt. Ditt ljud laddas aldrig upp.",
+      "localBody": "Taligenkänning, uttalsbedömning och talsyntes körs lokalt. Ditt ljud laddas inte upp om du inte slår på synkronisering av inspelningar.",
       "leavesTitle": "Vad som kan lämna din enhet",
       "leavesHint": "Bara de här anslutningarna görs, och bara av den angivna anledningen.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Hämtar ordillustrationer i ordboken. Stäng av under Allmänt > Ordboksillustrationer.",
       "llm": "AI-leverantör som du konfigurerar",
       "llmBody": "Samtalsmeddelanden går till den AI-leverantör du ställer in. Översätt skickar texten och sammanhanget du kör till den leverantören, och inget innan dess. Slår du på översättning i Shadowing skickas även den visade undertexten.",
+      "engclaw": "Engclaw-konto",
+      "engclawBody": "Bara om du loggar in. Synkroniseringen sparar kort, övningsresultat och meningar, spelframsteg, samtal med coachen, sparade översättningar och några inställningar i ditt konto, och inspelningar bara om du slår på det. Med Engclaw AI skickas samtalstext, uttalssammanfattning och meningar att översätta till Engclaw och Amazon Bedrock, som kan behandla dem i vilken som helst av sina regioner; vi sparar antal tokens, aldrig texten.",
       "deleteTitle": "Du har kontrollen",
       "deleteBody": "Du kan när som helst radera allt Engclaw lagrar under Dina data."
     },

@@ -293,9 +293,9 @@
     "privacy": "Quyền riêng tư",
     "licenses": "Giấy phép",
     "privacyPage": {
-      "intro": "Engclaw không có tài khoản, không thu thập dữ liệu sử dụng hay phân tích. Bản ghi, lịch sử và cài đặt của bạn chỉ nằm trên máy tính này.",
+      "intro": "Luyện tập không cần tài khoản, và Engclaw không thu thập dữ liệu sử dụng hay phân tích. Bản ghi, lịch sử và cài đặt của bạn nằm trên máy tính này, trừ khi bạn đăng nhập và đồng bộ.",
       "localTitle": "Ở lại trên thiết bị của bạn",
-      "localBody": "Nhận dạng giọng nói, chấm điểm phát âm và chuyển văn bản thành giọng nói đều chạy cục bộ. Âm thanh của bạn không bao giờ được tải lên.",
+      "localBody": "Nhận dạng giọng nói, chấm điểm phát âm và chuyển văn bản thành giọng nói đều chạy cục bộ. Âm thanh của bạn không được tải lên, trừ khi bạn bật đồng bộ bản ghi.",
       "leavesTitle": "Dữ liệu có thể rời khỏi thiết bị",
       "leavesHint": "Chỉ những kết nối dưới đây được thực hiện, và chỉ vì lý do nêu ra.",
       "hf": "Hugging Face",
@@ -308,6 +308,8 @@
       "wikimediaBody": "Lấy hình minh họa cho từ trong từ điển. Tắt tại Chung > Hình minh họa từ điển.",
       "llm": "Nhà cung cấp AI do bạn cấu hình",
       "llmBody": "Tin nhắn hội thoại được gửi tới nhà cung cấp AI bạn đã cấu hình. Mục Dịch gửi văn bản và ngữ cảnh bạn chạy tới nhà cung cấp đó, và không gửi gì cho đến khi bạn chạy. Nếu bật dịch trong Nhại giọng, văn bản phụ đề đang hiển thị cũng được gửi tới đó.",
+      "engclaw": "Tài khoản Engclaw",
+      "engclawBody": "Chỉ khi bạn đăng nhập. Đồng bộ lưu trong tài khoản của bạn thẻ ghi nhớ, kết quả và câu luyện tập, tiến trình trò chơi, hội thoại với huấn luyện viên, bản dịch đã lưu và một vài tùy chọn; bản ghi âm chỉ được lưu khi bạn bật. Với Engclaw AI, nội dung hội thoại, bản tóm tắt phát âm và câu cần dịch được gửi tới Engclaw và Amazon Bedrock, nơi có thể xử lý chúng ở bất kỳ khu vực nào; chúng tôi chỉ lưu số token, không lưu nội dung.",
       "deleteTitle": "Quyền kiểm soát của bạn",
       "deleteBody": "Bạn có thể xóa mọi thứ Engclaw lưu trong mục Dữ liệu của bạn bất kỳ lúc nào."
     },

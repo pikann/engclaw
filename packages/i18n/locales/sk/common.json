@@ -303,9 +303,9 @@
     "privacy": "Súkromie",
     "licenses": "Licencie",
     "privacyPage": {
-      "intro": "Engclaw nemá žiadne účty, telemetriu ani analytiku. Vaše nahrávky, história a nastavenia zostávajú v tomto počítači.",
+      "intro": "Na precvičovanie netreba účet a Engclaw nemá telemetriu ani analytiku. Vaše nahrávky, história a nastavenia zostávajú v tomto počítači, ak sa neprihlásite a nesynchronizujete ich.",
       "localTitle": "Zostáva vo vašom zariadení",
-      "localBody": "Rozpoznávanie reči, hodnotenie výslovnosti aj syntéza reči bežia lokálne. Váš zvuk sa nikdy nenahráva.",
+      "localBody": "Rozpoznávanie reči, hodnotenie výslovnosti aj syntéza reči bežia lokálne. Váš zvuk sa neodosiela, ak nezapnete synchronizáciu nahrávok.",
       "leavesTitle": "Čo môže zariadenie opustiť",
       "leavesHint": "Vytvárajú sa iba tieto spojenia, a to len z uvedeného dôvodu.",
       "hf": "Hugging Face",
@@ -318,6 +318,8 @@
       "wikimediaBody": "Načíta ilustrácie slov v slovníku. Vypnete v časti Všeobecné > Ilustrácie v slovníku.",
       "llm": "Poskytovateľ AI, ktorého nastavíte",
       "llmBody": "Správy z konverzácií sa posielajú poskytovateľovi AI, ktorého nastavíte. Preklad mu posiela text a kontext, ktoré spustíte, a nič predtým. Ak zapnete preklad v Shadowingu, posielajú sa aj zobrazené titulky.",
+      "engclaw": "Účet Engclaw",
+      "engclawBody": "Len ak sa prihlásite. Synchronizácia uchováva v účte kartičky, výsledky a vety z precvičovania, postup v hre, konverzácie s trénerom, uložené preklady a niekoľko predvolieb; nahrávky len ak to zapnete. S Engclaw AI sa text konverzácie, súhrn výslovnosti a vety na preklad posielajú do Engclaw a Amazon Bedrock, ktorý ich môže spracovať v ktoromkoľvek svojom regióne; ukladáme počty tokenov, nikdy text.",
       "deleteTitle": "Máte to vo svojich rukách",
       "deleteBody": "Všetko, čo Engclaw ukladá, môžete kedykoľvek odstrániť v časti Vaše dáta."
     },

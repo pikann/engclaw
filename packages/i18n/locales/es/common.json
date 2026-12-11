@@ -299,9 +299,9 @@
     "privacy": "Privacidad",
     "licenses": "Licencias",
     "privacyPage": {
-      "intro": "Engclaw no tiene cuentas ni telemetría ni análisis. Tus grabaciones, historial y ajustes se quedan en este equipo.",
+      "intro": "Practicar no requiere cuenta, y Engclaw no tiene telemetría ni analíticas. Tus grabaciones, historial y ajustes se quedan en este ordenador salvo que inicies sesión y los sincronices.",
       "localTitle": "Se queda en tu dispositivo",
-      "localBody": "El reconocimiento de voz, la puntuación de pronunciación y la síntesis de voz se ejecutan localmente. Tu audio nunca se sube.",
+      "localBody": "El reconocimiento de voz, la puntuación de pronunciación y la síntesis de voz se ejecutan localmente. Tu audio no se sube salvo que actives la sincronización de grabaciones.",
       "leavesTitle": "Qué puede salir de tu dispositivo",
       "leavesHint": "Solo se hacen estas conexiones, y solo por el motivo indicado.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Obtiene las ilustraciones de palabras del diccionario. Desactívalo en General > Ilustraciones del diccionario.",
       "llm": "Proveedor de IA que configures",
       "llmBody": "Los mensajes de conversación van al proveedor de IA que configures. Traducir envía a ese proveedor el texto y el contexto que ejecutes, y nada hasta que lo ejecutes. Si activas la traducción en Shadowing, también se envía el subtítulo mostrado.",
+      "engclaw": "Cuenta de Engclaw",
+      "engclawBody": "Solo si inicias sesión. La sincronización guarda en tu cuenta tus tarjetas, resultados y frases practicadas, progreso del juego, conversaciones con el entrenador, traducciones guardadas y algunas preferencias, y las grabaciones solo si lo activas. Con Engclaw AI, el texto de la conversación, el resumen de pronunciación y las frases para traducir van a Engclaw y Amazon Bedrock, que puede procesarlos en cualquiera de sus regiones; guardamos el recuento de tokens, nunca el texto.",
       "deleteTitle": "Tú tienes el control",
       "deleteBody": "Puedes borrar todo lo que Engclaw guarda en Tus datos en cualquier momento."
     },

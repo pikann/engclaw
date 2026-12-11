@@ -299,9 +299,9 @@
     "privacy": "Confidentialité",
     "licenses": "Licences",
     "privacyPage": {
-      "intro": "Engclaw n’a ni comptes, ni télémétrie, ni analyses. Vos enregistrements, votre historique et vos réglages restent sur cet ordinateur.",
+      "intro": "S'entraîner ne demande aucun compte, et Engclaw n'a ni télémétrie ni analyse. Vos enregistrements, votre historique et vos réglages restent sur cet ordinateur, sauf si vous vous connectez et les synchronisez.",
       "localTitle": "Reste sur votre appareil",
-      "localBody": "La reconnaissance vocale, la notation de la prononciation et la synthèse vocale s’exécutent localement. Votre audio n’est jamais envoyé.",
+      "localBody": "La reconnaissance vocale, la notation de la prononciation et la synthèse vocale s’exécutent localement. Votre audio n'est pas envoyé, sauf si vous activez la synchronisation des enregistrements.",
       "leavesTitle": "Ce qui peut quitter votre appareil",
       "leavesHint": "Seules ces connexions sont établies, et uniquement pour la raison indiquée.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Récupère les illustrations des mots du dictionnaire. Désactivez-le dans Général > Illustrations du dictionnaire.",
       "llm": "Fournisseur d’IA que vous configurez",
       "llmBody": "Les messages de conversation sont envoyés au fournisseur d’IA que vous configurez. Traduire lui envoie le texte et le contexte que vous lancez, et rien avant. Si vous activez la traduction dans le Shadowing, le sous-titre affiché lui est aussi envoyé.",
+      "engclaw": "Compte Engclaw",
+      "engclawBody": "Uniquement si vous vous connectez. La synchronisation conserve dans votre compte vos cartes, vos résultats et phrases d'entraînement, votre progression dans le jeu, les conversations avec le coach, les traductions enregistrées et quelques préférences, et les enregistrements seulement si vous l'activez. Avec Engclaw AI, le texte de la conversation, le résumé de prononciation et les phrases à traduire sont envoyés à Engclaw et à Amazon Bedrock, qui peut les traiter dans n'importe laquelle de ses régions ; nous conservons le nombre de jetons, jamais le texte.",
       "deleteTitle": "Vous gardez le contrôle",
       "deleteBody": "Vous pouvez effacer à tout moment tout ce qu’Engclaw stocke sous Vos données."
     },

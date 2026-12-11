@@ -299,9 +299,9 @@
     "privacy": "Confidențialitate",
     "licenses": "Licențe",
     "privacyPage": {
-      "intro": "Engclaw nu are conturi și nici telemetrie sau analiză. Înregistrările, istoricul și setările dvs. rămân pe acest computer.",
+      "intro": "Exersarea nu cere cont, iar Engclaw nu are telemetrie sau analiză. Înregistrările, istoricul și setările rămân pe acest computer, cu excepția cazului în care te conectezi și le sincronizezi.",
       "localTitle": "Rămâne pe dispozitivul dvs.",
-      "localBody": "Recunoașterea vocală, evaluarea pronunției și sinteza vocală rulează local. Sunetul dvs. nu este încărcat niciodată.",
+      "localBody": "Recunoașterea vocală, evaluarea pronunției și sinteza vocală rulează local. Sunetul dvs. Sunetul tău nu este încărcat decât dacă activezi sincronizarea înregistrărilor.",
       "leavesTitle": "Ce poate părăsi dispozitivul",
       "leavesHint": "Doar aceste conexiuni sunt făcute, și numai din motivul indicat.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Preia ilustrațiile cuvintelor din dicționar. Dezactivați din General > Ilustrații din dicționar.",
       "llm": "Furnizorul IA configurat de dvs.",
       "llmBody": "Mesajele din conversații merg la furnizorul de IA pe care îl configurezi. Traducerea îi trimite textul și contextul pe care le rulezi și nimic înainte. Dacă activezi traducerea în Shadowing, se trimite și subtitrarea afișată.",
+      "engclaw": "Cont Engclaw",
+      "engclawBody": "Doar dacă te conectezi. Sincronizarea păstrează în cont cartonașele, rezultatele și propozițiile exersate, progresul în joc, conversațiile cu antrenorul, traducerile salvate și câteva preferințe, iar înregistrările doar dacă activezi asta. Cu Engclaw AI, textul conversației, rezumatul pronunției și propozițiile de tradus ajung la Engclaw și Amazon Bedrock, care le poate procesa în oricare dintre regiunile sale; stocăm numărul de tokeni, niciodată textul.",
       "deleteTitle": "Controlul este al dvs.",
       "deleteBody": "Puteți șterge oricând tot ce stochează Engclaw, din Datele dvs."
     },

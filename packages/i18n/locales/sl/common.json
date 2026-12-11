@@ -303,9 +303,9 @@
     "privacy": "Zasebnost",
     "licenses": "Licence",
     "privacyPage": {
-      "intro": "Engclaw nima računov, telemetrije ali analitike. Vaši posnetki, zgodovina in nastavitve ostanejo v tem računalniku.",
+      "intro": "Za vajo računa ne potrebujete, Engclaw pa nima telemetrije ali analitike. Posnetki, zgodovina in nastavitve ostanejo v tem računalniku, razen če se prijavite in jih sinhronizirate.",
       "localTitle": "Ostane na vaši napravi",
-      "localBody": "Razpoznavanje govora, ocenjevanje izgovorjave in sinteza govora delujejo lokalno. Vaš zvok se nikoli ne naloži.",
+      "localBody": "Razpoznavanje govora, ocenjevanje izgovorjave in sinteza govora delujejo lokalno. Vaš zvok se ne naloži, razen če vklopite sinhronizacijo posnetkov.",
       "leavesTitle": "Kaj lahko zapusti vašo napravo",
       "leavesHint": "Vzpostavijo se samo te povezave, in to le iz navedenega razloga.",
       "hf": "Hugging Face",
@@ -318,6 +318,8 @@
       "wikimediaBody": "Pridobi ilustracije besed v slovarju. Izklopite v Splošno > Ilustracije v slovarju.",
       "llm": "Ponudnik UI, ki ga nastavite",
       "llmBody": "Sporočila pogovorov gredo ponudniku UI, ki ga nastavite. Prevod mu pošlje besedilo in kontekst, ki ju zaženete, prej pa ničesar. Če vklopite prevod v Shadowingu, se pošlje tudi prikazani podnapis.",
+      "engclaw": "Račun Engclaw",
+      "engclawBody": "Samo če se prijavite. Sinhronizacija v računu hrani kartice, rezultate in stavke vaj, napredek v igri, pogovore s trenerjem, shranjene prevode in nekaj nastavitev, posnetke pa le, če to vklopite. Z Engclaw AI se besedilo pogovora, povzetek izgovorjave in stavki za prevod pošljejo Engclaw in Amazon Bedrock, ki jih lahko obdela v kateri koli svoji regiji; shranjujemo število žetonov, nikoli besedila.",
       "deleteTitle": "Nadzor imate vi",
       "deleteBody": "Vse, kar Engclaw shranjuje, lahko kadar koli izbrišete v razdelku Vaši podatki."
     },

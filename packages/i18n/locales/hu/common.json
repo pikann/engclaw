@@ -295,9 +295,9 @@
     "privacy": "Adatvédelem",
     "licenses": "Licencek",
     "privacyPage": {
-      "intro": "Az Engclawnak nincsenek fiókjai, telemetriája vagy analitikája. A felvételei, az előzményei és a beállításai ezen a számítógépen maradnak.",
+      "intro": "A gyakorláshoz nem kell fiók, és az Engclawban nincs telemetria vagy analitika. A felvételeid, előzményeid és beállításaid ezen a gépen maradnak, hacsak be nem jelentkezel és nem szinkronizálod őket.",
       "localTitle": "Az eszközén marad",
-      "localBody": "A beszédfelismerés, a kiejtés értékelése és a beszédszintézis helyben fut. A hangja soha nem kerül feltöltésre.",
+      "localBody": "A beszédfelismerés, a kiejtés értékelése és a beszédszintézis helyben fut. A hangod nem töltődik fel, hacsak be nem kapcsolod a felvételek szinkronizálását.",
       "leavesTitle": "Mi hagyhatja el az eszközt",
       "leavesHint": "Csak ezek a kapcsolatok jönnek létre, és csak a megadott okból.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Lekéri a szavak szótári illusztrációit. Kikapcsolható: Általános > Szótári illusztrációk.",
       "llm": "Az Ön által beállított MI-szolgáltató",
       "llmBody": "A beszélgetések üzenetei a beállított MI-szolgáltatóhoz kerülnek. A Fordítás az Ön által futtatott szöveget és környezetet küldi el annak, és előtte semmit. Ha bekapcsolja a fordítást a Shadowingban, a megjelenített felirat is elküldésre kerül.",
+      "engclaw": "Engclaw-fiók",
+      "engclawBody": "Csak ha bejelentkezel. A szinkronizálás a fiókodban őrzi a szókártyákat, a gyakorlás eredményeit és mondatait, a játék állását, az edzővel folytatott beszélgetéseket, a mentett fordításokat és néhány beállítást, a felvételeket pedig csak ha bekapcsolod. Az Engclaw AI használatakor a beszélgetés szövege, a kiejtés összefoglalója és a fordítandó mondatok az Engclawhoz és az Amazon Bedrockhoz kerülnek, amely bármelyik régiójában feldolgozhatja őket; a tokenek számát tároljuk, a szöveget soha.",
       "deleteTitle": "Ön irányít",
       "deleteBody": "Bármikor törölhet mindent, amit az Engclaw tárol, az Az Ön adatai alatt."
     },

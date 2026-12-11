@@ -295,9 +295,9 @@
     "privacy": "Faragha",
     "licenses": "Leseni",
     "privacyPage": {
-      "intro": "Engclaw haina akaunti, telemetria wala uchanganuzi. Rekodi, historia na mipangilio yako hubaki kwenye kompyuta hii.",
+      "intro": "Kufanya mazoezi hakuhitaji akaunti, na Engclaw haina ufuatiliaji wala uchanganuzi. Rekodi, historia na mipangilio yako hubaki kwenye kompyuta hii isipokuwa ukiingia na kuvisawazisha.",
       "localTitle": "Kinachobaki kwenye kifaa chako",
-      "localBody": "Utambuzi wa usemi, upimaji wa matamshi na utengenezaji wa usemi hufanya kazi ndani ya kifaa. Sauti yako haipakiwi kamwe.",
+      "localBody": "Utambuzi wa usemi, upimaji wa matamshi na utengenezaji wa usemi hufanya kazi ndani ya kifaa. Sauti yako haipakiwi isipokuwa uwashe usawazishaji wa rekodi.",
       "leavesTitle": "Kinachoweza kuondoka kwenye kifaa chako",
       "leavesHint": "Miunganisho hii pekee ndiyo hufanywa, na kwa sababu mahususi tu.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Hupata picha za maneno ya kamusi. Unaweza kuzima katika Jumla > Picha za kamusi.",
       "llm": "Mtoa huduma wa AI unayemweka",
       "llmBody": "Ujumbe wa mazungumzo huenda kwa mtoa huduma wa AI unayemsanidi. Tafsiri hutuma kwake maandishi na muktadha unaoendesha, na hakuna kitu kabla ya hapo. Ukiwasha tafsiri katika Shadowing, manukuu yanayoonyeshwa pia hutumwa.",
+      "engclaw": "Akaunti ya Engclaw",
+      "engclawBody": "Pale tu unapoingia. Usawazishaji huhifadhi kwenye akaunti yako kadi, matokeo na sentensi za mazoezi, maendeleo ya mchezo, mazungumzo na kocha, tafsiri zilizohifadhiwa na mapendeleo machache, na rekodi ukiwasha tu. Ukitumia Engclaw AI, maandishi ya mazungumzo, muhtasari wa matamshi na sentensi za kutafsiri huenda kwa Engclaw na Amazon Bedrock, ambayo inaweza kuzichakata katika eneo lake lolote; tunahifadhi idadi ya tokeni, kamwe si maandishi.",
       "deleteTitle": "Udhibiti ni wako",
       "deleteBody": "Unaweza kufuta kila kitu ambacho Engclaw huhifadhi wakati wowote chini ya Data yako."
     },

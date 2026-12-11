@@ -299,9 +299,9 @@
     "privacy": "Privadesa",
     "licenses": "Llicències",
     "privacyPage": {
-      "intro": "Engclaw no té comptes ni telemetria ni analítica. Els vostres enregistraments, l'historial i la configuració es queden en aquest ordinador.",
+      "intro": "Practicar no requereix cap compte, i Engclaw no té telemetria ni analítiques. Els teus enregistraments, historial i configuració es queden en aquest ordinador, tret que iniciïs la sessió i els sincronitzis.",
       "localTitle": "Es queda al vostre dispositiu",
-      "localBody": "El reconeixement de veu, l'avaluació de la pronunciació i la síntesi de veu s'executen localment. El vostre so no es puja mai.",
+      "localBody": "El reconeixement de veu, l'avaluació de la pronunciació i la síntesi de veu s'executen localment. El teu àudio no es puja tret que activis la sincronització d'enregistraments.",
       "leavesTitle": "Què pot sortir del dispositiu",
       "leavesHint": "Només s'estableixen aquestes connexions, i només pel motiu indicat.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Obté les il·lustracions de paraules del diccionari. Desactiveu-ho a General > Il·lustracions del diccionari.",
       "llm": "Proveïdor d'IA que configureu",
       "llmBody": "Els missatges de conversa van al proveïdor d’IA que configuris. Tradueix hi envia el text i el context que executis, i res abans. Si actives la traducció a Shadowing, també s’hi envia el subtítol mostrat.",
+      "engclaw": "Compte d'Engclaw",
+      "engclawBody": "Només si inicies la sessió. La sincronització desa al teu compte les targetes, els resultats i les frases practicades, el progrés del joc, les converses amb l'entrenador, les traduccions desades i algunes preferències, i els enregistraments només si ho actives. Amb Engclaw AI, el text de la conversa, el resum de la pronúncia i les frases per traduir van a Engclaw i a Amazon Bedrock, que pot processar-los en qualsevol de les seves regions; desem el recompte de tokens, mai el text.",
       "deleteTitle": "El control és vostre",
       "deleteBody": "Podeu suprimir en qualsevol moment tot el que Engclaw desa des de Les vostres dades."
     },

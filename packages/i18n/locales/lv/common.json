@@ -299,9 +299,9 @@
     "privacy": "Konfidencialitāte",
     "licenses": "Licences",
     "privacyPage": {
-      "intro": "Engclaw nav kontu, telemetrijas vai analītikas. Jūsu ieraksti, vēsture un iestatījumi paliek šajā datorā.",
+      "intro": "Vingrinājumiem konts nav vajadzīgs, un Engclaw nav telemetrijas vai analītikas. Jūsu ieraksti, vēsture un iestatījumi paliek šajā datorā, ja vien nepierakstāties un tos nesinhronizējat.",
       "localTitle": "Paliek jūsu ierīcē",
-      "localBody": "Runas atpazīšana, izrunas vērtēšana un runas sintēze darbojas lokāli. Jūsu skaņa nekad netiek augšupielādēta.",
+      "localBody": "Runas atpazīšana, izrunas vērtēšana un runas sintēze darbojas lokāli. Jūsu audio netiek augšupielādēts, ja vien neieslēdzat ierakstu sinhronizāciju.",
       "leavesTitle": "Kas var atstāt jūsu ierīci",
       "leavesHint": "Tiek izveidoti tikai šie savienojumi, un tikai norādītajā nolūkā.",
       "hf": "Hugging Face",
@@ -314,6 +314,8 @@
       "wikimediaBody": "Iegūst vārdu ilustrācijas vārdnīcā. Izslēdziet sadaļā Vispārīgi > Vārdnīcas ilustrācijas.",
       "llm": "Jūsu iestatītais MI nodrošinātājs",
       "llmBody": "Sarunu ziņojumi tiek sūtīti jūsu iestatītajam MI sniedzējam. Tulkošana tam nosūta tekstu un kontekstu, ko palaižat, un neko pirms tam. Ja ieslēdzat tulkošanu Shadowing, tiek nosūtīti arī rādītie subtitri.",
+      "engclaw": "Engclaw konts",
+      "engclawBody": "Tikai tad, ja pierakstāties. Sinhronizācija kontā glabā kartītes, vingrinājumu rezultātus un teikumus, spēles progresu, sarunas ar treneri, saglabātos tulkojumus un dažas preferences, bet ierakstus tikai tad, ja to ieslēdzat. Ar Engclaw AI sarunas teksts, izrunas kopsavilkums un tulkojamie teikumi nonāk Engclaw un Amazon Bedrock, kas var tos apstrādāt jebkurā savā reģionā; mēs glabājam tokenu skaitu, nekad tekstu.",
       "deleteTitle": "Kontrole ir jūsu rokās",
       "deleteBody": "Visu, ko Engclaw glabā, varat jebkurā brīdī dzēst sadaļā Jūsu dati."
     },

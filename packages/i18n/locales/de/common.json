@@ -295,9 +295,9 @@
     "privacy": "Datenschutz",
     "licenses": "Lizenzen",
     "privacyPage": {
-      "intro": "Engclaw hat keine Konten, keine Telemetrie und keine Analysen. Deine Aufnahmen, dein Verlauf und deine Einstellungen bleiben auf diesem Computer.",
+      "intro": "Zum Üben ist kein Konto nötig, und Engclaw hat keine Telemetrie oder Analyse. Deine Aufnahmen, dein Verlauf und deine Einstellungen bleiben auf diesem Computer, außer du meldest dich an und synchronisierst sie.",
       "localTitle": "Bleibt auf deinem Gerät",
-      "localBody": "Spracherkennung, Aussprachebewertung und Sprachausgabe laufen lokal. Dein Audio wird nie hochgeladen.",
+      "localBody": "Spracherkennung, Aussprachebewertung und Sprachausgabe laufen lokal. Dein Audio wird nicht hochgeladen, außer du schaltest die Synchronisierung der Aufnahmen ein.",
       "leavesTitle": "Was dein Gerät verlassen kann",
       "leavesHint": "Es werden nur diese Verbindungen aufgebaut, und nur aus dem genannten Grund.",
       "hf": "Hugging Face",
@@ -310,6 +310,8 @@
       "wikimediaBody": "Ruft Wortillustrationen für das Wörterbuch ab. Unter Allgemein > Wörterbuch-Illustrationen kannst du dies ausschalten.",
       "llm": "KI-Anbieter, den du einrichtest",
       "llmBody": "Nachrichten aus Gesprächen gehen an den KI-Anbieter, den du einrichtest. Übersetzen sendet Text und Kontext, die du ausführst, an diesen Anbieter – und nichts, bevor du sie ausführst. Wenn du die Übersetzung im Shadowing aktivierst, wird auch der angezeigte Untertiteltext dorthin gesendet.",
+      "engclaw": "Engclaw-Konto",
+      "engclawBody": "Nur wenn du dich anmeldest. Die Synchronisierung speichert Karteikarten, Übungsergebnisse und -sätze, Spielfortschritt, Gespräche mit dem Coach, gespeicherte Übersetzungen und einige Einstellungen in deinem Konto, Aufnahmen nur, wenn du das einschaltest. Mit Engclaw AI gehen Gesprächstext, Aussprache-Zusammenfassung und zu übersetzende Sätze an Engclaw und Amazon Bedrock, das sie in jeder seiner Regionen verarbeiten kann; wir speichern Token-Zahlen, niemals den Text.",
       "deleteTitle": "Du hast die Kontrolle",
       "deleteBody": "Du kannst alles, was Engclaw unter Deine Daten speichert, jederzeit löschen."
     },

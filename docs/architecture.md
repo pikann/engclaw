@@ -1,6 +1,6 @@
 # Architecture overview
 
-Engclaw is a fully local Electron app. There is no server. This page is the short version for contributors.
+Engclaw is an Electron app that does its speech work locally and needs no server for practice. An optional account adds sync and a hosted AI provider. This page is the short version for contributors.
 
 ## Processes
 
