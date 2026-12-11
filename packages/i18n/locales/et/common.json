@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} valitud",
         "selected_other": "{{count}} valitud",
         "moveTo": "Teisalda kogusse",
+        "moveLabel": "Teisalda „{{text}}“ teise kogusse",
         "copyTo": "Kopeeri kogusse",
         "removeFromSet": "Eemalda kogust",
         "deleteCards": "Kustuta",

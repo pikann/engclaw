@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} markerat",
         "selected_other": "{{count}} markerade",
         "moveTo": "Flytta till",
+        "moveLabel": "Flytta ”{{text}}” till en annan uppsättning",
         "copyTo": "Kopiera till",
         "removeFromSet": "Ta bort från samlingen",
         "deleteCards": "Ta bort",

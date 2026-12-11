@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} चुना गया",
         "selected_other": "{{count}} चुने गए",
         "moveTo": "यहाँ ले जाएँ",
+        "moveLabel": "\"{{text}}\" को दूसरे सेट में ले जाएँ",
         "copyTo": "यहाँ कॉपी करें",
         "removeFromSet": "सेट से निकालें",
         "deleteCards": "हटाएँ",

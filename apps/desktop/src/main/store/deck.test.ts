@@ -329,6 +329,20 @@ describe('sets', () => {
     expect(deck.moveCards([c.id], a.id, b.id)).toBe(0)
     expect(deck.card(c.id)!.setIds).toEqual([b.id])
   })
+
+  it('moving without a source set leaves the cards in the target alone', () => {
+    const a = deck.createSet({ name: 'A' })
+    const b = deck.createSet({ name: 'B' })
+    const c = deck.createSet({ name: 'C' })
+    const both = card('both', a.id)
+    deck.addToSet([both.id], b.id)
+    const joined = card('joined', a.id)
+    deck.addToSet([joined.id], c.id)
+    const there = card('there', c.id)
+    expect(deck.moveCards([both.id, joined.id, there.id, 9999], undefined, c.id)).toBe(2)
+    for (const x of [both, joined, there]) expect(deck.card(x.id)!.setIds).toEqual([c.id])
+    expect(deck.sets().find((s) => s.id === c.id)!.cards).toBe(3)
+  })
 })
 
 describe('cards', () => {

@@ -1030,6 +1030,7 @@
         "selected_few": "{{count}} selectate",
         "selected_other": "{{count}} de selectate",
         "moveTo": "Mutați în",
+        "moveLabel": "Mutați „{{text}}” în alt set",
         "copyTo": "Copiați în",
         "removeFromSet": "Scoateți din set",
         "deleteCards": "Ștergeți",

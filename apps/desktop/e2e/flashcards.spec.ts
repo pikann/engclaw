@@ -434,3 +434,42 @@ test('a set made with AI: suggest, pick, edit, suggest more, create; cancel and 
   ).toContainText('1 card')
   await app.close()
 })
+
+test('cards move one at a time or together, from a set or from All cards', async () => {
+  const app = await launch()
+  const page = await app.firstWindow()
+  await addWord(page, 'accelerate')
+  await addWord(page, 'inspect')
+  await page.getByTestId('nav-flashcards').click()
+  const sets = page.getByTestId('deck-sets')
+  const list = page.getByTestId('deck-cards-list')
+  const notice = page.getByTestId('deck-cards-notice')
+
+  // One card from its row, into a set made on the way.
+  await sets.getByRole('button', { name: /My words/ }).click()
+  await page.getByTestId('deck-tab-cards').click()
+  await list.getByRole('button', { name: 'Move “accelerate” to another set' }).click()
+  await page.getByTestId('deck-move-new').click()
+  await page.getByTestId('deck-set-name').fill('Travel')
+  await page.getByTestId('deck-set-save').click()
+  await expect(page.getByTestId('deck-set-dialog')).toHaveCount(0)
+  await expect(notice).toContainText('Moved 1 card to “Travel”')
+  await expect(list).not.toContainText('accelerate')
+  await expect(sets.getByRole('button', { name: /Travel/ })).toContainText('1 card')
+
+  // Several cards from All cards: each ends up in the chosen set only.
+  await sets.getByRole('button', { name: /All cards/ }).click()
+  await page.getByTestId('deck-cards-select-all').check()
+  await page.getByTestId('deck-cards-move').click()
+  await page.getByRole('menuitem', { name: 'Travel' }).click()
+  await expect(notice).toContainText('Moved 1 card to “Travel”')
+  await expect(sets.getByRole('button', { name: /Travel/ })).toContainText('2 cards')
+  await expect(sets.getByRole('button', { name: /My words/ })).toContainText('0 cards')
+
+  // And one back from its row.
+  await list.getByRole('button', { name: 'Move “inspect” to another set' }).click()
+  await page.getByRole('menuitem', { name: 'My words' }).click()
+  await expect(sets.getByRole('button', { name: /My words/ })).toContainText('1 card')
+  await expect(sets.getByRole('button', { name: /Travel/ })).toContainText('1 card')
+  await app.close()
+})

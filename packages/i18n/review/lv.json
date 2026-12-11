@@ -1186,6 +1186,7 @@
     "dict.deck.sets.selected_other",
     "dict.deck.sets.selected_zero",
     "dict.deck.sets.moveTo",
+    "dict.deck.sets.moveLabel",
     "dict.deck.sets.copyTo",
     "dict.deck.sets.removeFromSet",
     "dict.deck.sets.deleteCards",

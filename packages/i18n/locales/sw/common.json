@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} imechaguliwa",
         "selected_other": "{{count}} zimechaguliwa",
         "moveTo": "Hamishia",
+        "moveLabel": "Hamishia \"{{text}}\" kwenye seti nyingine",
         "copyTo": "Nakili kwenda",
         "removeFromSet": "Ondoa kwenye kundi",
         "deleteCards": "Futa",

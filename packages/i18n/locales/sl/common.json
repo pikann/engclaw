@@ -1043,6 +1043,7 @@
         "selected_few": "{{count}} izbrane",
         "selected_other": "{{count}} izbranih",
         "moveTo": "Premakni v",
+        "moveLabel": "Premakni »{{text}}« v drug komplet",
         "copyTo": "Kopiraj v",
         "removeFromSet": "Odstrani iz zbirke",
         "deleteCards": "Izbriši",

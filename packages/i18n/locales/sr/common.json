@@ -1030,6 +1030,7 @@
         "selected_few": "{{count}} изабране",
         "selected_other": "{{count}} изабраних",
         "moveTo": "Премести у",
+        "moveLabel": "Премести „{{text}}” у други комплет",
         "copyTo": "Копирај у",
         "removeFromSet": "Уклони из скупа",
         "deleteCards": "Избриши",

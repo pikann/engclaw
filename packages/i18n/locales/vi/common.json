@@ -1006,6 +1006,7 @@
         "selectAll": "Chọn tất cả",
         "selected_other": "Đã chọn {{count}}",
         "moveTo": "Chuyển đến",
+        "moveLabel": "Chuyển “{{text}}” sang bộ thẻ khác",
         "copyTo": "Sao chép đến",
         "removeFromSet": "Bỏ khỏi bộ",
         "deleteCards": "Xóa",

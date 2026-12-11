@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} ausgewählt",
         "selected_other": "{{count}} ausgewählt",
         "moveTo": "Verschieben nach",
+        "moveLabel": "„{{text}}“ in ein anderes Set verschieben",
         "copyTo": "Kopieren nach",
         "removeFromSet": "Aus Set entfernen",
         "deleteCards": "Löschen",

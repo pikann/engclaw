@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} επιλεγμένη",
         "selected_other": "{{count}} επιλεγμένες",
         "moveTo": "Μετακίνηση σε",
+        "moveLabel": "Μετακίνηση του «{{text}}» σε άλλο σετ",
         "copyTo": "Αντιγραφή σε",
         "removeFromSet": "Αφαίρεση από τη συλλογή",
         "deleteCards": "Διαγραφή",

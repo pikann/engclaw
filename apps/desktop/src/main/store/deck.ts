@@ -425,28 +425,36 @@ export class DeckStore {
     return 'removed'
   }
 
-  /** Moves cards from one set to another (SM-2 state is untouched). Returns how many moved. */
-  moveCards(cardIds: number[], fromSetId: number, toSetId: number): number {
-    this.setRow(fromSetId)
+  /**
+   * Moves cards to a set (SM-2 state is untouched). With `fromSetId` they leave that set only;
+   * without it they leave every other set, so each ends up in `toSetId` alone. Returns how many
+   * cards changed sets.
+   */
+  moveCards(cardIds: number[], fromSetId: number | undefined, toSetId: number): number {
+    if (fromSetId !== undefined) this.setRow(fromSetId)
     this.setRow(toSetId)
     if (fromSetId === toSetId) return 0
+    const remove = this.db.prepare('DELETE FROM card_set WHERE card_id = ? AND set_id = ?')
+    const insert = this.db.prepare(
+      'INSERT OR IGNORE INTO card_set (card_id, set_id, added_at) VALUES (?, ?, ?)',
+    )
     let moved = 0
+    const left = new Set<number>()
     this.db.transaction(() => {
       for (const id of new Set(cardIds)) {
-        const del = this.db
-          .prepare('DELETE FROM card_set WHERE card_id = ? AND set_id = ?')
-          .run(id, fromSetId)
-        if (!del.changes) continue
-        this.forgetGame(fromSetId, id)
-        this.db
-          .prepare('INSERT OR IGNORE INTO card_set (card_id, set_id, added_at) VALUES (?, ?, ?)')
-          .run(id, toSetId, this.now())
+        const sources = this.setIdsOf(id).filter((setId) =>
+          fromSetId === undefined ? setId !== toSetId : setId === fromSetId,
+        )
+        if (!sources.length) continue
+        for (const setId of sources) {
+          remove.run(id, setId)
+          this.forgetGame(setId, id)
+          left.add(setId)
+        }
+        insert.run(id, toSetId, this.now())
         moved++
       }
-      if (moved) {
-        this.touchSet(fromSetId)
-        this.touchSet(toSetId)
-      }
+      if (moved) for (const setId of [...left, toSetId]) this.touchSet(setId)
     })()
     return moved
   }

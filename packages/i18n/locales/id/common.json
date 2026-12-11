@@ -1004,6 +1004,7 @@
         "selectAll": "Pilih semua",
         "selected_other": "{{count}} dipilih",
         "moveTo": "Pindahkan ke",
+        "moveLabel": "Pindahkan \"{{text}}\" ke set lain",
         "copyTo": "Salin ke",
         "removeFromSet": "Keluarkan dari set",
         "deleteCards": "Hapus",

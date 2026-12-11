@@ -1444,7 +1444,14 @@ export const DeckSetDeleteRequest = z
 export const DeckSetDeleteResult = z.object({ deleted: z.number().int(), moved: z.number().int() })
 export const DeckCardsRequest = z.object({ setId: DeckId.optional() }).strict()
 const DeckIds = z.array(DeckId).min(1).max(2000)
-export const DeckCardsMoveRequest = z.object({ ids: DeckIds, from: DeckId, to: DeckId }).strict()
+export const DeckCardsMoveRequest = z
+  .object({
+    ids: DeckIds,
+    /** The set to move out of; without one the cards leave every other set. */
+    from: DeckId.optional(),
+    to: DeckId,
+  })
+  .strict()
 export const DeckCardsCopyRequest = z.object({ ids: DeckIds, setId: DeckId }).strict()
 export const DeckCardRemoveRequest = z
   .object({

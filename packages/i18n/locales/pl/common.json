@@ -1043,6 +1043,7 @@
         "selected_many": "{{count}} zaznaczonych",
         "selected_other": "{{count}} zaznaczonej",
         "moveTo": "Przenieś do",
+        "moveLabel": "Przenieś „{{text}}” do innego zestawu",
         "copyTo": "Kopiuj do",
         "removeFromSet": "Usuń z zestawu",
         "deleteCards": "Usuń",

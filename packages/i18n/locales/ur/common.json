@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} منتخب",
         "selected_other": "{{count}} منتخب",
         "moveTo": "یہاں منتقل کریں",
+        "moveLabel": "\"{{text}}\" کو دوسرے سیٹ میں منتقل کریں",
         "copyTo": "یہاں کاپی کریں",
         "removeFromSet": "سیٹ سے نکالیں",
         "deleteCards": "حذف کریں",

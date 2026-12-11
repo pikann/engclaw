@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} निवडले",
         "selected_other": "{{count}} निवडली",
         "moveTo": "येथे हलवा",
+        "moveLabel": "\"{{text}}\" दुसऱ्या संचात हलवा",
         "copyTo": "येथे कॉपी करा",
         "removeFromSet": "सेटमधून काढा",
         "deleteCards": "हटवा",

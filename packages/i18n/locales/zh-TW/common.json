@@ -1004,6 +1004,7 @@
         "selectAll": "全選",
         "selected_other": "已選 {{count}} 張",
         "moveTo": "移動到",
+        "moveLabel": "將「{{text}}」移到其他卡組",
         "copyTo": "複製到",
         "removeFromSet": "從卡片集移除",
         "deleteCards": "刪除",

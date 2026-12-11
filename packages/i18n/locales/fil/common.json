@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} ang napili",
         "selected_other": "{{count}} ang napili",
         "moveTo": "Ilipat sa",
+        "moveLabel": "Ilipat ang \"{{text}}\" sa ibang set",
         "copyTo": "Kopyahin sa",
         "removeFromSet": "Alisin sa set",
         "deleteCards": "I-delete",
