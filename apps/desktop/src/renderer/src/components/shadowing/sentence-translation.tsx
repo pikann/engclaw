@@ -12,6 +12,8 @@ const errorMessages = {
   NO_PROVIDER: 'translation.noProvider',
   UNAUTHORIZED: 'translation.unauthorized',
   RATE_LIMIT: 'translation.rateLimit',
+  QUOTA: 'translation.quota',
+  UNAVAILABLE: 'translation.unavailable',
   TIMEOUT: 'translation.timeout',
   FAILED: 'translation.failed',
 } as const
@@ -95,7 +97,9 @@ export function SentenceTranslation({
       ) : result ? (
         <div className="flex flex-wrap items-center justify-center gap-2">
           <span role="alert">{t(errorMessages[result.code])}</span>
-          {(result.code === 'NO_PROVIDER' || result.code === 'UNAUTHORIZED') && (
+          {(result.code === 'NO_PROVIDER' ||
+            result.code === 'UNAUTHORIZED' ||
+            result.code === 'QUOTA') && (
             <Link className="text-primary underline" to="/settings?tab=agent">
               {t('translation.configure')}
             </Link>

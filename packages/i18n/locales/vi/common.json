@@ -118,7 +118,9 @@
     "failed": "Dịch chưa thành công. Hãy thử lại.",
     "providerHint": "Khi bật, gửi phụ đề đang hiển thị đến nhà cung cấp AI đã cấu hình.",
     "toggle": "Dịch",
-    "sameLanguage": "Phụ đề này đã cùng ngôn ngữ với giao diện."
+    "sameLanguage": "Phụ đề này đã cùng ngôn ngữ với giao diện.",
+    "quota": "Bạn đã dùng hết hạn mức Engclaw AI lúc này. Hãy xem gói của bạn hoặc dùng nhà cung cấp riêng.",
+    "unavailable": "Engclaw AI hiện không khả dụng. Hãy thử lại sau giây lát."
   },
   "voice": {
     "label": "Giọng luyện tập (tiếng Anh)",
@@ -277,14 +279,23 @@
         "SERVER": "Nhà cung cấp trả về lỗi. Hãy thử lại sau.",
         "BAD_RESPONSE": "Máy chủ có phản hồi nhưng không giống một API tương thích OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Hệ thống này không thể mã hóa bí mật nên không lưu được khóa và header."
+      },
+      "engclaw": {
+        "title": "Dùng Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Hỏi trợ lý, dịch và ngữ pháp đang dùng Engclaw AI. Nhà cung cấp riêng của bạn vẫn được giữ lại.",
+        "off": "Bật để dùng Engclaw AI. Cho đến khi đó, nhà cung cấp riêng của bạn được sử dụng.",
+        "signedOutBody": "Đăng nhập để dùng Engclaw AI mà không cần tự thiết lập nhà cung cấp.",
+        "kept": "Cài đặt nhà cung cấp riêng của bạn vẫn được giữ lại. Tắt Engclaw AI ở trên để xem và dùng chúng.",
+        "signIn": "Đăng nhập"
       }
     },
     "privacy": "Quyền riêng tư",
     "licenses": "Giấy phép",
     "privacyPage": {
-      "intro": "Engclaw không có tài khoản, không thu thập dữ liệu sử dụng hay phân tích. Bản ghi, lịch sử và cài đặt của bạn chỉ nằm trên máy tính này.",
+      "intro": "Luyện tập không cần tài khoản, và Engclaw không thu thập dữ liệu sử dụng hay phân tích. Bản ghi, lịch sử và cài đặt của bạn nằm trên máy tính này, trừ khi bạn đăng nhập và đồng bộ.",
       "localTitle": "Ở lại trên thiết bị của bạn",
-      "localBody": "Nhận dạng giọng nói, chấm điểm phát âm và chuyển văn bản thành giọng nói đều chạy cục bộ. Âm thanh của bạn không bao giờ được tải lên.",
+      "localBody": "Nhận dạng giọng nói, chấm điểm phát âm và chuyển văn bản thành giọng nói đều chạy cục bộ. Âm thanh của bạn không được tải lên, trừ khi bạn bật đồng bộ bản ghi.",
       "leavesTitle": "Dữ liệu có thể rời khỏi thiết bị",
       "leavesHint": "Chỉ những kết nối dưới đây được thực hiện, và chỉ vì lý do nêu ra.",
       "hf": "Hugging Face",
@@ -297,6 +308,8 @@
       "wikimediaBody": "Lấy hình minh họa cho từ trong từ điển. Tắt tại Chung > Hình minh họa từ điển.",
       "llm": "Nhà cung cấp AI do bạn cấu hình",
       "llmBody": "Tin nhắn hội thoại được gửi tới nhà cung cấp AI bạn đã cấu hình. Mục Dịch gửi văn bản và ngữ cảnh bạn chạy tới nhà cung cấp đó, và không gửi gì cho đến khi bạn chạy. Nếu bật dịch trong Nhại giọng, văn bản phụ đề đang hiển thị cũng được gửi tới đó.",
+      "engclaw": "Tài khoản Engclaw",
+      "engclawBody": "Chỉ khi bạn đăng nhập. Đồng bộ lưu trong tài khoản của bạn thẻ ghi nhớ, kết quả và câu luyện tập, tiến trình trò chơi, hội thoại với huấn luyện viên, bản dịch đã lưu và một vài tùy chọn; bản ghi âm chỉ được lưu khi bạn bật. Với Engclaw AI, nội dung hội thoại, bản tóm tắt phát âm và câu cần dịch được gửi tới Engclaw và Amazon Bedrock, nơi có thể xử lý chúng ở bất kỳ khu vực nào; chúng tôi chỉ lưu số token, không lưu nội dung.",
       "deleteTitle": "Quyền kiểm soát của bạn",
       "deleteBody": "Bạn có thể xóa mọi thứ Engclaw lưu trong mục Dữ liệu của bạn bất kỳ lúc nào."
     },
@@ -307,7 +320,10 @@
     },
     "setup": "Thiết lập ban đầu",
     "setupHint": "Chọn lại ngôn ngữ và mô hình giọng nói.",
-    "setupRun": "Chạy lại thiết lập"
+    "setupRun": "Chạy lại thiết lập",
+    "deleteCloud": "Xóa luôn bản sao trong tài khoản của tôi",
+    "deleteCloudHint": "Xóa dữ liệu đã đồng bộ và các bản ghi âm khỏi tài khoản của bạn. Máy tính nào vẫn còn dữ liệu này sẽ gửi lại trong lần đồng bộ tiếp theo.",
+    "deleteSignedIn": "Bạn cũng sẽ bị đăng xuất khỏi tài khoản Engclaw trên máy tính này."
   },
   "ds": {
     "scoreRing": "Điểm {{score}} trên 100",
@@ -717,6 +733,7 @@
     "onboarding": {
       "steps": "Các bước thiết lập",
       "step": {
+        "account": "Tài khoản",
         "languages": "Ngôn ngữ",
         "models": "Mô hình giọng nói",
         "dictionary": "Từ điển",
@@ -801,6 +818,7 @@
         "body": "Bạn có thể đổi mọi lựa chọn trong Cài đặt.",
         "home": "Về Trang chủ",
         "row": {
+          "account": "Tài khoản",
           "app": "Ngôn ngữ ứng dụng",
           "learn": "Đang học",
           "models": "Mô hình giọng nói",
@@ -815,6 +833,12 @@
           "one": "{{name}} (mặc định)",
           "more": "{{name}} (mặc định) và {{n}} từ điển khác"
         }
+      },
+      "account": {
+        "title": "Đăng nhập để đồng bộ dữ liệu",
+        "body": "Không bắt buộc. Dữ liệu của bạn được lưu vào tài khoản và có sẵn trên các thiết bị khác. Bạn có thể bỏ qua và đăng nhập sau trong Cài đặt.",
+        "signedTitle": "Bạn đã đăng nhập",
+        "signedBody": "Dữ liệu của bạn sẽ được lưu vào tài khoản và có sẵn trên các thiết bị khác."
       }
     }
   },
@@ -1089,6 +1113,7 @@
         "create_other": "Tạo bộ thẻ với {{count}} thẻ",
         "noProvider": "Hãy thiết lập nhà cung cấp AI để tạo bộ thẻ bằng AI.",
         "badOutput": "Không đọc được các gợi ý. Hãy thử lại.",
+        "cutOff": "Số thẻ quá nhiều để viết trong một lượt. Hãy chọn ít thẻ hơn rồi thử lại.",
         "refused": "Nhà cung cấp AI không tạo bộ thẻ cho chủ đề này. Hãy thử chủ đề khác."
       },
       "play": {
@@ -1207,7 +1232,9 @@
       "TOOL_ROUND_LIMIT": "Trợ lý bị kẹt. Hãy thử lại.",
       "BUSY": "Vẫn đang trả lời tin nhắn trước.",
       "NOT_FOUND": "Cuộc trò chuyện này không còn nữa.",
-      "FAILED": "Đã xảy ra lỗi. Hãy thử lại."
+      "FAILED": "Đã xảy ra lỗi. Hãy thử lại.",
+      "QUOTA_EXCEEDED": "Bạn đã dùng hết hạn mức Engclaw AI lúc này. Hạn mức sẽ được làm mới theo gói của bạn, hoặc chuyển sang nhà cung cấp riêng trong cài đặt.",
+      "UNAVAILABLE": "Engclaw AI đang bận hoặc không khả dụng. Hãy thử lại sau giây lát."
     },
     "feedbackOffTitle": "Phản hồi phát âm đang tắt",
     "feedbackOffBody": "Bạn vẫn có thể tiếp tục nói. Hãy tải mô hình phát âm để nhận phản hồi.",
@@ -1281,6 +1308,7 @@
         "RATE_LIMIT": "Nhà cung cấp AI đang bận. Hãy đợi một chút.",
         "QUOTA": "Bạn đã dùng hết lượt AI trong lúc này.",
         "TIMEOUT": "Nhà cung cấp AI phản hồi quá lâu.",
+        "CUT_OFF": "Câu trả lời của AI quá dài nên chưa viết xong.",
         "FAILED": "Đã xảy ra lỗi."
       },
       "good": "Tốt rồi",
@@ -1523,6 +1551,8 @@
       "quotaBody": "Hiện không còn hạn mức. Kiểm tra gói hoặc chọn nhà cung cấp khác.",
       "timeoutTitle": "Nhà cung cấp AI trả lời quá lâu",
       "timeoutBody": "Không mất gì cả. Hãy thử lại.",
+      "cutOffTitle": "Câu trả lời quá dài",
+      "cutOffBody": "AI không thể viết xong câu trả lời trong một lượt. Hãy yêu cầu ít hơn mỗi lần.",
       "failedTitle": "Không thực hiện được",
       "failedBody": "Nhà cung cấp AI không trả lời được. Hãy thử lại.",
       "tooLongTitle": "Văn bản quá dài để phân tích",
@@ -1646,6 +1676,117 @@
       "dictation.nextBlank": "Ô trống tiếp theo",
       "app.shortcuts": "Phím tắt",
       "translate.analyze": "Phân tích"
+    }
+  },
+  "account": {
+    "title": "Tài khoản Engclaw",
+    "intro": "Không bắt buộc. Mọi tính năng của Engclaw đều dùng được khi chưa có tài khoản.",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "rulesTitle": "Mật khẩu cần có",
+    "rule": {
+      "length": "ít nhất 8 ký tự",
+      "lower": "một chữ thường",
+      "upper": "một chữ hoa",
+      "digit": "một chữ số",
+      "symbol": "một ký hiệu, ví dụ ! hoặc ?"
+    },
+    "met": "đã đạt",
+    "code": "Mã",
+    "codeHint": "Nhập mã gồm 6 chữ số chúng tôi đã gửi tới {{email}}.",
+    "showPassword": "Hiện mật khẩu",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "sendCode": "Gửi mã",
+    "resendCode": "Gửi mã mới",
+    "confirm": "Xác nhận",
+    "setPassword": "Đặt mật khẩu",
+    "forgot": "Quên mật khẩu?",
+    "haveAccount": "Đã có tài khoản? Đăng nhập",
+    "noAccount": "Mới dùng Engclaw? Tạo tài khoản",
+    "google": "Tiếp tục với Google",
+    "or": "hoặc dùng email",
+    "browserWaiting": "Hãy hoàn tất đăng nhập trong trình duyệt.",
+    "signedInAs": "Đã đăng nhập bằng {{email}}",
+    "signOut": "Đăng xuất",
+    "plan": "Gói: {{plan}}",
+    "titleSignIn": "Đăng nhập Engclaw",
+    "titleSignUp": "Tạo tài khoản Engclaw",
+    "titleConfirm": "Kiểm tra email của bạn",
+    "titleForgot": "Đặt lại mật khẩu",
+    "titleReset": "Chọn mật khẩu mới",
+    "hintForgot": "Chúng tôi sẽ gửi email kèm mã để bạn đặt mật khẩu mới.",
+    "error": {
+      "BAD_CREDENTIALS": "Email hoặc mật khẩu không đúng.",
+      "UNCONFIRMED": "Email này chưa được xác nhận. Chúng tôi có thể gửi mã mới cho bạn.",
+      "ACCOUNT_EXISTS": "Đã có tài khoản dùng email này. Hãy đăng nhập.",
+      "USE_GOOGLE": "Email này đã đăng nhập bằng Google. Hãy tiếp tục với Google.",
+      "WEAK_PASSWORD": "Hãy chọn mật khẩu mạnh hơn: ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+      "CODE_WRONG": "Mã chưa đúng. Hãy kiểm tra email và thử lại.",
+      "CODE_EXPIRED": "Mã đã hết hạn. Hãy gửi mã mới.",
+      "TOO_MANY": "Bạn đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "INVALID_INPUT": "Hãy kiểm tra địa chỉ email rồi thử lại.",
+      "NETWORK": "Không kết nối được tới Engclaw. Hãy kiểm tra mạng rồi thử lại.",
+      "SECURE_STORAGE_UNAVAILABLE": "Máy tính này không thể lưu thông tin đăng nhập an toàn, nên đăng nhập bị tắt.",
+      "NOT_CONFIGURED": "Bản này chưa hỗ trợ đăng nhập.",
+      "BUSY": "Một lần đăng nhập khác đang diễn ra.",
+      "PORT_UNAVAILABLE": "Engclaw không mở được cổng đăng nhập. Hãy đóng các cửa sổ Engclaw khác rồi thử lại.",
+      "DENIED": "Đăng nhập chưa hoàn tất. Hãy thử lại.",
+      "SESSION_EXPIRED": "Phiên đăng nhập đã kết thúc. Hãy đăng nhập lại.",
+      "SERVER": "Có lỗi ở phía chúng tôi. Hãy thử lại sau ít phút.",
+      "required": "Hãy điền vào ô này."
+    },
+    "signOutHint": "Đăng xuất sẽ dừng đồng bộ trên máy tính này. Dữ liệu của bạn vẫn còn ở đây và trong tài khoản.",
+    "planName": {
+      "free": "Miễn phí",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Mức dùng AI tháng này",
+      "used": "Đã dùng {{percent}}%",
+      "details": "Xem chi tiết",
+      "resets": "Đặt lại vào {{date}}",
+      "empty": "Bạn đã dùng hết token AI của kỳ này. Hãy nâng cấp để có thêm hoặc chờ đến lúc đặt lại.",
+      "low": "Token AI của bạn sắp hết."
+    },
+    "renews": "Gia hạn vào {{date}}",
+    "ends": "Kết thúc vào {{date}}",
+    "pastDue": "Lần thanh toán gần nhất không thành công. Hãy cập nhật phương thức thanh toán để giữ gói của bạn.",
+    "upgrade": "Nâng cấp",
+    "manage": "Quản lý tài khoản",
+    "planTitle": "Gói và mức dùng",
+    "timesFree": "Gấp {{times}}× mức dùng AI của gói Miễn phí"
+  },
+  "sync": {
+    "title": "Đồng bộ",
+    "now": "Đồng bộ ngay",
+    "syncing": "Đang đồng bộ…",
+    "upToDate": "Đã cập nhật",
+    "waiting": "Đang chờ gửi: {{count}}",
+    "offline": "Ngoại tuyến. Thay đổi của bạn được giữ lại và sẽ gửi khi có mạng trở lại.",
+    "lastSynced": "Đồng bộ lần cuối {{time}}",
+    "never": "Chưa đồng bộ",
+    "error": {
+      "AUTH": "Hãy đăng nhập lại để tiếp tục đồng bộ.",
+      "QUOTA": "Dung lượng đồng bộ của gói bạn đã đầy. Các thay đổi sẽ nằm trên máy tính này cho đến khi còn chỗ.",
+      "BUSY": "Đồng bộ đang bận. Sẽ thử lại sớm.",
+      "FAILED": "Đồng bộ gặp sự cố. Sẽ thử lại sớm.",
+      "NETWORK": "Không kết nối được tới tài khoản của bạn. Hãy kiểm tra kết nối và thử lại."
+    },
+    "usage": "Đang dùng {{items}} trên {{maxItems}} mục và {{bytes}} trên {{maxBytes}} dung lượng.",
+    "whatTitle": "Những gì được đồng bộ",
+    "what": "Thẻ ghi nhớ và bộ thẻ, kết quả luyện tập và các câu bạn đã luyện, tiến độ trò chơi, hội thoại với huấn luyện viên và bản dịch đã lưu, cùng một vài tùy chọn như ngôn ngữ, giao diện và giới hạn mỗi ngày.",
+    "notSynced": "Không đồng bộ: mô hình giọng nói, từ điển, nhà cung cấp AI cùng khóa của nó, và các cài đặt thuộc về máy tính này.",
+    "privacy": "Dữ liệu đồng bộ được lưu trong tài khoản Engclaw của bạn, được mã hóa khi truyền và khi lưu trữ. Dữ liệu không được mã hóa đầu cuối.",
+    "recordings": "Đồng bộ bản ghi âm luyện tập",
+    "recordingsHint": "Tải các bản ghi âm của bạn lên (tối đa 5 MB mỗi bản) để các máy tính khác phát được. Máy tính này có {{size}} bản ghi âm. Mặc định là tắt.",
+    "starting": "Đang chuẩn bị đồng bộ…",
+    "footer": {
+      "ok": "Đã đồng bộ",
+      "offline": "Đồng bộ ngoại tuyến",
+      "error": "Đồng bộ cần được chú ý"
     }
   }
 }

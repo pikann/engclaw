@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw še teče",
     "closedBody": "Odprite ali zaprite ga prek ikone v menijski ali sistemski vrstici.",
     "ok": "Razumem"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Prijavljeni ste",
+      "body": "Vaš račun Engclaw je povezan. Ta zavihek lahko zaprete in se vrnete v aplikacijo."
+    },
+    "notFinished": {
+      "title": "Prijava ni bila dokončana",
+      "body": "Nič se ni spremenilo. Vrnite se v Engclaw in poskusite znova. Ta zavihek lahko zaprete."
+    },
+    "failed": {
+      "title": "Prijava ni uspela",
+      "body": "Vrnite se v Engclaw in znova začnite prijavo. Ta zavihek lahko zaprete."
+    }
   }
 }

@@ -43,6 +43,152 @@ describe('createModel + runAgentTurn', () => {
     expect(JSON.parse(init.body as string)).toMatchObject({ model: 'm', stream: true })
   })
 
+  it('fetches the bearer token for each request when the provider has one (Engclaw AI)', async () => {
+    const fetchFn = vi.fn<FetchLike>(() =>
+      Promise.resolve(sse(chunk({ content: 'ok' }), finish('stop'), '[DONE]')),
+    )
+    const auth = vi.fn().mockResolvedValueOnce('token-1').mockResolvedValueOnce('token-2')
+    const run = async (): Promise<void> => {
+      const { model, timedOut } = createModel({ ...cfg, apiKey: '', auth }, fetchFn)
+      await runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      })
+    }
+    await run()
+    await run()
+    expect(new Headers(fetchFn.mock.calls[0]![1].headers).get('authorization')).toBe(
+      'Bearer token-1',
+    )
+    expect(new Headers(fetchFn.mock.calls[1]![1].headers).get('authorization')).toBe(
+      'Bearer token-2',
+    )
+  })
+
+  it('stops with AUTH_EXPIRED, without calling the network, when the sign-in is gone', async () => {
+    const fetchFn = vi.fn<FetchLike>()
+    const { model, timedOut } = createModel({ ...cfg, apiKey: '', auth: async () => null }, fetchFn)
+    await expect(
+      runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toMatchObject({ code: 'AUTH_EXPIRED' })
+    expect(fetchFn).not.toHaveBeenCalled()
+  })
+
+  it('renews the token and sends the request once more after a 401 (Engclaw AI)', async () => {
+    const fetchFn = vi
+      .fn<FetchLike>()
+      .mockResolvedValueOnce(new Response('{}', { status: 401 }))
+      .mockResolvedValueOnce(sse(chunk({ content: 'ok' }), finish('stop'), '[DONE]'))
+    const refresh = vi.fn().mockResolvedValue('fresh')
+    const { model, timedOut } = createModel(
+      { ...cfg, apiKey: '', auth: async () => 'old', refresh },
+      fetchFn,
+    )
+    const text = await runAgentTurn({
+      model,
+      timedOut,
+      system: 's',
+      messages: [{ role: 'user', content: 'hi' }],
+      tools: { look },
+      signal: new AbortController().signal,
+    })
+    expect(text).toBe('ok')
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(fetchFn).toHaveBeenCalledTimes(2)
+    expect(new Headers(fetchFn.mock.calls[0]![1].headers).get('authorization')).toBe('Bearer old')
+    expect(new Headers(fetchFn.mock.calls[1]![1].headers).get('authorization')).toBe('Bearer fresh')
+    expect(fetchFn.mock.calls[1]![1].body).toBe(fetchFn.mock.calls[0]![1].body)
+  })
+
+  it('renews only once: a second 401 is AUTH_EXPIRED', async () => {
+    const fetchFn = vi.fn<FetchLike>(() => Promise.resolve(new Response('{}', { status: 401 })))
+    const refresh = vi.fn().mockResolvedValue('fresh')
+    const { model, timedOut } = createModel(
+      { ...cfg, apiKey: '', auth: async () => 'old', refresh },
+      fetchFn,
+    )
+    await expect(
+      runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toMatchObject({ code: 'AUTH_EXPIRED' })
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(fetchFn).toHaveBeenCalledTimes(2)
+  })
+
+  it('ends with AUTH_EXPIRED when the sign-in cannot be renewed', async () => {
+    const fetchFn = vi.fn<FetchLike>(() => Promise.resolve(new Response('{}', { status: 401 })))
+    const { model, timedOut } = createModel(
+      { ...cfg, apiKey: '', auth: async () => 'old', refresh: async () => null },
+      fetchFn,
+    )
+    await expect(
+      runAgentTurn({
+        model,
+        timedOut,
+        system: 's',
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: { look },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toMatchObject({ code: 'AUTH_EXPIRED' })
+    expect(fetchFn).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not retry a 401 of a custom provider', async () => {
+    const fetchFn = vi.fn<FetchLike>(() => Promise.resolve(new Response('{}', { status: 401 })))
+    await expect(turn(fetchFn)).rejects.toMatchObject({ code: 'AUTH_EXPIRED' })
+    expect(fetchFn).toHaveBeenCalledTimes(1)
+  })
+
+  const envelope = (status: number, code: string, details: object = {}): Response =>
+    new Response(
+      JSON.stringify({ error: { code, message: 'x', retryable: false, details, requestId: 'r' } }),
+      { status },
+    )
+
+  it.each([
+    [402, 'QUOTA_EXCEEDED', { planId: 'free', resetsAt: '2027-01-03T09:00:00Z' }, 'QUOTA_EXCEEDED'],
+    [503, 'AI_UNAVAILABLE', {}, 'UNAVAILABLE'],
+    [429, 'RATE_LIMITED', {}, 'RATE_LIMIT'],
+    [401, 'AUTH_TOKEN_INVALID', {}, 'AUTH_EXPIRED'],
+  ])('maps the gateway answer %i %s to %s', async (status, code, details, want) => {
+    const fetchFn = vi.fn<FetchLike>(() => Promise.resolve(envelope(status, code, details)))
+    await expect(turn(fetchFn)).rejects.toMatchObject({ code: want })
+  })
+
+  it('keeps the reset time of a used-up allowance as the detail', async () => {
+    const fetchFn = vi.fn<FetchLike>(() =>
+      Promise.resolve(envelope(402, 'QUOTA_EXCEEDED', { resetsAt: '2027-01-03T09:00:00Z' })),
+    )
+    await expect(turn(fetchFn)).rejects.toMatchObject({ detail: '2027-01-03T09:00:00Z' })
+  })
+
+  it('maps a 503 or 402 of a custom provider as before', async () => {
+    await expect(
+      turn(() => Promise.resolve(new Response('{"error":{"message":"down"}}', { status: 503 }))),
+    ).rejects.toMatchObject({ code: 'SERVER' })
+    await expect(
+      turn(() => Promise.resolve(new Response('{"error":{"message":"pay"}}', { status: 402 }))),
+    ).rejects.toMatchObject({ code: 'BAD_RESPONSE' })
+  })
+
   it('assembles tool calls split across chunks and sends the result back', async () => {
     const fetchFn = vi
       .fn<FetchLike>()

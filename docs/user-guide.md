@@ -1,6 +1,6 @@
 # Engclaw user guide
 
-Engclaw helps you practise English pronunciation. Everything runs on your computer: there is no account, and your audio is never uploaded.
+Engclaw helps you practise English pronunciation. Speech is scored on your computer and no account is needed. Your audio is uploaded only if you sign in and turn on recording sync.
 
 ## First-run setup
 

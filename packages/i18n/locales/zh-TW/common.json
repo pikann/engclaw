@@ -118,7 +118,9 @@
     "failed": "翻譯失敗。請再試一次。",
     "providerHint": "開啟期間，會將顯示的字幕傳送給您設定的 AI 服務供應商。",
     "toggle": "翻譯",
-    "sameLanguage": "此字幕已是介面語言。"
+    "sameLanguage": "此字幕已是介面語言。",
+    "quota": "你的 Engclaw AI 額度暫時用完了。請查看你的方案，或使用你自己的供應商。",
+    "unavailable": "Engclaw AI 目前無法使用。請稍後再試。"
   },
   "voice": {
     "label": "練習語音（英語）",
@@ -275,14 +277,23 @@
         "SERVER": "供應商回傳了錯誤。請稍後再試。",
         "BAD_RESPONSE": "伺服器有回應，但不像相容 OpenAI 的 API。",
         "SECURE_STORAGE_UNAVAILABLE": "此系統無法加密機密資訊，因此無法儲存金鑰和標頭。"
+      },
+      "engclaw": {
+        "title": "使用 Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "對話、詢問助理、翻譯與文法檢查都使用 Engclaw AI。你自己的供應商會繼續保留。",
+        "off": "開啟後使用 Engclaw AI。在此之前使用你自己的供應商。",
+        "signedOutBody": "登入即可使用 Engclaw AI，無需自行設定供應商。",
+        "kept": "你自己的供應商設定會繼續保留。在上方關閉 Engclaw AI 即可檢視並使用。",
+        "signIn": "登入"
       }
     },
     "privacy": "隱私權",
     "licenses": "授權",
     "privacyPage": {
-      "intro": "Engclaw 沒有帳號，也沒有遙測或分析。您的錄音、紀錄和設定都保留在這台電腦上。",
+      "intro": "練習不需要帳號，Engclaw 也沒有遙測或分析。除非你登入並同步，錄音、紀錄和設定都留在這台電腦上。",
       "localTitle": "保留在您的裝置上",
-      "localBody": "語音辨識、發音評分和文字轉語音均在本機執行。您的音訊絕不會被上傳。",
+      "localBody": "語音辨識、發音評分和文字轉語音均在本機執行。除非你開啟錄音同步，否則你的音訊不會上傳。",
       "leavesTitle": "哪些內容可能離開您的裝置",
       "leavesHint": "只會建立以下連線，且僅出於所述原因。",
       "hf": "Hugging Face",
@@ -295,6 +306,8 @@
       "wikimediaBody": "取得字典中的單字插圖。可在「一般」>「字典插圖」中關閉。",
       "llm": "您設定的 AI 服務供應商",
       "llmBody": "對話訊息會傳送給你設定的 AI 服務供應商。翻譯功能只在你執行時將文字與情境傳送給該供應商。若開啟跟讀翻譯，顯示的字幕文字也會傳送給它。",
+      "engclaw": "Engclaw 帳號",
+      "engclawBody": "僅在你登入後。同步會在你的帳號中保存單字卡、練習結果與句子、遊戲進度、與教練的對話、儲存的翻譯和少量偏好設定；錄音僅在你開啟後保存。使用 Engclaw AI 時，對話文字、發音摘要和要翻譯的句子會傳送給 Engclaw 與 Amazon Bedrock，後者可能在任一區域處理；我們只保存權杖數量，從不保存文字內容。",
       "deleteTitle": "由您掌控",
       "deleteBody": "您可以隨時清除 Engclaw 在「您的資料」下儲存的所有內容。"
     },
@@ -305,7 +318,10 @@
     },
     "setup": "初始設定",
     "setupHint": "重新選擇語言和語音模型。",
-    "setupRun": "重新執行設定"
+    "setupRun": "重新執行設定",
+    "deleteCloud": "同時刪除我帳號中的副本",
+    "deleteCloudHint": "從你的帳號中刪除已同步的資料和錄音。仍保留這些資料的電腦會在下次同步時再次傳送。",
+    "deleteSignedIn": "你也會在這台電腦上登出 Engclaw 帳號。"
   },
   "ds": {
     "scoreRing": "分數 {{score}}（滿分 100）",
@@ -715,6 +731,7 @@
     "onboarding": {
       "steps": "設定步驟",
       "step": {
+        "account": "帳號",
         "languages": "語言",
         "models": "語音模型",
         "dictionary": "字典",
@@ -799,6 +816,7 @@
         "body": "您可以在「設定」中變更這些內容。",
         "home": "前往首頁",
         "row": {
+          "account": "帳號",
           "app": "應用程式語言",
           "learn": "學習語言",
           "models": "語音模型",
@@ -813,6 +831,12 @@
           "one": "{{name}}（預設）",
           "more": "{{name}}（預設），另有 {{n}} 個"
         }
+      },
+      "account": {
+        "title": "登入以同步你的資料",
+        "body": "選填。你的資料會儲存到帳號中，並可在你的其他裝置上使用。你可以略過，之後在設定中登入。",
+        "signedTitle": "你已登入",
+        "signedBody": "你的資料將儲存到帳號中，並可在你的其他裝置上使用。"
       }
     }
   },
@@ -1045,6 +1069,7 @@
         "create_other": "用 {{count}} 張卡片建立卡片集",
         "noProvider": "請設定 AI 服務商以用 AI 建立卡片集。",
         "badOutput": "無法讀取推薦內容，請再試一次。",
+        "cutOff": "字卡太多，無法一次寫完。請少選幾張再試。",
         "refused": "AI 服務商拒絕就此主題建立卡片集。請換個主題試試。"
       },
       "play": {
@@ -1161,7 +1186,9 @@
       "TOOL_ROUND_LIMIT": "助理卡住了。請再試一次。",
       "BUSY": "仍在回覆上一則訊息。",
       "NOT_FOUND": "該對話已不存在。",
-      "FAILED": "發生了一些問題。請再試一次。"
+      "FAILED": "發生了一些問題。請再試一次。",
+      "QUOTA_EXCEEDED": "你的 Engclaw AI 額度暫時用完了。額度會在方案下次重置時更新，也可以在設定中改用你自己的供應商。",
+      "UNAVAILABLE": "Engclaw AI 目前忙碌或無法使用。請稍後再試。"
     },
     "feedbackOffTitle": "發音回饋已關閉",
     "feedbackOffBody": "您可以繼續對話。下載發音模型即可取得回饋。",
@@ -1235,6 +1262,7 @@
         "RATE_LIMIT": "AI 服務供應商忙碌中，請稍候。",
         "QUOTA": "你目前的 AI 用量已用完。",
         "TIMEOUT": "AI 服務供應商回應時間過長。",
+        "CUT_OFF": "AI 的回覆太長，沒能寫完。",
         "FAILED": "發生問題。"
       },
       "good": "沒問題",
@@ -1475,6 +1503,8 @@
       "quotaBody": "目前沒有剩餘額度。請檢查方案或更換供應商。",
       "timeoutTitle": "AI 服務供應商回應逾時",
       "timeoutBody": "沒有遺失任何內容，請重試。",
+      "cutOffTitle": "回覆太長了",
+      "cutOffBody": "AI 無法一次寫完回覆。請一次少要求一些。",
       "failedTitle": "操作失敗",
       "failedBody": "AI 服務供應商無法回覆，請重試。",
       "tooLongTitle": "文字太長，無法分析",
@@ -1598,6 +1628,117 @@
       "dictation.nextBlank": "下一個空格",
       "app.shortcuts": "鍵盤快速鍵",
       "translate.analyze": "分析"
+    }
+  },
+  "account": {
+    "title": "Engclaw 帳號",
+    "intro": "選填。沒有帳號，Engclaw 的所有功能也都能使用。",
+    "email": "電子郵件",
+    "password": "密碼",
+    "newPassword": "新密碼",
+    "rulesTitle": "密碼需要包含",
+    "rule": {
+      "length": "至少 8 個字元",
+      "lower": "一個小寫字母",
+      "upper": "一個大寫字母",
+      "digit": "一個數字",
+      "symbol": "一個符號，例如 ! 或 ?"
+    },
+    "met": "已符合",
+    "code": "驗證碼",
+    "codeHint": "請輸入我們寄到 {{email}} 的 6 位數驗證碼。",
+    "showPassword": "顯示密碼",
+    "signIn": "登入",
+    "signUp": "建立帳號",
+    "sendCode": "傳送驗證碼",
+    "resendCode": "重新傳送驗證碼",
+    "confirm": "確認",
+    "setPassword": "設定密碼",
+    "forgot": "忘記密碼？",
+    "haveAccount": "已有帳號？前往登入",
+    "noAccount": "初次使用 Engclaw？建立帳號",
+    "google": "使用 Google 繼續",
+    "or": "或使用電子郵件",
+    "browserWaiting": "請在瀏覽器中完成登入。",
+    "signedInAs": "已登入為 {{email}}",
+    "signOut": "登出",
+    "plan": "方案：{{plan}}",
+    "titleSignIn": "登入 Engclaw",
+    "titleSignUp": "建立你的 Engclaw 帳號",
+    "titleConfirm": "請查看你的信箱",
+    "titleForgot": "重設密碼",
+    "titleReset": "選擇新密碼",
+    "hintForgot": "我們會以電子郵件寄送驗證碼，用於設定新密碼。",
+    "error": {
+      "BAD_CREDENTIALS": "電子郵件或密碼不正確。",
+      "UNCONFIRMED": "此電子郵件尚未確認。我們可以重新傳送驗證碼。",
+      "ACCOUNT_EXISTS": "此電子郵件已有帳號，請直接登入。",
+      "USE_GOOGLE": "此電子郵件已使用 Google 登入。請使用 Google 繼續。",
+      "WEAK_PASSWORD": "請選擇更強的密碼：至少 8 個字元，包含大寫與小寫字母、一個數字和一個符號。",
+      "CODE_WRONG": "驗證碼不正確。請檢查郵件後再試一次。",
+      "CODE_EXPIRED": "驗證碼已過期。請重新傳送。",
+      "TOO_MANY": "嘗試次數過多。請等待幾分鐘後再試一次。",
+      "INVALID_INPUT": "請檢查電子郵件地址後再試一次。",
+      "NETWORK": "無法連線到 Engclaw。請檢查網路連線後再試一次。",
+      "SECURE_STORAGE_UNAVAILABLE": "這台電腦無法安全地儲存登入資訊，因此已關閉登入功能。",
+      "NOT_CONFIGURED": "此版本不支援登入。",
+      "BUSY": "另一個登入正在進行中。",
+      "PORT_UNAVAILABLE": "Engclaw 無法開啟登入連接埠。請關閉其他 Engclaw 視窗後再試一次。",
+      "DENIED": "登入未完成，請再試一次。",
+      "SESSION_EXPIRED": "你的工作階段已結束，請重新登入。",
+      "SERVER": "我們這邊發生了問題，請稍後再試。",
+      "required": "請填寫此欄位。"
+    },
+    "signOutHint": "登出會停止這台電腦上的同步。你的資料會保留在這台電腦和你的帳號中。",
+    "planName": {
+      "free": "免費版",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "本月 AI 用量",
+      "used": "已使用 {{percent}}%",
+      "details": "查看詳情",
+      "resets": "{{date}} 重設",
+      "empty": "你已用完本期的全部 AI 代幣。請升級取得更多，或等待重設。",
+      "low": "你的 AI 代幣所剩不多。"
+    },
+    "renews": "{{date}} 續訂",
+    "ends": "{{date}} 到期",
+    "pastDue": "上次付款未成功。請更新付款方式以保留你的方案。",
+    "upgrade": "升級",
+    "manage": "管理帳號",
+    "planTitle": "方案與用量",
+    "timesFree": "AI 用量是免費方案的 {{times}} 倍"
+  },
+  "sync": {
+    "title": "同步",
+    "now": "立即同步",
+    "syncing": "同步中…",
+    "upToDate": "已是最新",
+    "waiting": "等待傳送：{{count}}",
+    "offline": "已離線。你的變更會被保留，連線後傳送。",
+    "lastSynced": "上次同步：{{time}}",
+    "never": "尚未同步",
+    "error": {
+      "AUTH": "請重新登入以繼續同步。",
+      "QUOTA": "你的方案同步儲存空間已滿。在有空間之前，變更會保留在這台電腦上。",
+      "BUSY": "同步忙碌中，稍後重試。",
+      "FAILED": "同步發生問題，稍後重試。",
+      "NETWORK": "無法連線到你的帳號。請檢查網路連線後再試一次。"
+    },
+    "usage": "已使用 {{items}}/{{maxItems}} 個項目，{{bytes}}/{{maxBytes}} 儲存空間。",
+    "whatTitle": "同步的內容",
+    "what": "字卡和字卡組、練習結果和練習過的句子、遊戲進度、教練對話和已儲存的翻譯，以及語言、主題和每日上限等少量偏好設定。",
+    "notSynced": "不同步：語音模型、字典、你的 AI 供應商及其金鑰，以及屬於這台電腦的設定。",
+    "privacy": "同步的資料儲存在你的 Engclaw 帳號中，傳輸和儲存時均已加密，但不是端對端加密。",
+    "recordings": "同步練習錄音",
+    "recordingsHint": "上傳你的錄音（每個最大 5 MB），讓你的其他電腦可以播放。這台電腦有 {{size}} 的錄音。預設為關閉。",
+    "starting": "正在準備同步…",
+    "footer": {
+      "ok": "已同步",
+      "offline": "同步已離線",
+      "error": "同步需要處理"
     }
   }
 }

@@ -248,6 +248,185 @@ export const MIGRATIONS: readonly string[] = [
    ALTER TABLE review_log_v2 RENAME TO review_log;
    CREATE INDEX review_log_time ON review_log (reviewed_at);
    CREATE INDEX review_log_card ON review_log (card_id);`,
+  // Sync (ENGC-285). Every synced row has a stable id, and a trigger records each insert,
+  // update and delete in `sync_journal` in the same transaction, while `sync_state.journal` is 1. A delete is a
+  // journal entry, so no reader sees a tombstone. Settings: only the preferences that follow a person, not those of
+  // a device (onboarding, llmSource, checkForUpdates, starPrompt, hotkeys, window places, dictionary packs).
+  // Ids: a card is its natural key (kind:language:text) and a review is its card plus the time, so the same card or
+  // review on two computers has one id and the engine merges them without a re-key; the default set is 'default'.
+  // A natural id already taken (a card renamed to free its old text) falls back to a random one. Rows with no natural
+  // identity (other sets, quizzes, messages) get a random id: each belongs to one computer until it syncs.
+  `CREATE TABLE sync_state (
+     id          INTEGER PRIMARY KEY CHECK (id = 1),
+     device_id   TEXT NOT NULL,
+     journal     INTEGER NOT NULL DEFAULT 0,
+     account_id  TEXT,
+     epoch       INTEGER,
+     pulled_seq  INTEGER NOT NULL DEFAULT 0,
+     merging     INTEGER NOT NULL DEFAULT 0
+   );
+   INSERT INTO sync_state (id, device_id) VALUES (1, lower(hex(randomblob(16))));
+   CREATE TABLE sync_recording (
+     attempt_id  TEXT PRIMARY KEY,
+     state       TEXT NOT NULL CHECK (state IN ('uploaded', 'remote', 'skipped')),
+     tried_at    INTEGER NOT NULL DEFAULT 0
+   );
+   CREATE TABLE sync_journal (
+     seq  INTEGER PRIMARY KEY AUTOINCREMENT,
+     tbl  TEXT NOT NULL,
+     key  TEXT NOT NULL,
+     op   TEXT NOT NULL CHECK (op IN ('put', 'delete')),
+     at   INTEGER NOT NULL
+   );
+   ALTER TABLE card ADD COLUMN sync_id TEXT;
+   ALTER TABLE deck_set ADD COLUMN sync_id TEXT;
+   ALTER TABLE review_log ADD COLUMN sync_id TEXT;
+   ALTER TABLE quiz_log ADD COLUMN sync_id TEXT;
+   ALTER TABLE agent_message ADD COLUMN sync_id TEXT;
+   ALTER TABLE card_set ADD COLUMN sync_id TEXT;
+   ALTER TABLE set_game_progress ADD COLUMN sync_id TEXT;
+   UPDATE card SET sync_id = kind || ':' || language || ':' || text;
+   -- A ':' in a language can make two different cards name alike: the later one gets a random id.
+   UPDATE card SET sync_id = lower(hex(randomblob(16))) WHERE rowid IN (
+     SELECT c.rowid FROM card c WHERE EXISTS (SELECT 1 FROM card d WHERE d.sync_id = c.sync_id AND d.rowid < c.rowid));
+   CREATE INDEX card_fold ON card (kind, language, lower(text));
+   UPDATE deck_set SET sync_id = CASE WHEN is_default = 1 THEN 'default' ELSE lower(hex(randomblob(16))) END;
+   UPDATE review_log SET sync_id = COALESCE((SELECT sync_id FROM card WHERE id = review_log.card_id) || '@' || reviewed_at, lower(hex(randomblob(16))));
+   UPDATE quiz_log SET sync_id = lower(hex(randomblob(16)));
+   UPDATE agent_message SET sync_id = lower(hex(randomblob(16)));
+   UPDATE card_set SET sync_id = COALESCE((SELECT sync_id FROM deck_set WHERE id = card_set.set_id) || ':' || (SELECT sync_id FROM card WHERE id = card_set.card_id), lower(hex(randomblob(16))));
+   UPDATE set_game_progress SET sync_id = COALESCE((SELECT sync_id FROM deck_set WHERE id = set_game_progress.set_id) || ':' || (SELECT sync_id FROM card WHERE id = set_game_progress.card_id), lower(hex(randomblob(16))));
+   CREATE UNIQUE INDEX card_sync ON card (sync_id);
+   CREATE UNIQUE INDEX deck_set_sync ON deck_set (sync_id);
+   CREATE UNIQUE INDEX review_log_sync ON review_log (sync_id);
+   CREATE UNIQUE INDEX quiz_log_sync ON quiz_log (sync_id);
+   CREATE UNIQUE INDEX agent_message_sync ON agent_message (sync_id);
+   CREATE UNIQUE INDEX card_set_sync ON card_set (sync_id);
+   CREATE UNIQUE INDEX set_game_progress_sync ON set_game_progress (sync_id);
+   CREATE TRIGGER card_sync_insert AFTER INSERT ON card BEGIN
+     UPDATE card SET sync_id = CASE WHEN EXISTS (SELECT 1 FROM card WHERE sync_id = NEW.kind || ':' || NEW.language || ':' || NEW.text) THEN lower(hex(randomblob(16))) ELSE NEW.kind || ':' || NEW.language || ':' || NEW.text END WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM card WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER card_sync_update AFTER UPDATE OF text, kind, language, meaning, note, ipa, examples, ease, interval, repetitions, lapses, due, added_at, last_reviewed_at ON card BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER card_sync_delete AFTER DELETE ON card BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER deck_set_sync_insert AFTER INSERT ON deck_set BEGIN
+     UPDATE deck_set SET sync_id = CASE WHEN NEW.is_default = 1 AND NOT EXISTS (SELECT 1 FROM deck_set WHERE sync_id = 'default') THEN 'default' ELSE lower(hex(randomblob(16))) END WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'deck_set', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM deck_set WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER deck_set_sync_update AFTER UPDATE OF name, description, source, is_default, created_at, updated_at ON deck_set BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'deck_set', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER deck_set_sync_delete AFTER DELETE ON deck_set BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'deck_set', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER review_log_sync_insert AFTER INSERT ON review_log BEGIN
+     UPDATE review_log SET sync_id = COALESCE((SELECT c.sync_id || '@' || NEW.reviewed_at FROM card c WHERE c.id = NEW.card_id AND NOT EXISTS (SELECT 1 FROM review_log r WHERE r.sync_id = c.sync_id || '@' || NEW.reviewed_at)), lower(hex(randomblob(16)))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'review_log', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM review_log WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER review_log_sync_update AFTER UPDATE OF word, card_id, reviewed_at, grade, prev_interval, is_new ON review_log BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'review_log', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER review_log_sync_delete AFTER DELETE ON review_log BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'review_log', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER quiz_log_sync_insert AFTER INSERT ON quiz_log BEGIN
+     UPDATE quiz_log SET sync_id = lower(hex(randomblob(16))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'quiz_log', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM quiz_log WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER quiz_log_sync_update AFTER UPDATE OF word, card_id, answered_at, correct ON quiz_log BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'quiz_log', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER quiz_log_sync_delete AFTER DELETE ON quiz_log BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'quiz_log', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER agent_message_sync_insert AFTER INSERT ON agent_message BEGIN
+     UPDATE agent_message SET sync_id = lower(hex(randomblob(16))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_message', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM agent_message WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER agent_message_sync_update AFTER UPDATE OF conversation_id, role, text, created_at, cards, speech ON agent_message BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_message', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER agent_message_sync_delete AFTER DELETE ON agent_message BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_message', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER card_set_sync_insert AFTER INSERT ON card_set BEGIN
+     UPDATE card_set SET sync_id = COALESCE((SELECT sync_id FROM deck_set WHERE id = NEW.set_id) || ':' || (SELECT sync_id FROM card WHERE id = NEW.card_id), lower(hex(randomblob(16)))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card_set', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM card_set WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER card_set_sync_update AFTER UPDATE OF added_at ON card_set BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card_set', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER card_set_sync_delete AFTER DELETE ON card_set BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'card_set', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER set_game_progress_sync_insert AFTER INSERT ON set_game_progress BEGIN
+     UPDATE set_game_progress SET sync_id = COALESCE((SELECT sync_id FROM deck_set WHERE id = NEW.set_id) || ':' || (SELECT sync_id FROM card WHERE id = NEW.card_id), lower(hex(randomblob(16)))) WHERE rowid = NEW.rowid AND sync_id IS NULL;
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'set_game_progress', sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM set_game_progress WHERE rowid = NEW.rowid AND (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER set_game_progress_sync_update AFTER UPDATE OF stars, avg_score, best_score, attempts, first_passed_at, last_passed_at ON set_game_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'set_game_progress', NEW.sync_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER set_game_progress_sync_delete AFTER DELETE ON set_game_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'set_game_progress', OLD.sync_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.sync_id IS NOT NULL;
+   END;
+   CREATE TRIGGER attempts_sync_insert AFTER INSERT ON attempts BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'attempts', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER attempts_sync_update AFTER UPDATE ON attempts BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'attempts', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER attempts_sync_delete AFTER DELETE ON attempts BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'attempts', OLD.id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER translation_sync_insert AFTER INSERT ON translation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'translation', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER translation_sync_update AFTER UPDATE ON translation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'translation', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER translation_sync_delete AFTER DELETE ON translation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'translation', OLD.id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER agent_conversation_sync_insert AFTER INSERT ON agent_conversation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_conversation', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER agent_conversation_sync_update AFTER UPDATE ON agent_conversation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_conversation', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER agent_conversation_sync_delete AFTER DELETE ON agent_conversation BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'agent_conversation', OLD.id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER game_progress_sync_insert AFTER INSERT ON game_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'game_progress', CAST(NEW.chapter_order AS TEXT), 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER game_progress_sync_update AFTER UPDATE ON game_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'game_progress', CAST(NEW.chapter_order AS TEXT), 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER game_progress_sync_delete AFTER DELETE ON game_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'game_progress', CAST(OLD.chapter_order AS TEXT), 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER sound_progress_sync_insert AFTER INSERT ON sound_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'sound_progress', NEW.sound_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER sound_progress_sync_update AFTER UPDATE ON sound_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'sound_progress', NEW.sound_id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER sound_progress_sync_delete AFTER DELETE ON sound_progress BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'sound_progress', OLD.sound_id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER settings_sync_insert AFTER INSERT ON settings BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'settings', NEW.key, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND NEW.key IN ('learningLanguage', 'pronunciationGuideLanguage', 'practiceVoice', 'silenceAutoStop', 'theme', 'newCardsPerDay', 'reviewsPerDay', 'gamePassReviews', 'wordImages', 'captionsVisible', 'pronunciationFeedback', 'grammarFeedback', 'saveTranslations');
+   END;
+   CREATE TRIGGER settings_sync_update AFTER UPDATE ON settings BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'settings', NEW.key, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND NEW.key IN ('learningLanguage', 'pronunciationGuideLanguage', 'practiceVoice', 'silenceAutoStop', 'theme', 'newCardsPerDay', 'reviewsPerDay', 'gamePassReviews', 'wordImages', 'captionsVisible', 'pronunciationFeedback', 'grammarFeedback', 'saveTranslations');
+   END;
+   CREATE TRIGGER settings_sync_delete AFTER DELETE ON settings BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'settings', OLD.key, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.key IN ('learningLanguage', 'pronunciationGuideLanguage', 'practiceVoice', 'silenceAutoStop', 'theme', 'newCardsPerDay', 'reviewsPerDay', 'gamePassReviews', 'wordImages', 'captionsVisible', 'pronunciationFeedback', 'grammarFeedback', 'saveTranslations');
+   END;`,
 ]
 
 export class FutureSchemaError extends Error {

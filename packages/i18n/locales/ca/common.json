@@ -120,7 +120,9 @@
     "failed": "La traducció ha fallat. Torneu-ho a provar.",
     "providerHint": "Mentre estigui activat, el subtítol que es mostra s'envia al proveïdor d'IA que heu configurat.",
     "toggle": "Traducció",
-    "sameLanguage": "Aquest subtítol ja és a la llengua de la interfície."
+    "sameLanguage": "Aquest subtítol ja és a la llengua de la interfície.",
+    "quota": "Has esgotat la quota d'Engclaw AI per ara. Revisa el teu pla o fes servir el teu proveïdor propi.",
+    "unavailable": "Engclaw AI no està disponible ara mateix. Torna-ho a provar d'aquí a un moment."
   },
   "voice": {
     "label": "Veu de pràctica (anglès)",
@@ -283,14 +285,23 @@
         "SERVER": "El proveïdor ha retornat un error. Torneu-ho a provar més tard.",
         "BAD_RESPONSE": "El servidor ha respost, però no com una API compatible amb OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Aquest sistema no pot xifrar secrets, així que no es poden desar les claus ni les capçaleres."
+      },
+      "engclaw": {
+        "title": "Utilitza Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Pregunta a l'agent, la traducció i la gramàtica fan servir Engclaw AI. El teu proveïdor propi es manté.",
+        "off": "Activa-ho per utilitzar Engclaw AI. Fins llavors, s'utilitza el teu proveïdor propi.",
+        "signedOutBody": "Inicia la sessió per utilitzar Engclaw AI sense configurar un proveïdor propi.",
+        "kept": "La configuració del teu proveïdor propi es manté. Desactiva Engclaw AI a dalt per veure-la i utilitzar-la.",
+        "signIn": "Inicia la sessió"
       }
     },
     "privacy": "Privadesa",
     "licenses": "Llicències",
     "privacyPage": {
-      "intro": "Engclaw no té comptes ni telemetria ni analítica. Els vostres enregistraments, l'historial i la configuració es queden en aquest ordinador.",
+      "intro": "Practicar no requereix cap compte, i Engclaw no té telemetria ni analítiques. Els teus enregistraments, historial i configuració es queden en aquest ordinador, tret que iniciïs la sessió i els sincronitzis.",
       "localTitle": "Es queda al vostre dispositiu",
-      "localBody": "El reconeixement de veu, l'avaluació de la pronunciació i la síntesi de veu s'executen localment. El vostre so no es puja mai.",
+      "localBody": "El reconeixement de veu, l'avaluació de la pronunciació i la síntesi de veu s'executen localment. El teu àudio no es puja tret que activis la sincronització d'enregistraments.",
       "leavesTitle": "Què pot sortir del dispositiu",
       "leavesHint": "Només s'estableixen aquestes connexions, i només pel motiu indicat.",
       "hf": "Hugging Face",
@@ -303,6 +314,8 @@
       "wikimediaBody": "Obté les il·lustracions de paraules del diccionari. Desactiveu-ho a General > Il·lustracions del diccionari.",
       "llm": "Proveïdor d'IA que configureu",
       "llmBody": "Els missatges de conversa van al proveïdor d’IA que configuris. Tradueix hi envia el text i el context que executis, i res abans. Si actives la traducció a Shadowing, també s’hi envia el subtítol mostrat.",
+      "engclaw": "Compte d'Engclaw",
+      "engclawBody": "Només si inicies la sessió. La sincronització desa al teu compte les targetes, els resultats i les frases practicades, el progrés del joc, les converses amb l'entrenador, les traduccions desades i algunes preferències, i els enregistraments només si ho actives. Amb Engclaw AI, el text de la conversa, el resum de la pronúncia i les frases per traduir van a Engclaw i a Amazon Bedrock, que pot processar-los en qualsevol de les seves regions; desem el recompte de tokens, mai el text.",
       "deleteTitle": "El control és vostre",
       "deleteBody": "Podeu suprimir en qualsevol moment tot el que Engclaw desa des de Les vostres dades."
     },
@@ -313,7 +326,10 @@
     },
     "setup": "Configuració inicial",
     "setupHint": "Torneu a triar les llengües i els models de veu.",
-    "setupRun": "Torna a executar la configuració"
+    "setupRun": "Torna a executar la configuració",
+    "deleteCloud": "Elimina també la còpia del meu compte",
+    "deleteCloudHint": "Elimina del teu compte les dades sincronitzades i els enregistraments. Un ordinador que encara tingui aquestes dades les tornarà a enviar a la propera sincronització.",
+    "deleteSignedIn": "També es tancarà la sessió del teu compte d'Engclaw en aquest ordinador."
   },
   "ds": {
     "scoreRing": "Puntuació {{score}} de 100",
@@ -725,6 +741,7 @@
     "onboarding": {
       "steps": "Passos de configuració",
       "step": {
+        "account": "Compte",
         "languages": "Llengües",
         "models": "Models de veu",
         "dictionary": "Diccionaris",
@@ -809,6 +826,7 @@
         "body": "Podeu canviar tot això a Configuració.",
         "home": "Vés a Inici",
         "row": {
+          "account": "Compte",
           "app": "Llengua de l'aplicació",
           "learn": "Aprenentatge",
           "models": "Models de veu",
@@ -823,6 +841,12 @@
           "one": "{{name}} (predeterminat)",
           "more": "{{name}} (predeterminat), més {{n}}"
         }
+      },
+      "account": {
+        "title": "Inicia la sessió per sincronitzar les dades",
+        "body": "Opcional. Les dades es desen al teu compte i estan disponibles als altres dispositius. Pots ometre-ho i iniciar la sessió més tard a Configuració.",
+        "signedTitle": "Has iniciat la sessió",
+        "signedBody": "Les dades es desaran al teu compte i estaran disponibles als altres dispositius."
       }
     }
   },
@@ -1089,6 +1113,7 @@
         "create_other": "Crea un conjunt amb {{count}} targetes",
         "noProvider": "Configureu un proveïdor d'IA per crear conjunts amb IA.",
         "badOutput": "No s'han pogut llegir els suggeriments. Torneu-ho a provar.",
+        "cutOff": "Eren massa targetes per escriure-les d’un sol cop. Trieu-ne menys i torneu-ho a provar.",
         "refused": "El proveïdor d'IA no ha volgut crear un conjunt sobre aquest tema. Proveu-ne un altre."
       },
       "play": {
@@ -1213,7 +1238,9 @@
       "TOOL_ROUND_LIMIT": "L'assistent s'ha encallat. Torneu-ho a provar.",
       "BUSY": "Encara responc l'últim missatge.",
       "NOT_FOUND": "Aquesta conversa ja no existeix.",
-      "FAILED": "Alguna cosa ha anat malament. Torneu-ho a provar."
+      "FAILED": "Alguna cosa ha anat malament. Torneu-ho a provar.",
+      "QUOTA_EXCEEDED": "Has esgotat la quota d'Engclaw AI per ara. Es renova amb el proper reinici del teu pla, o canvia al teu proveïdor propi a la configuració.",
+      "UNAVAILABLE": "Engclaw AI està ocupat o no disponible ara mateix. Torna-ho a provar d'aquí a un moment."
     },
     "feedbackOffTitle": "Els comentaris de pronunciació estan desactivats",
     "feedbackOffBody": "Pots continuar parlant. Baixa els models de pronunciació per rebre comentaris.",
@@ -1289,6 +1316,7 @@
         "RATE_LIMIT": "El proveïdor d’IA està ocupat. Espera una mica.",
         "QUOTA": "Has esgotat l’ús d’IA per ara.",
         "TIMEOUT": "El proveïdor d’IA ha trigat massa.",
+        "CUT_OFF": "La resposta de la IA era massa llarga per acabar-la.",
         "FAILED": "Alguna cosa ha anat malament."
       },
       "good": "Està bé",
@@ -1533,6 +1561,8 @@
       "quotaBody": "Ara no queda quota. Comprova el pla o tria un altre proveïdor.",
       "timeoutTitle": "El proveïdor d’IA ha trigat massa",
       "timeoutBody": "No s’ha perdut res. Torna-ho a provar.",
+      "cutOffTitle": "La resposta era massa llarga",
+      "cutOffBody": "La IA no ha pogut acabar la resposta d’un sol cop. Demaneu menys cada vegada.",
       "failedTitle": "No ha funcionat",
       "failedBody": "El proveïdor d’IA no ha pogut respondre. Torna-ho a provar.",
       "tooLongTitle": "El text és massa llarg per analitzar-lo",
@@ -1656,6 +1686,117 @@
       "dictation.nextBlank": "Següent espai en blanc",
       "app.shortcuts": "Dreceres de teclat",
       "translate.analyze": "Analitza"
+    }
+  },
+  "account": {
+    "title": "Compte d'Engclaw",
+    "intro": "Opcional. Tot a Engclaw funciona sense compte.",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "newPassword": "Contrasenya nova",
+    "rulesTitle": "La contrasenya necessita",
+    "rule": {
+      "length": "8 caràcters o més",
+      "lower": "una lletra minúscula",
+      "upper": "una lletra majúscula",
+      "digit": "un número",
+      "symbol": "un símbol, com ! o ?"
+    },
+    "met": "fet",
+    "code": "Codi",
+    "codeHint": "Introdueix el codi de 6 dígits que hem enviat a {{email}}.",
+    "showPassword": "Mostra la contrasenya",
+    "signIn": "Inicia la sessió",
+    "signUp": "Crea un compte",
+    "sendCode": "Envia el codi",
+    "resendCode": "Envia un codi nou",
+    "confirm": "Confirma",
+    "setPassword": "Defineix la contrasenya",
+    "forgot": "Has oblidat la contrasenya?",
+    "haveAccount": "Ja tens un compte? Inicia la sessió",
+    "noAccount": "Nou a Engclaw? Crea un compte",
+    "google": "Continua amb Google",
+    "or": "o amb el correu",
+    "browserWaiting": "Acaba d'iniciar la sessió al navegador.",
+    "signedInAs": "Sessió iniciada com a {{email}}",
+    "signOut": "Tanca la sessió",
+    "plan": "Pla: {{plan}}",
+    "titleSignIn": "Inicia la sessió a Engclaw",
+    "titleSignUp": "Crea el teu compte d'Engclaw",
+    "titleConfirm": "Revisa el correu",
+    "titleForgot": "Restableix la contrasenya",
+    "titleReset": "Tria una contrasenya nova",
+    "hintForgot": "T'enviarem un codi per correu perquè defineixis una contrasenya nova.",
+    "error": {
+      "BAD_CREDENTIALS": "Correu o contrasenya incorrectes.",
+      "UNCONFIRMED": "Aquest correu encara no està confirmat. Et podem enviar un codi nou.",
+      "ACCOUNT_EXISTS": "Ja existeix un compte amb aquest correu. Inicia la sessió.",
+      "USE_GOOGLE": "Aquest correu ja inicia la sessió amb Google. Continua amb Google.",
+      "WEAK_PASSWORD": "Tria una contrasenya més segura: almenys 8 caràcters amb majúscules i minúscules, un número i un símbol.",
+      "CODE_WRONG": "El codi no és correcte. Revisa el correu i torna-ho a provar.",
+      "CODE_EXPIRED": "El codi ha caducat. Envia'n un de nou.",
+      "TOO_MANY": "Massa intents. Espera uns minuts i torna-ho a provar.",
+      "INVALID_INPUT": "Revisa l'adreça de correu i torna-ho a provar.",
+      "NETWORK": "No es pot arribar a Engclaw. Revisa la connexió i torna-ho a provar.",
+      "SECURE_STORAGE_UNAVAILABLE": "Aquest ordinador no pot desar de manera segura les dades d'inici de sessió, així que l'inici de sessió està desactivat.",
+      "NOT_CONFIGURED": "L'inici de sessió no està disponible en aquesta versió.",
+      "BUSY": "Ja hi ha un altre inici de sessió en curs.",
+      "PORT_UNAVAILABLE": "Engclaw no ha pogut obrir el port d'inici de sessió. Tanca les altres còpies d'Engclaw i torna-ho a provar.",
+      "DENIED": "L'inici de sessió no s'ha completat. Torna-ho a provar.",
+      "SESSION_EXPIRED": "La sessió ha acabat. Torna a iniciar la sessió.",
+      "SERVER": "Alguna cosa ha anat malament pel nostre costat. Torna-ho a provar d'aquí a una estona.",
+      "required": "Omple aquest camp."
+    },
+    "signOutHint": "Tancar la sessió atura la sincronització en aquest ordinador. Les teves dades es queden aquí i al teu compte.",
+    "planName": {
+      "free": "Gratuït",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Ús de la IA aquest mes",
+      "used": "{{percent}}% usat",
+      "details": "Veure detalls",
+      "resets": "Es reinicia el {{date}}",
+      "empty": "Has fet servir tots els tokens d'IA d'aquest període. Millora el pla per tenir-ne més o espera el reinici.",
+      "low": "Et queden pocs tokens d'IA."
+    },
+    "renews": "Es renova el {{date}}",
+    "ends": "Acaba el {{date}}",
+    "pastDue": "L'últim pagament no s'ha completat. Actualitza el mètode de pagament per conservar el pla.",
+    "upgrade": "Millora el pla",
+    "manage": "Gestiona el compte",
+    "planTitle": "Pla i ús",
+    "timesFree": "{{times}}× l'ús d'IA del pla gratuït"
+  },
+  "sync": {
+    "title": "Sincronització",
+    "now": "Sincronitza ara",
+    "syncing": "Sincronitzant…",
+    "upToDate": "Al dia",
+    "waiting": "Pendents d'enviar: {{count}}",
+    "offline": "Sense connexió. Els teus canvis es guarden i s'envien quan tornis a tenir connexió.",
+    "lastSynced": "Última sincronització {{time}}",
+    "never": "Encara no sincronitzat",
+    "error": {
+      "AUTH": "Torna a iniciar la sessió per continuar sincronitzant.",
+      "QUOTA": "L'emmagatzematge de sincronització del teu pla és ple. Els canvis es queden en aquest ordinador fins que hi hagi espai.",
+      "BUSY": "La sincronització està ocupada ara mateix. Es tornarà a provar aviat.",
+      "FAILED": "La sincronització ha tingut un problema. Es tornarà a provar aviat.",
+      "NETWORK": "No es pot accedir al teu compte. Comprova la connexió i torna-ho a provar."
+    },
+    "usage": "S'estan fent servir {{items}} de {{maxItems}} elements i {{bytes}} de {{maxBytes}} d'emmagatzematge.",
+    "whatTitle": "Què se sincronitza",
+    "what": "Targetes i conjunts, resultats de pràctica i les frases que has practicat, progrés dels jocs, converses amb el coach i traduccions desades, i algunes preferències com l'idioma, el tema i els límits diaris.",
+    "notSynced": "No se sincronitzen: models de veu, diccionaris, el teu proveïdor d'IA i les seves claus, i els ajustos propis d'aquest ordinador.",
+    "privacy": "Les dades sincronitzades es guarden al teu compte d'Engclaw, xifrades en trànsit i en repòs. No tenen xifratge d'extrem a extrem.",
+    "recordings": "Sincronitza els enregistraments de pràctica",
+    "recordingsHint": "Puja els teus enregistraments (fins a 5 MB cadascun) perquè els altres ordinadors els puguin reproduir. Aquest ordinador té {{size}} d'enregistraments. Desactivat per defecte.",
+    "starting": "Preparant la sincronització…",
+    "footer": {
+      "ok": "Sincronitzat",
+      "offline": "Sincronització sense connexió",
+      "error": "La sincronització necessita atenció"
     }
   }
 }

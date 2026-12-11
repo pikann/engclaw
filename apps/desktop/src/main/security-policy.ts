@@ -12,6 +12,31 @@ export function isAllowedExternalUrl(raw: string): boolean {
   }
 }
 
+/** Hosts of Engclaw's own sites; the sign-in and upgrade pages open only here. */
+export const ENGCLAW_HOSTS: readonly string[] = ['auth.engclaw.org', 'www.engclaw.org']
+
+/** An HTTPS URL on the configured sign-in host (or `www.engclaw.org`), for the OS browser. */
+export function isEngclawUrl(raw: string, extraHosts: readonly string[] = []): boolean {
+  if (!isAllowedExternalUrl(raw)) return false
+  const host = new URL(raw).hostname
+  return ENGCLAW_HOSTS.includes(host) || extraHosts.includes(host)
+}
+
+/** The login page: HTTPS on exactly the configured auth origin, under /oauth2/. */
+export function isEngclawAuthUrl(raw: string, authBase: string): boolean {
+  try {
+    const u = new URL(raw)
+    const base = new URL(authBase)
+    return (
+      isEngclawUrl(raw, [base.hostname]) &&
+      u.origin === base.origin &&
+      u.pathname.startsWith('/oauth2/')
+    )
+  } catch {
+    return false
+  }
+}
+
 /** True for the packaged app origin, or the dev-server origin when one is configured. */
 export function isTrustedUrl(raw: string, devUrl?: string): boolean {
   try {

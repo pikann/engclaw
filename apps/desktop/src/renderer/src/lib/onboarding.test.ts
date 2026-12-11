@@ -15,9 +15,29 @@ describe('onboarding steps', () => {
       'models',
       'dictionary',
       'quick',
+      'account',
       'provider',
     ])
     expect(plannedSteps('upgrade', ['dictionary'])).toEqual(['dictionary'])
+  })
+
+  it('leaves the account step out of a new profile when this build has no Engclaw cloud', () => {
+    expect(plannedSteps('new', [], ['account'])).toEqual([
+      'languages',
+      'models',
+      'dictionary',
+      'quick',
+      'provider',
+    ])
+  })
+
+  it('offers an upgrade the account step after the dictionaries, only when asked for', () => {
+    expect(plannedSteps('upgrade', ['account', 'dictionary', 'models'])).toEqual([
+      'models',
+      'dictionary',
+      'account',
+    ])
+    expect(plannedSteps('upgrade', ['models'])).toEqual(['models'])
   })
 
   it('shows someone upgrading only what needs action, never the languages', () => {

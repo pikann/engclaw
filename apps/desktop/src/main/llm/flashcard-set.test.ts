@@ -165,6 +165,12 @@ describe('refusals, unusable replies and errors', () => {
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 
+  it('reports a reply cut off at the token limit, without asking again', async () => {
+    const { writer, fetch } = setup(completion('{"name":"Phỏng vấn","items":[{"te', 'length'))
+    expect(await writer.run({ ...request, ...base })).toEqual({ ok: false, code: 'CUT_OFF' })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
   it('needs a provider', async () => {
     const writer = new SetWriter({ loadConfig: () => null, fetch: vi.fn() })
     expect(await writer.run({ ...request, ...base })).toEqual({ ok: false, code: 'NO_PROVIDER' })

@@ -650,8 +650,12 @@ export const LlmHeader = z
 export type LlmHeader = z.infer<typeof LlmHeader>
 
 /** What the renderer may know about the configured provider: never the key or header values. */
+export const LlmSource = z.enum(['engclaw', 'custom'])
+export type LlmSource = z.infer<typeof LlmSource>
+
 export const LlmProviderStatus = z
   .object({
+    /** The saved custom provider; the Engclaw account is not part of it. */
     kind: z.enum(['none', 'openai-compatible']),
     baseUrl: z.string().nullable(),
     model: z.string().nullable(),
@@ -659,6 +663,8 @@ export const LlmProviderStatus = z
     headerNames: z.array(z.string()),
     /** False when the OS cannot encrypt secrets; saving a key is then refused. */
     secureStorage: z.boolean(),
+    /** What the AI features use right now: Engclaw (signed in, switch on), the saved provider, or nothing. */
+    active: z.enum(['none', 'custom', 'engclaw']),
   })
   .strict()
 export type LlmProviderStatus = z.infer<typeof LlmProviderStatus>
@@ -716,10 +722,138 @@ export const LlmSaveResult = z.discriminatedUnion('ok', [
 ])
 export type LlmSaveResult = z.infer<typeof LlmSaveResult>
 
+/** The Engclaw account (optional cloud sign-in). The renderer sees state and entitlements only, never a token. */
+export const EngclawEntitlements = z
+  .object({
+    planId: z.string(),
+    status: z.string(),
+    subscription: z.record(z.string(), z.unknown()).optional(),
+    entitlements: z.record(z.string(), z.unknown()),
+  })
+  .strict()
+export type EngclawEntitlements = z.infer<typeof EngclawEntitlements>
+export const EngclawStatus = z
+  .object({
+    state: z.enum(['signed-out', 'signing-in', 'signed-in']),
+    /** False when this build has no Engclaw cloud address or client id. */
+    configured: z.boolean(),
+    /** False when the OS cannot encrypt secrets; sign-in is then refused. */
+    secureStorage: z.boolean(),
+    email: z.string().nullable(),
+    entitlements: EngclawEntitlements.nullable(),
+  })
+  .strict()
+export type EngclawStatus = z.infer<typeof EngclawStatus>
+/** How cloud sync is going (ENGC-287). Status only: no data and no tokens cross to the renderer. */
+export const SyncStatus = z
+  .object({
+    /** `off` while signed out or not joined. */
+    state: z.enum(['off', 'idle', 'syncing', 'offline', 'error']),
+    /** When the last sync finished without an error, in ms since the epoch. */
+    lastSyncedAt: z.number().nullable(),
+    /** Changes on this computer that are not in the cloud yet. */
+    pending: z.number(),
+    error: z.enum(['NETWORK', 'AUTH', 'QUOTA', 'BUSY', 'FAILED']).nullable(),
+    /** Which limit of the plan is full, with its value. */
+    quota: z.object({ limit: z.string(), max: z.number() }).nullable(),
+  })
+  .strict()
+export type SyncStatus = z.infer<typeof SyncStatus>
+const SyncError = z.enum(['NETWORK', 'AUTH', 'QUOTA', 'BUSY', 'FAILED', 'NOT_SIGNED_IN'])
+export const SyncJoinResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), status: SyncStatus }).strict(),
+  z.object({ ok: z.literal(false), error: SyncError, status: SyncStatus }).strict(),
+])
+export type SyncJoinResult = z.infer<typeof SyncJoinResult>
+/** How much of the plan's sync storage is used. */
+export const SyncUsageResult = z.discriminatedUnion('ok', [
+  z
+    .object({
+      ok: z.literal(true),
+      items: z.number(),
+      bytes: z.number(),
+      recordingBytes: z.number(),
+      limits: z.object({ items: z.number(), bytes: z.number(), recordingBytes: z.number() }),
+    })
+    .strict(),
+  z.object({ ok: z.literal(false), error: SyncError }).strict(),
+])
+export type SyncUsageResult = z.infer<typeof SyncUsageResult>
+/** The practice recordings on this computer: what turning on recording sync would upload. */
+export const SyncRecordingsInfo = z.object({ count: z.number(), bytes: z.number() }).strict()
+export type SyncRecordingsInfo = z.infer<typeof SyncRecordingsInfo>
+export const SyncEraseResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true) }).strict(),
+  z.object({ ok: z.literal(false), error: SyncError }).strict(),
+])
+export type SyncEraseResult = z.infer<typeof SyncEraseResult>
+export const EngclawErrorCode = z.enum([
+  'NOT_CONFIGURED',
+  'SECURE_STORAGE_UNAVAILABLE',
+  'BUSY',
+  'CANCELLED',
+  'TIMEOUT',
+  'PORT_UNAVAILABLE',
+  'DENIED',
+  'NETWORK',
+  'SESSION_EXPIRED',
+  'SERVER',
+  /** Account form: wrong email or password (Cognito does not say which). */
+  'BAD_CREDENTIALS',
+  'UNCONFIRMED',
+  'ACCOUNT_EXISTS',
+  /** The address already signs in with Google. */
+  'USE_GOOGLE',
+  'WEAK_PASSWORD',
+  'CODE_WRONG',
+  'CODE_EXPIRED',
+  'TOO_MANY',
+  'INVALID_INPUT',
+])
+export type EngclawErrorCode = z.infer<typeof EngclawErrorCode>
+export const EngclawResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), status: EngclawStatus }),
+  z.object({ ok: z.literal(false), code: EngclawErrorCode, status: EngclawStatus }),
+])
+export type EngclawResult = z.infer<typeof EngclawResult>
+
+const EngclawEmail = z
+  .string()
+  .trim()
+  .min(3)
+  .max(254)
+  .regex(/^[^\s@]+@[^\s@]+$/)
+const EngclawPassword = z.string().min(1).max(256)
+const EngclawCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/)
+export const EngclawSignInPasswordRequest = z
+  .object({ email: EngclawEmail, password: EngclawPassword })
+  .strict()
+export const EngclawEmailRequest = z.object({ email: EngclawEmail }).strict()
+export const EngclawConfirmRequest = z
+  .object({ email: EngclawEmail, code: EngclawCode, password: EngclawPassword })
+  .strict()
+/** What the account form does next after a step: show the code box, the new-password box, or finish. */
+export const EngclawFlowResult = z.discriminatedUnion('ok', [
+  z.object({
+    ok: z.literal(true),
+    next: z.enum(['signed-in', 'confirm', 'reset', 'sign-in']),
+    status: EngclawStatus,
+  }),
+  z.object({ ok: z.literal(false), code: EngclawErrorCode, status: EngclawStatus }),
+])
+export type EngclawFlowResult = z.infer<typeof EngclawFlowResult>
+
 export const AgentErrorCode = z.enum([
   'NO_PROVIDER',
   'AUTH_EXPIRED',
   'RATE_LIMIT',
+  /** Engclaw AI: the plan's token allowance is used up (the reset time is the detail). */
+  'QUOTA_EXCEEDED',
+  /** Engclaw AI: the service cannot take the request right now. */
+  'UNAVAILABLE',
   'NETWORK',
   'TIMEOUT',
   'SERVER',
@@ -1532,7 +1666,14 @@ export type StarPromptState = z.infer<typeof StarPromptState>
 export const PronunciationGuideLanguage = z.union([z.literal('auto'), LocaleTag])
 export type PronunciationGuideLanguage = z.infer<typeof PronunciationGuideLanguage>
 
-export const OnboardingStepId = z.enum(['languages', 'models', 'dictionary', 'quick', 'provider'])
+export const OnboardingStepId = z.enum([
+  'account',
+  'languages',
+  'models',
+  'dictionary',
+  'quick',
+  'provider',
+])
 export type OnboardingStepId = z.infer<typeof OnboardingStepId>
 
 /** First-run setup. A new profile sees every step; an upgraded one only what needs action. */
@@ -1559,6 +1700,8 @@ export const AppSettings = z.object({
   silenceAutoStop: z.boolean().default(true),
   /** Check GitHub releases for a newer version on launch. */
   checkForUpdates: z.boolean().default(true),
+  /** Which provider the AI features use while signed in: Engclaw AI (default) or the saved custom one. */
+  llmSource: LlmSource.default('engclaw'),
   /** Colour theme: follow the OS, or force light/dark. */
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   /** Flashcards: new cards introduced per study day. */
@@ -1577,6 +1720,8 @@ export const AppSettings = z.object({
   grammarFeedback: z.boolean().default(true),
   /** Translate: keep recent translations and corrections on this computer. */
   saveTranslations: z.boolean().default(true),
+  /** Cloud sync: upload this computer's practice recordings, and download those of other computers (ENGC-287). */
+  syncRecordings: z.boolean().default(false),
   /** Friendly "star us on GitHub" reminder: how often it was shown and whether it is finished. */
   starPrompt: StarPromptState.default({ done: false, moments: 0, shown: 0, lastShownAt: 0 }),
 })
@@ -1609,7 +1754,15 @@ export const SentenceTranslationResult = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(true), text: z.string().min(1).max(5000) }),
   z.object({
     ok: z.literal(false),
-    code: z.enum(['NO_PROVIDER', 'UNAUTHORIZED', 'RATE_LIMIT', 'TIMEOUT', 'FAILED']),
+    code: z.enum([
+      'NO_PROVIDER',
+      'UNAUTHORIZED',
+      'RATE_LIMIT',
+      'QUOTA',
+      'UNAVAILABLE',
+      'TIMEOUT',
+      'FAILED',
+    ]),
   }),
 ])
 export type SentenceTranslationResult = z.infer<typeof SentenceTranslationResult>
@@ -1679,6 +1832,8 @@ export const TranslateErrorCode = z.enum([
   'QUOTA',
   'TIMEOUT',
   'CANCELLED',
+  /** The reply stopped at a token limit before it was complete. */
+  'CUT_OFF',
   'FAILED',
 ])
 export type TranslateErrorCode = z.infer<typeof TranslateErrorCode>
@@ -2170,6 +2325,24 @@ export const IPC = {
   llmSave: 'llm:save',
   llmTest: 'llm:test',
   llmRemove: 'llm:remove',
+  engclawStatus: 'engclaw:status',
+  engclawSignIn: 'engclaw:signIn',
+  engclawCancelSignIn: 'engclaw:cancelSignIn',
+  engclawSignOut: 'engclaw:signOut',
+  engclawRefresh: 'engclaw:refresh',
+  engclawSignInPassword: 'engclaw:signInPassword',
+  engclawSignUp: 'engclaw:signUp',
+  engclawConfirmSignUp: 'engclaw:confirmSignUp',
+  engclawResendCode: 'engclaw:resendCode',
+  engclawForgotPassword: 'engclaw:forgotPassword',
+  engclawResetPassword: 'engclaw:resetPassword',
+  syncStatus: 'sync:status',
+  syncNow: 'sync:now',
+  syncJoin: 'sync:join',
+  syncUsage: 'sync:usage',
+  syncRecordings: 'sync:recordings',
+  syncEraseCloud: 'sync:eraseCloud',
+  syncChanged: 'sync:changed',
   agentSend: 'agent:send',
   agentCancel: 'agent:cancel',
   agentMessages: 'agent:messages',
@@ -2394,6 +2567,35 @@ export const invokeChannels = {
   /** Lists `/models` on the draft settings; secrets stay in main. */
   [IPC.llmTest]: { request: LlmProviderTestRequest, response: LlmTestResult },
   [IPC.llmRemove]: { request: noArgs, response: LlmProviderStatus },
+  [IPC.engclawStatus]: { request: noArgs, response: EngclawStatus },
+  /** Opens the system browser at the Engclaw login; resolves when sign-in ends. */
+  [IPC.engclawSignIn]: { request: noArgs, response: EngclawResult },
+  [IPC.engclawCancelSignIn]: { request: noArgs, response: EngclawStatus },
+  [IPC.engclawSignOut]: { request: noArgs, response: EngclawStatus },
+  /** Renews the session and the entitlements. */
+  [IPC.engclawRefresh]: { request: noArgs, response: EngclawResult },
+  /** Email and password through SRP in the main process; the password is never stored or logged. */
+  [IPC.engclawSignInPassword]: {
+    request: EngclawSignInPasswordRequest,
+    response: EngclawFlowResult,
+  },
+  [IPC.engclawSignUp]: { request: EngclawSignInPasswordRequest, response: EngclawFlowResult },
+  /** Confirms the address with the emailed code, then signs in with the same password. */
+  [IPC.engclawConfirmSignUp]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
+  [IPC.engclawResendCode]: { request: EngclawEmailRequest, response: EngclawFlowResult },
+  [IPC.engclawForgotPassword]: { request: EngclawEmailRequest, response: EngclawFlowResult },
+  /** Sets the new password with the emailed code, then signs in. */
+  [IPC.engclawResetPassword]: { request: EngclawConfirmRequest, response: EngclawFlowResult },
+  [IPC.syncStatus]: { request: noArgs, response: SyncStatus },
+  /** Counts of what the account holds and what this computer holds, for "Combine them?". Changes nothing. */
+  /** Combines this computer with the account (after a backup) and starts syncing. Never removes data here. */
+  [IPC.syncJoin]: { request: noArgs, response: SyncJoinResult },
+  [IPC.syncUsage]: { request: noArgs, response: SyncUsageResult },
+  [IPC.syncRecordings]: { request: noArgs, response: SyncRecordingsInfo },
+  /** Deletes the copy in the account (entities and recordings). Nothing is deleted on this computer. */
+  [IPC.syncEraseCloud]: { request: noArgs, response: SyncEraseResult },
+  /** Runs a sync now and answers when it is over. */
+  [IPC.syncNow]: { request: noArgs, response: SyncStatus },
   /** Starts a streamed reply; deltas arrive on `agent:event`. Refuses (BUSY) while one is running. */
   [IPC.agentSend]: { request: AgentSendRequest, response: AgentSendResult },
   [IPC.agentCancel]: { request: AgentCancelRequest, response: z.null() },
@@ -2493,6 +2695,7 @@ export const invokeChannels = {
 export const eventChannels = {
   [IPC.dictionaryPackProgress]: ModelProgress,
   [IPC.quickAccessChanged]: QuickAccessState,
+  [IPC.syncChanged]: SyncStatus,
   [IPC.appNavigate]: AppNavigateEvent,
   [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
@@ -2650,6 +2853,28 @@ export interface EngclawApi {
     save(req: LlmProviderSaveRequest): Promise<LlmSaveResult>
     test(req: LlmProviderTestRequest): Promise<LlmTestResult>
     remove(): Promise<LlmProviderStatus>
+  }
+  engclaw: {
+    status(): Promise<EngclawStatus>
+    signIn(): Promise<EngclawResult>
+    cancelSignIn(): Promise<EngclawStatus>
+    signOut(): Promise<EngclawStatus>
+    refresh(): Promise<EngclawResult>
+    signInPassword(req: z.infer<typeof EngclawSignInPasswordRequest>): Promise<EngclawFlowResult>
+    signUp(req: z.infer<typeof EngclawSignInPasswordRequest>): Promise<EngclawFlowResult>
+    confirmSignUp(req: z.infer<typeof EngclawConfirmRequest>): Promise<EngclawFlowResult>
+    resendCode(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
+    forgotPassword(req: z.infer<typeof EngclawEmailRequest>): Promise<EngclawFlowResult>
+    resetPassword(req: z.infer<typeof EngclawConfirmRequest>): Promise<EngclawFlowResult>
+  }
+  sync: {
+    status(): Promise<SyncStatus>
+    syncNow(): Promise<SyncStatus>
+    join(): Promise<SyncJoinResult>
+    usage(): Promise<SyncUsageResult>
+    recordings(): Promise<SyncRecordingsInfo>
+    eraseCloud(): Promise<SyncEraseResult>
+    onChanged(cb: (status: SyncStatus) => void): () => void
   }
   agent: {
     send(req: AgentSendRequest): Promise<AgentSendResult>

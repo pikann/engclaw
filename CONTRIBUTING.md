@@ -34,6 +34,10 @@ bun run test:e2e     # Playwright end-to-end tests (see below)
 bun run license:check
 ```
 
+### Engclaw account (optional)
+
+Signing in to an Engclaw account needs the cloud address, which a plain dev run does not have ("Signing in is not available in this build"). Copy `.env.example` to `.env` (git-ignored) in the repository root or in `apps/desktop`; fill in the staging values. `bun run dev` reads `ENGCLAW_*` lines from it, a real environment variable wins over the file, and a packaged build never reads the file (the release workflow bakes `ENGCLAW_CLIENT_ID` and `ENGCLAW_USER_POOL_ID` in from repository variables).
+
 Before opening a PR, `lint`, `typecheck` and `test` must pass. CI also runs `license:check` and a package build.
 
 ### End-to-end tests

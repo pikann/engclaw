@@ -118,7 +118,9 @@
     "failed": "Terjemahan gagal. Coba lagi.",
     "providerHint": "Saat aktif, mengirim subjudul yang ditampilkan ke penyedia AI yang Anda atur.",
     "toggle": "Terjemahan",
-    "sameLanguage": "Subjudul ini sudah dalam bahasa antarmuka."
+    "sameLanguage": "Subjudul ini sudah dalam bahasa antarmuka.",
+    "quota": "Kuota Engclaw AI Anda habis untuk saat ini. Periksa paket Anda atau gunakan penyedia sendiri.",
+    "unavailable": "Engclaw AI sedang tidak tersedia. Coba lagi sebentar lagi."
   },
   "voice": {
     "label": "Suara latihan (Inggris)",
@@ -275,14 +277,23 @@
         "SERVER": "Penyedia mengembalikan kesalahan. Coba lagi nanti.",
         "BAD_RESPONSE": "Server menjawab, tetapi bukan seperti API yang kompatibel dengan OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Sistem ini tidak dapat mengenkripsi rahasia, sehingga kunci dan header tidak dapat disimpan."
+      },
+      "engclaw": {
+        "title": "Gunakan Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Percakapan, Tanya agen, terjemahan, dan tata bahasa memakai Engclaw AI. Penyedia Anda sendiri tetap tersimpan.",
+        "off": "Aktifkan untuk memakai Engclaw AI. Sampai saat itu, penyedia Anda sendiri yang dipakai.",
+        "signedOutBody": "Masuk untuk memakai Engclaw AI tanpa menyiapkan penyedia sendiri.",
+        "kept": "Pengaturan penyedia Anda sendiri tetap tersimpan. Matikan Engclaw AI di atas untuk melihat dan memakainya.",
+        "signIn": "Masuk"
       }
     },
     "privacy": "Privasi",
     "licenses": "Lisensi",
     "privacyPage": {
-      "intro": "Engclaw tidak memiliki akun, telemetri, maupun analitik. Rekaman, riwayat, dan pengaturan Anda tetap di komputer ini.",
+      "intro": "Berlatih tidak perlu akun, dan Engclaw tidak memiliki telemetri atau analitik. Rekaman, riwayat, dan pengaturan Anda tetap di komputer ini kecuali Anda masuk dan menyinkronkannya.",
       "localTitle": "Tetap di perangkat Anda",
-      "localBody": "Pengenalan ucapan, penilaian pelafalan, dan teks-ke-ucapan berjalan secara lokal. Audio Anda tidak pernah diunggah.",
+      "localBody": "Pengenalan ucapan, penilaian pelafalan, dan teks-ke-ucapan berjalan secara lokal. Audio Anda tidak diunggah kecuali Anda mengaktifkan sinkronisasi rekaman.",
       "leavesTitle": "Apa yang dapat keluar dari perangkat Anda",
       "leavesHint": "Hanya koneksi ini yang dibuat, dan hanya untuk alasan yang disebutkan.",
       "hf": "Hugging Face",
@@ -295,6 +306,8 @@
       "wikimediaBody": "Mengambil ilustrasi kata di kamus. Matikan di Umum > Ilustrasi kamus.",
       "llm": "Penyedia AI yang Anda atur",
       "llmBody": "Pesan percakapan dikirim ke penyedia AI yang Anda atur. Terjemahkan mengirim teks dan konteks yang Anda jalankan ke penyedia itu, dan tidak ada sebelum dijalankan. Jika terjemahan di Shadowing diaktifkan, takarir yang tampil juga dikirim.",
+      "engclaw": "Akun Engclaw",
+      "engclawBody": "Hanya jika Anda masuk. Sinkronisasi menyimpan kartu, hasil dan kalimat latihan, progres permainan, percakapan dengan pelatih, terjemahan tersimpan, dan beberapa preferensi di akun Anda, serta rekaman hanya jika Anda mengaktifkannya. Dengan Engclaw AI, teks percakapan, ringkasan pelafalan, dan kalimat untuk diterjemahkan dikirim ke Engclaw dan Amazon Bedrock, yang dapat memprosesnya di wilayah mana pun; kami menyimpan jumlah token, tidak pernah teksnya.",
       "deleteTitle": "Kendali ada pada Anda",
       "deleteBody": "Anda dapat menghapus semua yang disimpan Engclaw di Data Anda kapan saja."
     },
@@ -305,7 +318,10 @@
     },
     "setup": "Penyiapan",
     "setupHint": "Pilih lagi bahasa dan model ucapan.",
-    "setupRun": "Jalankan penyiapan lagi"
+    "setupRun": "Jalankan penyiapan lagi",
+    "deleteCloud": "Hapus juga salinan di akun saya",
+    "deleteCloudHint": "Menghapus data tersinkron dan rekaman dari akun Anda. Komputer yang masih menyimpan data ini akan mengirimnya lagi saat sinkronisasi berikutnya.",
+    "deleteSignedIn": "Anda juga akan keluar dari akun Engclaw di komputer ini."
   },
   "ds": {
     "scoreRing": "Skor {{score}} dari 100",
@@ -715,6 +731,7 @@
     "onboarding": {
       "steps": "Langkah penyiapan",
       "step": {
+        "account": "Akun",
         "languages": "Bahasa",
         "models": "Model ucapan",
         "dictionary": "Kamus",
@@ -799,6 +816,7 @@
         "body": "Anda dapat mengubah semua ini di Pengaturan.",
         "home": "Ke Beranda",
         "row": {
+          "account": "Akun",
           "app": "Bahasa aplikasi",
           "learn": "Bahasa yang dipelajari",
           "models": "Model ucapan",
@@ -813,6 +831,12 @@
           "one": "{{name}} (bawaan)",
           "more": "{{name}} (bawaan), ditambah {{n}} lagi"
         }
+      },
+      "account": {
+        "title": "Masuk untuk menyinkronkan data Anda",
+        "body": "Opsional. Data Anda disimpan di akun dan tersedia di perangkat Anda yang lain. Anda dapat melewatinya dan masuk nanti di Pengaturan.",
+        "signedTitle": "Anda sudah masuk",
+        "signedBody": "Data Anda akan disimpan di akun dan tersedia di perangkat Anda yang lain."
       }
     }
   },
@@ -1045,6 +1069,7 @@
         "create_other": "Buat set dengan {{count}} kartu",
         "noProvider": "Siapkan penyedia AI untuk membuat set dengan AI.",
         "badOutput": "Saran tidak dapat dibaca. Coba lagi.",
+        "cutOff": "Kartunya terlalu banyak untuk ditulis sekaligus. Pilih lebih sedikit kartu lalu coba lagi.",
         "refused": "Penyedia AI tidak mau membuat set tentang topik ini. Coba topik lain."
       },
       "play": {
@@ -1161,7 +1186,9 @@
       "TOOL_ROUND_LIMIT": "Asisten macet. Coba lagi.",
       "BUSY": "Masih menjawab pesan terakhir.",
       "NOT_FOUND": "Percakapan itu sudah tidak ada.",
-      "FAILED": "Terjadi kesalahan. Coba lagi."
+      "FAILED": "Terjadi kesalahan. Coba lagi.",
+      "QUOTA_EXCEEDED": "Kuota Engclaw AI Anda habis untuk saat ini. Kuota diperbarui pada reset paket berikutnya, atau beralih ke penyedia Anda sendiri di pengaturan.",
+      "UNAVAILABLE": "Engclaw AI sedang sibuk atau tidak tersedia. Coba lagi sebentar lagi."
     },
     "feedbackOffTitle": "Masukan pelafalan nonaktif",
     "feedbackOffBody": "Anda bisa terus berbicara. Unduh model pelafalan untuk mendapatkan masukan.",
@@ -1235,6 +1262,7 @@
         "RATE_LIMIT": "Penyedia AI sedang sibuk. Tunggu sebentar.",
         "QUOTA": "Penggunaan AI Anda untuk saat ini sudah habis.",
         "TIMEOUT": "Penyedia AI terlalu lama merespons.",
+        "CUT_OFF": "Jawaban AI terlalu panjang untuk diselesaikan.",
         "FAILED": "Terjadi kesalahan."
       },
       "good": "Sudah bagus",
@@ -1475,6 +1503,8 @@
       "quotaBody": "Kuota habis untuk saat ini. Periksa paket Anda atau pilih penyedia lain.",
       "timeoutTitle": "Penyedia AI terlalu lama",
       "timeoutBody": "Tidak ada yang hilang. Coba lagi.",
+      "cutOffTitle": "Jawaban terlalu panjang",
+      "cutOffBody": "AI tidak bisa menyelesaikan jawabannya sekaligus. Minta lebih sedikit setiap kali.",
       "failedTitle": "Tidak berhasil",
       "failedBody": "Penyedia AI tidak dapat menjawab. Coba lagi.",
       "tooLongTitle": "Teks terlalu panjang untuk dianalisis",
@@ -1598,6 +1628,117 @@
       "dictation.nextBlank": "Kolom kosong berikutnya",
       "app.shortcuts": "Pintasan keyboard",
       "translate.analyze": "Analisis"
+    }
+  },
+  "account": {
+    "title": "Akun Engclaw",
+    "intro": "Opsional. Semua fitur Engclaw berfungsi tanpa akun.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "newPassword": "Kata sandi baru",
+    "rulesTitle": "Kata sandi Anda memerlukan",
+    "rule": {
+      "length": "8 karakter atau lebih",
+      "lower": "huruf kecil",
+      "upper": "huruf besar",
+      "digit": "angka",
+      "symbol": "simbol, seperti ! atau ?"
+    },
+    "met": "terpenuhi",
+    "code": "Kode",
+    "codeHint": "Masukkan kode 6 digit yang kami kirim ke {{email}}.",
+    "showPassword": "Tampilkan kata sandi",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "sendCode": "Kirim kode",
+    "resendCode": "Kirim kode baru",
+    "confirm": "Konfirmasi",
+    "setPassword": "Atur kata sandi",
+    "forgot": "Lupa kata sandi?",
+    "haveAccount": "Sudah punya akun? Masuk",
+    "noAccount": "Baru di Engclaw? Buat akun",
+    "google": "Lanjutkan dengan Google",
+    "or": "atau dengan email",
+    "browserWaiting": "Selesaikan proses masuk di browser Anda.",
+    "signedInAs": "Masuk sebagai {{email}}",
+    "signOut": "Keluar",
+    "plan": "Paket: {{plan}}",
+    "titleSignIn": "Masuk ke Engclaw",
+    "titleSignUp": "Buat akun Engclaw Anda",
+    "titleConfirm": "Periksa email Anda",
+    "titleForgot": "Atur ulang kata sandi",
+    "titleReset": "Pilih kata sandi baru",
+    "hintForgot": "Kami akan mengirim kode lewat email untuk mengatur kata sandi baru.",
+    "error": {
+      "BAD_CREDENTIALS": "Email atau kata sandi salah.",
+      "UNCONFIRMED": "Email ini belum dikonfirmasi. Kami bisa mengirim kode baru.",
+      "ACCOUNT_EXISTS": "Akun dengan email ini sudah ada. Silakan masuk.",
+      "USE_GOOGLE": "Email ini sudah masuk dengan Google. Lanjutkan dengan Google.",
+      "WEAK_PASSWORD": "Pilih kata sandi yang lebih kuat: minimal 8 karakter dengan huruf besar dan kecil, angka, dan simbol.",
+      "CODE_WRONG": "Kode tidak benar. Periksa email lalu coba lagi.",
+      "CODE_EXPIRED": "Kode sudah kedaluwarsa. Kirim kode baru.",
+      "TOO_MANY": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+      "INVALID_INPUT": "Periksa alamat email lalu coba lagi.",
+      "NETWORK": "Tidak dapat menjangkau Engclaw. Periksa koneksi Anda lalu coba lagi.",
+      "SECURE_STORAGE_UNAVAILABLE": "Komputer ini tidak dapat menyimpan data masuk dengan aman, sehingga fitur masuk dimatikan.",
+      "NOT_CONFIGURED": "Fitur masuk tidak tersedia di versi ini.",
+      "BUSY": "Proses masuk lain sedang berlangsung.",
+      "PORT_UNAVAILABLE": "Engclaw tidak dapat membuka port masuknya. Tutup salinan Engclaw lainnya lalu coba lagi.",
+      "DENIED": "Proses masuk tidak selesai. Coba lagi.",
+      "SESSION_EXPIRED": "Sesi Anda berakhir. Silakan masuk lagi.",
+      "SERVER": "Terjadi masalah di pihak kami. Coba lagi sebentar lagi.",
+      "required": "Isi kolom ini."
+    },
+    "signOutHint": "Keluar akan menghentikan sinkronisasi di komputer ini. Data Anda tetap ada di sini dan di akun Anda.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Penggunaan AI bulan ini",
+      "used": "{{percent}}% terpakai",
+      "details": "Lihat detail",
+      "resets": "Direset pada {{date}}",
+      "empty": "Anda sudah memakai semua token AI periode ini. Tingkatkan paket untuk mendapat lebih banyak, atau tunggu hingga direset.",
+      "low": "Token AI Anda hampir habis."
+    },
+    "renews": "Diperpanjang pada {{date}}",
+    "ends": "Berakhir pada {{date}}",
+    "pastDue": "Pembayaran terakhir Anda tidak berhasil. Perbarui metode pembayaran agar paket Anda tetap aktif.",
+    "upgrade": "Tingkatkan",
+    "manage": "Kelola akun",
+    "planTitle": "Paket dan penggunaan",
+    "timesFree": "{{times}}× pemakaian AI paket Gratis"
+  },
+  "sync": {
+    "title": "Sinkronisasi",
+    "now": "Sinkronkan sekarang",
+    "syncing": "Menyinkronkan…",
+    "upToDate": "Terbaru",
+    "waiting": "Menunggu dikirim: {{count}}",
+    "offline": "Offline. Perubahan Anda disimpan dan dikirim saat kembali online.",
+    "lastSynced": "Terakhir disinkronkan {{time}}",
+    "never": "Belum disinkronkan",
+    "error": {
+      "AUTH": "Masuk lagi untuk terus menyinkronkan.",
+      "QUOTA": "Penyimpanan sinkronisasi paket Anda penuh. Perubahan tetap di komputer ini sampai ada ruang.",
+      "BUSY": "Sinkronisasi sedang sibuk. Akan dicoba lagi sebentar lagi.",
+      "FAILED": "Sinkronisasi mengalami masalah. Akan dicoba lagi sebentar lagi.",
+      "NETWORK": "Tidak dapat menjangkau akun Anda. Periksa koneksi dan coba lagi."
+    },
+    "usage": "Menggunakan {{items}} dari {{maxItems}} item dan {{bytes}} dari {{maxBytes}} penyimpanan.",
+    "whatTitle": "Yang disinkronkan",
+    "what": "Kartu dan set, hasil latihan dan kalimat yang dilatih, kemajuan permainan, percakapan pelatih dan terjemahan tersimpan, serta beberapa preferensi seperti bahasa, tema, dan batas harian.",
+    "notSynced": "Tidak disinkronkan: model suara, kamus, penyedia AI Anda beserta kuncinya, dan pengaturan milik komputer ini.",
+    "privacy": "Data tersinkron Anda disimpan di akun Engclaw, terenkripsi saat transit dan saat disimpan. Tidak dienkripsi ujung ke ujung.",
+    "recordings": "Sinkronkan rekaman latihan",
+    "recordingsHint": "Mengunggah rekaman Anda (maksimal 5 MB per rekaman) agar komputer lain dapat memutarnya. Komputer ini memiliki {{size}} rekaman. Nonaktif secara default.",
+    "starting": "Menyiapkan sinkronisasi…",
+    "footer": {
+      "ok": "Tersinkron",
+      "offline": "Sinkronisasi offline",
+      "error": "Sinkronisasi perlu perhatian"
     }
   }
 }

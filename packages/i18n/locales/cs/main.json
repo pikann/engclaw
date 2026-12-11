@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw stále běží",
     "closedBody": "Otevřete nebo ukončete ho z ikony na liště nabídek nebo v oznamovací oblasti.",
     "ok": "Rozumím"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Jste přihlášeni",
+      "body": "Váš účet Engclaw je připojen. Tuto kartu můžete zavřít a vrátit se do aplikace."
+    },
+    "notFinished": {
+      "title": "Přihlášení nebylo dokončeno",
+      "body": "Nic se nezměnilo. Vraťte se do Engclaw a zkuste to znovu. Tuto kartu můžete zavřít."
+    },
+    "failed": {
+      "title": "Přihlášení se nezdařilo",
+      "body": "Vraťte se do Engclaw a začněte přihlášení znovu. Tuto kartu můžete zavřít."
+    }
   }
 }

@@ -119,7 +119,9 @@
     "failed": "Översättningen misslyckades. Försök igen.",
     "providerHint": "När den är på skickas den visade undertexten till din konfigurerade AI-leverantör.",
     "toggle": "Översättning",
-    "sameLanguage": "Den här undertexten är redan på gränssnittets språk."
+    "sameLanguage": "Den här undertexten är redan på gränssnittets språk.",
+    "quota": "Din Engclaw AI-kvot är slut för tillfället. Kontrollera din plan eller använd din egen leverantör.",
+    "unavailable": "Engclaw AI är otillgänglig just nu. Försök igen om en stund."
   },
   "voice": {
     "label": "Övningsröst (engelska)",
@@ -279,14 +281,23 @@
         "SERVER": "Leverantören returnerade ett fel. Försök igen senare.",
         "BAD_RESPONSE": "Servern svarade, men inte som ett OpenAI-kompatibelt API.",
         "SECURE_STORAGE_UNAVAILABLE": "Det här systemet kan inte kryptera hemligheter, så nycklar och rubriker kan inte sparas."
+      },
+      "engclaw": {
+        "title": "Använd Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Samtal, Fråga agenten, översättning och grammatik använder Engclaw AI. Din egen leverantör sparas.",
+        "off": "Slå på för att använda Engclaw AI. Tills dess används din egen leverantör.",
+        "signedOutBody": "Logga in för att använda Engclaw AI utan att ställa in en egen leverantör.",
+        "kept": "Inställningarna för din egen leverantör sparas. Stäng av Engclaw AI ovan för att se och använda dem.",
+        "signIn": "Logga in"
       }
     },
     "privacy": "Integritet",
     "licenses": "Licenser",
     "privacyPage": {
-      "intro": "Engclaw har inga konton och ingen telemetri eller analys. Dina inspelningar, din historik och dina inställningar stannar på den här datorn.",
+      "intro": "Att öva kräver inget konto, och Engclaw har ingen telemetri eller analys. Dina inspelningar, historik och inställningar stannar på den här datorn om du inte loggar in och synkroniserar dem.",
       "localTitle": "Stannar på din enhet",
-      "localBody": "Taligenkänning, uttalsbedömning och talsyntes körs lokalt. Ditt ljud laddas aldrig upp.",
+      "localBody": "Taligenkänning, uttalsbedömning och talsyntes körs lokalt. Ditt ljud laddas inte upp om du inte slår på synkronisering av inspelningar.",
       "leavesTitle": "Vad som kan lämna din enhet",
       "leavesHint": "Bara de här anslutningarna görs, och bara av den angivna anledningen.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Hämtar ordillustrationer i ordboken. Stäng av under Allmänt > Ordboksillustrationer.",
       "llm": "AI-leverantör som du konfigurerar",
       "llmBody": "Samtalsmeddelanden går till den AI-leverantör du ställer in. Översätt skickar texten och sammanhanget du kör till den leverantören, och inget innan dess. Slår du på översättning i Shadowing skickas även den visade undertexten.",
+      "engclaw": "Engclaw-konto",
+      "engclawBody": "Bara om du loggar in. Synkroniseringen sparar kort, övningsresultat och meningar, spelframsteg, samtal med coachen, sparade översättningar och några inställningar i ditt konto, och inspelningar bara om du slår på det. Med Engclaw AI skickas samtalstext, uttalssammanfattning och meningar att översätta till Engclaw och Amazon Bedrock, som kan behandla dem i vilken som helst av sina regioner; vi sparar antal tokens, aldrig texten.",
       "deleteTitle": "Du har kontrollen",
       "deleteBody": "Du kan när som helst radera allt Engclaw lagrar under Dina data."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Konfiguration",
     "setupHint": "Välj språk och talmodeller igen.",
-    "setupRun": "Kör konfigurationen igen"
+    "setupRun": "Kör konfigurationen igen",
+    "deleteCloud": "Ta även bort kopian i mitt konto",
+    "deleteCloudHint": "Tar bort dina synkade data och inspelningar från ditt konto. En dator som fortfarande har data skickar dem igen vid nästa synkning.",
+    "deleteSignedIn": "Du loggas också ut från ditt Engclaw-konto på den här datorn."
   },
   "ds": {
     "scoreRing": "Poäng {{score}} av 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Konfigurationssteg",
       "step": {
+        "account": "Konto",
         "languages": "Språk",
         "models": "Talmodeller",
         "dictionary": "Ordböcker",
@@ -804,6 +821,7 @@
         "body": "Du kan ändra allt det här i Inställningar.",
         "home": "Gå till Hem",
         "row": {
+          "account": "Konto",
           "app": "Appens språk",
           "learn": "Inlärning",
           "models": "Talmodeller",
@@ -818,6 +836,12 @@
           "one": "{{name}} (standard)",
           "more": "{{name}} (standard), plus {{n}} till"
         }
+      },
+      "account": {
+        "title": "Logga in för att synkronisera dina data",
+        "body": "Valfritt. Dina data sparas på ditt konto och är tillgängliga på dina andra enheter. Du kan hoppa över och logga in senare i Inställningar.",
+        "signedTitle": "Du är inloggad",
+        "signedBody": "Dina data sparas på ditt konto och är tillgängliga på dina andra enheter."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Skapa samling med {{count}} kort",
         "noProvider": "Ställ in en AI-leverantör för att skapa samlingar med AI.",
         "badOutput": "Förslagen kunde inte läsas. Försök igen.",
+        "cutOff": "Det var för många kort att skriva på en gång. Välj färre kort och försök igen.",
         "refused": "AI-leverantören ville inte skapa en samling om det här ämnet. Prova ett annat ämne."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Assistenten fastnade. Försök igen.",
       "BUSY": "Svarar fortfarande på det senaste meddelandet.",
       "NOT_FOUND": "Samtalet finns inte längre.",
-      "FAILED": "Något gick fel. Försök igen."
+      "FAILED": "Något gick fel. Försök igen.",
+      "QUOTA_EXCEEDED": "Din Engclaw AI-kvot är slut för tillfället. Den förnyas vid nästa nollställning av din plan, eller byt till din egen leverantör i inställningarna.",
+      "UNAVAILABLE": "Engclaw AI är upptagen eller otillgänglig just nu. Försök igen om en stund."
     },
     "feedbackOffTitle": "Återkoppling på uttal är avstängd",
     "feedbackOffBody": "Du kan fortsätta prata. Ladda ner uttalsmodellerna för att få återkoppling.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "AI-leverantören är upptagen. Vänta en stund.",
         "QUOTA": "Din AI-användning är slut för tillfället.",
         "TIMEOUT": "AI-leverantören tog för lång tid på sig.",
+        "CUT_OFF": "AI:ns svar var för långt för att bli klart.",
         "FAILED": "Något gick fel."
       },
       "good": "Ser bra ut",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Det finns ingen kvot kvar just nu. Kontrollera ditt abonnemang eller välj en annan leverantör.",
       "timeoutTitle": "AI-leverantören tog för lång tid",
       "timeoutBody": "Inget gick förlorat. Försök igen.",
+      "cutOffTitle": "Svaret var för långt",
+      "cutOffBody": "AI:n kunde inte göra klart svaret på en gång. Be om mindre åt gången.",
       "failedTitle": "Det gick inte",
       "failedBody": "AI-leverantören kunde inte svara. Försök igen.",
       "tooLongTitle": "Texten är för lång för att analyseras",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Nästa lucka",
       "app.shortcuts": "Kortkommandon",
       "translate.analyze": "Analysera"
+    }
+  },
+  "account": {
+    "title": "Engclaw-konto",
+    "intro": "Valfritt. Allt i Engclaw fungerar utan konto.",
+    "email": "E-post",
+    "password": "Lösenord",
+    "newPassword": "Nytt lösenord",
+    "rulesTitle": "Lösenordet behöver",
+    "rule": {
+      "length": "minst 8 tecken",
+      "lower": "en liten bokstav",
+      "upper": "en stor bokstav",
+      "digit": "en siffra",
+      "symbol": "en symbol, till exempel ! eller ?"
+    },
+    "met": "uppfyllt",
+    "code": "Kod",
+    "codeHint": "Ange den 6-siffriga koden vi skickade till {{email}}.",
+    "showPassword": "Visa lösenord",
+    "signIn": "Logga in",
+    "signUp": "Skapa konto",
+    "sendCode": "Skicka kod",
+    "resendCode": "Skicka en ny kod",
+    "confirm": "Bekräfta",
+    "setPassword": "Ange lösenord",
+    "forgot": "Glömt lösenordet?",
+    "haveAccount": "Har du redan ett konto? Logga in",
+    "noAccount": "Ny på Engclaw? Skapa ett konto",
+    "google": "Fortsätt med Google",
+    "or": "eller med e-post",
+    "browserWaiting": "Slutför inloggningen i webbläsaren.",
+    "signedInAs": "Inloggad som {{email}}",
+    "signOut": "Logga ut",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Logga in på Engclaw",
+    "titleSignUp": "Skapa ditt Engclaw-konto",
+    "titleConfirm": "Kolla din e-post",
+    "titleForgot": "Återställ lösenordet",
+    "titleReset": "Välj ett nytt lösenord",
+    "hintForgot": "Vi skickar en kod till din e-post så att du kan ange ett nytt lösenord.",
+    "error": {
+      "BAD_CREDENTIALS": "Fel e-postadress eller lösenord.",
+      "UNCONFIRMED": "Den här e-postadressen är inte bekräftad än. Vi kan skicka en ny kod.",
+      "ACCOUNT_EXISTS": "Det finns redan ett konto med den här e-postadressen. Logga in i stället.",
+      "USE_GOOGLE": "Den här e-postadressen loggar redan in med Google. Fortsätt med Google.",
+      "WEAK_PASSWORD": "Välj ett starkare lösenord: minst 8 tecken med stora och små bokstäver, en siffra och en symbol.",
+      "CODE_WRONG": "Koden stämmer inte. Kontrollera e-posten och försök igen.",
+      "CODE_EXPIRED": "Koden har gått ut. Skicka en ny.",
+      "TOO_MANY": "För många försök. Vänta några minuter och försök igen.",
+      "INVALID_INPUT": "Kontrollera e-postadressen och försök igen.",
+      "NETWORK": "Det går inte att nå Engclaw. Kontrollera anslutningen och försök igen.",
+      "SECURE_STORAGE_UNAVAILABLE": "Den här datorn kan inte lagra inloggningsuppgifter säkert, så inloggning är avstängd.",
+      "NOT_CONFIGURED": "Inloggning är inte tillgänglig i den här versionen.",
+      "BUSY": "En annan inloggning pågår.",
+      "PORT_UNAVAILABLE": "Engclaw kunde inte öppna sin inloggningsport. Stäng andra kopior av Engclaw och försök igen.",
+      "DENIED": "Inloggningen slutfördes inte. Försök igen.",
+      "SESSION_EXPIRED": "Din session har tagit slut. Logga in igen.",
+      "SERVER": "Något gick fel hos oss. Försök igen om en stund.",
+      "required": "Fyll i det här fältet."
+    },
+    "signOutHint": "Utloggning stoppar synkningen på den här datorn. Dina data finns kvar här och i ditt konto.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI-användning den här månaden",
+      "used": "{{percent}} % använt",
+      "details": "Visa detaljer",
+      "resets": "Återställs {{date}}",
+      "empty": "Du har använt alla dina AI-tokens för den här perioden. Uppgradera för fler eller vänta på återställningen.",
+      "low": "Dina AI-tokens håller på att ta slut."
+    },
+    "renews": "Förnyas {{date}}",
+    "ends": "Slutar {{date}}",
+    "pastDue": "Din senaste betalning gick inte igenom. Uppdatera betalningsmetoden för att behålla din plan.",
+    "upgrade": "Uppgradera",
+    "manage": "Hantera konto",
+    "planTitle": "Plan och användning",
+    "timesFree": "{{times}}× gratisplanens AI-användning"
+  },
+  "sync": {
+    "title": "Synkning",
+    "now": "Synka nu",
+    "syncing": "Synkar …",
+    "upToDate": "Uppdaterad",
+    "waiting": "Väntar på att skickas: {{count}}",
+    "offline": "Offline. Dina ändringar sparas och skickas när du är online igen.",
+    "lastSynced": "Senast synkad {{time}}",
+    "never": "Inte synkad än",
+    "error": {
+      "AUTH": "Logga in igen för att fortsätta synka.",
+      "QUOTA": "Synklagringen i din plan är full. Ändringar blir kvar på den här datorn tills det finns plats.",
+      "BUSY": "Synkningen är upptagen just nu. Försöker igen snart.",
+      "FAILED": "Synkningen stötte på ett problem. Försöker igen snart.",
+      "NETWORK": "Det går inte att nå ditt konto. Kontrollera anslutningen och försök igen."
+    },
+    "usage": "Använder {{items}} av {{maxItems}} objekt och {{bytes}} av {{maxBytes}} lagring.",
+    "whatTitle": "Vad som synkas",
+    "what": "Flashcards och uppsättningar, övningsresultat och meningar du övat, spelframsteg, coachsamtal och sparade översättningar samt några inställningar som språk, tema och dagliga gränser.",
+    "notSynced": "Synkas inte: talmodeller, ordböcker, din AI-leverantör och dess nycklar samt inställningar som hör till den här datorn.",
+    "privacy": "Dina synkade data lagras i ditt Engclaw-konto, krypterade under överföring och vid lagring. De är inte end-to-end-krypterade.",
+    "recordings": "Synka övningsinspelningar",
+    "recordingsHint": "Laddar upp dina inspelningar (högst 5 MB var) så att dina andra datorer kan spela upp dem. Den här datorn har {{size}} inspelningar. Av som standard.",
+    "starting": "Förbereder synkning …",
+    "footer": {
+      "ok": "Synkad",
+      "offline": "Synkning offline",
+      "error": "Synkningen behöver uppmärksamhet"
     }
   }
 }

@@ -121,7 +121,9 @@
     "failed": "Překlad se nezdařil. Zkuste to znovu.",
     "providerHint": "Je-li zapnuto, zobrazený titulek se odesílá vámi nastavenému poskytovateli AI.",
     "toggle": "Překlad",
-    "sameLanguage": "Tento titulek je již v jazyce rozhraní."
+    "sameLanguage": "Tento titulek je již v jazyce rozhraní.",
+    "quota": "Zatím jste vyčerpali svůj limit Engclaw AI. Zkontrolujte svůj tarif nebo použijte vlastního poskytovatele.",
+    "unavailable": "Engclaw AI je teď nedostupná. Zkuste to za chvíli znovu."
   },
   "voice": {
     "label": "Hlas pro procvičování (angličtina)",
@@ -287,14 +289,23 @@
         "SERVER": "Poskytovatel vrátil chybu. Zkuste to později.",
         "BAD_RESPONSE": "Server odpověděl, ale ne jako API kompatibilní s OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Tento systém neumí šifrovat tajné údaje, proto nelze ukládat klíče a hlavičky."
+      },
+      "engclaw": {
+        "title": "Používat Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Konverzace, Zeptat se agenta, překlad a gramatika používají Engclaw AI. Váš vlastní poskytovatel zůstává uložen.",
+        "off": "Zapněte pro používání Engclaw AI. Do té doby se používá váš vlastní poskytovatel.",
+        "signedOutBody": "Přihlaste se a používejte Engclaw AI bez nastavování vlastního poskytovatele.",
+        "kept": "Nastavení vašeho vlastního poskytovatele zůstává uloženo. Vypněte nahoře Engclaw AI, abyste je viděli a používali.",
+        "signIn": "Přihlásit se"
       }
     },
     "privacy": "Soukromí",
     "licenses": "Licence",
     "privacyPage": {
-      "intro": "Engclaw nemá žádné účty, telemetrii ani analytiku. Vaše nahrávky, historie a nastavení zůstávají v tomto počítači.",
+      "intro": "K procvičování není potřeba účet a Engclaw nemá telemetrii ani analytiku. Vaše nahrávky, historie a nastavení zůstávají v tomto počítači, pokud se nepřihlásíte a nesynchronizujete je.",
       "localTitle": "Zůstává ve vašem zařízení",
-      "localBody": "Rozpoznávání řeči, hodnocení výslovnosti i syntéza řeči běží lokálně. Váš zvuk se nikdy nenahrává.",
+      "localBody": "Rozpoznávání řeči, hodnocení výslovnosti i syntéza řeči běží lokálně. Váš zvuk se nenahrává na server, pokud nezapnete synchronizaci nahrávek.",
       "leavesTitle": "Co může zařízení opustit",
       "leavesHint": "Vytvářejí se pouze tato spojení, a to jen z uvedeného důvodu.",
       "hf": "Hugging Face",
@@ -307,6 +318,8 @@
       "wikimediaBody": "Načítá ilustrace slov ve slovníku. Vypnete v Obecné > Ilustrace ve slovníku.",
       "llm": "Poskytovatel AI, kterého nastavíte",
       "llmBody": "Zprávy z konverzací se posílají poskytovateli AI, kterého nastavíte. Překlad mu odesílá text a kontext, které spustíte, a nic předtím. Zapnete-li překlad ve Shadowingu, odesílají se i zobrazené titulky.",
+      "engclaw": "Účet Engclaw",
+      "engclawBody": "Jen když se přihlásíte. Synchronizace ukládá do účtu kartičky, výsledky a věty z procvičování, postup ve hře, konverzace s trenérem, uložené překlady a několik předvoleb; nahrávky jen když to zapnete. S Engclaw AI se text konverzace, shrnutí výslovnosti a věty k překladu posílají do Engclaw a Amazon Bedrock, který je může zpracovat v kterémkoli ze svých regionů; ukládáme počty tokenů, nikdy text.",
       "deleteTitle": "Máte to ve svých rukou",
       "deleteBody": "Vše, co Engclaw ukládá, můžete kdykoli smazat v části Vaše data."
     },
@@ -317,7 +330,10 @@
     },
     "setup": "První nastavení",
     "setupHint": "Znovu vyberte jazyky a řečové modely.",
-    "setupRun": "Spustit nastavení znovu"
+    "setupRun": "Spustit nastavení znovu",
+    "deleteCloud": "Smazat také kopii na mém účtu",
+    "deleteCloudHint": "Odstraní z vašeho účtu synchronizovaná data a nahrávky. Počítač, který tato data stále má, je při další synchronizaci odešle znovu.",
+    "deleteSignedIn": "Na tomto počítači budete také odhlášeni z účtu Engclaw."
   },
   "ds": {
     "scoreRing": "Skóre {{score}} ze 100",
@@ -730,6 +746,7 @@
     "onboarding": {
       "steps": "Kroky nastavení",
       "step": {
+        "account": "Účet",
         "languages": "Jazyky",
         "models": "Řečové modely",
         "dictionary": "Slovníky",
@@ -814,6 +831,7 @@
         "body": "Vše z toho můžete změnit v Nastavení.",
         "home": "Přejít Domů",
         "row": {
+          "account": "Účet",
           "app": "Jazyk aplikace",
           "learn": "Učení",
           "models": "Řečové modely",
@@ -828,6 +846,12 @@
           "one": "{{name}} (výchozí)",
           "more": "{{name}} (výchozí) a dalších: {{n}}"
         }
+      },
+      "account": {
+        "title": "Přihlaste se a synchronizujte data",
+        "body": "Volitelné. Vaše data se ukládají do účtu a jsou dostupná na dalších zařízeních. Můžete to přeskočit a přihlásit se později v Nastavení.",
+        "signedTitle": "Jste přihlášeni",
+        "signedBody": "Vaše data se budou ukládat do účtu a budou dostupná na dalších zařízeních."
       }
     }
   },
@@ -1111,6 +1135,7 @@
         "create_other": "Vytvořit sadu s {{count}} kartami",
         "noProvider": "Pro vytváření sad pomocí AI nastavte poskytovatele AI.",
         "badOutput": "Návrhy se nepodařilo načíst. Zkuste to znovu.",
+        "cutOff": "Na jedno napsání to bylo příliš mnoho kartiček. Zvolte jich méně a zkuste to znovu.",
         "refused": "Poskytovatel AI odmítl vytvořit sadu na toto téma. Zkuste jiné téma."
       },
       "play": {
@@ -1239,7 +1264,9 @@
       "TOOL_ROUND_LIMIT": "Asistent uvízl. Zkuste to znovu.",
       "BUSY": "Stále odpovídám na poslední zprávu.",
       "NOT_FOUND": "Tato konverzace už neexistuje.",
-      "FAILED": "Něco se pokazilo. Zkuste to znovu."
+      "FAILED": "Něco se pokazilo. Zkuste to znovu.",
+      "QUOTA_EXCEEDED": "Zatím jste vyčerpali svůj limit Engclaw AI. Obnoví se při dalším obnovení vašeho tarifu, nebo v nastavení přepněte na vlastního poskytovatele.",
+      "UNAVAILABLE": "Engclaw AI je teď vytížená nebo nedostupná. Zkuste to za chvíli znovu."
     },
     "feedbackOffTitle": "Zpětná vazba k výslovnosti je vypnutá",
     "feedbackOffBody": "Můžete mluvit dál. Chcete-li zpětnou vazbu, stáhněte modely výslovnosti.",
@@ -1316,6 +1343,7 @@
         "RATE_LIMIT": "Poskytovatel AI je vytížený. Chvíli počkejte.",
         "QUOTA": "Vaše využití AI je prozatím vyčerpané.",
         "TIMEOUT": "Poskytovateli AI to trvalo příliš dlouho.",
+        "CUT_OFF": "Odpověď AI byla příliš dlouhá na to, aby ji dokončila.",
         "FAILED": "Něco se pokazilo."
       },
       "good": "Vypadá to dobře",
@@ -1562,6 +1590,8 @@
       "quotaBody": "Momentálně nezbývá žádný limit. Zkontrolujte tarif nebo zvolte jiného poskytovatele.",
       "timeoutTitle": "Poskytovateli AI to trvalo příliš dlouho",
       "timeoutBody": "Nic se neztratilo. Zkuste to znovu.",
+      "cutOffTitle": "Odpověď byla příliš dlouhá",
+      "cutOffBody": "AI nedokázala odpověď dokončit najednou. Žádejte méně najednou.",
       "failedTitle": "Nepovedlo se",
       "failedBody": "Poskytovatel AI nedokázal odpovědět. Zkuste to znovu.",
       "tooLongTitle": "Text je na analýzu příliš dlouhý",
@@ -1685,6 +1715,117 @@
       "dictation.nextBlank": "Další prázdné pole",
       "app.shortcuts": "Klávesové zkratky",
       "translate.analyze": "Analyzovat"
+    }
+  },
+  "account": {
+    "title": "Účet Engclaw",
+    "intro": "Volitelné. Vše v Engclaw funguje i bez účtu.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "newPassword": "Nové heslo",
+    "rulesTitle": "Heslo musí obsahovat",
+    "rule": {
+      "length": "alespoň 8 znaků",
+      "lower": "malé písmeno",
+      "upper": "velké písmeno",
+      "digit": "číslici",
+      "symbol": "symbol, například ! nebo ?"
+    },
+    "met": "splněno",
+    "code": "Kód",
+    "codeHint": "Zadejte 6místný kód, který jsme poslali na {{email}}.",
+    "showPassword": "Zobrazit heslo",
+    "signIn": "Přihlásit se",
+    "signUp": "Vytvořit účet",
+    "sendCode": "Odeslat kód",
+    "resendCode": "Odeslat nový kód",
+    "confirm": "Potvrdit",
+    "setPassword": "Nastavit heslo",
+    "forgot": "Zapomněli jste heslo?",
+    "haveAccount": "Už máte účet? Přihlaste se",
+    "noAccount": "Jste v Engclaw noví? Vytvořte si účet",
+    "google": "Pokračovat přes Google",
+    "or": "nebo e-mailem",
+    "browserWaiting": "Dokončete přihlášení v prohlížeči.",
+    "signedInAs": "Přihlášen jako {{email}}",
+    "signOut": "Odhlásit se",
+    "plan": "Tarif: {{plan}}",
+    "titleSignIn": "Přihlášení do Engclaw",
+    "titleSignUp": "Vytvořte si účet Engclaw",
+    "titleConfirm": "Zkontrolujte e-mail",
+    "titleForgot": "Obnovení hesla",
+    "titleReset": "Zvolte nové heslo",
+    "hintForgot": "Pošleme vám e-mailem kód pro nastavení nového hesla.",
+    "error": {
+      "BAD_CREDENTIALS": "Nesprávný e-mail nebo heslo.",
+      "UNCONFIRMED": "Tento e-mail ještě není potvrzen. Můžeme vám poslat nový kód.",
+      "ACCOUNT_EXISTS": "Účet s tímto e-mailem už existuje. Přihlaste se.",
+      "USE_GOOGLE": "Tento e-mail se už přihlašuje přes Google. Pokračujte přes Google.",
+      "WEAK_PASSWORD": "Zvolte silnější heslo: alespoň 8 znaků včetně velkých a malých písmen, číslice a symbolu.",
+      "CODE_WRONG": "Kód není správný. Zkontrolujte e-mail a zkuste to znovu.",
+      "CODE_EXPIRED": "Platnost kódu vypršela. Pošlete si nový.",
+      "TOO_MANY": "Příliš mnoho pokusů. Počkejte pár minut a zkuste to znovu.",
+      "INVALID_INPUT": "Zkontrolujte e-mailovou adresu a zkuste to znovu.",
+      "NETWORK": "Engclaw se nepodařilo spojit. Zkontrolujte připojení a zkuste to znovu.",
+      "SECURE_STORAGE_UNAVAILABLE": "Tento počítač neumí bezpečně uložit přihlašovací údaje, proto je přihlášení vypnuté.",
+      "NOT_CONFIGURED": "Přihlášení není v této verzi dostupné.",
+      "BUSY": "Probíhá jiné přihlášení.",
+      "PORT_UNAVAILABLE": "Engclaw nemohl otevřít port pro přihlášení. Zavřete ostatní kopie Engclaw a zkuste to znovu.",
+      "DENIED": "Přihlášení nebylo dokončeno. Zkuste to znovu.",
+      "SESSION_EXPIRED": "Vaše relace skončila. Přihlaste se znovu.",
+      "SERVER": "Na naší straně se něco pokazilo. Zkuste to za chvíli znovu.",
+      "required": "Vyplňte toto pole."
+    },
+    "signOutHint": "Odhlášení zastaví synchronizaci na tomto počítači. Vaše data zůstanou zde i na vašem účtu.",
+    "planName": {
+      "free": "Zdarma",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Využití AI tento měsíc",
+      "used": "Využito {{percent}} %",
+      "details": "Zobrazit podrobnosti",
+      "resets": "Obnoví se {{date}}",
+      "empty": "Spotřebovali jste všechny tokeny AI za toto období. Přejděte na vyšší tarif nebo počkejte na obnovení.",
+      "low": "Tokenů AI vám dochází."
+    },
+    "renews": "Obnoví se {{date}}",
+    "ends": "Končí {{date}}",
+    "pastDue": "Vaše poslední platba neprošla. Aktualizujte platební metodu, abyste si tarif ponechali.",
+    "upgrade": "Upgradovat",
+    "manage": "Spravovat účet",
+    "planTitle": "Tarif a využití",
+    "timesFree": "{{times}}× více využití AI než v bezplatném tarifu"
+  },
+  "sync": {
+    "title": "Synchronizace",
+    "now": "Synchronizovat hned",
+    "syncing": "Synchronizace…",
+    "upToDate": "Aktuální",
+    "waiting": "Čeká na odeslání: {{count}}",
+    "offline": "Offline. Vaše změny se uchovají a odešlou, jakmile budete zpět online.",
+    "lastSynced": "Naposledy synchronizováno {{time}}",
+    "never": "Zatím nesynchronizováno",
+    "error": {
+      "AUTH": "Přihlaste se znovu, aby synchronizace mohla pokračovat.",
+      "QUOTA": "Úložiště synchronizace ve vašem tarifu je plné. Změny zůstanou na tomto počítači, dokud se neuvolní místo.",
+      "BUSY": "Synchronizace je právě zaneprázdněná. Brzy to zkusíme znovu.",
+      "FAILED": "Při synchronizaci došlo k potížím. Brzy to zkusíme znovu.",
+      "NETWORK": "Váš účet se nepodařilo zastihnout. Zkontrolujte připojení a zkuste to znovu."
+    },
+    "usage": "Využito {{items}} z {{maxItems}} položek a {{bytes}} z {{maxBytes}} úložiště.",
+    "whatTitle": "Co se synchronizuje",
+    "what": "Kartičky a sady, výsledky procvičování a procvičené věty, pokrok ve hrách, konverzace s koučem a uložené překlady a několik předvoleb, například jazyk, motiv a denní limity.",
+    "notSynced": "Nesynchronizuje se: modely řeči, slovníky, váš poskytovatel AI a jeho klíče a nastavení patřící tomuto počítači.",
+    "privacy": "Synchronizovaná data jsou uložena ve vašem účtu Engclaw, šifrovaná při přenosu i v klidu. Nejsou šifrována end-to-end.",
+    "recordings": "Synchronizovat nahrávky z procvičování",
+    "recordingsHint": "Nahraje vaše nahrávky (každá do 5 MB), aby je mohly přehrát vaše další počítače. Tento počítač má nahrávky o velikosti {{size}}. Ve výchozím stavu vypnuto.",
+    "starting": "Příprava synchronizace…",
+    "footer": {
+      "ok": "Synchronizováno",
+      "offline": "Synchronizace offline",
+      "error": "Synchronizace vyžaduje pozornost"
     }
   }
 }

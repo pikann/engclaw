@@ -119,7 +119,9 @@
     "failed": "Käännös epäonnistui. Yritä uudelleen.",
     "providerHint": "Kun tämä on päällä, näkyvä tekstitys lähetetään määrittämällesi tekoälypalvelulle.",
     "toggle": "Käännös",
-    "sameLanguage": "Tämä tekstitys on jo käyttöliittymän kielellä."
+    "sameLanguage": "Tämä tekstitys on jo käyttöliittymän kielellä.",
+    "quota": "Engclaw AI -kiintiösi on toistaiseksi käytetty. Tarkista tilauksesi tai käytä omaa palveluntarjoajaa.",
+    "unavailable": "Engclaw AI ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen."
   },
   "voice": {
     "label": "Harjoitusääni (englanti)",
@@ -279,14 +281,23 @@
         "SERVER": "Palvelu palautti virheen. Yritä myöhemmin uudelleen.",
         "BAD_RESPONSE": "Palvelin vastasi, mutta ei OpenAI-yhteensopivana API:na.",
         "SECURE_STORAGE_UNAVAILABLE": "Tämä järjestelmä ei voi salata salaisuuksia, joten avaimia ja otsikoita ei voi tallentaa."
+      },
+      "engclaw": {
+        "title": "Käytä Engclaw AI:ta",
+        "heading": "Engclaw AI",
+        "on": "Keskustelu, Kysy agentilta, käännös ja kielioppi käyttävät Engclaw AI:ta. Oma palveluntarjoajasi säilyy tallessa.",
+        "off": "Ota käyttöön Engclaw AI. Siihen asti käytetään omaa palveluntarjoajaasi.",
+        "signedOutBody": "Kirjaudu sisään käyttääksesi Engclaw AI:ta ilman omaa palveluntarjoajaa.",
+        "kept": "Oman palveluntarjoajasi asetukset säilyvät. Poista Engclaw AI käytöstä yllä nähdäksesi ja käyttääksesi niitä.",
+        "signIn": "Kirjaudu sisään"
       }
     },
     "privacy": "Tietosuoja",
     "licenses": "Lisenssit",
     "privacyPage": {
-      "intro": "Engclawissa ei ole tilejä, telemetriaa eikä analytiikkaa. Nauhoituksesi, historiasi ja asetuksesi pysyvät tällä tietokoneella.",
+      "intro": "Harjoittelu ei vaadi tiliä, eikä Engclawissa ole telemetriaa tai analytiikkaa. Tallenteesi, historiasi ja asetuksesi pysyvät tällä tietokoneella, ellet kirjaudu sisään ja synkronoi niitä.",
       "localTitle": "Pysyy laitteellasi",
-      "localBody": "Puheentunnistus, ääntämisen arviointi ja puhesynteesi toimivat paikallisesti. Äänesi ei koskaan lähde verkkoon.",
+      "localBody": "Puheentunnistus, ääntämisen arviointi ja puhesynteesi toimivat paikallisesti. Ääntäsi ei lähetetä palvelimelle, ellet ota tallenteiden synkronointia käyttöön.",
       "leavesTitle": "Mikä voi poistua laitteeltasi",
       "leavesHint": "Vain nämä yhteydet muodostetaan, ja vain mainitusta syystä.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Hakee sanakirjan sanakuvitukset. Voit poistaa käytöstä kohdasta Yleiset > Sanakirjan kuvitukset.",
       "llm": "Määrittämäsi tekoälypalvelu",
       "llmBody": "Keskusteluviestit lähetetään määrittämällesi tekoälypalveluntarjoajalle. Käännä lähettää sille tekstin ja asiayhteyden, jotka suoritat, eikä mitään sitä ennen. Jos otat käännöksen käyttöön Shadowingissa, myös näytetty tekstitys lähetetään.",
+      "engclaw": "Engclaw-tili",
+      "engclawBody": "Vain jos kirjaudut sisään. Synkronointi säilyttää tilillä muistikortit, harjoitustulokset ja -lauseet, pelin edistymisen, valmentajakeskustelut, tallennetut käännökset ja muutaman asetuksen, ja tallenteet vain jos otat sen käyttöön. Engclaw AI:ta käytettäessä keskusteluteksti, ääntämisen yhteenveto ja käännettävät lauseet lähetetään Engclawille ja Amazon Bedrockille, joka voi käsitellä niitä millä tahansa alueellaan; tallennamme token-määrät, emme koskaan tekstiä.",
       "deleteTitle": "Sinä päätät",
       "deleteBody": "Voit milloin tahansa poistaa kaiken, mitä Engclaw tallentaa, kohdassa Tietosi."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Ensimmäinen käyttöönotto",
     "setupHint": "Valitse kielesi ja puhemallisi uudelleen.",
-    "setupRun": "Suorita käyttöönotto uudelleen"
+    "setupRun": "Suorita käyttöönotto uudelleen",
+    "deleteCloud": "Poista myös tilini kopio",
+    "deleteCloudHint": "Poistaa synkronoidut tietosi ja äänitteesi tililtäsi. Tietokone, jolla nämä tiedot yhä ovat, lähettää ne uudelleen seuraavassa synkronoinnissa.",
+    "deleteSignedIn": "Sinut kirjataan myös ulos Engclaw-tililtäsi tällä tietokoneella."
   },
   "ds": {
     "scoreRing": "Pisteet {{score}} / 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Käyttöönoton vaiheet",
       "step": {
+        "account": "Tili",
         "languages": "Kielet",
         "models": "Puhemallit",
         "dictionary": "Sanakirjat",
@@ -804,6 +821,7 @@
         "body": "Voit muuttaa kaiken tämän Asetuksissa.",
         "home": "Siirry Etusivulle",
         "row": {
+          "account": "Tili",
           "app": "Sovelluksen kieli",
           "learn": "Opiskelu",
           "models": "Puhemallit",
@@ -818,6 +836,12 @@
           "one": "{{name}} (oletus)",
           "more": "{{name}} (oletus) ja {{n}} muuta"
         }
+      },
+      "account": {
+        "title": "Kirjaudu sisään tietojen synkronoimiseksi",
+        "body": "Valinnainen. Tietosi tallennetaan tilillesi ja ovat käytettävissä muilla laitteillasi. Voit ohittaa tämän ja kirjautua sisään myöhemmin asetuksissa.",
+        "signedTitle": "Olet kirjautunut sisään",
+        "signedBody": "Tietosi tallennetaan tilillesi ja ovat käytettävissä muilla laitteillasi."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Luo kokoelma, jossa on {{count}} korttia",
         "noProvider": "Määritä tekoälypalvelu, jotta voit luoda kokoelmia tekoälyllä.",
         "badOutput": "Ehdotuksia ei voitu lukea. Yritä uudelleen.",
+        "cutOff": "Kortteja oli liian monta kirjoitettavaksi yhdellä kertaa. Valitse vähemmän kortteja ja yritä uudelleen.",
         "refused": "Tekoälypalvelu ei suostunut luomaan kokoelmaa tästä aiheesta. Kokeile toista aihetta."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Avustaja jäi jumiin. Yritä uudelleen.",
       "BUSY": "Vastataan yhä edelliseen viestiin.",
       "NOT_FOUND": "Tuota keskustelua ei enää ole.",
-      "FAILED": "Jokin meni pieleen. Yritä uudelleen."
+      "FAILED": "Jokin meni pieleen. Yritä uudelleen.",
+      "QUOTA_EXCEEDED": "Engclaw AI -kiintiösi on toistaiseksi käytetty. Se uudistuu tilauksesi seuraavassa nollauksessa, tai vaihda asetuksissa omaan palveluntarjoajaan.",
+      "UNAVAILABLE": "Engclaw AI on varattu tai ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen."
     },
     "feedbackOffTitle": "Ääntämispalaute ei ole käytössä",
     "feedbackOffBody": "Voit jatkaa puhumista. Lataa ääntämismallit saadaksesi palautetta.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "Tekoälypalvelu on varattu. Odota hetki.",
         "QUOTA": "Tekoälyn käyttösi on toistaiseksi lopussa.",
         "TIMEOUT": "Tekoälypalvelulla kesti liian kauan.",
+        "CUT_OFF": "Tekoälyn vastaus oli liian pitkä valmistuakseen.",
         "FAILED": "Jokin meni vikaan."
       },
       "good": "Näyttää hyvältä",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Kiintiötä ei ole nyt jäljellä. Tarkista tilauksesi tai valitse toinen palveluntarjoaja.",
       "timeoutTitle": "Tekoälypalveluntarjoajan vastaus kesti liian kauan",
       "timeoutBody": "Mitään ei menetetty. Yritä uudelleen.",
+      "cutOffTitle": "Vastaus oli liian pitkä",
+      "cutOffBody": "Tekoäly ei saanut vastaustaan valmiiksi yhdellä kertaa. Pyydä vähemmän kerralla.",
       "failedTitle": "Se ei onnistunut",
       "failedBody": "Tekoälypalveluntarjoaja ei pystynyt vastaamaan. Yritä uudelleen.",
       "tooLongTitle": "Teksti on liian pitkä analysoitavaksi",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Seuraava aukko",
       "app.shortcuts": "Pikanäppäimet",
       "translate.analyze": "Analysoi"
+    }
+  },
+  "account": {
+    "title": "Engclaw-tili",
+    "intro": "Valinnainen. Kaikki Engclaw'ssa toimii ilman tiliä.",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "newPassword": "Uusi salasana",
+    "rulesTitle": "Salasanassa on oltava",
+    "rule": {
+      "length": "vähintään 8 merkkiä",
+      "lower": "pieni kirjain",
+      "upper": "iso kirjain",
+      "digit": "numero",
+      "symbol": "erikoismerkki, kuten ! tai ?"
+    },
+    "met": "täyttyy",
+    "code": "Koodi",
+    "codeHint": "Anna 6-numeroinen koodi, jonka lähetimme osoitteeseen {{email}}.",
+    "showPassword": "Näytä salasana",
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Luo tili",
+    "sendCode": "Lähetä koodi",
+    "resendCode": "Lähetä uusi koodi",
+    "confirm": "Vahvista",
+    "setPassword": "Aseta salasana",
+    "forgot": "Unohtuiko salasana?",
+    "haveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
+    "noAccount": "Uusi Engclaw'ssa? Luo tili",
+    "google": "Jatka Googlella",
+    "or": "tai sähköpostilla",
+    "browserWaiting": "Viimeistele kirjautuminen selaimessa.",
+    "signedInAs": "Kirjautuneena: {{email}}",
+    "signOut": "Kirjaudu ulos",
+    "plan": "Paketti: {{plan}}",
+    "titleSignIn": "Kirjaudu Engclaw'iin",
+    "titleSignUp": "Luo Engclaw-tilisi",
+    "titleConfirm": "Tarkista sähköpostisi",
+    "titleForgot": "Nollaa salasana",
+    "titleReset": "Valitse uusi salasana",
+    "hintForgot": "Lähetämme sinulle sähköpostilla koodin, jolla voit asettaa uuden salasanan.",
+    "error": {
+      "BAD_CREDENTIALS": "Väärä sähköposti tai salasana.",
+      "UNCONFIRMED": "Tätä sähköpostia ei ole vielä vahvistettu. Voimme lähettää sinulle uuden koodin.",
+      "ACCOUNT_EXISTS": "Tällä sähköpostilla on jo tili. Kirjaudu sen sijaan sisään.",
+      "USE_GOOGLE": "Tämä sähköposti kirjautuu jo Googlella. Jatka Googlella.",
+      "WEAK_PASSWORD": "Valitse vahvempi salasana: vähintään 8 merkkiä, joissa isoja ja pieniä kirjaimia, numero ja erikoismerkki.",
+      "CODE_WRONG": "Koodi ei ole oikea. Tarkista sähköposti ja yritä uudelleen.",
+      "CODE_EXPIRED": "Koodi on vanhentunut. Lähetä uusi.",
+      "TOO_MANY": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
+      "INVALID_INPUT": "Tarkista sähköpostiosoite ja yritä uudelleen.",
+      "NETWORK": "Engclaw'iin ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
+      "SECURE_STORAGE_UNAVAILABLE": "Tämä tietokone ei voi tallentaa kirjautumistietoja turvallisesti, joten kirjautuminen on pois käytöstä.",
+      "NOT_CONFIGURED": "Kirjautuminen ei ole käytettävissä tässä versiossa.",
+      "BUSY": "Toinen kirjautuminen on käynnissä.",
+      "PORT_UNAVAILABLE": "Engclaw ei voinut avata kirjautumisporttiaan. Sulje muut Engclaw-kopiot ja yritä uudelleen.",
+      "DENIED": "Kirjautuminen ei valmistunut. Yritä uudelleen.",
+      "SESSION_EXPIRED": "Istuntosi päättyi. Kirjaudu sisään uudelleen.",
+      "SERVER": "Meidän päässämme tapahtui virhe. Yritä hetken kuluttua uudelleen.",
+      "required": "Täytä tämä kenttä."
+    },
+    "signOutHint": "Uloskirjautuminen lopettaa synkronoinnin tällä tietokoneella. Tietosi pysyvät täällä ja tililläsi.",
+    "planName": {
+      "free": "Ilmainen",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Tekoälyn käyttö tässä kuussa",
+      "used": "{{percent}} % käytetty",
+      "details": "Näytä tiedot",
+      "resets": "Nollautuu {{date}}",
+      "empty": "Olet käyttänyt kaikki tämän jakson tekoälytokenit. Päivitä saadaksesi lisää tai odota nollautumista.",
+      "low": "Tekoälytokenisi ovat loppumassa."
+    },
+    "renews": "Uusiutuu {{date}}",
+    "ends": "Päättyy {{date}}",
+    "pastDue": "Viimeisin maksusi ei mennyt läpi. Päivitä maksutapa säilyttääksesi tilauksesi.",
+    "upgrade": "Päivitä tilaus",
+    "manage": "Hallitse tiliä",
+    "planTitle": "Tilaus ja käyttö",
+    "timesFree": "{{times}}× ilmaisen tilauksen tekoälykäyttö"
+  },
+  "sync": {
+    "title": "Synkronointi",
+    "now": "Synkronoi nyt",
+    "syncing": "Synkronoidaan…",
+    "upToDate": "Ajan tasalla",
+    "waiting": "Odottaa lähetystä: {{count}}",
+    "offline": "Ei yhteyttä. Muutoksesi tallennetaan ja lähetetään, kun olet taas verkossa.",
+    "lastSynced": "Viimeksi synkronoitu {{time}}",
+    "never": "Ei vielä synkronoitu",
+    "error": {
+      "AUTH": "Kirjaudu uudelleen sisään jatkaaksesi synkronointia.",
+      "QUOTA": "Tilauksesi synkronointitila on täynnä. Muutokset pysyvät tällä tietokoneella, kunnes tilaa vapautuu.",
+      "BUSY": "Synkronointi on juuri nyt varattu. Yritetään pian uudelleen.",
+      "FAILED": "Synkronoinnissa tapahtui ongelma. Yritetään pian uudelleen.",
+      "NETWORK": "Tiliisi ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen."
+    },
+    "usage": "Käytössä {{items}} / {{maxItems}} kohdetta ja {{bytes}} / {{maxBytes}} tallennustilaa.",
+    "whatTitle": "Mitä synkronoidaan",
+    "what": "Kortit ja sarjat, harjoitustulokset ja harjoitellut lauseet, pelien edistyminen, valmentajakeskustelut ja tallennetut käännökset sekä muutama asetus, kuten kieli, teema ja päivärajat.",
+    "notSynced": "Ei synkronoida: puhemallit, sanakirjat, tekoälyn tarjoajasi ja sen avaimet sekä tähän tietokoneeseen kuuluvat asetukset.",
+    "privacy": "Synkronoidut tietosi tallennetaan Engclaw-tilillesi, salattuina siirrossa ja tallennuksessa. Ne eivät ole päästä päähän salattuja.",
+    "recordings": "Synkronoi harjoitusäänitteet",
+    "recordingsHint": "Lähettää äänitteesi (enintään 5 Mt kukin), jotta muut tietokoneesi voivat toistaa ne. Tällä tietokoneella on äänitteitä {{size}}. Oletuksena pois päältä.",
+    "starting": "Valmistellaan synkronointia…",
+    "footer": {
+      "ok": "Synkronoitu",
+      "offline": "Synkronointi offline-tilassa",
+      "error": "Synkronointi tarvitsee huomiota"
     }
   }
 }

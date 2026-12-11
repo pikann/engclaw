@@ -57,7 +57,8 @@ export class LlmConfigStore {
     rmSync(this.file, { force: true })
   }
 
-  status(): LlmProviderStatus {
+  /** The saved provider only; what is in use also depends on the account (see the resolver). */
+  status(): Omit<LlmProviderStatus, 'active'> {
     const cfg = this.load()
     return {
       kind: cfg ? 'openai-compatible' : 'none',

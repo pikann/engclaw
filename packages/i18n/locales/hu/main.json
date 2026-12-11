@@ -47,5 +47,19 @@
     "closedTitle": "Az Engclaw még fut",
     "closedBody": "A menüsor vagy a tálca ikonjából nyithatja meg vagy zárhatja be.",
     "ok": "Rendben"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Be vagy jelentkezve",
+      "body": "Az Engclaw-fiókod csatlakoztatva van. Bezárhatod ezt a lapot, és visszatérhetsz az alkalmazásba."
+    },
+    "notFinished": {
+      "title": "A bejelentkezés nem fejeződött be",
+      "body": "Semmi sem változott. Térj vissza az Engclawba, és próbáld újra. Bezárhatod ezt a lapot."
+    },
+    "failed": {
+      "title": "A bejelentkezés nem sikerült",
+      "body": "Térj vissza az Engclawba, és indítsd újra a bejelentkezést. Bezárhatod ezt a lapot."
+    }
   }
 }

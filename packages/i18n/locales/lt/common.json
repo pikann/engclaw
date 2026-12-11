@@ -121,7 +121,9 @@
     "failed": "Vertimas nepavyko. Bandykite dar kartą.",
     "providerHint": "Kol įjungta, rodomi subtitrai siunčiami jūsų nustatytam DI teikėjui.",
     "toggle": "Vertimas",
-    "sameLanguage": "Šie subtitrai jau sąsajos kalba."
+    "sameLanguage": "Šie subtitrai jau sąsajos kalba.",
+    "quota": "Jūsų Engclaw AI kvota kol kas išnaudota. Patikrinkite savo planą arba naudokite savo teikėją.",
+    "unavailable": "Engclaw AI šiuo metu nepasiekiama. Pabandykite dar kartą po akimirkos."
   },
   "voice": {
     "label": "Pratybų balsas (anglų)",
@@ -287,14 +289,23 @@
         "SERVER": "Teikėjas grąžino klaidą. Bandykite vėliau.",
         "BAD_RESPONSE": "Serveris atsakė, bet ne kaip „OpenAI“ suderinama API.",
         "SECURE_STORAGE_UNAVAILABLE": "Ši sistema negali šifruoti paslapčių, todėl raktų ir antraščių išsaugoti negalima."
+      },
+      "engclaw": {
+        "title": "Naudoti Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Pokalbis, Klausti agento, vertimas ir gramatika naudoja Engclaw AI. Jūsų pačių teikėjas išsaugomas.",
+        "off": "Įjunkite, kad naudotumėte Engclaw AI. Iki tol naudojamas jūsų pačių teikėjas.",
+        "signedOutBody": "Prisijunkite, kad naudotumėte Engclaw AI nenustatę savo teikėjo.",
+        "kept": "Jūsų pačių teikėjo nustatymai išsaugomi. Išjunkite Engclaw AI aukščiau, kad juos matytumėte ir naudotumėte.",
+        "signIn": "Prisijungti"
       }
     },
     "privacy": "Privatumas",
     "licenses": "Licencijos",
     "privacyPage": {
-      "intro": "„Engclaw“ neturi paskyrų, telemetrijos ar analitikos. Jūsų įrašai, istorija ir nustatymai lieka šiame kompiuteryje.",
+      "intro": "Mokantis paskyros nereikia, o Engclaw neturi telemetrijos ar analitikos. Jūsų įrašai, istorija ir nustatymai lieka šiame kompiuteryje, nebent prisijungsite ir juos sinchronizuosite.",
       "localTitle": "Lieka jūsų įrenginyje",
-      "localBody": "Kalbos atpažinimas, tarimo vertinimas ir kalbos sintezė veikia vietoje. Jūsų garsas niekada neįkeliamas.",
+      "localBody": "Kalbos atpažinimas, tarimo vertinimas ir kalbos sintezė veikia vietoje. Jūsų garsas neįkeliamas, nebent įjungsite įrašų sinchronizavimą.",
       "leavesTitle": "Kas gali palikti jūsų įrenginį",
       "leavesHint": "Užmezgami tik šie ryšiai, ir tik nurodytu tikslu.",
       "hf": "Hugging Face",
@@ -307,6 +318,8 @@
       "wikimediaBody": "Gauna žodžių iliustracijas žodyne. Išjunkite skiltyje Bendra > Žodyno iliustracijos.",
       "llm": "Jūsų nustatytas DI teikėjas",
       "llmBody": "Pokalbių žinutės siunčiamos jūsų nustatytam DI teikėjui. Vertimas jam siunčia tekstą ir kontekstą, kuriuos paleidžiate, ir nieko anksčiau. Jei įjungsite vertimą „Shadowing“, siunčiami ir rodomi subtitrai.",
+      "engclaw": "Engclaw paskyra",
+      "engclawBody": "Tik jei prisijungsite. Sinchronizavimas paskyroje saugo korteles, pratybų rezultatus ir sakinius, žaidimo pažangą, pokalbius su treneriu, išsaugotus vertimus ir kelias nuostatas, o įrašus tik jei tai įjungsite. Naudojant Engclaw AI pokalbio tekstas, tarimo santrauka ir verčiami sakiniai siunčiami Engclaw ir Amazon Bedrock, kuri gali juos apdoroti bet kuriame savo regione; saugome žetonų skaičių, niekada ne tekstą.",
       "deleteTitle": "Kontrolė jūsų rankose",
       "deleteBody": "Bet kada galite ištrinti viską, ką saugo „Engclaw“, skiltyje Jūsų duomenys."
     },
@@ -317,7 +330,10 @@
     },
     "setup": "Pirminė sąranka",
     "setupHint": "Dar kartą pasirinkite kalbas ir kalbos modelius.",
-    "setupRun": "Paleisti sąranką iš naujo"
+    "setupRun": "Paleisti sąranką iš naujo",
+    "deleteCloud": "Ištrinti ir kopiją mano paskyroje",
+    "deleteCloudHint": "Pašalina jūsų sinchronizuotus duomenis ir įrašus iš paskyros. Kompiuteris, kuriame šie duomenys dar yra, kitą kartą sinchronizuodamas išsiųs juos iš naujo.",
+    "deleteSignedIn": "Šiame kompiuteryje būsite atjungti ir nuo „Engclaw“ paskyros."
   },
   "ds": {
     "scoreRing": "Įvertis {{score}} iš 100",
@@ -730,6 +746,7 @@
     "onboarding": {
       "steps": "Sąrankos žingsniai",
       "step": {
+        "account": "Paskyra",
         "languages": "Kalbos",
         "models": "Kalbos modeliai",
         "dictionary": "Žodynai",
@@ -814,6 +831,7 @@
         "body": "Visa tai galite pakeisti Nustatymuose.",
         "home": "Eiti į Pradžią",
         "row": {
+          "account": "Paskyra",
           "app": "Programos kalba",
           "learn": "Mokymasis",
           "models": "Kalbos modeliai",
@@ -828,6 +846,12 @@
           "one": "{{name}} (numatytasis)",
           "more": "{{name}} (numatytasis) ir dar {{n}}"
         }
+      },
+      "account": {
+        "title": "Prisijunkite, kad sinchronizuotumėte duomenis",
+        "body": "Neprivaloma. Jūsų duomenys saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose. Galite praleisti ir prisijungti vėliau nustatymuose.",
+        "signedTitle": "Esate prisijungę",
+        "signedBody": "Jūsų duomenys bus saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose."
       }
     }
   },
@@ -1111,6 +1135,7 @@
         "create_other": "Sukurti rinkinį su {{count}} kortelių",
         "noProvider": "Nustatykite DI teikėją, kad galėtumėte kurti rinkinius su DI.",
         "badOutput": "Nepavyko nuskaityti pasiūlymų. Bandykite dar kartą.",
+        "cutOff": "Kortelių buvo per daug, kad būtų parašytos vienu kartu. Pasirinkite mažiau ir bandykite dar kartą.",
         "refused": "DI teikėjas atsisakė kurti rinkinį šia tema. Pabandykite kitą temą."
       },
       "play": {
@@ -1239,7 +1264,9 @@
       "TOOL_ROUND_LIMIT": "Asistentas įstrigo. Bandykite dar kartą.",
       "BUSY": "Dar atsakau į paskutinį pranešimą.",
       "NOT_FOUND": "To pokalbio nebėra.",
-      "FAILED": "Kažkas nepavyko. Bandykite dar kartą."
+      "FAILED": "Kažkas nepavyko. Bandykite dar kartą.",
+      "QUOTA_EXCEEDED": "Jūsų Engclaw AI kvota kol kas išnaudota. Ji atsinaujins kitą kartą atsinaujinus jūsų planui, arba nustatymuose pereikite prie savo teikėjo.",
+      "UNAVAILABLE": "Engclaw AI užimta arba šiuo metu nepasiekiama. Pabandykite dar kartą po akimirkos."
     },
     "feedbackOffTitle": "Tarimo atsiliepimai išjungti",
     "feedbackOffBody": "Galite kalbėti toliau. Norėdami gauti atsiliepimų, atsisiųskite tarimo modelius.",
@@ -1316,6 +1343,7 @@
         "RATE_LIMIT": "DI teikėjas užimtas. Palaukite akimirką.",
         "QUOTA": "Jūsų DI naudojimas kol kas išnaudotas.",
         "TIMEOUT": "DI teikėjas užtruko per ilgai.",
+        "CUT_OFF": "DI atsakymas buvo per ilgas, kad būtų užbaigtas.",
         "FAILED": "Kažkas nepavyko."
       },
       "good": "Atrodo gerai",
@@ -1562,6 +1590,8 @@
       "quotaBody": "Šiuo metu kvotos nebeliko. Patikrinkite planą arba pasirinkite kitą teikėją.",
       "timeoutTitle": "DI teikėjas per ilgai neatsakė",
       "timeoutBody": "Niekas neprarasta. Bandykite dar kartą.",
+      "cutOffTitle": "Atsakymas buvo per ilgas",
+      "cutOffBody": "DI nepavyko užbaigti atsakymo vienu kartu. Prašykite mažiau vienu kartu.",
       "failedTitle": "Nepavyko",
       "failedBody": "DI teikėjas negalėjo atsakyti. Bandykite dar kartą.",
       "tooLongTitle": "Tekstas per ilgas analizei",
@@ -1685,6 +1715,117 @@
       "dictation.nextBlank": "Kitas tuščias laukas",
       "app.shortcuts": "Sparčiųjų klavišų sąrašas",
       "translate.analyze": "Analizuoti"
+    }
+  },
+  "account": {
+    "title": "Engclaw paskyra",
+    "intro": "Neprivaloma. Viskas Engclaw veikia ir be paskyros.",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "newPassword": "Naujas slaptažodis",
+    "rulesTitle": "Slaptažodyje turi būti",
+    "rule": {
+      "length": "bent 8 simboliai",
+      "lower": "mažoji raidė",
+      "upper": "didžioji raidė",
+      "digit": "skaitmuo",
+      "symbol": "specialusis ženklas, pvz., ! arba ?"
+    },
+    "met": "įvykdyta",
+    "code": "Kodas",
+    "codeHint": "Įveskite 6 skaitmenų kodą, kurį išsiuntėme adresu {{email}}.",
+    "showPassword": "Rodyti slaptažodį",
+    "signIn": "Prisijungti",
+    "signUp": "Sukurti paskyrą",
+    "sendCode": "Siųsti kodą",
+    "resendCode": "Siųsti naują kodą",
+    "confirm": "Patvirtinti",
+    "setPassword": "Nustatyti slaptažodį",
+    "forgot": "Pamiršote slaptažodį?",
+    "haveAccount": "Jau turite paskyrą? Prisijunkite",
+    "noAccount": "Naujas Engclaw naudotojas? Sukurkite paskyrą",
+    "google": "Tęsti su Google",
+    "or": "arba el. paštu",
+    "browserWaiting": "Užbaikite prisijungimą naršyklėje.",
+    "signedInAs": "Prisijungta kaip {{email}}",
+    "signOut": "Atsijungti",
+    "plan": "Planas: {{plan}}",
+    "titleSignIn": "Prisijunkite prie Engclaw",
+    "titleSignUp": "Sukurkite savo Engclaw paskyrą",
+    "titleConfirm": "Patikrinkite el. paštą",
+    "titleForgot": "Iš naujo nustatykite slaptažodį",
+    "titleReset": "Pasirinkite naują slaptažodį",
+    "hintForgot": "El. paštu atsiųsime kodą naujam slaptažodžiui nustatyti.",
+    "error": {
+      "BAD_CREDENTIALS": "Neteisingas el. paštas arba slaptažodis.",
+      "UNCONFIRMED": "Šis el. paštas dar nepatvirtintas. Galime atsiųsti naują kodą.",
+      "ACCOUNT_EXISTS": "Paskyra su šiuo el. paštu jau yra. Geriau prisijunkite.",
+      "USE_GOOGLE": "Šis el. paštas jau prisijungia per Google. Tęskite su Google.",
+      "WEAK_PASSWORD": "Pasirinkite stipresnį slaptažodį: bent 8 simboliai su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu.",
+      "CODE_WRONG": "Kodas neteisingas. Patikrinkite el. paštą ir bandykite dar kartą.",
+      "CODE_EXPIRED": "Kodo galiojimas baigėsi. Išsiųskite naują.",
+      "TOO_MANY": "Per daug bandymų. Palaukite kelias minutes ir bandykite dar kartą.",
+      "INVALID_INPUT": "Patikrinkite el. pašto adresą ir bandykite dar kartą.",
+      "NETWORK": "Nepavyksta pasiekti Engclaw. Patikrinkite ryšį ir bandykite dar kartą.",
+      "SECURE_STORAGE_UNAVAILABLE": "Šis kompiuteris negali saugiai išsaugoti prisijungimo duomenų, todėl prisijungimas išjungtas.",
+      "NOT_CONFIGURED": "Prisijungimas šioje versijoje nepasiekiamas.",
+      "BUSY": "Vyksta kitas prisijungimas.",
+      "PORT_UNAVAILABLE": "Engclaw nepavyko atidaryti prisijungimo prievado. Uždarykite kitas Engclaw kopijas ir bandykite dar kartą.",
+      "DENIED": "Prisijungimas nebuvo baigtas. Bandykite dar kartą.",
+      "SESSION_EXPIRED": "Jūsų sesija baigėsi. Prisijunkite iš naujo.",
+      "SERVER": "Mūsų pusėje įvyko klaida. Bandykite dar kartą po akimirkos.",
+      "required": "Užpildykite šį lauką."
+    },
+    "signOutHint": "Atsijungus sinchronizavimas šiame kompiuteryje sustabdomas. Jūsų duomenys lieka čia ir paskyroje.",
+    "planName": {
+      "free": "Nemokamas",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "DI naudojimas šį mėnesį",
+      "used": "Panaudota {{percent}} %",
+      "details": "Peržiūrėti išsamiau",
+      "resets": "Atstatoma {{date}}",
+      "empty": "Panaudojote visus šio laikotarpio DI žetonus. Pereikite į aukštesnį planą arba palaukite atstatymo.",
+      "low": "Jūsų DI žetonai baigiasi."
+    },
+    "renews": "Pratęsiama {{date}}",
+    "ends": "Baigiasi {{date}}",
+    "pastDue": "Paskutinis mokėjimas nepavyko. Atnaujinkite mokėjimo būdą, kad išsaugotumėte planą.",
+    "upgrade": "Atnaujinti planą",
+    "manage": "Tvarkyti paskyrą",
+    "planTitle": "Planas ir naudojimas",
+    "timesFree": "{{times}}× daugiau DI nei nemokamame plane"
+  },
+  "sync": {
+    "title": "Sinchronizavimas",
+    "now": "Sinchronizuoti dabar",
+    "syncing": "Sinchronizuojama…",
+    "upToDate": "Atnaujinta",
+    "waiting": "Laukia išsiuntimo: {{count}}",
+    "offline": "Neprisijungta. Jūsų pakeitimai išsaugomi ir bus išsiųsti, kai vėl prisijungsite.",
+    "lastSynced": "Paskutinį kartą sinchronizuota {{time}}",
+    "never": "Dar nesinchronizuota",
+    "error": {
+      "AUTH": "Prisijunkite iš naujo, kad sinchronizavimas tęstųsi.",
+      "QUOTA": "Jūsų plano sinchronizavimo saugykla pilna. Pakeitimai lieka šiame kompiuteryje, kol atsiras vietos.",
+      "BUSY": "Sinchronizavimas šiuo metu užimtas. Netrukus bandysime dar kartą.",
+      "FAILED": "Sinchronizuojant kilo problema. Netrukus bandysime dar kartą.",
+      "NETWORK": "Nepavyksta pasiekti jūsų paskyros. Patikrinkite ryšį ir bandykite dar kartą."
+    },
+    "usage": "Naudojama {{items}} iš {{maxItems}} elementų ir {{bytes}} iš {{maxBytes}} saugyklos.",
+    "whatTitle": "Kas sinchronizuojama",
+    "what": "Kortelės ir rinkiniai, pratybų rezultatai ir pratintos frazės, žaidimų pažanga, pokalbiai su treneriu ir išsaugoti vertimai, taip pat keli nustatymai, pvz., kalba, tema ir dienos limitai.",
+    "notSynced": "Nesinchronizuojama: kalbos modeliai, žodynai, jūsų DI teikėjas ir jo raktai bei šiam kompiuteriui priklausantys nustatymai.",
+    "privacy": "Jūsų sinchronizuoti duomenys saugomi jūsų „Engclaw“ paskyroje, šifruoti perduodant ir saugant. Jie nėra šifruoti nuo galo iki galo.",
+    "recordings": "Sinchronizuoti pratybų įrašus",
+    "recordingsHint": "Įkelia jūsų įrašus (iki 5 MB kiekvienas), kad kiti jūsų kompiuteriai galėtų juos groti. Šiame kompiuteryje yra {{size}} įrašų. Pagal numatytuosius nustatymus išjungta.",
+    "starting": "Ruošiamasi sinchronizuoti…",
+    "footer": {
+      "ok": "Sinchronizuota",
+      "offline": "Sinchronizavimas neprisijungus",
+      "error": "Sinchronizavimui reikia dėmesio"
     }
   }
 }

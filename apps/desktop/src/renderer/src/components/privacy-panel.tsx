@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-const DESTINATIONS = ['hf', 'youtube', 'github', 'wikimedia', 'llm'] as const
+const DESTINATIONS = ['hf', 'youtube', 'github', 'wikimedia', 'llm', 'engclaw'] as const
 
 /** What stays on the device and the only network destinations the app contacts. */
 export function PrivacyPanel() {

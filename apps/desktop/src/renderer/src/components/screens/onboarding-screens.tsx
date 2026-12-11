@@ -53,6 +53,7 @@ const ALL_STEPS: readonly OnboardingStepId[] = [
   'models',
   'dictionary',
   'quick',
+  'account',
   'provider',
 ]
 

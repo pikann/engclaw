@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   buildCsp,
   isAllowedExternalUrl,
+  isEngclawAuthUrl,
+  isEngclawUrl,
   isPermissionAllowed,
   isPlayerFrameUrlAllowed,
   isTrustedUrl,
@@ -87,4 +89,28 @@ describe('isPlayerFrameUrlAllowed', () => {
     'javascript:alert(1)',
     'not a url',
   ])('rejects %s', (u) => expect(isPlayerFrameUrlAllowed(u, origin)).toBe(false))
+})
+
+describe('Engclaw URLs', () => {
+  it('allow-lists the sign-in and website hosts over HTTPS only', () => {
+    expect(isEngclawUrl('https://auth.engclaw.org/oauth2/authorize?x=1')).toBe(true)
+    expect(isEngclawUrl('https://www.engclaw.org/pricing')).toBe(true)
+    expect(isEngclawUrl('https://engclaw.org.evil.test/')).toBe(false)
+    expect(isEngclawUrl('https://evil.test/auth.engclaw.org')).toBe(false)
+    expect(isEngclawUrl('http://auth.engclaw.org/')).toBe(false)
+    expect(isEngclawUrl('https://auth.staging.engclaw.org/', ['auth.staging.engclaw.org'])).toBe(
+      true,
+    )
+  })
+  it('opens the login page only on the configured auth origin under /oauth2/', () => {
+    const base = 'https://auth.engclaw.org'
+    expect(isEngclawAuthUrl('https://auth.engclaw.org/oauth2/authorize?a=b', base)).toBe(true)
+    expect(isEngclawAuthUrl('https://auth.engclaw.org/other', base)).toBe(false)
+    expect(isEngclawAuthUrl('https://www.engclaw.org/oauth2/authorize', base)).toBe(false)
+    expect(isEngclawAuthUrl('https://auth.engclaw.org:8443/oauth2/authorize', base)).toBe(false)
+  })
+  it('leaves the renderer connect-src alone: account calls go through the main process', () => {
+    expect(buildCsp(false)).toContain("connect-src 'self';")
+    expect(buildCsp(false)).not.toContain('engclaw.org')
+  })
 })

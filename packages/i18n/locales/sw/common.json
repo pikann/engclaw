@@ -119,7 +119,9 @@
     "failed": "Tafsiri imeshindwa. Jaribu tena.",
     "providerHint": "Ikiwa imewashwa, manukuu yanayoonyeshwa hutumwa kwa mtoa huduma wa AI uliyemweka.",
     "toggle": "Tafsiri",
-    "sameLanguage": "Manukuu haya tayari yako katika lugha ya kiolesura."
+    "sameLanguage": "Manukuu haya tayari yako katika lugha ya kiolesura.",
+    "quota": "Kikomo chako cha Engclaw AI kimeisha kwa sasa. Angalia mpango wako au tumia mtoa huduma wako mwenyewe.",
+    "unavailable": "Engclaw AI haipatikani sasa hivi. Jaribu tena baada ya muda mfupi."
   },
   "voice": {
     "label": "Sauti ya mazoezi (Kiingereza)",
@@ -279,14 +281,23 @@
         "SERVER": "Mtoa huduma alirudisha hitilafu. Jaribu tena baadaye.",
         "BAD_RESPONSE": "Seva ilijibu, lakini si kama API inayooana na OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Kompyuta hii haiwezi kusimba siri, hivyo funguo na vichwa haviwezi kuhifadhiwa."
+      },
+      "engclaw": {
+        "title": "Tumia Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Mazungumzo, Uliza wakala, tafsiri na sarufi hutumia Engclaw AI. Mtoa huduma wako mwenyewe huhifadhiwa.",
+        "off": "Washa ili utumie Engclaw AI. Hadi hapo, mtoa huduma wako mwenyewe ndiye anayetumika.",
+        "signedOutBody": "Ingia ili utumie Engclaw AI bila kusanidi mtoa huduma wako mwenyewe.",
+        "kept": "Mipangilio ya mtoa huduma wako mwenyewe imehifadhiwa. Zima Engclaw AI hapo juu ili kuiona na kuitumia.",
+        "signIn": "Ingia"
       }
     },
     "privacy": "Faragha",
     "licenses": "Leseni",
     "privacyPage": {
-      "intro": "Engclaw haina akaunti, telemetria wala uchanganuzi. Rekodi, historia na mipangilio yako hubaki kwenye kompyuta hii.",
+      "intro": "Kufanya mazoezi hakuhitaji akaunti, na Engclaw haina ufuatiliaji wala uchanganuzi. Rekodi, historia na mipangilio yako hubaki kwenye kompyuta hii isipokuwa ukiingia na kuvisawazisha.",
       "localTitle": "Kinachobaki kwenye kifaa chako",
-      "localBody": "Utambuzi wa usemi, upimaji wa matamshi na utengenezaji wa usemi hufanya kazi ndani ya kifaa. Sauti yako haipakiwi kamwe.",
+      "localBody": "Utambuzi wa usemi, upimaji wa matamshi na utengenezaji wa usemi hufanya kazi ndani ya kifaa. Sauti yako haipakiwi isipokuwa uwashe usawazishaji wa rekodi.",
       "leavesTitle": "Kinachoweza kuondoka kwenye kifaa chako",
       "leavesHint": "Miunganisho hii pekee ndiyo hufanywa, na kwa sababu mahususi tu.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Hupata picha za maneno ya kamusi. Unaweza kuzima katika Jumla > Picha za kamusi.",
       "llm": "Mtoa huduma wa AI unayemweka",
       "llmBody": "Ujumbe wa mazungumzo huenda kwa mtoa huduma wa AI unayemsanidi. Tafsiri hutuma kwake maandishi na muktadha unaoendesha, na hakuna kitu kabla ya hapo. Ukiwasha tafsiri katika Shadowing, manukuu yanayoonyeshwa pia hutumwa.",
+      "engclaw": "Akaunti ya Engclaw",
+      "engclawBody": "Pale tu unapoingia. Usawazishaji huhifadhi kwenye akaunti yako kadi, matokeo na sentensi za mazoezi, maendeleo ya mchezo, mazungumzo na kocha, tafsiri zilizohifadhiwa na mapendeleo machache, na rekodi ukiwasha tu. Ukitumia Engclaw AI, maandishi ya mazungumzo, muhtasari wa matamshi na sentensi za kutafsiri huenda kwa Engclaw na Amazon Bedrock, ambayo inaweza kuzichakata katika eneo lake lolote; tunahifadhi idadi ya tokeni, kamwe si maandishi.",
       "deleteTitle": "Udhibiti ni wako",
       "deleteBody": "Unaweza kufuta kila kitu ambacho Engclaw huhifadhi wakati wowote chini ya Data yako."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Usanidi wa kwanza",
     "setupHint": "Chagua tena lugha zako na miundo ya usemi.",
-    "setupRun": "Endesha usanidi tena"
+    "setupRun": "Endesha usanidi tena",
+    "deleteCloud": "Futa pia nakala iliyo kwenye akaunti yangu",
+    "deleteCloudHint": "Huondoa data na rekodi zako zilizosawazishwa kwenye akaunti yako. Kompyuta inayoendelea kuwa na data hii itazituma tena wakati wa usawazishaji unaofuata.",
+    "deleteSignedIn": "Pia utatolewa kwenye akaunti yako ya Engclaw kwenye kompyuta hii."
   },
   "ds": {
     "scoreRing": "Alama {{score}} kati ya 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Hatua za usanidi",
       "step": {
+        "account": "Akaunti",
         "languages": "Lugha",
         "models": "Miundo ya usemi",
         "dictionary": "Kamusi",
@@ -804,6 +821,7 @@
         "body": "Unaweza kubadilisha haya yote katika Mipangilio.",
         "home": "Nenda mwanzo",
         "row": {
+          "account": "Akaunti",
           "app": "Lugha ya programu",
           "learn": "Kujifunza",
           "models": "Miundo ya usemi",
@@ -818,6 +836,12 @@
           "one": "{{name}} (chaguomsingi)",
           "more": "{{name}} (chaguomsingi), na {{n}} zaidi"
         }
+      },
+      "account": {
+        "title": "Ingia ili usawazishe data yako",
+        "body": "Si lazima. Data yako huhifadhiwa kwenye akaunti yako na hupatikana kwenye vifaa vyako vingine. Unaweza kuruka na kuingia baadaye katika Mipangilio.",
+        "signedTitle": "Umeingia",
+        "signedBody": "Data yako itahifadhiwa kwenye akaunti yako na itapatikana kwenye vifaa vyako vingine."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Unda kundi lenye kadi {{count}}",
         "noProvider": "Weka mtoa huduma wa AI ili kuunda makundi kwa AI.",
         "badOutput": "Mapendekezo hayakuweza kusomwa. Jaribu tena.",
+        "cutOff": "Kadi zilikuwa nyingi mno kuandikwa kwa mkupuo mmoja. Chagua kadi chache kisha ujaribu tena.",
         "refused": "Mtoa huduma wa AI amekataa kuunda kundi kuhusu mada hii. Jaribu mada nyingine."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Msaidizi alikwama. Jaribu tena.",
       "BUSY": "Bado ninajibu ujumbe wa mwisho.",
       "NOT_FOUND": "Mazungumzo hayo hayapo tena.",
-      "FAILED": "Kuna kitu kimeharibika. Jaribu tena."
+      "FAILED": "Kuna kitu kimeharibika. Jaribu tena.",
+      "QUOTA_EXCEEDED": "Kikomo chako cha Engclaw AI kimeisha kwa sasa. Kitafanywa upya katika uwekaji upya ujao wa mpango wako, au badilisha hadi mtoa huduma wako mwenyewe kwenye mipangilio.",
+      "UNAVAILABLE": "Engclaw AI iko bize au haipatikani sasa hivi. Jaribu tena baada ya muda mfupi."
     },
     "feedbackOffTitle": "Maoni ya matamshi yamezimwa",
     "feedbackOffBody": "Unaweza kuendelea kuongea. Pakua mifumo ya matamshi ili upate maoni.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "Mtoa huduma wa AI ana shughuli nyingi. Subiri kidogo.",
         "QUOTA": "Matumizi yako ya AI yameisha kwa sasa.",
         "TIMEOUT": "Mtoa huduma wa AI amechukua muda mrefu mno.",
+        "CUT_OFF": "Jibu la AI lilikuwa refu mno kuweza kumalizika.",
         "FAILED": "Hitilafu imetokea."
       },
       "good": "Inaonekana vizuri",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Hakuna mgao uliobaki kwa sasa. Kagua mpango wako au chagua mtoa huduma mwingine.",
       "timeoutTitle": "Mtoa huduma wa AI alichukua muda mrefu mno",
       "timeoutBody": "Hakuna kilichopotea. Jaribu tena.",
+      "cutOffTitle": "Jibu lilikuwa refu mno",
+      "cutOffBody": "AI haikuweza kumaliza jibu lake kwa mkupuo mmoja. Omba kidogo kwa wakati mmoja.",
       "failedTitle": "Haikufanikiwa",
       "failedBody": "Mtoa huduma wa AI hakuweza kujibu. Jaribu tena.",
       "tooLongTitle": "Maandishi ni marefu mno kuchanganuliwa",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Nafasi tupu inayofuata",
       "app.shortcuts": "Njia za mkato za kibodi",
       "translate.analyze": "Changanua"
+    }
+  },
+  "account": {
+    "title": "Akaunti ya Engclaw",
+    "intro": "Si lazima. Kila kitu katika Engclaw hufanya kazi bila akaunti.",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "newPassword": "Nenosiri jipya",
+    "rulesTitle": "Nenosiri lako linahitaji",
+    "rule": {
+      "length": "herufi 8 au zaidi",
+      "lower": "herufi ndogo",
+      "upper": "herufi kubwa",
+      "digit": "nambari",
+      "symbol": "alama, kama ! au ?"
+    },
+    "met": "imekamilika",
+    "code": "Msimbo",
+    "codeHint": "Weka msimbo wa tarakimu 6 tuliotuma kwa {{email}}.",
+    "showPassword": "Onyesha nenosiri",
+    "signIn": "Ingia",
+    "signUp": "Fungua akaunti",
+    "sendCode": "Tuma msimbo",
+    "resendCode": "Tuma msimbo mpya",
+    "confirm": "Thibitisha",
+    "setPassword": "Weka nenosiri",
+    "forgot": "Umesahau nenosiri?",
+    "haveAccount": "Una akaunti tayari? Ingia",
+    "noAccount": "Mgeni wa Engclaw? Fungua akaunti",
+    "google": "Endelea na Google",
+    "or": "au kwa barua pepe",
+    "browserWaiting": "Kamilisha kuingia kwenye kivinjari chako.",
+    "signedInAs": "Umeingia kama {{email}}",
+    "signOut": "Toka",
+    "plan": "Mpango: {{plan}}",
+    "titleSignIn": "Ingia kwenye Engclaw",
+    "titleSignUp": "Fungua akaunti yako ya Engclaw",
+    "titleConfirm": "Angalia barua pepe yako",
+    "titleForgot": "Weka upya nenosiri lako",
+    "titleReset": "Chagua nenosiri jipya",
+    "hintForgot": "Tutakutumia msimbo kwa barua pepe ili uweke nenosiri jipya.",
+    "error": {
+      "BAD_CREDENTIALS": "Barua pepe au nenosiri si sahihi.",
+      "UNCONFIRMED": "Barua pepe hii bado haijathibitishwa. Tunaweza kukutumia msimbo mpya.",
+      "ACCOUNT_EXISTS": "Tayari kuna akaunti yenye barua pepe hii. Ingia badala yake.",
+      "USE_GOOGLE": "Barua pepe hii tayari huingia kwa Google. Endelea na Google.",
+      "WEAK_PASSWORD": "Chagua nenosiri imara zaidi: angalau herufi 8 zenye herufi kubwa na ndogo, nambari moja na alama moja.",
+      "CODE_WRONG": "Msimbo si sahihi. Angalia barua pepe na ujaribu tena.",
+      "CODE_EXPIRED": "Msimbo umeisha muda. Tuma mpya.",
+      "TOO_MANY": "Majaribio mengi mno. Subiri dakika chache kisha ujaribu tena.",
+      "INVALID_INPUT": "Angalia anwani ya barua pepe na ujaribu tena.",
+      "NETWORK": "Haiwezekani kufikia Engclaw. Angalia muunganisho wako na ujaribu tena.",
+      "SECURE_STORAGE_UNAVAILABLE": "Kompyuta hii haiwezi kuhifadhi maelezo ya kuingia kwa usalama, kwa hivyo kuingia kumezimwa.",
+      "NOT_CONFIGURED": "Kuingia hakupatikani katika toleo hili.",
+      "BUSY": "Kuingia kwingine kunaendelea.",
+      "PORT_UNAVAILABLE": "Engclaw haikuweza kufungua mlango wake wa kuingia. Funga nakala nyingine za Engclaw kisha ujaribu tena.",
+      "DENIED": "Kuingia hakukamilika. Jaribu tena.",
+      "SESSION_EXPIRED": "Kipindi chako kimeisha. Ingia tena.",
+      "SERVER": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi.",
+      "required": "Jaza sehemu hii."
+    },
+    "signOutHint": "Kutoka kwenye akaunti husimamisha usawazishaji kwenye kompyuta hii. Data yako hubaki hapa na kwenye akaunti yako.",
+    "planName": {
+      "free": "Bila malipo",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Matumizi ya AI mwezi huu",
+      "used": "Imetumika {{percent}}%",
+      "details": "Angalia maelezo",
+      "resets": "Itawekwa upya {{date}}",
+      "empty": "Umetumia tokeni zote za AI za kipindi hiki. Pandisha mpango upate zaidi, au subiri kuwekwa upya.",
+      "low": "Tokeni zako za AI zinakaribia kuisha."
+    },
+    "renews": "Itasasishwa {{date}}",
+    "ends": "Itaisha {{date}}",
+    "pastDue": "Malipo yako ya mwisho hayakufanikiwa. Sasisha njia ya kulipa ili kuendelea na mpango wako.",
+    "upgrade": "Pandisha mpango",
+    "manage": "Dhibiti akaunti",
+    "planTitle": "Mpango na matumizi",
+    "timesFree": "Matumizi ya AI mara {{times}} ya mpango wa Bure"
+  },
+  "sync": {
+    "title": "Usawazishaji",
+    "now": "Sawazisha sasa",
+    "syncing": "Inasawazisha…",
+    "upToDate": "Imesasishwa",
+    "waiting": "Zinasubiri kutumwa: {{count}}",
+    "offline": "Nje ya mtandao. Mabadiliko yako yanahifadhiwa na kutumwa utakaporudi mtandaoni.",
+    "lastSynced": "Ilisawazishwa mara ya mwisho {{time}}",
+    "never": "Bado haijasawazishwa",
+    "error": {
+      "AUTH": "Ingia tena ili kuendelea kusawazisha.",
+      "QUOTA": "Hifadhi ya usawazishaji ya mpango wako imejaa. Mabadiliko yanabaki kwenye kompyuta hii hadi nafasi ipatikane.",
+      "BUSY": "Usawazishaji una shughuli nyingi sasa. Tutajaribu tena hivi karibuni.",
+      "FAILED": "Usawazishaji umekumbwa na tatizo. Tutajaribu tena hivi karibuni.",
+      "NETWORK": "Akaunti yako haipatikani. Angalia muunganisho wako kisha ujaribu tena."
+    },
+    "usage": "Inatumia vipengee {{items}} kati ya {{maxItems}} na {{bytes}} kati ya {{maxBytes}} za hifadhi.",
+    "whatTitle": "Kinachosawazishwa",
+    "what": "Kadi na seti, matokeo ya mazoezi na sentensi ulizofanyia mazoezi, maendeleo ya michezo, mazungumzo na kocha na tafsiri zilizohifadhiwa, pamoja na mapendeleo machache kama lugha, mandhari na mipaka ya kila siku.",
+    "notSynced": "Haisawazishwi: miundo ya usemi, kamusi, mtoa huduma wako wa AI na funguo zake, na mipangilio inayohusu kompyuta hii.",
+    "privacy": "Data yako iliyosawazishwa huhifadhiwa kwenye akaunti yako ya Engclaw, ikiwa imefichwa wakati wa kusafirishwa na wakati wa kuhifadhiwa. Haijafichwa kutoka mwanzo hadi mwisho.",
+    "recordings": "Sawazisha rekodi za mazoezi",
+    "recordingsHint": "Hupakia rekodi zako (hadi MB 5 kila moja) ili kompyuta zako nyingine ziweze kuzicheza. Kompyuta hii ina rekodi za {{size}}. Imezimwa kwa chaguo-msingi.",
+    "starting": "Inaandaa usawazishaji…",
+    "footer": {
+      "ok": "Imesawazishwa",
+      "offline": "Usawazishaji nje ya mtandao",
+      "error": "Usawazishaji unahitaji uangalizi"
     }
   }
 }

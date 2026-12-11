@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw on yhä käynnissä",
     "closedBody": "Avaa tai lopeta se valikkorivin tai ilmoitusalueen kuvakkeesta.",
     "ok": "Selvä"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Olet kirjautunut sisään",
+      "body": "Engclaw-tilisi on yhdistetty. Voit sulkea tämän välilehden ja palata sovellukseen."
+    },
+    "notFinished": {
+      "title": "Kirjautuminen ei valmistunut",
+      "body": "Mitään ei muutettu. Palaa Engclaw'iin yrittääksesi uudelleen. Voit sulkea tämän välilehden."
+    },
+    "failed": {
+      "title": "Kirjautuminen epäonnistui",
+      "body": "Palaa Engclaw'iin ja aloita kirjautuminen uudelleen. Voit sulkea tämän välilehden."
+    }
   }
 }

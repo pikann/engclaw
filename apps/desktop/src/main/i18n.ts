@@ -9,5 +9,7 @@ export async function initMainI18n(language: Locale): Promise<void> {
 
 export const changeMainLanguage = (language: Locale) => instance.changeLanguage(language)
 
+export const mainLanguage = (): string => instance.language
+
 /** Translate in the `main` namespace (menus, dialogs, update prompts). */
 export const t = instance.t.bind(instance)

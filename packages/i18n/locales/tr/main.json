@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw hâlâ çalışıyor",
     "closedBody": "Menü çubuğundaki veya tepsideki simgeden açın ya da çıkın.",
     "ok": "Anladım"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Giriş yaptınız",
+      "body": "Engclaw hesabınız bağlandı. Bu sekmeyi kapatıp uygulamaya dönebilirsiniz."
+    },
+    "notFinished": {
+      "title": "Giriş tamamlanamadı",
+      "body": "Hiçbir şey değişmedi. Tekrar denemek için Engclaw'a dönün. Bu sekmeyi kapatabilirsiniz."
+    },
+    "failed": {
+      "title": "Giriş başarısız oldu",
+      "body": "Engclaw'a dönüp girişi yeniden başlatın. Bu sekmeyi kapatabilirsiniz."
+    }
   }
 }

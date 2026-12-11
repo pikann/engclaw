@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw încă rulează",
     "closedBody": "Deschide-l sau închide-l din pictograma din bara de meniu sau zona de notificare.",
     "ok": "Am înțeles"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Ești conectat",
+      "body": "Contul tău Engclaw este conectat. Poți închide această filă și te poți întoarce în aplicație."
+    },
+    "notFinished": {
+      "title": "Conectarea nu s-a finalizat",
+      "body": "Nu s-a schimbat nimic. Întoarce-te în Engclaw pentru a încerca din nou. Poți închide această filă."
+    },
+    "failed": {
+      "title": "Conectarea a eșuat",
+      "body": "Întoarce-te în Engclaw și începe din nou conectarea. Poți închide această filă."
+    }
   }
 }

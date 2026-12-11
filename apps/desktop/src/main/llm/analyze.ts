@@ -11,7 +11,7 @@ import {
 } from '@engclaw/ipc-contract'
 import { createModel } from '../agent/model'
 import type { FetchLike, ProviderConfig } from './provider'
-import { failure, jsonObject, knownLanguage, withTokenLimitName } from './translate'
+import { CutOffError, failure, jsonObject, knownLanguage, withTokenLimitName } from './translate'
 import { languageName } from './translate-sentence'
 
 /** An analysis says much more than a translation, so it gets more room and time. */
@@ -204,7 +204,10 @@ export class Analyzer {
         })
         const json = jsonObject(reply.text)
         const read = json && readAnalysis(json, text, sentences)
-        if (!read) continue
+        if (!read) {
+          if (reply.finishReason === 'length') throw new CutOffError()
+          continue
+        }
         const detected = knownLanguage(read.language)
         return {
           ok: true,

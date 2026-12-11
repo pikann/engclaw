@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw est toujours en marche",
     "closedBody": "Ouvrez-le ou quittez-le depuis l’icône de la barre des menus ou de notification.",
     "ok": "Compris"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Vous êtes connecté",
+      "body": "Votre compte Engclaw est connecté. Vous pouvez fermer cet onglet et revenir à l'application."
+    },
+    "notFinished": {
+      "title": "La connexion n'a pas abouti",
+      "body": "Rien n'a été modifié. Revenez dans Engclaw pour réessayer. Vous pouvez fermer cet onglet."
+    },
+    "failed": {
+      "title": "Échec de la connexion",
+      "body": "Revenez dans Engclaw et relancez la connexion. Vous pouvez fermer cet onglet."
+    }
   }
 }

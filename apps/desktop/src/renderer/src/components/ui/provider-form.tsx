@@ -30,11 +30,14 @@ export function FormField({
   label,
   hint,
   error,
+  aside,
   children,
 }: {
   label: string
-  hint?: string
+  hint?: ReactNode
   error?: string
+  /** A small action shown at the end of the label's row. It comes after the control in tab order. */
+  aside?: ReactNode
   children: (props: {
     id: string
     'aria-describedby'?: string
@@ -46,13 +49,15 @@ export function FormField({
   const errId = `${id}-err`
   const describedBy = [hint && hintId, error && errId].filter(Boolean).join(' ') || undefined
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1.5 [&>*]:col-span-2">
+      <Label htmlFor={id} className={aside ? 'col-span-1!' : undefined}>
+        {label}
+      </Label>
       {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
       {hint && (
-        <p id={hintId} className="text-muted-foreground text-xs">
+        <div id={hintId} className="text-muted-foreground text-xs">
           {hint}
-        </p>
+        </div>
       )}
       {error && (
         <p
@@ -62,6 +67,7 @@ export function FormField({
           {error}
         </p>
       )}
+      {aside && <div className="col-start-2! col-end-3! row-start-1 justify-self-end">{aside}</div>}
     </div>
   )
 }

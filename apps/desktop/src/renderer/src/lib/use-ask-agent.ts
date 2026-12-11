@@ -25,7 +25,7 @@ function useAgentAvailable(): boolean {
     const refresh = (): void => {
       void window.engclaw.llm
         .status()
-        .then((s) => live && setAvailable(s.kind !== 'none'))
+        .then((s) => live && setAvailable(s.active !== 'none'))
         .catch(() => live && setAvailable(false))
     }
     refresh()

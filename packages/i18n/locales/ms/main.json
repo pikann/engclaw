@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw masih berjalan",
     "closedBody": "Buka atau tutupnya melalui ikon di bar menu atau dulang.",
     "ok": "Faham"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Anda sudah log masuk",
+      "body": "Akaun Engclaw anda telah disambungkan. Anda boleh menutup tab ini dan kembali ke aplikasi."
+    },
+    "notFinished": {
+      "title": "Log masuk tidak selesai",
+      "body": "Tiada apa yang diubah. Kembali ke Engclaw untuk cuba lagi. Anda boleh menutup tab ini."
+    },
+    "failed": {
+      "title": "Log masuk gagal",
+      "body": "Kembali ke Engclaw dan mulakan log masuk semula. Anda boleh menutup tab ini."
+    }
   }
 }

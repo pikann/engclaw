@@ -41,7 +41,7 @@ export function Home() {
           learning,
           offline: !online,
           // Unknown yet is not "none": no label flashes while the status is read.
-          noProvider: provider?.kind === 'none',
+          noProvider: provider?.active === 'none',
           notice: homeNotice(models, progress, queue, online),
           flashcardsDue,
         }}

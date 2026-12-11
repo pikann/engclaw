@@ -1,4 +1,5 @@
 import './dev-data'
+import './dev-env'
 import { readFileSync } from 'node:fs'
 import { ChineseDictionary, readCedict } from './chinese-dictionary'
 import { app, BrowserWindow, net, protocol, systemPreferences, utilityProcess } from 'electron'
@@ -21,7 +22,11 @@ import { registerGameHandlers } from './game'
 import { registerSoundHandlers } from './sounds'
 import { ExampleWriter } from './llm/flashcard-examples'
 import { SetWriter } from './llm/flashcard-set'
+import type { ProviderConfig } from './llm/provider'
+import { LlmProviderResolver } from './llm/resolver'
 import { registerLlmHandlers } from './llm/register'
+import { registerEngclawHandlers } from './engclaw/register'
+import { registerSync } from './sync/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
@@ -215,14 +220,26 @@ void app.whenReady().then(async () => {
     if (isLocale(next)) await setLanguage(next)
     return language
   })
-  const llmConfig = registerLlmHandlers()
+  // Which provider the AI features use is decided in one place, once the settings store exists.
+  let llmResolver: LlmProviderResolver | null = null
+  const resolver = (): LlmProviderResolver => llmResolver!
+  const llmConfig = registerLlmHandlers(resolver)
+  const engclawAccount = registerEngclawHandlers()
   let removeDictionaries = (): void => {}
   const store = registerStoreHandlers(() => {
     llmConfig.clear()
+    engclawAccount.clear()
     removeDictionaries()
     // After the settings are wiped.
     setImmediate(() => quickAccess?.reset())
   })
+  llmResolver = new LlmProviderResolver({
+    custom: () => llmConfig.load(),
+    source: () => store.settings.get().llmSource,
+    engclaw: () => engclawAccount.aiProvider(),
+  })
+  const providerConfig = (): ProviderConfig | null => resolver().resolve()
+  registerSync(store, engclawAccount)
   const chineseDictionary = new ChineseDictionary(() =>
     readCedict(
       app.isPackaged
@@ -233,7 +250,7 @@ void app.whenReady().then(async () => {
   const dictionaries = registerDictionaryHandlers(store, chineseDictionary)
   const openDictionary = dictionaries.open
   removeDictionaries = dictionaries.clear
-  registerAgentHandlers(llmConfig, store, openDictionary, chineseDictionary, () =>
+  registerAgentHandlers(providerConfig, store, openDictionary, chineseDictionary, () =>
     readFileSync(
       app.isPackaged
         ? join(process.resourcesPath, 'similar-words.txt')
@@ -266,15 +283,15 @@ void app.whenReady().then(async () => {
   })
   registerPlayerHandlers()
   registerGameHandlers(store.game)
-  const translate = registerTranslateHandlers(llmConfig, store, () => language)
+  const translate = registerTranslateHandlers(providerConfig, store, () => language)
   registerSoundHandlers(store.sounds)
   registerDeckHandlers(store, openDictionary, {
     writer: new ExampleWriter({
-      loadConfig: () => llmConfig.load(),
+      loadConfig: providerConfig,
       fetch: (url, init) => net.fetch(url, init),
     }),
     setWriter: new SetWriter({
-      loadConfig: () => llmConfig.load(),
+      loadConfig: providerConfig,
       fetch: (url, init) => net.fetch(url, init),
     }),
     appLanguage: () => language,

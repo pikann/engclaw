@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw kører stadig",
     "closedBody": "Åbn eller afslut fra ikonet i menulinjen eller bakken.",
     "ok": "Forstået"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Du er logget ind",
+      "body": "Din Engclaw-konto er forbundet. Du kan lukke denne fane og gå tilbage til appen."
+    },
+    "notFinished": {
+      "title": "Login blev ikke gennemført",
+      "body": "Intet er ændret. Gå tilbage til Engclaw for at prøve igen. Du kan lukke denne fane."
+    },
+    "failed": {
+      "title": "Login mislykkedes",
+      "body": "Gå tilbage til Engclaw og start login forfra. Du kan lukke denne fane."
+    }
   }
 }

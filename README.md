@@ -42,7 +42,7 @@
 > Fair warning: it's a tough grader._
 
 - **Feedback on individual sounds.** See which sounds, words and intonation to fix, not just a single "good job".
-- **Private by design.** Speech is scored on your computer. No server, no account, no telemetry.
+- **Private by design.** Speech is scored on your computer. Practising needs no account, and there is no telemetry.
 - **Free and open source.** Licensed under GPL-3.0-or-later, for macOS, Windows and Linux.
 
 ## Features
@@ -129,7 +129,7 @@ Please read this before installing; these are the honest limits of the current r
 | **Disk space**       | About 1.5 GB for the speech models, plus the app itself (installer is under 250 MB).                                                                                                                                                                                                                                                                                                                                    |
 | **Memory**           | The phone model is large (about 1.26 GB as a file). Plan for a few GB of free RAM while scoring; models load on demand and unload when idle. We have not published formal minimum specs yet, so treat 8 GB as a practical starting point on a machine with a recent CPU.                                                                                                                                                |
 | **Speed**            | The phone model runs on your CPU, or on the GPU through WebGPU when available, with an automatic CPU fallback; transcription and the reference voice run on the CPU. The target is under about 3 seconds for a 5-second clip on a recent laptop. Older machines will be slower.                                                                                                                                         |
-| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates and the AI agent. Practice and the game work offline after the models are installed.                                                                                                                                                                                                                                                   |
+| **Network**          | Needed once to download the models, and for YouTube, word illustrations, updates, the AI agent and the optional account. Practice and the game work offline after the models are installed.                                                                                                                                                                                                                             |
 | **Language**         | English phone-level pronunciation scoring; experimental Mandarin speech recognition and character accuracy. The built-in Mandarin dictionary is in English; other definition languages come from downloaded or imported dictionaries. The game has English content only; flashcard sets take any language, but Play uses English cards and Speak English and Chinese cards. The interface is available in 48 languages. |
 | **Recording length** | Clips are limited to 15 minutes.                                                                                                                                                                                                                                                                                                                                                                                        |
 
@@ -153,7 +153,7 @@ The final score out of 100 comes from a small model fitted to human ratings of n
 
 ## Privacy
 
-**No server, no account, no telemetry.** Your recordings, history and settings are stored locally in the app data directory. The app only uses the network for the following:
+**Practising needs no account or server, and there is no telemetry.** Your recordings, history and settings are stored locally in the app data directory. The app only uses the network for the following:
 
 | Purpose                                      | Service                      | When                   |
 | -------------------------------------------- | ---------------------------- | ---------------------- |
@@ -162,8 +162,15 @@ The final score out of 100 comes from a small model fitted to human ratings of n
 | Update checks                                | GitHub                       | Can be turned off      |
 | Illustrations for dictionary words           | Wikipedia, Wikimedia Commons | Can be turned off      |
 | Converse, Translate and subtitle translation | Your AI provider             | Only if you set one up |
+| Sync and Engclaw AI                          | Engclaw, Amazon Bedrock      | Only if you sign in    |
 
 Your AI provider receives Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, and the text and context you run in Translate. For illustrations, only the word itself is sent to Wikimedia (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`), with a generic Engclaw user agent, and pictures are cached locally. The full list is also shown in the app under **Settings → Privacy**.
+
+### The optional Engclaw account
+
+An account is only for Engclaw's own services. Signing in turns on sync, which keeps your flashcards and sets, practice results and the sentences you practised, game progress, coach conversations, saved translations and a few preferences in your account. Recordings are uploaded only if you turn that on. Synced data is encrypted in transit and at rest; it is not end-to-end encrypted.
+
+If you choose the Engclaw AI provider, conversation text, the speech-analysis summary and sentences to translate are sent to Engclaw's server and Amazon Bedrock, which may process them in any of its regions. We store token counts, never the text. Your audio is not sent for this.
 
 ## Models
 

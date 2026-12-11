@@ -150,6 +150,7 @@ describe('store', () => {
       pronunciationGuideLanguage: 'auto',
       silenceAutoStop: true,
       checkForUpdates: true,
+      llmSource: 'engclaw',
       theme: 'system',
       newCardsPerDay: 20,
       reviewsPerDay: 200,
@@ -159,6 +160,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
     store.settings.update({
@@ -175,6 +177,7 @@ describe('store', () => {
       pronunciationGuideLanguage: 'vi',
       silenceAutoStop: false,
       checkForUpdates: true,
+      llmSource: 'engclaw',
       theme: 'system',
       newCardsPerDay: 20,
       reviewsPerDay: 200,
@@ -184,6 +187,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
   })

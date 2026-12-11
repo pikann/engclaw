@@ -119,7 +119,9 @@
     "failed": "Vertalen is mislukt. Probeer het opnieuw.",
     "providerHint": "Zolang dit aanstaat, wordt de getoonde ondertitel naar je ingestelde AI-aanbieder gestuurd.",
     "toggle": "Vertaling",
-    "sameLanguage": "Deze ondertitel is al in de taal van de interface."
+    "sameLanguage": "Deze ondertitel is al in de taal van de interface.",
+    "quota": "Je Engclaw AI-tegoed is voorlopig op. Bekijk je abonnement of gebruik je eigen aanbieder.",
+    "unavailable": "Engclaw AI is nu niet beschikbaar. Probeer het zo meteen opnieuw."
   },
   "voice": {
     "label": "Oefenstem (Engels)",
@@ -279,14 +281,23 @@
         "SERVER": "De aanbieder gaf een fout terug. Probeer het later opnieuw.",
         "BAD_RESPONSE": "De server antwoordde, maar niet zoals een OpenAI-compatibele API.",
         "SECURE_STORAGE_UNAVAILABLE": "Dit systeem kan geen geheimen versleutelen, dus sleutels en headers kunnen niet worden opgeslagen."
+      },
+      "engclaw": {
+        "title": "Engclaw AI gebruiken",
+        "heading": "Engclaw AI",
+        "on": "Gesprek, Vraag de agent, vertalen en grammatica gebruiken Engclaw AI. Je eigen aanbieder blijft bewaard.",
+        "off": "Zet aan om Engclaw AI te gebruiken. Tot dan wordt je eigen aanbieder gebruikt.",
+        "signedOutBody": "Log in om Engclaw AI te gebruiken zonder zelf een aanbieder in te stellen.",
+        "kept": "De instellingen van je eigen aanbieder blijven bewaard. Zet Engclaw AI hierboven uit om ze te zien en te gebruiken.",
+        "signIn": "Inloggen"
       }
     },
     "privacy": "Privacy",
     "licenses": "Licenties",
     "privacyPage": {
-      "intro": "Engclaw heeft geen accounts en geen telemetrie of analyses. Je opnamen, geschiedenis en instellingen blijven op deze computer.",
+      "intro": "Oefenen kan zonder account, en Engclaw heeft geen telemetrie of analyse. Je opnames, geschiedenis en instellingen blijven op deze computer, tenzij je inlogt en ze synchroniseert.",
       "localTitle": "Blijft op je apparaat",
-      "localBody": "Spraakherkenning, uitspraakbeoordeling en spraaksynthese draaien lokaal. Je audio wordt nooit geüpload.",
+      "localBody": "Spraakherkenning, uitspraakbeoordeling en spraaksynthese draaien lokaal. Je audio wordt niet geüpload, tenzij je het synchroniseren van opnames aanzet.",
       "leavesTitle": "Wat je apparaat kan verlaten",
       "leavesHint": "Alleen deze verbindingen worden gemaakt, en alleen om de genoemde reden.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Haalt woordillustraties op in het woordenboek. Zet dit uit bij Algemeen > Woordenboekillustraties.",
       "llm": "AI-aanbieder die je instelt",
       "llmBody": "Gespreksberichten gaan naar de AI-aanbieder die je instelt. Vertalen stuurt de tekst en context die je uitvoert naar die aanbieder, en niets eerder. Zet je vertaling bij Shadowing aan, dan wordt ook de getoonde ondertitel verzonden.",
+      "engclaw": "Engclaw-account",
+      "engclawBody": "Alleen als je inlogt. Synchronisatie bewaart je kaarten, oefenresultaten en -zinnen, spelvoortgang, gesprekken met de coach, opgeslagen vertalingen en enkele voorkeuren in je account, en opnames alleen als je dat aanzet. Met Engclaw AI gaan de gesprekstekst, de uitspraaksamenvatting en te vertalen zinnen naar Engclaw en Amazon Bedrock, dat ze in al zijn regio's kan verwerken; we bewaren aantallen tokens, nooit de tekst.",
       "deleteTitle": "Jij hebt de controle",
       "deleteBody": "Je kunt alles wat Engclaw onder Jouw gegevens opslaat op elk moment wissen."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Installatie",
     "setupHint": "Kies talen en spraakmodellen opnieuw.",
-    "setupRun": "Installatie opnieuw uitvoeren"
+    "setupRun": "Installatie opnieuw uitvoeren",
+    "deleteCloud": "Ook de kopie in mijn account verwijderen",
+    "deleteCloudHint": "Verwijdert je gesynchroniseerde gegevens en opnames uit je account. Een computer die deze gegevens nog heeft, stuurt ze bij de volgende synchronisatie opnieuw.",
+    "deleteSignedIn": "Je wordt op deze computer ook afgemeld bij je Engclaw-account."
   },
   "ds": {
     "scoreRing": "Score {{score}} van 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Installatiestappen",
       "step": {
+        "account": "Account",
         "languages": "Talen",
         "models": "Spraakmodellen",
         "dictionary": "Woordenboeken",
@@ -804,6 +821,7 @@
         "body": "Je kunt dit alles wijzigen in Instellingen.",
         "home": "Naar Home",
         "row": {
+          "account": "Account",
           "app": "App-taal",
           "learn": "Leertaal",
           "models": "Spraakmodellen",
@@ -818,6 +836,12 @@
           "one": "{{name}} (standaard)",
           "more": "{{name}} (standaard), plus {{n}} meer"
         }
+      },
+      "account": {
+        "title": "Log in om je gegevens te synchroniseren",
+        "body": "Optioneel. Je gegevens worden bewaard in je account en zijn beschikbaar op je andere apparaten. Je kunt dit overslaan en later inloggen via Instellingen.",
+        "signedTitle": "Je bent ingelogd",
+        "signedBody": "Je gegevens worden bewaard in je account en zijn beschikbaar op je andere apparaten."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Set maken met {{count}} kaarten",
         "noProvider": "Stel een AI-provider in om sets met AI te maken.",
         "badOutput": "De voorstellen konden niet worden gelezen. Probeer het opnieuw.",
+        "cutOff": "Dat waren te veel kaarten om in één keer te schrijven. Kies minder kaarten en probeer het opnieuw.",
         "refused": "De AI-provider wilde geen set over dit onderwerp maken. Probeer een ander onderwerp."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "De assistent is vastgelopen. Probeer het opnieuw.",
       "BUSY": "Nog bezig met het laatste bericht te beantwoorden.",
       "NOT_FOUND": "Dat gesprek bestaat niet meer.",
-      "FAILED": "Er ging iets mis. Probeer het opnieuw."
+      "FAILED": "Er ging iets mis. Probeer het opnieuw.",
+      "QUOTA_EXCEEDED": "Je Engclaw AI-tegoed is voorlopig op. Het wordt vernieuwd bij de volgende reset van je abonnement, of schakel in de instellingen over op je eigen aanbieder.",
+      "UNAVAILABLE": "Engclaw AI is bezet of nu niet beschikbaar. Probeer het zo meteen opnieuw."
     },
     "feedbackOffTitle": "Feedback op uitspraak staat uit",
     "feedbackOffBody": "Je kunt blijven praten. Download de uitspraakmodellen om feedback te krijgen.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "De AI-aanbieder is bezet. Wacht even.",
         "QUOTA": "Je AI-gebruik is voorlopig op.",
         "TIMEOUT": "De AI-aanbieder deed er te lang over.",
+        "CUT_OFF": "Het antwoord van de AI was te lang om af te maken.",
         "FAILED": "Er ging iets mis."
       },
       "good": "Ziet er goed uit",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Er is nu geen tegoed meer. Controleer je abonnement of kies een andere aanbieder.",
       "timeoutTitle": "De AI-aanbieder deed er te lang over",
       "timeoutBody": "Er is niets verloren. Probeer opnieuw.",
+      "cutOffTitle": "Het antwoord was te lang",
+      "cutOffBody": "De AI kon het antwoord niet in één keer afmaken. Vraag minder per keer.",
       "failedTitle": "Dat is niet gelukt",
       "failedBody": "De AI-aanbieder kon niet antwoorden. Probeer opnieuw.",
       "tooLongTitle": "De tekst is te lang om te analyseren",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Volgende open plek",
       "app.shortcuts": "Sneltoetsen",
       "translate.analyze": "Analyseren"
+    }
+  },
+  "account": {
+    "title": "Engclaw-account",
+    "intro": "Optioneel. Alles in Engclaw werkt ook zonder account.",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "newPassword": "Nieuw wachtwoord",
+    "rulesTitle": "Je wachtwoord heeft nodig",
+    "rule": {
+      "length": "8 tekens of meer",
+      "lower": "een kleine letter",
+      "upper": "een hoofdletter",
+      "digit": "een cijfer",
+      "symbol": "een symbool, zoals ! of ?"
+    },
+    "met": "klaar",
+    "code": "Code",
+    "codeHint": "Voer de code van 6 cijfers in die we naar {{email}} hebben gestuurd.",
+    "showPassword": "Wachtwoord tonen",
+    "signIn": "Inloggen",
+    "signUp": "Account maken",
+    "sendCode": "Code versturen",
+    "resendCode": "Nieuwe code versturen",
+    "confirm": "Bevestigen",
+    "setPassword": "Wachtwoord instellen",
+    "forgot": "Wachtwoord vergeten?",
+    "haveAccount": "Heb je al een account? Log in",
+    "noAccount": "Nieuw bij Engclaw? Maak een account",
+    "google": "Doorgaan met Google",
+    "or": "of met e-mail",
+    "browserWaiting": "Rond het inloggen af in je browser.",
+    "signedInAs": "Ingelogd als {{email}}",
+    "signOut": "Uitloggen",
+    "plan": "Abonnement: {{plan}}",
+    "titleSignIn": "Inloggen bij Engclaw",
+    "titleSignUp": "Maak je Engclaw-account",
+    "titleConfirm": "Controleer je e-mail",
+    "titleForgot": "Wachtwoord opnieuw instellen",
+    "titleReset": "Kies een nieuw wachtwoord",
+    "hintForgot": "We sturen je een code per e-mail om een nieuw wachtwoord in te stellen.",
+    "error": {
+      "BAD_CREDENTIALS": "Onjuist e-mailadres of wachtwoord.",
+      "UNCONFIRMED": "Dit e-mailadres is nog niet bevestigd. We kunnen je een nieuwe code sturen.",
+      "ACCOUNT_EXISTS": "Er bestaat al een account met dit e-mailadres. Log in.",
+      "USE_GOOGLE": "Dit e-mailadres logt al in met Google. Ga door met Google.",
+      "WEAK_PASSWORD": "Kies een sterker wachtwoord: minstens 8 tekens met hoofd- en kleine letters, een cijfer en een symbool.",
+      "CODE_WRONG": "De code klopt niet. Controleer je e-mail en probeer het opnieuw.",
+      "CODE_EXPIRED": "De code is verlopen. Stuur een nieuwe.",
+      "TOO_MANY": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+      "INVALID_INPUT": "Controleer het e-mailadres en probeer het opnieuw.",
+      "NETWORK": "Engclaw is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+      "SECURE_STORAGE_UNAVAILABLE": "Deze computer kan inloggegevens niet veilig opslaan, dus inloggen staat uit.",
+      "NOT_CONFIGURED": "Inloggen is niet beschikbaar in deze versie.",
+      "BUSY": "Er is al een andere inlogpoging bezig.",
+      "PORT_UNAVAILABLE": "Engclaw kon zijn inlogpoort niet openen. Sluit andere exemplaren van Engclaw en probeer het opnieuw.",
+      "DENIED": "Het inloggen is niet voltooid. Probeer het opnieuw.",
+      "SESSION_EXPIRED": "Je sessie is beëindigd. Log opnieuw in.",
+      "SERVER": "Er ging iets mis aan onze kant. Probeer het zo meteen opnieuw.",
+      "required": "Vul dit veld in."
+    },
+    "signOutHint": "Afmelden stopt het synchroniseren op deze computer. Je gegevens blijven hier en in je account.",
+    "planName": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI-gebruik deze maand",
+      "used": "{{percent}}% gebruikt",
+      "details": "Details bekijken",
+      "resets": "Wordt gereset op {{date}}",
+      "empty": "Je hebt al je AI-tokens van deze periode gebruikt. Upgrade voor meer of wacht op de reset.",
+      "low": "Je AI-tokens raken op."
+    },
+    "renews": "Wordt verlengd op {{date}}",
+    "ends": "Eindigt op {{date}}",
+    "pastDue": "Je laatste betaling is niet gelukt. Werk je betaalmethode bij om je abonnement te behouden.",
+    "upgrade": "Upgraden",
+    "manage": "Account beheren",
+    "planTitle": "Abonnement en gebruik",
+    "timesFree": "{{times}}× het AI-gebruik van het gratis abonnement"
+  },
+  "sync": {
+    "title": "Synchronisatie",
+    "now": "Nu synchroniseren",
+    "syncing": "Synchroniseren…",
+    "upToDate": "Bijgewerkt",
+    "waiting": "Wacht op verzending: {{count}}",
+    "offline": "Offline. Je wijzigingen blijven bewaard en worden verstuurd zodra je weer online bent.",
+    "lastSynced": "Laatst gesynchroniseerd {{time}}",
+    "never": "Nog niet gesynchroniseerd",
+    "error": {
+      "AUTH": "Meld je opnieuw aan om te blijven synchroniseren.",
+      "QUOTA": "De synchronisatieopslag van je abonnement is vol. Wijzigingen blijven op deze computer tot er ruimte is.",
+      "BUSY": "Synchronisatie is momenteel bezig. Binnenkort een nieuwe poging.",
+      "FAILED": "Er ging iets mis met synchroniseren. Binnenkort een nieuwe poging.",
+      "NETWORK": "Je account is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
+    },
+    "usage": "{{items}} van {{maxItems}} items en {{bytes}} van {{maxBytes}} opslag in gebruik.",
+    "whatTitle": "Wat wordt gesynchroniseerd",
+    "what": "Flashcards en sets, oefenresultaten en de zinnen die je oefende, spelvoortgang, coachgesprekken en opgeslagen vertalingen, en een paar voorkeuren zoals taal, thema en dagelijkse limieten.",
+    "notSynced": "Niet gesynchroniseerd: spraakmodellen, woordenboeken, je AI-aanbieder en de sleutels daarvan, en instellingen die bij deze computer horen.",
+    "privacy": "Je gesynchroniseerde gegevens staan in je Engclaw-account, versleuteld tijdens verzending en opslag. Ze zijn niet end-to-end versleuteld.",
+    "recordings": "Oefenopnames synchroniseren",
+    "recordingsHint": "Uploadt je opnames (elk maximaal 5 MB) zodat je andere computers ze kunnen afspelen. Deze computer heeft {{size}} aan opnames. Standaard uit.",
+    "starting": "Synchronisatie voorbereiden…",
+    "footer": {
+      "ok": "Gesynchroniseerd",
+      "offline": "Sync offline",
+      "error": "Sync heeft aandacht nodig"
     }
   }
 }

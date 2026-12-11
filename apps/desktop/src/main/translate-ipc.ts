@@ -2,13 +2,13 @@ import { net } from 'electron'
 import { IPC, type TranslationShown } from '@engclaw/ipc-contract'
 import { handle } from './ipc'
 import { Analyzer } from './llm/analyze'
-import type { LlmConfigStore } from './llm/config-store'
+import type { ProviderConfig } from './llm/provider'
 import { Translator } from './llm/translate'
 import type { Store } from './store'
 
 /** The translator, the analyser and their history, shared by the main window and the quick window. */
 export function registerTranslateHandlers(
-  config: LlmConfigStore,
+  providerConfig: () => ProviderConfig | null,
   store: Store,
   appLanguage: () => string,
 ): { handOff: (entry: TranslationShown) => void } {
@@ -20,7 +20,7 @@ export function registerTranslateHandlers(
     return taken
   })
   const translator = new Translator({
-    loadConfig: () => config.load(),
+    loadConfig: providerConfig,
     fetch: (url, init) => net.fetch(url, init),
     appLanguage,
   })
@@ -49,7 +49,7 @@ export function registerTranslateHandlers(
     return null
   })
   const analyzer = new Analyzer({
-    loadConfig: () => config.load(),
+    loadConfig: providerConfig,
     fetch: (url, init) => net.fetch(url, init),
   })
   handle(IPC.analyzeRun, async (request) => {

@@ -119,7 +119,9 @@
     "failed": "Translation failed. Try again.",
     "providerHint": "Sends the displayed subtitle to your configured AI provider while on.",
     "toggle": "Translation",
-    "sameLanguage": "This subtitle is already in the interface language."
+    "sameLanguage": "This subtitle is already in the interface language.",
+    "quota": "You've used your Engclaw AI allowance for now. Check your plan or use your own provider.",
+    "unavailable": "Engclaw AI is unavailable right now. Try again in a moment."
   },
   "voice": {
     "label": "Practice voice (English)",
@@ -281,14 +283,23 @@
         "SERVER": "The provider returned an error. Try again later.",
         "BAD_RESPONSE": "The server answered, but not like an OpenAI-compatible API.",
         "SECURE_STORAGE_UNAVAILABLE": "This system cannot encrypt secrets, so keys and headers cannot be saved."
+      },
+      "engclaw": {
+        "title": "Use Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Converse, Ask the agent, translation and grammar use Engclaw AI. Your own provider is kept.",
+        "off": "Turn on to use Engclaw AI. Until then, your own provider is used.",
+        "signedOutBody": "Sign in to use Engclaw AI without setting up a provider of your own.",
+        "kept": "Your own provider settings are kept. Turn off Engclaw AI above to see and use them.",
+        "signIn": "Sign in"
       }
     },
     "privacy": "Privacy",
     "licenses": "Licenses",
     "privacyPage": {
-      "intro": "Engclaw has no accounts and no telemetry or analytics. Your recordings, history and settings stay on this computer.",
+      "intro": "Practising needs no account, and Engclaw has no telemetry or analytics. Your recordings, history and settings stay on this computer unless you sign in and sync them.",
       "localTitle": "Stays on your device",
-      "localBody": "Speech recognition, pronunciation scoring and text-to-speech run locally. Your audio is never uploaded.",
+      "localBody": "Speech recognition, pronunciation scoring and text-to-speech run locally. Your audio is not uploaded unless you turn on recording sync.",
       "leavesTitle": "What can leave your device",
       "leavesHint": "Only these connections are ever made, and only for the reason given.",
       "hf": "Hugging Face",
@@ -301,6 +312,8 @@
       "wikimediaBody": "Fetches word illustrations in the dictionary. Turn this off under General > Dictionary illustrations.",
       "llm": "AI provider you configure",
       "llmBody": "Conversation messages go to the AI provider you configure. Translate sends the text and context you run to that provider, and nothing until you run it. If you enable Shadowing translation, the displayed subtitle text is sent there too.",
+      "engclaw": "Engclaw account",
+      "engclawBody": "Only if you sign in. Sync keeps your flashcards, practice results and sentences, game progress, coach conversations, saved translations and a few preferences in your account, and recordings only if you turn that on. With Engclaw AI, conversation text, the speech summary and sentences to translate go to Engclaw and Amazon Bedrock, which may process them in any of its regions; we store token counts, never the text.",
       "deleteTitle": "Your control",
       "deleteBody": "You can erase everything Engclaw stores under Your data at any time."
     },
@@ -311,7 +324,10 @@
     },
     "setup": "Setup",
     "setupHint": "Choose languages and speech models again.",
-    "setupRun": "Run setup again"
+    "setupRun": "Run setup again",
+    "deleteCloud": "Also delete the copy in my account",
+    "deleteCloudHint": "Removes your synced data and recordings from your account. A computer that still has this data sends it again the next time it syncs.",
+    "deleteSignedIn": "You will also be signed out of your Engclaw account on this computer."
   },
   "ds": {
     "scoreRing": "Score {{score}} out of 100",
@@ -722,6 +738,7 @@
     "onboarding": {
       "steps": "Setup steps",
       "step": {
+        "account": "Account",
         "languages": "Languages",
         "models": "Speech models",
         "dictionary": "Dictionaries",
@@ -806,6 +823,7 @@
         "body": "You can change any of this in Settings.",
         "home": "Go to Home",
         "row": {
+          "account": "Account",
           "app": "App language",
           "learn": "Learning",
           "models": "Speech models",
@@ -820,6 +838,12 @@
           "one": "{{name}} (default)",
           "more": "{{name}} (default), plus {{n}} more"
         }
+      },
+      "account": {
+        "title": "Sign in to sync your data",
+        "body": "Optional. Your data is saved to your account and available on your other devices. You can skip this and sign in later in Settings.",
+        "signedTitle": "You are signed in",
+        "signedBody": "Your data will be saved to your account and available on your other devices."
       }
     }
   },
@@ -1120,6 +1144,7 @@
         "create_other": "Create set with {{count}} cards",
         "noProvider": "Set up an AI provider to make sets with AI.",
         "badOutput": "The suggestions could not be read. Try again.",
+        "cutOff": "That was too many cards to write in one go. Choose fewer cards and try again.",
         "refused": "The AI provider would not make a set for this topic. Try another topic."
       },
       "play": {
@@ -1242,7 +1267,9 @@
       "TOOL_ROUND_LIMIT": "The assistant got stuck. Try again.",
       "BUSY": "Still answering the last message.",
       "NOT_FOUND": "That conversation no longer exists.",
-      "FAILED": "Something went wrong. Try again."
+      "FAILED": "Something went wrong. Try again.",
+      "QUOTA_EXCEEDED": "You've used your Engclaw AI allowance for now. It renews at your plan's next reset, or switch to your own provider in settings.",
+      "UNAVAILABLE": "Engclaw AI is busy or unavailable right now. Try again in a moment."
     },
     "feedbackOffTitle": "Pronunciation feedback is off",
     "feedbackOffBody": "You can keep talking. Download the pronunciation models to get feedback.",
@@ -1317,6 +1344,7 @@
         "RATE_LIMIT": "The AI provider is busy. Wait a moment.",
         "QUOTA": "Your AI usage for now is used up.",
         "TIMEOUT": "The AI provider took too long.",
+        "CUT_OFF": "The AI’s reply was too long to finish.",
         "FAILED": "Something went wrong."
       },
       "good": "Looks good",
@@ -1561,6 +1589,8 @@
       "quotaBody": "There is no allowance left for now. Check your plan or choose another provider.",
       "timeoutTitle": "The AI provider took too long",
       "timeoutBody": "Nothing was lost. Try again.",
+      "cutOffTitle": "The reply was too long",
+      "cutOffBody": "The AI could not finish its reply in one go. Ask for less at a time.",
       "failedTitle": "That did not work",
       "failedBody": "The AI provider could not answer. Try again.",
       "tooLongTitle": "The text is too long to analyze",
@@ -1684,6 +1714,117 @@
       "dictation.nextBlank": "Next blank",
       "app.shortcuts": "Keyboard shortcuts",
       "translate.analyze": "Analyze"
+    }
+  },
+  "account": {
+    "title": "Engclaw account",
+    "intro": "Optional. Everything in Engclaw works without an account.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "rulesTitle": "Your password needs",
+    "rule": {
+      "length": "8 characters or more",
+      "lower": "a lower-case letter",
+      "upper": "a capital letter",
+      "digit": "a number",
+      "symbol": "a symbol, such as ! or ?"
+    },
+    "met": "done",
+    "code": "Code",
+    "codeHint": "Enter the 6-digit code we emailed to {{email}}.",
+    "showPassword": "Show password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "sendCode": "Send code",
+    "resendCode": "Send a new code",
+    "confirm": "Confirm",
+    "setPassword": "Set password",
+    "forgot": "Forgot password?",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New to Engclaw? Create an account",
+    "google": "Continue with Google",
+    "or": "or with email",
+    "browserWaiting": "Finish signing in in your browser.",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Sign in to Engclaw",
+    "titleSignUp": "Create your Engclaw account",
+    "titleConfirm": "Check your email",
+    "titleForgot": "Reset your password",
+    "titleReset": "Choose a new password",
+    "hintForgot": "We will email you a code to set a new password.",
+    "error": {
+      "BAD_CREDENTIALS": "Wrong email or password.",
+      "UNCONFIRMED": "This email is not confirmed yet. We can send you a new code.",
+      "ACCOUNT_EXISTS": "An account with this email already exists. Sign in instead.",
+      "USE_GOOGLE": "This email already signs in with Google. Continue with Google.",
+      "WEAK_PASSWORD": "Choose a stronger password: at least 8 characters with upper and lower case letters, a number and a symbol.",
+      "CODE_WRONG": "That code is not right. Check the email and try again.",
+      "CODE_EXPIRED": "That code has expired. Send a new one.",
+      "TOO_MANY": "Too many attempts. Wait a few minutes and try again.",
+      "INVALID_INPUT": "Check the email address and try again.",
+      "NETWORK": "Cannot reach Engclaw. Check your connection and try again.",
+      "SECURE_STORAGE_UNAVAILABLE": "This computer cannot store sign-in details securely, so signing in is turned off.",
+      "NOT_CONFIGURED": "Signing in is not available in this build.",
+      "BUSY": "Another sign-in is in progress.",
+      "PORT_UNAVAILABLE": "Engclaw could not open its sign-in port. Close other copies of Engclaw and try again.",
+      "DENIED": "Sign-in did not finish. Try again.",
+      "SESSION_EXPIRED": "Your session ended. Sign in again.",
+      "SERVER": "Something went wrong on our side. Try again in a moment.",
+      "required": "Fill in this field."
+    },
+    "signOutHint": "Signing out stops syncing on this computer. Your data stays here and in your account.",
+    "planName": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "AI usage this month",
+      "used": "{{percent}}% used",
+      "details": "View details",
+      "resets": "Resets {{date}}",
+      "empty": "You have used all your AI tokens for this period. Upgrade for more, or wait for the reset.",
+      "low": "You are running low on AI tokens."
+    },
+    "renews": "Renews {{date}}",
+    "ends": "Ends {{date}}",
+    "pastDue": "Your last payment did not go through. Update your payment method to keep your plan.",
+    "upgrade": "Upgrade",
+    "manage": "Manage account",
+    "planTitle": "Plan and usage",
+    "timesFree": "{{times}}× the AI usage of the Free plan"
+  },
+  "sync": {
+    "title": "Sync",
+    "now": "Sync now",
+    "syncing": "Syncing…",
+    "upToDate": "Up to date",
+    "waiting": "Waiting to send: {{count}}",
+    "offline": "Offline. Your changes are kept and sent when you are back online.",
+    "lastSynced": "Last synced {{time}}",
+    "never": "Not synced yet",
+    "error": {
+      "AUTH": "Sign in again to keep syncing.",
+      "QUOTA": "Your plan's sync storage is full. Changes stay on this computer until there is room.",
+      "BUSY": "Sync is busy right now. Trying again soon.",
+      "FAILED": "Sync ran into a problem. Trying again soon.",
+      "NETWORK": "Cannot reach your account. Check your connection and try again."
+    },
+    "usage": "Using {{items}} of {{maxItems}} items and {{bytes}} of {{maxBytes}} of storage.",
+    "whatTitle": "What is synced",
+    "what": "Flashcards and sets, practice results and the sentences you practised, game progress, coach conversations and saved translations, and a few preferences such as language, theme and daily limits.",
+    "notSynced": "Not synced: speech models, dictionaries, your AI provider and its keys, and settings that belong to this computer.",
+    "privacy": "Your synced data is stored in your Engclaw account, encrypted in transit and at rest. It is not end-to-end encrypted.",
+    "recordings": "Sync practice recordings",
+    "recordingsHint": "Uploads your recordings (up to 5 MB each) so your other computers can play them. This computer has {{size}} of recordings. Off by default.",
+    "starting": "Getting ready to sync…",
+    "footer": {
+      "ok": "Synced",
+      "offline": "Sync offline",
+      "error": "Sync needs attention"
     }
   }
 }

@@ -9,7 +9,7 @@ import {
 } from '@engclaw/ipc-contract'
 import { createModel } from '../agent/model'
 import type { FetchLike, ProviderConfig } from './provider'
-import { errorCode, jsonObject, withTokenLimitName } from './translate'
+import { CutOffError, errorCode, jsonObject, withTokenLimitName } from './translate'
 import { languageName } from './translate-sentence'
 
 /** What the prompt needs to know about a card. */
@@ -152,6 +152,7 @@ export class ExampleWriter {
           ? parsed.data.examples.flatMap((raw) => readExample(raw) ?? []).slice(0, count)
           : []
         if (examples.length > 0) return { ok: true, examples }
+        if (reply.finishReason === 'length') throw new CutOffError()
       }
       return { ok: false, code: 'BAD_OUTPUT' }
     } catch (error) {

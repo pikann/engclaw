@@ -119,7 +119,9 @@
     "failed": "Tõlkimine ebaõnnestus. Proovige uuesti.",
     "providerHint": "Kui see on sisse lülitatud, saadetakse kuvatav subtiiter teie seadistatud TI-teenusepakkujale.",
     "toggle": "Tõlge",
-    "sameLanguage": "See subtiiter on juba liidese keeles."
+    "sameLanguage": "See subtiiter on juba liidese keeles.",
+    "quota": "Sinu Engclaw AI kvoot on praegu otsas. Vaata oma paketti või kasuta oma pakkujat.",
+    "unavailable": "Engclaw AI pole praegu kättesaadav. Proovi hetke pärast uuesti."
   },
   "voice": {
     "label": "Harjutushääl (inglise keel)",
@@ -279,14 +281,23 @@
         "SERVER": "Teenusepakkuja tagastas vea. Proovige hiljem uuesti.",
         "BAD_RESPONSE": "Server vastas, kuid mitte OpenAI-ga ühilduva API-na.",
         "SECURE_STORAGE_UNAVAILABLE": "See süsteem ei saa saladusi krüpteerida, seega ei saa võtmeid ja päiseid salvestada."
+      },
+      "engclaw": {
+        "title": "Kasuta Engclaw AI-d",
+        "heading": "Engclaw AI",
+        "on": "Vestlus, Küsi agendilt, tõlge ja grammatika kasutavad Engclaw AI-d. Sinu enda pakkuja jääb salvestatuks.",
+        "off": "Lülita sisse, et kasutada Engclaw AI-d. Seni kasutatakse sinu enda pakkujat.",
+        "signedOutBody": "Logi sisse, et kasutada Engclaw AI-d ilma enda pakkujat seadistamata.",
+        "kept": "Sinu enda pakkuja seaded jäävad alles. Lülita ülal Engclaw AI välja, et neid näha ja kasutada.",
+        "signIn": "Logi sisse"
       }
     },
     "privacy": "Privaatsus",
     "licenses": "Litsentsid",
     "privacyPage": {
-      "intro": "Engclawil pole kontosid, telemeetriat ega analüütikat. Teie salvestused, ajalugu ja sätted jäävad sellesse arvutisse.",
+      "intro": "Harjutamiseks pole kontot vaja ning Engclaw'l pole telemeetriat ega analüütikat. Sinu salvestised, ajalugu ja seaded jäävad sellesse arvutisse, kui sa ei logi sisse ja neid ei sünkrooni.",
       "localTitle": "Jääb teie seadmesse",
-      "localBody": "Kõnetuvastus, hääldushindamine ja kõnesüntees töötavad kohapeal. Teie heli ei laadita kunagi üles.",
+      "localBody": "Kõnetuvastus, hääldushindamine ja kõnesüntees töötavad kohapeal. Sinu heli ei laadita üles, kui sa ei lülita sisse salvestiste sünkroonimist.",
       "leavesTitle": "Mis võib seadmest lahkuda",
       "leavesHint": "Luuakse ainult need ühendused ja ainult nimetatud põhjusel.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Toob sõnastiku sõnaillustratsioonid. Lülitage välja jaotises Üldine > Sõnastiku illustratsioonid.",
       "llm": "Teie seadistatud TI-teenusepakkuja",
       "llmBody": "Vestluse sõnumid lähevad sinu seadistatud tehisaru teenusepakkujale. Tõlkimine saadab talle teksti ja konteksti, mille käivitad, ja enne seda mitte midagi. Kui lülitad Shadowingus tõlke sisse, saadetakse ka kuvatav subtiiter.",
+      "engclaw": "Engclaw'i konto",
+      "engclawBody": "Ainult siis, kui logid sisse. Sünkroonimine hoiab kontol õppekaarte, harjutamise tulemusi ja lauseid, mängu edenemist, vestlusi treeneriga, salvestatud tõlkeid ja mõnda eelistust; salvestisi ainult siis, kui selle sisse lülitad. Engclaw AI puhul saadetakse vestluse tekst, häälduse kokkuvõte ja tõlgitavad laused Engclaw'le ja Amazon Bedrockile, mis võib neid töödelda mis tahes piirkonnas; salvestame märgiarvud (token), mitte kunagi teksti.",
       "deleteTitle": "Kontroll on teie käes",
       "deleteBody": "Kõik, mida Engclaw salvestab, saate igal ajal kustutada jaotises Teie andmed."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Esmane seadistus",
     "setupHint": "Valige oma keeled ja kõnemudelid uuesti.",
-    "setupRun": "Käivita seadistus uuesti"
+    "setupRun": "Käivita seadistus uuesti",
+    "deleteCloud": "Kustuta ka minu konto koopia",
+    "deleteCloudHint": "Eemaldab sinu kontolt sünkroonitud andmed ja salvestised. Arvuti, kus need andmed alles on, saadab need järgmisel sünkroonimisel uuesti.",
+    "deleteSignedIn": "Sind logitakse sellest arvutist välja ka Engclawi kontolt."
   },
   "ds": {
     "scoreRing": "Tulemus {{score}} / 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Seadistussammud",
       "step": {
+        "account": "Konto",
         "languages": "Keeled",
         "models": "Kõnemudelid",
         "dictionary": "Sõnastikud",
@@ -804,6 +821,7 @@
         "body": "Seda kõike saate muuta Sätetes.",
         "home": "Mine Avalehele",
         "row": {
+          "account": "Konto",
           "app": "Rakenduse keel",
           "learn": "Õppimine",
           "models": "Kõnemudelid",
@@ -818,6 +836,12 @@
           "one": "{{name}} (vaikimisi)",
           "more": "{{name}} (vaikimisi), pluss veel {{n}}"
         }
+      },
+      "account": {
+        "title": "Logi sisse, et andmeid sünkroonida",
+        "body": "Valikuline. Sinu andmed salvestatakse kontole ja on saadaval ka teistes seadmetes. Võid selle vahele jätta ja hiljem seadetes sisse logida.",
+        "signedTitle": "Oled sisse logitud",
+        "signedBody": "Sinu andmed salvestatakse kontole ja on saadaval ka teistes seadmetes."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Loo kogu {{count}} kaardiga",
         "noProvider": "TI-ga kogude loomiseks seadistage TI-teenusepakkuja.",
         "badOutput": "Soovitusi ei õnnestunud lugeda. Proovige uuesti.",
+        "cutOff": "Neid kaarte oli ühe korraga kirjutamiseks liiga palju. Valige vähem kaarte ja proovige uuesti.",
         "refused": "TI-teenusepakkuja ei soovinud sellel teemal kogu luua. Proovige muud teemat."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Assistent jäi lõksu. Proovige uuesti.",
       "BUSY": "Vastan veel viimasele sõnumile.",
       "NOT_FOUND": "Seda vestlust enam pole.",
-      "FAILED": "Midagi läks valesti. Proovige uuesti."
+      "FAILED": "Midagi läks valesti. Proovige uuesti.",
+      "QUOTA_EXCEEDED": "Sinu Engclaw AI kvoot on praegu otsas. See uueneb sinu paketi järgmisel lähtestamisel, või lülitu seadetes oma pakkujale.",
+      "UNAVAILABLE": "Engclaw AI on hõivatud või praegu kättesaamatu. Proovi hetke pärast uuesti."
     },
     "feedbackOffTitle": "Häälduse tagasiside on väljas",
     "feedbackOffBody": "Võid edasi rääkida. Tagasiside saamiseks laadi alla häälduse mudelid.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "TI-teenusepakkuja on hõivatud. Oota hetk.",
         "QUOTA": "Sinu TI kasutus on praegu otsas.",
         "TIMEOUT": "TI-teenusepakkujal läks liiga kaua.",
+        "CUT_OFF": "Tehisaru vastus oli lõpetamiseks liiga pikk.",
         "FAILED": "Midagi läks valesti."
       },
       "good": "Tundub hea",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Praegu pole kvooti alles. Kontrolli paketti või vali teine teenusepakkuja.",
       "timeoutTitle": "Tehisaru teenusepakkuja vastas liiga kaua",
       "timeoutBody": "Midagi ei läinud kaotsi. Proovi uuesti.",
+      "cutOffTitle": "Vastus oli liiga pikk",
+      "cutOffBody": "Tehisaru ei suutnud vastust ühe korraga lõpetada. Küsige korraga vähem.",
       "failedTitle": "Ei õnnestunud",
       "failedBody": "Tehisaru teenusepakkuja ei suutnud vastata. Proovi uuesti.",
       "tooLongTitle": "Tekst on analüüsimiseks liiga pikk",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Järgmine tühik",
       "app.shortcuts": "Klaviatuuri otseteed",
       "translate.analyze": "Analüüsi"
+    }
+  },
+  "account": {
+    "title": "Engclaw'i konto",
+    "intro": "Valikuline. Kõik Engclaw'is töötab ka ilma kontota.",
+    "email": "E-post",
+    "password": "Parool",
+    "newPassword": "Uus parool",
+    "rulesTitle": "Paroolis peab olema",
+    "rule": {
+      "length": "vähemalt 8 märki",
+      "lower": "väiketäht",
+      "upper": "suurtäht",
+      "digit": "number",
+      "symbol": "sümbol, näiteks ! või ?"
+    },
+    "met": "täidetud",
+    "code": "Kood",
+    "codeHint": "Sisesta 6-kohaline kood, mille saatsime aadressile {{email}}.",
+    "showPassword": "Näita parooli",
+    "signIn": "Logi sisse",
+    "signUp": "Loo konto",
+    "sendCode": "Saada kood",
+    "resendCode": "Saada uus kood",
+    "confirm": "Kinnita",
+    "setPassword": "Määra parool",
+    "forgot": "Unustasid parooli?",
+    "haveAccount": "Konto juba olemas? Logi sisse",
+    "noAccount": "Engclaw'is uus? Loo konto",
+    "google": "Jätka Google'iga",
+    "or": "või e-postiga",
+    "browserWaiting": "Lõpeta sisselogimine brauseris.",
+    "signedInAs": "Sisse logitud kui {{email}}",
+    "signOut": "Logi välja",
+    "plan": "Plaan: {{plan}}",
+    "titleSignIn": "Logi Engclaw'i sisse",
+    "titleSignUp": "Loo oma Engclaw'i konto",
+    "titleConfirm": "Vaata oma e-posti",
+    "titleForgot": "Lähtesta parool",
+    "titleReset": "Vali uus parool",
+    "hintForgot": "Saadame sulle e-kirjaga koodi uue parooli määramiseks.",
+    "error": {
+      "BAD_CREDENTIALS": "Vale e-post või parool.",
+      "UNCONFIRMED": "See e-post pole veel kinnitatud. Saame sulle saata uue koodi.",
+      "ACCOUNT_EXISTS": "Selle e-posti aadressiga konto on juba olemas. Logi hoopis sisse.",
+      "USE_GOOGLE": "See e-post logib juba sisse Google'iga. Jätka Google'iga.",
+      "WEAK_PASSWORD": "Vali tugevam parool: vähemalt 8 märki, sh suur- ja väiketähed, number ja sümbol.",
+      "CODE_WRONG": "Kood ei ole õige. Kontrolli e-posti ja proovi uuesti.",
+      "CODE_EXPIRED": "Kood on aegunud. Saada uus.",
+      "TOO_MANY": "Liiga palju katseid. Oota paar minutit ja proovi uuesti.",
+      "INVALID_INPUT": "Kontrolli e-posti aadressi ja proovi uuesti.",
+      "NETWORK": "Engclaw'iga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.",
+      "SECURE_STORAGE_UNAVAILABLE": "See arvuti ei saa sisselogimisandmeid turvaliselt salvestada, seetõttu on sisselogimine välja lülitatud.",
+      "NOT_CONFIGURED": "Sisselogimine pole selles versioonis saadaval.",
+      "BUSY": "Mõni teine sisselogimine on pooleli.",
+      "PORT_UNAVAILABLE": "Engclaw ei saanud sisselogimise porti avada. Sulge teised Engclaw'i koopiad ja proovi uuesti.",
+      "DENIED": "Sisselogimine ei lõppenud. Proovi uuesti.",
+      "SESSION_EXPIRED": "Sinu seanss lõppes. Logi uuesti sisse.",
+      "SERVER": "Meie poolel läks midagi valesti. Proovi hetke pärast uuesti.",
+      "required": "Täida see väli."
+    },
+    "signOutHint": "Väljalogimine peatab sünkroonimise sellel arvutil. Sinu andmed jäävad siia ja kontole.",
+    "planName": {
+      "free": "Tasuta",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Tehisintellekti kasutus sel kuul",
+      "used": "Kasutatud {{percent}}%",
+      "details": "Vaata üksikasju",
+      "resets": "Lähtestub {{date}}",
+      "empty": "Oled kasutanud selle perioodi kõik tehisintellekti märgid. Uuenda paketti või oota lähtestamist.",
+      "low": "Sinu tehisintellekti märgid hakkavad otsa saama."
+    },
+    "renews": "Uueneb {{date}}",
+    "ends": "Lõpeb {{date}}",
+    "pastDue": "Sinu viimane makse ei õnnestunud. Uuenda makseviisi, et pakett säiliks.",
+    "upgrade": "Uuenda pakett",
+    "manage": "Halda kontot",
+    "planTitle": "Pakett ja kasutus",
+    "timesFree": "{{times}}× tasuta paketi tehisintellekti kasutus"
+  },
+  "sync": {
+    "title": "Sünkroonimine",
+    "now": "Sünkrooni kohe",
+    "syncing": "Sünkroonin…",
+    "upToDate": "Ajakohane",
+    "waiting": "Saatmist ootab: {{count}}",
+    "offline": "Võrguühendus puudub. Sinu muudatused säilivad ja saadetakse, kui oled taas võrgus.",
+    "lastSynced": "Viimati sünkroonitud {{time}}",
+    "never": "Pole veel sünkroonitud",
+    "error": {
+      "AUTH": "Logi uuesti sisse, et sünkroonimist jätkata.",
+      "QUOTA": "Sinu paketi sünkroonimisruum on täis. Muudatused jäävad sellesse arvutisse, kuni ruumi tekib.",
+      "BUSY": "Sünkroonimine on praegu hõivatud. Proovime varsti uuesti.",
+      "FAILED": "Sünkroonimisel tekkis probleem. Proovime varsti uuesti.",
+      "NETWORK": "Sinu kontoga ei saa ühendust. Kontrolli ühendust ja proovi uuesti."
+    },
+    "usage": "Kasutusel {{items}} / {{maxItems}} üksust ja {{bytes}} / {{maxBytes}} salvestusruumi.",
+    "whatTitle": "Mida sünkroonitakse",
+    "what": "Kaardid ja komplektid, harjutustulemused ja harjutatud laused, mängude edenemine, treeneri vestlused ja salvestatud tõlked ning mõned eelistused, nagu keel, teema ja päevapiirangud.",
+    "notSynced": "Ei sünkroonita: kõnemudelid, sõnaraamatud, sinu tehisintellekti pakkuja ja selle võtmed ning sellele arvutile kuuluvad seaded.",
+    "privacy": "Sinu sünkroonitud andmeid hoitakse sinu Engclawi kontol, krüptituna edastamisel ja salvestamisel. Need ei ole otsast lõpuni krüptitud.",
+    "recordings": "Sünkrooni harjutussalvestised",
+    "recordingsHint": "Laadib sinu salvestised (kuni 5 MB igaüks) üles, et teised arvutid saaksid neid esitada. Sellel arvutil on salvestisi {{size}}. Vaikimisi väljas.",
+    "starting": "Sünkroonimise ettevalmistus…",
+    "footer": {
+      "ok": "Sünkroonitud",
+      "offline": "Sünkroonimine võrguühenduseta",
+      "error": "Sünkroonimine vajab tähelepanu"
     }
   }
 }

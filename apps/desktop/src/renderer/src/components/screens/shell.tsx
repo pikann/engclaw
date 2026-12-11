@@ -17,6 +17,9 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import type { EngclawEntitlements, SyncStatus } from '@engclaw/ipc-contract'
+import { UsageFooterStatus } from '@/components/account/usage-footer'
+import { SyncFooterStatus } from '@/components/sync/sync-footer'
 import { Logo } from '@/components/ui/logo'
 import {
   Sidebar,
@@ -234,6 +237,8 @@ export function AppShell({
   linked,
   mic = 'ready',
   provider = null,
+  sync = null,
+  usage = null,
   hidden = [],
   children,
 }: {
@@ -243,6 +248,10 @@ export function AppShell({
   mic?: 'ready' | 'missing'
   /** Model name of the configured AI provider, or null when none is set up. */
   provider?: string | null
+  /** Cloud sync status; null (or off) shows nothing, since sync is only for a signed-in account. */
+  sync?: SyncStatus | null
+  /** Footer, right end: the AI token use of a signed-in account; null shows nothing. */
+  usage?: EngclawEntitlements | null
   active: NavKey
   /** Sidebar entries the current learning language does not offer. */
   hidden?: readonly NavKey[]
@@ -357,11 +366,13 @@ export function AppShell({
               )}
             </span>
           )}
+          <SyncFooterStatus sync={sync} linked={linked} />
           <span data-testid="footer-provider">
             {provider
               ? t('screens.shell.providerName', { name: provider })
               : t('screens.shell.providerNone')}
           </span>
+          <UsageFooterStatus entitlements={usage} />
         </footer>
       </SidebarInset>
     </SidebarProvider>

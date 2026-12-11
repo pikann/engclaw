@@ -120,7 +120,9 @@
     "failed": "Tulkošana neizdevās. Mēģiniet vēlreiz.",
     "providerHint": "Kamēr tas ir ieslēgts, redzamie subtitri tiek sūtīti jūsu iestatītajam MI nodrošinātājam.",
     "toggle": "Tulkojums",
-    "sameLanguage": "Šie subtitri jau ir saskarnes valodā."
+    "sameLanguage": "Šie subtitri jau ir saskarnes valodā.",
+    "quota": "Jūsu Engclaw AI kvota pagaidām izmantota. Pārbaudiet savu plānu vai izmantojiet savu nodrošinātāju.",
+    "unavailable": "Engclaw AI pašlaik nav pieejama. Mēģiniet vēlreiz pēc brīža."
   },
   "voice": {
     "label": "Vingrinājumu balss (angļu)",
@@ -283,14 +285,23 @@
         "SERVER": "Nodrošinātājs atgrieza kļūdu. Mēģiniet vēlāk.",
         "BAD_RESPONSE": "Serveris atbildēja, bet ne kā ar OpenAI saderīgs API.",
         "SECURE_STORAGE_UNAVAILABLE": "Šī sistēma nevar šifrēt noslēpumus, tāpēc atslēgas un galvenes nevar saglabāt."
+      },
+      "engclaw": {
+        "title": "Izmantot Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Saruna, Jautāt aģentam, tulkošana un gramatika izmanto Engclaw AI. Jūsu pašu nodrošinātājs tiek saglabāts.",
+        "off": "Ieslēdziet, lai izmantotu Engclaw AI. Līdz tam tiek izmantots jūsu pašu nodrošinātājs.",
+        "signedOutBody": "Piesakieties, lai izmantotu Engclaw AI, neiestatot savu nodrošinātāju.",
+        "kept": "Jūsu pašu nodrošinātāja iestatījumi tiek saglabāti. Izslēdziet Engclaw AI augstāk, lai tos redzētu un izmantotu.",
+        "signIn": "Pieteikties"
       }
     },
     "privacy": "Konfidencialitāte",
     "licenses": "Licences",
     "privacyPage": {
-      "intro": "Engclaw nav kontu, telemetrijas vai analītikas. Jūsu ieraksti, vēsture un iestatījumi paliek šajā datorā.",
+      "intro": "Vingrinājumiem konts nav vajadzīgs, un Engclaw nav telemetrijas vai analītikas. Jūsu ieraksti, vēsture un iestatījumi paliek šajā datorā, ja vien nepierakstāties un tos nesinhronizējat.",
       "localTitle": "Paliek jūsu ierīcē",
-      "localBody": "Runas atpazīšana, izrunas vērtēšana un runas sintēze darbojas lokāli. Jūsu skaņa nekad netiek augšupielādēta.",
+      "localBody": "Runas atpazīšana, izrunas vērtēšana un runas sintēze darbojas lokāli. Jūsu audio netiek augšupielādēts, ja vien neieslēdzat ierakstu sinhronizāciju.",
       "leavesTitle": "Kas var atstāt jūsu ierīci",
       "leavesHint": "Tiek izveidoti tikai šie savienojumi, un tikai norādītajā nolūkā.",
       "hf": "Hugging Face",
@@ -303,6 +314,8 @@
       "wikimediaBody": "Iegūst vārdu ilustrācijas vārdnīcā. Izslēdziet sadaļā Vispārīgi > Vārdnīcas ilustrācijas.",
       "llm": "Jūsu iestatītais MI nodrošinātājs",
       "llmBody": "Sarunu ziņojumi tiek sūtīti jūsu iestatītajam MI sniedzējam. Tulkošana tam nosūta tekstu un kontekstu, ko palaižat, un neko pirms tam. Ja ieslēdzat tulkošanu Shadowing, tiek nosūtīti arī rādītie subtitri.",
+      "engclaw": "Engclaw konts",
+      "engclawBody": "Tikai tad, ja pierakstāties. Sinhronizācija kontā glabā kartītes, vingrinājumu rezultātus un teikumus, spēles progresu, sarunas ar treneri, saglabātos tulkojumus un dažas preferences, bet ierakstus tikai tad, ja to ieslēdzat. Ar Engclaw AI sarunas teksts, izrunas kopsavilkums un tulkojamie teikumi nonāk Engclaw un Amazon Bedrock, kas var tos apstrādāt jebkurā savā reģionā; mēs glabājam tokenu skaitu, nekad tekstu.",
       "deleteTitle": "Kontrole ir jūsu rokās",
       "deleteBody": "Visu, ko Engclaw glabā, varat jebkurā brīdī dzēst sadaļā Jūsu dati."
     },
@@ -313,7 +326,10 @@
     },
     "setup": "Pirmā iestatīšana",
     "setupHint": "Vēlreiz izvēlieties valodas un runas modeļus.",
-    "setupRun": "Palaist iestatīšanu vēlreiz"
+    "setupRun": "Palaist iestatīšanu vēlreiz",
+    "deleteCloud": "Dzēst arī kopiju manā kontā",
+    "deleteCloudHint": "No jūsu konta noņem sinhronizētos datus un ierakstus. Dators, kurā šie dati vēl ir, nākamajā sinhronizēšanā tos nosūtīs atkal.",
+    "deleteSignedIn": "Šajā datorā jūs tiksiet izrakstīts arī no Engclaw konta."
   },
   "ds": {
     "scoreRing": "Rezultāts {{score}} no 100",
@@ -725,6 +741,7 @@
     "onboarding": {
       "steps": "Iestatīšanas soļi",
       "step": {
+        "account": "Konts",
         "languages": "Valodas",
         "models": "Runas modeļi",
         "dictionary": "Vārdnīcas",
@@ -809,6 +826,7 @@
         "body": "Visu to varat mainīt sadaļā Iestatījumi.",
         "home": "Doties uz Sākumu",
         "row": {
+          "account": "Konts",
           "app": "Lietotnes valoda",
           "learn": "Mācīšanās",
           "models": "Runas modeļi",
@@ -823,6 +841,12 @@
           "one": "{{name}} (noklusējums)",
           "more": "{{name}} (noklusējums) un vēl {{n}}"
         }
+      },
+      "account": {
+        "title": "Pieteikšanās datu sinhronizēšanai",
+        "body": "Neobligāti. Jūsu dati tiek saglabāti kontā un ir pieejami citās jūsu ierīcēs. Varat to izlaist un pieteikties vēlāk iestatījumos.",
+        "signedTitle": "Esat pieteicies",
+        "signedBody": "Jūsu dati tiks saglabāti kontā un būs pieejami citās jūsu ierīcēs."
       }
     }
   },
@@ -1089,6 +1113,7 @@
         "create_other": "Izveidot kopu ar {{count}} kartītēm",
         "noProvider": "Iestatiet MI pakalpojumu sniedzēju, lai veidotu kopas ar MI.",
         "badOutput": "Ieteikumus neizdevās nolasīt. Mēģiniet vēlreiz.",
+        "cutOff": "Kartīšu bija par daudz, lai tās uzrakstītu vienā reizē. Izvēlieties mazāk un mēģiniet vēlreiz.",
         "refused": "MI pakalpojumu sniedzējs atteicās veidot kopu par šo tēmu. Izmēģiniet citu tēmu."
       },
       "play": {
@@ -1213,7 +1238,9 @@
       "TOOL_ROUND_LIMIT": "Asistents iestrēga. Mēģiniet vēlreiz.",
       "BUSY": "Vēl atbildu uz pēdējo ziņojumu.",
       "NOT_FOUND": "Šīs sarunas vairs nav.",
-      "FAILED": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+      "FAILED": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+      "QUOTA_EXCEEDED": "Jūsu Engclaw AI kvota pagaidām izmantota. Tā atjaunosies nākamajā jūsu plāna atiestatē, vai iestatījumos pārslēdzieties uz savu nodrošinātāju.",
+      "UNAVAILABLE": "Engclaw AI ir aizņemta vai pašlaik nav pieejama. Mēģiniet vēlreiz pēc brīža."
     },
     "feedbackOffTitle": "Izrunas atsauksmes ir izslēgtas",
     "feedbackOffBody": "Varat turpināt runāt. Lai saņemtu atsauksmes, lejupielādējiet izrunas modeļus.",
@@ -1289,6 +1316,7 @@
         "RATE_LIMIT": "MI nodrošinātājs ir aizņemts. Mazliet uzgaidiet.",
         "QUOTA": "Jūsu MI lietojums pagaidām ir izsmelts.",
         "TIMEOUT": "MI nodrošinātājam vajadzēja pārāk ilgu laiku.",
+        "CUT_OFF": "MI atbilde bija pārāk gara, lai to pabeigtu.",
         "FAILED": "Radās kļūda."
       },
       "good": "Izskatās labi",
@@ -1533,6 +1561,8 @@
       "quotaBody": "Pašlaik kvota ir izsmelta. Pārbaudiet plānu vai izvēlieties citu sniedzēju.",
       "timeoutTitle": "MI sniedzējs atbildēja pārāk ilgi",
       "timeoutBody": "Nekas nav zaudēts. Mēģiniet vēlreiz.",
+      "cutOffTitle": "Atbilde bija pārāk gara",
+      "cutOffBody": "MI nespēja pabeigt atbildi vienā reizē. Prasiet mazāk vienā reizē.",
       "failedTitle": "Neizdevās",
       "failedBody": "MI sniedzējs nespēja atbildēt. Mēģiniet vēlreiz.",
       "tooLongTitle": "Teksts ir pārāk garš analīzei",
@@ -1656,6 +1686,117 @@
       "dictation.nextBlank": "Nākamā tukšā vieta",
       "app.shortcuts": "Īsinājumtaustiņi",
       "translate.analyze": "Analizēt"
+    }
+  },
+  "account": {
+    "title": "Engclaw konts",
+    "intro": "Neobligāti. Viss Engclaw darbojas arī bez konta.",
+    "email": "E-pasts",
+    "password": "Parole",
+    "newPassword": "Jauna parole",
+    "rulesTitle": "Parolē jābūt",
+    "rule": {
+      "length": "vismaz 8 rakstzīmēm",
+      "lower": "mazajam burtam",
+      "upper": "lielajam burtam",
+      "digit": "ciparam",
+      "symbol": "simbolam, piemēram, ! vai ?"
+    },
+    "met": "izpildīts",
+    "code": "Kods",
+    "codeHint": "Ievadiet 6 ciparu kodu, ko nosūtījām uz {{email}}.",
+    "showPassword": "Rādīt paroli",
+    "signIn": "Pieteikties",
+    "signUp": "Izveidot kontu",
+    "sendCode": "Nosūtīt kodu",
+    "resendCode": "Nosūtīt jaunu kodu",
+    "confirm": "Apstiprināt",
+    "setPassword": "Iestatīt paroli",
+    "forgot": "Aizmirsāt paroli?",
+    "haveAccount": "Jau ir konts? Piesakieties",
+    "noAccount": "Jauns Engclaw lietotājs? Izveidojiet kontu",
+    "google": "Turpināt ar Google",
+    "or": "vai ar e-pastu",
+    "browserWaiting": "Pabeidziet pieteikšanos pārlūkprogrammā.",
+    "signedInAs": "Pieteicies kā {{email}}",
+    "signOut": "Atteikties",
+    "plan": "Plāns: {{plan}}",
+    "titleSignIn": "Pieteikšanās Engclaw",
+    "titleSignUp": "Izveidojiet savu Engclaw kontu",
+    "titleConfirm": "Pārbaudiet e-pastu",
+    "titleForgot": "Atiestatīt paroli",
+    "titleReset": "Izvēlieties jaunu paroli",
+    "hintForgot": "Mēs nosūtīsim jums e-pastā kodu jaunas paroles iestatīšanai.",
+    "error": {
+      "BAD_CREDENTIALS": "Nepareizs e-pasts vai parole.",
+      "UNCONFIRMED": "Šis e-pasts vēl nav apstiprināts. Varam nosūtīt jaunu kodu.",
+      "ACCOUNT_EXISTS": "Konts ar šo e-pastu jau pastāv. Piesakieties.",
+      "USE_GOOGLE": "Šis e-pasts jau piesakās ar Google. Turpiniet ar Google.",
+      "WEAK_PASSWORD": "Izvēlieties stiprāku paroli: vismaz 8 rakstzīmes ar lielajiem un mazajiem burtiem, ciparu un simbolu.",
+      "CODE_WRONG": "Kods nav pareizs. Pārbaudiet e-pastu un mēģiniet vēlreiz.",
+      "CODE_EXPIRED": "Kodam beidzies derīguma termiņš. Nosūtiet jaunu.",
+      "TOO_MANY": "Pārāk daudz mēģinājumu. Uzgaidiet dažas minūtes un mēģiniet vēlreiz.",
+      "INVALID_INPUT": "Pārbaudiet e-pasta adresi un mēģiniet vēlreiz.",
+      "NETWORK": "Nevar sasniegt Engclaw. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "SECURE_STORAGE_UNAVAILABLE": "Šis dators nevar droši saglabāt pieteikšanās datus, tāpēc pieteikšanās ir izslēgta.",
+      "NOT_CONFIGURED": "Pieteikšanās šajā versijā nav pieejama.",
+      "BUSY": "Notiek cita pieteikšanās.",
+      "PORT_UNAVAILABLE": "Engclaw neizdevās atvērt pieteikšanās portu. Aizveriet citas Engclaw kopijas un mēģiniet vēlreiz.",
+      "DENIED": "Pieteikšanās netika pabeigta. Mēģiniet vēlreiz.",
+      "SESSION_EXPIRED": "Jūsu sesija beidzās. Piesakieties vēlreiz.",
+      "SERVER": "Mūsu pusē radās kļūda. Mēģiniet vēlreiz pēc brīža.",
+      "required": "Aizpildiet šo lauku."
+    },
+    "signOutHint": "Izrakstīšanās aptur sinhronizēšanu šajā datorā. Jūsu dati paliek šeit un kontā.",
+    "planName": {
+      "free": "Bezmaksas",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "MI izmantošana šomēnes",
+      "used": "Izmantoti {{percent}} %",
+      "details": "Skatīt detaļas",
+      "resets": "Atiestatīsies {{date}}",
+      "empty": "Esat izmantojis visus šī perioda MI žetonus. Jauniniet plānu vai gaidiet atiestatīšanu.",
+      "low": "Jūsu MI žetoni izbeidzas."
+    },
+    "renews": "Atjaunosies {{date}}",
+    "ends": "Beigsies {{date}}",
+    "pastDue": "Pēdējais maksājums neizdevās. Atjauniniet maksājuma veidu, lai saglabātu plānu.",
+    "upgrade": "Jaunināt",
+    "manage": "Pārvaldīt kontu",
+    "planTitle": "Plāns un izmantošana",
+    "timesFree": "{{times}}× bezmaksas plāna MI apjoms"
+  },
+  "sync": {
+    "title": "Sinhronizācija",
+    "now": "Sinhronizēt tagad",
+    "syncing": "Notiek sinhronizēšana…",
+    "upToDate": "Aktuāli",
+    "waiting": "Gaida nosūtīšanu: {{count}}",
+    "offline": "Nav savienojuma. Jūsu izmaiņas tiek saglabātas un tiks nosūtītas, kad atkal būsiet tiešsaistē.",
+    "lastSynced": "Pēdējā sinhronizācija {{time}}",
+    "never": "Vēl nav sinhronizēts",
+    "error": {
+      "AUTH": "Pierakstieties vēlreiz, lai turpinātu sinhronizāciju.",
+      "QUOTA": "Jūsu plāna sinhronizācijas krātuve ir pilna. Izmaiņas paliek šajā datorā, līdz būs vieta.",
+      "BUSY": "Sinhronizācija pašlaik ir aizņemta. Drīz mēģināsim vēlreiz.",
+      "FAILED": "Sinhronizācijā radās problēma. Drīz mēģināsim vēlreiz.",
+      "NETWORK": "Jūsu kontu nevar sasniegt. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    },
+    "usage": "Izmantoti {{items}} no {{maxItems}} vienumiem un {{bytes}} no {{maxBytes}} krātuves.",
+    "whatTitle": "Kas tiek sinhronizēts",
+    "what": "Kartītes un komplekti, vingrinājumu rezultāti un trenētie teikumi, spēļu progress, sarunas ar treneri un saglabātie tulkojumi, kā arī daži iestatījumi, piemēram, valoda, motīvs un dienas ierobežojumi.",
+    "notSynced": "Netiek sinhronizēts: runas modeļi, vārdnīcas, jūsu MI pakalpojumu sniedzējs un tā atslēgas, kā arī šim datoram piederošie iestatījumi.",
+    "privacy": "Jūsu sinhronizētie dati tiek glabāti jūsu Engclaw kontā, šifrēti gan pārsūtīšanas laikā, gan glabājot. Tie nav šifrēti no gala līdz galam.",
+    "recordings": "Sinhronizēt vingrinājumu ierakstus",
+    "recordingsHint": "Augšupielādē jūsu ierakstus (līdz 5 MB katrs), lai citi jūsu datori tos varētu atskaņot. Šajā datorā ir {{size}} ierakstu. Pēc noklusējuma izslēgts.",
+    "starting": "Sagatavo sinhronizāciju…",
+    "footer": {
+      "ok": "Sinhronizēts",
+      "offline": "Sinhronizācija bezsaistē",
+      "error": "Sinhronizācijai nepieciešama uzmanība"
     }
   }
 }

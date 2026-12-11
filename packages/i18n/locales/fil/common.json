@@ -119,7 +119,9 @@
     "failed": "Nabigo ang pagsasalin. Subukan muli.",
     "providerHint": "Habang naka-on, ipinapadala ang ipinapakitang caption sa AI provider na na-set up mo.",
     "toggle": "Pagsasalin",
-    "sameLanguage": "Nasa wika na ng interface ang caption na ito."
+    "sameLanguage": "Nasa wika na ng interface ang caption na ito.",
+    "quota": "Naubos mo na muna ang quota mo sa Engclaw AI. Tingnan ang plan mo o gamitin ang sarili mong provider.",
+    "unavailable": "Hindi available ang Engclaw AI ngayon. Subukan ulit sa ilang sandali."
   },
   "voice": {
     "label": "Boses sa pagsasanay (Ingles)",
@@ -279,14 +281,23 @@
         "SERVER": "Nagbalik ng error ang provider. Subukan muli mamaya.",
         "BAD_RESPONSE": "Sumagot ang server, pero hindi bilang API na compatible sa OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Hindi makapag-encrypt ng mga lihim ang system na ito, kaya hindi ma-save ang mga key at header."
+      },
+      "engclaw": {
+        "title": "Gamitin ang Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Engclaw AI ang gamit ng Converse, Tanungin ang agent, pagsasalin, at grammar. Nananatiling naka-save ang sarili mong provider.",
+        "off": "I-on para magamit ang Engclaw AI. Hanggang noon, ang sarili mong provider ang gagamitin.",
+        "signedOutBody": "Mag-sign in para magamit ang Engclaw AI nang hindi nagse-set up ng sarili mong provider.",
+        "kept": "Nananatiling naka-save ang mga setting ng sarili mong provider. I-off ang Engclaw AI sa itaas para makita at magamit ang mga ito.",
+        "signIn": "Mag-sign in"
       }
     },
     "privacy": "Privacy",
     "licenses": "Mga lisensya",
     "privacyPage": {
-      "intro": "Walang mga account, telemetry, o analytics ang Engclaw. Nananatili sa computer na ito ang iyong mga recording, kasaysayan, at mga setting.",
+      "intro": "Hindi kailangan ng account para magsanay, at walang telemetry o analytics ang Engclaw. Nananatili sa computer na ito ang iyong mga recording, history at setting maliban kung mag-sign in ka at i-sync ang mga ito.",
       "localTitle": "Nananatili sa iyong device",
-      "localBody": "Lokal na tumatakbo ang speech recognition, pagsusuri ng pagbigkas, at speech synthesis. Hindi kailanman ina-upload ang iyong audio.",
+      "localBody": "Lokal na tumatakbo ang speech recognition, pagsusuri ng pagbigkas, at speech synthesis. Hindi ina-upload ang iyong audio maliban kung buksan mo ang pag-sync ng recording.",
       "leavesTitle": "Ano ang maaaring umalis sa iyong device",
       "leavesHint": "Ang mga koneksyong ito lang ang ginagawa, at para lang sa nakasaad na dahilan.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Kumukuha ng mga guhit ng salita sa diksyunaryo. I-off sa Pangkalahatan > Mga guhit sa diksyunaryo.",
       "llm": "AI provider na ise-set up mo",
       "llmBody": "Ang mga mensahe sa usapan ay napupunta sa AI provider na isinet mo. Ipinapadala ng Isalin sa provider na iyon ang teksto at konteksto na pinatakbo mo, at wala bago iyon. Kapag in-on mo ang pagsasalin sa Shadowing, ipinapadala rin ang ipinapakitang subtitle.",
+      "engclaw": "Engclaw account",
+      "engclawBody": "Kapag nag-sign in ka lang. Iniimbak ng sync sa iyong account ang mga flashcard, resulta at pangungusap sa pagsasanay, progreso sa laro, usapan sa coach, naka-save na salin at ilang preference, at ang mga recording kung bubuksan mo lang. Sa Engclaw AI, ipinapadala sa Engclaw at Amazon Bedrock ang teksto ng usapan, buod ng bigkas at mga isasaling pangungusap, na maaaring iproseso sa alinmang rehiyon nito; bilang ng token ang iniimbak namin, hindi kailanman ang teksto.",
       "deleteTitle": "Ikaw ang may kontrol",
       "deleteBody": "Maaari mong burahin anumang oras ang lahat ng iniimbak ng Engclaw sa ilalim ng Ang iyong data."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Unang setup",
     "setupHint": "Piliin muli ang iyong mga wika at mga modelo ng pagsasalita.",
-    "setupRun": "Patakbuhin muli ang setup"
+    "setupRun": "Patakbuhin muli ang setup",
+    "deleteCloud": "Burahin din ang kopya sa account ko",
+    "deleteCloudHint": "Inaalis ang na-sync mong data at mga recording sa iyong account. Ang computer na mayroon pa rin ng data na ito ay ipapadala itong muli sa susunod na sync.",
+    "deleteSignedIn": "Masa-sign out ka rin sa iyong Engclaw account sa computer na ito."
   },
   "ds": {
     "scoreRing": "Marka {{score}} sa 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Mga hakbang sa setup",
       "step": {
+        "account": "Account",
         "languages": "Mga wika",
         "models": "Mga modelo ng pagsasalita",
         "dictionary": "Mga diksyunaryo",
@@ -804,6 +821,7 @@
         "body": "Maaari mong baguhin ang lahat ng ito sa Mga setting.",
         "home": "Pumunta sa Home",
         "row": {
+          "account": "Account",
           "app": "Wika ng app",
           "learn": "Pag-aaral",
           "models": "Mga modelo ng pagsasalita",
@@ -818,6 +836,12 @@
           "one": "{{name}} (default)",
           "more": "{{name}} (default), dagdag pa ang {{n}}"
         }
+      },
+      "account": {
+        "title": "Mag-sign in para i-sync ang iyong data",
+        "body": "Opsyonal. Naka-save ang iyong data sa iyong account at available sa iba mong device. Puwede mo itong laktawan at mag-sign in mamaya sa Mga Setting.",
+        "signedTitle": "Naka-sign in ka na",
+        "signedBody": "Isi-save ang iyong data sa iyong account at magiging available sa iba mong device."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Gumawa ng set na may {{count}} card",
         "noProvider": "Mag-set up ng AI provider para makagawa ng mga set gamit ang AI.",
         "badOutput": "Hindi mabasa ang mga mungkahi. Subukan ulit.",
+        "cutOff": "Masyadong maraming card para isulat nang isang bagsakan. Pumili ng mas kaunti at subukan muli.",
         "refused": "Ayaw gumawa ng AI provider ng set tungkol sa paksang ito. Sumubok ng ibang paksa."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Na-stuck ang assistant. Subukan muli.",
       "BUSY": "Sumasagot pa sa huling mensahe.",
       "NOT_FOUND": "Wala na ang pag-uusap na iyon.",
-      "FAILED": "May nangyaring mali. Subukan muli."
+      "FAILED": "May nangyaring mali. Subukan muli.",
+      "QUOTA_EXCEEDED": "Naubos mo na muna ang quota mo sa Engclaw AI. Mare-renew ito sa susunod na reset ng plan mo, o lumipat sa sarili mong provider sa mga setting.",
+      "UNAVAILABLE": "Abala o hindi available ang Engclaw AI ngayon. Subukan ulit sa ilang sandali."
     },
     "feedbackOffTitle": "Naka-off ang puna sa pagbigkas",
     "feedbackOffBody": "Puwede kang magpatuloy sa pagsasalita. I-download ang mga modelo ng pagbigkas para makakuha ng puna.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "Abala ang AI provider. Maghintay sandali.",
         "QUOTA": "Naubos na ang iyong paggamit ng AI sa ngayon.",
         "TIMEOUT": "Masyadong natagalan ang AI provider.",
+        "CUT_OFF": "Masyadong mahaba ang sagot ng AI para matapos.",
         "FAILED": "May nangyaring mali."
       },
       "good": "Mukhang maayos",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Wala nang natitirang quota sa ngayon. Suriin ang plano mo o pumili ng ibang provider.",
       "timeoutTitle": "Masyadong natagalan ang AI provider",
       "timeoutBody": "Walang nawala. Subukan ulit.",
+      "cutOffTitle": "Masyadong mahaba ang sagot",
+      "cutOffBody": "Hindi natapos ng AI ang sagot nito nang isang bagsakan. Humingi ng mas kaunti sa bawat beses.",
       "failedTitle": "Hindi gumana",
       "failedBody": "Hindi nakasagot ang AI provider. Subukan ulit.",
       "tooLongTitle": "Masyadong mahaba ang text para suriin",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Susunod na patlang",
       "app.shortcuts": "Mga shortcut sa keyboard",
       "translate.analyze": "Suriin"
+    }
+  },
+  "account": {
+    "title": "Engclaw account",
+    "intro": "Opsyonal. Gumagana ang lahat sa Engclaw kahit walang account.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Bagong password",
+    "rulesTitle": "Kailangan ng iyong password ang",
+    "rule": {
+      "length": "8 o higit pang character",
+      "lower": "isang maliit na titik",
+      "upper": "isang malaking titik",
+      "digit": "isang numero",
+      "symbol": "isang simbolo, gaya ng ! o ?"
+    },
+    "met": "tapos na",
+    "code": "Code",
+    "codeHint": "Ilagay ang 6-digit na code na ipinadala namin sa {{email}}.",
+    "showPassword": "Ipakita ang password",
+    "signIn": "Mag-sign in",
+    "signUp": "Gumawa ng account",
+    "sendCode": "Ipadala ang code",
+    "resendCode": "Magpadala ng bagong code",
+    "confirm": "Kumpirmahin",
+    "setPassword": "Itakda ang password",
+    "forgot": "Nakalimutan ang password?",
+    "haveAccount": "May account ka na? Mag-sign in",
+    "noAccount": "Bago sa Engclaw? Gumawa ng account",
+    "google": "Magpatuloy gamit ang Google",
+    "or": "o gamit ang email",
+    "browserWaiting": "Tapusin ang pag-sign in sa iyong browser.",
+    "signedInAs": "Naka-sign in bilang {{email}}",
+    "signOut": "Mag-sign out",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Mag-sign in sa Engclaw",
+    "titleSignUp": "Gawin ang iyong Engclaw account",
+    "titleConfirm": "Tingnan ang iyong email",
+    "titleForgot": "I-reset ang iyong password",
+    "titleReset": "Pumili ng bagong password",
+    "hintForgot": "Magpapadala kami ng code sa email mo para makapagtakda ng bagong password.",
+    "error": {
+      "BAD_CREDENTIALS": "Maling email o password.",
+      "UNCONFIRMED": "Hindi pa kumpirmado ang email na ito. Maaari kaming magpadala ng bagong code.",
+      "ACCOUNT_EXISTS": "May account na gamit ang email na ito. Mag-sign in na lang.",
+      "USE_GOOGLE": "Nagsa-sign in na ang email na ito gamit ang Google. Magpatuloy gamit ang Google.",
+      "WEAK_PASSWORD": "Pumili ng mas matibay na password: hindi bababa sa 8 character na may malalaki at maliliit na letra, isang numero, at isang simbolo.",
+      "CODE_WRONG": "Mali ang code. Tingnan ang email at subukan ulit.",
+      "CODE_EXPIRED": "Nag-expire na ang code. Magpadala ng bago.",
+      "TOO_MANY": "Masyadong maraming pagsubok. Maghintay ng ilang minuto at subukan ulit.",
+      "INVALID_INPUT": "Tingnan ang email address at subukan ulit.",
+      "NETWORK": "Hindi maabot ang Engclaw. Tingnan ang koneksyon mo at subukan ulit.",
+      "SECURE_STORAGE_UNAVAILABLE": "Hindi ligtas na maitatabi ng computer na ito ang mga detalye ng pag-sign in, kaya naka-off ang pag-sign in.",
+      "NOT_CONFIGURED": "Hindi available ang pag-sign in sa bersyong ito.",
+      "BUSY": "May ibang pag-sign in na isinasagawa.",
+      "PORT_UNAVAILABLE": "Hindi nabuksan ng Engclaw ang sign-in port nito. Isara ang iba pang kopya ng Engclaw at subukan ulit.",
+      "DENIED": "Hindi natapos ang pag-sign in. Subukan ulit.",
+      "SESSION_EXPIRED": "Natapos na ang session mo. Mag-sign in ulit.",
+      "SERVER": "May nangyaring mali sa panig namin. Subukan ulit pagkatapos ng sandali.",
+      "required": "Punan ang field na ito."
+    },
+    "signOutHint": "Ang pag-sign out ay humihinto sa pag-sync sa computer na ito. Nananatili ang iyong data dito at sa iyong account.",
+    "planName": {
+      "free": "Libre",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Paggamit ng AI ngayong buwan",
+      "used": "{{percent}}% ang nagamit",
+      "details": "Tingnan ang mga detalye",
+      "resets": "Magre-reset sa {{date}}",
+      "empty": "Naubos mo na ang lahat ng AI token para sa panahong ito. Mag-upgrade para sa higit pa, o hintayin ang reset.",
+      "low": "Paubos na ang iyong mga AI token."
+    },
+    "renews": "Magre-renew sa {{date}}",
+    "ends": "Magtatapos sa {{date}}",
+    "pastDue": "Hindi natuloy ang huli mong bayad. I-update ang paraan ng pagbabayad para mapanatili ang iyong plan.",
+    "upgrade": "Mag-upgrade",
+    "manage": "Pamahalaan ang account",
+    "planTitle": "Plan at paggamit",
+    "timesFree": "{{times}}× ng paggamit ng AI sa Libreng plan"
+  },
+  "sync": {
+    "title": "Sync",
+    "now": "I-sync ngayon",
+    "syncing": "Nagsi-sync…",
+    "upToDate": "Napapanahon",
+    "waiting": "Naghihintay na maipadala: {{count}}",
+    "offline": "Offline. Itinatabi ang iyong mga pagbabago at ipapadala kapag online ka na ulit.",
+    "lastSynced": "Huling na-sync {{time}}",
+    "never": "Hindi pa na-sync",
+    "error": {
+      "AUTH": "Mag-sign in ulit para magpatuloy ang pag-sync.",
+      "QUOTA": "Puno na ang sync storage ng plan mo. Mananatili ang mga pagbabago sa computer na ito hanggang magkaroon ng espasyo.",
+      "BUSY": "Abala ang sync ngayon. Susubukan ulit sa lalong madaling panahon.",
+      "FAILED": "Nagkaproblema ang sync. Susubukan ulit sa lalong madaling panahon.",
+      "NETWORK": "Hindi maabot ang iyong account. Suriin ang iyong koneksyon at subukan ulit."
+    },
+    "usage": "Gumagamit ng {{items}} sa {{maxItems}} item at {{bytes}} sa {{maxBytes}} na storage.",
+    "whatTitle": "Ano ang sine-sync",
+    "what": "Mga flashcard at set, resulta ng pagsasanay at mga pangungusap na sinanay, progreso sa laro, usapan sa coach at naka-save na pagsasalin, at ilang kagustuhan tulad ng wika, tema, at pang-araw-araw na limitasyon.",
+    "notSynced": "Hindi sine-sync: mga speech model, diksyunaryo, ang iyong AI provider at ang mga key nito, at mga setting na pag-aari ng computer na ito.",
+    "privacy": "Ang na-sync mong data ay nakatago sa iyong Engclaw account, naka-encrypt habang ipinapadala at habang nakatago. Hindi ito end-to-end encrypted.",
+    "recordings": "I-sync ang mga recording ng pagsasanay",
+    "recordingsHint": "Ina-upload ang iyong mga recording (hanggang 5 MB bawat isa) para mapatugtog ito ng iba mong computer. Ang computer na ito ay may {{size}} na recording. Naka-off bilang default.",
+    "starting": "Inihahanda ang sync…",
+    "footer": {
+      "ok": "Naka-sync",
+      "offline": "Offline ang sync",
+      "error": "Kailangan ng pansin ang sync"
     }
   }
 }

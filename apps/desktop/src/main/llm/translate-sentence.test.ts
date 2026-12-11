@@ -30,6 +30,17 @@ describe('subtitle translation', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
+  it.each([
+    [402, 'QUOTA_EXCEEDED', 'QUOTA'],
+    [503, 'AI_UNAVAILABLE', 'UNAVAILABLE'],
+    [429, 'RATE_LIMITED', 'RATE_LIMIT'],
+  ])('maps the Engclaw answer %i %s to %s', async (status, gatewayCode, code) => {
+    const fetch = vi
+      .fn<FetchLike>()
+      .mockResolvedValue(Response.json({ error: { code: gatewayCode, details: {} } }, { status }))
+    await expect(translateSentence(subtitle, config, fetch)).resolves.toEqual({ ok: false, code })
+  })
+
   it('reports missing provider setup without a network request', async () => {
     const fetch = vi.fn<FetchLike>()
     await expect(translateSentence(subtitle, null, fetch)).resolves.toEqual({

@@ -38,14 +38,32 @@ export function isShortPhrase(text: string): boolean {
 
 const ALIASES: Record<string, string> = { no: 'nb', tl: 'fil', iw: 'he', in: 'id' }
 
-/** The language code the app uses for whatever tag the model reported, or null. */
+/** Names in English and in the language itself, by lower case, for models that answer "English" and not "en". */
+let languageNames: Map<string, string> | undefined
+function languageByName(name: string): string | null {
+  if (!languageNames) {
+    languageNames = new Map()
+    for (const tag of SUPPORTED_LOCALES) {
+      for (const display of [['en'], [tag]]) {
+        const named = new Intl.DisplayNames(display, { type: 'language', fallback: 'none' }).of(tag)
+        if (named) languageNames.set(named.toLowerCase(), tag)
+      }
+    }
+    languageNames.set('chinese', 'zh-CN')
+    languageNames.set('simplified chinese', 'zh-CN')
+    languageNames.set('traditional chinese', 'zh-TW')
+  }
+  return languageNames.get(name.trim().toLowerCase()) ?? null
+}
+
+/** The language code the app uses for whatever tag or name the model reported, or null. */
 export function knownLanguage(reported: unknown): string | null {
   if (typeof reported !== 'string') return null
   let locale: Intl.Locale
   try {
-    locale = new Intl.Locale(reported.trim())
+    locale = new Intl.Locale(reported.trim().replaceAll('_', '-'))
   } catch {
-    return null
+    return languageByName(reported)
   }
   // Some runtimes give no language at all for `und`, others give back "und".
   if (!locale.language || locale.language === 'und') return null
@@ -58,7 +76,7 @@ export function knownLanguage(reported: unknown): string | null {
   if (language === 'pt') return locale.region === 'PT' ? 'pt-PT' : 'pt-BR'
   if (SUPPORTED_LOCALES.includes(language)) return language
   const named = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }).of(language)
-  return named ? language : null
+  return named ? language : languageByName(reported)
 }
 
 const line = z.string().trim()
@@ -109,7 +127,7 @@ function instructions(
   const app = languageName(appLanguage)
   const detect =
     source === 'auto'
-      ? `First identify the language of the text. For mixed text use the main language. If you cannot tell, use "und". If the text is already in ${into}, return an empty list.`
+      ? `First identify the language of the text. For mixed text use the main language. If you cannot tell, use "und". If the text is already in ${into}, still give its language and return an empty list.`
       : `The text is in ${languageName(source)}.`
   const shape = short
     ? `{"language":"<BCP 47 tag of the text>","meanings":[{"text":"<meaning in ${into}>","partOfSpeech":"<part of speech, written in ${app}>","example":"<one short example sentence in the language of the text>"}]}. Give up to 5 distinct meanings, the most common first.`
@@ -228,9 +246,26 @@ export function withTokenLimitName(fetchFn: FetchLike): FetchLike {
   }
 }
 
+/** The code of an Engclaw gateway error body, `{ error: { code } }`, or undefined for anyone else's. */
+function gatewayCode(body: string): string | undefined {
+  try {
+    const code = (JSON.parse(body) as { error?: { code?: unknown } }).error?.code
+    return typeof code === 'string' ? code : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** A reply that stopped at the token limit (the model's, or what is left of the allowance). */
+export class CutOffError extends Error {}
+
 export function errorCode(error: unknown): TranslateErrorCode {
+  if (error instanceof CutOffError) return 'CUT_OFF'
   if (!APICallError.isInstance(error)) return 'FAILED'
   const { statusCode } = error
+  const gateway = gatewayCode(error.responseBody ?? '')
+  if (gateway === 'QUOTA_EXCEEDED') return 'QUOTA'
+  if (gateway === 'RATE_LIMITED') return 'RATE_LIMIT'
   if (statusCode === 401 || statusCode === 403) return 'UNAUTHORIZED'
   if (statusCode === 402) return 'QUOTA'
   if (statusCode === 429)
@@ -302,9 +337,13 @@ export class Translator {
     return this.withModel(requestId, text, undefined, async (ask) => {
       const system = spokenInstructions(language, this.deps.appLanguage())
       for (const reminder of REMINDERS) {
-        const reply = jsonObject((await ask(system + reminder)).text)
+        const { text: answer, finishReason } = await ask(system + reminder)
+        const reply = jsonObject(answer)
         const parsed = reply && CorrectionReply.safeParse(reply)
-        if (!parsed?.success) continue
+        if (!parsed?.success) {
+          if (finishReason === 'length') throw new CutOffError()
+          continue
+        }
         const { corrected, reasons, rewrites } = parsed.data
         const same = spokenWords(corrected) === spokenWords(text)
         return {
@@ -373,6 +412,11 @@ export class Translator {
       if (result) return { ok: true, sourceLanguage, sameLanguage: false, result }
     }
 
+    // The reply never gave a usable answer. Some models cannot do the JSON and the language together, so ask for the
+    // language alone, which also catches text that is already in the target language.
+    const detected = source === 'auto' ? await this.detect(ask) : source
+    if (detected && isSameLanguage(detected, target)) return this.correct(ask, text, detected)
+
     const plain = await plainText(
       ask,
       `Translate the text into ${languageName(target)}. Return only the translation. ${dataRule('translate')}`,
@@ -380,10 +424,19 @@ export class Translator {
     if (!plain) return { ok: false, code: 'FAILED' }
     return {
       ok: true,
-      sourceLanguage: source === 'auto' ? null : source,
+      sourceLanguage: detected,
       sameLanguage: false,
       result: { kind: 'options', fallback: true, options: [{ label: '', text: plain, note: '' }] },
     }
+  }
+
+  /** The language of the text, asked for on its own. */
+  private async detect(ask: Ask): Promise<string | null> {
+    const { text } = await ask(
+      `Reply with only the BCP 47 language tag of the text, such as "en" or "vi", and nothing else. If you cannot tell, reply "und". ${dataRule('translate')}`,
+    )
+    const tag = (text.trim().split('\n')[0] ?? '').replace(/^[`"'\s]+|[`"'.\s]+$/g, '')
+    return knownLanguage(tag)
   }
 
   private async correct(ask: Ask, text: string, language: string): Promise<TranslateResult> {
@@ -417,5 +470,6 @@ const REMINDERS = ['', ' Your previous reply could not be read. Send only the JS
 /** The last resort when no structured reply could be read; a cut-off text is not offered. */
 async function plainText(ask: Ask, system: string): Promise<string | null> {
   const { text, finishReason } = await ask(system)
-  return finishReason === 'length' ? null : text.trim() || null
+  if (finishReason === 'length') throw new CutOffError()
+  return text.trim() || null
 }

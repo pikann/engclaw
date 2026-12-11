@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw joprojām darbojas",
     "closedBody": "Atveriet vai aizveriet to no ikonas izvēļņu joslā vai teknē.",
     "ok": "Sapratu"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Esat pieteicies",
+      "body": "Jūsu Engclaw konts ir pievienots. Varat aizvērt šo cilni un atgriezties lietotnē."
+    },
+    "notFinished": {
+      "title": "Pieteikšanās netika pabeigta",
+      "body": "Nekas nav mainīts. Atgriezieties Engclaw un mēģiniet vēlreiz. Varat aizvērt šo cilni."
+    },
+    "failed": {
+      "title": "Pieteikšanās neizdevās",
+      "body": "Atgriezieties Engclaw un sāciet pieteikšanos no jauna. Varat aizvērt šo cilni."
+    }
   }
 }

@@ -47,5 +47,19 @@
     "closedTitle": "Engclaw töötab edasi",
     "closedBody": "Ava või sulge see menüüriba või salve ikoonilt.",
     "ok": "Selge"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Oled sisse logitud",
+      "body": "Sinu Engclaw'i konto on ühendatud. Võid selle vahelehe sulgeda ja rakendusse naasta."
+    },
+    "notFinished": {
+      "title": "Sisselogimine ei lõppenud",
+      "body": "Midagi ei muudetud. Naase Engclaw'i ja proovi uuesti. Võid selle vahelehe sulgeda."
+    },
+    "failed": {
+      "title": "Sisselogimine ebaõnnestus",
+      "body": "Naase Engclaw'i ja alusta sisselogimist uuesti. Võid selle vahelehe sulgeda."
+    }
   }
 }

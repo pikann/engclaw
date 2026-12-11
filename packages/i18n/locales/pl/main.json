@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw nadal działa",
     "closedBody": "Otwórz go lub zakończ z ikony na pasku menu lub w zasobniku.",
     "ok": "Rozumiem"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Jesteś zalogowany",
+      "body": "Twoje konto Engclaw zostało połączone. Możesz zamknąć tę kartę i wrócić do aplikacji."
+    },
+    "notFinished": {
+      "title": "Logowanie nie zostało ukończone",
+      "body": "Nic się nie zmieniło. Wróć do Engclaw, aby spróbować ponownie. Możesz zamknąć tę kartę."
+    },
+    "failed": {
+      "title": "Logowanie nie powiodło się",
+      "body": "Wróć do Engclaw i rozpocznij logowanie od nowa. Możesz zamknąć tę kartę."
+    }
   }
 }

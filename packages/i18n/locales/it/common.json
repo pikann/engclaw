@@ -120,7 +120,9 @@
     "failed": "Traduzione non riuscita. Riprova.",
     "providerHint": "Finché è attiva, invia il sottotitolo mostrato al provider IA configurato.",
     "toggle": "Traduzione",
-    "sameLanguage": "Questo sottotitolo è già nella lingua dell'interfaccia."
+    "sameLanguage": "Questo sottotitolo è già nella lingua dell'interfaccia.",
+    "quota": "Hai esaurito la quota di Engclaw AI per ora. Controlla il tuo piano o usa il tuo provider.",
+    "unavailable": "Engclaw AI non è disponibile in questo momento. Riprova tra poco."
   },
   "voice": {
     "label": "Voce di esercizio (inglese)",
@@ -283,14 +285,23 @@
         "SERVER": "Il provider ha restituito un errore. Riprova più tardi.",
         "BAD_RESPONSE": "Il server ha risposto, ma non come un'API compatibile con OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Questo sistema non può cifrare i segreti, quindi chiavi e intestazioni non possono essere salvate."
+      },
+      "engclaw": {
+        "title": "Usa Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Conversazione, Chiedi all'agente, traduzione e grammatica usano Engclaw AI. Il tuo provider resta salvato.",
+        "off": "Attivalo per usare Engclaw AI. Fino ad allora si usa il tuo provider.",
+        "signedOutBody": "Accedi per usare Engclaw AI senza configurare un tuo provider.",
+        "kept": "Le impostazioni del tuo provider restano salvate. Disattiva Engclaw AI qui sopra per vederle e usarle.",
+        "signIn": "Accedi"
       }
     },
     "privacy": "Privacy",
     "licenses": "Licenze",
     "privacyPage": {
-      "intro": "Engclaw non ha account né telemetria né analisi. Le tue registrazioni, la cronologia e le impostazioni restano su questo computer.",
+      "intro": "Per esercitarsi non serve un account, ed Engclaw non ha telemetria né analisi. Registrazioni, cronologia e impostazioni restano su questo computer, a meno che tu non acceda e le sincronizzi.",
       "localTitle": "Resta sul tuo dispositivo",
-      "localBody": "Il riconoscimento vocale, la valutazione della pronuncia e la sintesi vocale vengono eseguiti in locale. Il tuo audio non viene mai caricato.",
+      "localBody": "Il riconoscimento vocale, la valutazione della pronuncia e la sintesi vocale vengono eseguiti in locale. Il tuo audio non viene caricato, a meno che tu non attivi la sincronizzazione delle registrazioni.",
       "leavesTitle": "Cosa può lasciare il tuo dispositivo",
       "leavesHint": "Vengono effettuate solo queste connessioni, e solo per il motivo indicato.",
       "hf": "Hugging Face",
@@ -303,6 +314,8 @@
       "wikimediaBody": "Recupera le illustrazioni delle parole nel dizionario. Disattivalo in Generali > Illustrazioni del dizionario.",
       "llm": "Provider IA che configuri",
       "llmBody": "I messaggi delle conversazioni vanno al provider di IA che configuri. Traduci invia a quel provider il testo e il contesto che esegui, e nulla prima. Se attivi la traduzione nello Shadowing, viene inviato anche il sottotitolo mostrato.",
+      "engclaw": "Account Engclaw",
+      "engclawBody": "Solo se accedi. La sincronizzazione conserva nel tuo account schede, risultati e frasi di esercizio, progressi nel gioco, conversazioni con il coach, traduzioni salvate e alcune preferenze, e le registrazioni solo se lo attivi. Con Engclaw AI, il testo della conversazione, il riepilogo della pronuncia e le frasi da tradurre vanno a Engclaw e Amazon Bedrock, che può elaborarli in qualsiasi sua regione; conserviamo il numero di token, mai il testo.",
       "deleteTitle": "Hai il controllo",
       "deleteBody": "Puoi cancellare in qualsiasi momento tutto ciò che Engclaw conserva in I tuoi dati."
     },
@@ -313,7 +326,10 @@
     },
     "setup": "Configurazione iniziale",
     "setupHint": "Scegli di nuovo le lingue e i modelli vocali.",
-    "setupRun": "Esegui di nuovo la configurazione"
+    "setupRun": "Esegui di nuovo la configurazione",
+    "deleteCloud": "Elimina anche la copia nel mio account",
+    "deleteCloudHint": "Rimuove dal tuo account i dati sincronizzati e le registrazioni. Un computer che ha ancora questi dati li invierà di nuovo alla prossima sincronizzazione.",
+    "deleteSignedIn": "Verrai anche disconnesso dal tuo account Engclaw su questo computer."
   },
   "ds": {
     "scoreRing": "Punteggio {{score}} su 100",
@@ -725,6 +741,7 @@
     "onboarding": {
       "steps": "Passaggi della configurazione",
       "step": {
+        "account": "Account",
         "languages": "Lingue",
         "models": "Modelli vocali",
         "dictionary": "Dizionari",
@@ -809,6 +826,7 @@
         "body": "Puoi cambiare tutto questo nelle Impostazioni.",
         "home": "Vai alla Home",
         "row": {
+          "account": "Account",
           "app": "Lingua dell'app",
           "learn": "Apprendimento",
           "models": "Modelli vocali",
@@ -823,6 +841,12 @@
           "one": "{{name}} (predefinito)",
           "more": "{{name}} (predefinito), più altri {{n}}"
         }
+      },
+      "account": {
+        "title": "Accedi per sincronizzare i tuoi dati",
+        "body": "Facoltativo. I tuoi dati vengono salvati nel tuo account e sono disponibili sugli altri tuoi dispositivi. Puoi saltare e accedere più tardi da Impostazioni.",
+        "signedTitle": "Hai effettuato l'accesso",
+        "signedBody": "I tuoi dati verranno salvati nel tuo account e saranno disponibili sugli altri tuoi dispositivi."
       }
     }
   },
@@ -1089,6 +1113,7 @@
         "create_other": "Crea raccolta con {{count}} schede",
         "noProvider": "Configura un fornitore di IA per creare raccolte con l’IA.",
         "badOutput": "Non è stato possibile leggere i suggerimenti. Riprova.",
+        "cutOff": "Erano troppe schede da scrivere in una volta sola. Scegline di meno e riprova.",
         "refused": "Il fornitore di IA non crea una raccolta su questo argomento. Prova un altro argomento."
       },
       "play": {
@@ -1213,7 +1238,9 @@
       "TOOL_ROUND_LIMIT": "L'assistente si è bloccato. Riprova.",
       "BUSY": "Sto ancora rispondendo all'ultimo messaggio.",
       "NOT_FOUND": "Questa conversazione non esiste più.",
-      "FAILED": "Qualcosa è andato storto. Riprova."
+      "FAILED": "Qualcosa è andato storto. Riprova.",
+      "QUOTA_EXCEEDED": "Hai esaurito la quota di Engclaw AI per ora. Si rinnova al prossimo azzeramento del tuo piano, oppure passa al tuo provider nelle impostazioni.",
+      "UNAVAILABLE": "Engclaw AI è occupato o non disponibile in questo momento. Riprova tra poco."
     },
     "feedbackOffTitle": "Il riscontro sulla pronuncia è disattivato",
     "feedbackOffBody": "Puoi continuare a parlare. Scarica i modelli di pronuncia per ricevere un riscontro.",
@@ -1289,6 +1316,7 @@
         "RATE_LIMIT": "Il provider IA è occupato. Attendi un momento.",
         "QUOTA": "Per ora hai esaurito l’uso dell’IA.",
         "TIMEOUT": "Il provider IA ha impiegato troppo tempo.",
+        "CUT_OFF": "La risposta dell’IA era troppo lunga per essere completata.",
         "FAILED": "Qualcosa è andato storto."
       },
       "good": "Va bene",
@@ -1533,6 +1561,8 @@
       "quotaBody": "Per ora non resta quota. Controlla il piano o scegli un altro provider.",
       "timeoutTitle": "Il provider di IA ha impiegato troppo",
       "timeoutBody": "Non è andato perso nulla. Riprova.",
+      "cutOffTitle": "La risposta era troppo lunga",
+      "cutOffBody": "L’IA non è riuscita a finire la risposta in una volta sola. Chiedi meno per volta.",
       "failedTitle": "Non ha funzionato",
       "failedBody": "Il provider di IA non è riuscito a rispondere. Riprova.",
       "tooLongTitle": "Il testo è troppo lungo da analizzare",
@@ -1656,6 +1686,117 @@
       "dictation.nextBlank": "Spazio vuoto successivo",
       "app.shortcuts": "Scorciatoie da tastiera",
       "translate.analyze": "Analizza"
+    }
+  },
+  "account": {
+    "title": "Account Engclaw",
+    "intro": "Facoltativo. Tutto in Engclaw funziona anche senza account.",
+    "email": "E-mail",
+    "password": "Password",
+    "newPassword": "Nuova password",
+    "rulesTitle": "La password deve avere",
+    "rule": {
+      "length": "almeno 8 caratteri",
+      "lower": "una lettera minuscola",
+      "upper": "una lettera maiuscola",
+      "digit": "un numero",
+      "symbol": "un simbolo, come ! o ?"
+    },
+    "met": "fatto",
+    "code": "Codice",
+    "codeHint": "Inserisci il codice di 6 cifre che abbiamo inviato a {{email}}.",
+    "showPassword": "Mostra password",
+    "signIn": "Accedi",
+    "signUp": "Crea account",
+    "sendCode": "Invia codice",
+    "resendCode": "Invia un nuovo codice",
+    "confirm": "Conferma",
+    "setPassword": "Imposta password",
+    "forgot": "Password dimenticata?",
+    "haveAccount": "Hai già un account? Accedi",
+    "noAccount": "Nuovo su Engclaw? Crea un account",
+    "google": "Continua con Google",
+    "or": "o con l'email",
+    "browserWaiting": "Completa l'accesso nel browser.",
+    "signedInAs": "Accesso eseguito come {{email}}",
+    "signOut": "Esci",
+    "plan": "Piano: {{plan}}",
+    "titleSignIn": "Accedi a Engclaw",
+    "titleSignUp": "Crea il tuo account Engclaw",
+    "titleConfirm": "Controlla la tua e-mail",
+    "titleForgot": "Reimposta la password",
+    "titleReset": "Scegli una nuova password",
+    "hintForgot": "Ti invieremo un codice via e-mail per impostare una nuova password.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mail o password errata.",
+      "UNCONFIRMED": "Questa e-mail non è ancora confermata. Possiamo inviarti un nuovo codice.",
+      "ACCOUNT_EXISTS": "Esiste già un account con questa e-mail. Accedi invece.",
+      "USE_GOOGLE": "Questa e-mail accede già con Google. Continua con Google.",
+      "WEAK_PASSWORD": "Scegli una password più sicura: almeno 8 caratteri con maiuscole e minuscole, un numero e un simbolo.",
+      "CODE_WRONG": "Il codice non è corretto. Controlla l'e-mail e riprova.",
+      "CODE_EXPIRED": "Il codice è scaduto. Inviane uno nuovo.",
+      "TOO_MANY": "Troppi tentativi. Attendi qualche minuto e riprova.",
+      "INVALID_INPUT": "Controlla l'indirizzo e-mail e riprova.",
+      "NETWORK": "Impossibile raggiungere Engclaw. Controlla la connessione e riprova.",
+      "SECURE_STORAGE_UNAVAILABLE": "Questo computer non può salvare in modo sicuro i dati di accesso, quindi l'accesso è disattivato.",
+      "NOT_CONFIGURED": "L'accesso non è disponibile in questa versione.",
+      "BUSY": "Un altro accesso è in corso.",
+      "PORT_UNAVAILABLE": "Engclaw non è riuscito ad aprire la sua porta di accesso. Chiudi le altre copie di Engclaw e riprova.",
+      "DENIED": "L'accesso non è stato completato. Riprova.",
+      "SESSION_EXPIRED": "La sessione è terminata. Accedi di nuovo.",
+      "SERVER": "Qualcosa è andato storto da parte nostra. Riprova tra un momento.",
+      "required": "Compila questo campo."
+    },
+    "signOutHint": "Uscendo smetti di sincronizzare su questo computer. I tuoi dati restano qui e nel tuo account.",
+    "planName": {
+      "free": "Gratuito",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uso dell'IA questo mese",
+      "used": "{{percent}}% usato",
+      "details": "Vedi dettagli",
+      "resets": "Si azzera il {{date}}",
+      "empty": "Hai usato tutti i token di IA di questo periodo. Passa a un piano superiore o attendi l'azzeramento.",
+      "low": "I token di IA stanno per finire."
+    },
+    "renews": "Si rinnova il {{date}}",
+    "ends": "Termina il {{date}}",
+    "pastDue": "L'ultimo pagamento non è andato a buon fine. Aggiorna il metodo di pagamento per mantenere il piano.",
+    "upgrade": "Passa a un piano superiore",
+    "manage": "Gestisci account",
+    "planTitle": "Piano e utilizzo",
+    "timesFree": "{{times}}× l'utilizzo di IA del piano gratuito"
+  },
+  "sync": {
+    "title": "Sincronizzazione",
+    "now": "Sincronizza ora",
+    "syncing": "Sincronizzazione…",
+    "upToDate": "Aggiornato",
+    "waiting": "In attesa di invio: {{count}}",
+    "offline": "Offline. Le modifiche vengono conservate e inviate quando torni online.",
+    "lastSynced": "Ultima sincronizzazione {{time}}",
+    "never": "Non ancora sincronizzato",
+    "error": {
+      "AUTH": "Accedi di nuovo per continuare a sincronizzare.",
+      "QUOTA": "Lo spazio di sincronizzazione del tuo piano è pieno. Le modifiche restano su questo computer finché non c'è spazio.",
+      "BUSY": "La sincronizzazione è occupata. Nuovo tentativo a breve.",
+      "FAILED": "La sincronizzazione ha avuto un problema. Nuovo tentativo a breve.",
+      "NETWORK": "Impossibile raggiungere il tuo account. Controlla la connessione e riprova."
+    },
+    "usage": "Usati {{items}} di {{maxItems}} elementi e {{bytes}} di {{maxBytes}} di spazio.",
+    "whatTitle": "Cosa viene sincronizzato",
+    "what": "Schede e set, risultati degli esercizi e frasi esercitate, progressi nei giochi, conversazioni con il coach e traduzioni salvate, più alcune preferenze come lingua, tema e limiti giornalieri.",
+    "notSynced": "Non sincronizzati: modelli vocali, dizionari, il tuo provider di IA e le sue chiavi, e le impostazioni di questo computer.",
+    "privacy": "I dati sincronizzati sono conservati nel tuo account Engclaw, cifrati in transito e a riposo. Non sono cifrati end-to-end.",
+    "recordings": "Sincronizza le registrazioni degli esercizi",
+    "recordingsHint": "Carica le tue registrazioni (fino a 5 MB ciascuna) così gli altri computer possono riprodurle. Questo computer ha {{size}} di registrazioni. Disattivato per impostazione predefinita.",
+    "starting": "Preparazione della sincronizzazione…",
+    "footer": {
+      "ok": "Sincronizzato",
+      "offline": "Sincronizzazione offline",
+      "error": "La sincronizzazione richiede attenzione"
     }
   }
 }

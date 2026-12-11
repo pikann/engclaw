@@ -98,7 +98,7 @@ export function Translator({
   const session = translateSession()
   const state = useSyncExternalStore(session.subscribe, session.get)
   const llm = useLlmStatus()
-  const noProvider = llm?.kind === 'none' || state.error === 'NO_PROVIDER'
+  const noProvider = llm?.active === 'none' || state.error === 'NO_PROVIDER'
   const [picking, setPicking] = useState<'source' | 'target' | null>(null)
   const ids = useId()
 

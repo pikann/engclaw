@@ -120,7 +120,9 @@
     "failed": "Traducerea a eșuat. Încercați din nou.",
     "providerHint": "Cât timp este activat, subtitrarea afișată este trimisă furnizorului IA configurat de dvs.",
     "toggle": "Traducere",
-    "sameLanguage": "Această subtitrare este deja în limba interfeței."
+    "sameLanguage": "Această subtitrare este deja în limba interfeței.",
+    "quota": "Ți-ai epuizat cota Engclaw AI pentru moment. Verifică-ți planul sau folosește furnizorul tău propriu.",
+    "unavailable": "Engclaw AI este indisponibil acum. Încearcă din nou peste puțin timp."
   },
   "voice": {
     "label": "Voce de exersare (engleză)",
@@ -283,14 +285,23 @@
         "SERVER": "Furnizorul a returnat o eroare. Încercați din nou mai târziu.",
         "BAD_RESPONSE": "Serverul a răspuns, dar nu ca un API compatibil OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Acest sistem nu poate cripta secrete, deci cheile și anteturile nu pot fi salvate."
+      },
+      "engclaw": {
+        "title": "Folosește Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Conversația, Întreabă agentul, traducerea și gramatica folosesc Engclaw AI. Furnizorul tău propriu este păstrat.",
+        "off": "Activează pentru a folosi Engclaw AI. Până atunci se folosește furnizorul tău propriu.",
+        "signedOutBody": "Conectează-te pentru a folosi Engclaw AI fără să configurezi un furnizor propriu.",
+        "kept": "Setările furnizorului tău propriu sunt păstrate. Dezactivează Engclaw AI mai sus pentru a le vedea și folosi.",
+        "signIn": "Conectează-te"
       }
     },
     "privacy": "Confidențialitate",
     "licenses": "Licențe",
     "privacyPage": {
-      "intro": "Engclaw nu are conturi și nici telemetrie sau analiză. Înregistrările, istoricul și setările dvs. rămân pe acest computer.",
+      "intro": "Exersarea nu cere cont, iar Engclaw nu are telemetrie sau analiză. Înregistrările, istoricul și setările rămân pe acest computer, cu excepția cazului în care te conectezi și le sincronizezi.",
       "localTitle": "Rămâne pe dispozitivul dvs.",
-      "localBody": "Recunoașterea vocală, evaluarea pronunției și sinteza vocală rulează local. Sunetul dvs. nu este încărcat niciodată.",
+      "localBody": "Recunoașterea vocală, evaluarea pronunției și sinteza vocală rulează local. Sunetul dvs. Sunetul tău nu este încărcat decât dacă activezi sincronizarea înregistrărilor.",
       "leavesTitle": "Ce poate părăsi dispozitivul",
       "leavesHint": "Doar aceste conexiuni sunt făcute, și numai din motivul indicat.",
       "hf": "Hugging Face",
@@ -303,6 +314,8 @@
       "wikimediaBody": "Preia ilustrațiile cuvintelor din dicționar. Dezactivați din General > Ilustrații din dicționar.",
       "llm": "Furnizorul IA configurat de dvs.",
       "llmBody": "Mesajele din conversații merg la furnizorul de IA pe care îl configurezi. Traducerea îi trimite textul și contextul pe care le rulezi și nimic înainte. Dacă activezi traducerea în Shadowing, se trimite și subtitrarea afișată.",
+      "engclaw": "Cont Engclaw",
+      "engclawBody": "Doar dacă te conectezi. Sincronizarea păstrează în cont cartonașele, rezultatele și propozițiile exersate, progresul în joc, conversațiile cu antrenorul, traducerile salvate și câteva preferințe, iar înregistrările doar dacă activezi asta. Cu Engclaw AI, textul conversației, rezumatul pronunției și propozițiile de tradus ajung la Engclaw și Amazon Bedrock, care le poate procesa în oricare dintre regiunile sale; stocăm numărul de tokeni, niciodată textul.",
       "deleteTitle": "Controlul este al dvs.",
       "deleteBody": "Puteți șterge oricând tot ce stochează Engclaw, din Datele dvs."
     },
@@ -313,7 +326,10 @@
     },
     "setup": "Configurare inițială",
     "setupHint": "Alegeți din nou limbile și modelele vocale.",
-    "setupRun": "Rulează din nou configurarea"
+    "setupRun": "Rulează din nou configurarea",
+    "deleteCloud": "Șterge și copia din contul meu",
+    "deleteCloudHint": "Elimină din contul tău datele sincronizate și înregistrările. Un computer care încă are aceste date le va trimite din nou la următoarea sincronizare.",
+    "deleteSignedIn": "Vei fi deconectat și de la contul Engclaw pe acest computer."
   },
   "ds": {
     "scoreRing": "Scor {{score}} din 100",
@@ -725,6 +741,7 @@
     "onboarding": {
       "steps": "Pași de configurare",
       "step": {
+        "account": "Cont",
         "languages": "Limbi",
         "models": "Modele vocale",
         "dictionary": "Dicționare",
@@ -809,6 +826,7 @@
         "body": "Puteți schimba toate acestea în Setări.",
         "home": "Mergi la Acasă",
         "row": {
+          "account": "Cont",
           "app": "Limba aplicației",
           "learn": "Învățare",
           "models": "Modele vocale",
@@ -823,6 +841,12 @@
           "one": "{{name}} (implicit)",
           "more": "{{name}} (implicit), plus încă {{n}}"
         }
+      },
+      "account": {
+        "title": "Conectează-te pentru a-ți sincroniza datele",
+        "body": "Opțional. Datele tale se salvează în cont și sunt disponibile pe celelalte dispozitive. Poți sări peste acest pas și te poți conecta mai târziu din Setări.",
+        "signedTitle": "Ești conectat",
+        "signedBody": "Datele tale vor fi salvate în cont și vor fi disponibile pe celelalte dispozitive."
       }
     }
   },
@@ -1089,6 +1113,7 @@
         "create_other": "Creați setul cu {{count}} de carduri",
         "noProvider": "Configurați un furnizor IA pentru a crea seturi cu IA.",
         "badOutput": "Sugestiile nu au putut fi citite. Încercați din nou.",
+        "cutOff": "Erau prea multe cartonașe de scris dintr-o dată. Alege mai puține și încearcă din nou.",
         "refused": "Furnizorul IA nu a vrut să creeze un set pe această temă. Încercați altă temă."
       },
       "play": {
@@ -1213,7 +1238,9 @@
       "TOOL_ROUND_LIMIT": "Asistentul s-a blocat. Încercați din nou.",
       "BUSY": "Încă răspund la ultimul mesaj.",
       "NOT_FOUND": "Acea conversație nu mai există.",
-      "FAILED": "Ceva nu a mers bine. Încercați din nou."
+      "FAILED": "Ceva nu a mers bine. Încercați din nou.",
+      "QUOTA_EXCEEDED": "Ți-ai epuizat cota Engclaw AI pentru moment. Se reînnoiește la următoarea resetare a planului tău, sau treci la furnizorul tău propriu din setări.",
+      "UNAVAILABLE": "Engclaw AI este ocupat sau indisponibil acum. Încearcă din nou peste puțin timp."
     },
     "feedbackOffTitle": "Feedbackul de pronunție este dezactivat",
     "feedbackOffBody": "Poți vorbi în continuare. Descarcă modelele de pronunție pentru a primi feedback.",
@@ -1289,6 +1316,7 @@
         "RATE_LIMIT": "Furnizorul IA este ocupat. Așteaptă puțin.",
         "QUOTA": "Utilizarea IA s-a epuizat deocamdată.",
         "TIMEOUT": "Furnizorul IA a răspuns prea greu.",
+        "CUT_OFF": "Răspunsul IA era prea lung ca să fie terminat.",
         "FAILED": "Ceva n-a mers bine."
       },
       "good": "Arată bine",
@@ -1533,6 +1561,8 @@
       "quotaBody": "Momentan nu mai există cotă. Verifică abonamentul sau alege alt furnizor.",
       "timeoutTitle": "Furnizorului de IA i-a luat prea mult",
       "timeoutBody": "Nu s-a pierdut nimic. Încearcă din nou.",
+      "cutOffTitle": "Răspunsul a fost prea lung",
+      "cutOffBody": "IA nu a putut termina răspunsul dintr-o dată. Cere mai puțin o dată.",
       "failedTitle": "Nu a mers",
       "failedBody": "Furnizorul de IA nu a putut răspunde. Încearcă din nou.",
       "tooLongTitle": "Textul este prea lung pentru analiză",
@@ -1656,6 +1686,117 @@
       "dictation.nextBlank": "Următorul spațiu gol",
       "app.shortcuts": "Comenzi rapide de la tastatură",
       "translate.analyze": "Analizați"
+    }
+  },
+  "account": {
+    "title": "Cont Engclaw",
+    "intro": "Opțional. Tot ce oferă Engclaw funcționează și fără cont.",
+    "email": "E-mail",
+    "password": "Parolă",
+    "newPassword": "Parolă nouă",
+    "rulesTitle": "Parola are nevoie de",
+    "rule": {
+      "length": "cel puțin 8 caractere",
+      "lower": "o literă mică",
+      "upper": "o literă mare",
+      "digit": "o cifră",
+      "symbol": "un simbol, de exemplu ! sau ?"
+    },
+    "met": "îndeplinit",
+    "code": "Cod",
+    "codeHint": "Introdu codul din 6 cifre pe care l-am trimis la {{email}}.",
+    "showPassword": "Arată parola",
+    "signIn": "Conectează-te",
+    "signUp": "Creează cont",
+    "sendCode": "Trimite codul",
+    "resendCode": "Trimite un cod nou",
+    "confirm": "Confirmă",
+    "setPassword": "Setează parola",
+    "forgot": "Ai uitat parola?",
+    "haveAccount": "Ai deja un cont? Conectează-te",
+    "noAccount": "Ești nou în Engclaw? Creează un cont",
+    "google": "Continuă cu Google",
+    "or": "sau cu e-mail",
+    "browserWaiting": "Finalizează conectarea în browser.",
+    "signedInAs": "Conectat ca {{email}}",
+    "signOut": "Deconectează-te",
+    "plan": "Plan: {{plan}}",
+    "titleSignIn": "Conectează-te la Engclaw",
+    "titleSignUp": "Creează-ți contul Engclaw",
+    "titleConfirm": "Verifică-ți e-mailul",
+    "titleForgot": "Resetează parola",
+    "titleReset": "Alege o parolă nouă",
+    "hintForgot": "Îți vom trimite un cod prin e-mail pentru a seta o parolă nouă.",
+    "error": {
+      "BAD_CREDENTIALS": "E-mail sau parolă greșită.",
+      "UNCONFIRMED": "Acest e-mail nu a fost încă confirmat. Îți putem trimite un cod nou.",
+      "ACCOUNT_EXISTS": "Există deja un cont cu acest e-mail. Conectează-te.",
+      "USE_GOOGLE": "Acest e-mail se conectează deja cu Google. Continuă cu Google.",
+      "WEAK_PASSWORD": "Alege o parolă mai puternică: cel puțin 8 caractere, cu litere mari și mici, o cifră și un simbol.",
+      "CODE_WRONG": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
+      "CODE_EXPIRED": "Codul a expirat. Trimite unul nou.",
+      "TOO_MANY": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "INVALID_INPUT": "Verifică adresa de e-mail și încearcă din nou.",
+      "NETWORK": "Nu se poate ajunge la Engclaw. Verifică conexiunea și încearcă din nou.",
+      "SECURE_STORAGE_UNAVAILABLE": "Acest computer nu poate stoca în siguranță datele de conectare, deci conectarea este dezactivată.",
+      "NOT_CONFIGURED": "Conectarea nu este disponibilă în această versiune.",
+      "BUSY": "O altă conectare este în curs.",
+      "PORT_UNAVAILABLE": "Engclaw nu a putut deschide portul de conectare. Închide celelalte copii ale Engclaw și încearcă din nou.",
+      "DENIED": "Conectarea nu s-a finalizat. Încearcă din nou.",
+      "SESSION_EXPIRED": "Sesiunea ta s-a încheiat. Conectează-te din nou.",
+      "SERVER": "Ceva nu a mers bine din partea noastră. Încearcă din nou peste puțin timp.",
+      "required": "Completează acest câmp."
+    },
+    "signOutHint": "Deconectarea oprește sincronizarea pe acest computer. Datele tale rămân aici și în contul tău.",
+    "planName": {
+      "free": "Gratuit",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Utilizarea IA luna aceasta",
+      "used": "{{percent}}% folosit",
+      "details": "Vezi detalii",
+      "resets": "Se resetează pe {{date}}",
+      "empty": "Ai folosit toate jetoanele de IA din această perioadă. Fă upgrade pentru mai multe sau așteaptă resetarea.",
+      "low": "Ți se termină jetoanele de IA."
+    },
+    "renews": "Se reînnoiește pe {{date}}",
+    "ends": "Se încheie pe {{date}}",
+    "pastDue": "Ultima plată nu a reușit. Actualizează metoda de plată ca să îți păstrezi planul.",
+    "upgrade": "Fă upgrade",
+    "manage": "Gestionează contul",
+    "planTitle": "Plan și utilizare",
+    "timesFree": "{{times}}× utilizarea IA din planul gratuit"
+  },
+  "sync": {
+    "title": "Sincronizare",
+    "now": "Sincronizează acum",
+    "syncing": "Se sincronizează…",
+    "upToDate": "La zi",
+    "waiting": "În așteptare pentru trimitere: {{count}}",
+    "offline": "Offline. Modificările tale sunt păstrate și trimise când ești din nou online.",
+    "lastSynced": "Ultima sincronizare {{time}}",
+    "never": "Încă nesincronizat",
+    "error": {
+      "AUTH": "Autentifică-te din nou pentru a continua sincronizarea.",
+      "QUOTA": "Spațiul de sincronizare al planului tău este plin. Modificările rămân pe acest computer până se face loc.",
+      "BUSY": "Sincronizarea este ocupată acum. Vom încerca din nou în curând.",
+      "FAILED": "Sincronizarea a întâmpinat o problemă. Vom încerca din nou în curând.",
+      "NETWORK": "Contul tău nu poate fi contactat. Verifică conexiunea și încearcă din nou."
+    },
+    "usage": "Se folosesc {{items}} din {{maxItems}} elemente și {{bytes}} din {{maxBytes}} de spațiu.",
+    "whatTitle": "Ce se sincronizează",
+    "what": "Carduri și seturi, rezultatele exercițiilor și propozițiile exersate, progresul în jocuri, conversațiile cu antrenorul și traducerile salvate, plus câteva preferințe precum limba, tema și limitele zilnice.",
+    "notSynced": "Nu se sincronizează: modelele vocale, dicționarele, furnizorul tău de IA și cheile lui, și setările care aparțin acestui computer.",
+    "privacy": "Datele tale sincronizate sunt stocate în contul tău Engclaw, criptate în tranzit și în repaus. Nu sunt criptate end-to-end.",
+    "recordings": "Sincronizează înregistrările de exercițiu",
+    "recordingsHint": "Încarcă înregistrările tale (până la 5 MB fiecare) ca celelalte computere ale tale să le poată reda. Acest computer are {{size}} de înregistrări. Dezactivat implicit.",
+    "starting": "Se pregătește sincronizarea…",
+    "footer": {
+      "ok": "Sincronizat",
+      "offline": "Sincronizare offline",
+      "error": "Sincronizarea necesită atenție"
     }
   }
 }

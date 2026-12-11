@@ -119,7 +119,9 @@
     "failed": "A fordítás sikertelen. Próbálja újra.",
     "providerHint": "Bekapcsolt állapotban a megjelenített felirat a beállított MI-szolgáltatóhoz kerül.",
     "toggle": "Fordítás",
-    "sameLanguage": "Ez a felirat már a felület nyelvén van."
+    "sameLanguage": "Ez a felirat már a felület nyelvén van.",
+    "quota": "Egyelőre elfogyott az Engclaw AI-kereted. Nézd meg a csomagodat, vagy használd a saját szolgáltatódat.",
+    "unavailable": "Az Engclaw AI most nem érhető el. Próbáld újra egy pillanat múlva."
   },
   "voice": {
     "label": "Gyakorlóhang (angol)",
@@ -279,14 +281,23 @@
         "SERVER": "A szolgáltató hibát adott vissza. Próbálja újra később.",
         "BAD_RESPONSE": "A szerver válaszolt, de nem OpenAI-kompatibilis API-ként.",
         "SECURE_STORAGE_UNAVAILABLE": "Ez a rendszer nem tudja titkosítani a titkos adatokat, ezért a kulcsok és fejlécek nem menthetők."
+      },
+      "engclaw": {
+        "title": "Engclaw AI használata",
+        "heading": "Engclaw AI",
+        "on": "A Beszélgetés, az Ügynök megkérdezése, a fordítás és a nyelvtan az Engclaw AI-t használja. A saját szolgáltatód megmarad.",
+        "off": "Kapcsold be az Engclaw AI használatához. Addig a saját szolgáltatód van használatban.",
+        "signedOutBody": "Jelentkezz be, hogy saját szolgáltató beállítása nélkül használhasd az Engclaw AI-t.",
+        "kept": "A saját szolgáltatód beállításai megmaradnak. Kapcsold ki fent az Engclaw AI-t, hogy lásd és használd őket.",
+        "signIn": "Bejelentkezés"
       }
     },
     "privacy": "Adatvédelem",
     "licenses": "Licencek",
     "privacyPage": {
-      "intro": "Az Engclawnak nincsenek fiókjai, telemetriája vagy analitikája. A felvételei, az előzményei és a beállításai ezen a számítógépen maradnak.",
+      "intro": "A gyakorláshoz nem kell fiók, és az Engclawban nincs telemetria vagy analitika. A felvételeid, előzményeid és beállításaid ezen a gépen maradnak, hacsak be nem jelentkezel és nem szinkronizálod őket.",
       "localTitle": "Az eszközén marad",
-      "localBody": "A beszédfelismerés, a kiejtés értékelése és a beszédszintézis helyben fut. A hangja soha nem kerül feltöltésre.",
+      "localBody": "A beszédfelismerés, a kiejtés értékelése és a beszédszintézis helyben fut. A hangod nem töltődik fel, hacsak be nem kapcsolod a felvételek szinkronizálását.",
       "leavesTitle": "Mi hagyhatja el az eszközt",
       "leavesHint": "Csak ezek a kapcsolatok jönnek létre, és csak a megadott okból.",
       "hf": "Hugging Face",
@@ -299,6 +310,8 @@
       "wikimediaBody": "Lekéri a szavak szótári illusztrációit. Kikapcsolható: Általános > Szótári illusztrációk.",
       "llm": "Az Ön által beállított MI-szolgáltató",
       "llmBody": "A beszélgetések üzenetei a beállított MI-szolgáltatóhoz kerülnek. A Fordítás az Ön által futtatott szöveget és környezetet küldi el annak, és előtte semmit. Ha bekapcsolja a fordítást a Shadowingban, a megjelenített felirat is elküldésre kerül.",
+      "engclaw": "Engclaw-fiók",
+      "engclawBody": "Csak ha bejelentkezel. A szinkronizálás a fiókodban őrzi a szókártyákat, a gyakorlás eredményeit és mondatait, a játék állását, az edzővel folytatott beszélgetéseket, a mentett fordításokat és néhány beállítást, a felvételeket pedig csak ha bekapcsolod. Az Engclaw AI használatakor a beszélgetés szövege, a kiejtés összefoglalója és a fordítandó mondatok az Engclawhoz és az Amazon Bedrockhoz kerülnek, amely bármelyik régiójában feldolgozhatja őket; a tokenek számát tároljuk, a szöveget soha.",
       "deleteTitle": "Ön irányít",
       "deleteBody": "Bármikor törölhet mindent, amit az Engclaw tárol, az Az Ön adatai alatt."
     },
@@ -309,7 +322,10 @@
     },
     "setup": "Első beállítás",
     "setupHint": "Válassza ki újra a nyelveket és a beszédmodelleket.",
-    "setupRun": "Beállítás újrafuttatása"
+    "setupRun": "Beállítás újrafuttatása",
+    "deleteCloud": "A fiókomban lévő másolat törlése is",
+    "deleteCloudHint": "Eltávolítja a szinkronizált adataidat és felvételeidet a fiókodból. Az a számítógép, amelyen még megvannak ezek az adatok, a következő szinkronizáláskor újra elküldi őket.",
+    "deleteSignedIn": "Ezen a számítógépen az Engclaw-fiókból is kijelentkezel."
   },
   "ds": {
     "scoreRing": "Pontszám: {{score}} / 100",
@@ -720,6 +736,7 @@
     "onboarding": {
       "steps": "Beállítási lépések",
       "step": {
+        "account": "Fiók",
         "languages": "Nyelvek",
         "models": "Beszédmodellek",
         "dictionary": "Szótárak",
@@ -804,6 +821,7 @@
         "body": "Mindezt módosíthatja a Beállításokban.",
         "home": "Ugrás a Kezdőlapra",
         "row": {
+          "account": "Fiók",
           "app": "Az alkalmazás nyelve",
           "learn": "Tanulás",
           "models": "Beszédmodellek",
@@ -818,6 +836,12 @@
           "one": "{{name}} (alapértelmezett)",
           "more": "{{name}} (alapértelmezett), plusz {{n}} további"
         }
+      },
+      "account": {
+        "title": "Jelentkezz be az adataid szinkronizálásához",
+        "body": "Nem kötelező. Az adataid a fiókodban tárolódnak, és elérhetők a többi eszközödön is. Kihagyhatod, és később is bejelentkezhetsz a Beállításokban.",
+        "signedTitle": "Be vagy jelentkezve",
+        "signedBody": "Az adataid a fiókodban tárolódnak, és elérhetők lesznek a többi eszközödön is."
       }
     }
   },
@@ -1067,6 +1091,7 @@
         "create_other": "Gyűjtemény létrehozása {{count}} kártyával",
         "noProvider": "Állítson be MI-szolgáltatót a gyűjtemények MI-vel való létrehozásához.",
         "badOutput": "A javaslatokat nem sikerült beolvasni. Próbálja újra.",
+        "cutOff": "Ennyi kártyát nem lehetett egyszerre megírni. Válassz kevesebbet, és próbáld újra.",
         "refused": "Az MI-szolgáltató nem hozott létre gyűjteményt erről a témáról. Próbáljon másik témát."
       },
       "play": {
@@ -1187,7 +1212,9 @@
       "TOOL_ROUND_LIMIT": "Az asszisztens elakadt. Próbálja újra.",
       "BUSY": "Még az utolsó üzenetre válaszol.",
       "NOT_FOUND": "Ez a beszélgetés már nem létezik.",
-      "FAILED": "Valami hiba történt. Próbálja újra."
+      "FAILED": "Valami hiba történt. Próbálja újra.",
+      "QUOTA_EXCEEDED": "Egyelőre elfogyott az Engclaw AI-kereted. A csomagod következő újraindulásakor megújul, vagy a beállításokban válts a saját szolgáltatódra.",
+      "UNAVAILABLE": "Az Engclaw AI most foglalt vagy nem érhető el. Próbáld újra egy pillanat múlva."
     },
     "feedbackOffTitle": "A kiejtési visszajelzés ki van kapcsolva",
     "feedbackOffBody": "Folytathatja a beszédet. A visszajelzéshez töltse le a kiejtési modelleket.",
@@ -1262,6 +1289,7 @@
         "RATE_LIMIT": "Az MI-szolgáltató foglalt. Várj egy kicsit.",
         "QUOTA": "Az MI-használatod egyelőre elfogyott.",
         "TIMEOUT": "Az MI-szolgáltató túl sokáig válaszolt.",
+        "CUT_OFF": "Az MI válasza túl hosszú volt ahhoz, hogy elkészüljön.",
         "FAILED": "Valami hiba történt."
       },
       "good": "Rendben van",
@@ -1504,6 +1532,8 @@
       "quotaBody": "Jelenleg nincs több keret. Ellenőrizze a csomagját, vagy válasszon másik szolgáltatót.",
       "timeoutTitle": "Az MI-szolgáltató túl sokáig válaszolt",
       "timeoutBody": "Semmi nem veszett el. Próbálja újra.",
+      "cutOffTitle": "A válasz túl hosszú volt",
+      "cutOffBody": "Az MI nem tudta egyszerre befejezni a választ. Kérj egyszerre kevesebbet.",
       "failedTitle": "Ez nem sikerült",
       "failedBody": "Az MI-szolgáltató nem tudott válaszolni. Próbálja újra.",
       "tooLongTitle": "A szöveg túl hosszú az elemzéshez",
@@ -1627,6 +1657,117 @@
       "dictation.nextBlank": "Következő hézag",
       "app.shortcuts": "Billentyűparancsok",
       "translate.analyze": "Elemzés"
+    }
+  },
+  "account": {
+    "title": "Engclaw-fiók",
+    "intro": "Nem kötelező. Az Engclaw minden funkciója fiók nélkül is működik.",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "newPassword": "Új jelszó",
+    "rulesTitle": "A jelszóhoz szükséges",
+    "rule": {
+      "length": "legalább 8 karakter",
+      "lower": "egy kisbetű",
+      "upper": "egy nagybetű",
+      "digit": "egy szám",
+      "symbol": "egy jel, például ! vagy ?"
+    },
+    "met": "teljesült",
+    "code": "Kód",
+    "codeHint": "Add meg a {{email}} címre küldött 6 számjegyű kódot.",
+    "showPassword": "Jelszó megjelenítése",
+    "signIn": "Bejelentkezés",
+    "signUp": "Fiók létrehozása",
+    "sendCode": "Kód küldése",
+    "resendCode": "Új kód küldése",
+    "confirm": "Megerősítés",
+    "setPassword": "Jelszó beállítása",
+    "forgot": "Elfelejtetted a jelszavad?",
+    "haveAccount": "Már van fiókod? Jelentkezz be",
+    "noAccount": "Új vagy az Engclawban? Hozz létre fiókot",
+    "google": "Folytatás Google-lel",
+    "or": "vagy e-maillel",
+    "browserWaiting": "Fejezd be a bejelentkezést a böngészőben.",
+    "signedInAs": "Bejelentkezve mint {{email}}",
+    "signOut": "Kijelentkezés",
+    "plan": "Csomag: {{plan}}",
+    "titleSignIn": "Bejelentkezés az Engclawba",
+    "titleSignUp": "Hozd létre az Engclaw-fiókodat",
+    "titleConfirm": "Nézd meg az e-mailjeidet",
+    "titleForgot": "Jelszó visszaállítása",
+    "titleReset": "Válassz új jelszót",
+    "hintForgot": "E-mailben küldünk egy kódot az új jelszó beállításához.",
+    "error": {
+      "BAD_CREDENTIALS": "Hibás e-mail-cím vagy jelszó.",
+      "UNCONFIRMED": "Ez az e-mail-cím még nincs megerősítve. Küldhetünk új kódot.",
+      "ACCOUNT_EXISTS": "Ezzel az e-mail-címmel már van fiók. Inkább jelentkezz be.",
+      "USE_GOOGLE": "Ez az e-mail-cím már Google-lel jelentkezik be. Folytasd Google-lel.",
+      "WEAK_PASSWORD": "Válassz erősebb jelszót: legalább 8 karakter, nagy- és kisbetűkkel, számmal és szimbólummal.",
+      "CODE_WRONG": "A kód nem helyes. Nézd meg az e-mailt, és próbáld újra.",
+      "CODE_EXPIRED": "A kód lejárt. Kérj újat.",
+      "TOO_MANY": "Túl sok próbálkozás. Várj pár percet, és próbáld újra.",
+      "INVALID_INPUT": "Ellenőrizd az e-mail-címet, és próbáld újra.",
+      "NETWORK": "Az Engclaw nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.",
+      "SECURE_STORAGE_UNAVAILABLE": "Ez a számítógép nem tudja biztonságosan tárolni a bejelentkezési adatokat, ezért a bejelentkezés ki van kapcsolva.",
+      "NOT_CONFIGURED": "A bejelentkezés ebben a verzióban nem érhető el.",
+      "BUSY": "Egy másik bejelentkezés folyamatban van.",
+      "PORT_UNAVAILABLE": "Az Engclaw nem tudta megnyitni a bejelentkezési portját. Zárd be az Engclaw többi példányát, és próbáld újra.",
+      "DENIED": "A bejelentkezés nem fejeződött be. Próbáld újra.",
+      "SESSION_EXPIRED": "A munkamenet véget ért. Jelentkezz be újra.",
+      "SERVER": "Valami elromlott nálunk. Próbáld újra egy kicsit később.",
+      "required": "Töltsd ki ezt a mezőt."
+    },
+    "signOutHint": "A kijelentkezés leállítja a szinkronizálást ezen a számítógépen. Az adataid itt és a fiókodban megmaradnak.",
+    "planName": {
+      "free": "Ingyenes",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "MI-használat ebben a hónapban",
+      "used": "{{percent}}% felhasználva",
+      "details": "Részletek megtekintése",
+      "resets": "{{date}} napon áll vissza",
+      "empty": "Elhasználtad az időszak összes MI-tokenjét. Válts nagyobb csomagra, vagy várd meg a visszaállást.",
+      "low": "Fogynak az MI-tokenjeid."
+    },
+    "renews": "{{date}} napon megújul",
+    "ends": "{{date}} napon lejár",
+    "pastDue": "Az utolsó fizetésed nem sikerült. Frissítsd a fizetési módot, hogy megtarthasd a csomagodat.",
+    "upgrade": "Váltás magasabb csomagra",
+    "manage": "Fiók kezelése",
+    "planTitle": "Csomag és használat",
+    "timesFree": "Az ingyenes csomag MI-használatának {{times}}×-a"
+  },
+  "sync": {
+    "title": "Szinkronizálás",
+    "now": "Szinkronizálás most",
+    "syncing": "Szinkronizálás…",
+    "upToDate": "Naprakész",
+    "waiting": "Küldésre vár: {{count}}",
+    "offline": "Nincs kapcsolat. A módosításaid megmaradnak, és újra online állapotban elküldjük őket.",
+    "lastSynced": "Utolsó szinkronizálás: {{time}}",
+    "never": "Még nincs szinkronizálva",
+    "error": {
+      "AUTH": "Jelentkezz be újra a szinkronizálás folytatásához.",
+      "QUOTA": "A csomagod szinkrontárhelye megtelt. A módosítások ezen a számítógépen maradnak, amíg nem lesz hely.",
+      "BUSY": "A szinkronizálás most foglalt. Hamarosan újra próbáljuk.",
+      "FAILED": "A szinkronizálás hibába ütközött. Hamarosan újra próbáljuk.",
+      "NETWORK": "A fiókod nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra."
+    },
+    "usage": "{{items}} / {{maxItems}} elem és {{bytes}} / {{maxBytes}} tárhely használatban.",
+    "whatTitle": "Mi szinkronizálódik",
+    "what": "Kártyák és készletek, gyakorlási eredmények és a gyakorolt mondatok, játékhaladás, edzői beszélgetések és mentett fordítások, valamint néhány beállítás, például nyelv, téma és napi korlátok.",
+    "notSynced": "Nem szinkronizálódik: beszédmodellek, szótárak, az MI-szolgáltatód és kulcsai, valamint a számítógéphez tartozó beállítások.",
+    "privacy": "A szinkronizált adataid az Engclaw-fiókodban vannak tárolva, átvitel közben és tároláskor is titkosítva. Nem végpontok közötti titkosítású.",
+    "recordings": "Gyakorlási felvételek szinkronizálása",
+    "recordingsHint": "Feltölti a felvételeidet (egyenként legfeljebb 5 MB), hogy a többi számítógéped lejátszhassa őket. Ezen a számítógépen {{size}} felvétel van. Alapértelmezés szerint kikapcsolva.",
+    "starting": "Szinkronizálás előkészítése…",
+    "footer": {
+      "ok": "Szinkronizálva",
+      "offline": "Szinkronizálás offline",
+      "error": "A szinkronizálás figyelmet igényel"
     }
   }
 }

@@ -48,7 +48,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
         working-directory: .
-      - run: bunx electron-vite build
+      - name: Build
+        # Public identifiers of the production Engclaw cloud, set as repository variables. Without them the build
+        # ships without sign-in.
+        env:
+          ENGCLAW_CLIENT_ID: ${{ vars.ENGCLAW_CLIENT_ID }}
+          ENGCLAW_USER_POOL_ID: ${{ vars.ENGCLAW_USER_POOL_ID }}
+        run: bunx electron-vite build
       - name: Fetch the speech detector model
         working-directory: .
         run: bun run vad

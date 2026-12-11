@@ -53,5 +53,19 @@
     "closedTitle": "Engclaw vẫn đang chạy",
     "closedBody": "Mở hoặc thoát từ biểu tượng trên thanh menu hoặc khay.",
     "ok": "Đã hiểu"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "Bạn đã đăng nhập",
+      "body": "Tài khoản Engclaw đã được kết nối. Bạn có thể đóng thẻ này và quay lại ứng dụng."
+    },
+    "notFinished": {
+      "title": "Đăng nhập chưa hoàn tất",
+      "body": "Không có gì thay đổi. Hãy quay lại Engclaw để thử lại. Bạn có thể đóng thẻ này."
+    },
+    "failed": {
+      "title": "Đăng nhập không thành công",
+      "body": "Hãy quay lại Engclaw và bắt đầu đăng nhập lại. Bạn có thể đóng thẻ này."
+    }
   }
 }

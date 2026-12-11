@@ -10,7 +10,7 @@ import {
 import { createModel } from '../agent/model'
 import { normalizeText } from '../store/deck'
 import type { FetchLike, ProviderConfig } from './provider'
-import { errorCode, jsonObject, withTokenLimitName } from './translate'
+import { CutOffError, errorCode, jsonObject, withTokenLimitName } from './translate'
 import { languageName } from './translate-sentence'
 
 export type SetRequest = Omit<DeckSetGenerateRequest, 'requestId'> & {
@@ -142,11 +142,12 @@ export class SetWriter {
         })
         if (reply.finishReason === 'content-filter') return { ok: false, code: 'REFUSED' }
         const parsed = Reply.safeParse(jsonObject(reply.text))
-        if (!parsed.success) continue
-        if (parsed.data.refused) return { ok: false, code: 'REFUSED' }
-        const items = readItems(parsed.data.items, request)
-        if (items.length === 0) continue
-        return { ok: true, items, name: parsed.data.name, description: parsed.data.description }
+        if (parsed.success && parsed.data.refused) return { ok: false, code: 'REFUSED' }
+        const items = parsed.success ? readItems(parsed.data.items, request) : []
+        if (parsed.success && items.length > 0)
+          return { ok: true, items, name: parsed.data.name, description: parsed.data.description }
+        // Asking again would stop at the same limit and use up more of the allowance.
+        if (reply.finishReason === 'length') throw new CutOffError()
       }
       return { ok: false, code: 'BAD_OUTPUT' }
     } catch (error) {

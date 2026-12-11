@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Trash2,
+  UserRound,
   Zap,
 } from 'lucide-react'
 import { PronunciationFeedback } from '@engclaw/ipc-contract'
@@ -23,6 +24,7 @@ import { HearReference } from '@/components/hear-reference'
 import { PracticeVoiceSwitch } from '@/components/practice-voice'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { LlmProviderPanel } from '@/components/llm-provider-panel'
+import { AccountPanel } from '@/components/account/account-form'
 import { DictionariesPanel } from '@/components/dictionaries/dictionaries-panel'
 import { LicensesPanel } from '@/components/licenses-panel'
 import { ModelsPanel } from '@/components/models-panel'
@@ -46,6 +48,7 @@ const THEMES = ['system', 'light', 'dark'] as const satisfies readonly ThemePref
 
 const SECTIONS = [
   { id: 'general', icon: SlidersHorizontal, label: 'settings.general' },
+  { id: 'account', icon: UserRound, label: 'account.title' },
   { id: 'quick', icon: Zap, label: 'translator.access.title' },
   { id: 'models', icon: Mic, label: 'models.title' },
   { id: 'dictionaries', icon: BookOpen, label: 'screens.onboarding.done.row.dictionary' },
@@ -108,6 +111,11 @@ export function SettingsPanel() {
   const [settings, setSettings] = useState<AppSettings | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [deleted, setDeleted] = useState(false)
+  // Signed in with sync on: the question "also delete the copy in my account?" (default no).
+  const [synced, setSynced] = useState(false)
+  const [alsoCloud, setAlsoCloud] = useState(false)
+  const [signedIn, setSignedIn] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const [params, setParams] = useSearchParams()
   const requested = params.get('tab')
   const tab = SECTIONS.find((s) => s.id === requested)?.id ?? SECTIONS[0].id
@@ -178,6 +186,11 @@ export function SettingsPanel() {
           ))}
         </TabsList>
 
+        <TabsContent value="account" className="min-w-0 outline-none">
+          <Section title={t('account.title')}>
+            <AccountPanel />
+          </Section>
+        </TabsContent>
         <TabsContent value="quick" className="min-w-0 outline-none">
           <QuickAccessCard />
         </TabsContent>
@@ -384,7 +397,18 @@ export function SettingsPanel() {
                 <Button
                   variant="destructive"
                   data-testid="delete-all"
-                  onClick={() => setConfirming(true)}
+                  onClick={() => {
+                    setDeleteError(null)
+                    setAlsoCloud(false)
+                    void Promise.all([
+                      window.engclaw.engclaw.status().catch(() => null),
+                      window.engclaw.sync.status().catch(() => null),
+                    ]).then(([account, sync]) => {
+                      setSignedIn(account?.state === 'signed-in')
+                      setSynced(sync !== null && sync.state !== 'off')
+                    })
+                    setConfirming(true)
+                  }}
                 >
                   <Trash2 /> {t('settings.deleteAll')}
                 </Button>
@@ -417,6 +441,30 @@ export function SettingsPanel() {
         <DialogContent>
           <DialogTitle>{t('settings.deleteTitle')}</DialogTitle>
           <DialogDescription>{t('settings.deleteBody')}</DialogDescription>
+          {signedIn && (
+            <p className="text-muted-foreground text-sm">{t('settings.deleteSignedIn')}</p>
+          )}
+          {synced && (
+            <div className="flex items-start gap-3">
+              <Switch
+                id="delete-cloud"
+                checked={alsoCloud}
+                onCheckedChange={setAlsoCloud}
+                data-testid="delete-cloud"
+              />
+              <div>
+                <label htmlFor="delete-cloud" className="text-sm font-medium">
+                  {t('settings.deleteCloud')}
+                </label>
+                <p className="text-muted-foreground text-xs">{t('settings.deleteCloudHint')}</p>
+              </div>
+            </div>
+          )}
+          {deleteError && (
+            <p role="alert" className="text-destructive text-sm" data-testid="delete-error">
+              {deleteError}
+            </p>
+          )}
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="outline">{t('models.cancel')}</Button>
@@ -425,11 +473,23 @@ export function SettingsPanel() {
               variant="destructive"
               data-testid="delete-all-confirm"
               onClick={async () => {
+                // The copy in the account goes first: if it cannot be reached, nothing is deleted and the person
+                // can try again, instead of ending with data gone here and kept there against their choice.
+                if (synced && alsoCloud) {
+                  const erased = await window.engclaw.sync.eraseCloud()
+                  if (!erased.ok) {
+                    setDeleteError(
+                      t(`sync.error.${erased.error === 'NOT_SIGNED_IN' ? 'AUTH' : erased.error}`),
+                    )
+                    return
+                  }
+                }
                 await window.engclaw.app.deleteAllData()
                 await refreshPracticeVoice()
                 setSettings(await window.engclaw.app.getSettings())
                 setDeleted(true)
                 setConfirming(false)
+                setAlsoCloud(false)
               }}
             >
               {t('settings.deleteConfirm')}

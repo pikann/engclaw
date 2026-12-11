@@ -50,5 +50,19 @@
     "closedTitle": "Engclaw 仍在執行",
     "closedBody": "可透過選單列或系統匣圖示開啟或結束。",
     "ok": "知道了"
+  },
+  "signInPage": {
+    "signedIn": {
+      "title": "你已登入",
+      "body": "你的 Engclaw 帳號已連結。你可以關閉此分頁並返回應用程式。"
+    },
+    "notFinished": {
+      "title": "登入未完成",
+      "body": "沒有任何變更。請返回 Engclaw 再試一次。你可以關閉此分頁。"
+    },
+    "failed": {
+      "title": "登入失敗",
+      "body": "請返回 Engclaw 並重新開始登入。你可以關閉此分頁。"
+    }
   }
 }

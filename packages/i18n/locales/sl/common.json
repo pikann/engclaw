@@ -121,7 +121,9 @@
     "failed": "Prevod ni uspel. Poskusite znova.",
     "providerHint": "Ko je vklopljeno, se prikazani podnapis pošlje ponudniku UI, ki ste ga nastavili.",
     "toggle": "Prevod",
-    "sameLanguage": "Ta podnapis je že v jeziku vmesnika."
+    "sameLanguage": "Ta podnapis je že v jeziku vmesnika.",
+    "quota": "Vaša kvota Engclaw AI je zaenkrat porabljena. Preverite svoj paket ali uporabite lastnega ponudnika.",
+    "unavailable": "Engclaw AI trenutno ni na voljo. Poskusite znova čez trenutek."
   },
   "voice": {
     "label": "Glas za vadbo (angleščina)",
@@ -287,14 +289,23 @@
         "SERVER": "Ponudnik je vrnil napako. Poskusite znova pozneje.",
         "BAD_RESPONSE": "Strežnik je odgovoril, vendar ne kot API, združljiv z OpenAI.",
         "SECURE_STORAGE_UNAVAILABLE": "Ta sistem ne more šifrirati skrivnosti, zato ključev in glav ni mogoče shraniti."
+      },
+      "engclaw": {
+        "title": "Uporabljaj Engclaw AI",
+        "heading": "Engclaw AI",
+        "on": "Pogovor, Vprašaj agenta, prevajanje in slovnica uporabljajo Engclaw AI. Vaš lastni ponudnik ostane shranjen.",
+        "off": "Vklopite za uporabo Engclaw AI. Do takrat se uporablja vaš lastni ponudnik.",
+        "signedOutBody": "Prijavite se za uporabo Engclaw AI brez nastavljanja lastnega ponudnika.",
+        "kept": "Nastavitve vašega lastnega ponudnika ostanejo shranjene. Izklopite Engclaw AI zgoraj, da jih vidite in uporabljate.",
+        "signIn": "Prijava"
       }
     },
     "privacy": "Zasebnost",
     "licenses": "Licence",
     "privacyPage": {
-      "intro": "Engclaw nima računov, telemetrije ali analitike. Vaši posnetki, zgodovina in nastavitve ostanejo v tem računalniku.",
+      "intro": "Za vajo računa ne potrebujete, Engclaw pa nima telemetrije ali analitike. Posnetki, zgodovina in nastavitve ostanejo v tem računalniku, razen če se prijavite in jih sinhronizirate.",
       "localTitle": "Ostane na vaši napravi",
-      "localBody": "Razpoznavanje govora, ocenjevanje izgovorjave in sinteza govora delujejo lokalno. Vaš zvok se nikoli ne naloži.",
+      "localBody": "Razpoznavanje govora, ocenjevanje izgovorjave in sinteza govora delujejo lokalno. Vaš zvok se ne naloži, razen če vklopite sinhronizacijo posnetkov.",
       "leavesTitle": "Kaj lahko zapusti vašo napravo",
       "leavesHint": "Vzpostavijo se samo te povezave, in to le iz navedenega razloga.",
       "hf": "Hugging Face",
@@ -307,6 +318,8 @@
       "wikimediaBody": "Pridobi ilustracije besed v slovarju. Izklopite v Splošno > Ilustracije v slovarju.",
       "llm": "Ponudnik UI, ki ga nastavite",
       "llmBody": "Sporočila pogovorov gredo ponudniku UI, ki ga nastavite. Prevod mu pošlje besedilo in kontekst, ki ju zaženete, prej pa ničesar. Če vklopite prevod v Shadowingu, se pošlje tudi prikazani podnapis.",
+      "engclaw": "Račun Engclaw",
+      "engclawBody": "Samo če se prijavite. Sinhronizacija v računu hrani kartice, rezultate in stavke vaj, napredek v igri, pogovore s trenerjem, shranjene prevode in nekaj nastavitev, posnetke pa le, če to vklopite. Z Engclaw AI se besedilo pogovora, povzetek izgovorjave in stavki za prevod pošljejo Engclaw in Amazon Bedrock, ki jih lahko obdela v kateri koli svoji regiji; shranjujemo število žetonov, nikoli besedila.",
       "deleteTitle": "Nadzor imate vi",
       "deleteBody": "Vse, kar Engclaw shranjuje, lahko kadar koli izbrišete v razdelku Vaši podatki."
     },
@@ -317,7 +330,10 @@
     },
     "setup": "Prva nastavitev",
     "setupHint": "Znova izberite jezike in govorne modele.",
-    "setupRun": "Znova zaženi nastavitev"
+    "setupRun": "Znova zaženi nastavitev",
+    "deleteCloud": "Izbriši tudi kopijo v mojem računu",
+    "deleteCloudHint": "Iz vašega računa odstrani sinhronizirane podatke in posnetke. Računalnik, ki ima te podatke še vedno, jih bo ob naslednji sinhronizaciji znova poslal.",
+    "deleteSignedIn": "Na tem računalniku boste odjavljeni tudi iz računa Engclaw."
   },
   "ds": {
     "scoreRing": "Rezultat {{score}} od 100",
@@ -730,6 +746,7 @@
     "onboarding": {
       "steps": "Koraki nastavitve",
       "step": {
+        "account": "Račun",
         "languages": "Jeziki",
         "models": "Govorni modeli",
         "dictionary": "Slovarji",
@@ -814,6 +831,7 @@
         "body": "Vse to lahko spremenite v Nastavitvah.",
         "home": "Pojdi na Domov",
         "row": {
+          "account": "Račun",
           "app": "Jezik aplikacije",
           "learn": "Učenje",
           "models": "Govorni modeli",
@@ -828,6 +846,12 @@
           "one": "{{name}} (privzeto)",
           "more": "{{name}} (privzeto), plus še {{n}}"
         }
+      },
+      "account": {
+        "title": "Prijavite se za sinhronizacijo podatkov",
+        "body": "Neobvezno. Vaši podatki se shranjujejo v račun in so na voljo na vaših drugih napravah. Lahko preskočite in se prijavite pozneje v Nastavitvah.",
+        "signedTitle": "Prijavljeni ste",
+        "signedBody": "Vaši podatki se bodo shranjevali v račun in bodo na voljo na vaših drugih napravah."
       }
     }
   },
@@ -1111,6 +1135,7 @@
         "create_other": "Ustvari zbirko s {{count}} karticami",
         "noProvider": "Za ustvarjanje zbirk z UI nastavite ponudnika UI.",
         "badOutput": "Predlogov ni bilo mogoče prebrati. Poskusite znova.",
+        "cutOff": "Kartic je bilo preveč, da bi jih napisala naenkrat. Izberite jih manj in poskusite znova.",
         "refused": "Ponudnik UI ni želel ustvariti zbirke o tej temi. Poskusite drugo temo."
       },
       "play": {
@@ -1239,7 +1264,9 @@
       "TOOL_ROUND_LIMIT": "Pomočnik se je zataknil. Poskusite znova.",
       "BUSY": "Še odgovarjam na zadnje sporočilo.",
       "NOT_FOUND": "Tega pogovora ni več.",
-      "FAILED": "Nekaj je šlo narobe. Poskusite znova."
+      "FAILED": "Nekaj je šlo narobe. Poskusite znova.",
+      "QUOTA_EXCEEDED": "Vaša kvota Engclaw AI je zaenkrat porabljena. Obnovi se ob naslednji ponastavitvi vašega paketa, ali v nastavitvah preklopite na lastnega ponudnika.",
+      "UNAVAILABLE": "Engclaw AI je zaseden ali trenutno ni na voljo. Poskusite znova čez trenutek."
     },
     "feedbackOffTitle": "Povratne informacije o izgovorjavi so izklopljene",
     "feedbackOffBody": "Lahko govorite naprej. Za povratne informacije prenesite modele izgovorjave.",
@@ -1316,6 +1343,7 @@
         "RATE_LIMIT": "Ponudnik UI je zaseden. Počakajte trenutek.",
         "QUOTA": "Vaša poraba UI je za zdaj izčrpana.",
         "TIMEOUT": "Ponudnik UI je potreboval predolgo.",
+        "CUT_OFF": "Odgovor UI je bil predolg, da bi ga dokončala.",
         "FAILED": "Prišlo je do napake."
       },
       "good": "Videti je dobro",
@@ -1562,6 +1590,8 @@
       "quotaBody": "Trenutno ni več kvote. Preverite paket ali izberite drugega ponudnika.",
       "timeoutTitle": "Ponudnik UI je odgovarjal predolgo",
       "timeoutBody": "Nič ni izgubljeno. Poskusite znova.",
+      "cutOffTitle": "Odgovor je bil predolg",
+      "cutOffBody": "UI ni mogla dokončati odgovora naenkrat. Zahtevajte manj naenkrat.",
       "failedTitle": "Ni uspelo",
       "failedBody": "Ponudnik UI ni mogel odgovoriti. Poskusite znova.",
       "tooLongTitle": "Besedilo je predolgo za analizo",
@@ -1685,6 +1715,117 @@
       "dictation.nextBlank": "Naslednja vrzel",
       "app.shortcuts": "Bližnjice na tipkovnici",
       "translate.analyze": "Analiziraj"
+    }
+  },
+  "account": {
+    "title": "Račun Engclaw",
+    "intro": "Neobvezno. Vse v Engclawu deluje tudi brez računa.",
+    "email": "E-pošta",
+    "password": "Geslo",
+    "newPassword": "Novo geslo",
+    "rulesTitle": "Geslo mora vsebovati",
+    "rule": {
+      "length": "vsaj 8 znakov",
+      "lower": "malo črko",
+      "upper": "veliko črko",
+      "digit": "številko",
+      "symbol": "simbol, na primer ! ali ?"
+    },
+    "met": "izpolnjeno",
+    "code": "Koda",
+    "codeHint": "Vnesite 6-mestno kodo, ki smo jo poslali na {{email}}.",
+    "showPassword": "Pokaži geslo",
+    "signIn": "Prijava",
+    "signUp": "Ustvari račun",
+    "sendCode": "Pošlji kodo",
+    "resendCode": "Pošlji novo kodo",
+    "confirm": "Potrdi",
+    "setPassword": "Nastavi geslo",
+    "forgot": "Ste pozabili geslo?",
+    "haveAccount": "Že imate račun? Prijavite se",
+    "noAccount": "Ste novi v Engclawu? Ustvarite račun",
+    "google": "Nadaljuj z Googlom",
+    "or": "ali z e-pošto",
+    "browserWaiting": "Dokončajte prijavo v brskalniku.",
+    "signedInAs": "Prijavljeni kot {{email}}",
+    "signOut": "Odjava",
+    "plan": "Paket: {{plan}}",
+    "titleSignIn": "Prijava v Engclaw",
+    "titleSignUp": "Ustvarite svoj račun Engclaw",
+    "titleConfirm": "Preverite e-pošto",
+    "titleForgot": "Ponastavite geslo",
+    "titleReset": "Izberite novo geslo",
+    "hintForgot": "Po e-pošti vam bomo poslali kodo za nastavitev novega gesla.",
+    "error": {
+      "BAD_CREDENTIALS": "Napačna e-pošta ali geslo.",
+      "UNCONFIRMED": "Ta e-pošta še ni potrjena. Pošljemo vam lahko novo kodo.",
+      "ACCOUNT_EXISTS": "Račun s tem e-poštnim naslovom že obstaja. Raje se prijavite.",
+      "USE_GOOGLE": "Ta e-pošta se že prijavlja z Googlom. Nadaljujte z Googlom.",
+      "WEAK_PASSWORD": "Izberite močnejše geslo: vsaj 8 znakov z velikimi in malimi črkami, številko in simbolom.",
+      "CODE_WRONG": "Koda ni pravilna. Preverite e-pošto in poskusite znova.",
+      "CODE_EXPIRED": "Koda je potekla. Pošljite novo.",
+      "TOO_MANY": "Preveč poskusov. Počakajte nekaj minut in poskusite znova.",
+      "INVALID_INPUT": "Preverite e-poštni naslov in poskusite znova.",
+      "NETWORK": "Engclawa ni mogoče doseči. Preverite povezavo in poskusite znova.",
+      "SECURE_STORAGE_UNAVAILABLE": "Ta računalnik ne more varno shraniti podatkov za prijavo, zato je prijava izklopljena.",
+      "NOT_CONFIGURED": "Prijava v tej različici ni na voljo.",
+      "BUSY": "Poteka druga prijava.",
+      "PORT_UNAVAILABLE": "Engclaw ni mogel odpreti vrat za prijavo. Zaprite druge kopije Engclawa in poskusite znova.",
+      "DENIED": "Prijava ni bila dokončana. Poskusite znova.",
+      "SESSION_EXPIRED": "Vaša seja se je končala. Prijavite se znova.",
+      "SERVER": "Pri nas je šlo nekaj narobe. Poskusite znova čez trenutek.",
+      "required": "Izpolnite to polje."
+    },
+    "signOutHint": "Z odjavo se sinhronizacija na tem računalniku ustavi. Vaši podatki ostanejo tukaj in v vašem računu.",
+    "planName": {
+      "free": "Brezplačno",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "usage": {
+      "title": "Uporaba UI ta mesec",
+      "used": "Porabljeno {{percent}} %",
+      "details": "Ogled podrobnosti",
+      "resets": "Ponastavi se {{date}}",
+      "empty": "Porabili ste vse žetone UI za to obdobje. Nadgradite za več ali počakajte na ponastavitev.",
+      "low": "Žetonov UI vam zmanjkuje."
+    },
+    "renews": "Obnovi se {{date}}",
+    "ends": "Poteče {{date}}",
+    "pastDue": "Vaše zadnje plačilo ni uspelo. Posodobite način plačila, da obdržite paket.",
+    "upgrade": "Nadgradi",
+    "manage": "Upravljaj račun",
+    "planTitle": "Paket in uporaba",
+    "timesFree": "{{times}}× toliko UI kot v brezplačnem paketu"
+  },
+  "sync": {
+    "title": "Sinhronizacija",
+    "now": "Sinhroniziraj zdaj",
+    "syncing": "Sinhroniziranje …",
+    "upToDate": "Posodobljeno",
+    "waiting": "Čaka na pošiljanje: {{count}}",
+    "offline": "Brez povezave. Vaše spremembe se hranijo in bodo poslane, ko boste spet na spletu.",
+    "lastSynced": "Nazadnje sinhronizirano {{time}}",
+    "never": "Še ni sinhronizirano",
+    "error": {
+      "AUTH": "Znova se prijavite, da se sinhronizacija nadaljuje.",
+      "QUOTA": "Prostor za sinhronizacijo v vašem paketu je poln. Spremembe ostanejo na tem računalniku, dokler se ne sprosti prostor.",
+      "BUSY": "Sinhronizacija je trenutno zasedena. Kmalu bomo poskusili znova.",
+      "FAILED": "Pri sinhronizaciji je prišlo do težave. Kmalu bomo poskusili znova.",
+      "NETWORK": "Do vašega računa ni mogoče dostopati. Preverite povezavo in poskusite znova."
+    },
+    "usage": "Uporabljeno {{items}} od {{maxItems}} elementov in {{bytes}} od {{maxBytes}} prostora.",
+    "whatTitle": "Kaj se sinhronizira",
+    "what": "Kartice in kompleti, rezultati vadbe in vadeni stavki, napredek v igrah, pogovori s trenerjem in shranjeni prevodi ter nekaj nastavitev, kot so jezik, tema in dnevne omejitve.",
+    "notSynced": "Ne sinhronizirajo se: govorni modeli, slovarji, vaš ponudnik UI in njegovi ključi ter nastavitve, ki pripadajo temu računalniku.",
+    "privacy": "Vaši sinhronizirani podatki so shranjeni v vašem računu Engclaw, šifrirani med prenosom in v mirovanju. Niso šifrirani od konca do konca.",
+    "recordings": "Sinhroniziraj posnetke vadbe",
+    "recordingsHint": "Naloži vaše posnetke (do 5 MB vsak), da jih lahko predvajajo drugi računalniki. Ta računalnik ima {{size}} posnetkov. Privzeto izklopljeno.",
+    "starting": "Priprava sinhronizacije…",
+    "footer": {
+      "ok": "Sinhronizirano",
+      "offline": "Sinhronizacija brez povezave",
+      "error": "Sinhronizacija zahteva pozornost"
     }
   }
 }

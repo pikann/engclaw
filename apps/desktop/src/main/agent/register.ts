@@ -5,14 +5,14 @@ import type Database from 'better-sqlite3'
 import { IPC, type AgentEvent } from '@engclaw/ipc-contract'
 import { parseSoundedWords, similarWords, type SoundedWord } from '@engclaw/dictionary'
 import { handle } from '../ipc'
-import type { LlmConfigStore } from '../llm/config-store'
+import type { ProviderConfig } from '../llm/provider'
 import type { Store } from '../store'
 import { AgentService } from './service'
 import { agentDictionarySource } from './dictionary-source'
 import { lookupDictionaryTool, practiceHistoryTool } from './info-tools'
 
 export function registerAgentHandlers(
-  llm: LlmConfigStore,
+  providerConfig: () => ProviderConfig | null,
   store: Store,
   openDictionary: () => Database.Database,
   chinese: ChineseDictionary,
@@ -26,7 +26,7 @@ export function registerAgentHandlers(
     systemPrompt: () =>
       store.settings.get().learningLanguage === 'zh' ? MANDARIN_SYSTEM_PROMPT : SYSTEM_PROMPT,
     store: store.agent,
-    config: () => llm.load(),
+    config: providerConfig,
     fetchFn: (url, init) => net.fetch(url, init),
     emit,
     tools: {
