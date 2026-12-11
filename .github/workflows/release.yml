@@ -15,6 +15,10 @@ env:
   # Skip onnxruntime-node's install-time CUDA download (hundreds of MB, Linux only).
   ONNXRUNTIME_NODE_INSTALL: skip
   TAG: ${{ github.ref_name }}
+  # Public identifiers of the production Engclaw cloud, set as repository variables. The build bakes them in.
+  # The auth and API addresses are left unset on purpose: their defaults are production.
+  ENGCLAW_CLIENT_ID: ${{ vars.ENGCLAW_CLIENT_ID }}
+  ENGCLAW_USER_POOL_ID: ${{ vars.ENGCLAW_USER_POOL_ID }}
 
 jobs:
   build:
@@ -46,14 +50,12 @@ jobs:
           found=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
           [[ -n "$found" ]] || { echo "::error::No GitHub release exists for $TAG. Create it first (GitHub UI: tag + notes), then re-run this workflow."; exit 1; }
       - uses: oven-sh/setup-bun@v2
+      - name: Require the Engclaw cloud identifiers
+        working-directory: .
+        run: bun scripts/ci/check-cloud-config.ts
       - run: bun install --frozen-lockfile
         working-directory: .
       - name: Build
-        # Public identifiers of the production Engclaw cloud, set as repository variables. Without them the build
-        # ships without sign-in.
-        env:
-          ENGCLAW_CLIENT_ID: ${{ vars.ENGCLAW_CLIENT_ID }}
-          ENGCLAW_USER_POOL_ID: ${{ vars.ENGCLAW_USER_POOL_ID }}
         run: bunx electron-vite build
       - name: Fetch the speech detector model
         working-directory: .
