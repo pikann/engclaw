@@ -1043,6 +1043,7 @@
         "selected_many": "Pažymėta {{count}}",
         "selected_other": "Pažymėta {{count}}",
         "moveTo": "Perkelti į",
+        "moveLabel": "Perkelti „{{text}}“ į kitą rinkinį",
         "copyTo": "Kopijuoti į",
         "removeFromSet": "Pašalinti iš rinkinio",
         "deleteCards": "Ištrinti",

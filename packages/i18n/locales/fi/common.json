@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} valittu",
         "selected_other": "{{count}} valittu",
         "moveTo": "Siirrä kokoelmaan",
+        "moveLabel": "Siirrä ”{{text}}” toiseen kokoelmaan",
         "copyTo": "Kopioi kokoelmaan",
         "removeFromSet": "Poista kokoelmasta",
         "deleteCards": "Poista",

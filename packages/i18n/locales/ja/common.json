@@ -1004,6 +1004,7 @@
         "selectAll": "すべて選択",
         "selected_other": "{{count}} 件選択中",
         "moveTo": "移動先",
+        "moveLabel": "「{{text}}」を別のセットに移動",
         "copyTo": "コピー先",
         "removeFromSet": "セットから外す",
         "deleteCards": "削除",

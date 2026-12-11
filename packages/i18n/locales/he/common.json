@@ -1030,6 +1030,7 @@
         "selected_two": "נבחרו {{count}}",
         "selected_other": "נבחרו {{count}}",
         "moveTo": "העברה אל",
+        "moveLabel": "העברת „{{text}}” לערכה אחרת",
         "copyTo": "העתקה אל",
         "removeFromSet": "הסרה מהסט",
         "deleteCards": "מחיקה",

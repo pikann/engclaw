@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} seçili",
         "selected_other": "{{count}} seçili",
         "moveTo": "Şuraya taşı",
+        "moveLabel": "“{{text}}” kartını başka bir sete taşı",
         "copyTo": "Şuraya kopyala",
         "removeFromSet": "Setten çıkar",
         "deleteCards": "Sil",

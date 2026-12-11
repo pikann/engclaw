@@ -1043,6 +1043,7 @@
         "selected_many": "Выбрано {{count}}",
         "selected_other": "Выбрано {{count}}",
         "moveTo": "Переместить в",
+        "moveLabel": "Переместить «{{text}}» в другой набор",
         "copyTo": "Копировать в",
         "removeFromSet": "Убрать из набора",
         "deleteCards": "Удалить",

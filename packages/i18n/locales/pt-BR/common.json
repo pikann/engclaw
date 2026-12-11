@@ -1030,6 +1030,7 @@
         "selected_many": "{{count}} de selecionados",
         "selected_other": "{{count}} selecionados",
         "moveTo": "Mover para",
+        "moveLabel": "Mover “{{text}}” para outro conjunto",
         "copyTo": "Copiar para",
         "removeFromSet": "Remover do conjunto",
         "deleteCards": "Excluir",

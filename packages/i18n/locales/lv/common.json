@@ -1030,6 +1030,7 @@
         "selected_one": "Atlasīta {{count}}",
         "selected_other": "Atlasītas {{count}}",
         "moveTo": "Pārvietot uz",
+        "moveLabel": "Pārvietot “{{text}}” uz citu komplektu",
         "copyTo": "Kopēt uz",
         "removeFromSet": "Izņemt no kopas",
         "deleteCards": "Dzēst",

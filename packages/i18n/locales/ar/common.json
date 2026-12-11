@@ -1069,6 +1069,7 @@
         "selected_many": "تم تحديد {{count}}",
         "selected_other": "تم تحديد {{count}}",
         "moveTo": "نقل إلى",
+        "moveLabel": "نقل «{{text}}» إلى مجموعة أخرى",
         "copyTo": "نسخ إلى",
         "removeFromSet": "إزالة من الحزمة",
         "deleteCards": "حذف",

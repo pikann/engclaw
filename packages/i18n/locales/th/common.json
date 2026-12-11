@@ -1004,6 +1004,7 @@
         "selectAll": "เลือกทั้งหมด",
         "selected_other": "เลือกแล้ว {{count}} ใบ",
         "moveTo": "ย้ายไปที่",
+        "moveLabel": "ย้าย \"{{text}}\" ไปชุดอื่น",
         "copyTo": "คัดลอกไปที่",
         "removeFromSet": "นำออกจากชุด",
         "deleteCards": "ลบ",

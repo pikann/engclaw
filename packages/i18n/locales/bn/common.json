@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}}টি নির্বাচিত",
         "selected_other": "{{count}}টি নির্বাচিত",
         "moveTo": "এখানে সরান",
+        "moveLabel": "\"{{text}}\" অন্য সেটে সরান",
         "copyTo": "এখানে কপি করুন",
         "removeFromSet": "সেট থেকে সরান",
         "deleteCards": "মুছুন",

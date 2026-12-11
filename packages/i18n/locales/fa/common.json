@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} انتخاب شد",
         "selected_other": "{{count}} انتخاب شد",
         "moveTo": "انتقال به",
+        "moveLabel": "انتقال «{{text}}» به مجموعهٔ دیگر",
         "copyTo": "رونوشت به",
         "removeFromSet": "برداشتن از دسته",
         "deleteCards": "حذف",

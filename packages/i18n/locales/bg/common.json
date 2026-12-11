@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} избрана",
         "selected_other": "{{count}} избрани",
         "moveTo": "Преместване в",
+        "moveLabel": "Преместване на „{{text}}“ в друг комплект",
         "copyTo": "Копиране в",
         "removeFromSet": "Премахване от сбирката",
         "deleteCards": "Изтриване",

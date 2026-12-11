@@ -1043,6 +1043,7 @@
         "selected_many": "{{count}} vybranej",
         "selected_other": "{{count}} vybraných",
         "moveTo": "Presunúť do",
+        "moveLabel": "Presunúť „{{text}}“ do inej sady",
         "copyTo": "Kopírovať do",
         "removeFromSet": "Odobrať zo sady",
         "deleteCards": "Odstrániť",

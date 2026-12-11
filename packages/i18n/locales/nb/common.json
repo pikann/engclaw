@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} valgt",
         "selected_other": "{{count}} valgt",
         "moveTo": "Flytt til",
+        "moveLabel": "Flytt «{{text}}» til et annet sett",
         "copyTo": "Kopier til",
         "removeFromSet": "Fjern fra samlingen",
         "deleteCards": "Slett",

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Copy, FileUp, FolderInput, Layers, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react'
 import type { DeckCard, DeckSet } from '@engclaw/ipc-contract'
@@ -28,6 +28,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
@@ -357,9 +358,44 @@ export function DeleteSetDialog({
 
 const KINDS: KindFilter[] = ['all', 'word', 'phrase', 'idiom']
 
+/** "Move to": every set the cards can go to, then "New set". */
+function MoveMenu({
+  sets,
+  children,
+  onPick,
+  onNew,
+}: {
+  sets: DeckSet[]
+  /** The button that opens the menu. */
+  children: ReactNode
+  onPick: (set: DeckSet) => void
+  onNew: () => void
+}) {
+  const { t } = useTranslation()
+  const name = useSetName()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        {sets.map((s) => (
+          <DropdownMenuItem key={s.id} onSelect={() => onPick(s)}>
+            {name(s)}
+          </DropdownMenuItem>
+        ))}
+        {sets.length > 0 && <DropdownMenuSeparator />}
+        <DropdownMenuItem data-testid="deck-move-new" onSelect={onNew}>
+          <Plus />
+          {t('dict.deck.sets.new')}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 /**
- * The cards of a set (or of the whole deck): search, filter by kind, and select several to move or
- * copy to another set, take out of this set, or delete.
+ * The cards of a set (or of the whole deck): search, filter by kind, move a card to another set,
+ * and select several to move or copy, take out of this set, or delete. A move from the whole deck
+ * leaves the cards in the chosen set only.
  */
 export function CardList({
   setId,
@@ -388,6 +424,8 @@ export function CardList({
   const [confirm, setConfirm] = useState<{ ids: number[]; lastSet: boolean } | null>(null)
   /** The card form: a new card (`true`) or the card being edited. */
   const [editing, setEditing] = useState<DeckCard | true | null>(null)
+  /** Cards waiting for the set being created from "Move to". */
+  const [toNewSet, setToNewSet] = useState<number[] | null>(null)
 
   useEffect(() => {
     let live = true
@@ -420,20 +458,26 @@ export function CardList({
     })
   const allShown = shown.length > 0 && shown.every((c) => selected.has(c.id))
 
-  const run = async (work: () => Promise<string>): Promise<void> => {
+  /** `done` are the cards to untick afterwards; every one unless given. */
+  const run = async (work: () => Promise<string>, done?: number[]): Promise<void> => {
     try {
       setNotice((await work()) || null)
-      setSelected(new Set())
+      setSelected((prev) => new Set(done ? [...prev].filter((id) => !done.includes(id)) : []))
       onChanged()
     } catch {
       setNotice(t('dict.deck.failed'))
     }
   }
-  const move = (to: DeckSet) =>
+  const move = (targets: number[], to: DeckSet) =>
     run(async () => {
-      const count = await api.moveCards({ ids, from: setId!, to: to.id })
+      const count = await api.moveCards({ ids: targets, from: setId ?? undefined, to: to.id })
       return t('dict.deck.sets.moved', { count, set: name(to) })
-    })
+    }, targets)
+  /** The sets one card can move to: not this one, nor the one it is already alone in. */
+  const targetsFor = (card: DeckCard) =>
+    setId === null
+      ? sets.filter((s) => card.setIds.length !== 1 || card.setIds[0] !== s.id)
+      : others
   const copy = (to: DeckSet) =>
     run(async () => {
       const count = await api.copyCards({ ids, setId: to.id })
@@ -540,23 +584,16 @@ export function CardList({
             </label>
             {selected.size > 0 && (
               <>
-                {setId !== null && others.length > 0 && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button size="xs" variant="outline" data-testid="deck-cards-move">
-                        <FolderInput />
-                        {t('dict.deck.sets.moveTo')}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      {others.map((s) => (
-                        <DropdownMenuItem key={s.id} onSelect={() => void move(s)}>
-                          {name(s)}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
+                <MoveMenu
+                  sets={others}
+                  onPick={(to) => void move(ids, to)}
+                  onNew={() => setToNewSet(ids)}
+                >
+                  <Button size="xs" variant="outline" data-testid="deck-cards-move">
+                    <FolderInput />
+                    {t('dict.deck.sets.moveTo')}
+                  </Button>
+                </MoveMenu>
                 {others.length > 0 && (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -630,6 +667,21 @@ export function CardList({
                     <p className="text-muted-foreground text-sm wrap-break-word">{c.meaning}</p>
                   )}
                 </div>
+                <MoveMenu
+                  sets={targetsFor(c)}
+                  onPick={(to) => void move([c.id], to)}
+                  onNew={() => setToNewSet([c.id])}
+                >
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    aria-label={t('dict.deck.sets.moveLabel', { text: c.text })}
+                    title={t('dict.deck.sets.moveTo')}
+                    data-testid="deck-card-move"
+                  >
+                    <FolderInput />
+                  </Button>
+                </MoveMenu>
                 <Button
                   size="xs"
                   variant="ghost"
@@ -653,6 +705,11 @@ export function CardList({
         card={editing === true || editing === null ? undefined : editing}
         setId={setId ?? undefined}
         onSaved={onChanged}
+      />
+      <SetDialog
+        open={toNewSet !== null}
+        onOpenChange={(open) => !open && setToNewSet(null)}
+        onSaved={(created) => toNewSet && void move(toNewSet, created)}
       />
       <AlertDialog open={confirm !== null} onOpenChange={(open) => !open && setConfirm(null)}>
         <AlertDialogContent className="w-120" data-testid="deck-cards-confirm">

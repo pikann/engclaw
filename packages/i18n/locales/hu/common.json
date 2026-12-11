@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} kijelölve",
         "selected_other": "{{count}} kijelölve",
         "moveTo": "Áthelyezés ide",
+        "moveLabel": "„{{text}}” áthelyezése másik készletbe",
         "copyTo": "Másolás ide",
         "removeFromSet": "Eltávolítás a gyűjteményből",
         "deleteCards": "Törlés",

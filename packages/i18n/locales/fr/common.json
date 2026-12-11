@@ -1030,6 +1030,7 @@
         "selected_many": "{{count}} de sélectionnées",
         "selected_other": "{{count}} sélectionnées",
         "moveTo": "Déplacer vers",
+        "moveLabel": "Déplacer « {{text}} » vers un autre paquet",
         "copyTo": "Copier vers",
         "removeFromSet": "Retirer de l’ensemble",
         "deleteCards": "Supprimer",

@@ -1017,6 +1017,7 @@
         "selected_one": "{{count}} ఎంచుకోబడింది",
         "selected_other": "{{count}} ఎంచుకోబడ్డాయి",
         "moveTo": "ఇక్కడికి తరలించు",
+        "moveLabel": "\"{{text}}\"ను మరో సెట్‌కు తరలించు",
         "copyTo": "ఇక్కడికి కాపీ చేయి",
         "removeFromSet": "సెట్ నుంచి తీసివేయి",
         "deleteCards": "తొలగించు",
