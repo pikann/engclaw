@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Denne e-postadressen er ikke bekreftet ennå. Vi kan sende deg en ny kode.",
       "ACCOUNT_EXISTS": "Det finnes allerede en konto med denne e-postadressen. Logg inn i stedet.",
       "USE_GOOGLE": "Denne e-postadressen logger allerede inn med Google. Fortsett med Google.",
+      "PLUS_EMAIL": "E-postadresser med + støttes ikke. Bruk adressen din uten.",
+      "DISPOSABLE_EMAIL": "Midlertidige e-postadresser støttes ikke. Bruk en fast adresse.",
       "WEAK_PASSWORD": "Velg et sterkere passord: minst 8 tegn med store og små bokstaver, et tall og et symbol.",
       "CODE_WRONG": "Koden er ikke riktig. Sjekk e-posten og prøv igjen.",
       "CODE_EXPIRED": "Koden har utløpt. Send en ny.",

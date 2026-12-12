@@ -1733,6 +1733,8 @@
       "UNCONFIRMED": "Aquest correu encara no està confirmat. Et podem enviar un codi nou.",
       "ACCOUNT_EXISTS": "Ja existeix un compte amb aquest correu. Inicia la sessió.",
       "USE_GOOGLE": "Aquest correu ja inicia la sessió amb Google. Continua amb Google.",
+      "PLUS_EMAIL": "No s'admeten adreces electròniques amb +. Feu servir la vostra adreça sense aquest signe.",
+      "DISPOSABLE_EMAIL": "No s'admeten adreces electròniques temporals. Feu-ne servir una de permanent.",
       "WEAK_PASSWORD": "Tria una contrasenya més segura: almenys 8 caràcters amb majúscules i minúscules, un número i un símbol.",
       "CODE_WRONG": "El codi no és correcte. Revisa el correu i torna-ho a provar.",
       "CODE_EXPIRED": "El codi ha caducat. Envia'n un de nou.",

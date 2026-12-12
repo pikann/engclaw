@@ -25,10 +25,19 @@ export type LoginFailure =
   | 'DENIED'
   | 'NETWORK'
   | 'SERVER'
+  /** A new account whose Google address is not let in. */
+  | 'PLUS_EMAIL'
+  | 'DISPOSABLE_EMAIL'
   /** Cognito's one-time "Already found an entry for username" after linking Google to an email account. */
   | 'RETRY'
 
 export type LoginResult = { ok: true; tokens: Tokens } | { ok: false; code: LoginFailure }
+
+/** An address the pre-sign-up trigger does not let in, told by the trigger's words. */
+export function refusedAddressOf(message: string): 'PLUS_EMAIL' | 'DISPOSABLE_EMAIL' | null {
+  if (/with a \+ are not supported/i.test(message)) return 'PLUS_EMAIL'
+  return /temporary email addresses/i.test(message) ? 'DISPOSABLE_EMAIL' : null
+}
 
 export interface LoginOptions {
   config: EngclawCloudConfig
@@ -122,9 +131,8 @@ export async function runLoopbackLogin(opts: LoginOptions): Promise<LoginResult>
         settle({
           fail: /Already found an entry for username/i.test(description)
             ? 'RETRY'
-            : error === 'access_denied'
-              ? 'CANCELLED'
-              : 'DENIED',
+            : (refusedAddressOf(description) ??
+              (error === 'access_denied' ? 'CANCELLED' : 'DENIED')),
         })
       } else if (code) {
         send(200, 'signedIn')

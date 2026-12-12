@@ -110,6 +110,16 @@ describe('errorCodeOf', () => {
       'an account with this email already exists, continue with Google',
       'USE_GOOGLE',
     ],
+    [
+      'UserLambdaValidationException',
+      'PreSignUp failed with error email addresses with a + are not supported, use your address without it.',
+      'PLUS_EMAIL',
+    ],
+    [
+      'UserLambdaValidationException',
+      'PreSignUp failed with error temporary email addresses are not supported, use a permanent one.',
+      'DISPOSABLE_EMAIL',
+    ],
     ['UserLambdaValidationException', 'something else', 'DENIED'],
     ['InvalidParameterException', '', 'INVALID_INPUT'],
     ['SomethingNew', '', 'SERVER'],

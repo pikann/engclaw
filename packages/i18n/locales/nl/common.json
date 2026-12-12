@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Dit e-mailadres is nog niet bevestigd. We kunnen je een nieuwe code sturen.",
       "ACCOUNT_EXISTS": "Er bestaat al een account met dit e-mailadres. Log in.",
       "USE_GOOGLE": "Dit e-mailadres logt al in met Google. Ga door met Google.",
+      "PLUS_EMAIL": "E-mailadressen met een + worden niet ondersteund. Gebruik je adres zonder dat deel.",
+      "DISPOSABLE_EMAIL": "Tijdelijke e-mailadressen worden niet ondersteund. Gebruik een vast adres.",
       "WEAK_PASSWORD": "Kies een sterker wachtwoord: minstens 8 tekens met hoofd- en kleine letters, een cijfer en een symbool.",
       "CODE_WRONG": "De code klopt niet. Controleer je e-mail en probeer het opnieuw.",
       "CODE_EXPIRED": "De code is verlopen. Stuur een nieuwe.",

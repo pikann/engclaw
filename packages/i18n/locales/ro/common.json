@@ -1733,6 +1733,8 @@
       "UNCONFIRMED": "Acest e-mail nu a fost încă confirmat. Îți putem trimite un cod nou.",
       "ACCOUNT_EXISTS": "Există deja un cont cu acest e-mail. Conectează-te.",
       "USE_GOOGLE": "Acest e-mail se conectează deja cu Google. Continuă cu Google.",
+      "PLUS_EMAIL": "Adresele de e-mail care conțin + nu sunt acceptate. Folosiți adresa fără acest semn.",
+      "DISPOSABLE_EMAIL": "Adresele de e-mail temporare nu sunt acceptate. Folosiți una permanentă.",
       "WEAK_PASSWORD": "Alege o parolă mai puternică: cel puțin 8 caractere, cu litere mari și mici, o cifră și un simbol.",
       "CODE_WRONG": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
       "CODE_EXPIRED": "Codul a expirat. Trimite unul nou.",

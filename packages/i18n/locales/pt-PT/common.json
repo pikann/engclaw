@@ -1733,6 +1733,8 @@
       "UNCONFIRMED": "Este e-mail ainda não está confirmado. Podemos enviar um novo código.",
       "ACCOUNT_EXISTS": "Já existe uma conta com este e-mail. Inicie sessão.",
       "USE_GOOGLE": "Este e-mail já inicia sessão com o Google. Continue com o Google.",
+      "PLUS_EMAIL": "Os endereços de email com + não são suportados. Utilize o seu endereço sem esse sinal.",
+      "DISPOSABLE_EMAIL": "Os endereços de email temporários não são suportados. Utilize um permanente.",
       "WEAK_PASSWORD": "Escolha uma palavra-passe mais forte: pelo menos 8 carateres com maiúsculas e minúsculas, um número e um símbolo.",
       "CODE_WRONG": "O código não está correto. Verifique o e-mail e tente novamente.",
       "CODE_EXPIRED": "O código expirou. Envie um novo.",

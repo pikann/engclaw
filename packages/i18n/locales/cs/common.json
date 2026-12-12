@@ -1762,6 +1762,8 @@
       "UNCONFIRMED": "Tento e-mail ještě není potvrzen. Můžeme vám poslat nový kód.",
       "ACCOUNT_EXISTS": "Účet s tímto e-mailem už existuje. Přihlaste se.",
       "USE_GOOGLE": "Tento e-mail se už přihlašuje přes Google. Pokračujte přes Google.",
+      "PLUS_EMAIL": "E-mailové adresy se znakem + nejsou podporovány. Použijte svou adresu bez něj.",
+      "DISPOSABLE_EMAIL": "Dočasné e-mailové adresy nejsou podporovány. Použijte trvalou adresu.",
       "WEAK_PASSWORD": "Zvolte silnější heslo: alespoň 8 znaků včetně velkých a malých písmen, číslice a symbolu.",
       "CODE_WRONG": "Kód není správný. Zkontrolujte e-mail a zkuste to znovu.",
       "CODE_EXPIRED": "Platnost kódu vypršela. Pošlete si nový.",

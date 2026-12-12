@@ -1675,6 +1675,8 @@
       "UNCONFIRMED": "Email ini belum dikonfirmasi. Kami bisa mengirim kode baru.",
       "ACCOUNT_EXISTS": "Akun dengan email ini sudah ada. Silakan masuk.",
       "USE_GOOGLE": "Email ini sudah masuk dengan Google. Lanjutkan dengan Google.",
+      "PLUS_EMAIL": "Alamat email dengan + tidak didukung. Gunakan alamat Anda tanpa tanda itu.",
+      "DISPOSABLE_EMAIL": "Alamat email sementara tidak didukung. Gunakan alamat permanen.",
       "WEAK_PASSWORD": "Pilih kata sandi yang lebih kuat: minimal 8 karakter dengan huruf besar dan kecil, angka, dan simbol.",
       "CODE_WRONG": "Kode tidak benar. Periksa email lalu coba lagi.",
       "CODE_EXPIRED": "Kode sudah kedaluwarsa. Kirim kode baru.",

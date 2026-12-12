@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Ez az e-mail-cím még nincs megerősítve. Küldhetünk új kódot.",
       "ACCOUNT_EXISTS": "Ezzel az e-mail-címmel már van fiók. Inkább jelentkezz be.",
       "USE_GOOGLE": "Ez az e-mail-cím már Google-lel jelentkezik be. Folytasd Google-lel.",
+      "PLUS_EMAIL": "A + jelet tartalmazó e-mail-címek nem támogatottak. Használja a címét a jel nélkül.",
+      "DISPOSABLE_EMAIL": "Az ideiglenes e-mail-címek nem támogatottak. Használjon állandó címet.",
       "WEAK_PASSWORD": "Válassz erősebb jelszót: legalább 8 karakter, nagy- és kisbetűkkel, számmal és szimbólummal.",
       "CODE_WRONG": "A kód nem helyes. Nézd meg az e-mailt, és próbáld újra.",
       "CODE_EXPIRED": "A kód lejárt. Kérj újat.",

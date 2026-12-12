@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Hindi pa kumpirmado ang email na ito. Maaari kaming magpadala ng bagong code.",
       "ACCOUNT_EXISTS": "May account na gamit ang email na ito. Mag-sign in na lang.",
       "USE_GOOGLE": "Nagsa-sign in na ang email na ito gamit ang Google. Magpatuloy gamit ang Google.",
+      "PLUS_EMAIL": "Hindi suportado ang mga email address na may +. Gamitin ang iyong address nang wala ito.",
+      "DISPOSABLE_EMAIL": "Hindi suportado ang mga pansamantalang email address. Gumamit ng permanente.",
       "WEAK_PASSWORD": "Pumili ng mas matibay na password: hindi bababa sa 8 character na may malalaki at maliliit na letra, isang numero, at isang simbolo.",
       "CODE_WRONG": "Mali ang code. Tingnan ang email at subukan ulit.",
       "CODE_EXPIRED": "Nag-expire na ang code. Magpadala ng bago.",

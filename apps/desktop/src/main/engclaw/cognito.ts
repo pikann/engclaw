@@ -1,6 +1,6 @@
 import type { EngclawErrorCode } from '@engclaw/ipc-contract'
 import type { EngclawCloudConfig } from './config'
-import type { FetchLike, Tokens } from './login-flow'
+import { refusedAddressOf, type FetchLike, type Tokens } from './login-flow'
 import { srpSignature, srpStart, srpTimestamp } from './srp'
 
 /** The Cognito calls that need no AWS credentials: the app's public client id is the only identity. */
@@ -36,7 +36,10 @@ export function errorCodeOf(type: string, message: string): EngclawErrorCode {
     case 'InvalidParameterException':
       return 'INVALID_INPUT'
     case 'UserLambdaValidationException':
-      return /continue with google/i.test(message) ? 'USE_GOOGLE' : 'DENIED'
+      return (
+        refusedAddressOf(message) ??
+        (/continue with google/i.test(message) ? 'USE_GOOGLE' : 'DENIED')
+      )
     case 'NotAuthorizedException':
       return /attempts exceeded/i.test(message) ? 'TOO_MANY' : 'BAD_CREDENTIALS'
     case 'UserNotFoundException':

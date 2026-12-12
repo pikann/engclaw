@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Diese E-Mail-Adresse ist noch nicht bestätigt. Wir können dir einen neuen Code schicken.",
       "ACCOUNT_EXISTS": "Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich stattdessen an.",
       "USE_GOOGLE": "Diese E-Mail-Adresse meldet sich bereits mit Google an. Weiter mit Google.",
+      "PLUS_EMAIL": "E-Mail-Adressen mit + werden nicht unterstützt. Verwende deine Adresse ohne diesen Zusatz.",
+      "DISPOSABLE_EMAIL": "Wegwerf-E-Mail-Adressen werden nicht unterstützt. Verwende eine dauerhafte Adresse.",
       "WEAK_PASSWORD": "Wähle ein stärkeres Passwort: mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen.",
       "CODE_WRONG": "Der Code stimmt nicht. Prüfe die E-Mail und versuche es erneut.",
       "CODE_EXPIRED": "Der Code ist abgelaufen. Sende einen neuen.",
