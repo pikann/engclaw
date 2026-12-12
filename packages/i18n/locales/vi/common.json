@@ -1723,6 +1723,8 @@
       "UNCONFIRMED": "Email này chưa được xác nhận. Chúng tôi có thể gửi mã mới cho bạn.",
       "ACCOUNT_EXISTS": "Đã có tài khoản dùng email này. Hãy đăng nhập.",
       "USE_GOOGLE": "Email này đã đăng nhập bằng Google. Hãy tiếp tục với Google.",
+      "PLUS_EMAIL": "Không hỗ trợ địa chỉ email có dấu +. Hãy dùng địa chỉ không có phần đó.",
+      "DISPOSABLE_EMAIL": "Không hỗ trợ địa chỉ email tạm thời. Hãy dùng địa chỉ lâu dài.",
       "WEAK_PASSWORD": "Hãy chọn mật khẩu mạnh hơn: ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
       "CODE_WRONG": "Mã chưa đúng. Hãy kiểm tra email và thử lại.",
       "CODE_EXPIRED": "Mã đã hết hạn. Hãy gửi mã mới.",

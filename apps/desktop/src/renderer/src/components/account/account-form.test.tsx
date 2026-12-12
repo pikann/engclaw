@@ -207,6 +207,8 @@ describe('account form logic', () => {
     expect(fieldOfError('CODE_WRONG', 'confirm')).toBe('code')
     expect(fieldOfError('WEAK_PASSWORD', 'signUp')).toBe('password')
     expect(fieldOfError('USE_GOOGLE', 'signUp')).toBe('email')
+    expect(fieldOfError('PLUS_EMAIL', 'signUp')).toBe('email')
+    expect(fieldOfError('DISPOSABLE_EMAIL', 'signUp')).toBe('email')
     expect(fieldOfError('BAD_CREDENTIALS', 'signIn')).toBe('password')
     expect(fieldOfError('NETWORK', 'signIn')).toBeNull()
   })

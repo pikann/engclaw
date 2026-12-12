@@ -1733,6 +1733,8 @@
       "UNCONFIRMED": "Šis e-pasts vēl nav apstiprināts. Varam nosūtīt jaunu kodu.",
       "ACCOUNT_EXISTS": "Konts ar šo e-pastu jau pastāv. Piesakieties.",
       "USE_GOOGLE": "Šis e-pasts jau piesakās ar Google. Turpiniet ar Google.",
+      "PLUS_EMAIL": "E-pasta adreses ar + netiek atbalstītas. Izmantojiet savu adresi bez tā.",
+      "DISPOSABLE_EMAIL": "Pagaidu e-pasta adreses netiek atbalstītas. Izmantojiet pastāvīgu adresi.",
       "WEAK_PASSWORD": "Izvēlieties stiprāku paroli: vismaz 8 rakstzīmes ar lielajiem un mazajiem burtiem, ciparu un simbolu.",
       "CODE_WRONG": "Kods nav pareizs. Pārbaudiet e-pastu un mēģiniet vēlreiz.",
       "CODE_EXPIRED": "Kodam beidzies derīguma termiņš. Nosūtiet jaunu.",

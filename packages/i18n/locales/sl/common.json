@@ -1762,6 +1762,8 @@
       "UNCONFIRMED": "Ta e-pošta še ni potrjena. Pošljemo vam lahko novo kodo.",
       "ACCOUNT_EXISTS": "Račun s tem e-poštnim naslovom že obstaja. Raje se prijavite.",
       "USE_GOOGLE": "Ta e-pošta se že prijavlja z Googlom. Nadaljujte z Googlom.",
+      "PLUS_EMAIL": "E-poštni naslovi z znakom + niso podprti. Uporabite svoj naslov brez njega.",
+      "DISPOSABLE_EMAIL": "Začasni e-poštni naslovi niso podprti. Uporabite stalen naslov.",
       "WEAK_PASSWORD": "Izberite močnejše geslo: vsaj 8 znakov z velikimi in malimi črkami, številko in simbolom.",
       "CODE_WRONG": "Koda ni pravilna. Preverite e-pošto in poskusite znova.",
       "CODE_EXPIRED": "Koda je potekla. Pošljite novo.",

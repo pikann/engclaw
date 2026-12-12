@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "See e-post pole veel kinnitatud. Saame sulle saata uue koodi.",
       "ACCOUNT_EXISTS": "Selle e-posti aadressiga konto on juba olemas. Logi hoopis sisse.",
       "USE_GOOGLE": "See e-post logib juba sisse Google'iga. Jätka Google'iga.",
+      "PLUS_EMAIL": "Plussmärgiga e-posti aadresse ei toetata. Kasutage oma aadressi ilma selleta.",
+      "DISPOSABLE_EMAIL": "Ajutisi e-posti aadresse ei toetata. Kasutage püsivat aadressi.",
       "WEAK_PASSWORD": "Vali tugevam parool: vähemalt 8 märki, sh suur- ja väiketähed, number ja sümbol.",
       "CODE_WRONG": "Kood ei ole õige. Kontrolli e-posti ja proovi uuesti.",
       "CODE_EXPIRED": "Kood on aegunud. Saada uus.",

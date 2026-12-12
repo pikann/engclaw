@@ -71,6 +71,7 @@ export function fieldOfError(code: EngclawErrorCode, mode: AccountMode): FieldKe
   if (code === 'CODE_WRONG' || code === 'CODE_EXPIRED') return 'code'
   if (code === 'WEAK_PASSWORD') return 'password'
   if (code === 'INVALID_INPUT' || code === 'ACCOUNT_EXISTS' || code === 'USE_GOOGLE') return 'email'
+  if (code === 'PLUS_EMAIL' || code === 'DISPOSABLE_EMAIL') return 'email'
   if (code === 'BAD_CREDENTIALS') return mode === 'signIn' ? 'password' : null
   return null
 }

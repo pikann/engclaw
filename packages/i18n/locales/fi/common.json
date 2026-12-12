@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Tätä sähköpostia ei ole vielä vahvistettu. Voimme lähettää sinulle uuden koodin.",
       "ACCOUNT_EXISTS": "Tällä sähköpostilla on jo tili. Kirjaudu sen sijaan sisään.",
       "USE_GOOGLE": "Tämä sähköposti kirjautuu jo Googlella. Jatka Googlella.",
+      "PLUS_EMAIL": "Plus-merkin sisältäviä sähköpostiosoitteita ei tueta. Käytä osoitettasi ilman sitä.",
+      "DISPOSABLE_EMAIL": "Väliaikaisia sähköpostiosoitteita ei tueta. Käytä pysyvää osoitetta.",
       "WEAK_PASSWORD": "Valitse vahvempi salasana: vähintään 8 merkkiä, joissa isoja ja pieniä kirjaimia, numero ja erikoismerkki.",
       "CODE_WRONG": "Koodi ei ole oikea. Tarkista sähköposti ja yritä uudelleen.",
       "CODE_EXPIRED": "Koodi on vanhentunut. Lähetä uusi.",

@@ -1332,6 +1332,8 @@
     "account.error.UNCONFIRMED",
     "account.error.ACCOUNT_EXISTS",
     "account.error.USE_GOOGLE",
+    "account.error.PLUS_EMAIL",
+    "account.error.DISPOSABLE_EMAIL",
     "account.error.WEAK_PASSWORD",
     "account.error.CODE_WRONG",
     "account.error.CODE_EXPIRED",

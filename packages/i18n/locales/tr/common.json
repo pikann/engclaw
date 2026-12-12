@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Bu e-posta henüz onaylanmadı. Size yeni bir kod gönderebiliriz.",
       "ACCOUNT_EXISTS": "Bu e-postayla zaten bir hesap var. Bunun yerine giriş yapın.",
       "USE_GOOGLE": "Bu e-posta zaten Google ile giriş yapıyor. Google ile devam edin.",
+      "PLUS_EMAIL": "+ içeren e-posta adresleri desteklenmiyor. Adresinizi bu işaret olmadan kullanın.",
+      "DISPOSABLE_EMAIL": "Geçici e-posta adresleri desteklenmiyor. Kalıcı bir adres kullanın.",
       "WEAK_PASSWORD": "Daha güçlü bir parola seçin: en az 8 karakter; büyük ve küçük harf, bir rakam ve bir simge içermeli.",
       "CODE_WRONG": "Kod doğru değil. E-postayı kontrol edip tekrar deneyin.",
       "CODE_EXPIRED": "Kodun süresi doldu. Yeni bir kod gönderin.",

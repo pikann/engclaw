@@ -1704,6 +1704,8 @@
       "UNCONFIRMED": "Barua pepe hii bado haijathibitishwa. Tunaweza kukutumia msimbo mpya.",
       "ACCOUNT_EXISTS": "Tayari kuna akaunti yenye barua pepe hii. Ingia badala yake.",
       "USE_GOOGLE": "Barua pepe hii tayari huingia kwa Google. Endelea na Google.",
+      "PLUS_EMAIL": "Anwani za barua pepe zenye + hazikubaliwi. Tumia anwani yako bila alama hiyo.",
+      "DISPOSABLE_EMAIL": "Anwani za barua pepe za muda hazikubaliwi. Tumia anwani ya kudumu.",
       "WEAK_PASSWORD": "Chagua nenosiri imara zaidi: angalau herufi 8 zenye herufi kubwa na ndogo, nambari moja na alama moja.",
       "CODE_WRONG": "Msimbo si sahihi. Angalia barua pepe na ujaribu tena.",
       "CODE_EXPIRED": "Msimbo umeisha muda. Tuma mpya.",

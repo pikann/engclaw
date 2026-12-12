@@ -804,6 +804,9 @@ export const EngclawErrorCode = z.enum([
   'ACCOUNT_EXISTS',
   /** The address already signs in with Google. */
   'USE_GOOGLE',
+  /** A new account may not use an address with a +, or one of a disposable email provider. */
+  'PLUS_EMAIL',
+  'DISPOSABLE_EMAIL',
   'WEAK_PASSWORD',
   'CODE_WRONG',
   'CODE_EXPIRED',

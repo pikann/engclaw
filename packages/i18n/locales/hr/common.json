@@ -1733,6 +1733,8 @@
       "UNCONFIRMED": "Ova e-pošta još nije potvrđena. Možemo vam poslati novi kôd.",
       "ACCOUNT_EXISTS": "Račun s ovom e-poštom već postoji. Prijavite se.",
       "USE_GOOGLE": "Ova e-pošta već se prijavljuje putem Googlea. Nastavite s Googleom.",
+      "PLUS_EMAIL": "Adrese e-pošte sa znakom + nisu podržane. Upotrijebite svoju adresu bez njega.",
+      "DISPOSABLE_EMAIL": "Privremene adrese e-pošte nisu podržane. Upotrijebite trajnu adresu.",
       "WEAK_PASSWORD": "Odaberite jaču lozinku: najmanje 8 znakova s velikim i malim slovima, brojem i simbolom.",
       "CODE_WRONG": "Kôd nije ispravan. Provjerite e-poštu i pokušajte ponovo.",
       "CODE_EXPIRED": "Kôd je istekao. Pošaljite novi.",

@@ -170,6 +170,13 @@ describe('runLoopbackLogin', () => {
         error_description: 'Already found an entry for username google_1',
       }),
     ).toEqual({ ok: false, code: 'RETRY' })
+    expect(
+      await run({
+        error: 'invalid_request',
+        error_description:
+          'PreSignUp failed with error temporary email addresses are not supported, use a permanent one.',
+      }),
+    ).toEqual({ ok: false, code: 'DISPOSABLE_EMAIL' })
   })
 
   it('times out and can be cancelled', async () => {

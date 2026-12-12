@@ -1762,6 +1762,8 @@
       "UNCONFIRMED": "Šis el. paštas dar nepatvirtintas. Galime atsiųsti naują kodą.",
       "ACCOUNT_EXISTS": "Paskyra su šiuo el. paštu jau yra. Geriau prisijunkite.",
       "USE_GOOGLE": "Šis el. paštas jau prisijungia per Google. Tęskite su Google.",
+      "PLUS_EMAIL": "El. pašto adresai su + ženklu nepalaikomi. Naudokite savo adresą be jo.",
+      "DISPOSABLE_EMAIL": "Laikini el. pašto adresai nepalaikomi. Naudokite nuolatinį adresą.",
       "WEAK_PASSWORD": "Pasirinkite stipresnį slaptažodį: bent 8 simboliai su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu.",
       "CODE_WRONG": "Kodas neteisingas. Patikrinkite el. paštą ir bandykite dar kartą.",
       "CODE_EXPIRED": "Kodo galiojimas baigėsi. Išsiųskite naują.",

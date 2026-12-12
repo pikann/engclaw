@@ -1675,6 +1675,8 @@
       "UNCONFIRMED": "E-mel ini belum disahkan. Kami boleh menghantar kod baharu.",
       "ACCOUNT_EXISTS": "Akaun dengan e-mel ini sudah wujud. Log masuk sahaja.",
       "USE_GOOGLE": "E-mel ini sudah log masuk dengan Google. Teruskan dengan Google.",
+      "PLUS_EMAIL": "Alamat e-mel dengan + tidak disokong. Gunakan alamat anda tanpa tanda itu.",
+      "DISPOSABLE_EMAIL": "Alamat e-mel sementara tidak disokong. Gunakan alamat kekal.",
       "WEAK_PASSWORD": "Pilih kata laluan yang lebih kuat: sekurang-kurangnya 8 aksara dengan huruf besar dan kecil, nombor dan simbol.",
       "CODE_WRONG": "Kod tidak betul. Semak e-mel dan cuba lagi.",
       "CODE_EXPIRED": "Kod telah tamat tempoh. Hantar yang baharu.",
