@@ -12,6 +12,7 @@ import {
   Play,
   Speech,
   WifiOff,
+  PenLine,
 } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -31,6 +32,7 @@ export type LauncherFeature =
   | 'game'
   | 'sounds'
   | 'translate'
+  | 'writing'
   | 'dictionary'
   | 'flashcards'
 
@@ -50,13 +52,14 @@ const FEATURES: { key: LauncherFeature; icon: LucideIcon }[] = [
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
   { key: 'translate', icon: Languages },
+  { key: 'writing', icon: PenLine },
   { key: 'dictionary', icon: BookOpen },
   { key: 'flashcards', icon: Layers },
 ]
 
-const ENGLISH_ONLY: readonly LauncherFeature[] = ['game', 'sounds']
+const ENGLISH_ONLY: readonly LauncherFeature[] = ['game', 'sounds', 'writing']
 const NEEDS_INTERNET: readonly LauncherFeature[] = ['shadowing', 'dictation', 'converse']
-const NEEDS_PROVIDER: readonly LauncherFeature[] = ['converse', 'translate']
+const NEEDS_PROVIDER: readonly LauncherFeature[] = ['converse', 'translate', 'writing']
 
 export interface LauncherData {
   learning: LearningLanguage

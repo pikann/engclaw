@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Henter ordillustrationer i ordbogen. Slå fra under Generelt > Ordbogsillustrationer.",
       "llm": "AI-udbyder, du opsætter",
-      "llmBody": "Samtalebeskeder sendes til den AI-udbyder, du opsætter. Oversæt sender den tekst og sammenhæng, du kører, til den udbyder, og intet før da. Slår du oversættelse til i Shadowing, sendes den viste undertekst også dertil.",
+      "llmBody": "Samtalebeskeder sendes til den AI-udbyder, du opsætter. Oversæt sender den tekst og sammenhæng, du kører, til den udbyder, og intet før da. Slår du oversættelse til i Shadowing, sendes den viste undertekst også dertil. Skrivefeedback sender også spørgsmålet og din tekst dertil, og når du er logget ind, synkroniseres dine gemte tekster.",
       "engclaw": "Engclaw-konto",
       "engclawBody": "Kun hvis du logger ind. Synkronisering gemmer flashcards, øveresultater og sætninger, spilfremskridt, samtaler med coachen, gemte oversættelser og nogle få indstillinger på din konto, og optagelser kun hvis du slår det til. Med Engclaw AI sendes samtaletekst, udtaleoversigten og sætninger til oversættelse til Engclaw og Amazon Bedrock, som kan behandle dem i alle sine regioner; vi gemmer antal tokens, aldrig teksten.",
       "deleteTitle": "Du bestemmer",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Denne del af Engclaw er endnu ikke tilgængelig.",
       "dev": "Udviklerværktøjer",
       "modelsOutdated": "Modelopdateringer tilgængelige",
-      "translate": "Oversæt"
+      "translate": "Oversæt",
+      "writing": "Skrivning"
     },
     "models": {
       "intro": "Udtale kræver ca. {{size}} modeller, gemt på denne enhed. Din lyd forlader aldrig computeren.",
@@ -719,7 +720,8 @@
         "dictionary": "Slå ord op, og gennemgå dine kort.",
         "dictionaryZh": "Slå kinesiske ord og pinyin op.",
         "flashcards": "Gennemgå ord, udtryk og idiomer i samlinger.",
-        "translate": "Oversæt eller ret med din AI-udbyder."
+        "translate": "Oversæt eller ret med din AI-udbyder.",
+        "writing": "Få feedback på din tekst fra din AI-udbyder."
       },
       "notice": {
         "offline": "Du er offline. YouTube-videoer og AI-agenten kræver en forbindelse.",
@@ -1772,5 +1774,75 @@
       "offline": "Synkronisering offline",
       "error": "Synkroniseringen kræver opmærksomhed"
     }
+  },
+  "writing": {
+    "type": "Teksttype",
+    "types": {
+      "task2": "IELTS-essay (Task 2)",
+      "general_task1": "IELTS-brev, General Training (Task 1)",
+      "academic_task1": "IELTS-rapport, Academic (Task 1)",
+      "free": "Fri skrivning"
+    },
+    "question": "Spørgsmål eller opgave",
+    "questionPlaceholder": "Indsæt eller skriv det spørgsmål, du besvarer",
+    "topic": "Emne (valgfrit)",
+    "suggest": "Foreslå et spørgsmål",
+    "useSuggestion": "Brug dette spørgsmål",
+    "keepMine": "Behold mit",
+    "figure": "Hvad diagrammet eller figuren viser",
+    "figureHint": "Appen kan ikke læse billeder, så beskriv figuren her.",
+    "draft": "Din tekst",
+    "draftPlaceholder": "Skriv eller indsæt dit engelsk her",
+    "wordCount": "Ord: {{words}}",
+    "minimum": "mindst {{words}}",
+    "tooShort": "Under {{words}} ord. Til eksamen koster det point.",
+    "tooLong": "{{over}} tegn over grænsen.",
+    "timer": "Start timer på {{minutes}} minutter",
+    "stopTimer": "Stop timer",
+    "timeUp": "Tiden er gået",
+    "check": "Få feedback",
+    "newPiece": "Ny tekst",
+    "emptyTitle": "Feedback på din tekst",
+    "emptyBody": "Skriv eller indsæt dit engelsk, og bed derefter om feedback.",
+    "noProviderBody": "Skrivefeedback bruger din AI-udbyder. Spørgsmålet og din tekst sendes til den.",
+    "badOutputTitle": "Feedbacken kunne ikke læses",
+    "overall": "Samlet band",
+    "band": "Band {{band}}",
+    "estimate": "Et AI-skøn, ikke en officiel IELTS-score. Engclaw er ikke tilknyttet IELTS.",
+    "figureNote": "Opgaveløsningen vurderes ud fra din beskrivelse af figuren.",
+    "criteria": {
+      "taskResponse": "Besvarelse af opgaven",
+      "taskAchievement": "Opgaveløsning",
+      "coherence": "Sammenhæng og kohæsion",
+      "lexical": "Ordforråd",
+      "grammar": "Grammatisk bredde og korrekthed"
+    },
+    "strengths": "Styrker",
+    "improve": "Kan forbedres",
+    "priorities": "Arbejd først med disse",
+    "corrections": "Rettelser",
+    "noCorrections": "Ingen fejl fundet.",
+    "all": "Alle",
+    "categories": {
+      "grammar": "Grammatik",
+      "vocabulary": "Ordforråd",
+      "spelling": "Stavning",
+      "punctuation": "Tegnsætning",
+      "cohesion": "Sammenbinding"
+    },
+    "improved": "Forbedret version",
+    "writeImproved": "Skriv en forbedret version",
+    "showChanges": "Vis ændringer",
+    "attempts": "Forsøg",
+    "attempt": "Forsøg {{number}}",
+    "compare": "Sammenlign forsøg",
+    "history": "Mine tekster",
+    "historyEmpty": "Intet gemt endnu.",
+    "untitled": "Uden titel",
+    "close": "Luk",
+    "delete": "Slet",
+    "deleteOf": "Slet: {{text}}",
+    "deleteTitle": "Slet denne tekst?",
+    "deleteBody": "Teksten og al feedback fjernes fra alle synkroniserede enheder."
   }
 }

@@ -417,7 +417,13 @@ describe('upgrading a database that has data', () => {
   it('upgrades cards that would name alike (a colon in a language) without failing', () => {
     const file = join(dir, 'engclaw.db')
     const old = new Database(file)
-    migrate(old, MIGRATIONS.slice(0, MIGRATIONS.length - 1))
+    migrate(
+      old,
+      MIGRATIONS.slice(
+        0,
+        MIGRATIONS.findIndex((m) => m.includes('CREATE TABLE sync_journal')),
+      ),
+    )
     old.exec(`
       INSERT INTO card (text, kind, language, ease, interval, repetitions, lapses, due, added_at)
         VALUES ('foo', 'word', 'en:x', 2.5, 0, 0, 0, 1, 1), ('x:foo', 'word', 'en', 2.5, 0, 0, 0, 1, 1);
@@ -434,7 +440,13 @@ describe('upgrading a database that has data', () => {
   it('gives every existing row an id, keeps the data, and starts with no journal', () => {
     const file = join(dir, 'engclaw.db')
     const old = new Database(file)
-    migrate(old, MIGRATIONS.slice(0, MIGRATIONS.length - 1))
+    migrate(
+      old,
+      MIGRATIONS.slice(
+        0,
+        MIGRATIONS.findIndex((m) => m.includes('CREATE TABLE sync_journal')),
+      ),
+    )
     old.exec(`
       INSERT INTO attempts (id, created_at, mode, text, language, score, errors, has_audio)
         VALUES ('a1', 1000, 'sentence', 'Hello', 'en', 80, '[]', 0);

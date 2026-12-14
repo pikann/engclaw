@@ -313,7 +313,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Récupère les illustrations des mots du dictionnaire. Désactivez-le dans Général > Illustrations du dictionnaire.",
       "llm": "Fournisseur d’IA que vous configurez",
-      "llmBody": "Les messages de conversation sont envoyés au fournisseur d’IA que vous configurez. Traduire lui envoie le texte et le contexte que vous lancez, et rien avant. Si vous activez la traduction dans le Shadowing, le sous-titre affiché lui est aussi envoyé.",
+      "llmBody": "Les messages de conversation sont envoyés au fournisseur d’IA que vous configurez. Traduire lui envoie le texte et le contexte que vous lancez, et rien avant. Si vous activez la traduction dans le Shadowing, le sous-titre affiché lui est aussi envoyé. Le retour sur la rédaction y envoie aussi la question et votre texte, et la connexion synchronise vos textes enregistrés.",
       "engclaw": "Compte Engclaw",
       "engclawBody": "Uniquement si vous vous connectez. La synchronisation conserve dans votre compte vos cartes, vos résultats et phrases d'entraînement, votre progression dans le jeu, les conversations avec le coach, les traductions enregistrées et quelques préférences, et les enregistrements seulement si vous l'activez. Avec Engclaw AI, le texte de la conversation, le résumé de prononciation et les phrases à traduire sont envoyés à Engclaw et à Amazon Bedrock, qui peut les traiter dans n'importe laquelle de ses régions ; nous conservons le nombre de jetons, jamais le texte.",
       "deleteTitle": "Vous gardez le contrôle",
@@ -442,7 +442,8 @@
       "comingSoonBody": "Cette partie d’Engclaw n’est pas encore disponible.",
       "dev": "Outils de développement",
       "modelsOutdated": "Mises à jour de modèles disponibles",
-      "translate": "Traduire"
+      "translate": "Traduire",
+      "writing": "Rédaction"
     },
     "models": {
       "intro": "La prononciation nécessite environ {{size}} de modèles, stockés sur cet appareil. Votre audio ne quitte jamais votre ordinateur.",
@@ -724,7 +725,8 @@
         "dictionary": "Cherchez des mots et révisez vos cartes.",
         "dictionaryZh": "Cherchez des mots chinois et du pinyin.",
         "flashcards": "Révisez mots, expressions et idiomes par ensembles.",
-        "translate": "Traduisez ou corrigez avec votre fournisseur d’IA."
+        "translate": "Traduisez ou corrigez avec votre fournisseur d’IA.",
+        "writing": "Obtenez un retour sur vos textes grâce à votre fournisseur d’IA."
       },
       "notice": {
         "offline": "Vous êtes hors ligne. Les vidéos YouTube et l’agent IA nécessitent une connexion.",
@@ -1801,5 +1803,75 @@
       "offline": "Synchro hors ligne",
       "error": "La synchro demande votre attention"
     }
+  },
+  "writing": {
+    "type": "Type de texte",
+    "types": {
+      "task2": "Essai IELTS (tâche 2)",
+      "general_task1": "Lettre IELTS General Training (tâche 1)",
+      "academic_task1": "Rapport IELTS Academic (tâche 1)",
+      "free": "Écriture libre"
+    },
+    "question": "Question ou consigne",
+    "questionPlaceholder": "Collez ou saisissez la question à laquelle vous répondez",
+    "topic": "Sujet (facultatif)",
+    "suggest": "Proposer une question",
+    "useSuggestion": "Utiliser cette question",
+    "keepMine": "Garder la mienne",
+    "figure": "Ce que montre le graphique ou le schéma",
+    "figureHint": "L’application ne lit pas les images : décrivez la figure ici.",
+    "draft": "Votre texte",
+    "draftPlaceholder": "Écrivez ou collez votre texte en anglais ici",
+    "wordCount": "Mots : {{words}}",
+    "minimum": "au moins {{words}}",
+    "tooShort": "Moins de {{words}} mots. À l’examen, cela fait perdre des points.",
+    "tooLong": "Limite dépassée de {{over}} caractères.",
+    "timer": "Lancer un minuteur de {{minutes}} min",
+    "stopTimer": "Arrêter le minuteur",
+    "timeUp": "Le temps est écoulé",
+    "check": "Obtenir un retour",
+    "newPiece": "Nouveau texte",
+    "emptyTitle": "Un retour sur votre texte",
+    "emptyBody": "Écrivez ou collez votre texte en anglais, puis demandez un retour.",
+    "noProviderBody": "Le retour sur la rédaction utilise votre fournisseur d’IA. La question et votre texte lui sont envoyés.",
+    "badOutputTitle": "Impossible de lire le retour",
+    "overall": "Note globale",
+    "band": "Band {{band}}",
+    "estimate": "Une estimation par IA, pas un score IELTS officiel. Engclaw n’est pas affilié à IELTS.",
+    "figureNote": "La réalisation de la tâche est jugée d’après votre description de la figure.",
+    "criteria": {
+      "taskResponse": "Réponse à la consigne",
+      "taskAchievement": "Réalisation de la tâche",
+      "coherence": "Cohérence et cohésion",
+      "lexical": "Vocabulaire",
+      "grammar": "Étendue et correction grammaticales"
+    },
+    "strengths": "Points forts",
+    "improve": "À améliorer",
+    "priorities": "À travailler en priorité",
+    "corrections": "Corrections",
+    "noCorrections": "Aucune erreur trouvée.",
+    "all": "Tout",
+    "categories": {
+      "grammar": "Grammaire",
+      "vocabulary": "Vocabulaire",
+      "spelling": "Orthographe",
+      "punctuation": "Ponctuation",
+      "cohesion": "Liaisons"
+    },
+    "improved": "Version améliorée",
+    "writeImproved": "Rédiger une version améliorée",
+    "showChanges": "Afficher les changements",
+    "attempts": "Essais",
+    "attempt": "Essai {{number}}",
+    "compare": "Comparer les essais",
+    "history": "Mes textes",
+    "historyEmpty": "Rien d’enregistré pour l’instant.",
+    "untitled": "Sans titre",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "deleteOf": "Supprimer : {{text}}",
+    "deleteTitle": "Supprimer ce texte ?",
+    "deleteBody": "Le texte et tous ses retours sont supprimés de tous les appareils synchronisés."
   }
 }

@@ -313,7 +313,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Preia ilustrațiile cuvintelor din dicționar. Dezactivați din General > Ilustrații din dicționar.",
       "llm": "Furnizorul IA configurat de dvs.",
-      "llmBody": "Mesajele din conversații merg la furnizorul de IA pe care îl configurezi. Traducerea îi trimite textul și contextul pe care le rulezi și nimic înainte. Dacă activezi traducerea în Shadowing, se trimite și subtitrarea afișată.",
+      "llmBody": "Mesajele din conversații merg la furnizorul de IA pe care îl configurezi. Traducerea îi trimite textul și contextul pe care le rulezi și nimic înainte. Dacă activezi traducerea în Shadowing, se trimite și subtitrarea afișată. Și observațiile despre scriere trimit acolo întrebarea și textul, iar după autentificare textele salvate se sincronizează.",
       "engclaw": "Cont Engclaw",
       "engclawBody": "Doar dacă te conectezi. Sincronizarea păstrează în cont cartonașele, rezultatele și propozițiile exersate, progresul în joc, conversațiile cu antrenorul, traducerile salvate și câteva preferințe, iar înregistrările doar dacă activezi asta. Cu Engclaw AI, textul conversației, rezumatul pronunției și propozițiile de tradus ajung la Engclaw și Amazon Bedrock, care le poate procesa în oricare dintre regiunile sale; stocăm numărul de tokeni, niciodată textul.",
       "deleteTitle": "Controlul este al dvs.",
@@ -442,7 +442,8 @@
       "comingSoonBody": "Această parte din Engclaw nu este încă disponibilă.",
       "dev": "Instrumente pentru dezvoltatori",
       "modelsOutdated": "Actualizări de modele disponibile",
-      "translate": "Traducere"
+      "translate": "Traducere",
+      "writing": "Scriere"
     },
     "models": {
       "intro": "Pronunția necesită aproximativ {{size}} de modele, stocate pe acest dispozitiv. Sunetul dvs. nu părăsește niciodată computerul.",
@@ -724,7 +725,8 @@
         "dictionary": "Căutați cuvinte și repetați-vă cardurile.",
         "dictionaryZh": "Căutați cuvinte chinezești și pinyin.",
         "flashcards": "Recapitulați cuvinte, expresii și idiomuri pe seturi.",
-        "translate": "Tradu sau corectează cu furnizorul tău de IA."
+        "translate": "Tradu sau corectează cu furnizorul tău de IA.",
+        "writing": "Primește observații despre textul tău de la furnizorul tău de IA."
       },
       "notice": {
         "offline": "Sunteți offline. Videoclipurile YouTube și agentul IA necesită conexiune.",
@@ -1801,5 +1803,75 @@
       "offline": "Sincronizare offline",
       "error": "Sincronizarea necesită atenție"
     }
+  },
+  "writing": {
+    "type": "Tipul textului",
+    "types": {
+      "task2": "Eseu IELTS (Task 2)",
+      "general_task1": "Scrisoare IELTS General Training (Task 1)",
+      "academic_task1": "Raport IELTS Academic (Task 1)",
+      "free": "Scriere liberă"
+    },
+    "question": "Întrebare sau cerință",
+    "questionPlaceholder": "Lipește sau scrie întrebarea la care răspunzi",
+    "topic": "Subiect (opțional)",
+    "suggest": "Sugerează o întrebare",
+    "useSuggestion": "Folosește întrebarea aceasta",
+    "keepMine": "Păstrează-o pe a mea",
+    "figure": "Ce arată graficul sau diagrama",
+    "figureHint": "Aplicația nu poate citi imagini, așa că descrie figura aici.",
+    "draft": "Textul tău",
+    "draftPlaceholder": "Scrie sau lipește aici textul în engleză",
+    "wordCount": "Cuvinte: {{words}}",
+    "minimum": "cel puțin {{words}}",
+    "tooShort": "Sub {{words}} cuvinte. La examen se pierd puncte.",
+    "tooLong": "Limita este depășită cu {{over}} caractere.",
+    "timer": "Pornește cronometrul de {{minutes}} minute",
+    "stopTimer": "Oprește cronometrul",
+    "timeUp": "Timpul a expirat",
+    "check": "Cere observații",
+    "newPiece": "Text nou",
+    "emptyTitle": "Observații despre textul tău",
+    "emptyBody": "Scrie sau lipește textul în engleză, apoi cere observații.",
+    "noProviderBody": "Observațiile folosesc furnizorul tău de IA. Întrebarea și textul îi sunt trimise.",
+    "badOutputTitle": "Observațiile nu au putut fi citite",
+    "overall": "Nota generală",
+    "band": "Band {{band}}",
+    "estimate": "O estimare a IA, nu un scor IELTS oficial. Engclaw nu este afiliat cu IELTS.",
+    "figureNote": "Îndeplinirea cerinței se apreciază după descrierea ta a figurii.",
+    "criteria": {
+      "taskResponse": "Răspuns la cerință",
+      "taskAchievement": "Îndeplinirea cerinței",
+      "coherence": "Coerență și coeziune",
+      "lexical": "Vocabular",
+      "grammar": "Varietatea și corectitudinea gramaticală"
+    },
+    "strengths": "Puncte forte",
+    "improve": "De îmbunătățit",
+    "priorities": "Lucrează mai întâi la acestea",
+    "corrections": "Corecturi",
+    "noCorrections": "Nu s-au găsit greșeli.",
+    "all": "Toate",
+    "categories": {
+      "grammar": "Gramatică",
+      "vocabulary": "Vocabular",
+      "spelling": "Ortografie",
+      "punctuation": "Punctuație",
+      "cohesion": "Conectori"
+    },
+    "improved": "Versiune îmbunătățită",
+    "writeImproved": "Scrie o versiune îmbunătățită",
+    "showChanges": "Arată modificările",
+    "attempts": "Încercări",
+    "attempt": "Încercarea {{number}}",
+    "compare": "Compară încercările",
+    "history": "Textele mele",
+    "historyEmpty": "Încă nu s-a salvat nimic.",
+    "untitled": "Fără titlu",
+    "close": "Închide",
+    "delete": "Șterge",
+    "deleteOf": "Șterge: {{text}}",
+    "deleteTitle": "Ștergi acest text?",
+    "deleteBody": "Textul și toate observațiile sunt eliminate de pe toate dispozitivele sincronizate."
   }
 }

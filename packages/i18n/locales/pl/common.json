@@ -317,7 +317,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Pobiera ilustracje słów w słowniku. Wyłącz w Ogólne > Ilustracje w słowniku.",
       "llm": "Dostawca AI, którego konfigurujesz",
-      "llmBody": "Wiadomości z rozmów trafiają do skonfigurowanego przez Ciebie dostawcy AI. Tłumacz wysyła mu tekst i kontekst, które uruchomisz, i nic wcześniej. Jeśli włączysz tłumaczenie w Shadowing, wysyłany jest też wyświetlany napis.",
+      "llmBody": "Wiadomości z rozmów trafiają do skonfigurowanego przez Ciebie dostawcy AI. Tłumacz wysyła mu tekst i kontekst, które uruchomisz, i nic wcześniej. Jeśli włączysz tłumaczenie w Shadowing, wysyłany jest też wyświetlany napis. Ocena pisania też wysyła tam pytanie i tekst, a po zalogowaniu zapisane teksty są synchronizowane.",
       "engclaw": "Konto Engclaw",
       "engclawBody": "Tylko po zalogowaniu. Synchronizacja przechowuje na koncie fiszki, wyniki i zdania z ćwiczeń, postępy w grze, rozmowy z trenerem, zapisane tłumaczenia i kilka preferencji, a nagrania tylko po włączeniu tej opcji. Z Engclaw AI tekst rozmowy, podsumowanie wymowy i zdania do tłumaczenia trafiają do Engclaw i Amazon Bedrock, który może je przetwarzać w dowolnym swoim regionie; przechowujemy liczbę tokenów, nigdy tekst.",
       "deleteTitle": "Ty decydujesz",
@@ -446,7 +446,8 @@
       "comingSoonBody": "Ta część Engclaw nie jest jeszcze dostępna.",
       "dev": "Narzędzia deweloperskie",
       "modelsOutdated": "Dostępne aktualizacje modeli",
-      "translate": "Tłumacz"
+      "translate": "Tłumacz",
+      "writing": "Pisanie"
     },
     "models": {
       "intro": "Wymowa wymaga około {{size}} modeli, przechowywanych na tym urządzeniu. Twój dźwięk nigdy nie opuszcza komputera.",
@@ -729,7 +730,8 @@
         "dictionary": "Sprawdzaj słowa i powtarzaj fiszki.",
         "dictionaryZh": "Sprawdzaj chińskie słowa i pinyin.",
         "flashcards": "Powtarzaj słowa, wyrażenia i idiomy w zestawach.",
-        "translate": "Tłumacz lub poprawiaj z pomocą swojego dostawcy AI."
+        "translate": "Tłumacz lub poprawiaj z pomocą swojego dostawcy AI.",
+        "writing": "Otrzymuj informację zwrotną o tekście od swojego dostawcy AI."
       },
       "notice": {
         "offline": "Jesteś offline. Filmy z YouTube i agent AI wymagają połączenia.",
@@ -1830,5 +1832,75 @@
       "offline": "Synchronizacja offline",
       "error": "Synchronizacja wymaga uwagi"
     }
+  },
+  "writing": {
+    "type": "Rodzaj tekstu",
+    "types": {
+      "task2": "Esej IELTS (Task 2)",
+      "general_task1": "List IELTS General Training (Task 1)",
+      "academic_task1": "Raport IELTS Academic (Task 1)",
+      "free": "Pisanie dowolne"
+    },
+    "question": "Pytanie lub polecenie",
+    "questionPlaceholder": "Wklej lub wpisz pytanie, na które odpowiadasz",
+    "topic": "Temat (opcjonalnie)",
+    "suggest": "Zaproponuj pytanie",
+    "useSuggestion": "Użyj tego pytania",
+    "keepMine": "Zostaw moje",
+    "figure": "Co przedstawia wykres lub diagram",
+    "figureHint": "Aplikacja nie czyta obrazów, więc opisz tu ilustrację.",
+    "draft": "Twój tekst",
+    "draftPlaceholder": "Napisz lub wklej tu swój tekst po angielsku",
+    "wordCount": "Słowa: {{words}}",
+    "minimum": "co najmniej {{words}}",
+    "tooShort": "Poniżej {{words}} słów. Na egzaminie to obniża wynik.",
+    "tooLong": "Limit przekroczony o {{over}} znaków.",
+    "timer": "Włącz minutnik na {{minutes}} min",
+    "stopTimer": "Zatrzymaj minutnik",
+    "timeUp": "Czas minął",
+    "check": "Poproś o ocenę",
+    "newPiece": "Nowy tekst",
+    "emptyTitle": "Ocena Twojego tekstu",
+    "emptyBody": "Napisz lub wklej tekst po angielsku, a potem poproś o ocenę.",
+    "noProviderBody": "Ocena pisania korzysta z Twojego dostawcy AI. Pytanie i tekst są do niego wysyłane.",
+    "badOutputTitle": "Nie udało się odczytać oceny",
+    "overall": "Ocena ogólna",
+    "band": "Band {{band}}",
+    "estimate": "Szacunek AI, nie oficjalny wynik IELTS. Engclaw nie jest powiązany z IELTS.",
+    "figureNote": "Realizacja zadania jest oceniana na podstawie Twojego opisu ilustracji.",
+    "criteria": {
+      "taskResponse": "Odpowiedź na polecenie",
+      "taskAchievement": "Realizacja zadania",
+      "coherence": "Spójność i kohezja",
+      "lexical": "Słownictwo",
+      "grammar": "Zakres i poprawność gramatyki"
+    },
+    "strengths": "Mocne strony",
+    "improve": "Do poprawy",
+    "priorities": "Najpierw popracuj nad tym",
+    "corrections": "Poprawki",
+    "noCorrections": "Nie znaleziono błędów.",
+    "all": "Wszystkie",
+    "categories": {
+      "grammar": "Gramatyka",
+      "vocabulary": "Słownictwo",
+      "spelling": "Ortografia",
+      "punctuation": "Interpunkcja",
+      "cohesion": "Łączniki"
+    },
+    "improved": "Ulepszona wersja",
+    "writeImproved": "Napisz ulepszoną wersję",
+    "showChanges": "Pokaż zmiany",
+    "attempts": "Próby",
+    "attempt": "Próba {{number}}",
+    "compare": "Porównaj próby",
+    "history": "Moje teksty",
+    "historyEmpty": "Nic jeszcze nie zapisano.",
+    "untitled": "Bez tytułu",
+    "close": "Zamknij",
+    "delete": "Usuń",
+    "deleteOf": "Usuń: {{text}}",
+    "deleteTitle": "Usunąć ten tekst?",
+    "deleteBody": "Tekst i wszystkie oceny zostaną usunięte ze wszystkich synchronizowanych urządzeń."
   }
 }

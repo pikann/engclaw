@@ -313,7 +313,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Iegūst vārdu ilustrācijas vārdnīcā. Izslēdziet sadaļā Vispārīgi > Vārdnīcas ilustrācijas.",
       "llm": "Jūsu iestatītais MI nodrošinātājs",
-      "llmBody": "Sarunu ziņojumi tiek sūtīti jūsu iestatītajam MI sniedzējam. Tulkošana tam nosūta tekstu un kontekstu, ko palaižat, un neko pirms tam. Ja ieslēdzat tulkošanu Shadowing, tiek nosūtīti arī rādītie subtitri.",
+      "llmBody": "Sarunu ziņojumi tiek sūtīti jūsu iestatītajam MI sniedzējam. Tulkošana tam nosūta tekstu un kontekstu, ko palaižat, un neko pirms tam. Ja ieslēdzat tulkošanu Shadowing, tiek nosūtīti arī rādītie subtitri. Rakstīšanas atsauksmēm turp nosūta arī jautājumu un tekstu, un pēc pierakstīšanās saglabātie teksti tiek sinhronizēti.",
       "engclaw": "Engclaw konts",
       "engclawBody": "Tikai tad, ja pierakstāties. Sinhronizācija kontā glabā kartītes, vingrinājumu rezultātus un teikumus, spēles progresu, sarunas ar treneri, saglabātos tulkojumus un dažas preferences, bet ierakstus tikai tad, ja to ieslēdzat. Ar Engclaw AI sarunas teksts, izrunas kopsavilkums un tulkojamie teikumi nonāk Engclaw un Amazon Bedrock, kas var tos apstrādāt jebkurā savā reģionā; mēs glabājam tokenu skaitu, nekad tekstu.",
       "deleteTitle": "Kontrole ir jūsu rokās",
@@ -442,7 +442,8 @@
       "comingSoonBody": "Šī Engclaw daļa vēl nav pieejama.",
       "dev": "Izstrādātāju rīki",
       "modelsOutdated": "Pieejami modeļu atjauninājumi",
-      "translate": "Tulkošana"
+      "translate": "Tulkošana",
+      "writing": "Rakstīšana"
     },
     "models": {
       "intro": "Izrunai nepieciešami aptuveni {{size}} modeļu, kas glabājas šajā ierīcē. Jūsu skaņa nekad neatstāj datoru.",
@@ -724,7 +725,8 @@
         "dictionary": "Meklējiet vārdus un atkārtojiet savas kartītes.",
         "dictionaryZh": "Meklējiet ķīniešu vārdus un pinyin.",
         "flashcards": "Atkārtojiet vārdus, frāzes un idiomas pa kopām.",
-        "translate": "Tulkojiet vai labojiet ar savu MI pakalpojumu sniedzēju."
+        "translate": "Tulkojiet vai labojiet ar savu MI pakalpojumu sniedzēju.",
+        "writing": "Saņem atsauksmes par savu tekstu no sava MI pakalpojuma sniedzēja."
       },
       "notice": {
         "offline": "Jūs esat bezsaistē. YouTube videoklipiem un MI aģentam nepieciešams savienojums.",
@@ -1801,5 +1803,75 @@
       "offline": "Sinhronizācija bezsaistē",
       "error": "Sinhronizācijai nepieciešama uzmanība"
     }
+  },
+  "writing": {
+    "type": "Teksta veids",
+    "types": {
+      "task2": "IELTS eseja (Task 2)",
+      "general_task1": "IELTS General Training vēstule (Task 1)",
+      "academic_task1": "IELTS Academic pārskats (Task 1)",
+      "free": "Brīva rakstīšana"
+    },
+    "question": "Jautājums vai uzdevums",
+    "questionPlaceholder": "Ielīmē vai ieraksti jautājumu, uz kuru atbildi",
+    "topic": "Tēma (neobligāti)",
+    "suggest": "Ieteikt jautājumu",
+    "useSuggestion": "Izmantot šo jautājumu",
+    "keepMine": "Paturēt manējo",
+    "figure": "Ko rāda diagramma vai shēma",
+    "figureHint": "Lietotne nevar nolasīt attēlus, tāpēc apraksti attēlu šeit.",
+    "draft": "Tavs teksts",
+    "draftPlaceholder": "Raksti vai ielīmē šeit savu angļu tekstu",
+    "wordCount": "Vārdi: {{words}}",
+    "minimum": "vismaz {{words}}",
+    "tooShort": "Mazāk par {{words}} vārdiem. Eksāmenā par to atņem punktus.",
+    "tooLong": "Limits pārsniegts par {{over}} rakstzīmēm.",
+    "timer": "Sākt {{minutes}} minūšu taimeri",
+    "stopTimer": "Apturēt taimeri",
+    "timeUp": "Laiks beidzies",
+    "check": "Saņemt atsauksmes",
+    "newPiece": "Jauns teksts",
+    "emptyTitle": "Atsauksmes par tavu tekstu",
+    "emptyBody": "Raksti vai ielīmē savu angļu tekstu un tad palūdz atsauksmes.",
+    "noProviderBody": "Rakstīšanas atsauksmes izmanto tavu MI pakalpojuma sniedzēju. Jautājums un teksts tiek nosūtīts viņam.",
+    "badOutputTitle": "Atsauksmes neizdevās nolasīt",
+    "overall": "Kopējā atzīme",
+    "band": "Band {{band}}",
+    "estimate": "MI novērtējums, nevis oficiāls IELTS rezultāts. Engclaw nav saistīts ar IELTS.",
+    "figureNote": "Uzdevuma izpildi vērtē pēc tava attēla apraksta.",
+    "criteria": {
+      "taskResponse": "Atbilde uz uzdevumu",
+      "taskAchievement": "Uzdevuma izpilde",
+      "coherence": "Saskanība un sasaiste",
+      "lexical": "Vārdu krājums",
+      "grammar": "Gramatikas daudzveidība un precizitāte"
+    },
+    "strengths": "Stiprās puses",
+    "improve": "Ko uzlabot",
+    "priorities": "Vispirms strādā pie šī",
+    "corrections": "Labojumi",
+    "noCorrections": "Kļūdas netika atrastas.",
+    "all": "Visi",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Vārdu krājums",
+      "spelling": "Pareizrakstība",
+      "punctuation": "Interpunkcija",
+      "cohesion": "Saistvārdi"
+    },
+    "improved": "Uzlabotā versija",
+    "writeImproved": "Uzrakstīt uzlabotu versiju",
+    "showChanges": "Rādīt izmaiņas",
+    "attempts": "Mēģinājumi",
+    "attempt": "Mēģinājums {{number}}",
+    "compare": "Salīdzināt mēģinājumus",
+    "history": "Mani teksti",
+    "historyEmpty": "Vēl nekas nav saglabāts.",
+    "untitled": "Bez nosaukuma",
+    "close": "Aizvērt",
+    "delete": "Dzēst",
+    "deleteOf": "Dzēst: {{text}}",
+    "deleteTitle": "Dzēst šo tekstu?",
+    "deleteBody": "Teksts un visas atsauksmes tiek noņemtas no visām sinhronizētajām ierīcēm."
   }
 }

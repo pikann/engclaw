@@ -28,6 +28,7 @@ import { registerLlmHandlers } from './llm/register'
 import { registerEngclawHandlers } from './engclaw/register'
 import { registerSync } from './sync/register'
 import { registerTranslateHandlers } from './translate-ipc'
+import { registerWritingHandlers } from './writing-ipc'
 import { registerAgentHandlers } from './agent/register'
 import { UtilityClient } from './utility-client'
 import { loadLanguage, saveLanguage } from './settings'
@@ -284,6 +285,7 @@ void app.whenReady().then(async () => {
   registerPlayerHandlers()
   registerGameHandlers(store.game)
   const translate = registerTranslateHandlers(providerConfig, store, () => language)
+  registerWritingHandlers(providerConfig, store, () => language)
   registerSoundHandlers(store.sounds)
   registerDeckHandlers(store, openDictionary, {
     writer: new ExampleWriter({

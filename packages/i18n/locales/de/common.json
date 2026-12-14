@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Ruft Wortillustrationen für das Wörterbuch ab. Unter Allgemein > Wörterbuch-Illustrationen kannst du dies ausschalten.",
       "llm": "KI-Anbieter, den du einrichtest",
-      "llmBody": "Nachrichten aus Gesprächen gehen an den KI-Anbieter, den du einrichtest. Übersetzen sendet Text und Kontext, die du ausführst, an diesen Anbieter – und nichts, bevor du sie ausführst. Wenn du die Übersetzung im Shadowing aktivierst, wird auch der angezeigte Untertiteltext dorthin gesendet.",
+      "llmBody": "Nachrichten aus Gesprächen gehen an den KI-Anbieter, den du einrichtest. Übersetzen sendet Text und Kontext, die du ausführst, an diesen Anbieter – und nichts, bevor du sie ausführst. Wenn du die Übersetzung im Shadowing aktivierst, wird auch der angezeigte Untertiteltext dorthin gesendet. Das Schreibfeedback sendet auch die Frage und deinen Text dorthin, und mit Anmeldung werden deine gespeicherten Texte synchronisiert.",
       "engclaw": "Engclaw-Konto",
       "engclawBody": "Nur wenn du dich anmeldest. Die Synchronisierung speichert Karteikarten, Übungsergebnisse und -sätze, Spielfortschritt, Gespräche mit dem Coach, gespeicherte Übersetzungen und einige Einstellungen in deinem Konto, Aufnahmen nur, wenn du das einschaltest. Mit Engclaw AI gehen Gesprächstext, Aussprache-Zusammenfassung und zu übersetzende Sätze an Engclaw und Amazon Bedrock, das sie in jeder seiner Regionen verarbeiten kann; wir speichern Token-Zahlen, niemals den Text.",
       "deleteTitle": "Du hast die Kontrolle",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Dieser Teil von Engclaw ist noch nicht verfügbar.",
       "dev": "Entwicklerwerkzeuge",
       "modelsOutdated": "Modell-Updates verfügbar",
-      "translate": "Übersetzen"
+      "translate": "Übersetzen",
+      "writing": "Schreiben"
     },
     "models": {
       "intro": "Für die Aussprache werden etwa {{size}} an Modellen benötigt, die auf diesem Gerät gespeichert werden. Dein Audio verlässt nie deinen Computer.",
@@ -719,7 +720,8 @@
         "dictionary": "Schlage Wörter nach und wiederhole deine Karteikarten.",
         "dictionaryZh": "Schlage chinesische Wörter und Pinyin nach.",
         "flashcards": "Wörter, Wendungen und Redewendungen in Sets wiederholen.",
-        "translate": "Mit deinem KI-Anbieter übersetzen oder korrigieren."
+        "translate": "Mit deinem KI-Anbieter übersetzen oder korrigieren.",
+        "writing": "Rückmeldung zu deinem Text von deinem KI-Anbieter."
       },
       "notice": {
         "offline": "Du bist offline. YouTube-Videos und der KI-Agent benötigen eine Verbindung.",
@@ -1772,5 +1774,75 @@
       "offline": "Sync offline",
       "error": "Sync braucht Aufmerksamkeit"
     }
+  },
+  "writing": {
+    "type": "Textsorte",
+    "types": {
+      "task2": "IELTS-Essay (Task 2)",
+      "general_task1": "IELTS-Brief, General Training (Task 1)",
+      "academic_task1": "IELTS-Bericht, Academic (Task 1)",
+      "free": "Freies Schreiben"
+    },
+    "question": "Frage oder Aufgabe",
+    "questionPlaceholder": "Füge die Frage ein, die du beantwortest, oder tippe sie",
+    "topic": "Thema (optional)",
+    "suggest": "Frage vorschlagen",
+    "useSuggestion": "Diese Frage verwenden",
+    "keepMine": "Meine behalten",
+    "figure": "Was das Diagramm oder Schaubild zeigt",
+    "figureHint": "Die App kann keine Bilder lesen. Beschreibe die Abbildung hier.",
+    "draft": "Dein Text",
+    "draftPlaceholder": "Schreibe hier auf Englisch oder füge deinen Text ein",
+    "wordCount": "Wörter: {{words}}",
+    "minimum": "mindestens {{words}}",
+    "tooShort": "Unter {{words}} Wörtern. In der Prüfung gibt das Punktabzug.",
+    "tooLong": "{{over}} Zeichen über dem Limit.",
+    "timer": "{{minutes}}-Minuten-Timer starten",
+    "stopTimer": "Timer stoppen",
+    "timeUp": "Die Zeit ist um",
+    "check": "Feedback holen",
+    "newPiece": "Neuer Text",
+    "emptyTitle": "Feedback zu deinem Text",
+    "emptyBody": "Schreibe oder füge deinen englischen Text ein und fordere dann Feedback an.",
+    "noProviderBody": "Das Schreibfeedback nutzt deinen KI-Anbieter. Frage und Text werden an ihn gesendet.",
+    "badOutputTitle": "Das Feedback konnte nicht gelesen werden",
+    "overall": "Gesamtband",
+    "band": "Band {{band}}",
+    "estimate": "Eine KI-Schätzung, kein offizielles IELTS-Ergebnis. Engclaw steht in keiner Verbindung zu IELTS.",
+    "figureNote": "Task Achievement wird anhand deiner Beschreibung der Abbildung bewertet.",
+    "criteria": {
+      "taskResponse": "Eingehen auf die Aufgabe",
+      "taskAchievement": "Erfüllung der Aufgabe",
+      "coherence": "Kohärenz und Kohäsion",
+      "lexical": "Wortschatz",
+      "grammar": "Vielfalt und Korrektheit der Grammatik"
+    },
+    "strengths": "Stärken",
+    "improve": "Zu verbessern",
+    "priorities": "Daran zuerst arbeiten",
+    "corrections": "Korrekturen",
+    "noCorrections": "Keine Fehler gefunden.",
+    "all": "Alle",
+    "categories": {
+      "grammar": "Grammatik",
+      "vocabulary": "Wortschatz",
+      "spelling": "Rechtschreibung",
+      "punctuation": "Zeichensetzung",
+      "cohesion": "Verknüpfung"
+    },
+    "improved": "Verbesserte Fassung",
+    "writeImproved": "Verbesserte Fassung schreiben",
+    "showChanges": "Änderungen anzeigen",
+    "attempts": "Versuche",
+    "attempt": "Versuch {{number}}",
+    "compare": "Versuche vergleichen",
+    "history": "Meine Texte",
+    "historyEmpty": "Noch nichts gespeichert.",
+    "untitled": "Ohne Titel",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "deleteOf": "Löschen: {{text}}",
+    "deleteTitle": "Diesen Text löschen?",
+    "deleteBody": "Der Text und das gesamte Feedback werden von allen synchronisierten Geräten entfernt."
   }
 }

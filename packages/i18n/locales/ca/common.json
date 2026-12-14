@@ -313,7 +313,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Obté les il·lustracions de paraules del diccionari. Desactiveu-ho a General > Il·lustracions del diccionari.",
       "llm": "Proveïdor d'IA que configureu",
-      "llmBody": "Els missatges de conversa van al proveïdor d’IA que configuris. Tradueix hi envia el text i el context que executis, i res abans. Si actives la traducció a Shadowing, també s’hi envia el subtítol mostrat.",
+      "llmBody": "Els missatges de conversa van al proveïdor d’IA que configuris. Tradueix hi envia el text i el context que executis, i res abans. Si actives la traducció a Shadowing, també s’hi envia el subtítol mostrat. Els comentaris de redacció també hi envien la pregunta i el text, i en iniciar la sessió se sincronitzen els textos desats.",
       "engclaw": "Compte d'Engclaw",
       "engclawBody": "Només si inicies la sessió. La sincronització desa al teu compte les targetes, els resultats i les frases practicades, el progrés del joc, les converses amb l'entrenador, les traduccions desades i algunes preferències, i els enregistraments només si ho actives. Amb Engclaw AI, el text de la conversa, el resum de la pronúncia i les frases per traduir van a Engclaw i a Amazon Bedrock, que pot processar-los en qualsevol de les seves regions; desem el recompte de tokens, mai el text.",
       "deleteTitle": "El control és vostre",
@@ -442,7 +442,8 @@
       "comingSoonBody": "Aquesta part d'Engclaw encara no està disponible.",
       "dev": "Eines per a desenvolupadors",
       "modelsOutdated": "Hi ha actualitzacions de models",
-      "translate": "Tradueix"
+      "translate": "Tradueix",
+      "writing": "Redacció"
     },
     "models": {
       "intro": "La pronunciació requereix uns {{size}} de models desats en aquest dispositiu. El vostre so no surt mai de l'ordinador.",
@@ -724,7 +725,8 @@
         "dictionary": "Cerqueu paraules i repasseu les targetes.",
         "dictionaryZh": "Cerqueu paraules xineses i pinyin.",
         "flashcards": "Repasseu paraules, expressions i frases fetes per conjunts.",
-        "translate": "Tradueix o corregeix amb el teu proveïdor d’IA."
+        "translate": "Tradueix o corregeix amb el teu proveïdor d’IA.",
+        "writing": "Rep comentaris sobre els teus textos del teu proveïdor d’IA."
       },
       "notice": {
         "offline": "Esteu sense connexió. Els vídeos de YouTube i l'agent d'IA requereixen connexió.",
@@ -1801,5 +1803,75 @@
       "offline": "Sincronització sense connexió",
       "error": "La sincronització necessita atenció"
     }
+  },
+  "writing": {
+    "type": "Tipus de text",
+    "types": {
+      "task2": "Redacció IELTS (tasca 2)",
+      "general_task1": "Carta IELTS General Training (tasca 1)",
+      "academic_task1": "Informe IELTS Academic (tasca 1)",
+      "free": "Escriptura lliure"
+    },
+    "question": "Pregunta o tasca",
+    "questionPlaceholder": "Enganxa o escriu la pregunta que respons",
+    "topic": "Tema (opcional)",
+    "suggest": "Suggereix una pregunta",
+    "useSuggestion": "Fes servir aquesta pregunta",
+    "keepMine": "Conserva la meva",
+    "figure": "Què mostra el gràfic o diagrama",
+    "figureHint": "L’aplicació no llegeix imatges; descriu la figura aquí.",
+    "draft": "El teu text",
+    "draftPlaceholder": "Escriu o enganxa aquí el teu anglès",
+    "wordCount": "Paraules: {{words}}",
+    "minimum": "almenys {{words}}",
+    "tooShort": "Menys de {{words}} paraules. A l’examen això resta punts.",
+    "tooLong": "Superes el límit en {{over}} caràcters.",
+    "timer": "Inicia un temporitzador de {{minutes}} minuts",
+    "stopTimer": "Atura el temporitzador",
+    "timeUp": "S’ha acabat el temps",
+    "check": "Demana comentaris",
+    "newPiece": "Text nou",
+    "emptyTitle": "Comentaris sobre el teu text",
+    "emptyBody": "Escriu o enganxa el teu anglès i demana comentaris.",
+    "noProviderBody": "Els comentaris de redacció fan servir el teu proveïdor d’IA. La pregunta i el text s’hi envien.",
+    "badOutputTitle": "No s’han pogut llegir els comentaris",
+    "overall": "Banda global",
+    "band": "Banda {{band}}",
+    "estimate": "Una estimació de la IA, no una puntuació oficial d’IELTS. Engclaw no està afiliat a IELTS.",
+    "figureNote": "L’assoliment de la tasca s’avalua segons la teva descripció de la figura.",
+    "criteria": {
+      "taskResponse": "Resposta a la tasca",
+      "taskAchievement": "Assoliment de la tasca",
+      "coherence": "Coherència i cohesió",
+      "lexical": "Vocabulari",
+      "grammar": "Varietat i correcció gramatical"
+    },
+    "strengths": "Punts forts",
+    "improve": "A millorar",
+    "priorities": "Treballa primer en això",
+    "corrections": "Correccions",
+    "noCorrections": "No s’ha trobat cap error.",
+    "all": "Tot",
+    "categories": {
+      "grammar": "Gramàtica",
+      "vocabulary": "Vocabulari",
+      "spelling": "Ortografia",
+      "punctuation": "Puntuació",
+      "cohesion": "Connectors"
+    },
+    "improved": "Versió millorada",
+    "writeImproved": "Escriu una versió millorada",
+    "showChanges": "Mostra els canvis",
+    "attempts": "Intents",
+    "attempt": "Intent {{number}}",
+    "compare": "Compara els intents",
+    "history": "Els meus textos",
+    "historyEmpty": "Encara no hi ha res desat.",
+    "untitled": "Sense títol",
+    "close": "Tanca",
+    "delete": "Suprimeix",
+    "deleteOf": "Suprimeix: {{text}}",
+    "deleteTitle": "Vols suprimir aquest text?",
+    "deleteBody": "El text i tots els comentaris se suprimeixen de tots els dispositius sincronitzats."
   }
 }

@@ -18,7 +18,7 @@ Nothing is downloaded unless you press the button that says how much. If you upg
 
 ![Home with one card per feature](media/home.png)
 
-Home has one card per feature: Practice, Shadowing, Dictation, Converse, Game, IPA learning, Translate, Dictionary and Flashcards (Mandarin learners see the ones that support Chinese). The Flashcards card shows how many cards are due. Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse and Translate cards say they need one.
+Home has one card per feature: Practice, Shadowing, Dictation, Converse, Game, IPA learning, Translate, Writing, Dictionary and Flashcards (Mandarin learners see the ones that support Chinese). The Flashcards card shows how many cards are due. Select a card to open it. At most one notice appears above them, only when something needs doing: you are offline, models are downloading, missing or outdated. Without an AI provider the Converse, Translate and Writing cards say they need one.
 
 ## First run: download the models
 
@@ -181,6 +181,19 @@ On from the start: the tray icon, the shortcut, the floating button and starting
 
 Platform limits: macOS cannot tell an app that another one already uses a shortcut, so press it once to check. On Linux under Wayland there is no floating button, and the global shortcut depends on your desktop. A desktop without a tray (GNOME without a tray extension) cannot turn quick access on. These Windows and Linux limits come from the platform documentation and have not yet been verified on real machines.
 
+## Writing (optional)
+
+Writing gives IELTS-style feedback on English you write. It works with the AI provider you set up in **Settings → AI provider**, and is shown while you are learning English.
+
+1. Open **Writing** and choose the type: an IELTS Task 2 essay, a General Training Task 1 letter, an Academic Task 1 report, or free writing.
+2. Type or paste the question, or press **Suggest a question** (Task 2 and letters). The app cannot read images, so for an Academic report describe what the chart shows.
+3. Write. The draft is saved as you type, the words are counted against the minimum, and you can start the exam timer.
+4. Press **Get feedback**, or Ctrl/⌘ + Enter.
+
+You get a band from 0 to 9 for each of the four criteria with strengths and things to improve, an overall band, the mistakes marked in your text with a correction and a reason, and what to work on first. Free writing is corrected without a band. **Write an improved version** rewrites your text at a slightly higher level and shows what changed. Check the same piece again after revising it to compare attempts; **My writing** lists every saved piece.
+
+The bands are an AI estimate, not an official IELTS score, and they depend on the model you use. Engclaw is not affiliated with IELTS. One check takes up to 6,000 characters. The question and your text are sent to your AI provider.
+
 ## Converse (optional)
 
 Converse is a speaking-practice chat with an AI agent. It needs a provider you set up in **Settings → AI provider**: an OpenAI-compatible API (OpenAI, Gemini, OpenRouter) or a local server such as Ollama or LM Studio. Converse sends your conversation text, your messages for grammar feedback, and short pronunciation summaries to that provider: for a spoken message, the score, up to three words with a sound to work on (how the word should sound, how to make that sound and what was heard), and your pace and intonation. If you turn on **Translation** in Shadowing, the provider also receives the displayed subtitle text. Your audio stays on your device. API keys are stored encrypted on your device. Without a provider the rest of the app works normally.
@@ -220,10 +233,10 @@ Each check is one more request to your AI provider (and counts toward an Engclaw
 - **Quick access**: the tray, shortcut, floating button and starting at login.
 - **AI models**: model status, sizes, folder.
 - **Dictionaries**: your dictionaries, downloads and import.
-- **AI provider**: provider setup for Converse, Translate, Shadowing translation, and AI examples and sets in Flashcards.
+- **AI provider**: provider setup for Converse, Translate, Writing, Shadowing translation, and AI examples and sets in Flashcards.
 - **Privacy**: what stays on your device and the only connections the app makes.
 - **Licenses**: third-party notices.
-- **Delete all data** removes history, translations, recordings and preferences. Downloaded models are kept.
+- **Delete all data** removes history, translations, writing, recordings and preferences. Downloaded models are kept.
 
 ## Troubleshooting
 

@@ -317,7 +317,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Načíta ilustrácie slov v slovníku. Vypnete v časti Všeobecné > Ilustrácie v slovníku.",
       "llm": "Poskytovateľ AI, ktorého nastavíte",
-      "llmBody": "Správy z konverzácií sa posielajú poskytovateľovi AI, ktorého nastavíte. Preklad mu posiela text a kontext, ktoré spustíte, a nič predtým. Ak zapnete preklad v Shadowingu, posielajú sa aj zobrazené titulky.",
+      "llmBody": "Správy z konverzácií sa posielajú poskytovateľovi AI, ktorého nastavíte. Preklad mu posiela text a kontext, ktoré spustíte, a nič predtým. Ak zapnete preklad v Shadowingu, posielajú sa aj zobrazené titulky. Spätná väzba k písaniu tam tiež posiela otázku a váš text a po prihlásení sa uložené texty synchronizujú.",
       "engclaw": "Účet Engclaw",
       "engclawBody": "Len ak sa prihlásite. Synchronizácia uchováva v účte kartičky, výsledky a vety z precvičovania, postup v hre, konverzácie s trénerom, uložené preklady a niekoľko predvolieb; nahrávky len ak to zapnete. S Engclaw AI sa text konverzácie, súhrn výslovnosti a vety na preklad posielajú do Engclaw a Amazon Bedrock, ktorý ich môže spracovať v ktoromkoľvek svojom regióne; ukladáme počty tokenov, nikdy text.",
       "deleteTitle": "Máte to vo svojich rukách",
@@ -446,7 +446,8 @@
       "comingSoonBody": "Táto časť Engclaw zatiaľ nie je k dispozícii.",
       "dev": "Nástroje pre vývojárov",
       "modelsOutdated": "K dispozícii sú aktualizácie modelov",
-      "translate": "Preklad"
+      "translate": "Preklad",
+      "writing": "Písanie"
     },
     "models": {
       "intro": "Výslovnosť vyžaduje približne {{size}} modelov uložených v tomto zariadení. Váš zvuk počítač nikdy neopustí.",
@@ -729,7 +730,8 @@
         "dictionary": "Vyhľadávajte slová a opakujte svoje karty.",
         "dictionaryZh": "Vyhľadávajte čínske slová a pinyin.",
         "flashcards": "Opakujte slová, frázy a idiómy po sadách.",
-        "translate": "Prekladajte alebo opravujte pomocou svojho poskytovateľa AI."
+        "translate": "Prekladajte alebo opravujte pomocou svojho poskytovateľa AI.",
+        "writing": "Získajte spätnú väzbu k textu od svojho poskytovateľa AI."
       },
       "notice": {
         "offline": "Ste offline. Videá z YouTube a agent AI vyžadujú pripojenie.",
@@ -1830,5 +1832,75 @@
       "offline": "Synchronizácia offline",
       "error": "Synchronizácia vyžaduje pozornosť"
     }
+  },
+  "writing": {
+    "type": "Typ textu",
+    "types": {
+      "task2": "Esej IELTS (Task 2)",
+      "general_task1": "List IELTS General Training (Task 1)",
+      "academic_task1": "Správa IELTS Academic (Task 1)",
+      "free": "Voľné písanie"
+    },
+    "question": "Otázka alebo zadanie",
+    "questionPlaceholder": "Vložte alebo napíšte otázku, na ktorú odpovedáte",
+    "topic": "Téma (nepovinné)",
+    "suggest": "Navrhnúť otázku",
+    "useSuggestion": "Použiť túto otázku",
+    "keepMine": "Ponechať moju",
+    "figure": "Čo ukazuje graf alebo schéma",
+    "figureHint": "Aplikácia nevie čítať obrázky, opíšte ich teda tu.",
+    "draft": "Váš text",
+    "draftPlaceholder": "Napíšte alebo sem vložte svoj anglický text",
+    "wordCount": "Slová: {{words}}",
+    "minimum": "aspoň {{words}}",
+    "tooShort": "Menej ako {{words}} slov. Na skúške za to stratíte body.",
+    "tooLong": "Limit prekročený o {{over}} znakov.",
+    "timer": "Spustiť časovač na {{minutes}} minút",
+    "stopTimer": "Zastaviť časovač",
+    "timeUp": "Čas vypršal",
+    "check": "Získať spätnú väzbu",
+    "newPiece": "Nový text",
+    "emptyTitle": "Spätná väzba k vášmu textu",
+    "emptyBody": "Napíšte alebo vložte anglický text a požiadajte o spätnú väzbu.",
+    "noProviderBody": "Spätná väzba k písaniu používa vášho poskytovateľa AI. Otázka a text sa mu odosielajú.",
+    "badOutputTitle": "Spätnú väzbu sa nepodarilo prečítať",
+    "overall": "Celkové skóre",
+    "band": "Band {{band}}",
+    "estimate": "Odhad AI, nie oficiálny výsledok IELTS. Engclaw nie je s IELTS nijako spojený.",
+    "figureNote": "Splnenie úlohy sa hodnotí podľa vášho opisu obrázka.",
+    "criteria": {
+      "taskResponse": "Odpoveď na zadanie",
+      "taskAchievement": "Splnenie úlohy",
+      "coherence": "Súdržnosť a nadväznosť",
+      "lexical": "Slovná zásoba",
+      "grammar": "Rozsah a správnosť gramatiky"
+    },
+    "strengths": "Silné stránky",
+    "improve": "Čo zlepšiť",
+    "priorities": "Najprv pracujte na tomto",
+    "corrections": "Opravy",
+    "noCorrections": "Nenašli sa žiadne chyby.",
+    "all": "Všetko",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Slovná zásoba",
+      "spelling": "Pravopis",
+      "punctuation": "Interpunkcia",
+      "cohesion": "Spájacie výrazy"
+    },
+    "improved": "Vylepšená verzia",
+    "writeImproved": "Napísať vylepšenú verziu",
+    "showChanges": "Zobraziť zmeny",
+    "attempts": "Pokusy",
+    "attempt": "Pokus {{number}}",
+    "compare": "Porovnať pokusy",
+    "history": "Moje texty",
+    "historyEmpty": "Zatiaľ nič nie je uložené.",
+    "untitled": "Bez názvu",
+    "close": "Zavrieť",
+    "delete": "Odstrániť",
+    "deleteOf": "Odstrániť: {{text}}",
+    "deleteTitle": "Odstrániť tento text?",
+    "deleteBody": "Text aj všetka spätná väzba sa odstránia zo všetkých synchronizovaných zariadení."
   }
 }

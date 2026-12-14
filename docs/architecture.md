@@ -13,7 +13,7 @@ Renderer (React, sandboxed)  <-- typed IPC via preload -->  Main process (Node)
 
 - **Renderer** (`apps/desktop/src/renderer`): React UI, audio capture and playback, i18n. No Node access. Loaded from a custom `app://` protocol, with a strict CSP.
 - **Preload** (`apps/desktop/src/preload`): the small typed API exposed with `contextBridge`.
-- **Main** (`apps/desktop/src/main`): app lifecycle, windows, IPC handlers, model downloads, YouTube access, SQLite storage (history, dictionary, flashcards and their sets, game, per-set game and IPA learning progress), the AI provider/agent (Converse, Translate and its analysis, flashcard examples and AI-made sets), auto-update.
+- **Main** (`apps/desktop/src/main`): app lifecycle, windows, IPC handlers, model downloads, YouTube access, SQLite storage (history, dictionary, flashcards and their sets, game, per-set game and IPA learning progress), the AI provider/agent (Converse, Translate and its analysis, Writing feedback, flashcard examples and AI-made sets), auto-update.
 - **Utility process** (`apps/desktop/src/utility`): runs `onnxruntime-node` (WebGPU with CPU fallback), the model adapter, Moonshine transcription (split at pauses by the Silero speech detector), the bundled `espeak-ng` phonemizer, Kokoro text-to-speech, SwiftF0 pitch tracking, and the scoring pipeline.
 
 Audio flow: the renderer records, resamples to 16 kHz mono, and sends the buffer over IPC to the utility process, which returns a JSON analysis.

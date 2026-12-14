@@ -305,7 +305,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Mengambil ilustrasi perkataan kamus. Matikan di Umum > Ilustrasi kamus.",
       "llm": "Pembekal AI yang anda sediakan",
-      "llmBody": "Mesej perbualan dihantar kepada pembekal AI yang anda tetapkan. Terjemah menghantar teks dan konteks yang anda jalankan kepada pembekal itu, dan tiada apa-apa sebelum itu. Jika terjemahan Shadowing dihidupkan, sari kata yang dipaparkan turut dihantar.",
+      "llmBody": "Mesej perbualan dihantar kepada pembekal AI yang anda tetapkan. Terjemah menghantar teks dan konteks yang anda jalankan kepada pembekal itu, dan tiada apa-apa sebelum itu. Jika terjemahan Shadowing dihidupkan, sari kata yang dipaparkan turut dihantar. Maklum balas penulisan turut menghantar soalan dan teks anda ke sana, dan apabila log masuk, penulisan yang disimpan disegerakkan.",
       "engclaw": "Akaun Engclaw",
       "engclawBody": "Hanya jika anda log masuk. Penyegerakan menyimpan kad, keputusan dan ayat latihan, kemajuan permainan, perbualan dengan jurulatih, terjemahan tersimpan dan beberapa keutamaan dalam akaun anda, serta rakaman hanya jika anda menghidupkannya. Dengan Engclaw AI, teks perbualan, ringkasan sebutan dan ayat untuk diterjemah dihantar ke Engclaw dan Amazon Bedrock, yang mungkin memprosesnya di mana-mana wilayahnya; kami menyimpan bilangan token, tidak sekali-kali teksnya.",
       "deleteTitle": "Anda yang mengawal",
@@ -434,7 +434,8 @@
       "comingSoonBody": "Bahagian Engclaw ini belum tersedia.",
       "dev": "Alat pembangun",
       "modelsOutdated": "Kemas kini model tersedia",
-      "translate": "Terjemah"
+      "translate": "Terjemah",
+      "writing": "Penulisan"
     },
     "models": {
       "intro": "Sebutan memerlukan kira-kira {{size}} model, disimpan pada peranti ini. Audio anda tidak pernah meninggalkan komputer.",
@@ -714,7 +715,8 @@
         "dictionary": "Cari perkataan dan ulang kaji kad anda.",
         "dictionaryZh": "Cari perkataan Cina dan pinyin.",
         "flashcards": "Ulang kaji perkataan, frasa dan simpulan bahasa mengikut set.",
-        "translate": "Terjemah atau betulkan dengan pembekal AI anda."
+        "translate": "Terjemah atau betulkan dengan pembekal AI anda.",
+        "writing": "Dapatkan maklum balas tentang penulisan anda daripada penyedia AI anda."
       },
       "notice": {
         "offline": "Anda luar talian. Video YouTube dan ejen AI memerlukan sambungan.",
@@ -1743,5 +1745,75 @@
       "offline": "Penyegerakan luar talian",
       "error": "Penyegerakan perlu perhatian"
     }
+  },
+  "writing": {
+    "type": "Jenis penulisan",
+    "types": {
+      "task2": "Esei IELTS Task 2",
+      "general_task1": "Surat IELTS General Training (Task 1)",
+      "academic_task1": "Laporan IELTS Academic (Task 1)",
+      "free": "Penulisan bebas"
+    },
+    "question": "Soalan atau tugasan",
+    "questionPlaceholder": "Tampal atau taip soalan yang anda jawab",
+    "topic": "Topik (pilihan)",
+    "suggest": "Cadangkan soalan",
+    "useSuggestion": "Guna soalan ini",
+    "keepMine": "Kekalkan yang saya",
+    "figure": "Apa yang ditunjukkan carta atau rajah",
+    "figureHint": "Aplikasi tidak dapat membaca imej, jadi terangkan rajah di sini.",
+    "draft": "Penulisan anda",
+    "draftPlaceholder": "Tulis atau tampal bahasa Inggeris anda di sini",
+    "wordCount": "Bilangan perkataan: {{words}}",
+    "minimum": "sekurang-kurangnya {{words}}",
+    "tooShort": "Kurang daripada {{words}} perkataan. Dalam peperiksaan, markah akan ditolak.",
+    "tooLong": "Melebihi had sebanyak {{over}} aksara.",
+    "timer": "Mulakan pemasa {{minutes}} minit",
+    "stopTimer": "Hentikan pemasa",
+    "timeUp": "Masa tamat",
+    "check": "Dapatkan maklum balas",
+    "newPiece": "Karya baharu",
+    "emptyTitle": "Maklum balas tentang penulisan anda",
+    "emptyBody": "Tulis atau tampal bahasa Inggeris anda, kemudian minta maklum balas.",
+    "noProviderBody": "Maklum balas penulisan menggunakan penyedia AI anda. Soalan dan penulisan anda dihantar kepadanya.",
+    "badOutputTitle": "Maklum balas tidak dapat dibaca",
+    "overall": "Band keseluruhan",
+    "band": "Band {{band}}",
+    "estimate": "Anggaran AI, bukan skor IELTS rasmi. Engclaw tidak bergabung dengan IELTS.",
+    "figureNote": "Task Achievement dinilai berdasarkan huraian anda tentang rajah.",
+    "criteria": {
+      "taskResponse": "Respons terhadap tugasan",
+      "taskAchievement": "Pencapaian tugasan",
+      "coherence": "Koheren dan kohesi",
+      "lexical": "Kosa kata",
+      "grammar": "Kepelbagaian dan ketepatan tatabahasa"
+    },
+    "strengths": "Kekuatan",
+    "improve": "Perlu diperbaiki",
+    "priorities": "Utamakan perkara ini",
+    "corrections": "Pembetulan",
+    "noCorrections": "Tiada kesilapan ditemui.",
+    "all": "Semua",
+    "categories": {
+      "grammar": "Tatabahasa",
+      "vocabulary": "Kosa kata",
+      "spelling": "Ejaan",
+      "punctuation": "Tanda baca",
+      "cohesion": "Penanda wacana"
+    },
+    "improved": "Versi yang dipertingkat",
+    "writeImproved": "Tulis versi yang dipertingkat",
+    "showChanges": "Tunjukkan perubahan",
+    "attempts": "Percubaan",
+    "attempt": "Percubaan {{number}}",
+    "compare": "Bandingkan percubaan",
+    "history": "Penulisan saya",
+    "historyEmpty": "Belum ada yang disimpan.",
+    "untitled": "Tanpa tajuk",
+    "close": "Tutup",
+    "delete": "Padam",
+    "deleteOf": "Padam: {{text}}",
+    "deleteTitle": "Padam karya ini?",
+    "deleteBody": "Teks dan semua maklum balasnya dipadam daripada setiap peranti yang anda segerakkan."
   }
 }

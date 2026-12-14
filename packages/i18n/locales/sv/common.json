@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Hämtar ordillustrationer i ordboken. Stäng av under Allmänt > Ordboksillustrationer.",
       "llm": "AI-leverantör som du konfigurerar",
-      "llmBody": "Samtalsmeddelanden går till den AI-leverantör du ställer in. Översätt skickar texten och sammanhanget du kör till den leverantören, och inget innan dess. Slår du på översättning i Shadowing skickas även den visade undertexten.",
+      "llmBody": "Samtalsmeddelanden går till den AI-leverantör du ställer in. Översätt skickar texten och sammanhanget du kör till den leverantören, och inget innan dess. Slår du på översättning i Shadowing skickas även den visade undertexten. Skrivåterkopplingen skickar också frågan och din text dit, och när du loggar in synkroniseras dina sparade texter.",
       "engclaw": "Engclaw-konto",
       "engclawBody": "Bara om du loggar in. Synkroniseringen sparar kort, övningsresultat och meningar, spelframsteg, samtal med coachen, sparade översättningar och några inställningar i ditt konto, och inspelningar bara om du slår på det. Med Engclaw AI skickas samtalstext, uttalssammanfattning och meningar att översätta till Engclaw och Amazon Bedrock, som kan behandla dem i vilken som helst av sina regioner; vi sparar antal tokens, aldrig texten.",
       "deleteTitle": "Du har kontrollen",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Den här delen av Engclaw är inte tillgänglig än.",
       "dev": "Utvecklarverktyg",
       "modelsOutdated": "Modelluppdateringar tillgängliga",
-      "translate": "Översätt"
+      "translate": "Översätt",
+      "writing": "Skrivande"
     },
     "models": {
       "intro": "Uttal kräver cirka {{size}} modeller som lagras på den här enheten. Ditt ljud lämnar aldrig datorn.",
@@ -719,7 +720,8 @@
         "dictionary": "Slå upp ord och repetera dina kort.",
         "dictionaryZh": "Slå upp kinesiska ord och pinyin.",
         "flashcards": "Repetera ord, fraser och idiom i samlingar.",
-        "translate": "Översätt eller rätta med din AI-leverantör."
+        "translate": "Översätt eller rätta med din AI-leverantör.",
+        "writing": "Få återkoppling på din text från din AI-leverantör."
       },
       "notice": {
         "offline": "Du är offline. YouTube-videor och AI-agenten kräver en anslutning.",
@@ -1772,5 +1774,75 @@
       "offline": "Synkning offline",
       "error": "Synkningen behöver uppmärksamhet"
     }
+  },
+  "writing": {
+    "type": "Texttyp",
+    "types": {
+      "task2": "IELTS-uppsats (Task 2)",
+      "general_task1": "IELTS-brev, General Training (Task 1)",
+      "academic_task1": "IELTS-rapport, Academic (Task 1)",
+      "free": "Fritt skrivande"
+    },
+    "question": "Fråga eller uppgift",
+    "questionPlaceholder": "Klistra in eller skriv frågan du besvarar",
+    "topic": "Ämne (valfritt)",
+    "suggest": "Föreslå en fråga",
+    "useSuggestion": "Använd den här frågan",
+    "keepMine": "Behåll min",
+    "figure": "Vad diagrammet eller figuren visar",
+    "figureHint": "Appen kan inte läsa bilder, så beskriv figuren här.",
+    "draft": "Din text",
+    "draftPlaceholder": "Skriv eller klistra in din engelska här",
+    "wordCount": "Ord: {{words}}",
+    "minimum": "minst {{words}}",
+    "tooShort": "Under {{words}} ord. På provet ger det poängavdrag.",
+    "tooLong": "{{over}} tecken över gränsen.",
+    "timer": "Starta timer på {{minutes}} minuter",
+    "stopTimer": "Stoppa timern",
+    "timeUp": "Tiden är ute",
+    "check": "Få återkoppling",
+    "newPiece": "Ny text",
+    "emptyTitle": "Återkoppling på din text",
+    "emptyBody": "Skriv eller klistra in din engelska och be sedan om återkoppling.",
+    "noProviderBody": "Skrivåterkopplingen använder din AI-leverantör. Frågan och texten skickas dit.",
+    "badOutputTitle": "Återkopplingen kunde inte läsas",
+    "overall": "Totalt band",
+    "band": "Band {{band}}",
+    "estimate": "En AI-uppskattning, inte ett officiellt IELTS-resultat. Engclaw är inte knutet till IELTS.",
+    "figureNote": "Uppgiftslösningen bedöms utifrån din beskrivning av figuren.",
+    "criteria": {
+      "taskResponse": "Bemötande av uppgiften",
+      "taskAchievement": "Uppgiftslösning",
+      "coherence": "Sammanhang och kohesion",
+      "lexical": "Ordförråd",
+      "grammar": "Grammatisk bredd och korrekthet"
+    },
+    "strengths": "Styrkor",
+    "improve": "Att förbättra",
+    "priorities": "Arbeta med detta först",
+    "corrections": "Rättelser",
+    "noCorrections": "Inga fel hittades.",
+    "all": "Alla",
+    "categories": {
+      "grammar": "Grammatik",
+      "vocabulary": "Ordförråd",
+      "spelling": "Stavning",
+      "punctuation": "Skiljetecken",
+      "cohesion": "Sambandsord"
+    },
+    "improved": "Förbättrad version",
+    "writeImproved": "Skriv en förbättrad version",
+    "showChanges": "Visa ändringar",
+    "attempts": "Försök",
+    "attempt": "Försök {{number}}",
+    "compare": "Jämför försök",
+    "history": "Mina texter",
+    "historyEmpty": "Inget sparat ännu.",
+    "untitled": "Namnlös",
+    "close": "Stäng",
+    "delete": "Ta bort",
+    "deleteOf": "Ta bort: {{text}}",
+    "deleteTitle": "Ta bort den här texten?",
+    "deleteBody": "Texten och all återkoppling tas bort från alla synkroniserade enheter."
   }
 }

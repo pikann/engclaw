@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Haalt woordillustraties op in het woordenboek. Zet dit uit bij Algemeen > Woordenboekillustraties.",
       "llm": "AI-aanbieder die je instelt",
-      "llmBody": "Gespreksberichten gaan naar de AI-aanbieder die je instelt. Vertalen stuurt de tekst en context die je uitvoert naar die aanbieder, en niets eerder. Zet je vertaling bij Shadowing aan, dan wordt ook de getoonde ondertitel verzonden.",
+      "llmBody": "Gespreksberichten gaan naar de AI-aanbieder die je instelt. Vertalen stuurt de tekst en context die je uitvoert naar die aanbieder, en niets eerder. Zet je vertaling bij Shadowing aan, dan wordt ook de getoonde ondertitel verzonden. Schrijffeedback stuurt ook de vraag en je tekst daarheen, en na aanmelden worden je opgeslagen teksten gesynchroniseerd.",
       "engclaw": "Engclaw-account",
       "engclawBody": "Alleen als je inlogt. Synchronisatie bewaart je kaarten, oefenresultaten en -zinnen, spelvoortgang, gesprekken met de coach, opgeslagen vertalingen en enkele voorkeuren in je account, en opnames alleen als je dat aanzet. Met Engclaw AI gaan de gesprekstekst, de uitspraaksamenvatting en te vertalen zinnen naar Engclaw en Amazon Bedrock, dat ze in al zijn regio's kan verwerken; we bewaren aantallen tokens, nooit de tekst.",
       "deleteTitle": "Jij hebt de controle",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Dit onderdeel van Engclaw is nog niet beschikbaar.",
       "dev": "Ontwikkelaarstools",
       "modelsOutdated": "Modelupdates beschikbaar",
-      "translate": "Vertalen"
+      "translate": "Vertalen",
+      "writing": "Schrijven"
     },
     "models": {
       "intro": "Voor uitspraak is ongeveer {{size}} aan modellen nodig, opgeslagen op dit apparaat. Je audio verlaat nooit je computer.",
@@ -719,7 +720,8 @@
         "dictionary": "Zoek woorden op en herhaal je kaarten.",
         "dictionaryZh": "Zoek Chinese woorden en pinyin op.",
         "flashcards": "Herhaal woorden, uitdrukkingen en idiomen per set.",
-        "translate": "Vertaal of verbeter met je AI-aanbieder."
+        "translate": "Vertaal of verbeter met je AI-aanbieder.",
+        "writing": "Krijg feedback op je tekst van je AI-aanbieder."
       },
       "notice": {
         "offline": "Je bent offline. YouTube-video's en de AI-agent hebben een verbinding nodig.",
@@ -1772,5 +1774,75 @@
       "offline": "Sync offline",
       "error": "Sync heeft aandacht nodig"
     }
+  },
+  "writing": {
+    "type": "Soort tekst",
+    "types": {
+      "task2": "IELTS-essay (Task 2)",
+      "general_task1": "IELTS-brief, General Training (Task 1)",
+      "academic_task1": "IELTS-verslag, Academic (Task 1)",
+      "free": "Vrij schrijven"
+    },
+    "question": "Vraag of opdracht",
+    "questionPlaceholder": "Plak of typ de vraag die je beantwoordt",
+    "topic": "Onderwerp (optioneel)",
+    "suggest": "Stel een vraag voor",
+    "useSuggestion": "Deze vraag gebruiken",
+    "keepMine": "Mijn vraag houden",
+    "figure": "Wat de grafiek of het diagram laat zien",
+    "figureHint": "De app kan geen afbeeldingen lezen, dus beschrijf de figuur hier.",
+    "draft": "Je tekst",
+    "draftPlaceholder": "Schrijf of plak hier je Engels",
+    "wordCount": "Woorden: {{words}}",
+    "minimum": "minstens {{words}}",
+    "tooShort": "Minder dan {{words}} woorden. Op het examen kost dit punten.",
+    "tooLong": "{{over}} tekens boven de limiet.",
+    "timer": "Timer van {{minutes}} minuten starten",
+    "stopTimer": "Timer stoppen",
+    "timeUp": "De tijd is om",
+    "check": "Feedback vragen",
+    "newPiece": "Nieuwe tekst",
+    "emptyTitle": "Feedback op je tekst",
+    "emptyBody": "Schrijf of plak je Engels en vraag dan feedback.",
+    "noProviderBody": "Schrijffeedback gebruikt je AI-aanbieder. De vraag en je tekst worden daarheen gestuurd.",
+    "badOutputTitle": "De feedback kon niet worden gelezen",
+    "overall": "Totaalband",
+    "band": "Band {{band}}",
+    "estimate": "Een schatting van AI, geen officiële IELTS-score. Engclaw is niet verbonden aan IELTS.",
+    "figureNote": "Task Achievement wordt beoordeeld op basis van je beschrijving van de figuur.",
+    "criteria": {
+      "taskResponse": "Beantwoording van de opdracht",
+      "taskAchievement": "Uitvoering van de opdracht",
+      "coherence": "Samenhang en cohesie",
+      "lexical": "Woordenschat",
+      "grammar": "Variatie en juistheid van grammatica"
+    },
+    "strengths": "Sterke punten",
+    "improve": "Te verbeteren",
+    "priorities": "Werk hier eerst aan",
+    "corrections": "Correcties",
+    "noCorrections": "Geen fouten gevonden.",
+    "all": "Alles",
+    "categories": {
+      "grammar": "Grammatica",
+      "vocabulary": "Woordenschat",
+      "spelling": "Spelling",
+      "punctuation": "Interpunctie",
+      "cohesion": "Verbindingen"
+    },
+    "improved": "Verbeterde versie",
+    "writeImproved": "Verbeterde versie schrijven",
+    "showChanges": "Wijzigingen tonen",
+    "attempts": "Pogingen",
+    "attempt": "Poging {{number}}",
+    "compare": "Pogingen vergelijken",
+    "history": "Mijn teksten",
+    "historyEmpty": "Nog niets opgeslagen.",
+    "untitled": "Naamloos",
+    "close": "Sluiten",
+    "delete": "Verwijderen",
+    "deleteOf": "Verwijderen: {{text}}",
+    "deleteTitle": "Deze tekst verwijderen?",
+    "deleteBody": "De tekst en alle feedback worden van elk gesynchroniseerd apparaat verwijderd."
   }
 }

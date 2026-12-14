@@ -251,6 +251,58 @@ describe('sync engine', () => {
     expect(b.engine.status()).toMatchObject({ state: 'idle', lastSyncedAt: 1_000_000, error: null })
   })
 
+  it('writing: drafts, attempts and the improved version travel, and a delete removes both', async () => {
+    const piece = {
+      id: 'w1',
+      type: 'task2' as const,
+      question: 'Why?',
+      figure: '',
+      draft: 'Because.',
+    }
+    a.store.writing.save(piece)
+    const id = piece.id
+    const attempt = a.store.writing.addAttempt(id, 'Because.', {
+      criteria: null,
+      overall: null,
+      corrections: [],
+      priorities: [],
+      words: 1,
+    })!
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get(id)).toEqual(a.store.writing.get(id))
+    expect(b.store.sync.pendingCount()).toBe(0)
+
+    b.store.writing.setRewrite(attempt.id, 'That is why.')
+    await sync(b)
+    await sync(a)
+    expect(a.store.writing.get(id)!.attempts[0]!.rewrite).toBe('That is why.')
+
+    a.store.writing.remove(id)
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get(id)).toBeNull()
+    expect(b.store.db.prepare('SELECT COUNT(*) n FROM writing_attempt').get()).toEqual({ n: 0 })
+  })
+
+  it('writing: a computer that joins later gets every piece, its attempts after it', async () => {
+    const id = 'w2'
+    a.store.writing.save({ id, type: 'free', question: '', figure: '', draft: 'Hi' })
+    a.store.writing.addAttempt(id, 'Hi', {
+      criteria: null,
+      overall: null,
+      corrections: [],
+      priorities: [],
+      words: 1,
+    })
+    await sync(a)
+    const late = device(cloud, { tracking: false })
+    expect(await late.engine.join('acct', async () => {})).toBeNull()
+    await sync(late)
+    expect(late.store.writing.get(id)!.attempts).toHaveLength(1)
+    late.store.db.close()
+  })
+
   it('records: the later accepted change wins on both computers', async () => {
     a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
     await sync(a)

@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Hupata picha za maneno ya kamusi. Unaweza kuzima katika Jumla > Picha za kamusi.",
       "llm": "Mtoa huduma wa AI unayemweka",
-      "llmBody": "Ujumbe wa mazungumzo huenda kwa mtoa huduma wa AI unayemsanidi. Tafsiri hutuma kwake maandishi na muktadha unaoendesha, na hakuna kitu kabla ya hapo. Ukiwasha tafsiri katika Shadowing, manukuu yanayoonyeshwa pia hutumwa.",
+      "llmBody": "Ujumbe wa mazungumzo huenda kwa mtoa huduma wa AI unayemsanidi. Tafsiri hutuma kwake maandishi na muktadha unaoendesha, na hakuna kitu kabla ya hapo. Ukiwasha tafsiri katika Shadowing, manukuu yanayoonyeshwa pia hutumwa. Maoni ya uandishi pia hutuma swali na maandishi yako huko, na ukiingia katika akaunti, maandishi uliyohifadhi husawazishwa.",
       "engclaw": "Akaunti ya Engclaw",
       "engclawBody": "Pale tu unapoingia. Usawazishaji huhifadhi kwenye akaunti yako kadi, matokeo na sentensi za mazoezi, maendeleo ya mchezo, mazungumzo na kocha, tafsiri zilizohifadhiwa na mapendeleo machache, na rekodi ukiwasha tu. Ukitumia Engclaw AI, maandishi ya mazungumzo, muhtasari wa matamshi na sentensi za kutafsiri huenda kwa Engclaw na Amazon Bedrock, ambayo inaweza kuzichakata katika eneo lake lolote; tunahifadhi idadi ya tokeni, kamwe si maandishi.",
       "deleteTitle": "Udhibiti ni wako",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Sehemu hii ya Engclaw bado haipatikani.",
       "dev": "Zana za msanidi",
       "modelsOutdated": "Masasisho ya miundo yanapatikana",
-      "translate": "Tafsiri"
+      "translate": "Tafsiri",
+      "writing": "Uandishi"
     },
     "models": {
       "intro": "Matamshi yanahitaji takriban {{size}} za miundo, zinazohifadhiwa kwenye kifaa hiki. Sauti yako haiachi kompyuta.",
@@ -719,7 +720,8 @@
         "dictionary": "Tafuta maneno na rudia kadi zako.",
         "dictionaryZh": "Tafuta maneno ya Kichina na pinyin.",
         "flashcards": "Rudia maneno, virai na nahau kwa makundi.",
-        "translate": "Tafsiri au sahihisha kwa mtoa huduma wako wa AI."
+        "translate": "Tafsiri au sahihisha kwa mtoa huduma wako wa AI.",
+        "writing": "Pata maoni kuhusu maandishi yako kutoka kwa mtoa huduma wako wa AI."
       },
       "notice": {
         "offline": "Uko nje ya mtandao. Video za YouTube na wakala wa AI zinahitaji muunganisho.",
@@ -1772,5 +1774,75 @@
       "offline": "Usawazishaji nje ya mtandao",
       "error": "Usawazishaji unahitaji uangalizi"
     }
+  },
+  "writing": {
+    "type": "Aina ya maandishi",
+    "types": {
+      "task2": "Insha ya IELTS (Task 2)",
+      "general_task1": "Barua ya IELTS General Training (Task 1)",
+      "academic_task1": "Ripoti ya IELTS Academic (Task 1)",
+      "free": "Uandishi huru"
+    },
+    "question": "Swali au kazi",
+    "questionPlaceholder": "Bandika au andika swali unalojibu",
+    "topic": "Mada (si lazima)",
+    "suggest": "Pendekeza swali",
+    "useSuggestion": "Tumia swali hili",
+    "keepMine": "Baki na langu",
+    "figure": "Kile ambacho chati au mchoro unaonyesha",
+    "figureHint": "Programu haiwezi kusoma picha, kwa hiyo eleza mchoro hapa.",
+    "draft": "Maandishi yako",
+    "draftPlaceholder": "Andika au bandika Kiingereza chako hapa",
+    "wordCount": "Maneno: {{words}}",
+    "minimum": "angalau {{words}}",
+    "tooShort": "Chini ya maneno {{words}}. Katika mtihani hii hupunguza alama.",
+    "tooLong": "Umezidi kikomo kwa herufi {{over}}.",
+    "timer": "Anza kipima muda cha dakika {{minutes}}",
+    "stopTimer": "Simamisha kipima muda",
+    "timeUp": "Muda umekwisha",
+    "check": "Pata maoni",
+    "newPiece": "Maandishi mapya",
+    "emptyTitle": "Maoni kuhusu maandishi yako",
+    "emptyBody": "Andika au bandika Kiingereza chako, kisha omba maoni.",
+    "noProviderBody": "Maoni ya uandishi hutumia mtoa huduma wako wa AI. Swali na maandishi hutumwa kwake.",
+    "badOutputTitle": "Maoni hayakuweza kusomwa",
+    "overall": "Band ya jumla",
+    "band": "Band {{band}}",
+    "estimate": "Ni makadirio ya AI, si alama rasmi ya IELTS. Engclaw haina uhusiano na IELTS.",
+    "figureNote": "Ukamilishaji wa kazi unapimwa kutokana na maelezo yako ya mchoro.",
+    "criteria": {
+      "taskResponse": "Kujibu kazi",
+      "taskAchievement": "Kukamilisha kazi",
+      "coherence": "Mtiririko na uunganifu",
+      "lexical": "Msamiati",
+      "grammar": "Upana na usahihi wa sarufi"
+    },
+    "strengths": "Mambo mazuri",
+    "improve": "Ya kuboresha",
+    "priorities": "Anza na haya",
+    "corrections": "Masahihisho",
+    "noCorrections": "Hakuna makosa yaliyopatikana.",
+    "all": "Zote",
+    "categories": {
+      "grammar": "Sarufi",
+      "vocabulary": "Msamiati",
+      "spelling": "Tahajia",
+      "punctuation": "Uakifishaji",
+      "cohesion": "Viunganishi"
+    },
+    "improved": "Toleo lililoboreshwa",
+    "writeImproved": "Andika toleo lililoboreshwa",
+    "showChanges": "Onyesha mabadiliko",
+    "attempts": "Majaribio",
+    "attempt": "Jaribio la {{number}}",
+    "compare": "Linganisha majaribio",
+    "history": "Maandishi yangu",
+    "historyEmpty": "Hakuna kilichohifadhiwa bado.",
+    "untitled": "Bila kichwa",
+    "close": "Funga",
+    "delete": "Futa",
+    "deleteOf": "Futa: {{text}}",
+    "deleteTitle": "Ufute maandishi haya?",
+    "deleteBody": "Maandishi na maoni yake yote yataondolewa kwenye kila kifaa unachosawazisha."
   }
 }

@@ -305,7 +305,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "获取词典中的单词插图。可在“通用”>“词典插图”中关闭。",
       "llm": "您配置的 AI 服务提供商",
-      "llmBody": "对话消息会发送给你配置的 AI 服务商。翻译功能只在你运行时将文本和语境发送给该服务商。如果开启跟读翻译，显示的字幕文本也会发送给它。",
+      "llmBody": "对话消息会发送给你配置的 AI 服务商。翻译功能只在你运行时将文本和语境发送给该服务商。如果开启跟读翻译，显示的字幕文本也会发送给它。写作批改也会把题目和你的作文发送给它；登录后，保存的作文会同步。",
       "engclaw": "Engclaw 账户",
       "engclawBody": "仅在你登录后。同步会在你的账号中保存单词卡、练习结果和句子、游戏进度、与教练的对话、已保存的翻译和少量偏好设置；录音仅在你开启后保存。使用 Engclaw AI 时，对话文字、发音摘要和待翻译的句子会发送给 Engclaw 和 Amazon Bedrock，后者可能在其任一区域处理；我们只保存令牌数量，从不保存文字内容。",
       "deleteTitle": "由您掌控",
@@ -434,7 +434,8 @@
       "comingSoonBody": "Engclaw 的这一部分尚不可用。",
       "dev": "开发者工具",
       "modelsOutdated": "模型有可用更新",
-      "translate": "翻译"
+      "translate": "翻译",
+      "writing": "写作"
     },
     "models": {
       "intro": "发音功能需要约 {{size}} 的模型，存储在此设备上。您的音频绝不会离开您的电脑。",
@@ -714,7 +715,8 @@
         "dictionary": "查词并复习您的卡片。",
         "dictionaryZh": "查询汉字词语和拼音。",
         "flashcards": "按卡片集复习单词、短语和习语。",
-        "translate": "用你的 AI 服务商翻译或修改句子。"
+        "translate": "用你的 AI 服务商翻译或修改句子。",
+        "writing": "用你的 AI 服务商批改你的作文。"
       },
       "notice": {
         "offline": "您处于离线状态。YouTube 视频和 AI 智能体需要网络连接。",
@@ -1743,5 +1745,75 @@
       "offline": "同步已离线",
       "error": "同步需要处理"
     }
+  },
+  "writing": {
+    "type": "写作类型",
+    "types": {
+      "task2": "雅思大作文（Task 2）",
+      "general_task1": "雅思培训类书信（Task 1）",
+      "academic_task1": "雅思学术类图表报告（Task 1）",
+      "free": "自由写作"
+    },
+    "question": "题目",
+    "questionPlaceholder": "粘贴或输入你要回答的题目",
+    "topic": "主题（可选）",
+    "suggest": "推荐一个题目",
+    "useSuggestion": "使用这个题目",
+    "keepMine": "保留我的题目",
+    "figure": "图表或示意图展示的内容",
+    "figureHint": "应用无法读取图片，请在此描述图表。",
+    "draft": "你的作文",
+    "draftPlaceholder": "在此输入或粘贴你的英文",
+    "wordCount": "词数：{{words}}",
+    "minimum": "至少 {{words}}",
+    "tooShort": "不足 {{words}} 词。考试中会因此扣分。",
+    "tooLong": "超出上限 {{over}} 个字符。",
+    "timer": "开始 {{minutes}} 分钟计时",
+    "stopTimer": "停止计时",
+    "timeUp": "时间到",
+    "check": "获取批改",
+    "newPiece": "新建",
+    "emptyTitle": "你的作文批改",
+    "emptyBody": "输入或粘贴你的英文，然后请求批改。",
+    "noProviderBody": "写作批改使用你的 AI 服务商。题目和作文会发送给它。",
+    "badOutputTitle": "无法读取批改结果",
+    "overall": "总分",
+    "band": "{{band}} 分",
+    "estimate": "AI 估分，并非雅思官方成绩。Engclaw 与 IELTS 无关联。",
+    "figureNote": "图表作文的任务完成度根据你对图表的描述评判。",
+    "criteria": {
+      "taskResponse": "任务回应",
+      "taskAchievement": "任务完成情况",
+      "coherence": "连贯与衔接",
+      "lexical": "词汇",
+      "grammar": "语法多样性与准确性"
+    },
+    "strengths": "优点",
+    "improve": "可改进之处",
+    "priorities": "优先改进",
+    "corrections": "修改建议",
+    "noCorrections": "没有发现错误。",
+    "all": "全部",
+    "categories": {
+      "grammar": "语法",
+      "vocabulary": "词汇",
+      "spelling": "拼写",
+      "punctuation": "标点",
+      "cohesion": "衔接"
+    },
+    "improved": "改进版",
+    "writeImproved": "生成改进版",
+    "showChanges": "显示改动",
+    "attempts": "历次提交",
+    "attempt": "第 {{number}} 次",
+    "compare": "比较各次提交",
+    "history": "我的作文",
+    "historyEmpty": "还没有保存任何内容。",
+    "untitled": "未命名",
+    "close": "关闭",
+    "delete": "删除",
+    "deleteOf": "删除：{{text}}",
+    "deleteTitle": "删除这篇作文？",
+    "deleteBody": "正文及所有批改将从你同步的每台设备上删除。"
   }
 }

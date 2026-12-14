@@ -55,6 +55,7 @@ describe('preload bridge', () => {
       'transcript',
       'translate',
       'tts',
+      'writing',
       'youtube',
     ])
     const json = JSON.stringify(Object.keys(api.settings).concat(Object.keys(api.youtube)))

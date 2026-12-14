@@ -317,7 +317,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Načítá ilustrace slov ve slovníku. Vypnete v Obecné > Ilustrace ve slovníku.",
       "llm": "Poskytovatel AI, kterého nastavíte",
-      "llmBody": "Zprávy z konverzací se posílají poskytovateli AI, kterého nastavíte. Překlad mu odesílá text a kontext, které spustíte, a nic předtím. Zapnete-li překlad ve Shadowingu, odesílají se i zobrazené titulky.",
+      "llmBody": "Zprávy z konverzací se posílají poskytovateli AI, kterého nastavíte. Překlad mu odesílá text a kontext, které spustíte, a nic předtím. Zapnete-li překlad ve Shadowingu, odesílají se i zobrazené titulky. Zpětná vazba k psaní tam také posílá otázku a váš text a po přihlášení se uložené texty synchronizují.",
       "engclaw": "Účet Engclaw",
       "engclawBody": "Jen když se přihlásíte. Synchronizace ukládá do účtu kartičky, výsledky a věty z procvičování, postup ve hře, konverzace s trenérem, uložené překlady a několik předvoleb; nahrávky jen když to zapnete. S Engclaw AI se text konverzace, shrnutí výslovnosti a věty k překladu posílají do Engclaw a Amazon Bedrock, který je může zpracovat v kterémkoli ze svých regionů; ukládáme počty tokenů, nikdy text.",
       "deleteTitle": "Máte to ve svých rukou",
@@ -446,7 +446,8 @@
       "comingSoonBody": "Tato část Engclaw zatím není k dispozici.",
       "dev": "Nástroje pro vývojáře",
       "modelsOutdated": "K dispozici jsou aktualizace modelů",
-      "translate": "Překlad"
+      "translate": "Překlad",
+      "writing": "Psaní"
     },
     "models": {
       "intro": "Výslovnost vyžaduje asi {{size}} modelů uložených v tomto zařízení. Váš zvuk počítač nikdy neopustí.",
@@ -729,7 +730,8 @@
         "dictionary": "Vyhledávejte slova a opakujte své karty.",
         "dictionaryZh": "Vyhledávejte čínská slova a pinyin.",
         "flashcards": "Opakujte slova, fráze a idiomy po sadách.",
-        "translate": "Překládejte nebo opravujte pomocí svého poskytovatele AI."
+        "translate": "Překládejte nebo opravujte pomocí svého poskytovatele AI.",
+        "writing": "Získejte zpětnou vazbu k textu od svého poskytovatele AI."
       },
       "notice": {
         "offline": "Jste offline. Videa z YouTube a agent AI vyžadují připojení.",
@@ -1830,5 +1832,75 @@
       "offline": "Synchronizace offline",
       "error": "Synchronizace vyžaduje pozornost"
     }
+  },
+  "writing": {
+    "type": "Typ textu",
+    "types": {
+      "task2": "Esej IELTS (Task 2)",
+      "general_task1": "Dopis IELTS General Training (Task 1)",
+      "academic_task1": "Zpráva IELTS Academic (Task 1)",
+      "free": "Volné psaní"
+    },
+    "question": "Otázka nebo zadání",
+    "questionPlaceholder": "Vložte nebo napište otázku, na kterou odpovídáte",
+    "topic": "Téma (nepovinné)",
+    "suggest": "Navrhnout otázku",
+    "useSuggestion": "Použít tuto otázku",
+    "keepMine": "Ponechat mou",
+    "figure": "Co ukazuje graf nebo schéma",
+    "figureHint": "Aplikace neumí číst obrázky, popište je tedy zde.",
+    "draft": "Váš text",
+    "draftPlaceholder": "Napište nebo sem vložte svůj anglický text",
+    "wordCount": "Slova: {{words}}",
+    "minimum": "alespoň {{words}}",
+    "tooShort": "Méně než {{words}} slov. U zkoušky za to ztratíte body.",
+    "tooLong": "Limit překročen o {{over}} znaků.",
+    "timer": "Spustit časovač na {{minutes}} minut",
+    "stopTimer": "Zastavit časovač",
+    "timeUp": "Čas vypršel",
+    "check": "Získat zpětnou vazbu",
+    "newPiece": "Nový text",
+    "emptyTitle": "Zpětná vazba k vašemu textu",
+    "emptyBody": "Napište nebo vložte anglický text a požádejte o zpětnou vazbu.",
+    "noProviderBody": "Zpětná vazba k psaní používá vašeho poskytovatele AI. Otázka a text se mu odesílají.",
+    "badOutputTitle": "Zpětnou vazbu se nepodařilo přečíst",
+    "overall": "Celkové skóre",
+    "band": "Band {{band}}",
+    "estimate": "Odhad AI, ne oficiální výsledek IELTS. Engclaw není s IELTS nijak spojen.",
+    "figureNote": "Splnění úkolu se hodnotí podle vašeho popisu obrázku.",
+    "criteria": {
+      "taskResponse": "Odpověď na zadání",
+      "taskAchievement": "Splnění úkolu",
+      "coherence": "Soudržnost a návaznost",
+      "lexical": "Slovní zásoba",
+      "grammar": "Rozsah a správnost gramatiky"
+    },
+    "strengths": "Silné stránky",
+    "improve": "Co zlepšit",
+    "priorities": "Nejdřív pracujte na tomhle",
+    "corrections": "Opravy",
+    "noCorrections": "Žádné chyby nenalezeny.",
+    "all": "Vše",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Slovní zásoba",
+      "spelling": "Pravopis",
+      "punctuation": "Interpunkce",
+      "cohesion": "Spojovací výrazy"
+    },
+    "improved": "Vylepšená verze",
+    "writeImproved": "Napsat vylepšenou verzi",
+    "showChanges": "Zobrazit změny",
+    "attempts": "Pokusy",
+    "attempt": "Pokus {{number}}",
+    "compare": "Porovnat pokusy",
+    "history": "Moje texty",
+    "historyEmpty": "Zatím nic uloženo.",
+    "untitled": "Bez názvu",
+    "close": "Zavřít",
+    "delete": "Smazat",
+    "deleteOf": "Smazat: {{text}}",
+    "deleteTitle": "Smazat tento text?",
+    "deleteBody": "Text i veškerá zpětná vazba se odstraní ze všech synchronizovaných zařízení."
   }
 }
