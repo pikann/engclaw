@@ -331,17 +331,19 @@ export function ResultView({ reply, ran }: { reply: Success; ran: Ran }) {
 }
 
 export function Message({
+  icon: Icon = Languages,
   title,
   body,
   action,
 }: {
+  icon?: typeof Languages
   title: string
   body: string
   action?: React.ReactNode
 }) {
   return (
     <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-dashed p-6 text-center">
-      <Languages aria-hidden className="text-muted-foreground size-8" />
+      <Icon aria-hidden className="text-muted-foreground size-8" />
       <p className="font-semibold">{title}</p>
       <p className="text-muted-foreground max-w-sm text-sm">{body}</p>
       {action}
@@ -366,9 +368,12 @@ const ERROR_KEYS: Record<ShownError, string> = {
 export function ErrorState({
   code,
   detail,
+  text,
   onRetry,
   onSettings,
 }: {
+  /** Words of its own, where those of the translator do not fit. */
+  text?: { title: string; body: string } | undefined
   code: ShownError
   /** The provider's own words, shown as they came. */
   detail?: string | undefined
@@ -385,9 +390,9 @@ export function ErrorState({
     >
       <p className="flex items-center gap-2 font-semibold">
         <AlertTriangle aria-hidden className="size-4 shrink-0" />
-        {t(`translator.error.${key}Title`)}
+        {text?.title ?? t(`translator.error.${key}Title`)}
       </p>
-      <p>{t(`translator.error.${key}Body`)}</p>
+      <p>{text?.body ?? t(`translator.error.${key}Body`)}</p>
       {detail && (
         <p
           data-testid="translate-error-detail"

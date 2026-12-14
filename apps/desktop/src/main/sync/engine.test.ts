@@ -251,6 +251,129 @@ describe('sync engine', () => {
     expect(b.engine.status()).toMatchObject({ state: 'idle', lastSyncedAt: 1_000_000, error: null })
   })
 
+  it('writing: drafts, attempts and the improved version travel, and a delete removes both', async () => {
+    const piece = {
+      id: 'w1',
+      type: 'task2' as const,
+      question: 'Why?',
+      figure: '',
+      draft: 'Because.',
+    }
+    a.store.writing.save(piece)
+    const id = piece.id
+    const attempt = a.store.writing.addAttempt(id, 'Because.', {
+      criteria: null,
+      overall: null,
+      corrections: [],
+      priorities: [],
+      words: 1,
+    })!
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get(id)).toEqual(a.store.writing.get(id))
+    expect(b.store.sync.pendingCount()).toBe(0)
+
+    b.store.writing.setRewrite(attempt.id, 'That is why.')
+    await sync(b)
+    await sync(a)
+    expect(a.store.writing.get(id)!.attempts[0]!.rewrite).toBe('That is why.')
+
+    a.store.writing.remove(id)
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get(id)).toBeNull()
+    expect(b.store.db.prepare('SELECT COUNT(*) n FROM writing_attempt').get()).toEqual({ n: 0 })
+  })
+
+  it('writing: a computer that joins later gets every piece, its attempts after it', async () => {
+    const id = 'w2'
+    a.store.writing.save({ id, type: 'free', question: '', figure: '', draft: 'Hi' })
+    a.store.writing.addAttempt(id, 'Hi', {
+      criteria: null,
+      overall: null,
+      corrections: [],
+      priorities: [],
+      words: 1,
+    })
+    await sync(a)
+    const late = device(cloud, { tracking: false })
+    expect(await late.engine.join('acct', async () => {})).toBeNull()
+    await sync(late)
+    expect(late.store.writing.get(id)!.attempts).toHaveLength(1)
+    late.store.db.close()
+  })
+
+  const nothing = { criteria: null, overall: null, corrections: [], priorities: [], words: 1 }
+
+  it('writing: an attempt that arrives a page before its piece is kept', async () => {
+    const piece = { id: 'w3', type: 'free' as const, question: '', figure: '', draft: 'Hi' }
+    a.store.writing.save(piece)
+    a.store.writing.addAttempt('w3', 'Hi', nothing)
+    await sync(a)
+    // More than one page of other changes, then the piece changes: the cloud now has it last.
+    for (let i = 0; i < 200; i++)
+      a.store.deck.addCard({ text: `word${i}`, kind: 'word', language: 'en' })
+    a.store.writing.save({ ...piece, draft: 'Hi again' })
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get('w3')).toMatchObject({ draft: 'Hi again' })
+    expect(b.store.writing.get('w3')!.attempts).toHaveLength(1)
+  })
+
+  it('writing: joining keeps a draft and an improved version that are newer here', async () => {
+    const piece = { id: 'w4', type: 'free' as const, question: '', figure: '', draft: 'Old' }
+    a.store.writing.save(piece)
+    const attempt = a.store.writing.addAttempt('w4', 'Old', nothing)!
+    await sync(a)
+    // The same piece on a computer that was signed out while it was worked on.
+    const late = device(cloud, { tracking: false })
+    await sync(a)
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    late.store.writing.save({ ...piece, draft: 'Newer' })
+    late.store.db
+      .prepare(
+        `INSERT INTO writing_attempt (id, writing_id, created_at, text, feedback, rewrite)
+         VALUES (?, 'w4', ?, 'Old', ?, 'Better')`,
+      )
+      .run(attempt.id, attempt.createdAt, JSON.stringify(nothing))
+    expect(await late.engine.join('acct', async () => {})).toBeNull()
+    await sync(late)
+    await sync(a)
+    for (const d of [a, late]) {
+      expect(d.store.writing.get('w4')).toMatchObject({
+        draft: 'Newer',
+        attempts: [{ rewrite: 'Better' }],
+      })
+    }
+    late.store.db.close()
+  })
+
+  for (const tracking of [false, true]) {
+    const when = tracking ? 'syncing' : 'joining'
+    it(`writing: ${when} after only a check does not take a newer draft away`, async () => {
+      const piece = { id: 'w5', type: 'free' as const, question: '', figure: '', draft: 'Old' }
+      a.store.writing.save(piece)
+      await sync(a)
+      const other = device(cloud, { tracking })
+      if (tracking) {
+        start(other)
+        await sync(other)
+      } else other.store.writing.save(piece)
+      a.store.writing.save({ ...piece, draft: 'New' })
+      await sync(a)
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      other.store.writing.addAttempt('w5', 'Old', nothing)
+      if (!tracking) expect(await other.engine.join('acct', async () => {})).toBeNull()
+      await sync(other)
+      await sync(a)
+      for (const d of [a, other]) {
+        expect(d.store.writing.get('w5')).toMatchObject({ draft: 'New' })
+        expect(d.store.writing.get('w5')!.attempts).toHaveLength(1)
+      }
+      other.store.db.close()
+    })
+  }
+
   it('records: the later accepted change wins on both computers', async () => {
     a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
     await sync(a)

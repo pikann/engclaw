@@ -21,6 +21,7 @@ import { SoundChapterPage } from '@/routes/sound-chapter'
 import { IpaLearningPage } from '@/routes/sounds'
 import { SettingsPage } from '@/routes/settings'
 import { SetupPage } from '@/routes/setup'
+import { WritingPage } from '@/routes/writing'
 import { TranslatePage } from '@/routes/translate'
 import { FloatingPage } from '@/routes/floating'
 import { QuickPage } from '@/routes/quick'
@@ -51,6 +52,14 @@ const router = createHashRouter([
       { path: 'dictation', element: <ShadowingPage key="dictation" mode="dictation" /> },
       { path: 'converse', element: <ConversePage /> },
       { path: 'translate', element: <TranslatePage /> },
+      {
+        path: 'writing',
+        element: (
+          <EnglishContentOnly>
+            <WritingPage />
+          </EnglishContentOnly>
+        ),
+      },
       { path: 'dictionary', element: <DictionaryPage /> },
       { path: 'flashcards', element: <FlashcardsPage /> },
       { path: 'flashcards/:setId/play/:cardId', element: <FlashcardPlayPage /> },

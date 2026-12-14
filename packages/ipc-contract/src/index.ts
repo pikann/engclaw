@@ -1971,6 +1971,153 @@ export const TextAnalysisResult = z.discriminatedUnion('ok', [
 ])
 export type TextAnalysisResult = z.infer<typeof TextAnalysisResult>
 
+/** Longest writing the coach assesses, about 1,000 words; longer text is answered with `TOO_LONG` (ENGC-322). */
+export const WRITING_MAX_CHARS = 6000
+/** Longest question or figure description sent with a piece of writing. */
+export const WRITING_QUESTION_MAX_CHARS = 1500
+/** Longest draft that is kept, well past what can be checked, so that nothing typed is lost. */
+export const WRITING_DRAFT_MAX_CHARS = 20_000
+
+export const WritingType = z.enum(['task2', 'general_task1', 'academic_task1', 'free'])
+export type WritingType = z.infer<typeof WritingType>
+export const WritingCriterion = z.enum(['task', 'coherence', 'lexical', 'grammar'])
+export type WritingCriterion = z.infer<typeof WritingCriterion>
+export const WritingCategory = z.enum([
+  'grammar',
+  'vocabulary',
+  'spelling',
+  'punctuation',
+  'cohesion',
+])
+export type WritingCategory = z.infer<typeof WritingCategory>
+
+const Band = z.number().min(0).max(9)
+export const WritingCriterionFeedback = z.object({
+  band: Band,
+  strengths: z.string(),
+  improve: z.string(),
+})
+export type WritingCriterionFeedback = z.infer<typeof WritingCriterionFeedback>
+export const WritingCorrection = z.object({
+  /** Where the quoted words are in the checked text; null when they could not be found. */
+  span: AnalysisSpan.nullable(),
+  quote: z.string(),
+  fix: z.string(),
+  category: WritingCategory,
+  reason: z.string(),
+})
+export type WritingCorrection = z.infer<typeof WritingCorrection>
+export const WritingFeedback = z.object({
+  /** Null for free writing, which is corrected but not scored. */
+  criteria: z
+    .object({
+      task: WritingCriterionFeedback,
+      coherence: WritingCriterionFeedback,
+      lexical: WritingCriterionFeedback,
+      grammar: WritingCriterionFeedback,
+    })
+    .nullable(),
+  /** Computed by the app from the four criteria, never taken from the model. */
+  overall: Band.nullable(),
+  corrections: z.array(WritingCorrection),
+  /** What to work on first. */
+  priorities: z.array(z.string().min(1)),
+  words: z.number().int().min(0),
+})
+export type WritingFeedback = z.infer<typeof WritingFeedback>
+
+export const WritingAttempt = z.object({
+  id: z.string().min(1),
+  createdAt: z.number(),
+  /** The text as it was checked. */
+  text: z.string(),
+  feedback: WritingFeedback,
+  /** The improved version, once it was asked for. */
+  rewrite: z.string().nullable(),
+})
+export type WritingAttempt = z.infer<typeof WritingAttempt>
+
+const WritingId = z.string().min(1).max(64)
+export const WritingSaveRequest = z
+  .object({
+    /** Chosen by the window, so that two saves of a new piece cannot make two. */
+    id: WritingId,
+    type: WritingType,
+    question: z.string().max(WRITING_QUESTION_MAX_CHARS),
+    /** Academic Task 1: what the chart or diagram shows, since the app cannot read it. */
+    figure: z.string().max(WRITING_QUESTION_MAX_CHARS),
+    draft: z.string().max(WRITING_DRAFT_MAX_CHARS),
+  })
+  .strict()
+export type WritingSaveRequest = z.infer<typeof WritingSaveRequest>
+export const WritingIdRequest = z.object({ id: WritingId }).strict()
+export const WritingPiece = z.object({
+  id: z.string().min(1),
+  type: WritingType,
+  question: z.string(),
+  figure: z.string(),
+  draft: z.string(),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+  /** Oldest first. */
+  attempts: z.array(WritingAttempt),
+})
+export type WritingPiece = z.infer<typeof WritingPiece>
+export const WritingSummary = z.object({
+  id: z.string().min(1),
+  type: WritingType,
+  question: z.string(),
+  /** The start of the draft. */
+  preview: z.string(),
+  updatedAt: z.number(),
+  attempts: z.number().int().min(0),
+  /** The overall band of the latest attempt; null when it has none. */
+  overall: Band.nullable(),
+})
+export type WritingSummary = z.infer<typeof WritingSummary>
+
+export const WritingErrorCode = z.enum([
+  ...TranslateErrorCode.options,
+  /** The text is longer than `WRITING_MAX_CHARS`. */
+  'TOO_LONG',
+  /** The reply could not be read, even after one retry. */
+  'BAD_OUTPUT',
+])
+export type WritingErrorCode = z.infer<typeof WritingErrorCode>
+const WritingFailure = z.object({
+  ok: z.literal(false),
+  code: WritingErrorCode,
+  detail: FailureDetail,
+})
+/** Checks the saved draft of a piece and keeps the result as an attempt. */
+export const WritingCheckRequest = z.object({ requestId: RequestId, id: WritingId }).strict()
+export const WritingCheckResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), attempt: WritingAttempt }),
+  WritingFailure,
+])
+export type WritingCheckResult = z.infer<typeof WritingCheckResult>
+export const WritingRewriteRequest = z
+  .object({ requestId: RequestId, attemptId: WritingId })
+  .strict()
+export const WritingRewriteResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), rewrite: z.string().min(1) }),
+  WritingFailure,
+])
+export type WritingRewriteResult = z.infer<typeof WritingRewriteResult>
+export const WritingQuestionRequest = z
+  .object({
+    requestId: RequestId,
+    type: z.enum(['task2', 'general_task1']),
+    topic: z.string().trim().max(200).optional(),
+  })
+  .strict()
+export type WritingQuestionRequest = z.infer<typeof WritingQuestionRequest>
+export const WritingQuestionResult = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), question: z.string().min(1) }),
+  WritingFailure,
+])
+export type WritingQuestionResult = z.infer<typeof WritingQuestionResult>
+
 /** Most examples a card keeps, whatever their source. */
 export const DECK_EXAMPLES_MAX = 10
 export const DeckExamplesRequest = z
@@ -2320,6 +2467,14 @@ export const IPC = {
   translateHistoryClear: 'translate:historyClear',
   analyzeRun: 'analyze:run',
   analyzeCancel: 'analyze:cancel',
+  writingList: 'writing:list',
+  writingGet: 'writing:get',
+  writingSave: 'writing:save',
+  writingDelete: 'writing:delete',
+  writingCheck: 'writing:check',
+  writingRewrite: 'writing:rewrite',
+  writingQuestion: 'writing:question',
+  writingCancel: 'writing:cancel',
   /** The result the quick window handed to the main window, once. */
   translateTakeHandoff: 'translate:takeHandoff',
   quickAccessGet: 'quick:get',
@@ -2563,6 +2718,14 @@ export const invokeChannels = {
   /** Breaks a sentence or paragraph down: grammar, idioms, phrases, vocabulary and context. */
   [IPC.analyzeRun]: { request: TextAnalysisRequest, response: TextAnalysisResult },
   [IPC.analyzeCancel]: { request: TranslateCancelRequest, response: z.null() },
+  [IPC.writingList]: { request: noArgs, response: z.array(WritingSummary) },
+  [IPC.writingGet]: { request: WritingIdRequest, response: WritingPiece.nullable() },
+  [IPC.writingSave]: { request: WritingSaveRequest, response: z.null() },
+  [IPC.writingDelete]: { request: WritingIdRequest, response: z.null() },
+  [IPC.writingCheck]: { request: WritingCheckRequest, response: WritingCheckResult },
+  [IPC.writingRewrite]: { request: WritingRewriteRequest, response: WritingRewriteResult },
+  [IPC.writingQuestion]: { request: WritingQuestionRequest, response: WritingQuestionResult },
+  [IPC.writingCancel]: { request: TranslateCancelRequest, response: z.null() },
   [IPC.translateTakeHandoff]: { request: noArgs, response: TranslationHistoryEntry.nullable() },
   [IPC.quickAccessGet]: { request: noArgs, response: QuickAccessState },
   [IPC.quickAccessUpdate]: { request: QuickAccessPatch, response: QuickAccessUpdateResult },
@@ -2832,6 +2995,16 @@ export interface EngclawApi {
     importStart(req: DictionaryImportStartRequest): Promise<DictionaryImportResult>
     importCancel(req: { token: string }): Promise<null>
     onImportProgress(cb: (progress: DictionaryImportProgress) => void): () => void
+  }
+  writing: {
+    list(): Promise<WritingSummary[]>
+    get(id: string): Promise<WritingPiece | null>
+    save(req: WritingSaveRequest): Promise<null>
+    remove(id: string): Promise<null>
+    check(requestId: string, id: string): Promise<WritingCheckResult>
+    rewrite(requestId: string, attemptId: string): Promise<WritingRewriteResult>
+    question(req: WritingQuestionRequest): Promise<WritingQuestionResult>
+    cancel(requestId: string): Promise<null>
   }
   translate: {
     run(req: TranslateRequest): Promise<TranslateResult>

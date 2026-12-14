@@ -317,7 +317,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Gauna žodžių iliustracijas žodyne. Išjunkite skiltyje Bendra > Žodyno iliustracijos.",
       "llm": "Jūsų nustatytas DI teikėjas",
-      "llmBody": "Pokalbių žinutės siunčiamos jūsų nustatytam DI teikėjui. Vertimas jam siunčia tekstą ir kontekstą, kuriuos paleidžiate, ir nieko anksčiau. Jei įjungsite vertimą „Shadowing“, siunčiami ir rodomi subtitrai.",
+      "llmBody": "Pokalbių žinutės siunčiamos jūsų nustatytam DI teikėjui. Vertimas jam siunčia tekstą ir kontekstą, kuriuos paleidžiate, ir nieko anksčiau. Jei įjungsite vertimą „Shadowing“, siunčiami ir rodomi subtitrai. Rašymo atsiliepimams ten taip pat siunčiamas klausimas ir tekstas, o prisijungus sinchronizuojami įrašyti tekstai.",
       "engclaw": "Engclaw paskyra",
       "engclawBody": "Tik jei prisijungsite. Sinchronizavimas paskyroje saugo korteles, pratybų rezultatus ir sakinius, žaidimo pažangą, pokalbius su treneriu, išsaugotus vertimus ir kelias nuostatas, o įrašus tik jei tai įjungsite. Naudojant Engclaw AI pokalbio tekstas, tarimo santrauka ir verčiami sakiniai siunčiami Engclaw ir Amazon Bedrock, kuri gali juos apdoroti bet kuriame savo regione; saugome žetonų skaičių, niekada ne tekstą.",
       "deleteTitle": "Kontrolė jūsų rankose",
@@ -446,7 +446,8 @@
       "comingSoonBody": "Ši „Engclaw“ dalis dar neprieinama.",
       "dev": "Kūrėjo įrankiai",
       "modelsOutdated": "Yra modelių naujinių",
-      "translate": "Vertimas"
+      "translate": "Vertimas",
+      "writing": "Rašymas"
     },
     "models": {
       "intro": "Tarimui reikia maždaug {{size}} modelių, saugomų šiame įrenginyje. Jūsų garsas niekada nepalieka kompiuterio.",
@@ -729,7 +730,8 @@
         "dictionary": "Ieškokite žodžių ir kartokite savo korteles.",
         "dictionaryZh": "Ieškokite kinų kalbos žodžių ir pinyin.",
         "flashcards": "Kartokite žodžius, frazes ir idiomas rinkiniais.",
-        "translate": "Verskite ar taisykite su savo DI teikėju."
+        "translate": "Verskite ar taisykite su savo DI teikėju.",
+        "writing": "Gaukite atsiliepimus apie savo tekstą iš savo DI teikėjo."
       },
       "notice": {
         "offline": "Esate neprisijungę. „YouTube“ vaizdo įrašams ir DI agentui reikia ryšio.",
@@ -1830,5 +1832,75 @@
       "offline": "Sinchronizavimas neprisijungus",
       "error": "Sinchronizavimui reikia dėmesio"
     }
+  },
+  "writing": {
+    "type": "Teksto tipas",
+    "types": {
+      "task2": "IELTS rašinys (Task 2)",
+      "general_task1": "IELTS General Training laiškas (Task 1)",
+      "academic_task1": "IELTS Academic ataskaita (Task 1)",
+      "free": "Laisvas rašymas"
+    },
+    "question": "Klausimas ar užduotis",
+    "questionPlaceholder": "Įklijuokite arba įrašykite klausimą, į kurį atsakote",
+    "topic": "Tema (neprivaloma)",
+    "suggest": "Pasiūlyti klausimą",
+    "useSuggestion": "Naudoti šį klausimą",
+    "keepMine": "Palikti mano",
+    "figure": "Ką rodo diagrama ar schema",
+    "figureHint": "Programėlė neskaito paveikslėlių, todėl aprašykite juos čia.",
+    "draft": "Jūsų tekstas",
+    "draftPlaceholder": "Rašykite arba įklijuokite savo anglišką tekstą čia",
+    "wordCount": "Žodžių: {{words}}",
+    "minimum": "bent {{words}}",
+    "tooShort": "Mažiau nei {{words}} žodžių. Per egzaminą už tai mažinami balai.",
+    "tooLong": "Riba viršyta {{over}} simboliais.",
+    "timer": "Paleisti {{minutes}} min. laikmatį",
+    "stopTimer": "Sustabdyti laikmatį",
+    "timeUp": "Laikas baigėsi",
+    "check": "Gauti atsiliepimą",
+    "newPiece": "Naujas tekstas",
+    "emptyTitle": "Atsiliepimas apie jūsų tekstą",
+    "emptyBody": "Parašykite arba įklijuokite anglišką tekstą ir paprašykite atsiliepimo.",
+    "noProviderBody": "Rašymo atsiliepimams naudojamas jūsų DI teikėjas. Jam siunčiamas klausimas ir tekstas.",
+    "badOutputTitle": "Nepavyko perskaityti atsiliepimo",
+    "overall": "Bendras įvertis",
+    "band": "Band {{band}}",
+    "estimate": "DI įvertinimas, ne oficialus IELTS rezultatas. „Engclaw“ nesusijusi su IELTS.",
+    "figureNote": "Užduoties atlikimas vertinamas pagal jūsų paveikslo aprašymą.",
+    "criteria": {
+      "taskResponse": "Atsakymas į užduotį",
+      "taskAchievement": "Užduoties atlikimas",
+      "coherence": "Rišlumas ir nuoseklumas",
+      "lexical": "Žodynas",
+      "grammar": "Gramatikos įvairovė ir taisyklingumas"
+    },
+    "strengths": "Stiprybės",
+    "improve": "Ką tobulinti",
+    "priorities": "Pirmiausia dirbkite su šiais",
+    "corrections": "Pataisymai",
+    "noCorrections": "Klaidų nerasta.",
+    "all": "Visi",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Žodynas",
+      "spelling": "Rašyba",
+      "punctuation": "Skyryba",
+      "cohesion": "Siejimas"
+    },
+    "improved": "Patobulinta versija",
+    "writeImproved": "Parašyti patobulintą versiją",
+    "showChanges": "Rodyti pakeitimus",
+    "attempts": "Bandymai",
+    "attempt": "{{number}} bandymas",
+    "compare": "Palyginti bandymus",
+    "history": "Mano tekstai",
+    "historyEmpty": "Dar nieko neišsaugota.",
+    "untitled": "Be pavadinimo",
+    "close": "Užverti",
+    "delete": "Ištrinti",
+    "deleteOf": "Ištrinti: {{text}}",
+    "deleteTitle": "Ištrinti šį tekstą?",
+    "deleteBody": "Tekstas ir visi atsiliepimai pašalinami iš visų sinchronizuojamų įrenginių."
   }
 }

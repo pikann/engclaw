@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Kumukuha ng mga guhit ng salita sa diksyunaryo. I-off sa Pangkalahatan > Mga guhit sa diksyunaryo.",
       "llm": "AI provider na ise-set up mo",
-      "llmBody": "Ang mga mensahe sa usapan ay napupunta sa AI provider na isinet mo. Ipinapadala ng Isalin sa provider na iyon ang teksto at konteksto na pinatakbo mo, at wala bago iyon. Kapag in-on mo ang pagsasalin sa Shadowing, ipinapadala rin ang ipinapakitang subtitle.",
+      "llmBody": "Ang mga mensahe sa usapan ay napupunta sa AI provider na isinet mo. Ipinapadala ng Isalin sa provider na iyon ang teksto at konteksto na pinatakbo mo, at wala bago iyon. Kapag in-on mo ang pagsasalin sa Shadowing, ipinapadala rin ang ipinapakitang subtitle. Ipinapadala rin doon ng puna sa pagsulat ang tanong at teksto mo, at kapag naka-sign in, sini-sync ang mga naka-save mong sulatin.",
       "engclaw": "Engclaw account",
       "engclawBody": "Kapag nag-sign in ka lang. Iniimbak ng sync sa iyong account ang mga flashcard, resulta at pangungusap sa pagsasanay, progreso sa laro, usapan sa coach, naka-save na salin at ilang preference, at ang mga recording kung bubuksan mo lang. Sa Engclaw AI, ipinapadala sa Engclaw at Amazon Bedrock ang teksto ng usapan, buod ng bigkas at mga isasaling pangungusap, na maaaring iproseso sa alinmang rehiyon nito; bilang ng token ang iniimbak namin, hindi kailanman ang teksto.",
       "deleteTitle": "Ikaw ang may kontrol",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Hindi pa available ang bahaging ito ng Engclaw.",
       "dev": "Mga tool ng developer",
       "modelsOutdated": "May mga update ng modelo",
-      "translate": "Isalin"
+      "translate": "Isalin",
+      "writing": "Pagsulat"
     },
     "models": {
       "intro": "Nangangailangan ang pagbigkas ng humigit-kumulang {{size}} ng mga modelo, na naka-store sa device na ito. Hindi kailanman umaalis sa computer ang iyong audio.",
@@ -719,7 +720,8 @@
         "dictionary": "Maghanap ng mga salita at repasuhin ang iyong mga card.",
         "dictionaryZh": "Maghanap ng mga salitang Tsino at pinyin.",
         "flashcards": "Mag-review ng mga salita, parirala at idyoma ayon sa set.",
-        "translate": "Isalin o iwasto gamit ang iyong AI provider."
+        "translate": "Isalin o iwasto gamit ang iyong AI provider.",
+        "writing": "Kumuha ng puna sa iyong sulatin mula sa iyong AI provider."
       },
       "notice": {
         "offline": "Offline ka. Kailangan ng koneksyon ng mga YouTube video at ng AI agent.",
@@ -1772,5 +1774,75 @@
       "offline": "Offline ang sync",
       "error": "Kailangan ng pansin ang sync"
     }
+  },
+  "writing": {
+    "type": "Uri ng sulatin",
+    "types": {
+      "task2": "Sanaysay na IELTS Task 2",
+      "general_task1": "Liham na IELTS General Training (Task 1)",
+      "academic_task1": "Ulat na IELTS Academic (Task 1)",
+      "free": "Malayang pagsulat"
+    },
+    "question": "Tanong o gawain",
+    "questionPlaceholder": "I-paste o i-type ang tanong na sinasagot mo",
+    "topic": "Paksa (opsyonal)",
+    "suggest": "Magmungkahi ng tanong",
+    "useSuggestion": "Gamitin ang tanong na ito",
+    "keepMine": "Panatilihin ang akin",
+    "figure": "Ang ipinapakita ng tsart o dayagram",
+    "figureHint": "Hindi nakakabasa ng larawan ang app, kaya ilarawan ito rito.",
+    "draft": "Ang iyong sulatin",
+    "draftPlaceholder": "Isulat o i-paste ang iyong Ingles dito",
+    "wordCount": "Mga salita: {{words}}",
+    "minimum": "hindi bababa sa {{words}}",
+    "tooShort": "Kulang sa {{words}} salita. Sa pagsusulit, mababawasan ang marka nito.",
+    "tooLong": "Lumampas sa limitasyon nang {{over}} karakter.",
+    "timer": "Simulan ang {{minutes}} minutong timer",
+    "stopTimer": "Ihinto ang timer",
+    "timeUp": "Ubos na ang oras",
+    "check": "Humingi ng puna",
+    "newPiece": "Bagong sulatin",
+    "emptyTitle": "Puna sa iyong sulatin",
+    "emptyBody": "Isulat o i-paste ang iyong Ingles, saka humingi ng puna.",
+    "noProviderBody": "Ginagamit ng puna sa pagsulat ang iyong AI provider. Ipinapadala rito ang tanong at ang sulatin mo.",
+    "badOutputTitle": "Hindi mabasa ang puna",
+    "overall": "Kabuuang band",
+    "band": "Band {{band}}",
+    "estimate": "Tantiya ng AI, hindi opisyal na iskor ng IELTS. Walang kaugnayan ang Engclaw sa IELTS.",
+    "figureNote": "Hinahatulan ang Task Achievement batay sa iyong paglalarawan.",
+    "criteria": {
+      "taskResponse": "Pagtugon sa gawain",
+      "taskAchievement": "Pagtupad sa gawain",
+      "coherence": "Pagkakaugnay-ugnay",
+      "lexical": "Bokabularyo",
+      "grammar": "Lawak at kawastuhan ng gramatika"
+    },
+    "strengths": "Mga kalakasan",
+    "improve": "Dapat pagbutihin",
+    "priorities": "Unahin ang mga ito",
+    "corrections": "Mga pagwawasto",
+    "noCorrections": "Walang nakitang mali.",
+    "all": "Lahat",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Bokabularyo",
+      "spelling": "Pagbabaybay",
+      "punctuation": "Bantas",
+      "cohesion": "Pang-ugnay"
+    },
+    "improved": "Pinahusay na bersyon",
+    "writeImproved": "Sumulat ng pinahusay na bersyon",
+    "showChanges": "Ipakita ang mga pagbabago",
+    "attempts": "Mga pagsubok",
+    "attempt": "Pagsubok {{number}}",
+    "compare": "Ihambing ang mga pagsubok",
+    "history": "Mga sulatin ko",
+    "historyEmpty": "Wala pang naka-save.",
+    "untitled": "Walang pamagat",
+    "close": "Isara",
+    "delete": "Burahin",
+    "deleteOf": "Burahin: {{text}}",
+    "deleteTitle": "Burahin ang sulating ito?",
+    "deleteBody": "Aalisin ang teksto at lahat ng puna nito sa bawat device na naka-sync."
   }
 }

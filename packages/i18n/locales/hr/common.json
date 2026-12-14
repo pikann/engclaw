@@ -313,7 +313,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Dohvaća ilustracije riječi u rječniku. Isključite u Općenito > Ilustracije u rječniku.",
       "llm": "AI pružatelj koji postavite",
-      "llmBody": "Poruke iz razgovora idu pružatelju AI-ja kojeg postavite. Prijevod mu šalje tekst i kontekst koje pokrenete, i ništa prije toga. Ako uključite prijevod u Shadowingu, šalje se i prikazani titl.",
+      "llmBody": "Poruke iz razgovora idu pružatelju AI-ja kojeg postavite. Prijevod mu šalje tekst i kontekst koje pokrenete, i ništa prije toga. Ako uključite prijevod u Shadowingu, šalje se i prikazani titl. I osvrt na pisanje tamo šalje pitanje i vaš tekst, a nakon prijave spremljeni se tekstovi sinkroniziraju.",
       "engclaw": "Engclaw račun",
       "engclawBody": "Samo ako se prijavite. Sinkronizacija u računu čuva kartice, rezultate i rečenice vježbi, napredak u igri, razgovore s trenerom, spremljene prijevode i nekoliko postavki, a snimke samo ako to uključite. Uz Engclaw AI tekst razgovora, sažetak izgovora i rečenice za prijevod idu na Engclaw i Amazon Bedrock, koji ih može obrađivati u bilo kojoj svojoj regiji; pohranjujemo broj tokena, nikada tekst.",
       "deleteTitle": "Vi imate kontrolu",
@@ -442,7 +442,8 @@
       "comingSoonBody": "Ovaj dio Engclawa još nije dostupan.",
       "dev": "Alati za razvojne programere",
       "modelsOutdated": "Dostupna su ažuriranja modela",
-      "translate": "Prijevod"
+      "translate": "Prijevod",
+      "writing": "Pisanje"
     },
     "models": {
       "intro": "Izgovor zahtijeva oko {{size}} modela, pohranjenih na ovom uređaju. Vaš zvuk nikada ne napušta računalo.",
@@ -724,7 +725,8 @@
         "dictionary": "Tražite riječi i ponavljajte svoje kartice.",
         "dictionaryZh": "Tražite kineske riječi i pinyin.",
         "flashcards": "Ponavljajte riječi, izraze i idiome po skupovima.",
-        "translate": "Prevodite ili ispravljajte sa svojim pružateljem AI-ja."
+        "translate": "Prevodite ili ispravljajte sa svojim pružateljem AI-ja.",
+        "writing": "Dobijte povratne informacije o tekstu od svog pružatelja AI usluga."
       },
       "notice": {
         "offline": "Niste na mreži. YouTube videozapisi i AI agent zahtijevaju vezu.",
@@ -1801,5 +1803,75 @@
       "offline": "Sinkronizacija izvan mreže",
       "error": "Sinkronizacija traži pažnju"
     }
+  },
+  "writing": {
+    "type": "Vrsta teksta",
+    "types": {
+      "task2": "IELTS esej (Task 2)",
+      "general_task1": "IELTS General Training pismo (Task 1)",
+      "academic_task1": "IELTS Academic izvještaj (Task 1)",
+      "free": "Slobodno pisanje"
+    },
+    "question": "Pitanje ili zadatak",
+    "questionPlaceholder": "Zalijepite ili upišite pitanje na koje odgovarate",
+    "topic": "Tema (neobavezno)",
+    "suggest": "Predloži pitanje",
+    "useSuggestion": "Upotrijebi ovo pitanje",
+    "keepMine": "Zadrži moje",
+    "figure": "Što prikazuje grafikon ili dijagram",
+    "figureHint": "Aplikacija ne može čitati slike, pa ovdje opišite prikaz.",
+    "draft": "Vaš tekst",
+    "draftPlaceholder": "Ovdje napišite ili zalijepite svoj engleski",
+    "wordCount": "Riječi: {{words}}",
+    "minimum": "najmanje {{words}}",
+    "tooShort": "Manje od {{words}} riječi. Na ispitu to snižava ocjenu.",
+    "tooLong": "Ograničenje premašeno za {{over}} znakova.",
+    "timer": "Pokreni mjerač od {{minutes}} minuta",
+    "stopTimer": "Zaustavi mjerač",
+    "timeUp": "Vrijeme je isteklo",
+    "check": "Zatraži osvrt",
+    "newPiece": "Novi tekst",
+    "emptyTitle": "Osvrt na vaš tekst",
+    "emptyBody": "Napišite ili zalijepite svoj engleski, a zatim zatražite osvrt.",
+    "noProviderBody": "Osvrt na pisanje koristi vašeg pružatelja AI usluga. Pitanje i tekst šalju se njemu.",
+    "badOutputTitle": "Osvrt nije moguće pročitati",
+    "overall": "Ukupna ocjena",
+    "band": "Band {{band}}",
+    "estimate": "Procjena umjetne inteligencije, nije službeni IELTS rezultat. Engclaw nije povezan s IELTS-om.",
+    "figureNote": "Ispunjenje zadatka ocjenjuje se prema vašem opisu prikaza.",
+    "criteria": {
+      "taskResponse": "Odgovor na zadatak",
+      "taskAchievement": "Ispunjenje zadatka",
+      "coherence": "Povezanost i kohezija",
+      "lexical": "Vokabular",
+      "grammar": "Raspon i točnost gramatike"
+    },
+    "strengths": "Prednosti",
+    "improve": "Za poboljšati",
+    "priorities": "Prvo radite na ovome",
+    "corrections": "Ispravci",
+    "noCorrections": "Nisu pronađene pogreške.",
+    "all": "Sve",
+    "categories": {
+      "grammar": "Gramatika",
+      "vocabulary": "Vokabular",
+      "spelling": "Pravopis",
+      "punctuation": "Interpunkcija",
+      "cohesion": "Poveznice"
+    },
+    "improved": "Poboljšana verzija",
+    "writeImproved": "Napiši poboljšanu verziju",
+    "showChanges": "Prikaži izmjene",
+    "attempts": "Pokušaji",
+    "attempt": "Pokušaj {{number}}",
+    "compare": "Usporedi pokušaje",
+    "history": "Moji tekstovi",
+    "historyEmpty": "Još ništa nije spremljeno.",
+    "untitled": "Bez naslova",
+    "close": "Zatvori",
+    "delete": "Izbriši",
+    "deleteOf": "Izbriši: {{text}}",
+    "deleteTitle": "Izbrisati ovaj tekst?",
+    "deleteBody": "Tekst i svi osvrti uklanjaju se sa svih sinkroniziranih uređaja."
   }
 }

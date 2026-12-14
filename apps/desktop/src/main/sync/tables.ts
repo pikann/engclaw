@@ -572,6 +572,74 @@ export const TABLES: TableSpec[] = [
     remove: (db, k) => db.prepare('DELETE FROM translation WHERE id = ?').run(k).changes > 0,
   },
   {
+    name: 'writing',
+    kind: 'record',
+    key: 'id',
+    read: (db, k) => {
+      const r = db.prepare('SELECT * FROM writing WHERE id = ?').get(k) as Row | undefined
+      if (!r) return null
+      return { ...without(r, 'id'), key: k }
+    },
+    put: (db, k, d, first) => {
+      // Joining: a piece worked on here since the cloud's copy is the later word, and is sent up.
+      const mine = db.prepare('SELECT updated_at FROM writing WHERE id = ?').get(k) as
+        Row | undefined
+      if (first && mine && num(mine['updated_at']) > num(d['updated_at'])) return 'kept'
+      db.prepare(
+        `INSERT INTO writing (id, type, question, figure, draft, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET type = excluded.type, question = excluded.question,
+           figure = excluded.figure, draft = excluded.draft, updated_at = excluded.updated_at`,
+      ).run(
+        k,
+        str(d['type'], 'free'),
+        str(d['question']),
+        str(d['figure']),
+        str(d['draft']),
+        num(d['created_at']),
+        num(d['updated_at']),
+      )
+      return 'put'
+    },
+    remove: (db, k) => {
+      db.prepare('DELETE FROM writing_attempt WHERE writing_id = ?').run(k)
+      return db.prepare('DELETE FROM writing WHERE id = ?').run(k).changes > 0
+    },
+  },
+  {
+    name: 'writing_attempt',
+    // A record, not a log: the improved version is added to it later.
+    kind: 'record',
+    key: 'id',
+    read: (db, k) => {
+      const r = db.prepare('SELECT * FROM writing_attempt WHERE id = ?').get(k) as Row | undefined
+      if (!r) return null
+      return { ...without(r, 'id'), key: k }
+    },
+    put: (db, k, d, first) => {
+      // Stored even when its piece is not here yet: every change to a piece moves it behind its attempts
+      // in the cloud, so it can arrive pages later. Nothing shows an attempt without its piece.
+      const mine = db.prepare('SELECT rewrite FROM writing_attempt WHERE id = ?').get(k) as
+        Row | undefined
+      const rewrite = nstr(d['rewrite'])
+      db.prepare(
+        `INSERT INTO writing_attempt (id, writing_id, created_at, text, feedback, rewrite)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET rewrite = COALESCE(excluded.rewrite, writing_attempt.rewrite)`,
+      ).run(
+        k,
+        str(d['writing_id']),
+        num(d['created_at']),
+        str(d['text']),
+        str(d['feedback']),
+        rewrite,
+      )
+      // Joining: an improved version only this computer has is still to be sent.
+      return first && rewrite === null && typeof mine?.['rewrite'] === 'string' ? 'kept' : 'put'
+    },
+    remove: (db, k) => db.prepare('DELETE FROM writing_attempt WHERE id = ?').run(k).changes > 0,
+  },
+  {
     name: 'agent_conversation',
     kind: 'record',
     key: 'id',
@@ -674,12 +742,14 @@ export const APPLY_ORDER: ReadonlyMap<string, number> = new Map(
     'card',
     'deck_set',
     'agent_conversation',
+    'writing',
     'card_set',
     'review_log',
     'quiz_log',
     'attempts',
     'agent_message',
     'translation',
+    'writing_attempt',
     'set_game_progress',
     'game_progress',
     'sound_progress',

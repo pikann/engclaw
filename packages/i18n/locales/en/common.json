@@ -311,7 +311,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Fetches word illustrations in the dictionary. Turn this off under General > Dictionary illustrations.",
       "llm": "AI provider you configure",
-      "llmBody": "Conversation messages go to the AI provider you configure. Translate sends the text and context you run to that provider, and nothing until you run it. If you enable Shadowing translation, the displayed subtitle text is sent there too.",
+      "llmBody": "Conversation messages go to the AI provider you configure. Translate sends the text and context you run to that provider, and nothing until you run it. If you enable Shadowing translation, the displayed subtitle text is sent there too. Writing feedback sends the question and your text there too, and signing in syncs your saved writing.",
       "engclaw": "Engclaw account",
       "engclawBody": "Only if you sign in. Sync keeps your flashcards, practice results and sentences, game progress, coach conversations, saved translations and a few preferences in your account, and recordings only if you turn that on. With Engclaw AI, conversation text, the speech summary and sentences to translate go to Engclaw and Amazon Bedrock, which may process them in any of its regions; we store token counts, never the text.",
       "deleteTitle": "Your control",
@@ -440,7 +440,8 @@
       "comingSoonBody": "This part of Engclaw is not available yet.",
       "dev": "Developer tools",
       "modelsOutdated": "Model updates available",
-      "translate": "Translate"
+      "translate": "Translate",
+      "writing": "Writing"
     },
     "models": {
       "intro": "Pronunciation needs about {{size}} of models, stored on this device. Your audio never leaves your computer.",
@@ -721,7 +722,8 @@
         "dictionary": "Look up words and explore their roots.",
         "dictionaryZh": "Look up Chinese words and pinyin.",
         "flashcards": "Review words, phrases and idioms in sets.",
-        "translate": "Translate or correct with your AI provider."
+        "translate": "Translate or correct with your AI provider.",
+        "writing": "Get feedback on your writing from your AI provider."
       },
       "notice": {
         "offline": "You are offline. YouTube videos and the AI agent need a connection.",
@@ -1829,5 +1831,75 @@
       "offline": "Sync offline",
       "error": "Sync needs attention"
     }
+  },
+  "writing": {
+    "type": "Type of writing",
+    "types": {
+      "task2": "IELTS Task 2 essay",
+      "general_task1": "IELTS General Training letter (Task 1)",
+      "academic_task1": "IELTS Academic report (Task 1)",
+      "free": "Free writing"
+    },
+    "question": "Question or task",
+    "questionPlaceholder": "Paste or type the question you are answering",
+    "topic": "Topic (optional)",
+    "suggest": "Suggest a question",
+    "useSuggestion": "Use this question",
+    "keepMine": "Keep mine",
+    "figure": "What the chart or diagram shows",
+    "figureHint": "The app cannot read images, so describe the figure here.",
+    "draft": "Your writing",
+    "draftPlaceholder": "Write or paste your English here",
+    "wordCount": "Words: {{words}}",
+    "minimum": "at least {{words}}",
+    "tooShort": "Under {{words}} words. In the exam this loses marks.",
+    "tooLong": "Over the limit by {{over}} characters.",
+    "timer": "Start {{minutes}}-minute timer",
+    "stopTimer": "Stop timer",
+    "timeUp": "Time is up",
+    "check": "Get feedback",
+    "newPiece": "New piece",
+    "emptyTitle": "Feedback on your writing",
+    "emptyBody": "Write or paste your English, then ask for feedback.",
+    "noProviderBody": "Writing feedback uses your AI provider. The question and your writing are sent to it.",
+    "badOutputTitle": "The feedback could not be read",
+    "overall": "Overall band",
+    "band": "Band {{band}}",
+    "estimate": "An AI estimate, not an official IELTS score. Engclaw is not affiliated with IELTS.",
+    "figureNote": "Task Achievement is judged from your description of the figure.",
+    "criteria": {
+      "taskResponse": "Task response",
+      "taskAchievement": "Task achievement",
+      "coherence": "Coherence and cohesion",
+      "lexical": "Vocabulary",
+      "grammar": "Grammar range and accuracy"
+    },
+    "strengths": "Strengths",
+    "improve": "To improve",
+    "priorities": "Work on these first",
+    "corrections": "Corrections",
+    "noCorrections": "No mistakes were found.",
+    "all": "All",
+    "categories": {
+      "grammar": "Grammar",
+      "vocabulary": "Vocabulary",
+      "spelling": "Spelling",
+      "punctuation": "Punctuation",
+      "cohesion": "Linking"
+    },
+    "improved": "Improved version",
+    "writeImproved": "Write an improved version",
+    "showChanges": "Show changes",
+    "attempts": "Attempts",
+    "attempt": "Attempt {{number}}",
+    "compare": "Compare attempts",
+    "history": "My writing",
+    "historyEmpty": "Nothing saved yet.",
+    "untitled": "Untitled",
+    "close": "Close",
+    "delete": "Delete",
+    "deleteOf": "Delete: {{text}}",
+    "deleteTitle": "Delete this piece?",
+    "deleteBody": "The text and all its feedback are removed from every device you sync."
   }
 }

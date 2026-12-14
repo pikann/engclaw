@@ -305,7 +305,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "사전의 단어 일러스트를 가져옵니다. 일반 > 사전 일러스트에서 끌 수 있습니다.",
       "llm": "직접 설정한 AI 제공자",
-      "llmBody": "대화 메시지는 설정한 AI 제공업체로 전송됩니다. 번역은 실행한 텍스트와 맥락을 해당 제공업체로 보내며, 실행하기 전에는 아무것도 보내지 않습니다. 섀도잉 번역을 켜면 표시되는 자막도 전송됩니다.",
+      "llmBody": "대화 메시지는 설정한 AI 제공업체로 전송됩니다. 번역은 실행한 텍스트와 맥락을 해당 제공업체로 보내며, 실행하기 전에는 아무것도 보내지 않습니다. 섀도잉 번역을 켜면 표시되는 자막도 전송됩니다. 작문 피드백도 문제와 글을 그곳으로 보내며, 로그인하면 저장한 글이 동기화됩니다.",
       "engclaw": "Engclaw 계정",
       "engclawBody": "로그인한 경우에만 해당합니다. 동기화는 플래시카드, 연습 결과와 문장, 게임 진행 상황, 코치와의 대화, 저장한 번역, 일부 환경설정을 계정에 보관하며 녹음은 켠 경우에만 보관합니다. Engclaw AI를 사용하면 대화 텍스트, 발음 요약, 번역할 문장이 Engclaw와 Amazon Bedrock으로 전송되며 Bedrock은 어느 리전에서든 처리할 수 있습니다. 토큰 수만 저장하고 텍스트는 저장하지 않습니다.",
       "deleteTitle": "통제는 사용자에게",
@@ -434,7 +434,8 @@
       "comingSoonBody": "Engclaw의 이 부분은 아직 사용할 수 없습니다.",
       "dev": "개발자 도구",
       "modelsOutdated": "모델 업데이트 가능",
-      "translate": "번역"
+      "translate": "번역",
+      "writing": "작문"
     },
     "models": {
       "intro": "발음 기능에는 이 기기에 저장되는 약 {{size}}의 모델이 필요합니다. 오디오는 컴퓨터 밖으로 나가지 않습니다.",
@@ -714,7 +715,8 @@
         "dictionary": "단어를 찾아보고 카드를 복습하세요.",
         "dictionaryZh": "중국어 단어와 병음을 찾아보세요.",
         "flashcards": "단어, 구문, 관용구를 세트별로 복습하세요.",
-        "translate": "AI 제공업체로 번역하거나 교정하세요."
+        "translate": "AI 제공업체로 번역하거나 교정하세요.",
+        "writing": "사용 중인 AI 제공업체가 글에 피드백을 줍니다."
       },
       "notice": {
         "offline": "오프라인 상태입니다. YouTube 동영상과 AI 에이전트에는 연결이 필요합니다.",
@@ -1743,5 +1745,75 @@
       "offline": "동기화 오프라인",
       "error": "동기화 확인 필요"
     }
+  },
+  "writing": {
+    "type": "글 유형",
+    "types": {
+      "task2": "IELTS 태스크 2 에세이",
+      "general_task1": "IELTS 제너럴 트레이닝 편지(태스크 1)",
+      "academic_task1": "IELTS 아카데믹 보고서(태스크 1)",
+      "free": "자유 작문"
+    },
+    "question": "문제 또는 과제",
+    "questionPlaceholder": "답하려는 문제를 붙여넣거나 입력하세요",
+    "topic": "주제(선택)",
+    "suggest": "문제 추천",
+    "useSuggestion": "이 문제 사용",
+    "keepMine": "내 문제 유지",
+    "figure": "차트나 도표가 보여주는 내용",
+    "figureHint": "앱은 이미지를 읽을 수 없으니 여기에 도표를 설명하세요.",
+    "draft": "내 글",
+    "draftPlaceholder": "여기에 영어 글을 쓰거나 붙여넣으세요",
+    "wordCount": "단어 수: {{words}}",
+    "minimum": "최소 {{words}}",
+    "tooShort": "{{words}}단어 미만입니다. 시험에서는 감점됩니다.",
+    "tooLong": "제한을 {{over}}자 초과했습니다.",
+    "timer": "{{minutes}}분 타이머 시작",
+    "stopTimer": "타이머 중지",
+    "timeUp": "시간 종료",
+    "check": "피드백 받기",
+    "newPiece": "새 글",
+    "emptyTitle": "글에 대한 피드백",
+    "emptyBody": "영어 글을 쓰거나 붙여넣은 뒤 피드백을 요청하세요.",
+    "noProviderBody": "작문 피드백은 사용 중인 AI 제공업체를 이용합니다. 문제와 글이 전송됩니다.",
+    "badOutputTitle": "피드백을 읽을 수 없습니다",
+    "overall": "종합 밴드",
+    "band": "밴드 {{band}}",
+    "estimate": "AI 추정치이며 IELTS 공식 점수가 아닙니다. Engclaw는 IELTS와 제휴 관계가 없습니다.",
+    "figureNote": "과제 수행 점수는 도표에 대한 설명을 바탕으로 평가합니다.",
+    "criteria": {
+      "taskResponse": "과제 응답",
+      "taskAchievement": "과제 수행",
+      "coherence": "일관성과 응집성",
+      "lexical": "어휘",
+      "grammar": "문법의 다양성과 정확성"
+    },
+    "strengths": "잘한 점",
+    "improve": "개선할 점",
+    "priorities": "먼저 고칠 것",
+    "corrections": "교정",
+    "noCorrections": "오류를 찾지 못했습니다.",
+    "all": "전체",
+    "categories": {
+      "grammar": "문법",
+      "vocabulary": "어휘",
+      "spelling": "철자",
+      "punctuation": "문장 부호",
+      "cohesion": "연결"
+    },
+    "improved": "개선본",
+    "writeImproved": "개선본 작성",
+    "showChanges": "변경 사항 표시",
+    "attempts": "시도 기록",
+    "attempt": "{{number}}차 시도",
+    "compare": "시도 비교",
+    "history": "내 글 모음",
+    "historyEmpty": "아직 저장된 글이 없습니다.",
+    "untitled": "제목 없음",
+    "close": "닫기",
+    "delete": "삭제",
+    "deleteOf": "삭제: {{text}}",
+    "deleteTitle": "이 글을 삭제할까요?",
+    "deleteBody": "본문과 모든 피드백이 동기화하는 모든 기기에서 삭제됩니다."
   }
 }

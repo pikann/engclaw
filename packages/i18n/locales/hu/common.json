@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Lekéri a szavak szótári illusztrációit. Kikapcsolható: Általános > Szótári illusztrációk.",
       "llm": "Az Ön által beállított MI-szolgáltató",
-      "llmBody": "A beszélgetések üzenetei a beállított MI-szolgáltatóhoz kerülnek. A Fordítás az Ön által futtatott szöveget és környezetet küldi el annak, és előtte semmit. Ha bekapcsolja a fordítást a Shadowingban, a megjelenített felirat is elküldésre kerül.",
+      "llmBody": "A beszélgetések üzenetei a beállított MI-szolgáltatóhoz kerülnek. A Fordítás az Ön által futtatott szöveget és környezetet küldi el annak, és előtte semmit. Ha bekapcsolja a fordítást a Shadowingban, a megjelenített felirat is elküldésre kerül. Az írás visszajelzése is oda küldi a kérdést és a szöveget, bejelentkezve pedig a mentett szövegek szinkronizálódnak.",
       "engclaw": "Engclaw-fiók",
       "engclawBody": "Csak ha bejelentkezel. A szinkronizálás a fiókodban őrzi a szókártyákat, a gyakorlás eredményeit és mondatait, a játék állását, az edzővel folytatott beszélgetéseket, a mentett fordításokat és néhány beállítást, a felvételeket pedig csak ha bekapcsolod. Az Engclaw AI használatakor a beszélgetés szövege, a kiejtés összefoglalója és a fordítandó mondatok az Engclawhoz és az Amazon Bedrockhoz kerülnek, amely bármelyik régiójában feldolgozhatja őket; a tokenek számát tároljuk, a szöveget soha.",
       "deleteTitle": "Ön irányít",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Az Engclaw ezen része még nem érhető el.",
       "dev": "Fejlesztői eszközök",
       "modelsOutdated": "Modellfrissítések érhetők el",
-      "translate": "Fordítás"
+      "translate": "Fordítás",
+      "writing": "Írás"
     },
     "models": {
       "intro": "A kiejtéshez körülbelül {{size}} modell szükséges, ezen az eszközön tárolva. A hangja soha nem hagyja el a számítógépet.",
@@ -719,7 +720,8 @@
         "dictionary": "Keressen szavakat, és ismételje át a kártyáit.",
         "dictionaryZh": "Keressen kínai szavakat és pinjint.",
         "flashcards": "Ismételjen szavakat, kifejezéseket és idiómákat gyűjteményenként.",
-        "translate": "Fordítson vagy javítson a saját MI-szolgáltatójával."
+        "translate": "Fordítson vagy javítson a saját MI-szolgáltatójával.",
+        "writing": "Kérj visszajelzést a szövegedre a saját MI-szolgáltatódtól."
       },
       "notice": {
         "offline": "Offline van. A YouTube-videókhoz és az MI-ügynökhöz kapcsolat szükséges.",
@@ -1772,5 +1774,75 @@
       "offline": "Szinkronizálás offline",
       "error": "A szinkronizálás figyelmet igényel"
     }
+  },
+  "writing": {
+    "type": "A szöveg típusa",
+    "types": {
+      "task2": "IELTS esszé (Task 2)",
+      "general_task1": "IELTS General Training levél (Task 1)",
+      "academic_task1": "IELTS Academic beszámoló (Task 1)",
+      "free": "Szabad írás"
+    },
+    "question": "Kérdés vagy feladat",
+    "questionPlaceholder": "Illeszd be vagy írd be a kérdést, amelyre válaszolsz",
+    "topic": "Téma (nem kötelező)",
+    "suggest": "Kérdés javaslása",
+    "useSuggestion": "Ezt a kérdést használom",
+    "keepMine": "Az enyém maradjon",
+    "figure": "Mit mutat a grafikon vagy ábra",
+    "figureHint": "Az alkalmazás nem tud képet olvasni, ezért írd le itt az ábrát.",
+    "draft": "A szöveged",
+    "draftPlaceholder": "Ide írd vagy illeszd be az angol szöveged",
+    "wordCount": "Szavak: {{words}}",
+    "minimum": "legalább {{words}}",
+    "tooShort": "{{words}} szónál rövidebb. A vizsgán ez pontlevonással jár.",
+    "tooLong": "{{over}} karakterrel túllépted a korlátot.",
+    "timer": "{{minutes}} perces időzítő indítása",
+    "stopTimer": "Időzítő leállítása",
+    "timeUp": "Lejárt az idő",
+    "check": "Visszajelzés kérése",
+    "newPiece": "Új szöveg",
+    "emptyTitle": "Visszajelzés a szövegedre",
+    "emptyBody": "Írd vagy illeszd be az angol szöveged, majd kérj visszajelzést.",
+    "noProviderBody": "Az írás visszajelzése a saját MI-szolgáltatódat használja. A kérdést és a szöveget neki küldjük el.",
+    "badOutputTitle": "A visszajelzést nem sikerült beolvasni",
+    "overall": "Összesített pontszám",
+    "band": "Band {{band}}",
+    "estimate": "MI-becslés, nem hivatalos IELTS-eredmény. Az Engclaw nem áll kapcsolatban az IELTS-szel.",
+    "figureNote": "A feladat teljesítését az ábráról adott leírásod alapján értékeljük.",
+    "criteria": {
+      "taskResponse": "A feladatra adott válasz",
+      "taskAchievement": "A feladat teljesítése",
+      "coherence": "Koherencia és kohézió",
+      "lexical": "Szókincs",
+      "grammar": "Nyelvtani változatosság és pontosság"
+    },
+    "strengths": "Erősségek",
+    "improve": "Fejlesztendő",
+    "priorities": "Először ezeken dolgozz",
+    "corrections": "Javítások",
+    "noCorrections": "Nem találtunk hibát.",
+    "all": "Mind",
+    "categories": {
+      "grammar": "Nyelvtan",
+      "vocabulary": "Szókincs",
+      "spelling": "Helyesírás",
+      "punctuation": "Központozás",
+      "cohesion": "Kötőelemek"
+    },
+    "improved": "Javított változat",
+    "writeImproved": "Javított változat írása",
+    "showChanges": "Változások megjelenítése",
+    "attempts": "Próbálkozások",
+    "attempt": "{{number}}. próbálkozás",
+    "compare": "Próbálkozások összehasonlítása",
+    "history": "Írásaim",
+    "historyEmpty": "Még nincs mentett szöveg.",
+    "untitled": "Névtelen",
+    "close": "Bezárás",
+    "delete": "Törlés",
+    "deleteOf": "Törlés: {{text}}",
+    "deleteTitle": "Törlöd ezt a szöveget?",
+    "deleteBody": "A szöveg és minden visszajelzés törlődik az összes szinkronizált eszközről."
   }
 }

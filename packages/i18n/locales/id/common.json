@@ -305,7 +305,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Mengambil ilustrasi kata di kamus. Matikan di Umum > Ilustrasi kamus.",
       "llm": "Penyedia AI yang Anda atur",
-      "llmBody": "Pesan percakapan dikirim ke penyedia AI yang Anda atur. Terjemahkan mengirim teks dan konteks yang Anda jalankan ke penyedia itu, dan tidak ada sebelum dijalankan. Jika terjemahan di Shadowing diaktifkan, takarir yang tampil juga dikirim.",
+      "llmBody": "Pesan percakapan dikirim ke penyedia AI yang Anda atur. Terjemahkan mengirim teks dan konteks yang Anda jalankan ke penyedia itu, dan tidak ada sebelum dijalankan. Jika terjemahan di Shadowing diaktifkan, takarir yang tampil juga dikirim. Masukan tulisan juga mengirim soal dan tulisan Anda ke sana, dan setelah masuk, tulisan tersimpan akan disinkronkan.",
       "engclaw": "Akun Engclaw",
       "engclawBody": "Hanya jika Anda masuk. Sinkronisasi menyimpan kartu, hasil dan kalimat latihan, progres permainan, percakapan dengan pelatih, terjemahan tersimpan, dan beberapa preferensi di akun Anda, serta rekaman hanya jika Anda mengaktifkannya. Dengan Engclaw AI, teks percakapan, ringkasan pelafalan, dan kalimat untuk diterjemahkan dikirim ke Engclaw dan Amazon Bedrock, yang dapat memprosesnya di wilayah mana pun; kami menyimpan jumlah token, tidak pernah teksnya.",
       "deleteTitle": "Kendali ada pada Anda",
@@ -434,7 +434,8 @@
       "comingSoonBody": "Bagian Engclaw ini belum tersedia.",
       "dev": "Alat pengembang",
       "modelsOutdated": "Pembaruan model tersedia",
-      "translate": "Terjemahkan"
+      "translate": "Terjemahkan",
+      "writing": "Menulis"
     },
     "models": {
       "intro": "Pelafalan membutuhkan model sekitar {{size}}, yang disimpan di perangkat ini. Audio Anda tidak pernah meninggalkan komputer.",
@@ -714,7 +715,8 @@
         "dictionary": "Cari kata dan tinjau kartu Anda.",
         "dictionaryZh": "Cari kata Mandarin dan pinyin.",
         "flashcards": "Ulas kata, frasa, dan idiom per set.",
-        "translate": "Terjemahkan atau koreksi dengan penyedia AI Anda."
+        "translate": "Terjemahkan atau koreksi dengan penyedia AI Anda.",
+        "writing": "Dapatkan masukan atas tulisan Anda dari penyedia AI Anda."
       },
       "notice": {
         "offline": "Anda sedang offline. Video YouTube dan agen AI membutuhkan koneksi.",
@@ -1743,5 +1745,75 @@
       "offline": "Sinkronisasi offline",
       "error": "Sinkronisasi perlu perhatian"
     }
+  },
+  "writing": {
+    "type": "Jenis tulisan",
+    "types": {
+      "task2": "Esai IELTS Task 2",
+      "general_task1": "Surat IELTS General Training (Task 1)",
+      "academic_task1": "Laporan IELTS Academic (Task 1)",
+      "free": "Menulis bebas"
+    },
+    "question": "Soal atau tugas",
+    "questionPlaceholder": "Tempel atau ketik soal yang Anda jawab",
+    "topic": "Topik (opsional)",
+    "suggest": "Sarankan soal",
+    "useSuggestion": "Pakai soal ini",
+    "keepMine": "Tetap pakai milik saya",
+    "figure": "Isi grafik atau diagram",
+    "figureHint": "Aplikasi tidak dapat membaca gambar, jadi jelaskan gambarnya di sini.",
+    "draft": "Tulisan Anda",
+    "draftPlaceholder": "Tulis atau tempel bahasa Inggris Anda di sini",
+    "wordCount": "Jumlah kata: {{words}}",
+    "minimum": "minimal {{words}}",
+    "tooShort": "Kurang dari {{words}} kata. Dalam ujian, ini mengurangi nilai.",
+    "tooLong": "Melebihi batas {{over}} karakter.",
+    "timer": "Mulai pengatur waktu {{minutes}} menit",
+    "stopTimer": "Hentikan pengatur waktu",
+    "timeUp": "Waktu habis",
+    "check": "Minta masukan",
+    "newPiece": "Tulisan baru",
+    "emptyTitle": "Masukan untuk tulisan Anda",
+    "emptyBody": "Tulis atau tempel bahasa Inggris Anda, lalu minta masukan.",
+    "noProviderBody": "Masukan tulisan memakai penyedia AI Anda. Soal dan tulisan Anda dikirim ke sana.",
+    "badOutputTitle": "Masukan tidak dapat dibaca",
+    "overall": "Band keseluruhan",
+    "band": "Band {{band}}",
+    "estimate": "Perkiraan AI, bukan skor IELTS resmi. Engclaw tidak berafiliasi dengan IELTS.",
+    "figureNote": "Task Achievement dinilai dari penjelasan Anda tentang gambar.",
+    "criteria": {
+      "taskResponse": "Tanggapan terhadap tugas",
+      "taskAchievement": "Pencapaian tugas",
+      "coherence": "Koherensi dan kohesi",
+      "lexical": "Kosakata",
+      "grammar": "Ragam dan ketepatan tata bahasa"
+    },
+    "strengths": "Kelebihan",
+    "improve": "Perlu ditingkatkan",
+    "priorities": "Kerjakan ini dulu",
+    "corrections": "Koreksi",
+    "noCorrections": "Tidak ditemukan kesalahan.",
+    "all": "Semua",
+    "categories": {
+      "grammar": "Tata bahasa",
+      "vocabulary": "Kosakata",
+      "spelling": "Ejaan",
+      "punctuation": "Tanda baca",
+      "cohesion": "Penghubung"
+    },
+    "improved": "Versi yang diperbaiki",
+    "writeImproved": "Tulis versi yang diperbaiki",
+    "showChanges": "Tampilkan perubahan",
+    "attempts": "Percobaan",
+    "attempt": "Percobaan {{number}}",
+    "compare": "Bandingkan percobaan",
+    "history": "Tulisan saya",
+    "historyEmpty": "Belum ada yang disimpan.",
+    "untitled": "Tanpa judul",
+    "close": "Tutup",
+    "delete": "Hapus",
+    "deleteOf": "Hapus: {{text}}",
+    "deleteTitle": "Hapus tulisan ini?",
+    "deleteBody": "Teks dan semua masukannya dihapus dari setiap perangkat yang Anda sinkronkan."
   }
 }

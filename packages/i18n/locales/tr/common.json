@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Sözlükteki kelime resimlerini getirir. Genel > Sözlük resimleri bölümünden kapatabilirsiniz.",
       "llm": "Yapılandırdığınız yapay zekâ sağlayıcısı",
-      "llmBody": "Konuşma iletileri ayarladığınız yapay zekâ sağlayıcısına gider. Çeviri, çalıştırdığınız metni ve bağlamı bu sağlayıcıya gönderir; öncesinde hiçbir şey gönderilmez. Shadowing çevirisini açarsanız gösterilen altyazı da gönderilir.",
+      "llmBody": "Konuşma iletileri ayarladığınız yapay zekâ sağlayıcısına gider. Çeviri, çalıştırdığınız metni ve bağlamı bu sağlayıcıya gönderir; öncesinde hiçbir şey gönderilmez. Shadowing çevirisini açarsanız gösterilen altyazı da gönderilir. Yazma geri bildirimi soruyu ve metninizi de oraya gönderir; oturum açınca kayıtlı yazılarınız eşitlenir.",
       "engclaw": "Engclaw hesabı",
       "engclawBody": "Yalnızca oturum açarsanız. Eşitleme, kartlarınızı, pratik sonuçlarını ve cümlelerini, oyun ilerlemesini, koçla konuşmaları, kayıtlı çevirileri ve birkaç tercihi hesabınızda tutar; ses kayıtlarını yalnızca açarsanız. Engclaw AI ile konuşma metni, telaffuz özeti ve çevrilecek cümleler Engclaw'a ve Amazon Bedrock'a gider; Bedrock bunları herhangi bir bölgesinde işleyebilir. Metni değil, yalnızca token sayılarını saklarız.",
       "deleteTitle": "Kontrol sizde",
@@ -438,7 +438,8 @@
       "comingSoonBody": "Engclaw'ın bu bölümü henüz kullanılamıyor.",
       "dev": "Geliştirici araçları",
       "modelsOutdated": "Model güncellemeleri var",
-      "translate": "Çeviri"
+      "translate": "Çeviri",
+      "writing": "Yazma"
     },
     "models": {
       "intro": "Telaffuz için bu cihazda saklanan yaklaşık {{size}} model gerekir. Sesiniz bilgisayarınızdan asla ayrılmaz.",
@@ -719,7 +720,8 @@
         "dictionary": "Kelimelere bakın ve kartlarınızı tekrar edin.",
         "dictionaryZh": "Çince kelimelere ve pinyin'e bakın.",
         "flashcards": "Kelimeleri, ifadeleri ve deyimleri setler hâlinde tekrar edin.",
-        "translate": "Yapay zekâ sağlayıcınızla çevirin veya düzeltin."
+        "translate": "Yapay zekâ sağlayıcınızla çevirin veya düzeltin.",
+        "writing": "Yazınız için yapay zekâ sağlayıcınızdan geri bildirim alın."
       },
       "notice": {
         "offline": "Çevrimdışısınız. YouTube videoları ve yapay zekâ ajanı bağlantı gerektirir.",
@@ -1772,5 +1774,75 @@
       "offline": "Eşitleme çevrimdışı",
       "error": "Eşitleme dikkat gerektiriyor"
     }
+  },
+  "writing": {
+    "type": "Yazı türü",
+    "types": {
+      "task2": "IELTS Task 2 denemesi",
+      "general_task1": "IELTS General Training mektubu (Task 1)",
+      "academic_task1": "IELTS Academic raporu (Task 1)",
+      "free": "Serbest yazı"
+    },
+    "question": "Soru veya görev",
+    "questionPlaceholder": "Yanıtladığınız soruyu yapıştırın veya yazın",
+    "topic": "Konu (isteğe bağlı)",
+    "suggest": "Soru öner",
+    "useSuggestion": "Bu soruyu kullan",
+    "keepMine": "Benimki kalsın",
+    "figure": "Grafik veya diyagramın gösterdikleri",
+    "figureHint": "Uygulama görselleri okuyamaz, bu yüzden şekli burada anlatın.",
+    "draft": "Yazınız",
+    "draftPlaceholder": "İngilizce metninizi buraya yazın veya yapıştırın",
+    "wordCount": "Sözcük: {{words}}",
+    "minimum": "en az {{words}}",
+    "tooShort": "{{words}} sözcüğün altında. Sınavda puan kaybettirir.",
+    "tooLong": "Sınır {{over}} karakter aşıldı.",
+    "timer": "{{minutes}} dakikalık zamanlayıcıyı başlat",
+    "stopTimer": "Zamanlayıcıyı durdur",
+    "timeUp": "Süre doldu",
+    "check": "Geri bildirim al",
+    "newPiece": "Yeni yazı",
+    "emptyTitle": "Yazınız hakkında geri bildirim",
+    "emptyBody": "İngilizce metninizi yazın veya yapıştırın, sonra geri bildirim isteyin.",
+    "noProviderBody": "Yazma geri bildirimi yapay zekâ sağlayıcınızı kullanır. Soru ve yazınız ona gönderilir.",
+    "badOutputTitle": "Geri bildirim okunamadı",
+    "overall": "Genel band",
+    "band": "Band {{band}}",
+    "estimate": "Bu bir yapay zekâ tahminidir, resmî IELTS puanı değildir. Engclaw’ın IELTS ile bağlantısı yoktur.",
+    "figureNote": "Görev başarımı, şekle ilişkin anlatımınıza göre değerlendirilir.",
+    "criteria": {
+      "taskResponse": "Göreve yanıt",
+      "taskAchievement": "Görev başarımı",
+      "coherence": "Tutarlılık ve bağdaşıklık",
+      "lexical": "Sözcük dağarcığı",
+      "grammar": "Dil bilgisi çeşitliliği ve doğruluğu"
+    },
+    "strengths": "Güçlü yönler",
+    "improve": "Geliştirilecekler",
+    "priorities": "Önce bunlara çalışın",
+    "corrections": "Düzeltmeler",
+    "noCorrections": "Hata bulunmadı.",
+    "all": "Tümü",
+    "categories": {
+      "grammar": "Dil bilgisi",
+      "vocabulary": "Sözcük seçimi",
+      "spelling": "Yazım",
+      "punctuation": "Noktalama",
+      "cohesion": "Bağlaçlar"
+    },
+    "improved": "Geliştirilmiş sürüm",
+    "writeImproved": "Geliştirilmiş sürüm yaz",
+    "showChanges": "Değişiklikleri göster",
+    "attempts": "Denemeler",
+    "attempt": "{{number}}. deneme",
+    "compare": "Denemeleri karşılaştır",
+    "history": "Yazılarım",
+    "historyEmpty": "Henüz kaydedilen bir şey yok.",
+    "untitled": "Başlıksız",
+    "close": "Kapat",
+    "delete": "Sil",
+    "deleteOf": "Sil: {{text}}",
+    "deleteTitle": "Bu yazı silinsin mi?",
+    "deleteBody": "Metin ve tüm geri bildirimler eşitlediğiniz her cihazdan kaldırılır."
   }
 }

@@ -58,6 +58,7 @@
 | **Your dictionaries**  | Add downloadable dictionaries in many languages, or import your own StarDict, MDict or Kindle (DRM-free) dictionary.                                                                          |
 | **Flashcards**         | Keep words, phrases and idioms in sets, review them on a schedule, play or say each card, and share a set as a CSV file. Make a whole set with AI¹.                                           |
 | **Translate**¹         | Choose from several translations or have a sentence corrected, with context such as "an email to my boss".                                                                                    |
+| **Writing**¹           | IELTS-style feedback on your writing: estimated bands, corrections and an improved version (English).                                                                                         |
 | **Analyze**¹           | Break a sentence or paragraph down: meaning and tone, grammar, idioms, phrasal verbs and harder words.                                                                                        |
 | **Quick translate**¹   | Open translation or analysis from any app with a shortcut, tray icon or floating button.                                                                                                      |
 | **Converse**¹          | Talk with an AI speaking partner. In English, words with an unclear sound are marked so you can hear and retry them, and each message gets grammar feedback with more natural ways to say it. |
@@ -155,22 +156,22 @@ The final score out of 100 comes from a small model fitted to human ratings of n
 
 **Practising needs no account or server, and there is no telemetry.** Your recordings, history and settings are stored locally in the app data directory. The app only uses the network for the following:
 
-| Purpose                                      | Service                      | When                   |
-| -------------------------------------------- | ---------------------------- | ---------------------- |
-| Speech models and dictionaries               | Hugging Face                 | When you download them |
-| Captions and audio for Shadowing             | YouTube                      | When you open a video  |
-| Update checks                                | GitHub                       | Can be turned off      |
-| Illustrations for dictionary words           | Wikipedia, Wikimedia Commons | Can be turned off      |
-| Converse, Translate and subtitle translation | Your AI provider             | Only if you set one up |
-| Sync and Engclaw AI                          | Engclaw, Amazon Bedrock      | Only if you sign in    |
+| Purpose                                    | Service                      | When                   |
+| ------------------------------------------ | ---------------------------- | ---------------------- |
+| Speech models and dictionaries             | Hugging Face                 | When you download them |
+| Captions and audio for Shadowing           | YouTube                      | When you open a video  |
+| Update checks                              | GitHub                       | Can be turned off      |
+| Illustrations for dictionary words         | Wikipedia, Wikimedia Commons | Can be turned off      |
+| Converse, Translate, Writing and subtitles | Your AI provider             | Only if you set one up |
+| Sync and Engclaw AI                        | Engclaw, Amazon Bedrock      | Only if you sign in    |
 
-Your AI provider receives Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, and the text and context you run in Translate. For illustrations, only the word itself is sent to Wikimedia (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`), with a generic Engclaw user agent, and pictures are cached locally. The full list is also shown in the app under **Settings → Privacy**.
+Your AI provider receives Converse messages with their short pronunciation summaries, Shadowing subtitles you translate, the text and context you run in Translate, and the question and text you ask for feedback on in Writing. For illustrations, only the word itself is sent to Wikimedia (`en.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`), with a generic Engclaw user agent, and pictures are cached locally. The full list is also shown in the app under **Settings → Privacy**.
 
 ### The optional Engclaw account
 
-An account is only for Engclaw's own services. Signing in turns on sync, which keeps your flashcards and sets, practice results and the sentences you practised, game progress, coach conversations, saved translations and a few preferences in your account. Recordings are uploaded only if you turn that on. Synced data is encrypted in transit and at rest; it is not end-to-end encrypted.
+An account is only for Engclaw's own services. Signing in turns on sync, which keeps your flashcards and sets, practice results and the sentences you practised, game progress, coach conversations, saved translations, your writing and its feedback, and a few preferences in your account. Recordings are uploaded only if you turn that on. Synced data is encrypted in transit and at rest; it is not end-to-end encrypted.
 
-If you choose the Engclaw AI provider, conversation text, the speech-analysis summary and sentences to translate are sent to Engclaw's server and Amazon Bedrock, which may process them in any of its regions. We store token counts, never the text. Your audio is not sent for this.
+If you choose the Engclaw AI provider, conversation text, the speech-analysis summary, sentences to translate and writing to check are sent to Engclaw's server and Amazon Bedrock, which may process them in any of its regions. We store token counts, never the text. Your audio is not sent for this.
 
 ## Models
 

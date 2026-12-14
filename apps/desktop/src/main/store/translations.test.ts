@@ -21,6 +21,8 @@ const entry = (text: string, context = ''): TranslationHistoryEntry => ({
   },
 })
 
+const KIND_MIGRATION = MIGRATIONS.findIndex((m) => m.includes('ADD COLUMN kind'))
+
 describe('translation history', () => {
   let dir: string
   let store: Store
@@ -110,7 +112,7 @@ describe('translation history', () => {
   it('reads translations saved before analyses existed', () => {
     const old = join(dir, 'before-kind.db')
     const db = new Database(old)
-    migrate(db, MIGRATIONS.slice(0, -1))
+    migrate(db, MIGRATIONS.slice(0, KIND_MIGRATION))
     db.prepare(
       'INSERT INTO translation (id, created_at, text, context, source, target, result) VALUES (?, ?, ?, ?, ?, ?, ?)',
     ).run('x', 1, 'hi', '', 'auto', 'vi', JSON.stringify(entry('hi').result))

@@ -427,6 +427,43 @@ export const MIGRATIONS: readonly string[] = [
    CREATE TRIGGER settings_sync_delete AFTER DELETE ON settings BEGIN
      INSERT INTO sync_journal (tbl, key, op, at) SELECT 'settings', OLD.key, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1 AND OLD.key IN ('learningLanguage', 'pronunciationGuideLanguage', 'practiceVoice', 'silenceAutoStop', 'theme', 'newCardsPerDay', 'reviewsPerDay', 'gamePassReviews', 'wordImages', 'captionsVisible', 'pronunciationFeedback', 'grammarFeedback', 'saveTranslations');
    END;`,
+  // Writing coach (ENGC-323): pieces of writing with their draft, and every checked attempt.
+  `CREATE TABLE writing (
+     id          TEXT PRIMARY KEY,
+     type        TEXT NOT NULL,
+     question    TEXT NOT NULL,
+     figure      TEXT NOT NULL,
+     draft       TEXT NOT NULL,
+     created_at  INTEGER NOT NULL,
+     updated_at  INTEGER NOT NULL
+   );
+   CREATE TABLE writing_attempt (
+     id          TEXT PRIMARY KEY,
+     writing_id  TEXT NOT NULL,
+     created_at  INTEGER NOT NULL,
+     text        TEXT NOT NULL,
+     feedback    TEXT NOT NULL,
+     rewrite     TEXT
+   );
+   CREATE INDEX writing_attempt_piece ON writing_attempt (writing_id);
+   CREATE TRIGGER writing_sync_insert AFTER INSERT ON writing BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER writing_sync_update AFTER UPDATE ON writing BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER writing_sync_delete AFTER DELETE ON writing BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing', OLD.id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER writing_attempt_sync_insert AFTER INSERT ON writing_attempt BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing_attempt', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER writing_attempt_sync_update AFTER UPDATE ON writing_attempt BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing_attempt', NEW.id, 'put', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;
+   CREATE TRIGGER writing_attempt_sync_delete AFTER DELETE ON writing_attempt BEGIN
+     INSERT INTO sync_journal (tbl, key, op, at) SELECT 'writing_attempt', OLD.id, 'delete', CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE (SELECT journal FROM sync_state WHERE id = 1) = 1;
+   END;`,
 ]
 
 export class FutureSchemaError extends Error {

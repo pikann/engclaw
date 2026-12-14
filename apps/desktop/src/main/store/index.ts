@@ -11,6 +11,7 @@ import { SettingsStore } from './settings-store'
 import { SoundProgressStore } from './sound-progress'
 import { SyncStore } from './sync'
 import { TranslationStore } from './translations'
+import { WritingStore } from './writing'
 import { VideoStore } from './videos'
 import { WordImageStore } from './word-images'
 
@@ -25,6 +26,7 @@ export interface Store {
   wordImages: WordImageStore
   agent: AgentStore
   translations: TranslationStore
+  writing: WritingStore
   /** The change journal and the sync positions (ENGC-285). */
   sync: SyncStore
   /** History plus game and sound progress, as written to the export file. */
@@ -49,6 +51,7 @@ export function openStore(dbPath: string): Store {
   const videos = new VideoStore(db)
   const agent = new AgentStore(db)
   const translations = new TranslationStore(db)
+  const writing = new WritingStore(db)
   const sync = new SyncStore(db)
   const wordImages = new WordImageStore(db, join(dirname(dbPath), 'word-images'), 50 * 1024 * 1024)
   return {
@@ -62,6 +65,7 @@ export function openStore(dbPath: string): Store {
     wordImages,
     agent,
     translations,
+    writing,
     sync,
     exportData: () => ({
       ...history.export(),
@@ -90,6 +94,7 @@ export function openStore(dbPath: string): Store {
         wordImages.clear()
         agent.clear()
         translations.clear()
+        writing.clear()
       })
       sync.reset()
       rmSync(audioDir, { recursive: true, force: true })

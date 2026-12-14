@@ -305,7 +305,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "辞書の単語イラストを取得します。「一般」>「辞書のイラスト」でオフにできます。",
       "llm": "設定した AI プロバイダ",
-      "llmBody": "会話のメッセージは、設定した AI プロバイダーに送信されます。翻訳は、実行したテキストとコンテキストだけをそのプロバイダーに送信し、実行するまでは何も送りません。シャドーイングの翻訳を有効にすると、表示中の字幕も送信されます。",
+      "llmBody": "会話のメッセージは、設定した AI プロバイダーに送信されます。翻訳は、実行したテキストとコンテキストだけをそのプロバイダーに送信し、実行するまでは何も送りません。シャドーイングの翻訳を有効にすると、表示中の字幕も送信されます。ライティングのフィードバックでも問題と作文がそこに送られ、サインインすると保存した作文が同期されます。",
       "engclaw": "Engclaw アカウント",
       "engclawBody": "サインインした場合のみ。同期は単語カード、練習の結果と文、ゲームの進み具合、コーチとの会話、保存した翻訳、一部の設定をアカウントに保存し、録音はオンにした場合のみ保存します。Engclaw AI を使うと、会話の文章、発音の要約、翻訳する文が Engclaw と Amazon Bedrock に送られ、Bedrock はいずれのリージョンで処理することもあります。保存するのはトークン数だけで、文章は保存しません。",
       "deleteTitle": "操作はあなた次第",
@@ -434,7 +434,8 @@
       "comingSoonBody": "Engclaw のこの部分はまだ利用できません。",
       "dev": "開発者ツール",
       "modelsOutdated": "モデルのアップデートがあります",
-      "translate": "翻訳"
+      "translate": "翻訳",
+      "writing": "ライティング"
     },
     "models": {
       "intro": "発音には約 {{size}} のモデルが必要で、このデバイスに保存されます。音声がコンピュータの外に出ることはありません。",
@@ -714,7 +715,8 @@
         "dictionary": "単語を調べ、カードを復習します。",
         "dictionaryZh": "中国語の単語とピンインを調べます。",
         "flashcards": "単語、フレーズ、イディオムをセットごとに復習します。",
-        "translate": "AI プロバイダーで翻訳・添削します。"
+        "translate": "AI プロバイダーで翻訳・添削します。",
+        "writing": "お使いの AI プロバイダーが作文にフィードバックします。"
       },
       "notice": {
         "offline": "オフラインです。YouTube 動画と AI エージェントには接続が必要です。",
@@ -1743,5 +1745,75 @@
       "offline": "同期: オフライン",
       "error": "同期に対応が必要です"
     }
+  },
+  "writing": {
+    "type": "作文の種類",
+    "types": {
+      "task2": "IELTS タスク2 エッセイ",
+      "general_task1": "IELTS ジェネラル・トレーニング 手紙（タスク1）",
+      "academic_task1": "IELTS アカデミック レポート（タスク1）",
+      "free": "自由作文"
+    },
+    "question": "問題・課題",
+    "questionPlaceholder": "答える問題を貼り付けるか入力してください",
+    "topic": "トピック（任意）",
+    "suggest": "問題を提案",
+    "useSuggestion": "この問題を使う",
+    "keepMine": "自分の問題を残す",
+    "figure": "グラフや図が示している内容",
+    "figureHint": "アプリは画像を読めないため、図をここで説明してください。",
+    "draft": "あなたの作文",
+    "draftPlaceholder": "ここに英文を入力または貼り付け",
+    "wordCount": "語数：{{words}}",
+    "minimum": "{{words}} 語以上",
+    "tooShort": "{{words}} 語未満です。本番では減点されます。",
+    "tooLong": "上限を {{over}} 文字超えています。",
+    "timer": "{{minutes}} 分のタイマーを開始",
+    "stopTimer": "タイマーを停止",
+    "timeUp": "時間切れ",
+    "check": "フィードバックをもらう",
+    "newPiece": "新規作成",
+    "emptyTitle": "作文へのフィードバック",
+    "emptyBody": "英文を入力または貼り付けて、フィードバックを依頼してください。",
+    "noProviderBody": "ライティングのフィードバックにはお使いの AI プロバイダーを使います。問題と作文が送信されます。",
+    "badOutputTitle": "フィードバックを読み取れませんでした",
+    "overall": "総合バンド",
+    "band": "バンド {{band}}",
+    "estimate": "AI による推定であり、IELTS の公式スコアではありません。Engclaw は IELTS と提携していません。",
+    "figureNote": "タスク達成度は、あなたが書いた図の説明をもとに判定します。",
+    "criteria": {
+      "taskResponse": "タスクへの応答",
+      "taskAchievement": "タスクの達成",
+      "coherence": "一貫性とまとまり",
+      "lexical": "語彙",
+      "grammar": "文法の幅と正確さ"
+    },
+    "strengths": "良い点",
+    "improve": "改善点",
+    "priorities": "優先して取り組むこと",
+    "corrections": "添削",
+    "noCorrections": "誤りは見つかりませんでした。",
+    "all": "すべて",
+    "categories": {
+      "grammar": "文法",
+      "vocabulary": "語彙",
+      "spelling": "スペル",
+      "punctuation": "句読点",
+      "cohesion": "つなぎ"
+    },
+    "improved": "改善版",
+    "writeImproved": "改善版を作成",
+    "showChanges": "変更点を表示",
+    "attempts": "提出履歴",
+    "attempt": "{{number}} 回目",
+    "compare": "提出を比較",
+    "history": "自分の作文",
+    "historyEmpty": "まだ保存されたものはありません。",
+    "untitled": "無題",
+    "close": "閉じる",
+    "delete": "削除",
+    "deleteOf": "削除：{{text}}",
+    "deleteTitle": "この作文を削除しますか？",
+    "deleteBody": "本文とすべてのフィードバックが、同期しているすべての端末から削除されます。"
   }
 }

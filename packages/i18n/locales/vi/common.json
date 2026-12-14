@@ -307,7 +307,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Lấy hình minh họa cho từ trong từ điển. Tắt tại Chung > Hình minh họa từ điển.",
       "llm": "Nhà cung cấp AI do bạn cấu hình",
-      "llmBody": "Tin nhắn hội thoại được gửi tới nhà cung cấp AI bạn đã cấu hình. Mục Dịch gửi văn bản và ngữ cảnh bạn chạy tới nhà cung cấp đó, và không gửi gì cho đến khi bạn chạy. Nếu bật dịch trong Nhại giọng, văn bản phụ đề đang hiển thị cũng được gửi tới đó.",
+      "llmBody": "Tin nhắn hội thoại được gửi tới nhà cung cấp AI bạn đã cấu hình. Mục Dịch gửi văn bản và ngữ cảnh bạn chạy tới nhà cung cấp đó, và không gửi gì cho đến khi bạn chạy. Nếu bật dịch trong Nhại giọng, văn bản phụ đề đang hiển thị cũng được gửi tới đó. Nhận xét bài viết cũng gửi đề bài và bài viết đến đó, và khi đăng nhập, bài viết đã lưu được đồng bộ.",
       "engclaw": "Tài khoản Engclaw",
       "engclawBody": "Chỉ khi bạn đăng nhập. Đồng bộ lưu trong tài khoản của bạn thẻ ghi nhớ, kết quả và câu luyện tập, tiến trình trò chơi, hội thoại với huấn luyện viên, bản dịch đã lưu và một vài tùy chọn; bản ghi âm chỉ được lưu khi bạn bật. Với Engclaw AI, nội dung hội thoại, bản tóm tắt phát âm và câu cần dịch được gửi tới Engclaw và Amazon Bedrock, nơi có thể xử lý chúng ở bất kỳ khu vực nào; chúng tôi chỉ lưu số token, không lưu nội dung.",
       "deleteTitle": "Quyền kiểm soát của bạn",
@@ -436,7 +436,8 @@
       "comingSoonBody": "Phần này của Engclaw chưa sẵn sàng.",
       "dev": "Công cụ phát triển",
       "modelsOutdated": "Có bản cập nhật mô hình",
-      "translate": "Dịch"
+      "translate": "Dịch",
+      "writing": "Luyện viết"
     },
     "models": {
       "intro": "Phần phát âm cần khoảng {{size}} mô hình, lưu trên thiết bị này. Âm thanh của bạn không rời khỏi máy.",
@@ -716,7 +717,8 @@
         "dictionary": "Tra từ và ôn thẻ ghi nhớ.",
         "dictionaryZh": "Tra từ tiếng Trung và bính âm.",
         "flashcards": "Ôn từ, cụm từ và thành ngữ theo từng bộ.",
-        "translate": "Dịch hoặc sửa câu bằng nhà cung cấp AI."
+        "translate": "Dịch hoặc sửa câu bằng nhà cung cấp AI.",
+        "writing": "Nhận xét bài viết của bạn bằng nhà cung cấp AI của bạn."
       },
       "notice": {
         "offline": "Bạn đang ngoại tuyến. Video YouTube và trợ lý AI cần kết nối mạng.",
@@ -1791,5 +1793,75 @@
       "offline": "Đồng bộ ngoại tuyến",
       "error": "Đồng bộ cần được chú ý"
     }
+  },
+  "writing": {
+    "type": "Loại bài viết",
+    "types": {
+      "task2": "Bài luận IELTS Task 2",
+      "general_task1": "Thư IELTS General Training (Task 1)",
+      "academic_task1": "Báo cáo IELTS Academic (Task 1)",
+      "free": "Viết tự do"
+    },
+    "question": "Đề bài",
+    "questionPlaceholder": "Dán hoặc gõ đề bài bạn đang trả lời",
+    "topic": "Chủ đề (không bắt buộc)",
+    "suggest": "Gợi ý đề bài",
+    "useSuggestion": "Dùng đề này",
+    "keepMine": "Giữ đề của tôi",
+    "figure": "Biểu đồ hoặc sơ đồ cho thấy gì",
+    "figureHint": "Ứng dụng không đọc được hình ảnh, hãy mô tả hình ở đây.",
+    "draft": "Bài viết của bạn",
+    "draftPlaceholder": "Viết hoặc dán bài tiếng Anh của bạn vào đây",
+    "wordCount": "Số từ: {{words}}",
+    "minimum": "ít nhất {{words}}",
+    "tooShort": "Chưa đủ {{words}} từ. Khi thi thật bạn sẽ bị trừ điểm.",
+    "tooLong": "Vượt giới hạn {{over}} ký tự.",
+    "timer": "Bấm giờ {{minutes}} phút",
+    "stopTimer": "Dừng bấm giờ",
+    "timeUp": "Hết giờ",
+    "check": "Nhận xét bài",
+    "newPiece": "Bài mới",
+    "emptyTitle": "Nhận xét bài viết của bạn",
+    "emptyBody": "Viết hoặc dán bài tiếng Anh, rồi yêu cầu nhận xét.",
+    "noProviderBody": "Nhận xét bài viết dùng nhà cung cấp AI của bạn. Đề bài và bài viết được gửi đến đó.",
+    "badOutputTitle": "Không đọc được phần nhận xét",
+    "overall": "Điểm tổng",
+    "band": "Band {{band}}",
+    "estimate": "Điểm do AI ước tính, không phải điểm IELTS chính thức. Engclaw không liên kết với IELTS.",
+    "figureNote": "Điểm Task Achievement được chấm dựa trên mô tả hình của bạn.",
+    "criteria": {
+      "taskResponse": "Đáp ứng yêu cầu đề",
+      "taskAchievement": "Hoàn thành yêu cầu bài",
+      "coherence": "Mạch lạc và liên kết",
+      "lexical": "Từ vựng",
+      "grammar": "Ngữ pháp: đa dạng và chính xác"
+    },
+    "strengths": "Điểm mạnh",
+    "improve": "Cần cải thiện",
+    "priorities": "Ưu tiên khắc phục",
+    "corrections": "Các lỗi cần sửa",
+    "noCorrections": "Không tìm thấy lỗi nào.",
+    "all": "Tất cả",
+    "categories": {
+      "grammar": "Ngữ pháp",
+      "vocabulary": "Từ vựng",
+      "spelling": "Chính tả",
+      "punctuation": "Dấu câu",
+      "cohesion": "Liên kết"
+    },
+    "improved": "Bản cải thiện",
+    "writeImproved": "Viết bản cải thiện",
+    "showChanges": "Hiện thay đổi",
+    "attempts": "Các lần nộp",
+    "attempt": "Lần {{number}}",
+    "compare": "So sánh các lần nộp",
+    "history": "Bài viết của tôi",
+    "historyEmpty": "Chưa có gì được lưu.",
+    "untitled": "Chưa đặt tên",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "deleteOf": "Xóa: {{text}}",
+    "deleteTitle": "Xóa bài này?",
+    "deleteBody": "Nội dung và mọi nhận xét sẽ bị xóa trên tất cả thiết bị bạn đồng bộ."
   }
 }

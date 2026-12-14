@@ -81,6 +81,7 @@ test('renderer is isolated: no node, no raw ipc, only the typed bridge', async (
     'transcript',
     'translate',
     'tts',
+    'writing',
     'youtube',
   ])
 

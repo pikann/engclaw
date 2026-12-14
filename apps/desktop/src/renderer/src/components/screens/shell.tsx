@@ -13,6 +13,7 @@ import {
   Play,
   Settings,
   Speech,
+  PenLine,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -47,6 +48,7 @@ export type NavKey =
   | 'game'
   | 'sounds'
   | 'translate'
+  | 'writing'
   | 'dictionary'
   | 'flashcards'
   | 'history'
@@ -61,6 +63,7 @@ const NAV: { key: Exclude<NavKey, 'settings'>; icon: LucideIcon }[] = [
   { key: 'game', icon: Gamepad2 },
   { key: 'sounds', icon: Speech },
   { key: 'translate', icon: Languages },
+  { key: 'writing', icon: PenLine },
   { key: 'dictionary', icon: BookOpen },
   { key: 'flashcards', icon: Layers },
   { key: 'history', icon: History },
@@ -75,6 +78,7 @@ const ROUTES: Record<Exclude<NavKey, 'settings'>, string> = {
   game: '/game',
   sounds: '/sounds',
   translate: '/translate',
+  writing: '/writing',
   dictionary: '/dictionary',
   flashcards: '/flashcards',
   history: '/history',
@@ -290,7 +294,14 @@ export function AppShell({
             <span className="truncate group-data-[collapsible=icon]:hidden">Engclaw</span>
           </div>
         </SidebarHeader>
-        <SidebarContent>
+        {/* More entries than a short window holds: the icon rail scrolls too, without a scrollbar.
+            Not in the gallery, whose entries are static and could not be reached by keyboard. */}
+        <SidebarContent
+          className={cn(
+            linked &&
+              'group-data-[collapsible=icon]:overflow-auto group-data-[collapsible=icon]:[scrollbar-width:none]',
+          )}
+        >
           <SidebarGroup>
             <SidebarMenu>
               {NAV.filter(({ key }) => !hidden.includes(key)).map(({ key, icon }) => (

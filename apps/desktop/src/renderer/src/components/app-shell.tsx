@@ -26,6 +26,7 @@ const TITLES: Record<string, NavKey> = {
   '/game': 'game',
   '/sounds': 'sounds',
   '/translate': 'translate',
+  '/writing': 'writing',
   '/dictionary': 'dictionary',
   '/flashcards': 'flashcards',
   '/history': 'history',
@@ -106,6 +107,7 @@ function LearningAppLayout() {
     pathname === '/dictionary' ||
     section === '/flashcards' ||
     pathname === '/translate' ||
+    pathname === '/writing' ||
     section === '/sounds' ||
     pathname.startsWith('/game/chapter/')
   const known = section in TITLES
@@ -127,7 +129,7 @@ function LearningAppLayout() {
           actions={<LearningLanguageSelect />}
           layout={layout}
           active={active}
-          hidden={learningLanguage === 'en' ? [] : ['sounds']}
+          hidden={learningLanguage === 'en' ? [] : ['sounds', 'writing']}
           mic={mic}
           provider={provider}
           sync={sync}

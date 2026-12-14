@@ -317,7 +317,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Pridobi ilustracije besed v slovarju. Izklopite v Splošno > Ilustracije v slovarju.",
       "llm": "Ponudnik UI, ki ga nastavite",
-      "llmBody": "Sporočila pogovorov gredo ponudniku UI, ki ga nastavite. Prevod mu pošlje besedilo in kontekst, ki ju zaženete, prej pa ničesar. Če vklopite prevod v Shadowingu, se pošlje tudi prikazani podnapis.",
+      "llmBody": "Sporočila pogovorov gredo ponudniku UI, ki ga nastavite. Prevod mu pošlje besedilo in kontekst, ki ju zaženete, prej pa ničesar. Če vklopite prevod v Shadowingu, se pošlje tudi prikazani podnapis. Tudi mnenje o pisanju tja pošlje vprašanje in besedilo, po prijavi pa se shranjena besedila sinhronizirajo.",
       "engclaw": "Račun Engclaw",
       "engclawBody": "Samo če se prijavite. Sinhronizacija v računu hrani kartice, rezultate in stavke vaj, napredek v igri, pogovore s trenerjem, shranjene prevode in nekaj nastavitev, posnetke pa le, če to vklopite. Z Engclaw AI se besedilo pogovora, povzetek izgovorjave in stavki za prevod pošljejo Engclaw in Amazon Bedrock, ki jih lahko obdela v kateri koli svoji regiji; shranjujemo število žetonov, nikoli besedila.",
       "deleteTitle": "Nadzor imate vi",
@@ -446,7 +446,8 @@
       "comingSoonBody": "Ta del Engclawa še ni na voljo.",
       "dev": "Orodja za razvijalce",
       "modelsOutdated": "Na voljo so posodobitve modelov",
-      "translate": "Prevod"
+      "translate": "Prevod",
+      "writing": "Pisanje"
     },
     "models": {
       "intro": "Izgovorjava zahteva približno {{size}} modelov, shranjenih na tej napravi. Vaš zvok nikoli ne zapusti računalnika.",
@@ -729,7 +730,8 @@
         "dictionary": "Iščite besede in ponavljajte svoje kartice.",
         "dictionaryZh": "Iščite kitajske besede in pinjin.",
         "flashcards": "Ponavljajte besede, izraze in idiome po zbirkah.",
-        "translate": "Prevajajte ali popravljajte s svojim ponudnikom UI."
+        "translate": "Prevajajte ali popravljajte s svojim ponudnikom UI.",
+        "writing": "Prejmite povratne informacije o besedilu od svojega ponudnika UI."
       },
       "notice": {
         "offline": "Niste povezani. Videoposnetki YouTube in agent UI zahtevajo povezavo.",
@@ -1830,5 +1832,75 @@
       "offline": "Sinhronizacija brez povezave",
       "error": "Sinhronizacija zahteva pozornost"
     }
+  },
+  "writing": {
+    "type": "Vrsta besedila",
+    "types": {
+      "task2": "Esej IELTS (Task 2)",
+      "general_task1": "Pismo IELTS General Training (Task 1)",
+      "academic_task1": "Poročilo IELTS Academic (Task 1)",
+      "free": "Prosto pisanje"
+    },
+    "question": "Vprašanje ali naloga",
+    "questionPlaceholder": "Prilepite ali vpišite vprašanje, na katero odgovarjate",
+    "topic": "Tema (neobvezno)",
+    "suggest": "Predlagaj vprašanje",
+    "useSuggestion": "Uporabi to vprašanje",
+    "keepMine": "Obdrži moje",
+    "figure": "Kaj prikazuje graf ali diagram",
+    "figureHint": "Aplikacija ne more brati slik, zato sliko opišite tukaj.",
+    "draft": "Vaše besedilo",
+    "draftPlaceholder": "Tukaj napišite ali prilepite svojo angleščino",
+    "wordCount": "Besede: {{words}}",
+    "minimum": "vsaj {{words}}",
+    "tooShort": "Manj kot {{words}} besed. Na izpitu to zniža oceno.",
+    "tooLong": "Omejitev presežena za {{over}} znakov.",
+    "timer": "Zaženi časovnik za {{minutes}} minut",
+    "stopTimer": "Ustavi časovnik",
+    "timeUp": "Čas je potekel",
+    "check": "Pridobi mnenje",
+    "newPiece": "Novo besedilo",
+    "emptyTitle": "Mnenje o vašem besedilu",
+    "emptyBody": "Napišite ali prilepite svojo angleščino in nato zaprosite za mnenje.",
+    "noProviderBody": "Mnenje o pisanju uporablja vašega ponudnika UI. Vprašanje in besedilo se mu pošljeta.",
+    "badOutputTitle": "Mnenja ni bilo mogoče prebrati",
+    "overall": "Skupna ocena",
+    "band": "Band {{band}}",
+    "estimate": "Ocena umetne inteligence, ne uradni rezultat IELTS. Engclaw ni povezan z IELTS.",
+    "figureNote": "Izpolnitev naloge se ocenjuje po vašem opisu slike.",
+    "criteria": {
+      "taskResponse": "Odziv na nalogo",
+      "taskAchievement": "Izpolnitev naloge",
+      "coherence": "Povezanost in kohezija",
+      "lexical": "Besedišče",
+      "grammar": "Razpon in pravilnost slovnice"
+    },
+    "strengths": "Prednosti",
+    "improve": "Za izboljšati",
+    "priorities": "Najprej delajte na tem",
+    "corrections": "Popravki",
+    "noCorrections": "Napak ni bilo.",
+    "all": "Vse",
+    "categories": {
+      "grammar": "Slovnica",
+      "vocabulary": "Besedišče",
+      "spelling": "Črkovanje",
+      "punctuation": "Ločila",
+      "cohesion": "Vezniki"
+    },
+    "improved": "Izboljšana različica",
+    "writeImproved": "Napiši izboljšano različico",
+    "showChanges": "Pokaži spremembe",
+    "attempts": "Poskusi",
+    "attempt": "Poskus {{number}}",
+    "compare": "Primerjaj poskuse",
+    "history": "Moja besedila",
+    "historyEmpty": "Nič še ni shranjeno.",
+    "untitled": "Brez naslova",
+    "close": "Zapri",
+    "delete": "Izbriši",
+    "deleteOf": "Izbriši: {{text}}",
+    "deleteTitle": "Izbrišem to besedilo?",
+    "deleteBody": "Besedilo in vsa mnenja bodo odstranjena iz vseh sinhroniziranih naprav."
   }
 }

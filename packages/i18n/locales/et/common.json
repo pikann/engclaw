@@ -309,7 +309,7 @@
       "wikimedia": "Wikimedia Commons",
       "wikimediaBody": "Toob sõnastiku sõnaillustratsioonid. Lülitage välja jaotises Üldine > Sõnastiku illustratsioonid.",
       "llm": "Teie seadistatud TI-teenusepakkuja",
-      "llmBody": "Vestluse sõnumid lähevad sinu seadistatud tehisaru teenusepakkujale. Tõlkimine saadab talle teksti ja konteksti, mille käivitad, ja enne seda mitte midagi. Kui lülitad Shadowingus tõlke sisse, saadetakse ka kuvatav subtiiter.",
+      "llmBody": "Vestluse sõnumid lähevad sinu seadistatud tehisaru teenusepakkujale. Tõlkimine saadab talle teksti ja konteksti, mille käivitad, ja enne seda mitte midagi. Kui lülitad Shadowingus tõlke sisse, saadetakse ka kuvatav subtiiter. Kirjutamise tagasiside saadab sinna ka küsimuse ja teksti ning sisselogimisel sünkroonitakse salvestatud tekstid.",
       "engclaw": "Engclaw'i konto",
       "engclawBody": "Ainult siis, kui logid sisse. Sünkroonimine hoiab kontol õppekaarte, harjutamise tulemusi ja lauseid, mängu edenemist, vestlusi treeneriga, salvestatud tõlkeid ja mõnda eelistust; salvestisi ainult siis, kui selle sisse lülitad. Engclaw AI puhul saadetakse vestluse tekst, häälduse kokkuvõte ja tõlgitavad laused Engclaw'le ja Amazon Bedrockile, mis võib neid töödelda mis tahes piirkonnas; salvestame märgiarvud (token), mitte kunagi teksti.",
       "deleteTitle": "Kontroll on teie käes",
@@ -438,7 +438,8 @@
       "comingSoonBody": "See Engclawi osa pole veel saadaval.",
       "dev": "Arendaja tööriistad",
       "modelsOutdated": "Mudelite värskendused on saadaval",
-      "translate": "Tõlkimine"
+      "translate": "Tõlkimine",
+      "writing": "Kirjutamine"
     },
     "models": {
       "intro": "Hääldus vajab umbes {{size}} mudeleid, mis on salvestatud selles seadmes. Teie heli ei lahku kunagi arvutist.",
@@ -719,7 +720,8 @@
         "dictionary": "Otsige sõnu ja korrake oma kaarte.",
         "dictionaryZh": "Otsige hiina sõnu ja pinyini.",
         "flashcards": "Korda sõnu, väljendeid ja idioome kogude kaupa.",
-        "translate": "Tõlgi või paranda oma tehisaru teenusepakkujaga."
+        "translate": "Tõlgi või paranda oma tehisaru teenusepakkujaga.",
+        "writing": "Saa oma tekstile tagasisidet oma tehisaru teenusepakkujalt."
       },
       "notice": {
         "offline": "Olete võrguühenduseta. YouTube'i videod ja TI-agent vajavad ühendust.",
@@ -1772,5 +1774,75 @@
       "offline": "Sünkroonimine võrguühenduseta",
       "error": "Sünkroonimine vajab tähelepanu"
     }
+  },
+  "writing": {
+    "type": "Teksti liik",
+    "types": {
+      "task2": "IELTS-i essee (Task 2)",
+      "general_task1": "IELTS General Trainingu kiri (Task 1)",
+      "academic_task1": "IELTS Academicu aruanne (Task 1)",
+      "free": "Vaba kirjutamine"
+    },
+    "question": "Küsimus või ülesanne",
+    "questionPlaceholder": "Kleebi või tipi küsimus, millele vastad",
+    "topic": "Teema (valikuline)",
+    "suggest": "Paku küsimus",
+    "useSuggestion": "Kasuta seda küsimust",
+    "keepMine": "Jäta minu oma",
+    "figure": "Mida näitab graafik või skeem",
+    "figureHint": "Rakendus ei oska pilte lugeda, seega kirjelda joonist siin.",
+    "draft": "Sinu tekst",
+    "draftPlaceholder": "Kirjuta või kleebi siia oma ingliskeelne tekst",
+    "wordCount": "Sõnu: {{words}}",
+    "minimum": "vähemalt {{words}}",
+    "tooShort": "Alla {{words}} sõna. Eksamil kaotab see punkte.",
+    "tooLong": "Piirang on ületatud {{over}} märgi võrra.",
+    "timer": "Käivita {{minutes}}-minutiline taimer",
+    "stopTimer": "Peata taimer",
+    "timeUp": "Aeg on läbi",
+    "check": "Küsi tagasisidet",
+    "newPiece": "Uus tekst",
+    "emptyTitle": "Tagasiside sinu tekstile",
+    "emptyBody": "Kirjuta või kleebi oma ingliskeelne tekst ja küsi siis tagasisidet.",
+    "noProviderBody": "Kirjutamise tagasiside kasutab sinu tehisaru teenusepakkujat. Küsimus ja tekst saadetakse talle.",
+    "badOutputTitle": "Tagasisidet ei õnnestunud lugeda",
+    "overall": "Koondhinne",
+    "band": "Band {{band}}",
+    "estimate": "Tehisaru hinnang, mitte ametlik IELTS-i tulemus. Engclaw ei ole IELTS-iga seotud.",
+    "figureNote": "Ülesande täitmist hinnatakse sinu joonisekirjelduse põhjal.",
+    "criteria": {
+      "taskResponse": "Ülesandele vastamine",
+      "taskAchievement": "Ülesande täitmine",
+      "coherence": "Sidusus ja seostatus",
+      "lexical": "Sõnavara",
+      "grammar": "Grammatika mitmekesisus ja täpsus"
+    },
+    "strengths": "Tugevused",
+    "improve": "Parandada",
+    "priorities": "Alusta neist",
+    "corrections": "Parandused",
+    "noCorrections": "Vigu ei leitud.",
+    "all": "Kõik",
+    "categories": {
+      "grammar": "Grammatika",
+      "vocabulary": "Sõnavara",
+      "spelling": "Õigekiri",
+      "punctuation": "Kirjavahemärgid",
+      "cohesion": "Sidendid"
+    },
+    "improved": "Täiustatud versioon",
+    "writeImproved": "Kirjuta täiustatud versioon",
+    "showChanges": "Näita muudatusi",
+    "attempts": "Katsed",
+    "attempt": "Katse {{number}}",
+    "compare": "Võrdle katseid",
+    "history": "Minu tekstid",
+    "historyEmpty": "Midagi pole veel salvestatud.",
+    "untitled": "Pealkirjata",
+    "close": "Sulge",
+    "delete": "Kustuta",
+    "deleteOf": "Kustuta: {{text}}",
+    "deleteTitle": "Kas kustutada see tekst?",
+    "deleteBody": "Tekst ja kogu tagasiside eemaldatakse kõigist sünkroonitud seadmetest."
   }
 }

@@ -92,6 +92,16 @@ const api: EngclawApi = {
   contours: {
     has: (req) => invoke(IPC.contoursHas, req),
   },
+  writing: {
+    list: () => invoke(IPC.writingList),
+    get: (id) => invoke(IPC.writingGet, { id }),
+    save: (req) => invoke(IPC.writingSave, req),
+    remove: (id) => invoke(IPC.writingDelete, { id }),
+    check: (requestId, id) => invoke(IPC.writingCheck, { requestId, id }),
+    rewrite: (requestId, attemptId) => invoke(IPC.writingRewrite, { requestId, attemptId }),
+    question: (req) => invoke(IPC.writingQuestion, req),
+    cancel: (requestId) => invoke(IPC.writingCancel, { requestId }),
+  },
   translate: {
     run: (req) => invoke(IPC.translateRun, req),
     cancel: (requestId) => invoke(IPC.translateCancel, { requestId }),
