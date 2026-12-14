@@ -104,4 +104,16 @@ describe('writing session', () => {
     await session.reload()
     expect(session.get()).toMatchObject({ draft: '', attempts: [] })
   })
+
+  it('does not let a piece that loads late replace what was opened after it', async () => {
+    const { api, session } = setup()
+    let answer: (value: unknown) => void = () => undefined
+    api.get.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)))
+    const opening = session.open('p1')
+    await vi.advanceTimersByTimeAsync(0)
+    await session.start('free')
+    answer({ id: 'p1', type: 'task2', question: '', figure: '', draft: 'Late', attempts: [] })
+    await opening
+    expect(session.get()).toMatchObject({ type: 'free', draft: '' })
+  })
 })

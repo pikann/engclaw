@@ -303,6 +303,51 @@ describe('sync engine', () => {
     late.store.db.close()
   })
 
+  const nothing = { criteria: null, overall: null, corrections: [], priorities: [], words: 1 }
+
+  it('writing: an attempt that arrives a page before its piece is kept', async () => {
+    const piece = { id: 'w3', type: 'free' as const, question: '', figure: '', draft: 'Hi' }
+    a.store.writing.save(piece)
+    a.store.writing.addAttempt('w3', 'Hi', nothing)
+    await sync(a)
+    // More than one page of other changes, then the piece changes: the cloud now has it last.
+    for (let i = 0; i < 200; i++)
+      a.store.deck.addCard({ text: `word${i}`, kind: 'word', language: 'en' })
+    a.store.writing.save({ ...piece, draft: 'Hi again' })
+    await sync(a)
+    await sync(b)
+    expect(b.store.writing.get('w3')).toMatchObject({ draft: 'Hi again' })
+    expect(b.store.writing.get('w3')!.attempts).toHaveLength(1)
+  })
+
+  it('writing: joining keeps a draft and an improved version that are newer here', async () => {
+    const piece = { id: 'w4', type: 'free' as const, question: '', figure: '', draft: 'Old' }
+    a.store.writing.save(piece)
+    const attempt = a.store.writing.addAttempt('w4', 'Old', nothing)!
+    await sync(a)
+    // The same piece on a computer that was signed out while it was worked on.
+    const late = device(cloud, { tracking: false })
+    await sync(a)
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    late.store.writing.save({ ...piece, draft: 'Newer' })
+    late.store.db
+      .prepare(
+        `INSERT INTO writing_attempt (id, writing_id, created_at, text, feedback, rewrite)
+         VALUES (?, 'w4', ?, 'Old', ?, 'Better')`,
+      )
+      .run(attempt.id, attempt.createdAt, JSON.stringify(nothing))
+    expect(await late.engine.join('acct', async () => {})).toBeNull()
+    await sync(late)
+    await sync(a)
+    for (const d of [a, late]) {
+      expect(d.store.writing.get('w4')).toMatchObject({
+        draft: 'Newer',
+        attempts: [{ rewrite: 'Better' }],
+      })
+    }
+    late.store.db.close()
+  })
+
   it('records: the later accepted change wins on both computers', async () => {
     a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
     await sync(a)

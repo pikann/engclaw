@@ -294,7 +294,14 @@ export function AppShell({
             <span className="truncate group-data-[collapsible=icon]:hidden">Engclaw</span>
           </div>
         </SidebarHeader>
-        <SidebarContent>
+        {/* More entries than a short window holds: the icon rail scrolls too, without a scrollbar.
+            Not in the gallery, whose entries are static and could not be reached by keyboard. */}
+        <SidebarContent
+          className={cn(
+            linked &&
+              'group-data-[collapsible=icon]:overflow-auto group-data-[collapsible=icon]:[scrollbar-width:none]',
+          )}
+        >
           <SidebarGroup>
             <SidebarMenu>
               {NAV.filter(({ key }) => !hidden.includes(key)).map(({ key, icon }) => (

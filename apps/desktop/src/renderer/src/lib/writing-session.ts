@@ -109,6 +109,8 @@ export function createWritingSession({
   let stored = false
   let saving: Promise<unknown> = Promise.resolve()
   const requests: { check?: string; rewrite?: string; suggest?: string } = {}
+  /** Which choice of piece is the latest: an earlier one that is still loading is dropped. */
+  let selection = 0
 
   const update = (patch: Partial<WritingState>): void => {
     state = { ...state, ...patch }
@@ -197,12 +199,17 @@ export function createWritingSession({
       }
     },
     async open(id) {
+      const chosen = ++selection
       await leave()
       const piece = await api.get(id)
-      if (piece) load(piece)
+      // Typed into the piece still on screen while this one loaded.
+      await flush()
+      if (piece && chosen === selection) load(piece)
     },
     async start(type = state.type) {
+      const chosen = ++selection
       await leave()
+      if (chosen !== selection) return
       stored = false
       dirty = false
       update(fresh(type))

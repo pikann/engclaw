@@ -209,3 +209,17 @@ test('keeps the text when a check fails or is cancelled, and asks for a provider
   await expect(page.getByTestId('writing-draft')).toHaveValue('I has a cat.')
   await app.close()
 })
+
+test('reaches every sidebar entry in the smallest window', async () => {
+  const { app, page } = await open(userData(), false)
+  await app.evaluate(({ BrowserWindow }) => {
+    for (const w of BrowserWindow.getAllWindows()) w.setContentSize(960, 600)
+  })
+  const history = page.getByTestId('nav-history')
+  await page.getByTestId('nav-home').hover()
+  await expect(async () => {
+    await page.mouse.wheel(0, 600)
+    await expect(history).toBeInViewport({ ratio: 1, timeout: 500 })
+  }).toPass({ timeout: 5000 })
+  await app.close()
+})
