@@ -49,15 +49,21 @@ export class WritingStore {
       .run(id, type, question, figure, draft, now, now)
   }
 
-  /** Newest first; a row this version cannot read is left out. */
+  /** Last written or checked first; a row this version cannot read is left out. */
   list(): WritingSummary[] {
     const rows = this.db
-      .prepare(`SELECT ${PIECE_COLUMNS} FROM writing ORDER BY updated_at DESC, rowid DESC`)
+      .prepare(
+        `SELECT ${PIECE_COLUMNS},
+           MAX(updated_at, COALESCE((SELECT MAX(created_at) FROM writing_attempt WHERE writing_id = writing.id), 0))
+           AS activeAt
+         FROM writing ORDER BY activeAt DESC, rowid DESC`,
+      )
       .all() as Row[]
     return rows.flatMap((row) => {
       const attempts = this.attempts(String(row['id']))
       const parsed = WritingSummary.safeParse({
         ...row,
+        updatedAt: row['activeAt'],
         preview: String(row['draft']).slice(0, PREVIEW_CHARS),
         attempts: attempts.length,
         overall: attempts.at(-1)?.feedback.overall ?? null,
@@ -92,20 +98,18 @@ export class WritingStore {
     return piece && attempt ? { piece, attempt } : null
   }
 
-  /** Null when the piece was deleted while it was being checked. */
+  /**
+   * Null when the piece was deleted while it was being checked. The piece itself is left alone: its
+   * time says when it was last edited, which decides whose draft wins between two computers.
+   */
   addAttempt(writingId: string, text: string, feedback: WritingFeedback): WritingAttempt | null {
     if (!this.db.prepare('SELECT 1 FROM writing WHERE id = ?').get(writingId)) return null
     const attempt = { id: randomUUID(), createdAt: Date.now(), text, feedback, rewrite: null }
-    this.db.transaction(() => {
-      this.db
-        .prepare(
-          'INSERT INTO writing_attempt (id, writing_id, created_at, text, feedback) VALUES (?, ?, ?, ?, ?)',
-        )
-        .run(attempt.id, writingId, attempt.createdAt, text, JSON.stringify(feedback))
-      this.db
-        .prepare('UPDATE writing SET updated_at = ? WHERE id = ?')
-        .run(attempt.createdAt, writingId)
-    })()
+    this.db
+      .prepare(
+        'INSERT INTO writing_attempt (id, writing_id, created_at, text, feedback) VALUES (?, ?, ?, ?, ?)',
+      )
+      .run(attempt.id, writingId, attempt.createdAt, text, JSON.stringify(feedback))
     return attempt
   }
 

@@ -348,6 +348,32 @@ describe('sync engine', () => {
     late.store.db.close()
   })
 
+  for (const tracking of [false, true]) {
+    const when = tracking ? 'syncing' : 'joining'
+    it(`writing: ${when} after only a check does not take a newer draft away`, async () => {
+      const piece = { id: 'w5', type: 'free' as const, question: '', figure: '', draft: 'Old' }
+      a.store.writing.save(piece)
+      await sync(a)
+      const other = device(cloud, { tracking })
+      if (tracking) {
+        start(other)
+        await sync(other)
+      } else other.store.writing.save(piece)
+      a.store.writing.save({ ...piece, draft: 'New' })
+      await sync(a)
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      other.store.writing.addAttempt('w5', 'Old', nothing)
+      if (!tracking) expect(await other.engine.join('acct', async () => {})).toBeNull()
+      await sync(other)
+      await sync(a)
+      for (const d of [a, other]) {
+        expect(d.store.writing.get('w5')).toMatchObject({ draft: 'New' })
+        expect(d.store.writing.get('w5')!.attempts).toHaveLength(1)
+      }
+      other.store.db.close()
+    })
+  }
+
   it('records: the later accepted change wins on both computers', async () => {
     a.store.deck.addCard({ text: 'tide', kind: 'word', language: 'en' })
     await sync(a)

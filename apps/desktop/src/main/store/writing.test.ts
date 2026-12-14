@@ -50,6 +50,19 @@ describe('WritingStore', () => {
     expect(store.writing.get(id)!.updatedAt).toBe(before)
   })
 
+  it('lists a piece checked last first, without changing the piece', async () => {
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 5))
+    store.writing.save(piece)
+    await wait()
+    store.writing.save({ ...piece, id: 'p2' })
+    const before = store.writing.get('p1')!.updatedAt
+    await wait()
+    const attempt = store.writing.addAttempt('p1', 'Hello there', feedback)!
+    expect(store.writing.list().map((p) => p.id)).toEqual(['p1', 'p2'])
+    expect(store.writing.list()[0]!.updatedAt).toBe(attempt.createdAt)
+    expect(store.writing.get('p1')!.updatedAt).toBe(before)
+  })
+
   it('removes a piece with its attempts, and everything on delete all', () => {
     store.writing.save(piece)
     const id = piece.id
