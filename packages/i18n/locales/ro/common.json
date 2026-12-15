@@ -1777,6 +1777,9 @@
   "sync": {
     "title": "Sincronizare",
     "now": "Sincronizează acum",
+    "enable": "Sincronizează cu contul meu",
+    "enableHint": "Menține datele identice pe toate computerele tale. Dezactivează ca să suspenzi: modificările rămân pe acest computer și se trimit când îl reactivezi.",
+    "paused": "Sincronizarea este dezactivată. Nu se trimite și nu se primește nimic.",
     "syncing": "Se sincronizează…",
     "upToDate": "La zi",
     "waiting": "În așteptare pentru trimitere: {{count}}",

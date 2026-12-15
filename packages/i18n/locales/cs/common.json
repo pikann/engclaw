@@ -1806,6 +1806,9 @@
   "sync": {
     "title": "Synchronizace",
     "now": "Synchronizovat hned",
+    "enable": "Synchronizovat s mým účtem",
+    "enableHint": "Udržuje data stejná na všech vašich počítačích. Vypnutím ji pozastavíte: změny zůstanou na tomto počítači a odešlou se, až ji znovu zapnete.",
+    "paused": "Synchronizace je vypnutá. Nic se neodesílá ani nepřijímá.",
     "syncing": "Synchronizace…",
     "upToDate": "Aktuální",
     "waiting": "Čeká na odeslání: {{count}}",

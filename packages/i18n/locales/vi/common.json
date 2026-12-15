@@ -1767,6 +1767,9 @@
   "sync": {
     "title": "Đồng bộ",
     "now": "Đồng bộ ngay",
+    "enable": "Đồng bộ với tài khoản của tôi",
+    "enableHint": "Giữ dữ liệu giống nhau trên mọi máy tính của bạn. Tắt để tạm dừng: các thay đổi được giữ trên máy này và sẽ gửi khi bạn bật lại.",
+    "paused": "Đồng bộ đang tắt. Không có gì được gửi hoặc nhận.",
     "syncing": "Đang đồng bộ…",
     "upToDate": "Đã cập nhật",
     "waiting": "Đang chờ gửi: {{count}}",

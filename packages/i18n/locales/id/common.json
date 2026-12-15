@@ -1719,6 +1719,9 @@
   "sync": {
     "title": "Sinkronisasi",
     "now": "Sinkronkan sekarang",
+    "enable": "Sinkronkan dengan akun saya",
+    "enableHint": "Menjaga data Anda tetap sama di semua komputer. Matikan untuk menjeda: perubahan tetap di komputer ini dan dikirim saat Anda menyalakannya lagi.",
+    "paused": "Sinkronisasi mati. Tidak ada yang dikirim atau diterima.",
     "syncing": "Menyinkronkan…",
     "upToDate": "Terbaru",
     "waiting": "Menunggu dikirim: {{count}}",

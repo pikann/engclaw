@@ -1748,6 +1748,9 @@
   "sync": {
     "title": "Synchronisierung",
     "now": "Jetzt synchronisieren",
+    "enable": "Mit Konto synchronisieren",
+    "enableHint": "Hält deine Daten auf allen Computern gleich. Ausschalten pausiert die Synchronisierung: Änderungen bleiben auf diesem Computer und werden gesendet, sobald du sie wieder einschaltest.",
+    "paused": "Synchronisierung ist aus. Es wird nichts gesendet oder empfangen.",
     "syncing": "Synchronisiere …",
     "upToDate": "Auf dem neuesten Stand",
     "waiting": "Warten auf Senden: {{count}}",

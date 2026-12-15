@@ -1719,6 +1719,9 @@
   "sync": {
     "title": "Penyegerakan",
     "now": "Segerak sekarang",
+    "enable": "Segerakkan dengan akaun saya",
+    "enableHint": "Memastikan data anda sama di semua komputer anda. Matikan untuk jeda: perubahan kekal di komputer ini dan dihantar apabila anda menghidupkannya semula.",
+    "paused": "Penyegerakan dimatikan. Tiada apa-apa dihantar atau diterima.",
     "syncing": "Menyegerak…",
     "upToDate": "Terkini",
     "waiting": "Menunggu untuk dihantar: {{count}}",

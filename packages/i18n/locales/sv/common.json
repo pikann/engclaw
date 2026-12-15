@@ -1748,6 +1748,9 @@
   "sync": {
     "title": "Synkning",
     "now": "Synka nu",
+    "enable": "Synka med mitt konto",
+    "enableHint": "Håller dina data lika på alla dina datorer. Stäng av för att pausa: ändringar stannar på den här datorn och skickas när du slår på igen.",
+    "paused": "Synkningen är av. Inget skickas eller tas emot.",
     "syncing": "Synkar …",
     "upToDate": "Uppdaterad",
     "waiting": "Väntar på att skickas: {{count}}",

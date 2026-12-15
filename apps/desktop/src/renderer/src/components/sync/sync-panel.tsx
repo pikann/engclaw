@@ -44,6 +44,7 @@ export function SyncPanel() {
         usage={usage}
         recordings={recordings}
         recordingsOn={settings?.syncRecordings ?? false}
+        enabled={settings?.syncEnabled ?? true}
         busy={busy}
         now={now}
         onSyncNow={() => {
@@ -55,6 +56,13 @@ export function SyncPanel() {
               return reload()
             })
             .finally(() => setBusy(false))
+        }}
+        onEnabled={(on) => {
+          setSettings((s) => (s ? { ...s, syncEnabled: on } : s))
+          void window.engclaw.app
+            .updateSettings({ syncEnabled: on })
+            .then(setSettings)
+            .then(reload)
         }}
         onRecordings={(on) => {
           setSettings((s) => (s ? { ...s, syncRecordings: on } : s))

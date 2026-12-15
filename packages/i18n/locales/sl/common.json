@@ -1806,6 +1806,9 @@
   "sync": {
     "title": "Sinhronizacija",
     "now": "Sinhroniziraj zdaj",
+    "enable": "Sinhroniziraj z mojim računom",
+    "enableHint": "Podatke ohranja enake na vseh vaših računalnikih. Izklopite za začasno ustavitev: spremembe ostanejo na tem računalniku in se pošljejo, ko jo znova vklopite.",
+    "paused": "Sinhronizacija je izklopljena. Nič se ne pošilja in ne prejema.",
     "syncing": "Sinhroniziranje …",
     "upToDate": "Posodobljeno",
     "waiting": "Čaka na pošiljanje: {{count}}",

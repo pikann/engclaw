@@ -1777,6 +1777,9 @@
   "sync": {
     "title": "Sincronización",
     "now": "Sincronizar ahora",
+    "enable": "Sincronizar con mi cuenta",
+    "enableHint": "Mantiene tus datos iguales en todos tus ordenadores. Desactívalo para pausar: los cambios se quedan en este ordenador y se envían cuando lo vuelvas a activar.",
+    "paused": "La sincronización está desactivada. No se envía ni se recibe nada.",
     "syncing": "Sincronizando…",
     "upToDate": "Al día",
     "waiting": "Pendientes de enviar: {{count}}",

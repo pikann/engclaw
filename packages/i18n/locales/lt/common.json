@@ -1806,6 +1806,9 @@
   "sync": {
     "title": "Sinchronizavimas",
     "now": "Sinchronizuoti dabar",
+    "enable": "Sinchronizuoti su mano paskyra",
+    "enableHint": "Palaiko jūsų duomenis vienodus visuose kompiuteriuose. Išjunkite, kad sustabdytumėte: pakeitimai lieka šiame kompiuteryje ir bus išsiųsti, kai vėl įjungsite.",
+    "paused": "Sinchronizavimas išjungtas. Nieko nesiunčiama ir nepriimama.",
     "syncing": "Sinchronizuojama…",
     "upToDate": "Atnaujinta",
     "waiting": "Laukia išsiuntimo: {{count}}",
