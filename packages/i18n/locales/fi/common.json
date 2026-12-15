@@ -1747,10 +1747,10 @@
   },
   "sync": {
     "title": "Synkronointi",
-    "now": "Synkronoi nyt",
     "enable": "Synkronoi tiliini",
     "enableHint": "Pitää tiedot samoina kaikilla tietokoneillasi. Keskeytä kytkemällä pois: muutokset jäävät tähän tietokoneeseen ja lähetetään, kun kytket sen uudelleen päälle.",
     "paused": "Synkronointi on pois päältä. Mitään ei lähetetä tai vastaanoteta.",
+    "now": "Synkronoi nyt",
     "syncing": "Synkronoidaan…",
     "upToDate": "Ajan tasalla",
     "waiting": "Odottaa lähetystä: {{count}}",

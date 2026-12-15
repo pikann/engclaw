@@ -1747,10 +1747,10 @@
   },
   "sync": {
     "title": "Synkronisering",
-    "now": "Synkroniser nå",
     "enable": "Synkroniser med kontoen min",
     "enableHint": "Holder dataene dine like på alle datamaskinene dine. Slå av for å pause: endringer blir på denne datamaskinen og sendes når du slår på igjen.",
     "paused": "Synkronisering er av. Ingenting sendes eller mottas.",
+    "now": "Synkroniser nå",
     "syncing": "Synkroniserer …",
     "upToDate": "Oppdatert",
     "waiting": "Venter på å sendes: {{count}}",

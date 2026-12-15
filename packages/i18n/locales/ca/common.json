@@ -1776,10 +1776,10 @@
   },
   "sync": {
     "title": "Sincronització",
-    "now": "Sincronitza ara",
     "enable": "Sincronitza amb el meu compte",
     "enableHint": "Manté les dades iguals a tots els ordinadors. Desactiva-ho per pausar-ho: els canvis es queden en aquest ordinador i s'envien quan ho tornis a activar.",
     "paused": "La sincronització està desactivada. No s'envia ni es rep res.",
+    "now": "Sincronitza ara",
     "syncing": "Sincronitzant…",
     "upToDate": "Al dia",
     "waiting": "Pendents d'enviar: {{count}}",

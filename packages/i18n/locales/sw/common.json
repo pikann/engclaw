@@ -1747,10 +1747,10 @@
   },
   "sync": {
     "title": "Usawazishaji",
-    "now": "Sawazisha sasa",
     "enable": "Sawazisha na akaunti yangu",
     "enableHint": "Huweka data zako sawa kwenye kompyuta zako zote. Zima ili kusitisha: mabadiliko yanabaki kwenye kompyuta hii na yatatumwa utakapowasha tena.",
     "paused": "Usawazishaji umezimwa. Hakuna kinachotumwa wala kupokelewa.",
+    "now": "Sawazisha sasa",
     "syncing": "Inasawazisha…",
     "upToDate": "Imesasishwa",
     "waiting": "Zinasubiri kutumwa: {{count}}",

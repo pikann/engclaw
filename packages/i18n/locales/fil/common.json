@@ -1747,10 +1747,10 @@
   },
   "sync": {
     "title": "Sync",
-    "now": "I-sync ngayon",
     "enable": "I-sync sa aking account",
     "enableHint": "Pinapanatiling magkapareho ang iyong datos sa lahat ng iyong computer. I-off para i-pause: mananatili ang mga pagbabago sa computer na ito at ipapadala kapag in-on mo ulit.",
     "paused": "Naka-off ang sync. Walang ipinapadala o tinatanggap.",
+    "now": "I-sync ngayon",
     "syncing": "Nagsi-sync…",
     "upToDate": "Napapanahon",
     "waiting": "Naghihintay na maipadala: {{count}}",

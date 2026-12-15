@@ -1776,10 +1776,10 @@
   },
   "sync": {
     "title": "Sinkronizacija",
-    "now": "Sinkroniziraj sada",
     "enable": "Sinkroniziraj s mojim računom",
     "enableHint": "Održava podatke jednakima na svim vašim računalima. Isključite za pauziranje: promjene ostaju na ovom računalu i šalju se kad ga ponovno uključite.",
     "paused": "Sinkronizacija je isključena. Ništa se ne šalje niti prima.",
+    "now": "Sinkroniziraj sada",
     "syncing": "Sinkronizacija…",
     "upToDate": "Ažurno",
     "waiting": "Čeka slanje: {{count}}",

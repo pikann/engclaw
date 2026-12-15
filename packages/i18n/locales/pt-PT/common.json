@@ -1776,10 +1776,10 @@
   },
   "sync": {
     "title": "Sincronização",
-    "now": "Sincronizar agora",
     "enable": "Sincronizar com a minha conta",
     "enableHint": "Mantém os seus dados iguais em todos os seus computadores. Desative para pausar: as alterações ficam neste computador e são enviadas quando o ativar novamente.",
     "paused": "A sincronização está desativada. Nada é enviado nem recebido.",
+    "now": "Sincronizar agora",
     "syncing": "A sincronizar…",
     "upToDate": "Atualizado",
     "waiting": "A aguardar envio: {{count}}",
