@@ -1776,6 +1776,9 @@
   },
   "sync": {
     "title": "Sinhronizācija",
+    "enable": "Sinhronizēt ar manu kontu",
+    "enableHint": "Uztur jūsu datus vienādus visos jūsu datorās. Izslēdziet, lai apturētu: izmaiņas paliek šajā datorā un tiek nosūtītas, kad to atkal ieslēdzat.",
+    "paused": "Sinhronizācija ir izslēgta. Nekas netiek nosūtīts vai saņemts.",
     "now": "Sinhronizēt tagad",
     "syncing": "Notiek sinhronizēšana…",
     "upToDate": "Aktuāli",

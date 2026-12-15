@@ -1747,6 +1747,9 @@
   },
   "sync": {
     "title": "Synkronisering",
+    "enable": "Synkroniser med min konto",
+    "enableHint": "Holder dine data ens på dine computere. Slå fra for at pausere: ændringer bliver på denne computer og sendes, når du slår til igen.",
+    "paused": "Synkronisering er slået fra. Intet sendes eller modtages.",
     "now": "Synkroniser nu",
     "syncing": "Synkroniserer …",
     "upToDate": "Opdateret",

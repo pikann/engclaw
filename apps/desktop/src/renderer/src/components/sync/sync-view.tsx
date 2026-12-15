@@ -40,12 +40,15 @@ export interface SyncViewProps {
   usage: SyncUsageResult | null
   recordings: SyncRecordingsInfo | null
   recordingsOn: boolean
+  /** The person's choice to sync at all; off pauses it. */
+  enabled: boolean
   /** A sync started by the person is running, or a request is on its way. */
   busy: boolean
   /** The time of the screen, for "5 minutes ago". */
   now: number
   onSyncNow: () => void
   onRecordings: (on: boolean) => void
+  onEnabled: (on: boolean) => void
 }
 
 /**
@@ -55,6 +58,28 @@ export interface SyncViewProps {
 export function SyncView(p: SyncViewProps) {
   const { t, i18n } = useTranslation()
   const line = lineOf(p.status)
+
+  const enableRow = (
+    <Row label={t('sync.enable')} labelId="sync-enable-label" hint={t('sync.enableHint')}>
+      <Switch
+        checked={p.enabled}
+        onCheckedChange={p.onEnabled}
+        aria-labelledby="sync-enable-label"
+        data-testid="sync-enable"
+      />
+    </Row>
+  )
+
+  if (!p.enabled) {
+    return (
+      <div className="space-y-4" data-testid="sync-paused">
+        <div className={rows}>{enableRow}</div>
+        <p className="text-muted-foreground text-sm" role="status">
+          {t('sync.paused')}
+        </p>
+      </div>
+    )
+  }
 
   if (line.kind === 'off') {
     // Signed in, and sync is joining the account: it starts by itself.
@@ -94,6 +119,7 @@ export function SyncView(p: SyncViewProps) {
   return (
     <div className="space-y-4" data-testid="sync-on" data-state={line.kind}>
       <div className={rows}>
+        {enableRow}
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5">
           <div className="min-w-0 flex-1 basis-56 space-y-0.5">
             <LiveRegion className="text-sm font-medium">

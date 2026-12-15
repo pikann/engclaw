@@ -1747,6 +1747,9 @@
   },
   "sync": {
     "title": "Synchronisatie",
+    "enable": "Synchroniseren met mijn account",
+    "enableHint": "Houdt je gegevens gelijk op al je computers. Schakel uit om te pauzeren: wijzigingen blijven op deze computer en worden verzonden zodra je weer aanzet.",
+    "paused": "Synchronisatie is uit. Er wordt niets verzonden of ontvangen.",
     "now": "Nu synchroniseren",
     "syncing": "Synchroniseren…",
     "upToDate": "Bijgewerkt",

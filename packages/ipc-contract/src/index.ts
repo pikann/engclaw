@@ -1730,6 +1730,8 @@ export const AppSettings = z.object({
   grammarFeedback: z.boolean().default(true),
   /** Translate: keep recent translations and corrections on this computer. */
   saveTranslations: z.boolean().default(true),
+  /** Cloud sync: on by default once signed in; off pauses it (changes are kept and sent when it is turned on). */
+  syncEnabled: z.boolean().default(true),
   /** Cloud sync: upload this computer's practice recordings, and download those of other computers (ENGC-287). */
   syncRecordings: z.boolean().default(false),
   /** Friendly "star us on GitHub" reminder: how often it was shown and whether it is finished. */

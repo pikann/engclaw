@@ -1747,6 +1747,9 @@
   },
   "sync": {
     "title": "Sünkroonimine",
+    "enable": "Sünkrooni minu kontoga",
+    "enableHint": "Hoiab andmed kõigis arvutites samad. Väljalülitamine peatab sünkroonimise: muudatused jäävad sellesse arvutisse ja saadetakse, kui sisse lülitate.",
+    "paused": "Sünkroonimine on välja lülitatud. Midagi ei saadeta ega võeta vastu.",
     "now": "Sünkrooni kohe",
     "syncing": "Sünkroonin…",
     "upToDate": "Ajakohane",

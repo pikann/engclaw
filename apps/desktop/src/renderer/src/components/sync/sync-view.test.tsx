@@ -27,10 +27,12 @@ const base: SyncViewProps = {
   usage: null,
   recordings: { count: 3, bytes: 2_500_000 },
   recordingsOn: false,
+  enabled: true,
   busy: false,
   now: 1_000_000,
   onSyncNow: noop,
   onRecordings: noop,
+  onEnabled: noop,
 }
 const render = (p: Partial<SyncViewProps> = {}): string =>
   renderToStaticMarkup(
@@ -42,6 +44,13 @@ const tag = (html: string, id: string): string =>
   new RegExp(`<[a-z]+[^>]*data-testid="${id}"[^>]*>`).exec(html)?.[0] ?? ''
 
 describe('SyncView states', () => {
+  it('turned off: says sync is paused and offers only the switch', () => {
+    const html = render({ enabled: false })
+    expect(html).toContain('data-testid="sync-paused"')
+    expect(html).toContain('data-testid="sync-enable"')
+    expect(html).not.toContain('data-testid="sync-now"')
+  })
+
   it('off while signed in: says sync is getting ready, with no buttons', () => {
     const html = render({ status: { ...idle, state: 'off', lastSyncedAt: null } })
     expect(html).toContain('data-testid="sync-off"')

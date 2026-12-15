@@ -1747,6 +1747,9 @@
   },
   "sync": {
     "title": "Szinkronizálás",
+    "enable": "Szinkronizálás a fiókommal",
+    "enableHint": "Az adatokat azonosan tartja az összes számítógépén. Kikapcsolással szüneteltetheti: a változások ezen a számítógépen maradnak, és újbóli bekapcsoláskor elküldésre kerülnek.",
+    "paused": "A szinkronizálás ki van kapcsolva. Semmi nem küldődik és nem érkezik.",
     "now": "Szinkronizálás most",
     "syncing": "Szinkronizálás…",
     "upToDate": "Naprakész",

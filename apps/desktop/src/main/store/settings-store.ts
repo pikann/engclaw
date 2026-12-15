@@ -4,7 +4,14 @@ import { AppSettings, QuickAccessSettings, type LearningLanguage } from '@engcla
 
 /** Key/value app preferences in SQLite; unknown or invalid stored values fall back to defaults. */
 export class SettingsStore {
+  private readonly listeners = new Set<(patch: Partial<AppSettings>, next: AppSettings) => void>()
+
   constructor(private readonly db: Database.Database) {}
+
+  /** Calls `cb` after every update, with what was changed. */
+  onUpdate(cb: (patch: Partial<AppSettings>, next: AppSettings) => void): void {
+    this.listeners.add(cb)
+  }
 
   get(): AppSettings {
     const rows = this.db.prepare('SELECT key, value FROM settings').all() as {
@@ -30,7 +37,9 @@ export class SettingsStore {
     this.db.transaction(() => {
       for (const [k, v] of Object.entries(patch)) if (v !== undefined) put.run(k, JSON.stringify(v))
     })()
-    return this.get()
+    const next = this.get()
+    for (const cb of this.listeners) cb(patch, next)
+    return next
   }
 
   /** The dictionaries in use for a learning language; kept beside the preferences. */

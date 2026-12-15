@@ -1805,6 +1805,9 @@
   },
   "sync": {
     "title": "Synchronizacja",
+    "enable": "Synchronizuj z moim kontem",
+    "enableHint": "Utrzymuje dane takie same na wszystkich komputerach. Wyłącz, aby wstrzymać: zmiany zostają na tym komputerze i zostaną wysłane po ponownym włączeniu.",
+    "paused": "Synchronizacja jest wyłączona. Nic nie jest wysyłane ani odbierane.",
     "now": "Synchronizuj teraz",
     "syncing": "Synchronizowanie…",
     "upToDate": "Aktualne",

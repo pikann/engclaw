@@ -160,6 +160,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncEnabled: true,
       syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })
@@ -187,6 +188,7 @@ describe('store', () => {
       pronunciationFeedback: 'balanced',
       grammarFeedback: true,
       saveTranslations: true,
+      syncEnabled: true,
       syncRecordings: false,
       starPrompt: { done: false, moments: 0, shown: 0, lastShownAt: 0 },
     })

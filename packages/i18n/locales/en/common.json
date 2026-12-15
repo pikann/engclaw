@@ -1804,6 +1804,9 @@
   },
   "sync": {
     "title": "Sync",
+    "enable": "Sync with my account",
+    "enableHint": "Keeps your data equal across your computers. Turn it off to pause: changes stay on this computer and are sent when you turn it on again.",
+    "paused": "Sync is off. Nothing is sent or received.",
     "now": "Sync now",
     "syncing": "Syncing…",
     "upToDate": "Up to date",

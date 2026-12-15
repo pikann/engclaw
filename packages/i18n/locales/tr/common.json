@@ -1747,6 +1747,9 @@
   },
   "sync": {
     "title": "Eşitleme",
+    "enable": "Hesabımla eşitle",
+    "enableHint": "Verilerinizi tüm bilgisayarlarınızda aynı tutar. Duraklatmak için kapatın: değişiklikler bu bilgisayarda kalır ve tekrar açtığınızda gönderilir.",
+    "paused": "Eşitleme kapalı. Hiçbir şey gönderilmez veya alınmaz.",
     "now": "Şimdi eşitle",
     "syncing": "Eşitleniyor…",
     "upToDate": "Güncel",

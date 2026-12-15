@@ -16,7 +16,8 @@ const PULL_EVERY = 10
 /**
  * Cloud sync in the main process (ENGC-287). The engine runs only while this computer has joined an account
  * (`sync.state().tracking`), so a signed-out profile never touches the network. It starts with the app when it has
- * joined, stops when the session ends, and answers `sync:*` with status only.
+ * joined, stops when the session ends or the person turns sync off (`syncEnabled`), and answers `sync:*` with
+ * status only. While off, changes are still recorded, so turning it on sends them.
  */
 export function registerSync(store: Store, account: EngclawAccountService): SyncEngine {
   const client = new SyncClient({
@@ -47,12 +48,14 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
     engine.stop()
     store.sync.stopTracking()
   })
-  if (store.sync.state().tracking) engine.start()
+  const enabled = (): boolean => store.settings.get().syncEnabled
+  if (store.sync.state().tracking && enabled()) engine.start()
   // Signed in means syncing: joining is automatic (a backup of this computer's data is made first, nothing is
   // replaced). A join that could not finish (offline, busy) is tried again on the next tick.
   let joining: Promise<void> | null = null
   const autoJoin = (): Promise<void> =>
     (joining ??= (async () => {
+      if (!enabled()) return
       if ((await account.getIdToken().catch(() => null)) === null) return
       const id = account.accountId()
       if (!id) return
@@ -65,10 +68,18 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
       .catch(() => undefined)
       .finally(() => (joining = null)))
   void autoJoin()
+  // Turning sync off pauses the engine; turning it on continues from the journal, or joins if not joined yet.
+  store.settings.onUpdate((patch, next) => {
+    if (patch.syncEnabled === undefined) return
+    if (!next.syncEnabled) engine.stop()
+    else if (store.sync.state().tracking) engine.start()
+    else void autoJoin()
+  })
   // Changes are written by database triggers, so look for them now and then; a pull is due less often.
   let ticks = 0
   setInterval(() => {
     const state = store.sync.state()
+    if (!enabled()) return
     if (!state.tracking) void autoJoin()
     if (++ticks % PULL_EVERY === 0 || store.sync.pendingCount() > 0) engine.changed()
   }, CHECK_MS).unref()

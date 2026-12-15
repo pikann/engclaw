@@ -1776,6 +1776,9 @@
   },
   "sync": {
     "title": "Sincronizzazione",
+    "enable": "Sincronizza con il mio account",
+    "enableHint": "Mantiene i dati uguali su tutti i tuoi computer. Disattivala per mettere in pausa: le modifiche restano su questo computer e vengono inviate quando la riattivi.",
+    "paused": "La sincronizzazione è disattivata. Non viene inviato né ricevuto nulla.",
     "now": "Sincronizza ora",
     "syncing": "Sincronizzazione…",
     "upToDate": "Aggiornato",
