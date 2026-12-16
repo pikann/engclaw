@@ -100,6 +100,9 @@
     <td align="center" width="50%"><img src="docs/media/grammar.gif" alt="Converse grammar feedback: 'Yesterday I go to the market' is corrected to 'went' with a reason, and 'I am very hungry now' gets casual and polite ways to say it, one of which is played" width="420"><br><sub><b>Grammar feedback</b>: what to fix, and more natural ways to say it</sub></td>
     <td align="center" width="50%"><img src="docs/media/analyze.gif" alt="Analyze: a two-sentence paragraph is broken down into an overview, a third conditional, the phrasal verb 'call off', the idiom 'drop the ball' and a word; pointing at an underlined phrase lights up its explanation" width="420"><br><sub><b>Analyze</b>: grammar, idioms and words in a sentence</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/media/writing.gif" alt="Writing: a question is suggested, an essay is pasted, and the feedback shows an estimated band for each of the four criteria, then marks 'cars is' and 'recieve' in the text with a correction and a reason for each" width="420"><br><sub><b>Writing</b>: estimated bands, and every mistake marked with a fix</sub></td>
+  </tr>
 </table>
 
 <sub>The GIFs are scripted recordings of the real interface (fixed audio and results, so they look the same on every run). See [CONTRIBUTING.md](CONTRIBUTING.md#regenerate-the-readme-gifs).</sub>

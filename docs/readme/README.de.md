@@ -42,6 +42,7 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
 - **Wörterbuch**: schlage Wörter mit IPA, Wurzeln und Wortfamilien nach und lass dir von der KI Beispielsätze schreiben (optional).
 - **Karteikarten**: sammle Wörter, Redewendungen und Idiome in Sets, wiederhole sie nach Plan, spiele oder sprich jede Karte und teile ein Set als CSV-Datei. Mit deinem KI-Anbieter entsteht ein ganzes Set aus einer kurzen Beschreibung.
 - **Übersetzen** (optional): mit mehreren Vorschlägen übersetzen, einen Satz korrigieren lassen oder einen Satz bzw. Absatz analysieren (Grammatik, Idiome, Phrasal Verbs, schwierige Wörter), über deinen KI-Anbieter.
+- **Schreiben** (optional): IELTS-Feedback zu deinen englischen Texten: geschätzte Bands, Korrekturen direkt im Text und eine verbesserte Fassung, über deinen KI-Anbieter.
 - **Gespräch** (optional): sprich mit einem KI-Agenten über einen von dir eingerichteten Anbieter. Zu jeder Nachricht bekommst du Grammatik-Feedback und natürlichere Formulierungen.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw ist eine Open-Source-Desktop-App (macOS, Windows, Linux) zum Üben der e
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Grammatik-Feedback" width="420"><br><sub><b>Grammatik-Feedback</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analysieren" width="420"><br><sub><b>Analysieren</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Schreiben" width="420"><br><sub><b>Schreiben</b></sub></td>
   </tr>
 </table>
 

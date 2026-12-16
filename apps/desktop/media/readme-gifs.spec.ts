@@ -814,6 +814,82 @@ test('analyze', async () => {
   }
 })
 
+const ESSAY = `Some people think that cities should ban cars from their centres. In my opinion this is a good idea, although it need careful planning.
+
+First, cars is the main source of noise and dirty air in many towns. When the streets are closed to traffic, peoples can walk and cycle without fear, and small shops often recieve more visitors.
+
+However, a ban can be hard for old people or for workers who live far away. The government should therefore build cheap and frequent public transport before it closes any road.
+
+In conclusion, I support the idea, but only if there is another way to travel.`
+
+/** The provider for Writing: a question, IELTS-style feedback with marked mistakes, or a rewrite. */
+function writingCoach(system: string): unknown {
+  if (system.startsWith('You write one new practice'))
+    return { question: 'Some people think cities should ban cars from their centres. Do you agree?' }
+  if (system.startsWith('You rewrite'))
+    return {
+      rewrite: ESSAY.replace('it need careful', 'it requires careful')
+        .replace('cars is', 'cars are')
+        .replace('peoples', 'people')
+        .replace('recieve', 'receive'),
+    }
+  const criterion = (band: number, strengths: string, improve: string) => ({
+    band,
+    strengths,
+    improve,
+  })
+  return {
+    criteria: {
+      task: criterion(5, 'A clear opinion.', 'Develop each idea with an example.'),
+      coherence: criterion(6, 'Logical paragraphs.', 'Vary the linking words.'),
+      lexical: criterion(6, 'Topic words such as "public transport".', 'Use more precise words.'),
+      grammar: criterion(5, 'Some complex sentences.', 'Check subject and verb agreement.'),
+    },
+    corrections: [
+      { quote: 'it need', fix: 'it needs', category: 'grammar', reason: 'Third person singular.' },
+      { quote: 'cars is', fix: 'cars are', category: 'grammar', reason: 'The subject is plural.' },
+      { quote: 'peoples', fix: 'people', category: 'vocabulary', reason: '"People" is already plural.' },
+      { quote: 'recieve', fix: 'receive', category: 'spelling', reason: 'Spelling.' },
+    ],
+    priorities: ['Subject and verb agreement', 'An example for each idea'],
+  }
+}
+
+test('writing', async () => {
+  const server = provider((system) => writingCoach(system))
+  const url = await listen(server)
+  try {
+    const { app, page } = await launchApp()
+    await configureProvider(page, `${url}/v1`)
+    await goto(page, '#/writing')
+    await expect(page.getByTestId('writing-draft')).toBeVisible()
+    await collapseSidebar(page)
+    await installCursor(page)
+    const rec = new Recorder(page)
+    rec.start()
+    await pause(page, 800)
+    await page.getByTestId('writing-suggest').click()
+    await expect(page.getByTestId('writing-question')).toHaveValue(/ban cars/, { timeout: 20_000 })
+    await pause(page, 1500)
+    await page.getByTestId('writing-draft').fill(ESSAY)
+    await pause(page, 1500)
+    await page.getByTestId('writing-check').click()
+    await expect(page.getByTestId('writing-overall')).toBeVisible({ timeout: 20_000 })
+    await pause(page, 2600)
+    // Each mistake is marked in the text; pointing at one finds its correction.
+    await page.getByTestId('writing-checked-text').scrollIntoViewIfNeeded()
+    await pause(page, 900)
+    for (const i of [1, 3]) {
+      await page.getByTestId('writing-mark').nth(i).click()
+      await pause(page, 1600)
+    }
+    await rec.save('writing')
+    await app.close()
+  } finally {
+    server.close()
+  }
+})
+
 test('grammar', async () => {
   const llm = await FakeLlm.start()
   try {

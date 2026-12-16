@@ -42,6 +42,7 @@ Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來�
 - **字典**：查詢附音標、字根和字族的單字，也可以請 AI 寫例句（選用）。
 - **閃卡**：把單字、片語和慣用語整理成卡組，按排程複習，逐張玩遊戲或開口練習，並以 CSV 檔分享卡組。搭配你的 AI 服務商，一句描述就能產生整套卡組。
 - **翻譯**（選用）：透過你的 AI 服務商翻譯並提供多個選項、修改句子，或分析句子和段落（文法、慣用語、片語動詞和難字）。
+- **寫作**（選用）：為你的英文寫作提供雅思風格的回饋：預估的分數級距、在文中標出的修改，以及改進後的版本，透過你的 AI 服務商完成。
 - **對話**（選用）：透過你自行設定的服務商與 AI 口說夥伴交談。每句話都會得到文法回饋和更自然的說法。
 
 <details>
@@ -68,6 +69,9 @@ Engclaw 是一款開源桌面應用程式（macOS、Windows、Linux），用來�
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="文法回饋" width="420"><br><sub><b>文法回饋</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="分析" width="420"><br><sub><b>分析</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="寫作" width="420"><br><sub><b>寫作</b></sub></td>
   </tr>
 </table>
 

@@ -42,6 +42,7 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
 - **Kamus**: cari kata dengan IPA, akar, dan keluarga kata, dan minta AI menulis contoh kalimat (opsional).
 - **Kartu hafalan**: simpan kata, frasa, dan idiom dalam set, ulangi sesuai jadwal, mainkan atau ucapkan tiap kartu, dan bagikan set sebagai file CSV. Dengan penyedia AI Anda, satu set utuh bisa dibuat dari sebuah deskripsi.
 - **Terjemahan** (opsional): terjemahkan dengan beberapa pilihan, perbaiki kalimat, atau analisis kalimat dan paragraf (tata bahasa, idiom, phrasal verb, dan kata sulit) lewat penyedia AI Anda.
+- **Menulis** (opsional): umpan balik gaya IELTS untuk tulisan bahasa Inggris Anda: perkiraan band, koreksi yang ditandai di teks, dan versi yang lebih baik, lewat penyedia AI Anda.
 - **Percakapan** (opsional): bicara dengan agen AI lewat penyedia yang Anda atur. Setiap pesan mendapat masukan tata bahasa dan cara yang lebih alami untuk mengatakannya.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw adalah aplikasi desktop sumber terbuka (macOS, Windows, Linux) untuk ber
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Masukan tata bahasa" width="420"><br><sub><b>Masukan tata bahasa</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analisis" width="420"><br><sub><b>Analisis</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Menulis" width="420"><br><sub><b>Menulis</b></sub></td>
   </tr>
 </table>
 

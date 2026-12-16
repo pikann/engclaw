@@ -42,6 +42,7 @@ Engclaw es una aplicación de escritorio de código abierto (macOS, Windows, Lin
 - **Diccionario**: busca palabras con IPA, raíces y familias, y pide a la IA frases de ejemplo (opcional).
 - **Tarjetas**: guarda palabras, expresiones y modismos en mazos, repásalos cuando toca, juega o pronuncia cada tarjeta y comparte un mazo como archivo CSV. Con tu proveedor de IA puedes crear un mazo entero a partir de una descripción.
 - **Traducir** (opcional): traduce con varias opciones, corrige una frase o analiza una frase o un párrafo (gramática, modismos, phrasal verbs y palabras difíciles) con tu proveedor de IA.
+- **Escritura** (opcional): feedback al estilo IELTS sobre lo que escribes en inglés: bandas estimadas, correcciones marcadas en tu texto y una versión mejorada, con tu proveedor de IA.
 - **Conversar** (opcional): habla con un agente de IA mediante un proveedor que tú configures. Cada mensaje recibe correcciones de gramática y formas más naturales de decirlo.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw es una aplicación de escritorio de código abierto (macOS, Windows, Lin
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Correcciones de gramática" width="420"><br><sub><b>Correcciones de gramática</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analizar" width="420"><br><sub><b>Analizar</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Escritura" width="420"><br><sub><b>Escritura</b></sub></td>
   </tr>
 </table>
 

@@ -42,6 +42,7 @@ Engclaw는 영어 발음을 연습하는 오픈 소스 데스크톱 앱(macOS, W
 - **사전**: IPA, 어근, 단어족과 함께 단어를 찾고, AI에게 예문을 써 달라고 할 수 있습니다(선택).
 - **플래시카드**: 단어, 표현, 관용구를 세트로 모아 일정에 맞춰 복습하고, 카드마다 게임이나 말하기 연습을 하며, 세트를 CSV 파일로 공유합니다. AI 제공업체가 있으면 설명 한 줄로 세트 전체를 만들 수 있습니다.
 - **번역** (선택): 설정한 AI 제공업체로 여러 번역안을 받거나, 문장을 교정하거나, 문장과 문단을 분석합니다(문법, 관용구, 구동사, 어려운 단어).
+- **쓰기** (선택): 영어로 쓴 글에 IELTS 방식의 피드백을 받습니다: 예상 밴드, 글에 표시된 교정, 개선된 버전을 설정한 AI 제공업체로 확인하세요.
 - **대화**(선택): 직접 설정한 제공업체를 통해 AI와 대화합니다. 말할 때마다 문법 피드백과 더 자연스러운 표현을 보여 줍니다.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw는 영어 발음을 연습하는 오픈 소스 데스크톱 앱(macOS, W
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="문법 피드백" width="420"><br><sub><b>문법 피드백</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="분석" width="420"><br><sub><b>분석</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="쓰기" width="420"><br><sub><b>쓰기</b></sub></td>
   </tr>
 </table>
 
