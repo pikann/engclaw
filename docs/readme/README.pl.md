@@ -42,7 +42,7 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 - **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i poproś AI o przykładowe zdania (opcjonalnie).
 - **Fiszki**: zbieraj słowa, wyrażenia i idiomy w zestawy, powtarzaj je według planu, graj lub wymawiaj każdą fiszkę i udostępniaj zestaw jako plik CSV. Z własnym dostawcą AI utworzysz cały zestaw z krótkiego opisu.
 - **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami, popraw zdanie albo przeanalizuj zdanie lub akapit (gramatyka, idiomy, czasowniki frazowe, trudne słowa) przez własnego dostawcę AI.
-- **Pisanie** (opcjonalnie): opinia w stylu IELTS o twoim angielskim tekście: szacowane pasma, poprawki zaznaczone w tekście i ulepszona wersja, przez własnego dostawcę AI.
+- **Pisanie** (opcjonalnie): opinia w stylu IELTS o twoim angielskim tekście: szacowane bandy, poprawki zaznaczone w tekście i ulepszona wersja, przez własnego dostawcę AI.
 - **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę. Każda wiadomość dostaje uwagi do gramatyki i bardziej naturalne sposoby powiedzenia tego samego.
 
 <details>

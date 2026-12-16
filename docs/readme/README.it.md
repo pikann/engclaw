@@ -42,7 +42,7 @@ Engclaw è un’app desktop open source (macOS, Windows, Linux) per esercitare l
 - **Dizionario**: cerca parole con IPA, radici e famiglie e fatti scrivere frasi di esempio dall’IA (facoltativo).
 - **Schede**: raccogli parole, espressioni e modi di dire in mazzi, ripassali al momento giusto, gioca o pronuncia ogni scheda e condividi un mazzo come file CSV. Con il tuo provider di IA crei un mazzo intero da una breve descrizione.
 - **Traduci** (facoltativo): traduci con più opzioni, fai correggere una frase o analizza una frase o un paragrafo (grammatica, modi di dire, phrasal verb e parole difficili) tramite il tuo provider di IA.
-- **Scrittura** (facoltativo): feedback in stile IELTS sui tuoi testi in inglese: band stimate, correzioni segnate nel testo e una versione migliorata, tramite il tuo provider di IA.
+- **Scrittura** (facoltativa): feedback in stile IELTS sui tuoi testi in inglese: band stimate, correzioni segnate nel testo e una versione migliorata, tramite il tuo provider di IA.
 - **Conversazione** (facoltativa): parla con un agente IA tramite un fornitore configurato da te. Ogni messaggio riceve correzioni di grammatica e modi più naturali per dirlo.
 
 <details>

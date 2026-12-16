@@ -818,9 +818,11 @@ const ESSAY = `Some people think that cities should ban cars from their centres.
 
 First, cars is the main source of noise and dirty air in many towns. When the streets are closed to traffic, peoples can walk and cycle without fear, and small shops often recieve more visitors.
 
+Second, the air in a city centre is often worse than anywhere else, because buses, taxis and delivery vans crowd the same narrow roads for most of the day. Fewer cars would mean less pollution, and children who walk to school would breathe cleaner air. Cities that have tried this, such as Oslo and Ghent, report that more people visit the centre, not fewer.
+
 However, a ban can be hard for old people or for workers who live far away. The government should therefore build cheap and frequent public transport before it closes any road.
 
-In conclusion, I support the idea, but only if there is another way to travel.`
+Finally, some drivers will complain at first, but most of them soon see that a calmer centre is safer and more pleasant for families, for tourists and for local businesses alike. Streets that were once full of parked cars can become small squares with trees, benches and open-air cafes, and these places give a town its character. In addition, the money that is saved on road repairs could be spent on new bus lanes and bicycle parking, which would make the change easier for everyone. In conclusion, I support the idea, but only if there is another way to travel.`
 
 /** The provider for Writing: a question, IELTS-style feedback with marked mistakes, or a rewrite. */
 function writingCoach(system: string): unknown {
