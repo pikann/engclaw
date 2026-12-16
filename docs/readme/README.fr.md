@@ -42,6 +42,7 @@ Engclaw est une application de bureau open source (macOS, Windows, Linux) pour t
 - **Dictionnaire** : cherchez des mots avec API, racines et familles, et faites écrire des phrases d’exemple par l’IA (facultatif).
 - **Cartes** : rangez mots, expressions et idiomes dans des paquets, révisez-les au bon moment, jouez ou prononcez chaque carte et partagez un paquet en fichier CSV. Avec votre fournisseur d’IA, créez tout un paquet à partir d’une simple description.
 - **Traduire** (facultatif) : traduisez avec plusieurs propositions, faites corriger une phrase ou analysez une phrase ou un paragraphe (grammaire, idiomes, verbes à particule, mots difficiles) avec votre fournisseur d’IA.
+- **Écriture** (facultatif) : des retours de type IELTS sur vos textes en anglais : bandes estimées, corrections repérées dans le texte et version améliorée, avec votre fournisseur d’IA.
 - **Conversation** (facultatif) : parlez avec un agent IA via un fournisseur que vous configurez. Chaque message reçoit un retour de grammaire et des façons plus naturelles de le dire.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw est une application de bureau open source (macOS, Windows, Linux) pour t
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Retours de grammaire" width="420"><br><sub><b>Retours de grammaire</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analyser" width="420"><br><sub><b>Analyser</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Écriture" width="420"><br><sub><b>Écriture</b></sub></td>
   </tr>
 </table>
 

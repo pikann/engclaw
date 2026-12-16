@@ -42,6 +42,7 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
 - **Từ điển**: tra từ kèm IPA, gốc từ, họ từ, và nhờ AI viết câu ví dụ (tùy chọn).
 - **Thẻ ghi nhớ**: lưu từ, cụm từ và thành ngữ vào các bộ thẻ, ôn đúng lúc, chơi hoặc luyện nói từng thẻ, và chia sẻ bộ thẻ bằng tệp CSV. Với nhà cung cấp AI của bạn, chỉ cần mô tả là có cả một bộ thẻ.
 - **Dịch** (tùy chọn): dịch với nhiều lựa chọn, sửa câu, hoặc phân tích câu và đoạn văn (ngữ pháp, thành ngữ, cụm động từ, từ khó) qua nhà cung cấp AI của bạn.
+- **Viết** (tùy chọn): nhận xét kiểu IELTS cho bài viết tiếng Anh của bạn: band ước tính, lỗi được đánh dấu ngay trong bài kèm cách sửa và một bản viết tốt hơn, qua nhà cung cấp AI của bạn.
 - **Hội thoại** (tùy chọn): nói chuyện với trợ lý AI qua nhà cung cấp bạn tự cấu hình. Mỗi câu bạn nói đều được góp ý ngữ pháp và gợi ý cách nói tự nhiên hơn.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw là ứng dụng máy tính mã nguồn mở (macOS, Windows, Linux) đ�
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Góp ý ngữ pháp" width="420"><br><sub><b>Góp ý ngữ pháp</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Phân tích" width="420"><br><sub><b>Phân tích</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Viết" width="420"><br><sub><b>Viết</b></sub></td>
   </tr>
 </table>
 

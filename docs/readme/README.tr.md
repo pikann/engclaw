@@ -42,6 +42,7 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
 - **Sözlük**: IPA, kök ve sözcük aileleriyle arama yapın, yapay zekâya örnek cümleler yazdırın (isteğe bağlı).
 - **Bilgi kartları**: sözcükleri, kalıpları ve deyimleri setlerde toplayın, zamanı gelince tekrar edin, her kartı oynayın ya da söyleyin ve bir seti CSV dosyası olarak paylaşın. Yapay zekâ sağlayıcınızla kısa bir açıklamadan koca bir set oluşturun.
 - **Çeviri** (isteğe bağlı): yapay zekâ sağlayıcınızla birkaç seçenekli çeviri yapın, bir cümleyi düzelttirin ya da bir cümleyi veya paragrafı çözümleyin (dil bilgisi, deyimler, phrasal verb’ler ve zor sözcükler).
+- **Yazma** (isteğe bağlı): İngilizce yazdığınız metne IELTS tarzı geri bildirim: tahmini band puanları, metinde işaretlenen düzeltmeler ve geliştirilmiş bir sürüm, yapay zekâ sağlayıcınızla.
 - **Sohbet** (isteğe bağlı): kendi ayarladığınız sağlayıcıyla bir yapay zekâ temsilcisiyle konuşun. Her mesajınız için dil bilgisi geri bildirimi ve daha doğal söyleyişler görürsünüz.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw, İngilizce telaffuz çalışmak için açık kaynaklı bir masaüstü u
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Dil bilgisi geri bildirimi" width="420"><br><sub><b>Dil bilgisi geri bildirimi</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Çözümle" width="420"><br><sub><b>Çözümle</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Yazma" width="420"><br><sub><b>Yazma</b></sub></td>
   </tr>
 </table>
 

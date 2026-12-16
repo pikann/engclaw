@@ -42,6 +42,7 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
 - **Słownik**: wyszukuj słowa z IPA, rdzeniami i rodzinami wyrazów i poproś AI o przykładowe zdania (opcjonalnie).
 - **Fiszki**: zbieraj słowa, wyrażenia i idiomy w zestawy, powtarzaj je według planu, graj lub wymawiaj każdą fiszkę i udostępniaj zestaw jako plik CSV. Z własnym dostawcą AI utworzysz cały zestaw z krótkiego opisu.
 - **Tłumaczenie** (opcjonalnie): tłumacz z kilkoma propozycjami, popraw zdanie albo przeanalizuj zdanie lub akapit (gramatyka, idiomy, czasowniki frazowe, trudne słowa) przez własnego dostawcę AI.
+- **Pisanie** (opcjonalnie): opinia w stylu IELTS o twoim angielskim tekście: szacowane bandy, poprawki zaznaczone w tekście i ulepszona wersja, przez własnego dostawcę AI.
 - **Rozmowa** (opcjonalnie): rozmawiaj z agentem AI przez skonfigurowanego przez siebie dostawcę. Każda wiadomość dostaje uwagi do gramatyki i bardziej naturalne sposoby powiedzenia tego samego.
 
 <details>
@@ -68,6 +69,9 @@ Engclaw to otwartoźródłowa aplikacja na komputer (macOS, Windows, Linux) do �
   <tr>
     <td align="center" width="50%"><img src="../media/grammar.gif" alt="Uwagi do gramatyki" width="420"><br><sub><b>Uwagi do gramatyki</b></sub></td>
     <td align="center" width="50%"><img src="../media/analyze.gif" alt="Analiza" width="420"><br><sub><b>Analiza</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="../media/writing.gif" alt="Pisanie" width="420"><br><sub><b>Pisanie</b></sub></td>
   </tr>
 </table>
 
