@@ -152,6 +152,7 @@
       "engineStopped": "Analysemotoren stoppet uventet. Start den på nytt og prøv igjen.",
       "modelMissing": "Uttalemodellene er ikke lastet ned ennå. Last dem ned under KI-modeller, og prøv deretter igjen.",
       "failed": "Analysen mislyktes. Prøv igjen.",
+      "invalidInput": "Analysen kunne ikke bruke dette opptaket. Det hjelper ikke å prøve igjen med det samme opptaket; ta opp på nytt eller bruk en annen fil.",
       "technicalDetails": "Tekniske detaljer"
     },
     "mode": {

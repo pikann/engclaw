@@ -151,6 +151,7 @@
       "engineStopped": "分析引擎意外停止。請重新啟動後再試。",
       "modelMissing": "發音模型尚未下載。請在「AI 模型」中下載後再試。",
       "failed": "分析失敗。請再試一次。",
+      "invalidInput": "分析無法使用這段錄音。用同一段錄音重試沒有用；請重新錄音或使用其他檔案。",
       "technicalDetails": "技術詳細資料"
     },
     "mode": {

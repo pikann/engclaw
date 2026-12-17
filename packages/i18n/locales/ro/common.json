@@ -153,6 +153,7 @@
       "engineStopped": "Motorul de analiză s-a oprit neașteptat. Reporniți-l și încercați din nou.",
       "modelMissing": "Modelele de pronunție nu sunt încă descărcate. Descărcați-le din Modele IA, apoi încercați din nou.",
       "failed": "Analiza a eșuat. Încercați din nou.",
+      "invalidInput": "Analiza nu a putut folosi această înregistrare. Încercarea repetată cu aceeași înregistrare nu va ajuta; înregistrați din nou sau folosiți alt fișier.",
       "technicalDetails": "Detalii tehnice"
     },
     "mode": {

@@ -152,6 +152,7 @@
       "engineStopped": "Hindi inaasahang huminto ang analysis engine. I-restart ito at subukan muli.",
       "modelMissing": "Hindi pa na-download ang mga modelo ng pagbigkas. I-download ang mga ito sa ilalim ng Mga modelo ng AI, pagkatapos ay subukan muli.",
       "failed": "Nabigo ang pagsusuri. Subukan muli.",
+      "invalidInput": "Hindi nagamit ng pagsusuri ang recording na ito. Hindi makakatulong ang pag-uulit gamit ang parehong recording; mag-record muli o gumamit ng ibang file.",
       "technicalDetails": "Mga teknikal na detalye"
     },
     "mode": {

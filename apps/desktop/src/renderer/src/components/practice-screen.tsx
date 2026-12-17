@@ -554,6 +554,7 @@ export function PracticeScreen() {
   const missing = s.phase === 'error' && s.error?.code === 'MODEL_MISSING'
   const tooLong = s.phase === 'error' && s.error?.code === 'CLIP_TOO_LONG'
   const engineStopped = s.phase === 'error' && s.error?.code === 'PROCESS_CRASHED'
+  const invalidInput = s.phase === 'error' && s.error?.code === 'INVALID_INPUT'
   const canOpenMicSettings =
     mic?.reason === 'denied' && ['darwin', 'win32'].includes(platformOf(window.navigator.platform))
   const recent = history.filter((a) => a.mode === mode && !a.videoId).slice(0, HISTORY_SHOWN)
@@ -719,15 +720,22 @@ export function PracticeScreen() {
                 ? t('practice.error.clipTooLong')
                 : engineStopped
                   ? t('practice.error.engineStopped')
-                  : t('practice.error.failed')}
+                  : invalidInput
+                    ? t('practice.error.invalidInput')
+                    : t('practice.error.failed')}
           </p>
           {!missing && <p className="text-muted-foreground">{t('screens.practice.keptAudio')}</p>}
-          {engineStopped && s.error.message && (
+          {!missing && !tooLong && (
             <details className="text-muted-foreground text-sm">
               <summary className="cursor-pointer">{t('practice.error.technicalDetails')}</summary>
-              <p data-testid="practice-error-detail" className="break-words">
-                {s.error.message}
+              <p data-testid="practice-error-code" className="break-words">
+                {s.error.code}
               </p>
+              {s.error.message && (
+                <p data-testid="practice-error-detail" className="break-words">
+                  {s.error.message}
+                </p>
+              )}
             </details>
           )}
           {missing ? (

@@ -152,6 +152,7 @@
       "engineStopped": "Analiz motoru beklenmedik şekilde durdu. Yeniden başlatıp tekrar deneyin.",
       "modelMissing": "Telaffuz modelleri henüz indirilmedi. Yapay zekâ modelleri bölümünden indirip yeniden deneyin.",
       "failed": "Analiz başarısız oldu. Yeniden deneyin.",
+      "invalidInput": "Analiz bu kaydı kullanamadı. Aynı kayıtla yeniden denemek işe yaramaz; yeniden kayıt yapın veya başka bir dosya kullanın.",
       "technicalDetails": "Teknik ayrıntılar"
     },
     "mode": {

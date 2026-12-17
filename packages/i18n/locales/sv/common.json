@@ -152,6 +152,7 @@
       "engineStopped": "Analysmotorn stannade oväntat. Starta om den och försök igen.",
       "modelMissing": "Uttalsmodellerna är inte nedladdade än. Ladda ned dem under AI-modeller och försök sedan igen.",
       "failed": "Analysen misslyckades. Försök igen.",
+      "invalidInput": "Analysen kunde inte använda den här inspelningen. Det hjälper inte att försöka igen med samma inspelning; spela in på nytt eller använd en annan fil.",
       "technicalDetails": "Tekniska detaljer"
     },
     "mode": {

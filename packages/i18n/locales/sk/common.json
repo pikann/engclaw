@@ -154,6 +154,7 @@
       "engineStopped": "Analytický modul sa neočakávane zastavil. Reštartujte ho a skúste to znova.",
       "modelMissing": "Modely výslovnosti ešte nie sú stiahnuté. Stiahnite ich v časti Modely AI a skúste to znova.",
       "failed": "Analýza zlyhala. Skúste to znova.",
+      "invalidInput": "Analýza nemohla použiť túto nahrávku. Opakovanie s rovnakou nahrávkou nepomôže; nahrajte ju znova alebo použite iný súbor.",
       "technicalDetails": "Technické podrobnosti"
     },
     "mode": {

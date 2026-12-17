@@ -153,6 +153,7 @@
       "engineStopped": "Analitički se modul neočekivano zaustavio. Ponovno ga pokrenite i pokušajte opet.",
       "modelMissing": "Modeli izgovora još nisu preuzeti. Preuzmite ih u AI modelima pa pokušajte ponovno.",
       "failed": "Analiza nije uspjela. Pokušajte ponovno.",
+      "invalidInput": "Analiza nije mogla upotrijebiti ovu snimku. Ponovni pokušaj s istom snimkom neće pomoći; snimite ponovno ili upotrijebite drugu datoteku.",
       "technicalDetails": "Tehnički detalji"
     },
     "mode": {

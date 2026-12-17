@@ -154,6 +154,7 @@
       "engineStopped": "Silnik analizy nieoczekiwanie się zatrzymał. Uruchom go ponownie i spróbuj jeszcze raz.",
       "modelMissing": "Modele wymowy nie zostały jeszcze pobrane. Pobierz je w sekcji Modele AI, a potem spróbuj ponownie.",
       "failed": "Analiza nie powiodła się. Spróbuj ponownie.",
+      "invalidInput": "Analiza nie mogła użyć tego nagrania. Ponowna próba z tym samym nagraniem nie pomoże; nagraj ponownie lub użyj innego pliku.",
       "technicalDetails": "Szczegóły techniczne"
     },
     "mode": {

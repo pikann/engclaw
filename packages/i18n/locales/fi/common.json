@@ -152,6 +152,7 @@
       "engineStopped": "Analyysimoottori pysähtyi odottamatta. Käynnistä se uudelleen ja yritä uudelleen.",
       "modelMissing": "Ääntämismalleja ei ole vielä ladattu. Lataa ne kohdassa Tekoälymallit ja yritä sitten uudelleen.",
       "failed": "Analyysi epäonnistui. Yritä uudelleen.",
+      "invalidInput": "Analyysi ei voinut käyttää tätä äänitettä. Uudelleen yrittäminen samalla äänitteellä ei auta; äänitä uudelleen tai käytä toista tiedostoa.",
       "technicalDetails": "Tekniset tiedot"
     },
     "mode": {

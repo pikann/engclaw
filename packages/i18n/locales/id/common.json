@@ -151,6 +151,7 @@
       "engineStopped": "Mesin analisis berhenti secara tak terduga. Mulai ulang dan coba lagi.",
       "modelMissing": "Model pelafalan belum diunduh. Unduh di Model AI, lalu coba lagi.",
       "failed": "Analisis gagal. Coba lagi.",
+      "invalidInput": "Analisis tidak dapat menggunakan rekaman ini. Mencoba lagi dengan rekaman yang sama tidak akan membantu; rekam ulang atau gunakan berkas lain.",
       "technicalDetails": "Detail teknis"
     },
     "mode": {

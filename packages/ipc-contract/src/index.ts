@@ -167,7 +167,10 @@ export const LanguageInfo = z.object({
 export type LanguageInfo = z.infer<typeof LanguageInfo>
 
 /** 16 kHz mono float32 PCM, at most 15 min. */
-const Pcm16k = z.custom<Float32Array>((v) => v instanceof Float32Array && v.length <= 16000 * 60)
+const MAX_PCM_SECONDS = 15 * 60 // keep in step with MAX_CLIP_SECONDS (renderer clip.ts, utility inference.ts)
+const Pcm16k = z.custom<Float32Array>(
+  (v) => v instanceof Float32Array && v.length <= 16000 * MAX_PCM_SECONDS,
+)
 const RequestId = z.string().min(1).max(64)
 const LanguageCode = z.string().min(2).max(16)
 

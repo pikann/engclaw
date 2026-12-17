@@ -152,6 +152,7 @@
       "engineStopped": "The analysis engine stopped unexpectedly. Restart it and try again.",
       "modelMissing": "The pronunciation models are not downloaded yet. Download them in AI models, then try again.",
       "failed": "The analysis failed. Try again.",
+      "invalidInput": "The analysis could not use this recording. Trying the same recording again will not help; record again or use a different file.",
       "technicalDetails": "Technical details"
     },
     "mode": {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { audioFixtures, type AudioFixture } from './support/audio'
+import { audioFixtures, longSpeechWav, type AudioFixture } from './support/audio'
 import { breakMic, fixMic, launchApp } from './support/launch'
 import {
   analyzed,
@@ -200,13 +200,14 @@ test.describe('analysis failures', () => {
     await app.close()
   })
 
-  test('invalid input from the engine is a generic failure', async () => {
+  test('invalid input explains that retrying will not help and shows the code', async () => {
     const { app, page } = await start('speech', { analyze: [{ reply: fail('INVALID_INPUT') }] })
     await readAloud(page)
     await record(page, 1500)
-    await expect(page.getByTestId('practice-error')).toContainText('The analysis failed', {
+    await expect(page.getByTestId('practice-error')).toContainText('will not help', {
       timeout: 20_000,
     })
+    await expect(page.getByTestId('practice-error-code')).toHaveText('INVALID_INPUT')
     await app.close()
   })
 })
@@ -352,6 +353,56 @@ test.describe('importing an audio file', () => {
       timeout: 20_000,
     })
     expect((await callLog(app)).transcribe[0]!.rms).toBeGreaterThan(SPEECH_RMS)
+    await app.close()
+  })
+
+  test('Read aloud: a 2:50 imported WAV reaches the engine whole and is scored', async () => {
+    const { app, page } = await start('silence', { analyze: [analyzed(79)] })
+    await readAloud(page)
+    await page.getByTestId('practice-upload').setInputFiles(longSpeechWav())
+    await expect(page.getByTestId('practice-card')).toHaveAttribute('data-stage', 'review', {
+      timeout: 30_000,
+    })
+    await page.getByTestId('practice-analyze').click()
+    await expect(page.getByTestId('result-score')).toHaveText('79', { timeout: 30_000 })
+    const [call] = (await callLog(app)).analyze
+    expect(call!.seconds).toBeGreaterThan(165)
+    expect(call!.seconds).toBeLessThan(180)
+    expect(call!.rms).toBeGreaterThan(SPEECH_RMS)
+    await expect(page.getByTestId('practice-error')).toHaveCount(0)
+    await app.close()
+  })
+
+  test('Speak freely: a 2:50 imported WAV is transcribed whole', async () => {
+    const { app, page } = await start('silence', { transcribe: [heard('a long take')] })
+    await page.getByTestId('practice-mode-free').click()
+    await page.getByTestId('practice-upload').setInputFiles(longSpeechWav())
+    await expect(page.getByTestId('practice-text')).toHaveValue('a long take', {
+      timeout: 30_000,
+    })
+    const [call] = (await callLog(app)).transcribe
+    expect(call!.seconds).toBeGreaterThan(165)
+    expect(call!.seconds).toBeLessThan(180)
+    await app.close()
+  })
+
+  test('a failure on a long WAV shows the engine code and message, and can be retried', async () => {
+    const { app, page } = await start('silence', {
+      analyze: [{ reply: fail('FAILED', 'ort: out of memory') }, analyzed(77)],
+    })
+    await readAloud(page)
+    await page.getByTestId('practice-upload').setInputFiles(longSpeechWav())
+    await expect(page.getByTestId('practice-card')).toHaveAttribute('data-stage', 'review', {
+      timeout: 30_000,
+    })
+    await page.getByTestId('practice-analyze').click()
+    await expect(page.getByTestId('practice-error')).toContainText('The analysis failed', {
+      timeout: 30_000,
+    })
+    await expect(page.getByTestId('practice-error-code')).toHaveText('FAILED')
+    await expect(page.getByTestId('practice-error-detail')).toHaveText('ort: out of memory')
+    await page.getByTestId('practice-retry').click()
+    await expect(page.getByTestId('result-score')).toHaveText('77', { timeout: 30_000 })
     await app.close()
   })
 

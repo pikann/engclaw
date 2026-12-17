@@ -127,5 +127,20 @@ export function audioFixtures(): Record<AudioFixture, string> {
   return cache
 }
 
+let longCache: string | null = null
+
+/** A ~2:50 WAV (the golden sentence repeated with short pauses), as a learner might import. */
+export function longSpeechWav(): string {
+  if (longCache) return longCache
+  const speech = readWav(GOLDEN)
+  const unit = concat(speech, silenceSamples(0.6))
+  const out = concat(
+    ...Array.from({ length: Math.ceil(170 / (unit.length / SAMPLE_RATE)) }, () => unit),
+  )
+  longCache = join(mkdtempSync(join(tmpdir(), 'engclaw-e2e-fixtures-')), 'long-speech.wav')
+  writeWav(longCache, out)
+  return longCache
+}
+
 /** Duration of the golden speech clip, in seconds. */
 export const SPEECH_SECONDS = readWav(GOLDEN).length / SAMPLE_RATE
