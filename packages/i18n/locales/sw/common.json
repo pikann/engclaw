@@ -152,6 +152,7 @@
       "engineStopped": "Injini ya uchambuzi imesimama bila kutarajiwa. Ianzishe upya na ujaribu.",
       "modelMissing": "Miundo ya matamshi bado haijapakuliwa. Ipakue katika sehemu ya Miundo ya AI, kisha ujaribu.",
       "failed": "Uchambuzi umeshindwa. Jaribu tena.",
+      "invalidInput": "Uchambuzi haukuweza kutumia rekodi hii. Kujaribu tena na rekodi ile ile hakutasaidia; rekodi tena au tumia faili tofauti.",
       "technicalDetails": "Maelezo ya kiufundi"
     },
     "mode": {

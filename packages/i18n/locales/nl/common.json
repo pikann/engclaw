@@ -152,6 +152,7 @@
       "engineStopped": "De analyse-engine is onverwacht gestopt. Herstart hem en probeer het opnieuw.",
       "modelMissing": "De uitspraakmodellen zijn nog niet gedownload. Download ze bij AI-modellen en probeer het dan opnieuw.",
       "failed": "De analyse is mislukt. Probeer het opnieuw.",
+      "invalidInput": "De analyse kon deze opname niet gebruiken. Opnieuw proberen met dezelfde opname helpt niet; neem opnieuw op of gebruik een ander bestand.",
       "technicalDetails": "Technische details"
     },
     "mode": {

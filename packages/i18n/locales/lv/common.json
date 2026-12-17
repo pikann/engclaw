@@ -153,6 +153,7 @@
       "engineStopped": "Analīzes dzinējs negaidīti apstājās. Restartējiet to un mēģiniet vēlreiz.",
       "modelMissing": "Izrunas modeļi vēl nav lejupielādēti. Lejupielādējiet tos sadaļā MI modeļi un mēģiniet vēlreiz.",
       "failed": "Analīze neizdevās. Mēģiniet vēlreiz.",
+      "invalidInput": "Analīze nevarēja izmantot šo ierakstu. Atkārtots mēģinājums ar to pašu ierakstu nepalīdzēs; ierakstiet vēlreiz vai izmantojiet citu failu.",
       "technicalDetails": "Tehniskā informācija"
     },
     "mode": {

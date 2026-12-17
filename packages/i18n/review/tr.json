@@ -112,6 +112,7 @@
     "practice.error.engineStopped",
     "practice.error.modelMissing",
     "practice.error.failed",
+    "practice.error.invalidInput",
     "practice.error.technicalDetails",
     "practice.mode.label",
     "practice.freePlaceholder",

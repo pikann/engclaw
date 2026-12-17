@@ -154,6 +154,7 @@
       "engineStopped": "Analitični modul se je nepričakovano ustavil. Znova ga zaženite in poskusite znova.",
       "modelMissing": "Modeli izgovorjave še niso preneseni. Prenesite jih v Modeli UI in poskusite znova.",
       "failed": "Analiza ni uspela. Poskusite znova.",
+      "invalidInput": "Analiza ni mogla uporabiti tega posnetka. Ponoven poskus z istim posnetkom ne bo pomagal; posnemite znova ali uporabite drugo datoteko.",
       "technicalDetails": "Tehnične podrobnosti"
     },
     "mode": {

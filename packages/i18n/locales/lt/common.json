@@ -154,6 +154,7 @@
       "engineStopped": "Analizės variklis netikėtai sustojo. Paleiskite jį iš naujo ir bandykite dar kartą.",
       "modelMissing": "Tarimo modeliai dar neatsisiųsti. Atsisiųskite juos skiltyje DI modeliai ir bandykite dar kartą.",
       "failed": "Analizė nepavyko. Bandykite dar kartą.",
+      "invalidInput": "Analizė negalėjo naudoti šio įrašo. Bandyti dar kartą su tuo pačiu įrašu nepadės; įrašykite iš naujo arba naudokite kitą failą.",
       "technicalDetails": "Techninė informacija"
     },
     "mode": {

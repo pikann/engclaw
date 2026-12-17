@@ -151,6 +151,7 @@
       "engineStopped": "Bộ máy phân tích đã dừng đột ngột. Hãy khởi động lại và thử lại.",
       "modelMissing": "Chưa tải các mô hình phát âm. Hãy tải trong mục Mô hình AI rồi thử lại.",
       "failed": "Phân tích thất bại. Hãy thử lại.",
+      "invalidInput": "Phân tích không thể dùng bản ghi này. Thử lại với cùng bản ghi sẽ không giúp ích; hãy ghi âm lại hoặc dùng tệp khác.",
       "technicalDetails": "Chi tiết kỹ thuật"
     },
     "mode": {

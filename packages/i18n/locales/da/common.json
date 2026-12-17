@@ -152,6 +152,7 @@
       "engineStopped": "Analysemotoren stoppede uventet. Genstart den, og prøv igen.",
       "modelMissing": "Udtalemodellerne er endnu ikke downloadet. Download dem under AI-modeller, og prøv derefter igen.",
       "failed": "Analysen mislykkedes. Prøv igen.",
+      "invalidInput": "Analysen kunne ikke bruge denne optagelse. Det hjælper ikke at prøve igen med den samme optagelse; optag igen, eller brug en anden fil.",
       "technicalDetails": "Tekniske detaljer"
     },
     "mode": {

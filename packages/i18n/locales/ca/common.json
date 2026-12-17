@@ -153,6 +153,7 @@
       "engineStopped": "El motor d'anàlisi s'ha aturat inesperadament. Reinicieu-lo i torneu-ho a provar.",
       "modelMissing": "Els models de pronunciació encara no estan baixats. Baixeu-los a Models d'IA i torneu-ho a provar.",
       "failed": "L'anàlisi ha fallat. Torneu-ho a provar.",
+      "invalidInput": "L'anàlisi no ha pogut utilitzar aquest enregistrament. Tornar-ho a provar amb el mateix enregistrament no servirà; grava de nou o fes servir un altre fitxer.",
       "technicalDetails": "Detalls tècnics"
     },
     "mode": {

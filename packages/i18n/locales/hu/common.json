@@ -152,6 +152,7 @@
       "engineStopped": "Az elemzőmotor váratlanul leállt. Indítsa újra, és próbálja újra.",
       "modelMissing": "A kiejtési modellek még nincsenek letöltve. Töltse le őket az MI-modellek alatt, majd próbálja újra.",
       "failed": "Az elemzés sikertelen. Próbálja újra.",
+      "invalidInput": "Az elemzés nem tudta használni ezt a felvételt. Ugyanazzal a felvétellel újrapróbálkozni nem segít; vegyen fel újat, vagy használjon másik fájlt.",
       "technicalDetails": "Műszaki részletek"
     },
     "mode": {

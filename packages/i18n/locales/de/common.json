@@ -152,6 +152,7 @@
       "engineStopped": "Die Analyse-Engine wurde unerwartet beendet. Starte sie neu und versuche es erneut.",
       "modelMissing": "Die Aussprachemodelle sind noch nicht heruntergeladen. Lade sie unter KI-Modelle herunter und versuche es dann erneut.",
       "failed": "Die Analyse ist fehlgeschlagen. Versuche es erneut.",
+      "invalidInput": "Die Analyse konnte diese Aufnahme nicht verwenden. Ein erneuter Versuch mit derselben Aufnahme hilft nicht; nimm sie neu auf oder verwende eine andere Datei.",
       "technicalDetails": "Technische Details"
     },
     "mode": {

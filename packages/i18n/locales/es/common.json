@@ -153,6 +153,7 @@
       "engineStopped": "El motor de análisis se detuvo inesperadamente. Reinícialo e inténtalo de nuevo.",
       "modelMissing": "Los modelos de pronunciación aún no están descargados. Descárgalos en Modelos de IA y vuelve a intentarlo.",
       "failed": "El análisis falló. Inténtalo de nuevo.",
+      "invalidInput": "El análisis no pudo usar esta grabación. Volver a intentarlo con la misma grabación no servirá; graba de nuevo o usa otro archivo.",
       "technicalDetails": "Detalles técnicos"
     },
     "mode": {

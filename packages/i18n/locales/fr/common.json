@@ -153,6 +153,7 @@
       "engineStopped": "Le moteur d’analyse s’est arrêté de façon inattendue. Redémarrez-le et réessayez.",
       "modelMissing": "Les modèles de prononciation ne sont pas encore téléchargés. Téléchargez-les dans Modèles d’IA, puis réessayez.",
       "failed": "L’analyse a échoué. Réessayez.",
+      "invalidInput": "L'analyse n'a pas pu utiliser cet enregistrement. Réessayer avec le même enregistrement ne servira à rien ; enregistrez à nouveau ou utilisez un autre fichier.",
       "technicalDetails": "Détails techniques"
     },
     "mode": {

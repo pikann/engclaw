@@ -153,6 +153,7 @@
       "engineStopped": "O motor de análise parou inesperadamente. Reinicie-o e tente novamente.",
       "modelMissing": "Os modelos de pronúncia ainda não foram transferidos. Transfira-os em Modelos de IA e tente novamente.",
       "failed": "A análise falhou. Tente novamente.",
+      "invalidInput": "A análise não conseguiu usar esta gravação. Tentar de novo com a mesma gravação não vai ajudar; grave novamente ou use outro ficheiro.",
       "technicalDetails": "Detalhes técnicos"
     },
     "mode": {

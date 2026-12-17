@@ -152,6 +152,7 @@
       "engineStopped": "Analüüsimootor peatus ootamatult. Taaskäivitage see ja proovige uuesti.",
       "modelMissing": "Hääldusmudeleid pole veel alla laaditud. Laadige need alla jaotises TI mudelid ja proovige siis uuesti.",
       "failed": "Analüüs ebaõnnestus. Proovige uuesti.",
+      "invalidInput": "Analüüs ei saanud seda salvestust kasutada. Sama salvestusega uuesti proovimine ei aita; salvesta uuesti või kasuta teist faili.",
       "technicalDetails": "Tehnilised üksikasjad"
     },
     "mode": {
