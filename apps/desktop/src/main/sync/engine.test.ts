@@ -632,6 +632,28 @@ describe('sync engine', () => {
     expect(a.timers[0]!.ms).toBe(5000)
   })
 
+  it('a change does not hurry a retry, nor try again what waits for the person', async () => {
+    cloud.fail = () => ({ status: 503 })
+    await sync(a)
+    a.engine.changed()
+    a.engine.refresh()
+    expect(a.timers.map((t) => t.ms)).toEqual([5000])
+    cloud.fail = () => ({ status: 401 })
+    await sync(b)
+    b.engine.changed()
+    expect(b.timers).toEqual([])
+    // The periodic look still tries, so what was settled elsewhere is picked up.
+    b.engine.refresh()
+    expect(b.timers).toHaveLength(1)
+  })
+
+  it('does not pull again just to fetch what it sent', async () => {
+    a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
+    await sync(a)
+    expect(cloud.calls.filter((c) => c === 'GET /sync/pull')).toHaveLength(1)
+    expect(a.store.sync.pendingCount()).toBe(0)
+  })
+
   it('stop() ends it: nothing is sent after sign-out', async () => {
     a.store.deck.addCard({ text: 'x', kind: 'word', language: 'en' })
     a.engine.stop()
