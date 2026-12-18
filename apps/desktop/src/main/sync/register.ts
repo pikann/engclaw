@@ -9,9 +9,9 @@ import { SyncClient } from './client'
 import { SyncEngine } from './engine'
 import { RecordingSync } from './recordings'
 
-/** How often the engine looks for changes on this computer, and for changes made on others. */
-const CHECK_MS = 30_000
-const PULL_EVERY = 10
+/** How often changes on this computer are sent, and (every `PULL_EVERY` checks) changes made on others fetched. */
+const CHECK_MS = 5 * 60_000
+const PULL_EVERY = 6
 
 /**
  * Cloud sync in the main process (ENGC-287). The engine runs only while this computer has joined an account
@@ -81,7 +81,8 @@ export function registerSync(store: Store, account: EngclawAccountService): Sync
     const state = store.sync.state()
     if (!enabled()) return
     if (!state.tracking) void autoJoin()
-    if (++ticks % PULL_EVERY === 0 || store.sync.pendingCount() > 0) engine.changed()
+    if (++ticks % PULL_EVERY === 0) engine.refresh()
+    else if (store.sync.pendingCount() > 0) engine.changed()
   }, CHECK_MS).unref()
   handle(IPC.syncStatus, () => engine.status())
   handle(IPC.syncNow, () => engine.syncNow())

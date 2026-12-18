@@ -150,9 +150,17 @@ export class SyncEngine {
     this.emit()
   }
 
-  /** Something changed on this computer: sync soon, once for a burst of changes. */
+  /**
+   * Something changed on this computer: sync soon, once for a burst of changes. A change does not hurry a retry that
+   * is waiting, nor try again what waits for the person (a refused sign-in, a full plan).
+   */
   changed(): void {
-    if (!this.stopped) this.request(this.deps.debounceMs ?? 5000)
+    if (this.error !== 'AUTH' && this.error !== 'QUOTA') this.refresh()
+  }
+
+  /** The periodic look for changes made elsewhere. It also finds out whether what waited for the person is over. */
+  refresh(): void {
+    if (!this.stopped && this.failures === 0) this.request(this.deps.debounceMs ?? 5000)
   }
 
   /** "Sync now". Resolves when the run that includes this request is over. */
@@ -192,10 +200,9 @@ export class SyncEngine {
     }
     this.running = this.cycle().finally(() => {
       this.running = null
-      if (this.again && !this.stopped) {
-        this.again = false
-        this.request(0)
-      }
+      // After a failure the retry (or the person) decides when to go again.
+      if (this.again && !this.stopped && !this.error) this.request(0)
+      this.again = false
     })
     return this.running
   }
@@ -241,8 +248,9 @@ export class SyncEngine {
       if (pulled.failure) return pulled.failure
       const pushed = await this.push()
       if (pushed.failure) return pushed.failure
-      // A pull can merge rows that must go back (progress); go round until quiet.
-      if (!pushed.sent && !pulled.touched) break
+      // A pull can merge rows that must go back (progress); go round until quiet. A push alone needs no second pull:
+      // it would mostly fetch what was just sent.
+      if (!pulled.touched) break
     }
     // The audio follows the rows, once they are in order.
     for (let round = 0; round < 20 && this.deps.recordings; round++) {
