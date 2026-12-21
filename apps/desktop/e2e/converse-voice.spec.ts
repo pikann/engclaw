@@ -435,3 +435,36 @@ test.describe('conversations', () => {
     await again.app.close()
   })
 })
+
+test('starting a new conversation while the microphone opens releases it', async () => {
+  const { app, page } = await start()
+  // Holds the microphone back until the test lets it open, and keeps the track to look at.
+  await page.evaluate(() => {
+    const devices = navigator.mediaDevices
+    const real = devices.getUserMedia.bind(devices)
+    devices.getUserMedia = (constraints) =>
+      new Promise((resolve) => {
+        Object.assign(window, {
+          openMic: async () => {
+            const stream = await real(constraints)
+            Object.assign(window, { micTrack: stream.getTracks()[0] })
+            resolve(stream)
+          },
+        })
+      })
+  })
+  await page.getByTestId('converse-mic').click()
+  await expect(page.getByTestId('converse-mic')).toHaveAttribute('aria-disabled', 'true')
+  await page.getByTestId('converse-new').click()
+  await expect(page.getByTestId('converse-mic')).not.toHaveAttribute('aria-disabled', 'true')
+  await page.evaluate(() => (window as unknown as { openMic: () => Promise<void> }).openMic())
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { micTrack: MediaStreamTrack }).micTrack.readyState,
+      ),
+    )
+    .toBe('ended')
+  await expect(page.getByTestId('converse-stop')).toHaveCount(0)
+  await app.close()
+})

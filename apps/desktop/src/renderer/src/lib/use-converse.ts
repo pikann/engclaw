@@ -176,11 +176,22 @@ export function useConverse(platform: string) {
   }, [])
 
   /** Forgets the last recording, when what it belongs to is no longer the latest thing said. */
+  /** Releases the microphone, whether it is listening or still opening. */
+  const releaseMic = useCallback(() => {
+    const rec = recorder.current
+    if (!rec) return
+    recorder.current = null
+    setStarting(false)
+    setLevel(0)
+    void rec.stop()
+  }, [])
+
   const forget = useCallback(() => {
+    releaseMic()
     closeEdit()
     mine.current?.stop()
     setSpoken(null)
-  }, [closeEdit])
+  }, [closeEdit, releaseMic])
 
   useEffect(
     () =>
@@ -221,6 +232,8 @@ export function useConverse(platform: string) {
       replace,
       noGrammar,
     }: Sending): Promise<boolean> => {
+      // A message typed while the microphone was opening replaces what was about to be said.
+      releaseMic()
       const id = localId()
       const heard = {
         type: 'heard' as const,
@@ -268,7 +281,7 @@ export function useConverse(platform: string) {
       if (!noGrammar) void checkGrammar(id, text, res.conversationId, res.messageId)
       return true
     },
-    [handleEvent, forget, closeEdit, checkGrammar],
+    [handleEvent, forget, closeEdit, checkGrammar, releaseMic],
   )
 
   const submit = useCallback(
@@ -371,11 +384,8 @@ export function useConverse(platform: string) {
 
   const cancel = useCallback(() => {
     const s = stateRef.current
+    releaseMic()
     if (s.turn === 'listening') {
-      const rec = recorder.current
-      recorder.current = null
-      setLevel(0)
-      void rec?.stop()
       dispatch({ type: 'stop-listening' })
     } else if (s.requestId) void window.engclaw.agent.cancel({ requestId: s.requestId })
     else if (asrId.current) {
@@ -383,7 +393,7 @@ export function useConverse(platform: string) {
       asrId.current = null
       dispatch({ type: 'stop-listening' })
     }
-  }, [])
+  }, [releaseMic])
 
   const interrupt = useCallback(() => {
     stopSpeaking()
@@ -393,11 +403,12 @@ export function useConverse(platform: string) {
   /** Opens the editor on the last thing said; the reply being spoken falls silent. */
   const startEdit = useCallback(
     (id: string, position?: number) => {
+      releaseMic()
       mine.current?.stop()
       if (stateRef.current.turn === 'speaking') interrupt()
       setEditing({ id, position, status: 'writing' })
     },
-    [interrupt],
+    [interrupt, releaseMic],
   )
 
   /** Replaces the message being edited, after stopping any reply to it. */
