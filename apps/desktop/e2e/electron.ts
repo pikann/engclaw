@@ -58,11 +58,21 @@ function killIfLeftOver(app: ElectronApplication): ElectronApplication {
   return app
 }
 
+/**
+ * Plays into a silent fake output. On a developer's machine the apps would otherwise open and close
+ * the real speakers on every test, and Bluetooth headphones go silent for seconds while they do.
+ * Set E2E_HEADED=1 to hear the app.
+ */
+function withSilentOutput(options: LaunchOptions): LaunchOptions {
+  if (process.env['E2E_HEADED']) return options
+  return { ...options, args: [...(options?.args ?? []), '--disable-audio-output'] }
+}
+
 export const electron = {
   async launch(options?: LaunchOptions): Promise<ElectronApplication> {
     for (let attempt = 1; ; attempt++) {
       try {
-        return killIfLeftOver(await _electron.launch(withPrivateAudio(options)))
+        return killIfLeftOver(await _electron.launch(withSilentOutput(withPrivateAudio(options))))
       } catch (e) {
         if (attempt >= 5 || !/ETXTBSY|used by another process|failed to launch/i.test(String(e)))
           throw e

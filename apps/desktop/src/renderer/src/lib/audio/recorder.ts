@@ -1,5 +1,6 @@
 import { AutoStop } from './auto-stop'
 import { MAX_CLIP_SECONDS } from './clip'
+import { builtInInsteadOfBluetooth } from './devices'
 import { resampleLinear, TARGET_SAMPLE_RATE } from './resample'
 import workletUrl from './recorder.worklet.ts?worker&url'
 
@@ -34,9 +35,10 @@ export class Recorder {
 
   /** Throws the underlying getUserMedia error; classify it with classifyMicError. */
   async start(): Promise<void> {
+    const deviceId = this.opts.deviceId ?? (await builtInInsteadOfBluetooth())
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: {
-        deviceId: this.opts.deviceId ? { exact: this.opts.deviceId } : undefined,
+        deviceId: deviceId ? { exact: deviceId } : undefined,
         channelCount: 1,
         echoCancellation: true,
         noiseSuppression: true,
