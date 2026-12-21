@@ -184,6 +184,7 @@ export function useConverse(platform: string) {
     setStarting(false)
     setLevel(0)
     void rec.stop()
+    if (stateRef.current.turn === 'listening') dispatch({ type: 'stop-listening' })
   }, [])
 
   const forget = useCallback(() => {
@@ -385,9 +386,8 @@ export function useConverse(platform: string) {
   const cancel = useCallback(() => {
     const s = stateRef.current
     releaseMic()
-    if (s.turn === 'listening') {
-      dispatch({ type: 'stop-listening' })
-    } else if (s.requestId) void window.engclaw.agent.cancel({ requestId: s.requestId })
+    if (s.turn === 'listening') return
+    if (s.requestId) void window.engclaw.agent.cancel({ requestId: s.requestId })
     else if (asrId.current) {
       void window.engclaw.inference.cancel({ requestId: asrId.current })
       asrId.current = null
