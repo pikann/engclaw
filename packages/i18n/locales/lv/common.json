@@ -335,6 +335,7 @@
   "ds": {
     "scoreRing": "Rezultāts {{score}} no 100",
     "recorder": {
+      "starting": "Atver mikrofonu …",
       "start": "Ierakstīt",
       "stop": "Apturēt"
     },

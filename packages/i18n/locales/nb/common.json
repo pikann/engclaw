@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Poengsum {{score}} av 100",
     "recorder": {
+      "starting": "Åpner mikrofonen …",
       "start": "Ta opp",
       "stop": "Stopp"
     },

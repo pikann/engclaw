@@ -1,4 +1,4 @@
-import { Mic, Square } from 'lucide-react'
+import { Loader2, Mic, Square } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 /** One round record / stop button: a single focusable element, so Space toggles it in place. */
 export function RecordButton({
   recording,
+  starting = false,
   level,
   timer,
   disabled,
@@ -16,6 +17,8 @@ export function RecordButton({
   onStop,
 }: {
   recording: boolean
+  /** The microphone is opening: nothing said yet would be recorded. */
+  starting?: boolean
   level: number
   timer: string
   disabled: boolean
@@ -27,7 +30,9 @@ export function RecordButton({
   onStop: () => void
 }) {
   const { t } = useTranslation()
-  const label = t(recording ? 'ds.recorder.stop' : 'ds.recorder.start')
+  const label = t(
+    recording ? 'ds.recorder.stop' : starting ? 'ds.recorder.starting' : 'ds.recorder.start',
+  )
   return (
     <div className={cn('flex flex-col items-center', compact ? 'gap-1' : 'gap-3 py-2')}>
       <div className="relative">
@@ -41,10 +46,12 @@ export function RecordButton({
         )}
         <Button
           variant={recording ? 'live' : 'default'}
-          disabled={disabled}
+          // Not `disabled` while starting, so the button keeps focus and Space can then stop.
+          disabled={disabled && !starting}
+          aria-disabled={starting || undefined}
           aria-label={label}
           data-testid={recording ? stopTestId : startTestId}
-          onClick={recording ? onStop : onStart}
+          onClick={recording ? onStop : starting ? undefined : onStart}
           className={cn(
             'relative rounded-full shadow-md',
             compact
@@ -52,7 +59,13 @@ export function RecordButton({
               : "size-20 [&_svg:not([class*='size-'])]:size-8",
           )}
         >
-          {recording ? <Square /> : <Mic />}
+          {recording ? (
+            <Square />
+          ) : starting ? (
+            <Loader2 className="motion-safe:animate-spin" />
+          ) : (
+            <Mic />
+          )}
         </Button>
       </div>
       <p

@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Score {{score}} van 100",
     "recorder": {
+      "starting": "Microfoon openen…",
       "start": "Opnemen",
       "stop": "Stoppen"
     },

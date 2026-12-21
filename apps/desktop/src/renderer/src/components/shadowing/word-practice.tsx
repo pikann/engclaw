@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Mic, Play, Square } from 'lucide-react'
+import { Loader2, Mic, Play, Square } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { PronunciationResult } from '@engclaw/ipc-contract'
 import { Button } from '@/components/ui/button'
@@ -162,7 +162,13 @@ export function WordPractice({
           disabled={phase === 'starting' || phase === 'analyzing'}
           onClick={() => void (phase === 'recording' ? stop() : start())}
         >
-          {phase === 'recording' ? <Square /> : <Mic />}
+          {phase === 'recording' ? (
+            <Square />
+          ) : phase === 'starting' ? (
+            <Loader2 className="motion-safe:animate-spin" />
+          ) : (
+            <Mic />
+          )}
           {t(`wordPractice.${phase}`)}
         </Button>
         {audio && (

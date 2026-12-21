@@ -249,6 +249,7 @@ export function PronunciationGame({
   const [downloadOpen, setDownloadOpen] = useState(false)
   const playing = useRef<{ stop: () => void } | null>(null)
   const recorder = useRef<MicRecorder | null>(null)
+  const [starting, setStarting] = useState(false)
   const levelRef = useRef(0)
   const requestId = useRef<string | null>(null)
   const pending = useRef<Float32Array | null>(null)
@@ -379,12 +380,19 @@ export function PronunciationGame({
       onLevel: (rms) => (levelRef.current = rms),
       onAutoStop: () => void stop(),
     })
+    // One microphone at a time: a second press while it is still opening does nothing.
+    if (recorder.current) return
     recorder.current = rec
+    setStarting(true)
     try {
       await rec.start()
+      if (recorder.current !== rec) return
+      setStarting(false)
       setPhase('recording')
     } catch (err) {
+      if (recorder.current !== rec) return
       recorder.current = null
+      setStarting(false)
       const reason = classifyMicError(err)
       setMic({ reason, message: t(micGuidance(reason, platformOf(window.navigator.platform))) })
     }
@@ -531,6 +539,7 @@ export function PronunciationGame({
               <div className="flex justify-center">
                 <RecordButton
                   recording={phase === 'recording'}
+                  starting={starting}
                   level={level}
                   timer={formatTimer(seconds)}
                   disabled={!!mic || phase === 'analyzing'}

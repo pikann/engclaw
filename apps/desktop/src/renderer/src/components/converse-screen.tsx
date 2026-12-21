@@ -403,6 +403,7 @@ export function ConverseScreen() {
           <RecordButton
             compact
             recording={listening}
+            starting={c.starting}
             level={c.level}
             timer={t('ds.turn.listening')}
             disabled={busy || configured === false}

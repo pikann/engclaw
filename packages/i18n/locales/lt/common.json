@@ -339,6 +339,7 @@
   "ds": {
     "scoreRing": "Įvertis {{score}} iš 100",
     "recorder": {
+      "starting": "Atidaromas mikrofonas …",
       "start": "Įrašyti",
       "stop": "Stabdyti"
     },

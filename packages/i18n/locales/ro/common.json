@@ -335,6 +335,7 @@
   "ds": {
     "scoreRing": "Scor {{score}} din 100",
     "recorder": {
+      "starting": "Se deschide microfonul …",
       "start": "Înregistrează",
       "stop": "Oprește"
     },

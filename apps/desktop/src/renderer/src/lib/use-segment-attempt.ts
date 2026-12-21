@@ -11,6 +11,7 @@ export type AttemptErrorKind = 'mic' | 'model' | 'failed'
 
 export type AttemptState =
   | { phase: 'idle' }
+  | { phase: 'starting' }
   | { phase: 'recording' }
   | { phase: 'analyzing' }
   | { phase: 'result'; result: PronunciationResult; audio: Float32Array }
@@ -181,11 +182,16 @@ export function useSegmentAttempt(
     const i = indexRef.current
     const { silenceAutoStop } = await window.engclaw.app.getSettings()
     const rec = new Recorder({ silenceAutoStop, onAutoStop: () => void stop() })
+    // Settings are read first, so a second press can get here while the first is still opening.
+    if (recording.current) return
     recording.current = { rec, index: i }
+    set(i, { phase: 'starting' })
     try {
       await rec.start()
+      if (recording.current?.rec !== rec) return
       set(i, { phase: 'recording' })
     } catch (err) {
+      if (recording.current?.rec !== rec) return
       recording.current = null
       console.error('[shadowing] microphone failed', classifyMicError(err))
       set(i, { phase: 'error', kind: 'mic', audio: null })

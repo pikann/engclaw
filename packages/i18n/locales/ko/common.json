@@ -327,6 +327,7 @@
   "ds": {
     "scoreRing": "100점 만점에 {{score}}점",
     "recorder": {
+      "starting": "마이크를 여는 중…",
       "start": "녹음",
       "stop": "중지"
     },

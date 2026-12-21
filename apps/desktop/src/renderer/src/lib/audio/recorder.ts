@@ -4,6 +4,9 @@ import { builtInInsteadOfBluetooth } from './devices'
 import { resampleLinear, TARGET_SAMPLE_RATE } from './resample'
 import workletUrl from './recorder.worklet.ts?worker&url'
 
+/** How long start() waits for sound before recording anyway, as with a muted microphone. */
+const WARM_UP_TIMEOUT_MS = 4000
+
 export interface RecorderOptions {
   deviceId?: string
   /** Stop on ~2 s of silence after speech (default true). */
@@ -30,10 +33,15 @@ export class Recorder {
   private total = 0
   private autoStop?: AutoStop
   private stopped = false
+  private markLive?: () => void
 
   constructor(private readonly opts: RecorderOptions = {}) {}
 
-  /** Throws the underlying getUserMedia error; classify it with classifyMicError. */
+  /**
+   * Resolves once the microphone delivers audio, which can be seconds after it opens: until then
+   * it sends nothing or digital silence, and words spoken then are lost.
+   * Throws the underlying getUserMedia error; classify it with classifyMicError.
+   */
   async start(): Promise<void> {
     const deviceId = this.opts.deviceId ?? (await builtInInsteadOfBluetooth())
     this.stream = await navigator.mediaDevices.getUserMedia({
@@ -44,9 +52,12 @@ export class Recorder {
         noiseSuppression: true,
       },
     })
+    // stop() may have run while we were waiting, before there was anything to release.
+    if (this.stopped) return this.stream.getTracks().forEach((t) => t.stop())
     const ctx = new AudioContext()
     this.ctx = ctx
     await ctx.audioWorklet.addModule(workletUrl)
+    if (this.stopped) return
     const src = ctx.createMediaStreamSource(this.stream)
     const node = new AudioWorkletNode(ctx, 'recorder', { numberOfOutputs: 0 })
     this.node = node
@@ -56,12 +67,28 @@ export class Recorder {
         vad: (req) => window.engclaw.inference.vad(req),
         onStop: () => this.opts.onAutoStop?.('silence'),
       })
+    const live = new Promise<void>((resolve) => {
+      const markLive = (): void => {
+        this.markLive = undefined
+        clearTimeout(timeout)
+        resolve()
+      }
+      // Calling it from the timeout too keeps the silence that follows: a muted take is still a take.
+      const timeout = setTimeout(markLive, WARM_UP_TIMEOUT_MS)
+      this.markLive = markLive
+    })
     node.port.onmessage = (e: MessageEvent<Float32Array>) => this.onFrame(e.data, ctx.sampleRate)
     src.connect(node)
+    await live
   }
 
   private onFrame(frame: Float32Array, rate: number): void {
     if (this.stopped) return
+    if (this.markLive) {
+      // Leading all-zero frames are the device warming up, not part of the take.
+      if (!frame.some((x) => x !== 0)) return
+      this.markLive()
+    }
     this.chunks.push(frame)
     this.total += frame.length
     this.opts.onTick?.(this.total / rate)
@@ -76,6 +103,7 @@ export class Recorder {
 
   async stop(): Promise<Recording> {
     this.stopped = true
+    this.markLive?.()
     this.autoStop?.close()
     const rate = this.ctx?.sampleRate ?? TARGET_SAMPLE_RATE
     this.node?.disconnect()

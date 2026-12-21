@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Marka {{score}} sa 100",
     "recorder": {
+      "starting": "Binubuksan ang mikropono …",
       "start": "Mag-record",
       "stop": "Ihinto"
     },

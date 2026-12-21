@@ -339,6 +339,7 @@
   "ds": {
     "scoreRing": "Skóre {{score}} zo 100",
     "recorder": {
+      "starting": "Otvára sa mikrofón …",
       "start": "Nahrávať",
       "stop": "Zastaviť"
     },

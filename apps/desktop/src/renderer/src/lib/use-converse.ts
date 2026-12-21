@@ -66,6 +66,7 @@ export function useConverse(platform: string) {
   const stateRef = useRef(state)
   stateRef.current = state
   const recorder = useRef<Recorder | null>(null)
+  const [starting, setStarting] = useState(false)
   const asrId = useRef<string | null>(null)
   const playback = useRef<{ stop: () => void } | null>(null)
   const turnToken = useRef(0)
@@ -349,14 +350,22 @@ export function useConverse(platform: string) {
       onLevel: setLevel,
       onAutoStop: () => void finishListening(),
     })
+    // One microphone at a time: a second press while it is still opening does nothing.
+    if (recorder.current) return
+    recorder.current = rec
+    setStarting(true)
     try {
       await rec.start()
     } catch (err) {
+      if (recorder.current !== rec) return
+      recorder.current = null
+      setStarting(false)
       const reason = classifyMicError(err)
       setMic({ reason, guidance: micGuidance(reason, platform) })
       return dispatch({ type: 'stop-listening' })
     }
-    recorder.current = rec
+    if (recorder.current !== rec) return
+    setStarting(false)
     dispatch({ type: 'listen' })
   }, [finishListening, platform, stopSpeaking, closeEdit])
 
@@ -511,6 +520,7 @@ export function useConverse(platform: string) {
     setFeedbackOff,
     conversations,
     sendText: submit,
+    starting,
     startListening,
     finishListening,
     cancel,

@@ -339,6 +339,7 @@
   "ds": {
     "scoreRing": "Wynik {{score}} na 100",
     "recorder": {
+      "starting": "Otwieranie mikrofonu…",
       "start": "Nagrywaj",
       "stop": "Zatrzymaj"
     },

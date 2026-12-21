@@ -327,6 +327,7 @@
   "ds": {
     "scoreRing": "Skor {{score}} dari 100",
     "recorder": {
+      "starting": "Membuka mikrofon…",
       "start": "Rekam",
       "stop": "Berhenti"
     },
