@@ -18,9 +18,16 @@ export function flatten(o: Bundle, prefix = ''): Record<string, string> {
 export const placeholders = (s: string): string[] =>
   [...new Set([...s.matchAll(/\{\{\s*([^}\s,]+)[^}]*\}\}/g)].map((m) => m[1]!))].sort()
 
-/** Plural categories the language uses, from `Intl.PluralRules`. */
+/**
+ * Forms added by a newer CLDR than some runtimes ship. CLDR 49 (Bun 1.5 on Linux and Windows) gives
+ * Vietnamese `one`; macOS, Node and Electron may still report `other` only.
+ */
+const NEWER_FORMS: Record<string, string[]> = { vi: ['one'] }
+
+/** Plural categories a locale must provide: `Intl.PluralRules`, plus `NEWER_FORMS` on any runtime. */
 export function pluralCategories(tag: string): string[] {
-  return new Intl.PluralRules(tag).resolvedOptions().pluralCategories.slice().sort()
+  const reported = new Intl.PluralRules(tag).resolvedOptions().pluralCategories
+  return [...new Set([...reported, ...(NEWER_FORMS[tag] ?? [])])].sort()
 }
 
 const split = (key: string): { base: string; cat?: string } => {
