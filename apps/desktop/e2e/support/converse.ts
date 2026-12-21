@@ -39,7 +39,8 @@ export async function openConverse(page: Page): Promise<void> {
 /** One spoken turn: start, let the fake mic play for `ms`, stop. */
 export async function speakTurn(page: Page, ms = 2500): Promise<void> {
   await page.getByTestId('converse-mic').click()
-  await expect(page.getByTestId('converse-stop')).toBeVisible()
+  // A silent fake microphone only starts recording after the recorder's warm-up fallback.
+  await expect(page.getByTestId('converse-stop')).toBeVisible({ timeout: 10_000 })
   await page.waitForTimeout(ms)
   await page.getByTestId('converse-stop').click()
 }

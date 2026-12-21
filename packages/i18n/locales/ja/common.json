@@ -327,6 +327,7 @@
   "ds": {
     "scoreRing": "100 点中 {{score}} 点",
     "recorder": {
+      "starting": "マイクを開いています…",
       "start": "録音",
       "stop": "停止"
     },

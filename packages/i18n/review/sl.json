@@ -263,6 +263,7 @@
     "settings.setupHint",
     "settings.setupRun",
     "ds.scoreRing",
+    "ds.recorder.starting",
     "ds.recorder.start",
     "ds.recorder.stop",
     "ds.player.label",

@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "امتیاز {{score}} از 100",
     "recorder": {
+      "starting": "در حال باز کردن میکروفون …",
       "start": "ضبط",
       "stop": "توقف"
     },

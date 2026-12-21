@@ -333,6 +333,7 @@
   "ds": {
     "scoreRing": "Điểm {{score}} trên 100",
     "recorder": {
+      "starting": "Đang mở mic…",
       "start": "Ghi âm",
       "stop": "Dừng"
     },

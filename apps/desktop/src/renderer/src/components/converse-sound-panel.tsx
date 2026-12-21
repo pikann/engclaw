@@ -150,7 +150,7 @@ export function ConverseSoundPanel({
         >
           {recording ? (
             <Square />
-          ) : checking ? (
+          ) : checking || take.phase === 'starting' ? (
             <Loader2 className="motion-safe:animate-spin" />
           ) : (
             <Mic />
@@ -160,7 +160,9 @@ export function ConverseSoundPanel({
               ? 'converse.coaching.stopTry'
               : checking
                 ? 'converse.coaching.checkingTry'
-                : 'converse.coaching.tryAgain',
+                : take.phase === 'starting'
+                  ? 'ds.recorder.starting'
+                  : 'converse.coaching.tryAgain',
           )}
         </Button>
         {playMine && (

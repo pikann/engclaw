@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Pisteet {{score}} / 100",
     "recorder": {
+      "starting": "Avataan mikrofonia …",
       "start": "Nauhoita",
       "stop": "Lopeta"
     },

@@ -335,6 +335,7 @@
   "ds": {
     "scoreRing": "ציון {{score}} מתוך 100",
     "recorder": {
+      "starting": "פותח את המיקרופון …",
       "start": "הקלטה",
       "stop": "עצירה"
     },

@@ -292,6 +292,7 @@ export function SpeakStage({
         <div className="flex justify-center">
           <RecordButton
             recording={recording}
+            starting={take.phase === 'starting'}
             level={take.level}
             timer={formatTimer(take.seconds)}
             disabled={!!take.mic || analyzing || take.phase === 'starting'}

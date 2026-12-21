@@ -66,6 +66,7 @@ export function useConverse(platform: string) {
   const stateRef = useRef(state)
   stateRef.current = state
   const recorder = useRef<Recorder | null>(null)
+  const [starting, setStarting] = useState(false)
   const asrId = useRef<string | null>(null)
   const playback = useRef<{ stop: () => void } | null>(null)
   const turnToken = useRef(0)
@@ -175,11 +176,23 @@ export function useConverse(platform: string) {
   }, [])
 
   /** Forgets the last recording, when what it belongs to is no longer the latest thing said. */
+  /** Releases the microphone, whether it is listening or still opening. */
+  const releaseMic = useCallback(() => {
+    const rec = recorder.current
+    if (!rec) return
+    recorder.current = null
+    setStarting(false)
+    setLevel(0)
+    void rec.stop()
+    if (stateRef.current.turn === 'listening') dispatch({ type: 'stop-listening' })
+  }, [])
+
   const forget = useCallback(() => {
+    releaseMic()
     closeEdit()
     mine.current?.stop()
     setSpoken(null)
-  }, [closeEdit])
+  }, [closeEdit, releaseMic])
 
   useEffect(
     () =>
@@ -220,6 +233,8 @@ export function useConverse(platform: string) {
       replace,
       noGrammar,
     }: Sending): Promise<boolean> => {
+      // A message typed while the microphone was opening replaces what was about to be said.
+      releaseMic()
       const id = localId()
       const heard = {
         type: 'heard' as const,
@@ -267,7 +282,7 @@ export function useConverse(platform: string) {
       if (!noGrammar) void checkGrammar(id, text, res.conversationId, res.messageId)
       return true
     },
-    [handleEvent, forget, closeEdit, checkGrammar],
+    [handleEvent, forget, closeEdit, checkGrammar, releaseMic],
   )
 
   const submit = useCallback(
@@ -349,32 +364,36 @@ export function useConverse(platform: string) {
       onLevel: setLevel,
       onAutoStop: () => void finishListening(),
     })
+    // One microphone at a time: a second press while it is still opening does nothing.
+    if (recorder.current) return
+    recorder.current = rec
+    setStarting(true)
     try {
       await rec.start()
     } catch (err) {
+      if (recorder.current !== rec) return
+      recorder.current = null
+      setStarting(false)
       const reason = classifyMicError(err)
       setMic({ reason, guidance: micGuidance(reason, platform) })
       return dispatch({ type: 'stop-listening' })
     }
-    recorder.current = rec
+    if (recorder.current !== rec) return
+    setStarting(false)
     dispatch({ type: 'listen' })
   }, [finishListening, platform, stopSpeaking, closeEdit])
 
   const cancel = useCallback(() => {
     const s = stateRef.current
-    if (s.turn === 'listening') {
-      const rec = recorder.current
-      recorder.current = null
-      setLevel(0)
-      void rec?.stop()
-      dispatch({ type: 'stop-listening' })
-    } else if (s.requestId) void window.engclaw.agent.cancel({ requestId: s.requestId })
+    releaseMic()
+    if (s.turn === 'listening') return
+    if (s.requestId) void window.engclaw.agent.cancel({ requestId: s.requestId })
     else if (asrId.current) {
       void window.engclaw.inference.cancel({ requestId: asrId.current })
       asrId.current = null
       dispatch({ type: 'stop-listening' })
     }
-  }, [])
+  }, [releaseMic])
 
   const interrupt = useCallback(() => {
     stopSpeaking()
@@ -384,11 +403,12 @@ export function useConverse(platform: string) {
   /** Opens the editor on the last thing said; the reply being spoken falls silent. */
   const startEdit = useCallback(
     (id: string, position?: number) => {
+      releaseMic()
       mine.current?.stop()
       if (stateRef.current.turn === 'speaking') interrupt()
       setEditing({ id, position, status: 'writing' })
     },
-    [interrupt],
+    [interrupt, releaseMic],
   )
 
   /** Replaces the message being edited, after stopping any reply to it. */
@@ -511,6 +531,7 @@ export function useConverse(platform: string) {
     setFeedbackOff,
     conversations,
     sendText: submit,
+    starting,
     startListening,
     finishListening,
     cancel,

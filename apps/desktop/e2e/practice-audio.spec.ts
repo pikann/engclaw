@@ -34,7 +34,8 @@ async function readAloud(page: Page, text = SENTENCE) {
 }
 async function record(page: Page, ms = 2500) {
   await page.getByTestId('practice-record').click()
-  await expect(page.getByTestId('practice-stop')).toBeVisible()
+  // A silent fake microphone only starts recording after the recorder's warm-up fallback.
+  await expect(page.getByTestId('practice-stop')).toBeVisible({ timeout: 10_000 })
   await page.waitForTimeout(ms)
   await page.getByTestId('practice-stop').click()
 }

@@ -13,7 +13,8 @@ const phase = (page: Page) => page.getByTestId('shadowing-attempt')
 
 async function attempt(page: Page, ms = 2200) {
   await record(page).click()
-  await expect(phase(page)).toHaveAttribute('data-phase', 'recording')
+  // A silent fake microphone only starts recording after the recorder's warm-up fallback.
+  await expect(phase(page)).toHaveAttribute('data-phase', 'recording', { timeout: 10_000 })
   await page.waitForTimeout(ms)
   await record(page).click()
 }

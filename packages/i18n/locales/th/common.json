@@ -327,6 +327,7 @@
   "ds": {
     "scoreRing": "คะแนน {{score}} จาก 100",
     "recorder": {
+      "starting": "กำลังเปิดไมโครโฟน …",
       "start": "บันทึก",
       "stop": "หยุด"
     },

@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Alama {{score}} kati ya 100",
     "recorder": {
+      "starting": "Inafungua maikrofoni …",
       "start": "Rekodi",
       "stop": "Simamisha"
     },

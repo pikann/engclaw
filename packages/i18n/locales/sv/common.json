@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Poäng {{score}} av 100",
     "recorder": {
+      "starting": "Öppnar mikrofonen…",
       "start": "Spela in",
       "stop": "Stoppa"
     },

@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "Pontszám: {{score}} / 100",
     "recorder": {
+      "starting": "A mikrofon megnyitása …",
       "start": "Felvétel",
       "stop": "Leállítás"
     },

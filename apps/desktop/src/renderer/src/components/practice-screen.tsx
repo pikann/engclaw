@@ -276,6 +276,7 @@ export function PracticeScreen() {
   const [isPlaying, setIsPlaying] = useState(false)
   const textRef = useRef<HTMLTextAreaElement>(null)
   const recording = useRef<{ rec: Recorder; mode: PracticeMode } | null>(null)
+  const [starting, setStarting] = useState(false)
   const levelRef = useRef(0)
   const requestIds = useRef<Record<PracticeMode, string | null>>({ sentence: null, free: null })
   const playing = useRef<{ stop: () => void } | null>(null)
@@ -440,12 +441,18 @@ export function PracticeScreen() {
       onLevel: (rms) => (levelRef.current = rms),
       onAutoStop: () => void stopRecording(),
     })
+    if (recording.current) return
     recording.current = { rec, mode }
+    setStarting(true)
     try {
       await rec.start()
+      if (recording.current?.rec !== rec) return
+      setStarting(false)
       send(mode, { type: 'record-requested' })
     } catch (err) {
+      if (recording.current?.rec !== rec) return
       recording.current = null
+      setStarting(false)
       const reason = classifyMicError(err)
       setMic({ reason, message: t(micGuidance(reason, platformOf(window.navigator.platform))) })
       send(mode, { type: 'record-failed' })
@@ -493,6 +500,11 @@ export function PracticeScreen() {
   const requestSwitch = (m: PracticeMode): void => {
     if (m === mode) return
     if (s.phase === 'recording') return setConfirmTo(m)
+    // Not recording yet, so there is nothing to confirm: drop the microphone still opening.
+    const opening = recording.current
+    recording.current = null
+    if (opening) void opening.rec.stop()
+    setStarting(false)
     setMic(null)
     setFileError(null)
     playing.current?.stop()
@@ -797,6 +809,7 @@ export function PracticeScreen() {
       <div className="flex justify-center">
         <RecordButton
           recording={isRecording}
+          starting={starting}
           level={level}
           timer={formatTimer(seconds)}
           disabled={busy && !isRecording}

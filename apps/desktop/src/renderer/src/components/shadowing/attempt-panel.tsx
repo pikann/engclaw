@@ -90,6 +90,7 @@ export function AttemptPanel({
   const { t } = useTranslation()
   const recording = state.phase === 'recording'
   const analyzing = state.phase === 'analyzing'
+  const starting = state.phase === 'starting'
   return (
     <div
       className={cn(
@@ -103,20 +104,30 @@ export function AttemptPanel({
         <div className="flex flex-col items-center gap-2 py-2">
           <Button
             variant={recording ? 'live' : 'default'}
-            disabled={disabled || analyzing}
+            // Not `disabled` while starting, so the button keeps focus and Space can then stop.
+            disabled={(disabled || analyzing) && !starting}
+            aria-disabled={starting || undefined}
             aria-pressed={recording}
             aria-label={t(
               analyzing
                 ? 'screens.shadowing.attempt.analyzing'
                 : recording
                   ? 'screens.shadowing.attempt.stop'
-                  : 'screens.shadowing.attempt.record',
+                  : starting
+                    ? 'ds.recorder.starting'
+                    : 'screens.shadowing.attempt.record',
             )}
             data-testid="shadowing-attempt-record"
-            onClick={onToggleRecord}
+            onClick={starting ? undefined : onToggleRecord}
             className="size-16 rounded-full shadow-md [&_svg:not([class*='size-'])]:size-7"
           >
-            {analyzing ? <Loader2 className="animate-spin" /> : recording ? <Square /> : <Mic />}
+            {analyzing || starting ? (
+              <Loader2 className="motion-safe:animate-spin" />
+            ) : recording ? (
+              <Square />
+            ) : (
+              <Mic />
+            )}
           </Button>
           <p role="status" className="text-muted-foreground text-center text-sm">
             {t(
@@ -124,7 +135,9 @@ export function AttemptPanel({
                 ? 'screens.shadowing.attempt.analyzing'
                 : recording
                   ? 'screens.shadowing.attempt.stop'
-                  : 'screens.shadowing.attempt.idle',
+                  : starting
+                    ? 'ds.recorder.starting'
+                    : 'screens.shadowing.attempt.idle',
             )}
           </p>
           {best !== null && state.phase === 'idle' && (

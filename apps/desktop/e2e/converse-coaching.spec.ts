@@ -266,3 +266,19 @@ test('the level in Settings turns marking off', async () => {
   expect(userText(0)[0]).toContain('no sound stands out')
   await app.close()
 })
+
+test('editing a message while listening drops the take and frees the microphone button', async () => {
+  llm.enqueue({ kind: 'reply', text: 'A tree?' })
+  const { app, page } = await start({ analyze: [heardTree] })
+  await say(page)
+
+  await expect(page.getByTestId('converse-mic')).toBeEnabled({ timeout: 20_000 })
+  await page.getByTestId('converse-mic').click()
+  await expect(page.getByTestId('converse-stop')).toBeVisible()
+  await page.getByTestId('converse-not-said').click()
+
+  await expect(page.getByTestId('converse-editor')).toBeVisible()
+  await expect(page.getByTestId('converse-stop')).toHaveCount(0)
+  await expect(page.getByTestId('converse-mic')).toBeEnabled()
+  await app.close()
+})

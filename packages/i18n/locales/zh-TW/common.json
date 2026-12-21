@@ -327,6 +327,7 @@
   "ds": {
     "scoreRing": "分數 {{score}}（滿分 100）",
     "recorder": {
+      "starting": "正在開啟麥克風…",
       "start": "錄音",
       "stop": "停止"
     },

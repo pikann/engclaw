@@ -331,6 +331,7 @@
   "ds": {
     "scoreRing": "100 üzerinden {{score}} puan",
     "recorder": {
+      "starting": "Mikrofon açılıyor…",
       "start": "Kaydet",
       "stop": "Durdur"
     },
