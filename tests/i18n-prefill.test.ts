@@ -61,7 +61,10 @@ describe('machine pre-fill', () => {
         .sort(),
     ).toEqual(['word_few', 'word_many', 'word_one', 'word_other'])
     const vi2 = await prefill({ tag: 'vi', source: en, locale: {}, translator: fake })
-    expect(Object.keys(vi2.flat).filter((k) => k.startsWith('word_'))).toEqual(['word_other'])
+    expect(Object.keys(vi2.flat).filter((k) => k.startsWith('word_'))).toEqual([
+      'word_one',
+      'word_other',
+    ])
   })
 
   it('leaves mouth and tongue instructions and symbol-only strings in English', async () => {
@@ -72,7 +75,10 @@ describe('machine pre-fill', () => {
   })
 
   it('rejects answers that lose a placeholder or a form, and keeps English', async () => {
-    const bad: Translator = async () => ({ hello: { plain: 'Xin chào' }, word: { other: 'từ' } })
+    const bad: Translator = async () => ({
+      hello: { plain: 'Xin chào' },
+      word: { one: 'từ', other: 'từ' },
+    })
     const result = await prefill({ tag: 'vi', source: en, locale: {}, translator: bad })
     expect(result.rejected.map((r) => r.id).sort()).toEqual(['group.done', 'hello', 'save'])
     expect(result.flat['hello']).toBeUndefined()

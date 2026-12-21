@@ -64,9 +64,9 @@ describe('checkLocale', () => {
     expect(run('vi', { a: 'Chào {{nom}}' })).toContain('a: placeholders')
     expect(run('vi', { a: 'Chào' })).toContain('a: placeholders')
   })
-  it('requires the plural categories Intl.PluralRules reports', () => {
-    expect(run('vi', { n_other: '{{count}} từ' })).toBe('')
-    expect(run('vi', { n_one: 'x', n_other: 'y' })).toContain('needs [other]')
+  it('requires the plural categories the language needs', () => {
+    expect(run('vi', { n_one: '{{count}} từ', n_other: '{{count}} từ' })).toBe('')
+    expect(run('vi', { n_other: '{{count}} từ' })).toContain('needs [one,other]')
     expect(run('ru', { n_one: 'a', n_few: 'b', n_many: 'c', n_other: 'd' })).toBe('')
     expect(run('ru', { n_one: 'a', n_other: 'd' })).toContain('needs [few,many,one,other]')
     expect(
