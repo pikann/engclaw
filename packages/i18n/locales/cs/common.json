@@ -417,10 +417,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World je připojen",
-        "mic": "Engclaw World používá mikrofon",
-        "ai": "Engclaw World používá řečovou AI"
+      "localApi": {
+        "connected": "K Engclaw je připojena aplikace",
+        "mic": "Připojená aplikace používá mikrofon",
+        "ai": "Připojená aplikace používá řečovou AI"
       },
       "toggleSidebar": "Zobrazit nebo skrýt postranní panel",
       "nav": "Hlavní nabídka",

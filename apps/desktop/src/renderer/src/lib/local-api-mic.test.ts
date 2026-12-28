@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { GameMicCommand, GameMicReply } from '@engclaw/ipc-contract'
-import { serveGameMic } from './game-mic'
+import type { LocalApiMicCommand, LocalApiMicReply } from '@engclaw/ipc-contract'
+import { serveLocalApiMic } from './local-api-mic'
 import type { Recorder } from './audio/recorder'
 
 function setup(startError?: Error) {
-  let send!: (command: GameMicCommand) => void
-  const replies: GameMicReply[] = []
+  let send!: (command: LocalApiMicCommand) => void
+  const replies: LocalApiMicReply[] = []
   const recorders: { start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> }[] = []
-  serveGameMic(
+  serveLocalApiMic(
     {
       onMicCommand: (cb) => ((send = cb), () => undefined),
       micReady: vi.fn(async () => null),
@@ -24,10 +24,10 @@ function setup(startError?: Error) {
       return recorder as unknown as Recorder
     },
   )
-  return { send: (c: GameMicCommand) => send(c), replies, recorders }
+  return { send: (c: LocalApiMicCommand) => send(c), replies, recorders }
 }
 
-describe('game microphone window', () => {
+describe('local API microphone window', () => {
   it('records between start and stop', async () => {
     const t = setup()
     t.send({ id: 1, action: 'start' })

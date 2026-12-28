@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World on yhdistetty",
-        "mic": "Engclaw World käyttää mikrofonia",
-        "ai": "Engclaw World käyttää puhetekoälyä"
+      "localApi": {
+        "connected": "Sovellus on yhdistetty Engclaw'hun",
+        "mic": "Yhdistetty sovellus käyttää mikrofonia",
+        "ai": "Yhdistetty sovellus käyttää puhetekoälyä"
       },
       "toggleSidebar": "Näytä tai piilota sivupalkki",
       "nav": "Päävalikko",

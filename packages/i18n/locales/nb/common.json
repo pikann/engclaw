@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World er tilkoblet",
-        "mic": "Engclaw World bruker mikrofonen",
-        "ai": "Engclaw World bruker tale-KI"
+      "localApi": {
+        "connected": "En app er koblet til Engclaw",
+        "mic": "En tilkoblet app bruker mikrofonen",
+        "ai": "En tilkoblet app bruker tale-KI"
       },
       "toggleSidebar": "Vis eller skjul sidefeltet",
       "nav": "Hovedmeny",

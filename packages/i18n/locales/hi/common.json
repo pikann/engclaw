@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World कनेक्ट है",
-        "mic": "Engclaw World माइक्रोफ़ोन का उपयोग कर रहा है",
-        "ai": "Engclaw World स्पीच AI का उपयोग कर रहा है"
+      "localApi": {
+        "connected": "एक ऐप Engclaw से कनेक्ट है",
+        "mic": "कनेक्टेड ऐप माइक्रोफ़ोन का उपयोग कर रहा है",
+        "ai": "कनेक्टेड ऐप स्पीच AI का उपयोग कर रहा है"
       },
       "toggleSidebar": "साइडबार दिखाएँ या छिपाएँ",
       "nav": "मुख्य मेनू",

@@ -25,7 +25,7 @@ import { WritingPage } from '@/routes/writing'
 import { TranslatePage } from '@/routes/translate'
 import { FloatingPage } from '@/routes/floating'
 import { QuickPage } from '@/routes/quick'
-import { GameMicPage } from '@/routes/game-mic'
+import { LocalApiMicPage } from '@/routes/local-api-mic'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/toaster'
 import { StarPrompt } from '@/components/star-prompt'
@@ -106,8 +106,8 @@ const router = createHashRouter([
   // The windows of quick access.
   { path: '/quick', element: <QuickPage /> },
   { path: '/floating', element: <FloatingPage /> },
-  // The hidden window that records for Engclaw World.
-  { path: '/game-mic', element: <GameMicPage /> },
+  // The hidden window that records for the Local API.
+  { path: '/local-api-mic', element: <LocalApiMicPage /> },
   ...(showDesignSystem
     ? [
         {
@@ -184,7 +184,7 @@ function ThemeRoot({ children }: { children: React.ReactNode }) {
 }
 
 // The small windows of quick access show none of the app-wide prompts.
-const mainWindow = !/^#\/(quick|floating|game-mic)/.test(location.hash)
+const mainWindow = !/^#\/(quick|floating|local-api-mic)/.test(location.hash)
 document.documentElement.classList.toggle('small-window', !mainWindow)
 
 void initI18n().then(() =>

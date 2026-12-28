@@ -405,10 +405,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World 已连接",
-        "mic": "Engclaw World 正在使用麦克风",
-        "ai": "Engclaw World 正在使用语音 AI"
+      "localApi": {
+        "connected": "有应用已连接到 Engclaw",
+        "mic": "已连接的应用正在使用麦克风",
+        "ai": "已连接的应用正在使用语音 AI"
       },
       "toggleSidebar": "显示或隐藏侧边栏",
       "nav": "主导航",

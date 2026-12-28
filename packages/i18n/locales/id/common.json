@@ -405,10 +405,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World terhubung",
-        "mic": "Engclaw World sedang menggunakan mikrofon",
-        "ai": "Engclaw World sedang menggunakan AI suara"
+      "localApi": {
+        "connected": "Sebuah aplikasi terhubung ke Engclaw",
+        "mic": "Aplikasi yang terhubung sedang menggunakan mikrofon",
+        "ai": "Aplikasi yang terhubung sedang menggunakan AI suara"
       },
       "toggleSidebar": "Tampilkan atau sembunyikan bilah samping",
       "nav": "Utama",

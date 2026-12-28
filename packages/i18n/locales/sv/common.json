@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World är ansluten",
-        "mic": "Engclaw World använder mikrofonen",
-        "ai": "Engclaw World använder tal-AI"
+      "localApi": {
+        "connected": "En app är ansluten till Engclaw",
+        "mic": "En ansluten app använder mikrofonen",
+        "ai": "En ansluten app använder tal-AI"
       },
       "toggleSidebar": "Visa eller dölj sidofältet",
       "nav": "Huvudmeny",

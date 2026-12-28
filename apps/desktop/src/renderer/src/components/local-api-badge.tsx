@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { GameActivity } from '@engclaw/ipc-contract'
-import { Gamepad2, Mic, Sparkles } from 'lucide-react'
+import type { LocalApiActivity } from '@engclaw/ipc-contract'
+import { Plug, Mic, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 
-/** Says when Engclaw World is connected, and when it uses the microphone or the speech AI. */
-export function GameActivityBadge() {
+/** Says when another app is connected through the Local API, and when it uses the microphone or speech AI. */
+export function LocalApiBadge() {
   const { t } = useTranslation()
-  const [activity, setActivity] = useState<GameActivity | null>(null)
+  const [activity, setActivity] = useState<LocalApiActivity | null>(null)
   useEffect(() => {
     // Absent where the preload is stubbed (component tests and the gallery).
-    const game = window.engclaw?.game3d
-    if (!game) return
-    const stop = game.onActivity(setActivity)
-    void game.activity().then((now) => setActivity((seen) => seen ?? now))
+    const localApi = window.engclaw?.localApi
+    if (!localApi) return
+    const stop = localApi.onActivity(setActivity)
+    void localApi.activity().then((now) => setActivity((seen) => seen ?? now))
     return stop
   }, [])
   if (!activity || !(activity.connected || activity.mic || activity.ai)) return null
@@ -21,11 +21,11 @@ export function GameActivityBadge() {
     ? ([Mic, 'mic'] as const)
     : activity.ai
       ? ([Sparkles, 'ai'] as const)
-      : ([Gamepad2, 'connected'] as const)
+      : ([Plug, 'connected'] as const)
   return (
     <Badge role="status" variant={activity.mic ? 'default' : 'secondary'} className="gap-1.5">
       <Icon aria-hidden className="size-3.5" />
-      {t(`screens.shell.worldGame.${key}`)}
+      {t(`screens.shell.localApi.${key}`)}
     </Badge>
   )
 }

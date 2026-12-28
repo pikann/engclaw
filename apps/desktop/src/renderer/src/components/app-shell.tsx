@@ -6,7 +6,7 @@ import {
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate } from 'react-router'
-import { GameActivityBadge } from '@/components/game-activity-badge'
+import { LocalApiBadge } from '@/components/local-api-badge'
 import { LanguageModelsOffer } from '@/components/language-models-offer'
 import { PracticeScreen } from '@/components/practice-screen'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
@@ -129,7 +129,7 @@ function LearningAppLayout() {
           linked
           actions={
             <>
-              <GameActivityBadge />
+              <LocalApiBadge />
               <LearningLanguageSelect />
             </>
           }

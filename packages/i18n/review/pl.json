@@ -1562,9 +1562,9 @@
     "writing.deleteOf",
     "writing.deleteTitle",
     "writing.deleteBody",
-    "screens.shell.worldGame.connected",
-    "screens.shell.worldGame.mic",
-    "screens.shell.worldGame.ai"
+    "screens.shell.localApi.connected",
+    "screens.shell.localApi.mic",
+    "screens.shell.localApi.ai"
   ],
   "guide": [
     "englishGuide.vowelComparison",

@@ -1,13 +1,13 @@
 import { request } from 'node:http'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { GameApiError, startGameServer, type GameBackend, type GameServer } from './server'
+import { LocalApiError, startLocalServer, type LocalApiBackend, type LocalServer } from './server'
 
-const servers: GameServer[] = []
+const servers: LocalServer[] = []
 afterEach(async () => {
   await Promise.all(servers.splice(0).map((s) => s.close()))
 })
 
-function backend(over: Partial<GameBackend> = {}): GameBackend {
+function backend(over: Partial<LocalApiBackend> = {}): LocalApiBackend {
   return {
     status: async () => ({ language: 'en' }),
     checkCanRecord: async () => undefined,
@@ -21,9 +21,9 @@ function backend(over: Partial<GameBackend> = {}): GameBackend {
   }
 }
 
-async function start(over: Partial<GameBackend> = {}, options = {}) {
+async function start(over: Partial<LocalApiBackend> = {}, options = {}) {
   const b = backend(over)
-  const server = await startGameServer({ backend: b, ...options })
+  const server = await startLocalServer({ backend: b, ...options })
   servers.push(server)
   return { server, backend: b }
 }
@@ -36,7 +36,7 @@ interface Reply {
 
 /** node:http, so a test can set Host and Origin, which fetch does not allow. */
 function call(
-  server: GameServer,
+  server: LocalServer,
   method: string,
   path: string,
   { headers = {}, body }: { headers?: Record<string, string>; body?: string } = {},
@@ -72,7 +72,7 @@ function call(
 const text = (value: string) => ({ body: JSON.stringify({ text: value }) })
 
 function connect(
-  server: GameServer,
+  server: LocalServer,
   token = server.token,
 ): Promise<WebSocket & { seen: string[] }> {
   // Node's WebSocket takes headers, as Godot's does.
@@ -87,7 +87,7 @@ function connect(
   })
 }
 
-describe('game API: who may call', () => {
+describe('local API: who may call', () => {
   it('listens on loopback with a new secret per launch', async () => {
     const a = await start()
     const b = await start()
@@ -97,7 +97,7 @@ describe('game API: who may call', () => {
     expect((await call(a.server, 'GET', '/v1/status')).status).toBe(200)
   })
 
-  it.each<[string, (s: GameServer) => Record<string, string>]>([
+  it.each<[string, (s: LocalServer) => Record<string, string>]>([
     ['no secret', () => ({ Authorization: '' })],
     ['a wrong secret', (s) => ({ Authorization: `Bearer ${'x'.repeat(s.token.length)}` })],
     ['another host name', (s) => ({ Host: `evil.example:${s.port}` })],
@@ -129,7 +129,7 @@ describe('game API: who may call', () => {
     expect((await call(server, 'GET', '/v1/status')).status).toBe(200)
   })
 
-  it('does not repeat internal errors to the game', async () => {
+  it('does not repeat internal errors to the caller', async () => {
     const onError = vi.fn()
     const { server } = await start(
       {
@@ -146,7 +146,7 @@ describe('game API: who may call', () => {
   })
 })
 
-describe('game API: recording and speech', () => {
+describe('local API: recording and speech', () => {
   it('records, transcribes, scores and speaks, and reports each use', async () => {
     const onActivity = vi.fn()
     const { server } = await start({}, { onActivity })
@@ -185,7 +185,7 @@ describe('game API: recording and speech', () => {
     let fail = true
     const { server } = await start({
       startRecording: async () => {
-        if (fail) throw new GameApiError(403, 'MIC_DENIED', 'no access')
+        if (fail) throw new LocalApiError(403, 'MIC_DENIED', 'no access')
       },
     })
     const reply = await call(server, 'POST', '/v1/takes')
@@ -197,7 +197,7 @@ describe('game API: recording and speech', () => {
   it('does not open the microphone when a model is missing', async () => {
     const { server, backend } = await start({
       checkCanRecord: async () => {
-        throw new GameApiError(409, 'MODEL_MISSING', 'download it', 'stt-en')
+        throw new LocalApiError(409, 'MODEL_MISSING', 'download it', 'stt-en')
       },
     })
     const reply = await call(server, 'POST', '/v1/takes')
@@ -213,7 +213,7 @@ describe('game API: recording and speech', () => {
     expect(backend.stopRecording).toHaveBeenCalledTimes(1)
   })
 
-  it('closes the microphone when the game goes away', async () => {
+  it('closes the microphone when the app goes away', async () => {
     const { server, backend } = await start()
     const events = await connect(server)
     await call(server, 'POST', '/v1/takes')
@@ -261,7 +261,7 @@ describe('game API: recording and speech', () => {
   })
 
   it.each(['checkCanRecord', 'startRecording'] as const)(
-    'leaves the microphone closed when the game goes away during %s',
+    'leaves the microphone closed when the app goes away during %s',
     async (step) => {
       let release!: () => void
       const gate = new Promise<void>((resolve) => (release = resolve))

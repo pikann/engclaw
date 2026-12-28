@@ -1,8 +1,8 @@
-// The game's microphone: a window of the app that is never shown records for it, with the same
+// The Local API's microphone: a window of the app that is never shown records for it, with the same
 // recorder as practice, so there is one microphone permission and one behaviour.
 import type { BrowserWindow } from 'electron'
-import { IPC, type GameMicCommand, type GameMicReply } from '@engclaw/ipc-contract'
-import { GameApiError } from './server'
+import { IPC, type LocalApiMicCommand, type LocalApiMicReply } from '@engclaw/ipc-contract'
+import { LocalApiError } from './server'
 
 const TIMEOUT_MS = 10_000
 
@@ -13,12 +13,12 @@ const ERRORS = {
   failed: [500, 'MIC_FAILED', 'the microphone could not be used'],
 } as const
 
-export class GameMicrophone {
+export class LocalApiMicrophone {
   private window: BrowserWindow | null = null
   private ready: Promise<BrowserWindow> | null = null
   private markReady: (() => void) | null = null
   private next = 0
-  private readonly waiting = new Map<number, (reply: GameMicReply) => void>()
+  private readonly waiting = new Map<number, (reply: LocalApiMicReply) => void>()
 
   constructor(private readonly createWindow: () => BrowserWindow) {}
 
@@ -29,7 +29,7 @@ export class GameMicrophone {
       this.window = win
       const timer = setTimeout(() => {
         this.close()
-        reject(new GameApiError(500, 'MIC_FAILED', 'the recorder did not start'))
+        reject(new LocalApiError(500, 'MIC_FAILED', 'the recorder did not start'))
       }, TIMEOUT_MS)
       this.markReady = () => {
         clearTimeout(timer)
@@ -49,7 +49,7 @@ export class GameMicrophone {
     this.markReady?.()
   }
 
-  onReply(reply: GameMicReply): void {
+  onReply(reply: LocalApiMicReply): void {
     this.waiting.get(reply.id)?.(reply)
   }
 
@@ -75,14 +75,14 @@ export class GameMicrophone {
     this.window = null
   }
 
-  private send(command: GameMicCommand): void {
-    this.window?.webContents.send(IPC.gameMicCommand, command)
+  private send(command: LocalApiMicCommand): void {
+    this.window?.webContents.send(IPC.localApiMicCommand, command)
   }
 
   private async command(action: 'start' | 'stop'): Promise<Float32Array | undefined> {
     await this.open()
     const id = ++this.next
-    const reply = await new Promise<GameMicReply>((resolve) => {
+    const reply = await new Promise<LocalApiMicReply>((resolve) => {
       const timer = setTimeout(() => {
         // The window may still open the microphone after this.
         this.cancel()
@@ -97,6 +97,6 @@ export class GameMicrophone {
     this.waiting.delete(id)
     if (reply.ok) return reply.samples
     const [status, code, message] = ERRORS[reply.error]
-    throw new GameApiError(status, code, message)
+    throw new LocalApiError(status, code, message)
   }
 }

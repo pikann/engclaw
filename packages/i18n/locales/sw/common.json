@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World imeunganishwa",
-        "mic": "Engclaw World inatumia maikrofoni",
-        "ai": "Engclaw World inatumia AI ya usemi"
+      "localApi": {
+        "connected": "Programu imeunganishwa na Engclaw",
+        "mic": "Programu iliyounganishwa inatumia maikrofoni",
+        "ai": "Programu iliyounganishwa inatumia AI ya usemi"
       },
       "toggleSidebar": "Onyesha au ficha utepe wa pembeni",
       "nav": "Menyu kuu",

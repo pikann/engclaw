@@ -30,7 +30,7 @@ import { registerSync } from './sync/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerWritingHandlers } from './writing-ipc'
 import { registerAgentHandlers } from './agent/register'
-import { registerGameApi } from './game-api/register'
+import { registerLocalApi } from './local-api/register'
 import { UtilityClient } from './utility-client'
 import { loadLanguage, saveLanguage } from './settings'
 import { InnertubeAdapter, YouTubeError, parseVideoId } from '@engclaw/youtube'
@@ -369,7 +369,7 @@ void app.whenReady().then(async () => {
     },
     voiceChoice,
   )
-  registerGameApi({
+  registerLocalApi({
     client: inference,
     models,
     learningLanguage: () => store.settings.get().learningLanguage,
@@ -380,7 +380,7 @@ void app.whenReady().then(async () => {
     voice: voiceChoice,
     // Never shown. Throttled, a hidden window would drop the first words of a take.
     createRecorderWindow: () =>
-      createAppWindow('/game-mic', {
+      createAppWindow('/local-api-mic', {
         show: false,
         width: 320,
         height: 240,

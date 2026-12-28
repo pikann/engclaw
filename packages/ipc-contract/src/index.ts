@@ -2392,20 +2392,20 @@ export const FloatingActionRequest = z
   .strict()
 export const AppNavigateEvent = z.object({ route: z.string() })
 
-/** The Local Game API (ENGC-344): what Engclaw World is doing through this app right now. */
-export const GameActivity = z.object({
+/** The Local API (ENGC-344): what a connected app is doing through this one right now. */
+export const LocalApiActivity = z.object({
   connected: z.boolean(),
   mic: z.boolean(),
   ai: z.boolean(),
 })
-export type GameActivity = z.infer<typeof GameActivity>
+export type LocalApiActivity = z.infer<typeof LocalApiActivity>
 /** Main asks the hidden recording window to open or close the microphone. */
-export const GameMicCommand = z.object({
+export const LocalApiMicCommand = z.object({
   id: z.number().int(),
   action: z.enum(['start', 'stop', 'cancel']),
 })
-export type GameMicCommand = z.infer<typeof GameMicCommand>
-export const GameMicReply = z.discriminatedUnion('ok', [
+export type LocalApiMicCommand = z.infer<typeof LocalApiMicCommand>
+export const LocalApiMicReply = z.discriminatedUnion('ok', [
   z
     .object({
       id: z.number().int(),
@@ -2421,7 +2421,7 @@ export const GameMicReply = z.discriminatedUnion('ok', [
     })
     .strict(),
 ])
-export type GameMicReply = z.infer<typeof GameMicReply>
+export type LocalApiMicReply = z.infer<typeof LocalApiMicReply>
 
 export const IPC = {
   ping: 'app:ping',
@@ -2522,11 +2522,11 @@ export const IPC = {
   quickWindowOpenMain: 'quick:openMain',
   floatingAction: 'quick:floating',
   appNavigate: 'app:navigate',
-  gameActivityGet: 'gameapi:activityGet',
-  gameActivityChanged: 'gameapi:activity',
-  gameMicReady: 'gameapi:micReady',
-  gameMicCommand: 'gameapi:micCommand',
-  gameMicReply: 'gameapi:micReply',
+  localApiActivityGet: 'localapi:activityGet',
+  localApiActivityChanged: 'localapi:activity',
+  localApiMicReady: 'localapi:micReady',
+  localApiMicCommand: 'localapi:micCommand',
+  localApiMicReply: 'localapi:micReply',
   llmStatus: 'llm:status',
   llmSave: 'llm:save',
   llmTest: 'llm:test',
@@ -2776,9 +2776,9 @@ export const invokeChannels = {
   /** Shows the main window at a page. */
   [IPC.quickWindowOpenMain]: { request: QuickWindowOpenMainRequest, response: z.null() },
   [IPC.floatingAction]: { request: FloatingActionRequest, response: z.null() },
-  [IPC.gameActivityGet]: { request: z.undefined(), response: GameActivity },
-  [IPC.gameMicReady]: { request: z.undefined(), response: z.null() },
-  [IPC.gameMicReply]: { request: GameMicReply, response: z.null() },
+  [IPC.localApiActivityGet]: { request: z.undefined(), response: LocalApiActivity },
+  [IPC.localApiMicReady]: { request: z.undefined(), response: z.null() },
+  [IPC.localApiMicReply]: { request: LocalApiMicReply, response: z.null() },
   [IPC.llmStatus]: { request: noArgs, response: LlmProviderStatus },
   [IPC.llmSave]: { request: LlmProviderSaveRequest, response: LlmSaveResult },
   /** Lists `/models` on the draft settings; secrets stay in main. */
@@ -2914,8 +2914,8 @@ export const eventChannels = {
   [IPC.quickAccessChanged]: QuickAccessState,
   [IPC.syncChanged]: SyncStatus,
   [IPC.appNavigate]: AppNavigateEvent,
-  [IPC.gameActivityChanged]: GameActivity,
-  [IPC.gameMicCommand]: GameMicCommand,
+  [IPC.localApiActivityChanged]: LocalApiActivity,
+  [IPC.localApiMicCommand]: LocalApiMicCommand,
   [IPC.dictionaryImportProgress]: DictionaryImportProgress,
   [IPC.settingsLanguageChanged]: z.string(),
   [IPC.settingsOpenLanguagePicker]: z.null(),
@@ -3076,13 +3076,13 @@ export interface EngclawApi {
     floating(action: z.infer<typeof FloatingActionRequest>['action']): Promise<null>
     onNavigate(cb: (e: { route: string }) => void): () => void
   }
-  game3d: {
-    activity(): Promise<GameActivity>
-    onActivity(cb: (activity: GameActivity) => void): () => void
+  localApi: {
+    activity(): Promise<LocalApiActivity>
+    onActivity(cb: (activity: LocalApiActivity) => void): () => void
     /** Used only by the hidden recording window. */
     micReady(): Promise<null>
-    micReply(reply: GameMicReply): Promise<null>
-    onMicCommand(cb: (command: GameMicCommand) => void): () => void
+    micReply(reply: LocalApiMicReply): Promise<null>
+    onMicCommand(cb: (command: LocalApiMicCommand) => void): () => void
   }
   llm: {
     translateSentence(req: SentenceTranslationRequest): Promise<SentenceTranslationResult>

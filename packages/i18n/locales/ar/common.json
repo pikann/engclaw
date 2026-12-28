@@ -425,10 +425,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "متصل بـ Engclaw World",
-        "mic": "Engclaw World يستخدم الميكروفون",
-        "ai": "Engclaw World يستخدم الذكاء الاصطناعي للكلام"
+      "localApi": {
+        "connected": "هناك تطبيق متصل بـ Engclaw",
+        "mic": "تطبيق متصل يستخدم الميكروفون",
+        "ai": "تطبيق متصل يستخدم الذكاء الاصطناعي للكلام"
       },
       "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
       "nav": "القائمة الرئيسية",

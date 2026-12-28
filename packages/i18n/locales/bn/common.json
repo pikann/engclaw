@@ -409,10 +409,10 @@
   },
   "screens": {
     "shell": {
-      "worldGame": {
-        "connected": "Engclaw World সংযুক্ত আছে",
-        "mic": "Engclaw World মাইক্রোফোন ব্যবহার করছে",
-        "ai": "Engclaw World স্পিচ AI ব্যবহার করছে"
+      "localApi": {
+        "connected": "একটি অ্যাপ Engclaw-এর সাথে সংযুক্ত",
+        "mic": "একটি সংযুক্ত অ্যাপ মাইক্রোফোন ব্যবহার করছে",
+        "ai": "একটি সংযুক্ত অ্যাপ স্পিচ AI ব্যবহার করছে"
       },
       "toggleSidebar": "সাইডবার দেখান বা লুকান",
       "nav": "মূল মেনু",

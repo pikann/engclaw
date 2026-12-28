@@ -1,11 +1,11 @@
-// What the game gets from Engclaw's on-device speech models.
+// What the Local API serves from Engclaw's on-device speech models.
 import { TARGET_SAMPLE_RATE, getLanguage } from '@engclaw/pronounce'
 import type { PronunciationResult } from '@engclaw/ipc-contract'
 import type { ModelManager } from '@engclaw/models'
 import { installed, type BundledModels } from '../inference'
 import { kokoroLocation, KOKORO_MODEL_ID, type VoiceChoice } from '../tts'
 import { RpcFailure, type UtilityClient } from '../utility-client'
-import { GameApiError, type GameBackend } from './server'
+import { LocalApiError, type LocalApiBackend } from './server'
 
 const MIN_SAMPLES = Math.round(TARGET_SAMPLE_RATE * 0.2)
 
@@ -17,15 +17,15 @@ export interface SpeechDeps {
   voice: VoiceChoice
 }
 
-type Speech = Pick<GameBackend, 'transcribe' | 'score' | 'speak'> & {
+type Speech = Pick<LocalApiBackend, 'transcribe' | 'score' | 'speak'> & {
   models(): Promise<{ transcribe: boolean; score: boolean; speak: boolean }>
   requireTranscription(): Promise<void>
 }
 
-const missing = (id: string): GameApiError =>
-  new GameApiError(409, 'MODEL_MISSING', 'download the speech models in Engclaw first', id)
+const missing = (id: string): LocalApiError =>
+  new LocalApiError(409, 'MODEL_MISSING', 'download the speech models in Engclaw first', id)
 
-export function gameSpeech({
+export function localSpeech({
   client,
   models,
   learningLanguage,
@@ -60,7 +60,7 @@ export function gameSpeech({
 
   const long = (audio: Float32Array): Float32Array => {
     if (audio.length < MIN_SAMPLES)
-      throw new GameApiError(422, 'TOO_SHORT', 'the recording is too short')
+      throw new LocalApiError(422, 'TOO_SHORT', 'the recording is too short')
     return audio
   }
 

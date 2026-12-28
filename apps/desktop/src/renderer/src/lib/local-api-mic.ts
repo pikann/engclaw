@@ -1,11 +1,11 @@
-// Runs in the hidden window that records for Engclaw World (ENGC-344).
-import type { GameMicCommand, GameMicReply } from '@engclaw/ipc-contract'
+// Runs in the hidden window that records for the Local API (ENGC-344).
+import type { LocalApiMicCommand, LocalApiMicReply } from '@engclaw/ipc-contract'
 import { classifyMicError } from './audio/errors'
 import { Recorder } from './audio/recorder'
 
-type Bridge = Pick<typeof window.engclaw.game3d, 'micReady' | 'micReply' | 'onMicCommand'>
+type Bridge = Pick<typeof window.engclaw.localApi, 'micReady' | 'micReply' | 'onMicCommand'>
 
-const errorCode = (e: unknown): Extract<GameMicReply, { ok: false }>['error'] => {
+const errorCode = (e: unknown): Extract<LocalApiMicReply, { ok: false }>['error'] => {
   // Chromium's name for a device another app holds.
   if (e instanceof Error && e.name === 'NotReadableError') return 'busy'
   const reason = classifyMicError(e)
@@ -14,13 +14,13 @@ const errorCode = (e: unknown): Extract<GameMicReply, { ok: false }>['error'] =>
 }
 
 /** Answers the main process's microphone commands. Returns a function that stops listening. */
-export function serveGameMic(
+export function serveLocalApiMic(
   bridge: Bridge,
   create = () => new Recorder({ silenceAutoStop: false }),
 ) {
   let recorder: Recorder | null = null
 
-  async function run({ id, action }: GameMicCommand): Promise<void> {
+  async function run({ id, action }: LocalApiMicCommand): Promise<void> {
     // Swapped before any await, so a command arriving meanwhile acts on the right recorder.
     const previous = recorder
     const next = action === 'start' ? create() : null
