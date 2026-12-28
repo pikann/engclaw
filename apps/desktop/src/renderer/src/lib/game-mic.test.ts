@@ -57,4 +57,12 @@ describe('game microphone window', () => {
     t.send({ id: 7, action: 'start' })
     await vi.waitFor(() => expect(t.replies).toEqual([{ id: 7, ok: false, error }]))
   })
+
+  it('releases a recorder cancelled before it has started', async () => {
+    const t = setup()
+    t.send({ id: 1, action: 'start' })
+    t.send({ id: 2, action: 'cancel' })
+    await vi.waitFor(() => expect(t.recorders[0]!.stop).toHaveBeenCalled())
+    expect(t.recorders).toHaveLength(1)
+  })
 })

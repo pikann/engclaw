@@ -259,4 +259,37 @@ describe('game API: recording and speech', () => {
     release()
     expect((await Promise.all(waiting)).map((r) => r.status)).toEqual([200, 200, 200, 200])
   })
+
+  it.each(['checkCanRecord', 'startRecording'] as const)(
+    'leaves the microphone closed when the game goes away during %s',
+    async (step) => {
+      let release!: () => void
+      const gate = new Promise<void>((resolve) => (release = resolve))
+      let open = false
+      const onActivity = vi.fn()
+      const { server } = await start(
+        {
+          [step]: () => gate,
+          ...(step === 'checkCanRecord' && {
+            startRecording: async () => void (open = true),
+          }),
+          cancelRecording: () => void (open = false),
+        },
+        { onActivity },
+      )
+      const events = await connect(server)
+      const taking = call(server, 'POST', '/v1/takes')
+      await new Promise((r) => setTimeout(r, 50))
+      events.close()
+      await vi.waitFor(() =>
+        expect(onActivity).toHaveBeenLastCalledWith({ connected: false, mic: false, ai: false }),
+      )
+      // Still claimed: a second take must not race the one being abandoned.
+      expect((await call(server, 'POST', '/v1/takes')).status).toBe(409)
+      if (step === 'startRecording') open = true
+      release()
+      expect((await taking).json['error']).toBe('CANCELLED')
+      expect(open).toBe(false)
+    },
+  )
 })

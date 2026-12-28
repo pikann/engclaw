@@ -83,7 +83,11 @@ export class GameMicrophone {
     await this.open()
     const id = ++this.next
     const reply = await new Promise<GameMicReply>((resolve) => {
-      const timer = setTimeout(() => resolve({ id, ok: false, error: 'failed' }), TIMEOUT_MS)
+      const timer = setTimeout(() => {
+        // The window may still open the microphone after this.
+        this.cancel()
+        resolve({ id, ok: false, error: 'failed' })
+      }, TIMEOUT_MS)
       this.waiting.set(id, (r) => {
         clearTimeout(timer)
         resolve(r)

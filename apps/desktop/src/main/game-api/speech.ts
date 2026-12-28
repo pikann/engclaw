@@ -116,6 +116,8 @@ export function gameSpeech({
         text,
         language: language().code,
         kokoro: await kokoro(),
+        // On macOS the system voice reads Mandarin, as it does for the app's own speech.
+        nativeText: language().code === 'zh' && process.platform === 'darwin' ? text : undefined,
       })
     },
   }

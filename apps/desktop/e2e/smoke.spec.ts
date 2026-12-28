@@ -68,6 +68,7 @@ test('renderer is isolated: no node, no raw ipc, only the typed bridge', async (
     'dictionary',
     'engclaw',
     'game',
+    'game3d',
     'history',
     'inference',
     'llm',

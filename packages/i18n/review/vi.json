@@ -410,7 +410,10 @@
     "writing.deleteOf",
     "writing.deleteTitle",
     "writing.deleteBody",
-    "practice.error.invalidInput"
+    "practice.error.invalidInput",
+    "screens.shell.worldGame.connected",
+    "screens.shell.worldGame.mic",
+    "screens.shell.worldGame.ai"
   ],
   "main": [
     "signInPage.signedIn.title",

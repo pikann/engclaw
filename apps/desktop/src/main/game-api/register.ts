@@ -1,5 +1,5 @@
 // Wires the Local Game API into the app. Nothing listens until the game is started.
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import { app, BrowserWindow, systemPreferences } from 'electron'
 import { IPC, type GameActivity } from '@engclaw/ipc-contract'
 import { handle } from '../ipc'
@@ -92,10 +92,15 @@ export function registerGameApi(host: GameApiHost): GameApi {
   // write where, for trying a game build against it.
   const file = !app.isPackaged && process.env['ENGCLAW_GAME_API_FILE']
   if (file)
-    void api.start().then(({ port, token }) => {
-      writeFileSync(file, JSON.stringify({ port, token }), { mode: 0o600 })
-      console.log(`[game-api] listening on 127.0.0.1:${port}`)
-    })
+    void api
+      .start()
+      .then(({ port, token }) => {
+        // A mode applies only to a new file, so replace one left by an earlier run.
+        rmSync(file, { force: true })
+        writeFileSync(file, JSON.stringify({ port, token }), { mode: 0o600, flag: 'wx' })
+        console.log(`[game-api] listening on 127.0.0.1:${port}`)
+      })
+      .catch((e) => console.error('[game-api]', e))
 
   return api
 }

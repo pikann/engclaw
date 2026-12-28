@@ -21,18 +21,19 @@ export function serveGameMic(
   let recorder: Recorder | null = null
 
   async function run({ id, action }: GameMicCommand): Promise<void> {
+    // Swapped before any await, so a command arriving meanwhile acts on the right recorder.
+    const previous = recorder
+    const next = action === 'start' ? create() : null
+    recorder = next
     try {
-      if (action === 'start') {
-        await recorder?.stop()
-        const next = create()
-        recorder = next
+      if (next) {
+        await previous?.stop()
+        // A stopped Recorder releases what it opens, so this is safe after a cancel.
         await next.start()
         await bridge.micReply({ id, ok: true })
         return
       }
-      const current = recorder
-      recorder = null
-      const recording = await current?.stop()
+      const recording = await previous?.stop()
       if (action === 'stop')
         await bridge.micReply({
           id,
@@ -40,8 +41,8 @@ export function serveGameMic(
           samples: recording?.samples as Float32Array<ArrayBuffer> | undefined,
         })
     } catch (e) {
-      await recorder?.stop().catch(() => undefined)
-      recorder = null
+      await next?.stop().catch(() => undefined)
+      if (recorder === next) recorder = null
       await bridge.micReply({ id, ok: false, error: errorCode(e) })
     }
   }

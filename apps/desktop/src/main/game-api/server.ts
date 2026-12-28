@@ -77,7 +77,14 @@ function frame(opcode: number, payload: Buffer): Buffer {
   return Buffer.concat([head, payload])
 }
 
-type Take = { id: string; timer?: NodeJS.Timeout; stopping?: Promise<void> }
+type Take = {
+  id: string
+  /** Audio is arriving. */
+  live?: boolean
+  cancelled?: boolean
+  timer?: NodeJS.Timeout
+  stopping?: Promise<void>
+}
 
 export function startGameServer({
   backend,
@@ -99,7 +106,7 @@ export function startGameServer({
 
   const activity = (): GameActivity => ({
     connected: sockets.size > 0,
-    mic: recording !== null && !recording.stopping,
+    mic: recording !== null && !recording.cancelled && !recording.stopping,
     ai: pending > 0,
   })
   const changed = (): void => onActivity?.(activity())
@@ -145,16 +152,23 @@ export function startGameServer({
     // Claimed before the first await, so two requests cannot both open the microphone.
     const take: Take = { id: randomUUID() }
     recording = take
+    const stillWanted = (): void => {
+      if (take.cancelled) throw new GameApiError(409, 'CANCELLED', 'the recording was cancelled')
+    }
     try {
       await backend.checkCanRecord()
+      stillWanted()
       changed()
       await backend.startRecording()
+      // Cancelled while the microphone was opening: it is open now, so close it.
+      if (take.cancelled) backend.cancelRecording()
+      stillWanted()
     } catch (e) {
-      if (recording === take) recording = null
+      recording = null
       changed()
       throw e
     }
-    if (recording !== take) throw new GameApiError(409, 'CANCELLED', 'the recording was cancelled')
+    take.live = true
     take.timer = setTimeout(() => void finish(take).catch((e) => onError?.(e)), maxTakeMs)
     emit({ type: 'recording', on: true, id: take.id })
     return { id: take.id }
@@ -177,11 +191,14 @@ export function startGameServer({
     return take.stopping
   }
 
+  /** A take still opening keeps its place until it has closed the microphone again. */
   function cancelRecording(): void {
     if (!recording || recording.stopping) return
-    clearTimeout(recording.timer)
-    recording = null
-    backend.cancelRecording()
+    if (recording.live) {
+      clearTimeout(recording.timer)
+      recording = null
+      backend.cancelRecording()
+    } else recording.cancelled = true
     changed()
   }
 

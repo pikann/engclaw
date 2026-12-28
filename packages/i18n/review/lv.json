@@ -1533,7 +1533,10 @@
     "writing.delete",
     "writing.deleteOf",
     "writing.deleteTitle",
-    "writing.deleteBody"
+    "writing.deleteBody",
+    "screens.shell.worldGame.connected",
+    "screens.shell.worldGame.mic",
+    "screens.shell.worldGame.ai"
   ],
   "guide": [
     "englishGuide.vowelComparison",
