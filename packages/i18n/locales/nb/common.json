@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "En app er koblet til Engclaw",
+        "mic": "En tilkoblet app bruker mikrofonen",
+        "ai": "En tilkoblet app bruker tale-KI"
+      },
       "toggleSidebar": "Vis eller skjul sidefeltet",
       "nav": "Hovedmeny",
       "home": "Hjem",

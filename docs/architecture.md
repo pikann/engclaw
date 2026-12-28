@@ -18,6 +18,10 @@ Renderer (React, sandboxed)  <-- typed IPC via preload -->  Main process (Node)
 
 Audio flow: the renderer records, resamples to 16 kHz mono, and sends the buffer over IPC to the utility process, which returns a JSON analysis.
 
+### Local API
+
+For other apps on this computer (first Engclaw World), the main process can serve a small HTTP and WebSocket API (`main/local-api`) that records, transcribes, scores and speaks with the models above. Nothing listens until it is started. It binds `127.0.0.1` on a random port, and every request needs that launch's secret, the exact `Host` and no `Origin`. A window that is never shown records, with the same recorder as practice. The app's header says when an app is connected or uses the microphone or speech AI.
+
 ## Packages
 
 | Package                 | Purpose                                                                                                                                              |

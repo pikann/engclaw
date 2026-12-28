@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Ar Engclaw ir savienota lietotne",
+        "mic": "Savienota lietotne izmanto mikrofonu",
+        "ai": "Savienota lietotne izmanto runas MI"
+      },
       "toggleSidebar": "Rādīt vai paslēpt sānjoslu",
       "nav": "Galvenā izvēlne",
       "home": "Sākums",

@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Een app is verbonden met Engclaw",
+        "mic": "Een verbonden app gebruikt de microfoon",
+        "ai": "Een verbonden app gebruikt spraak-AI"
+      },
       "toggleSidebar": "Zijbalk tonen of verbergen",
       "nav": "Hoofdmenu",
       "home": "Home",

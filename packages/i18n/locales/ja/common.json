@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "アプリが Engclaw に接続中です",
+        "mic": "接続中のアプリがマイクを使用しています",
+        "ai": "接続中のアプリが音声 AI を使用しています"
+      },
       "toggleSidebar": "サイドバーを表示/非表示",
       "nav": "メイン",
       "home": "ホーム",

@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "May app na nakakonekta sa Engclaw",
+        "mic": "Ginagamit ng nakakonektang app ang mikropono",
+        "ai": "Ginagamit ng nakakonektang app ang speech AI"
+      },
       "toggleSidebar": "Ipakita o itago ang sidebar",
       "nav": "Pangunahing menu",
       "home": "Home",

@@ -417,6 +417,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "K Engclaw je připojena aplikace",
+        "mic": "Připojená aplikace používá mikrofon",
+        "ai": "Připojená aplikace používá řečovou AI"
+      },
       "toggleSidebar": "Zobrazit nebo skrýt postranní panel",
       "nav": "Hlavní nabídka",
       "home": "Domů",

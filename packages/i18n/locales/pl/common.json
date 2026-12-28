@@ -417,6 +417,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Aplikacja jest połączona z Engclaw",
+        "mic": "Połączona aplikacja używa mikrofonu",
+        "ai": "Połączona aplikacja używa AI mowy"
+      },
       "toggleSidebar": "Pokaż lub ukryj panel boczny",
       "nav": "Główne",
       "home": "Start",

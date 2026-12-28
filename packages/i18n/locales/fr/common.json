@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Une application est connectée à Engclaw",
+        "mic": "Une application connectée utilise le micro",
+        "ai": "Une application connectée utilise l’IA vocale"
+      },
       "toggleSidebar": "Afficher ou masquer la barre latérale",
       "nav": "Principal",
       "home": "Accueil",

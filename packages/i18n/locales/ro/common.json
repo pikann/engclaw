@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "O aplicație este conectată la Engclaw",
+        "mic": "O aplicație conectată folosește microfonul",
+        "ai": "O aplicație conectată folosește IA vocală"
+      },
       "toggleSidebar": "Arată sau ascunde bara laterală",
       "nav": "Meniu principal",
       "home": "Acasă",

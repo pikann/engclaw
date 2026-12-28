@@ -417,6 +417,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Prie Engclaw prisijungusi programa",
+        "mic": "Prisijungusi programa naudoja mikrofoną",
+        "ai": "Prisijungusi programa naudoja kalbos DI"
+      },
       "toggleSidebar": "Rodyti arba slėpti šoninę juostą",
       "nav": "Pagrindinis meniu",
       "home": "Pradžia",

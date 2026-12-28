@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Egy alkalmazás csatlakozik az Engclawhoz",
+        "mic": "Egy csatlakoztatott alkalmazás használja a mikrofont",
+        "ai": "Egy csatlakoztatott alkalmazás használja a beszéd-MI-t"
+      },
       "toggleSidebar": "Oldalsáv megjelenítése vagy elrejtése",
       "nav": "Főmenü",
       "home": "Kezdőlap",

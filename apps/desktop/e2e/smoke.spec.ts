@@ -71,6 +71,7 @@ test('renderer is isolated: no node, no raw ipc, only the typed bridge', async (
     'history',
     'inference',
     'llm',
+    'localApi',
     'models',
     'ping',
     'player',

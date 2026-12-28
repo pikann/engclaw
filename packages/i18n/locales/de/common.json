@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Eine App ist mit Engclaw verbunden",
+        "mic": "Eine verbundene App verwendet das Mikrofon",
+        "ai": "Eine verbundene App verwendet die Sprach-KI"
+      },
       "toggleSidebar": "Seitenleiste ein- oder ausblenden",
       "nav": "Hauptnavigation",
       "home": "Start",

@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Satu aplikasi disambungkan ke Engclaw",
+        "mic": "Aplikasi yang disambungkan sedang menggunakan mikrofon",
+        "ai": "Aplikasi yang disambungkan sedang menggunakan AI pertuturan"
+      },
       "toggleSidebar": "Tunjuk atau sembunyi bar sisi",
       "nav": "Menu utama",
       "home": "Utama",

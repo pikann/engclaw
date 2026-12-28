@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "En app är ansluten till Engclaw",
+        "mic": "En ansluten app använder mikrofonen",
+        "ai": "En ansluten app använder tal-AI"
+      },
       "toggleSidebar": "Visa eller dölj sidofältet",
       "nav": "Huvudmeny",
       "home": "Hem",

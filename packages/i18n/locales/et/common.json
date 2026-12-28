@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Engclawiga on ühendatud rakendus",
+        "mic": "Ühendatud rakendus kasutab mikrofoni",
+        "ai": "Ühendatud rakendus kasutab kõne-AI-d"
+      },
       "toggleSidebar": "Näita või peida külgriba",
       "nav": "Peamenüü",
       "home": "Avaleht",

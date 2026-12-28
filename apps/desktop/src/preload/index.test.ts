@@ -45,6 +45,7 @@ describe('preload bridge', () => {
       'history',
       'inference',
       'llm',
+      'localApi',
       'models',
       'ping',
       'player',

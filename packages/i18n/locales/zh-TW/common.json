@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "有應用程式已連線到 Engclaw",
+        "mic": "已連線的應用程式正在使用麥克風",
+        "ai": "已連線的應用程式正在使用語音 AI"
+      },
       "toggleSidebar": "顯示或隱藏側邊欄",
       "nav": "主導覽",
       "home": "首頁",

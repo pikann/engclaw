@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Programu imeunganishwa na Engclaw",
+        "mic": "Programu iliyounganishwa inatumia maikrofoni",
+        "ai": "Programu iliyounganishwa inatumia AI ya usemi"
+      },
       "toggleSidebar": "Onyesha au ficha utepe wa pembeni",
       "nav": "Menyu kuu",
       "home": "Mwanzo",

@@ -411,6 +411,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Một ứng dụng đang kết nối với Engclaw",
+        "mic": "Một ứng dụng đã kết nối đang dùng micrô",
+        "ai": "Một ứng dụng đã kết nối đang dùng AI giọng nói"
+      },
       "toggleSidebar": "Bật/tắt thanh bên",
       "nav": "Chính",
       "home": "Trang chủ",

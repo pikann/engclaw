@@ -1617,7 +1617,10 @@
     "writing.delete",
     "writing.deleteOf",
     "writing.deleteTitle",
-    "writing.deleteBody"
+    "writing.deleteBody",
+    "screens.shell.localApi.connected",
+    "screens.shell.localApi.mic",
+    "screens.shell.localApi.ai"
   ],
   "guide": [
     "englishGuide.vowelComparison",

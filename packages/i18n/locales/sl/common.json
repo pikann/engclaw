@@ -417,6 +417,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Z Engclaw je povezana aplikacija",
+        "mic": "Povezana aplikacija uporablja mikrofon",
+        "ai": "Povezana aplikacija uporablja govorno UI"
+      },
       "toggleSidebar": "Pokaži ali skrij stransko vrstico",
       "nav": "Glavni meni",
       "home": "Domov",

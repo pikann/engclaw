@@ -1,0 +1,124 @@
+// What the Local API serves from Engclaw's on-device speech models.
+import { TARGET_SAMPLE_RATE, getLanguage } from '@engclaw/pronounce'
+import type { PronunciationResult } from '@engclaw/ipc-contract'
+import type { ModelManager } from '@engclaw/models'
+import { installed, type BundledModels } from '../inference'
+import { kokoroLocation, KOKORO_MODEL_ID, type VoiceChoice } from '../tts'
+import { RpcFailure, type UtilityClient } from '../utility-client'
+import { LocalApiError, type LocalApiBackend } from './server'
+
+const MIN_SAMPLES = Math.round(TARGET_SAMPLE_RATE * 0.2)
+
+export interface SpeechDeps {
+  client: UtilityClient
+  models: ModelManager
+  learningLanguage: () => string
+  bundled: BundledModels
+  voice: VoiceChoice
+}
+
+type Speech = Pick<LocalApiBackend, 'transcribe' | 'score' | 'speak'> & {
+  models(): Promise<{ transcribe: boolean; score: boolean; speak: boolean }>
+  requireTranscription(): Promise<void>
+}
+
+const missing = (id: string): LocalApiError =>
+  new LocalApiError(409, 'MODEL_MISSING', 'download the speech models in Engclaw first', id)
+
+export function localSpeech({
+  client,
+  models,
+  learningLanguage,
+  bundled,
+  voice,
+}: SpeechDeps): Speech {
+  const language = () => getLanguage(learningLanguage())!
+
+  async function asrDir(): Promise<string> {
+    const id = language().asrModelId
+    const dir = await installed(models, id)
+    if (!dir) throw missing(id)
+    return dir
+  }
+
+  /** Mandarin speaks with the system's voice and is scored from its transcript alone. */
+  async function kokoro() {
+    if (language().code === 'zh') return null
+    const location = await kokoroLocation(models, voice)
+    if (!location) throw missing(KOKORO_MODEL_ID)
+    return location
+  }
+
+  async function call<T>(method: 'analyze' | 'transcribe' | 'speak', params: object): Promise<T> {
+    try {
+      return await client.call<T>(method, params as Record<string, unknown>).result
+    } catch (e) {
+      if (e instanceof RpcFailure && e.code === 'MODEL_MISSING') throw missing(e.modelId ?? '')
+      throw e
+    }
+  }
+
+  const long = (audio: Float32Array): Float32Array => {
+    if (audio.length < MIN_SAMPLES)
+      throw new LocalApiError(422, 'TOO_SHORT', 'the recording is too short')
+    return audio
+  }
+
+  return {
+    async models() {
+      const ok = (p: Promise<unknown>) =>
+        p.then(
+          () => true,
+          () => false,
+        )
+      const lang = language()
+      const phone = lang.code === 'zh' || Boolean(await installed(models, lang.phoneModelId))
+      const transcribe = await ok(asrDir())
+      const speak = await ok(kokoro())
+      return { transcribe, speak, score: transcribe && speak && phone }
+    },
+
+    async requireTranscription() {
+      await asrDir()
+    },
+
+    async transcribe(audio) {
+      const samples = long(audio)
+      const result = await call<{ text: string }>('transcribe', {
+        audio: samples,
+        language: language().code,
+        models: { asr: await asrDir(), ...bundled },
+      })
+      return result.text
+    },
+
+    async score(audio, text) {
+      const lang = language()
+      const samples = long(audio)
+      const phone = lang.code === 'zh' ? null : await installed(models, lang.phoneModelId)
+      if (lang.code !== 'zh' && !phone) throw missing(lang.phoneModelId)
+      const result = await call<PronunciationResult>('analyze', {
+        audio: samples,
+        text,
+        language: lang.code,
+        kokoro: await kokoro(),
+        models: { phone: phone ?? undefined, asr: await asrDir(), ...bundled },
+      })
+      return {
+        score: result.score,
+        heard: result.transcribe,
+        wordsWithErrors: result.differences.words_with_errors,
+      }
+    },
+
+    async speak(text) {
+      return call<{ samples: Float32Array; sampleRate: number }>('speak', {
+        text,
+        language: language().code,
+        kokoro: await kokoro(),
+        // On macOS the system voice reads Mandarin, as it does for the app's own speech.
+        nativeText: language().code === 'zh' && process.platform === 'darwin' ? text : undefined,
+      })
+    },
+  }
+}

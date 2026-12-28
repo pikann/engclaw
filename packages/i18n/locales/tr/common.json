@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "localApi": {
+        "connected": "Bir uygulama Engclaw'a bağlı",
+        "mic": "Bağlı bir uygulama mikrofonu kullanıyor",
+        "ai": "Bağlı bir uygulama konuşma yapay zekâsını kullanıyor"
+      },
       "toggleSidebar": "Kenar çubuğunu göster veya gizle",
       "nav": "Ana",
       "home": "Ana sayfa",
