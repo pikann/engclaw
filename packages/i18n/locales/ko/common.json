@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World 연결됨",
+        "mic": "Engclaw World에서 마이크를 사용 중",
+        "ai": "Engclaw World에서 음성 AI를 사용 중"
+      },
       "toggleSidebar": "사이드바 표시/숨기기",
       "nav": "기본",
       "home": "홈",

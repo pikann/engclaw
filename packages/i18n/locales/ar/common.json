@@ -425,6 +425,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "متصل بـ Engclaw World",
+        "mic": "Engclaw World يستخدم الميكروفون",
+        "ai": "Engclaw World يستخدم الذكاء الاصطناعي للكلام"
+      },
       "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
       "nav": "القائمة الرئيسية",
       "home": "الرئيسية",

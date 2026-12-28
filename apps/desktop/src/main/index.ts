@@ -30,6 +30,7 @@ import { registerSync } from './sync/register'
 import { registerTranslateHandlers } from './translate-ipc'
 import { registerWritingHandlers } from './writing-ipc'
 import { registerAgentHandlers } from './agent/register'
+import { registerGameApi } from './game-api/register'
 import { UtilityClient } from './utility-client'
 import { loadLanguage, saveLanguage } from './settings'
 import { InnertubeAdapter, YouTubeError, parseVideoId } from '@engclaw/youtube'
@@ -71,7 +72,9 @@ function createAppWindow(
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       ...secureWebPreferences,
-      ...(headless && { backgroundThrottling: false }),
+      ...((headless || options.webPreferences?.backgroundThrottling === false) && {
+        backgroundThrottling: false,
+      }),
     },
   })
   hardenWindow(win)
@@ -366,6 +369,25 @@ void app.whenReady().then(async () => {
     },
     voiceChoice,
   )
+  registerGameApi({
+    client: inference,
+    models,
+    learningLanguage: () => store.settings.get().learningLanguage,
+    bundled: {
+      vad: join(resources, 'vad', 'silero_vad_16k_op15.onnx'),
+      pitch: join(resources, 'pitch', 'swiftf0.onnx'),
+    },
+    voice: voiceChoice,
+    // Never shown. Throttled, a hidden window would drop the first words of a take.
+    createRecorderWindow: () =>
+      createAppWindow('/game-mic', {
+        show: false,
+        width: 320,
+        height: 240,
+        skipTaskbar: true,
+        webPreferences: { backgroundThrottling: false },
+      }),
+  })
   if (!process.env['ENGCLAW_SMOKE']) startAutoUpdate(() => store.settings.get().checkForUpdates)
 })
 

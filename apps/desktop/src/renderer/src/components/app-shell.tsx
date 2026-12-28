@@ -6,6 +6,7 @@ import {
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate } from 'react-router'
+import { GameActivityBadge } from '@/components/game-activity-badge'
 import { LanguageModelsOffer } from '@/components/language-models-offer'
 import { PracticeScreen } from '@/components/practice-screen'
 import { WordLookupProvider } from '@/components/word-lookup-dialog'
@@ -126,7 +127,12 @@ function LearningAppLayout() {
       <div className="h-screen">
         <AppShell
           linked
-          actions={<LearningLanguageSelect />}
+          actions={
+            <>
+              <GameActivityBadge />
+              <LearningLanguageSelect />
+            </>
+          }
           layout={layout}
           active={active}
           hidden={learningLanguage === 'en' ? [] : ['sounds', 'writing']}

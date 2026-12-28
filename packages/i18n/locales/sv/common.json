@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World är ansluten",
+        "mic": "Engclaw World använder mikrofonen",
+        "ai": "Engclaw World använder tal-AI"
+      },
       "toggleSidebar": "Visa eller dölj sidofältet",
       "nav": "Huvudmeny",
       "home": "Hem",

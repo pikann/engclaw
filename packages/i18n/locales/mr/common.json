@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World जोडलेले आहे",
+        "mic": "Engclaw World मायक्रोफोन वापरत आहे",
+        "ai": "Engclaw World स्पीच AI वापरत आहे"
+      },
       "toggleSidebar": "साइडबार दाखवा किंवा लपवा",
       "nav": "मुख्य मेनू",
       "home": "मुख्यपृष्ठ",

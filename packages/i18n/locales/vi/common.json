@@ -411,6 +411,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World đã kết nối",
+        "mic": "Engclaw World đang dùng micrô",
+        "ai": "Engclaw World đang dùng AI giọng nói"
+      },
       "toggleSidebar": "Bật/tắt thanh bên",
       "nav": "Chính",
       "home": "Trang chủ",

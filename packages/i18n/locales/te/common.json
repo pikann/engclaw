@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World కనెక్ట్ అయింది",
+        "mic": "Engclaw World మైక్రోఫోన్‌ను ఉపయోగిస్తోంది",
+        "ai": "Engclaw World స్పీచ్ AIని ఉపయోగిస్తోంది"
+      },
       "toggleSidebar": "సైడ్‌బార్‌ను చూపించు లేదా దాచు",
       "nav": "ప్రధాన మెనూ",
       "home": "హోమ్",

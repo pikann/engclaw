@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "O Engclaw World está conectado",
+        "mic": "O Engclaw World está usando o microfone",
+        "ai": "O Engclaw World está usando a IA de voz"
+      },
       "toggleSidebar": "Mostrar ou ocultar a barra lateral",
       "nav": "Principal",
       "home": "Início",

@@ -1,0 +1,322 @@
+// The Local Game API (ENGC-344): the loopback server Engclaw World talks to. Anything on this
+// computer can try a local port, so every request needs the per-launch secret, the exact Host and no
+// Origin (which a web page always sends). No Electron imports: tests run it in plain Node.
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import type { Duplex } from 'node:stream'
+import { encodePcmWav } from '../../shared/pcm-wav'
+
+export const MAX_TAKE_SECONDS = 60
+export const MAX_TEXT_LENGTH = 500
+const MAX_BODY_BYTES = 16 * 1024
+const KEPT_TAKES = 4
+const MAX_SOCKETS = 4
+/** Requests allowed at once, then this many more each minute. */
+const BURST = 30
+const PER_MINUTE = 120
+/** Speech requests waiting or running; the inference queue serves one at a time. */
+const MAX_PENDING = 4
+const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
+
+/** A failure the game is told about, by a stable code. */
+export class GameApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+    readonly modelId?: string,
+  ) {
+    super(message)
+  }
+}
+
+export interface GameBackend {
+  /** Language, installed models and microphone access. */
+  status(): Promise<object>
+  /** Throws if a recording could not be used, before the microphone opens. */
+  checkCanRecord(): Promise<void>
+  /** Resolves once audio is arriving. */
+  startRecording(): Promise<void>
+  /** 16 kHz mono PCM of what was recorded. */
+  stopRecording(): Promise<Float32Array>
+  cancelRecording(): void
+  transcribe(audio: Float32Array): Promise<string>
+  score(audio: Float32Array, text: string): Promise<object>
+  speak(text: string): Promise<{ samples: Float32Array; sampleRate: number }>
+}
+
+export interface GameActivity {
+  /** The game holds an events connection. */
+  connected: boolean
+  mic: boolean
+  ai: boolean
+}
+
+export interface GameServer {
+  port: number
+  /** Sent to the game at launch; never written to logs. */
+  token: string
+  address(): string
+  close(): Promise<void>
+}
+
+export interface GameServerOptions {
+  backend: GameBackend
+  onActivity?: (activity: GameActivity) => void
+  onError?: (error: unknown) => void
+  now?: () => number
+  maxTakeMs?: number
+}
+
+/** One WebSocket frame from the server: final, unmasked. */
+function frame(opcode: number, payload: Buffer): Buffer {
+  const n = payload.length
+  const head =
+    n < 126 ? Buffer.from([0x80 | opcode, n]) : Buffer.from([0x80 | opcode, 126, n >> 8, n & 255])
+  return Buffer.concat([head, payload])
+}
+
+type Take = { id: string; timer?: NodeJS.Timeout; stopping?: Promise<void> }
+
+export function startGameServer({
+  backend,
+  onActivity,
+  onError,
+  now = Date.now,
+  maxTakeMs = MAX_TAKE_SECONDS * 1000,
+}: GameServerOptions): Promise<GameServer> {
+  const token = randomBytes(32).toString('base64url')
+  const expected = Buffer.from(`Bearer ${token}`)
+  const sockets = new Set<Duplex>()
+  /** Finished recordings, newest last. */
+  const takes = new Map<string, Float32Array>()
+  let recording: Take | null = null
+  let pending = 0
+  let budget = BURST
+  let filledAt = now()
+  let port = 0
+
+  const activity = (): GameActivity => ({
+    connected: sockets.size > 0,
+    mic: recording !== null && !recording.stopping,
+    ai: pending > 0,
+  })
+  const changed = (): void => onActivity?.(activity())
+  const emit = (event: object): void => {
+    const data = frame(1, Buffer.from(JSON.stringify(event)))
+    for (const socket of sockets) socket.write(data)
+  }
+
+  const allowed = (req: IncomingMessage): boolean => {
+    const given = Buffer.from(req.headers.authorization ?? '')
+    return (
+      req.headers.host === `127.0.0.1:${port}` &&
+      req.headers.origin === undefined &&
+      given.length === expected.length &&
+      timingSafeEqual(given, expected)
+    )
+  }
+
+  /** Only requests with the secret spend it, so others cannot starve the game. */
+  function takeBudget(): boolean {
+    const t = now()
+    budget = Math.min(BURST, budget + ((t - filledAt) / 60_000) * PER_MINUTE)
+    filledAt = t
+    if (budget < 1) return false
+    budget -= 1
+    return true
+  }
+
+  async function speech<T>(fn: () => Promise<T>): Promise<T> {
+    if (pending >= MAX_PENDING) throw new GameApiError(429, 'BUSY', 'too many requests waiting')
+    pending++
+    changed()
+    try {
+      return await fn()
+    } finally {
+      pending--
+      changed()
+    }
+  }
+
+  async function startTake(): Promise<{ id: string }> {
+    if (recording) throw new GameApiError(409, 'ALREADY_RECORDING', 'a recording is running')
+    // Claimed before the first await, so two requests cannot both open the microphone.
+    const take: Take = { id: randomUUID() }
+    recording = take
+    try {
+      await backend.checkCanRecord()
+      changed()
+      await backend.startRecording()
+    } catch (e) {
+      if (recording === take) recording = null
+      changed()
+      throw e
+    }
+    if (recording !== take) throw new GameApiError(409, 'CANCELLED', 'the recording was cancelled')
+    take.timer = setTimeout(() => void finish(take).catch((e) => onError?.(e)), maxTakeMs)
+    emit({ type: 'recording', on: true, id: take.id })
+    return { id: take.id }
+  }
+
+  /** Closes the microphone and keeps the audio. */
+  function finish(take: Take): Promise<void> {
+    take.stopping ??= (async () => {
+      clearTimeout(take.timer)
+      try {
+        takes.set(take.id, await backend.stopRecording())
+        while (takes.size > KEPT_TAKES) takes.delete(takes.keys().next().value!)
+      } finally {
+        if (recording === take) recording = null
+        emit({ type: 'recording', on: false, id: take.id })
+        changed()
+      }
+    })()
+    changed()
+    return take.stopping
+  }
+
+  function cancelRecording(): void {
+    if (!recording || recording.stopping) return
+    clearTimeout(recording.timer)
+    recording = null
+    backend.cancelRecording()
+    changed()
+  }
+
+  const audioOf = (id: string): Float32Array => {
+    const audio = takes.get(id)
+    if (!audio) throw new GameApiError(404, 'NO_TAKE', 'no such recording')
+    return audio
+  }
+
+  async function readText(req: IncomingMessage): Promise<string> {
+    const chunks: Buffer[] = []
+    let size = 0
+    for await (const chunk of req as AsyncIterable<Buffer>) {
+      size += chunk.length
+      if (size > MAX_BODY_BYTES) throw new GameApiError(413, 'TOO_LARGE', 'the body is too large')
+      chunks.push(chunk)
+    }
+    let text: unknown
+    try {
+      text = (JSON.parse(Buffer.concat(chunks).toString('utf8')) as { text?: unknown }).text
+    } catch {
+      throw new GameApiError(400, 'BAD_REQUEST', 'the body must be JSON')
+    }
+    if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT_LENGTH)
+      throw new GameApiError(
+        400,
+        'BAD_REQUEST',
+        `text must have 1 to ${MAX_TEXT_LENGTH} characters`,
+      )
+    return text
+  }
+
+  async function route(req: IncomingMessage): Promise<object | Buffer> {
+    const { method, url = '' } = req
+    if (method === 'GET' && url === '/v1/status') return backend.status()
+    if (method === 'POST' && url === '/v1/takes') return startTake()
+    const take = /^\/v1\/takes\/([0-9a-f-]{36})(\/score)?$/.exec(url)
+    if (take && method === 'DELETE' && !take[2]) {
+      const id = take[1]!
+      if (recording?.id === id) await finish(recording)
+      const audio = audioOf(id)
+      const text = await speech(() => backend.transcribe(audio))
+      const peak = audio.reduce((max, v) => Math.max(max, Math.abs(v)), 0)
+      return { id, text, seconds: audio.length / 16000, peak }
+    }
+    if (take && method === 'POST' && take[2]) {
+      const audio = audioOf(take[1]!)
+      const text = await readText(req)
+      return speech(() => backend.score(audio, text))
+    }
+    if (method === 'POST' && url === '/v1/speak') {
+      const text = await readText(req)
+      const { samples, sampleRate } = await speech(() => backend.speak(text))
+      return Buffer.from(encodePcmWav(samples, sampleRate))
+    }
+    throw new GameApiError(404, 'NOT_FOUND', 'no such route')
+  }
+
+  function send(res: ServerResponse, status: number, body: object | Buffer): void {
+    const audio = Buffer.isBuffer(body)
+    res.writeHead(status, {
+      'Content-Type': audio ? 'audio/wav' : 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    })
+    res.end(audio ? body : JSON.stringify(body))
+  }
+
+  const server = createServer((req, res) => {
+    if (!allowed(req)) return send(res, 403, { error: 'FORBIDDEN' })
+    if (!takeBudget()) return send(res, 429, { error: 'RATE_LIMITED' })
+    route(req).then(
+      (body) => send(res, 200, body),
+      (e: unknown) => {
+        if (e instanceof GameApiError)
+          return send(res, e.status, {
+            error: e.code,
+            message: e.message,
+            ...(e.modelId ? { modelId: e.modelId } : {}),
+          })
+        // Internal errors can name files and providers, so the game only learns that it failed.
+        onError?.(e)
+        send(res, 500, { error: 'FAILED' })
+      },
+    )
+  })
+
+  server.on('upgrade', (req: IncomingMessage, socket: Duplex) => {
+    const key = req.headers['sec-websocket-key']
+    if (req.url !== '/v1/events' || !key || !allowed(req) || sockets.size >= MAX_SOCKETS)
+      return void socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n')
+    const accept = createHash('sha1')
+      .update(key + WS_GUID)
+      .digest('base64')
+    socket.write(
+      'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n' +
+        `Sec-WebSocket-Accept: ${accept}\r\n\r\n`,
+    )
+    sockets.add(socket)
+    const drop = (): void => {
+      if (!sockets.delete(socket)) return
+      socket.destroy()
+      // The game is gone: nothing may keep listening.
+      if (!sockets.size) cancelRecording()
+      changed()
+    }
+    // The game sends nothing but control frames; a close frame ends the connection.
+    socket.on('data', (data: Buffer) => {
+      if ((data[0]! & 0x0f) === 8) drop()
+    })
+    socket.on('error', drop)
+    socket.on('close', drop)
+    socket.on('end', drop)
+    changed()
+  })
+
+  return new Promise((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', () => {
+      port = (server.address() as AddressInfo).port
+      resolve({
+        port,
+        token,
+        address: () => (server.address() as AddressInfo).address,
+        close: () =>
+          new Promise((done) => {
+            cancelRecording()
+            for (const socket of sockets) socket.destroy()
+            sockets.clear()
+            takes.clear()
+            changed()
+            server.close(() => done())
+            server.closeAllConnections()
+          }),
+      })
+    })
+  })
+}

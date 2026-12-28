@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World terhubung",
+        "mic": "Engclaw World sedang menggunakan mikrofon",
+        "ai": "Engclaw World sedang menggunakan AI suara"
+      },
       "toggleSidebar": "Tampilkan atau sembunyikan bilah samping",
       "nav": "Utama",
       "home": "Beranda",

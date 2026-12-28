@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World je povezan",
+        "mic": "Engclaw World koristi mikrofon",
+        "ai": "Engclaw World koristi govorni AI"
+      },
       "toggleSidebar": "Prikaži ili sakrij bočnu traku",
       "nav": "Glavni izbornik",
       "home": "Početna",

@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Το Engclaw World είναι συνδεδεμένο",
+        "mic": "Το Engclaw World χρησιμοποιεί το μικρόφωνο",
+        "ai": "Το Engclaw World χρησιμοποιεί την ΤΝ ομιλίας"
+      },
       "toggleSidebar": "Εμφάνιση ή απόκρυψη πλευρικής στήλης",
       "nav": "Κύριο μενού",
       "home": "Αρχική",

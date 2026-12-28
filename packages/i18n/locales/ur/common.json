@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World منسلک ہے",
+        "mic": "Engclaw World مائیکروفون استعمال کر رہا ہے",
+        "ai": "Engclaw World اسپیچ AI استعمال کر رہا ہے"
+      },
       "toggleSidebar": "سائیڈ بار دکھائیں یا چھپائیں",
       "nav": "مرکزی مینیو",
       "home": "ہوم",

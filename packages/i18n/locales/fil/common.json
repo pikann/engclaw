@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Nakakonekta ang Engclaw World",
+        "mic": "Ginagamit ng Engclaw World ang mikropono",
+        "ai": "Ginagamit ng Engclaw World ang speech AI"
+      },
       "toggleSidebar": "Ipakita o itago ang sidebar",
       "nav": "Pangunahing menu",
       "home": "Home",

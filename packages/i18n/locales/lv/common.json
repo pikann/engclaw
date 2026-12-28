@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World ir savienots",
+        "mic": "Engclaw World izmanto mikrofonu",
+        "ai": "Engclaw World izmanto runas MI"
+      },
       "toggleSidebar": "Rādīt vai paslēpt sānjoslu",
       "nav": "Galvenā izvēlne",
       "home": "Sākums",

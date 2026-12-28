@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World on ühendatud",
+        "mic": "Engclaw World kasutab mikrofoni",
+        "ai": "Engclaw World kasutab kõne-AI-d"
+      },
       "toggleSidebar": "Näita või peida külgriba",
       "nav": "Peamenüü",
       "home": "Avaleht",

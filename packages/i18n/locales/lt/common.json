@@ -417,6 +417,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World prisijungė",
+        "mic": "Engclaw World naudoja mikrofoną",
+        "ai": "Engclaw World naudoja kalbos DI"
+      },
       "toggleSidebar": "Rodyti arba slėpti šoninę juostą",
       "nav": "Pagrindinis meniu",
       "home": "Pradžia",

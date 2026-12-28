@@ -413,6 +413,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World מחובר",
+        "mic": "Engclaw World משתמש במיקרופון",
+        "ai": "Engclaw World משתמש בבינה מלאכותית לדיבור"
+      },
       "toggleSidebar": "הצגה או הסתרה של סרגל הצד",
       "nav": "תפריט ראשי",
       "home": "בית",

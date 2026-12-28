@@ -123,6 +123,13 @@ const api: EngclawApi = {
     floating: (action) => invoke(IPC.floatingAction, { action }),
     onNavigate: (cb) => subscribe(IPC.appNavigate, cb),
   },
+  game3d: {
+    activity: () => invoke(IPC.gameActivityGet),
+    onActivity: (cb) => subscribe(IPC.gameActivityChanged, cb),
+    micReady: () => invoke(IPC.gameMicReady),
+    micReply: (reply) => invoke(IPC.gameMicReply, reply),
+    onMicCommand: (cb) => subscribe(IPC.gameMicCommand, cb),
+  },
   llm: {
     translateSentence: (req) => invoke(IPC.llmTranslateSentence, req),
     status: () => invoke(IPC.llmStatus),

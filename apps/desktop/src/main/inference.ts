@@ -25,7 +25,7 @@ const fail = (code: InferenceErrorCode, message: string, modelId?: string) =>
   ({ ok: false, code, message, ...(modelId ? { modelId } : {}) }) as const
 
 /** Folder of an installed catalog model, or null. */
-async function installed(models: ModelManager, id: string): Promise<string | null> {
+export async function installed(models: ModelManager, id: string): Promise<string | null> {
   const m = (await models.list()).find((x) => x.id === id)
   return m?.state === 'ready' && m.path ? m.path : null
 }

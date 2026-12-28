@@ -405,6 +405,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World が接続中です",
+        "mic": "Engclaw World がマイクを使用中です",
+        "ai": "Engclaw World が音声 AI を使用中です"
+      },
       "toggleSidebar": "サイドバーを表示/非表示",
       "nav": "メイン",
       "home": "ホーム",

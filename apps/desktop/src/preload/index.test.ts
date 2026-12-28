@@ -42,6 +42,7 @@ describe('preload bridge', () => {
       'dictionary',
       'engclaw',
       'game',
+      'game3d',
       'history',
       'inference',
       'llm',

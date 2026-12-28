@@ -409,6 +409,11 @@
   },
   "screens": {
     "shell": {
+      "worldGame": {
+        "connected": "Engclaw World imeunganishwa",
+        "mic": "Engclaw World inatumia maikrofoni",
+        "ai": "Engclaw World inatumia AI ya usemi"
+      },
       "toggleSidebar": "Onyesha au ficha utepe wa pembeni",
       "nav": "Menyu kuu",
       "home": "Mwanzo",
