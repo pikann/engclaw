@@ -98,6 +98,7 @@ const failures: Record<string, [status: number, code: string, message: string]> 
   QUOTA: [402, 'QUOTA_EXCEEDED', 'the AI allowance is used up'],
   RATE_LIMIT: [429, 'RATE_LIMITED', 'the AI provider is receiving too many requests'],
   TIMEOUT: [504, 'TIMEOUT', 'the AI provider took too long'],
+  CUT_OFF: [502, 'CUT_OFF', 'the reply stopped at the token limit'],
   FAILED: [502, 'FAILED', 'the AI provider gave no usable reply'],
 }
 const failure = (code: string): LocalApiError =>
@@ -127,7 +128,7 @@ export async function chat(body: unknown, deps: ChatDeps): Promise<ChatReply> {
         tool({ description, inputSchema: jsonSchema(parameters) }),
       ]),
     )
-    const { text, toolCalls } = await generateText({
+    const { text, toolCalls, finishReason } = await generateText({
       model,
       instructions: request.system,
       messages,
@@ -136,16 +137,20 @@ export async function chat(body: unknown, deps: ChatDeps): Promise<ChatReply> {
       maxRetries: 0,
       abortSignal: deadline,
     })
+    // Stopped at the token limit: neither the text nor a tool call's arguments are whole.
+    if (finishReason === 'length') throw failure('CUT_OFF')
     // One tool call a turn: the caller runs it and asks again with the result.
     const call = toolCalls[0]
-    if (call && Object.hasOwn(tools, call.toolName)) {
+    if (call) {
+      // Unreadable arguments, or a tool that was not offered: nothing the caller should run.
       const input: unknown = call.input
+      if (('invalid' in call && call.invalid) || typeof input !== 'object' || input === null)
+        throw failure('FAILED')
       return {
         toolCall: {
           id: call.toolCallId,
           name: call.toolName,
-          arguments:
-            typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {},
+          arguments: input as Record<string, unknown>,
         },
       }
     }
@@ -156,7 +161,8 @@ export async function chat(body: unknown, deps: ChatDeps): Promise<ChatReply> {
     if (error instanceof LocalApiError) throw error
     if (deadline.aborted || connectTimedOut()) throw failure('TIMEOUT')
     if (signedOut(error)) throw failure('UNAUTHORIZED')
-    if (error instanceof AgentError) throw failure(error.code)
+    if (error instanceof AgentError)
+      throw failure(error.code === 'QUOTA_EXCEEDED' ? 'QUOTA' : error.code)
     throw failure(APICallError.isInstance(error) ? errorCode(error) : 'FAILED')
   }
 }

@@ -10,12 +10,12 @@ const config: ProviderConfig = {
 }
 
 /** An OpenAI-style completion, as a provider would send it. */
-function completion(message: object): Response {
+function completion(message: object, finish = 'stop'): Response {
   return Response.json({
     id: '1',
     created: 0,
     model: 'fake',
-    choices: [{ index: 0, message: { role: 'assistant', ...message }, finish_reason: 'stop' }],
+    choices: [{ index: 0, message: { role: 'assistant', ...message }, finish_reason: finish }],
   })
 }
 
@@ -87,6 +87,21 @@ describe('a chat turn', () => {
     expect(sent[1]!.messages.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'tool'])
   })
 
+  it('never hands over a tool call it could not read, or one it did not offer', async () => {
+    const call = (name: string, args: string) => () =>
+      completion({
+        content: '',
+        tool_calls: [{ id: 'c1', type: 'function', function: { name, arguments: args } }],
+      })
+    expect(await code(chat(body, fake(call('look_up', '{"q":')).deps))).toBe('FAILED')
+    expect(await code(chat(body, fake(call('delete_all', '{}')).deps))).toBe('FAILED')
+  })
+
+  it('does not pass a cut-off reply on as a whole one', async () => {
+    const { deps } = fake(() => completion({ content: 'Well, the first thing' }, 'length'))
+    expect(await code(chat(body, deps))).toBe('CUT_OFF')
+  })
+
   it('refuses a request in the wrong shape', async () => {
     const { deps, sent } = fake(() => completion({ content: 'Hi' }))
     expect(await code(chat({ messages: [] }, deps))).toBe('BAD_REQUEST')
@@ -110,6 +125,8 @@ describe('a chat turn', () => {
     })
     expect(await code(chat(body, signedOut.deps))).toBe('UNAUTHORIZED')
     const error: unknown = await chat(body, fake(refused(500, 'x')).deps).catch((e) => e)
+    // The server sends the message to the caller, and JSON.stringify leaves it out.
+    expect((error as Error).message).toBe('the AI provider gave no usable reply')
     expect(JSON.stringify(error)).not.toContain('private')
     expect((error as Error).cause).toBeUndefined()
   })
