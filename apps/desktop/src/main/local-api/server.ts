@@ -1,5 +1,5 @@
-// The Local API (ENGC-344): the loopback server other apps on this computer, such as Engclaw World,
-// use for recording and speech. Anything on this
+// The Local API (ENGC-344): the loopback server other apps on this computer use for recording,
+// speech and chat with the AI provider. Anything on this
 // computer can try a local port, so every request needs the per-launch secret, the exact Host and no
 // Origin (which a web page always sends). No Electron imports: tests run it in plain Node.
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
@@ -18,6 +18,8 @@ const BURST = 30
 const PER_MINUTE = 120
 /** Speech requests waiting or running; the inference queue serves one at a time. */
 const MAX_PENDING = 4
+/** Chat turns waiting on the AI provider. They do not queue behind speech. */
+const MAX_CHATS = 2
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
 
 /** A failure the caller is told about, by a stable code. */
@@ -45,6 +47,8 @@ export interface LocalApiBackend {
   transcribe(audio: Float32Array): Promise<string>
   score(audio: Float32Array, text: string): Promise<object>
   speak(text: string): Promise<{ samples: Float32Array; sampleRate: number }>
+  /** Checks the request itself, and reports every failure as a `LocalApiError`. */
+  chat(request: unknown): Promise<object>
 }
 
 export interface LocalApiActivity {
@@ -101,6 +105,7 @@ export function startLocalServer({
   const takes = new Map<string, Float32Array>()
   let recording: Take | null = null
   let pending = 0
+  let chats = 0
   let budget = BURST
   let filledAt = now()
   let port = 0
@@ -108,7 +113,7 @@ export function startLocalServer({
   const activity = (): LocalApiActivity => ({
     connected: sockets.size > 0,
     mic: recording !== null && !recording.cancelled && !recording.stopping,
-    ai: pending > 0,
+    ai: pending > 0 || chats > 0,
   })
   const changed = (): void => onActivity?.(activity())
   const emit = (event: object): void => {
@@ -144,6 +149,18 @@ export function startLocalServer({
       return await fn()
     } finally {
       pending--
+      changed()
+    }
+  }
+
+  async function chatTurn(request: unknown): Promise<object> {
+    if (chats >= MAX_CHATS) throw new LocalApiError(429, 'BUSY', 'too many requests waiting')
+    chats++
+    changed()
+    try {
+      return await backend.chat(request)
+    } finally {
+      chats--
       changed()
     }
   }
@@ -209,7 +226,7 @@ export function startLocalServer({
     return audio
   }
 
-  async function readText(req: IncomingMessage): Promise<string> {
+  async function readJson(req: IncomingMessage): Promise<unknown> {
     const chunks: Buffer[] = []
     let size = 0
     for await (const chunk of req as AsyncIterable<Buffer>) {
@@ -217,12 +234,15 @@ export function startLocalServer({
       if (size > MAX_BODY_BYTES) throw new LocalApiError(413, 'TOO_LARGE', 'the body is too large')
       chunks.push(chunk)
     }
-    let text: unknown
     try {
-      text = (JSON.parse(Buffer.concat(chunks).toString('utf8')) as { text?: unknown }).text
+      return JSON.parse(Buffer.concat(chunks).toString('utf8'))
     } catch {
       throw new LocalApiError(400, 'BAD_REQUEST', 'the body must be JSON')
     }
+  }
+
+  async function readText(req: IncomingMessage): Promise<string> {
+    const text = ((await readJson(req)) as { text?: unknown } | null)?.text
     if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT_LENGTH)
       throw new LocalApiError(
         400,
@@ -255,6 +275,7 @@ export function startLocalServer({
       const { samples, sampleRate } = await speech(() => backend.speak(text))
       return Buffer.from(encodePcmWav(samples, sampleRate))
     }
+    if (method === 'POST' && url === '/v1/chat') return chatTurn(await readJson(req))
     throw new LocalApiError(404, 'NOT_FOUND', 'no such route')
   }
 
