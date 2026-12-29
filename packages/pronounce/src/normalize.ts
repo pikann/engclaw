@@ -16,7 +16,33 @@ const TOKEN_ALIASES: Record<string, string> = {
 }
 
 const PHONE_MAP: Record<string, Record<string, string>> = {
-  en: { ᵻ: 'ɪ', ɐ: 'ə', ɔ: 'ɑ', ɔɹ: 'oɹ', ɜ: 'ɚ', ɾ: 't', ɫ: 'l' },
+  en: { ᵻ: 'ɪ', ɐ: 'ə', ɔ: 'ɑ', ɔɹ: 'oɹ', ɜ: 'ɚ', ɾ: 't', ʔ: 't', ɫ: 'l', oɪ: 'ɔɪ', ɔɨ: 'ɔɪ' },
+}
+
+/**
+ * Phones that espeak and the phone model each write sometimes as one token and sometimes as two.
+ * They are always compared as two, or the same sounds count as errors.
+ */
+const COMPOUNDS: Record<string, Record<string, string[]>> = {
+  en: {
+    aɪɚ: ['aɪ', 'ɚ'],
+    aɪə: ['aɪ', 'ə'],
+    iə: ['i', 'ə'],
+    əl: ['ə', 'l'],
+    l̩: ['ə', 'l'],
+    n̩: ['ə', 'n'],
+    oɹ: ['o', 'ɹ'],
+    ɑɹ: ['ɑ', 'ɹ'],
+    ɛɹ: ['ɛ', 'ɹ'],
+    ɪɹ: ['ɪ', 'ɹ'],
+    ʊɹ: ['ʊ', 'ɹ'],
+  },
+}
+
+/** The phones a token stands for: two for a compound, otherwise itself (none if nothing is left). */
+export function phoneParts(s: string, lang = 'en'): string[] {
+  const phone = normalizePhone(s, lang)
+  return COMPOUNDS[lang]?.[phone] ?? (phone ? [phone] : [])
 }
 
 export function normalizePhone(s: string, lang = 'en'): string {
@@ -25,18 +51,18 @@ export function normalizePhone(s: string, lang = 'en'): string {
   return PHONE_MAP[lang]?.[aliased] ?? aliased
 }
 
-/** Normalize hits, then merge immediate repeats and `ɚ ɹ` -> `ɚ` (max confidence, span union). */
+/** Normalize hits, split compounds (both parts keep the span), then merge immediate repeats and `ɚ ɹ` -> `ɚ` (max confidence, span union). */
 export function normalizeIndexed(hits: readonly PhoneHit[], lang = 'en'): PhoneHit[] {
   const out: PhoneHit[] = []
   for (const hit of hits) {
-    const phone = normalizePhone(hit.phone, lang)
-    if (!phone) continue
-    const prev = out[out.length - 1]
-    if (prev && (prev.phone === phone || (prev.phone === 'ɚ' && phone === 'ɹ'))) {
-      prev.confidence = Math.max(prev.confidence, hit.confidence)
-      prev.start = Math.min(prev.start, hit.start)
-      prev.end = Math.max(prev.end, hit.end)
-    } else out.push({ ...hit, phone })
+    for (const phone of phoneParts(hit.phone, lang)) {
+      const prev = out[out.length - 1]
+      if (prev && (prev.phone === phone || (prev.phone === 'ɚ' && phone === 'ɹ'))) {
+        prev.confidence = Math.max(prev.confidence, hit.confidence)
+        prev.start = Math.min(prev.start, hit.start)
+        prev.end = Math.max(prev.end, hit.end)
+      } else out.push({ ...hit, phone })
+    }
   }
   return out
 }

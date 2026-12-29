@@ -3,7 +3,7 @@
  * spoken, and how well each of its phones fits there (goodness of pronunciation).
  */
 import type { PhoneRecognition } from './compare'
-import { normalizePhone } from './normalize'
+import { phoneParts } from './normalize'
 
 /** Lowest score a phone can get (natural log ratio). */
 export const ALIGNMENT_FLOOR = -12
@@ -46,10 +46,11 @@ export function alignPhones(
   rec.vocab.forEach((token, i) => {
     if (i === blank || (token.startsWith('<') && token.endsWith('>'))) return
     phoneIds.push(i)
-    const phone = normalizePhone(token, lang)
-    const list = ids.get(phone)
-    if (list) list.push(i)
-    else ids.set(phone, [i])
+    for (const phone of phoneParts(token, lang)) {
+      const list = ids.get(phone)
+      if (list) list.push(i)
+      else ids.set(phone, [i])
+    }
   })
   /** Best log posterior among `tokens` in frame `f`. */
   const at = (f: number, tokens: readonly number[]) => {

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { wordTimings, type PhoneRecognition } from '@engclaw/pronounce'
+import { normalizePhones, wordTimings, type PhoneRecognition } from '@engclaw/pronounce'
 import { analyzeSegmentProsody, SPEECH_PITCH_RANGE, type SegmentProsody } from '@engclaw/prosody'
 import { loadBundledPitch } from './pitch.testing'
 
@@ -41,7 +41,9 @@ async function analyze(name: string): Promise<{ audio: Float32Array; result: Seg
     vocab: g.vocab,
   }
   const audio = wav(name)
-  const timed = wordTimings(recognition, text, g.words, audio.length / SR)!
+  // The dump predates the splitting of compound phones.
+  const words = g.words.map((w) => ({ word: w.word, phones: normalizePhones(w.phones) }))
+  const timed = wordTimings(recognition, text, words, audio.length / SR)!
   const pitch = await tracker.track(audio, SPEECH_PITCH_RANGE)
   return { audio, result: analyzeSegmentProsody(audio, SR, timed, pitch) }
 }
