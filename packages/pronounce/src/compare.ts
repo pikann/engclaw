@@ -1,7 +1,7 @@
 /** Phone alignment and comparison (port of OpenPronounce `phones.py`: `_align` .. `compare_phones`). */
 
 import { levenshtein, opcodes } from './levenshtein'
-import { normalizePhone, normalizePhones } from './normalize'
+import { normalizePhones, phoneParts } from './normalize'
 
 export const PHONE_ERROR_THRESHOLD = 0.4
 export const PHONE_ERROR_MIN_EDITS = 2
@@ -203,10 +203,11 @@ function tokenIdsByPhone(vocab: string[], lang: string): Map<string, number[]> {
     ids = new Map()
     vocab.forEach((token, index) => {
       if (isSpecial(token)) return
-      const phone = normalizePhone(token, lang)
-      const list = ids!.get(phone)
-      if (list) list.push(index)
-      else ids!.set(phone, [index])
+      for (const phone of phoneParts(token, lang)) {
+        const list = ids!.get(phone)
+        if (list) list.push(index)
+        else ids!.set(phone, [index])
+      }
     })
     byLang.set(lang, ids)
   }

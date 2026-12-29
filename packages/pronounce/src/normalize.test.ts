@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeIndexed, normalizePhone } from './normalize'
+import { normalizeIndexed, normalizePhone, normalizePhones } from './normalize'
 
 describe('normalizePhone', () => {
   it('strips digits and length marks', () => {
@@ -42,6 +42,18 @@ describe('normalizeIndexed', () => {
       { phone: 'ɹ', confidence: 0.8, start: 1, end: 2 },
     ])
     expect(out).toEqual([{ phone: 'ɚ', confidence: 0.8, start: 0, end: 2 }])
+  })
+  it('splits compound phones, both parts keeping the span', () => {
+    expect(normalizeIndexed([{ phone: 'aɪɚ', confidence: 0.7, start: 1, end: 5 }])).toEqual([
+      { phone: 'aɪ', confidence: 0.7, start: 1, end: 5 },
+      { phone: 'ɚ', confidence: 0.7, start: 1, end: 5 },
+    ])
+  })
+  it('gives one token and two tokens the same phones', () => {
+    // fire, tired, science (espeak's compound against what the phone model hears)
+    expect(normalizePhones(['f', 'aɪɚ'])).toEqual(normalizePhones(['f', 'aɪ', 'ɚ']))
+    expect(normalizePhones(['t', 'aɪɚ', 'd'])).toEqual(normalizePhones(['t', 'aɪ', 'ɚ', 'd']))
+    expect(normalizePhones(['s', 'aɪə', 'n', 's'])).toEqual(['s', 'aɪ', 'ə', 'n', 's'])
   })
   it('drops tokens that normalize to nothing', () => {
     expect(normalizeIndexed([{ phone: 'ː', confidence: 1, start: 0, end: 1 }])).toEqual([])
