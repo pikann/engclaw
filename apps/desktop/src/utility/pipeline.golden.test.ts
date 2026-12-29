@@ -104,9 +104,10 @@ describe.skipIf(!ready || !existsSync(new URL('cases/', golden)))(
           // Upstream keeps a compound such as `aɪə` as one phone; we compare it as two.
           const expected = d.expected_phones.map((word) => normalizePhones(word))
           const heard = normalizePhones(d.heard_phones)
+          // Any change, a split or a respelling.
           const split =
-            expected.flat().length !== d.expected_phones.flat().length ||
-            heard.length !== d.heard_phones.length
+            JSON.stringify([expected, heard]) !==
+            JSON.stringify([d.expected_phones, d.heard_phones])
           expect(r.differences.expected_phones, `${c.id} expected phones`).toEqual(expected)
           expect(r.differences.heard_phones, `${c.id} heard phones`).toEqual(heard)
           // So the error flags and rate of such a case are expected to differ.
