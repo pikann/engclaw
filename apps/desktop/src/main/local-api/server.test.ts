@@ -17,6 +17,7 @@ function backend(over: Partial<LocalApiBackend> = {}): LocalApiBackend {
     transcribe: async () => 'a coffee please',
     score: async (_audio, text) => ({ score: 90, text }),
     speak: async () => ({ samples: Float32Array.of(0.1, 0.2), sampleRate: 16000 }),
+    chat: async () => ({ text: 'Hello!' }),
     ...over,
   }
 }
@@ -292,4 +293,35 @@ describe('local API: recording and speech', () => {
       expect(open).toBe(false)
     },
   )
+})
+
+describe('chat turns', () => {
+  const post = (server: LocalServer, body: string) => call(server, 'POST', '/v1/chat', { body })
+
+  it('hands the body to the backend and returns its answer', async () => {
+    const chat = vi.fn(async () => ({ text: 'Hi there' }))
+    const { server } = await start({ chat })
+    const reply = await post(server, '{"messages":[]}')
+    expect(reply.json).toEqual({ text: 'Hi there' })
+    expect(chat).toHaveBeenCalledWith({ messages: [] })
+  })
+
+  it('refuses a body that is not JSON', async () => {
+    const { server } = await start()
+    expect((await post(server, 'hello')).json['error']).toBe('BAD_REQUEST')
+  })
+
+  it('answers BUSY when two turns are already waiting', async () => {
+    let release = (): void => undefined
+    const held = new Promise<object>((done) => (release = () => done({ text: 'ok' })))
+    const chat = vi.fn(() => held)
+    const { server } = await start({ chat })
+    const first = post(server, '{}')
+    const second = post(server, '{}')
+    await vi.waitFor(() => expect(chat).toHaveBeenCalledTimes(2))
+    expect((await post(server, '{}')).json['error']).toBe('BUSY')
+    release()
+    expect((await first).status).toBe(200)
+    expect((await second).status).toBe(200)
+  })
 })

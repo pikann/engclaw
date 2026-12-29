@@ -1,18 +1,22 @@
 // Wires the Local API into the app. Nothing listens until it is started.
 import { rmSync, writeFileSync } from 'node:fs'
-import { app, BrowserWindow, systemPreferences } from 'electron'
+import { app, BrowserWindow, net, systemPreferences } from 'electron'
 import { IPC, type LocalApiActivity } from '@engclaw/ipc-contract'
 import { handle } from '../ipc'
+import type { ProviderConfig } from '../llm/provider'
+import { chat } from './chat'
 import { LocalApiMicrophone } from './microphone'
 import { localSpeech, type SpeechDeps } from './speech'
 import { LocalApiError, startLocalServer, type LocalServer } from './server'
 
 export interface LocalApiHost extends SpeechDeps {
   createRecorderWindow: () => BrowserWindow
+  /** The provider the AI features use now; null when none is set up. */
+  llm: () => ProviderConfig | null
 }
 
 export interface LocalApi {
-  /** Starts listening, or returns the running server. ENGC-352 hands port and token to Engclaw World. */
+  /** Starts listening, or returns the running server. ENGC-352 hands port and token to the app it starts. */
   start(): Promise<LocalServer>
   stop(): Promise<void>
 }
@@ -61,6 +65,7 @@ export function registerLocalApi(host: LocalApiHost): LocalApi {
           transcribe: speech.transcribe,
           score: speech.score,
           speak: speech.speak,
+          chat: (body) => chat(body, { llm: host.llm, fetch: (url, init) => net.fetch(url, init) }),
         },
         onActivity: show,
         onError: (e) => console.error('[local-api]', e),

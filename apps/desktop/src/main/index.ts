@@ -370,6 +370,7 @@ void app.whenReady().then(async () => {
     voiceChoice,
   )
   registerLocalApi({
+    llm: providerConfig,
     client: inference,
     models,
     learningLanguage: () => store.settings.get().learningLanguage,
