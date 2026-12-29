@@ -55,6 +55,16 @@ describe('normalizeIndexed', () => {
     expect(normalizePhones(['t', 'aɪɚ', 'd'])).toEqual(normalizePhones(['t', 'aɪ', 'ɚ', 'd']))
     expect(normalizePhones(['s', 'aɪə', 'n', 's'])).toEqual(['s', 'aɪ', 'ə', 'n', 's'])
   })
+  it('splits the other vowels and syllables the model may write as two', () => {
+    expect(normalizePhones(['əl', 'n̩', 'iə'])).toEqual(['ə', 'l', 'ə', 'n', 'i', 'ə'])
+    expect(normalizePhones(['oːɹ', 'ɑːɹ', 'ɛɹ'])).toEqual(['o', 'ɹ', 'ɑ', 'ɹ', 'ɛ', 'ɹ'])
+    expect(normalizePhones(['ɪɹ', 'ʊɹ'])).toEqual(['ɪ', 'ɹ', 'ʊ', 'ɹ'])
+  })
+  it("reads the model's other spellings as espeak's", () => {
+    expect(normalizePhones(['oɪ'])).toEqual(['ɔɪ'])
+    expect(normalizePhones(['ɔɨ'])).toEqual(['ɔɪ'])
+    expect(normalizePhones(['ʔ'])).toEqual(['t'])
+  })
   it('drops tokens that normalize to nothing', () => {
     expect(normalizeIndexed([{ phone: 'ː', confidence: 1, start: 0, end: 1 }])).toEqual([])
   })

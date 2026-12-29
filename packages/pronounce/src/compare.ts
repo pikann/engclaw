@@ -31,6 +31,9 @@ const NEAR_PHONES: Record<string, string[][]> = {
     ['h', 'x'],
     ['ɹ', 'r'],
     ['v', 'w'],
+    // The vowel of "or", which the phone model also writes as these.
+    ['o', 'ɑ'],
+    ['o', 'oʊ'],
   ],
 }
 

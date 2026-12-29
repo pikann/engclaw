@@ -16,7 +16,7 @@ const TOKEN_ALIASES: Record<string, string> = {
 }
 
 const PHONE_MAP: Record<string, Record<string, string>> = {
-  en: { ᵻ: 'ɪ', ɐ: 'ə', ɔ: 'ɑ', ɔɹ: 'oɹ', ɜ: 'ɚ', ɾ: 't', ɫ: 'l' },
+  en: { ᵻ: 'ɪ', ɐ: 'ə', ɔ: 'ɑ', ɔɹ: 'oɹ', ɜ: 'ɚ', ɾ: 't', ʔ: 't', ɫ: 'l', oɪ: 'ɔɪ', ɔɨ: 'ɔɪ' },
 }
 
 /**
@@ -24,7 +24,19 @@ const PHONE_MAP: Record<string, Record<string, string>> = {
  * They are always compared as two, or the same sounds count as errors.
  */
 const COMPOUNDS: Record<string, Record<string, string[]>> = {
-  en: { aɪɚ: ['aɪ', 'ɚ'], aɪə: ['aɪ', 'ə'] },
+  en: {
+    aɪɚ: ['aɪ', 'ɚ'],
+    aɪə: ['aɪ', 'ə'],
+    iə: ['i', 'ə'],
+    əl: ['ə', 'l'],
+    l̩: ['ə', 'l'],
+    n̩: ['ə', 'n'],
+    oɹ: ['o', 'ɹ'],
+    ɑɹ: ['ɑ', 'ɹ'],
+    ɛɹ: ['ɛ', 'ɹ'],
+    ɪɹ: ['ɪ', 'ɹ'],
+    ʊɹ: ['ʊ', 'ɹ'],
+  },
 }
 
 /** The phones a token stands for: two for a compound, otherwise itself (none if nothing is left). */

@@ -46,7 +46,7 @@ interface Case {
     score: number
     transcribe: string
     differences: {
-      expected_phones: string[]
+      expected_phones: string[][]
       heard_phones: string[]
       phoneme_error_rate: number
       words_with_errors: string[]
@@ -102,12 +102,13 @@ describe.skipIf(!ready || !existsSync(new URL('cases/', golden)))(
           expect(r.score, `${c.id} score`).toBeLessThanOrEqual(100)
           if (r.transcribe) transcribed++
           // Upstream keeps a compound such as `aɪə` as one phone; we compare it as two.
-          const expected = d.expected_phones.map((word) => normalizePhones([word].flat()))
-          const split = expected.flat().length !== d.expected_phones.flat().length
+          const expected = d.expected_phones.map((word) => normalizePhones(word))
+          const heard = normalizePhones(d.heard_phones)
+          const split =
+            expected.flat().length !== d.expected_phones.flat().length ||
+            heard.length !== d.heard_phones.length
           expect(r.differences.expected_phones, `${c.id} expected phones`).toEqual(expected)
-          expect(r.differences.heard_phones, `${c.id} heard phones`).toEqual(
-            normalizePhones(d.heard_phones),
-          )
+          expect(r.differences.heard_phones, `${c.id} heard phones`).toEqual(heard)
           // So the error flags and rate of such a case are expected to differ.
           if (!split)
             expect(new Set(r.differences.words_with_errors), `${c.id} flagged words`).toEqual(
