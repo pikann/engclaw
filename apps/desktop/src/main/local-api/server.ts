@@ -10,10 +10,12 @@ import type { SpeakAs } from '../../shared/character-voices'
 import { encodePcmWav } from '../../shared/pcm-wav'
 
 export const MAX_TAKE_SECONDS = 60
+const TAKE_SAMPLE_RATE = 16_000
 export const MAX_TEXT_LENGTH = 500
 export const MIN_SPEED = 0.5
 export const MAX_SPEED = 1.5
 const MAX_VOICE_LENGTH = 40
+const MAX_PHONE_LENGTH = 8
 const MAX_BODY_BYTES = 16 * 1024
 const KEPT_TAKES = 4
 const MAX_SOCKETS = 4
@@ -49,7 +51,10 @@ export interface LocalApiBackend {
   stopRecording(): Promise<Float32Array>
   cancelRecording(): void
   transcribe(audio: Float32Array): Promise<string>
-  score(audio: Float32Array, text: string): Promise<object>
+  /** With `sound`, a phone, the reply also says whether that sound was heard: see `checkSound`. */
+  score(audio: Float32Array, text: string, sound?: string): Promise<object>
+  /** The sounds of each word, for drawing the mouth. */
+  phonemize(text: string): Promise<object>
   speak(text: string, as: SpeakAs): Promise<{ samples: Float32Array; sampleRate: number }>
   /** Checks the request itself, and reports every failure as a `LocalApiError`. */
   chat(request: unknown): Promise<object>
@@ -256,6 +261,15 @@ export function startLocalServer({
     return text
   }
 
+  /** Optional: the sound a lesson line practises. */
+  function soundOf(body: unknown): string | undefined {
+    const { sound } = body as { sound?: unknown }
+    if (sound === undefined) return undefined
+    if (typeof sound !== 'string' || !sound || sound.length > MAX_PHONE_LENGTH)
+      throw new LocalApiError(400, 'BAD_REQUEST', 'sound must be a phone')
+    return sound
+  }
+
   /** The voice and speed are optional: without them the learner's practice voice speaks. */
   function speakAs(body: unknown): SpeakAs {
     const { voice, speed } = body as { voice?: unknown; speed?: unknown }
@@ -273,19 +287,28 @@ export function startLocalServer({
     const { method, url = '' } = req
     if (method === 'GET' && url === '/v1/status') return backend.status()
     if (method === 'POST' && url === '/v1/takes') return startTake()
-    const take = /^\/v1\/takes\/([0-9a-f-]{36})(\/score)?$/.exec(url)
+    const take = /^\/v1\/takes\/([0-9a-f-]{36})(\/score|\/audio)?$/.exec(url)
     if (take && method === 'DELETE' && !take[2]) {
       const id = take[1]!
       if (recording?.id === id) await finish(recording)
       const audio = audioOf(id)
       const text = await speech(() => backend.transcribe(audio))
       const peak = audio.reduce((max, v) => Math.max(max, Math.abs(v)), 0)
-      return { id, text, seconds: audio.length / 16000, peak }
+      return { id, text, seconds: audio.length / TAKE_SAMPLE_RATE, peak }
     }
-    if (take && method === 'POST' && take[2]) {
+    // The learner's own recording, to hear beside the model voice.
+    if (take && method === 'GET' && take[2] === '/audio')
+      return Buffer.from(encodePcmWav(audioOf(take[1]!), TAKE_SAMPLE_RATE))
+    if (take && method === 'POST' && take[2] === '/score') {
       const audio = audioOf(take[1]!)
+      const body = await readJson(req)
+      const text = textOf(body)
+      const sound = soundOf(body)
+      return speech(() => backend.score(audio, text, sound))
+    }
+    if (method === 'POST' && url === '/v1/phonemize') {
       const text = textOf(await readJson(req))
-      return speech(() => backend.score(audio, text))
+      return speech(() => backend.phonemize(text))
     }
     if (method === 'POST' && url === '/v1/speak') {
       const body = await readJson(req)

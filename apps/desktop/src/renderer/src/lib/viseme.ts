@@ -5,7 +5,7 @@
 
 export type Viseme = string
 
-const VISEMES: Record<string, Viseme> = {
+export const VISEMES: Record<string, Viseme> = {
   b: 'B',
   p: 'P',
   m: 'M',
@@ -74,7 +74,7 @@ const VISEMES: Record<string, Viseme> = {
 }
 
 /** Compound phones split into the parts that have a mouth shape. */
-const COMPOUNDS: Record<string, string[]> = {
+export const COMPOUNDS: Record<string, string[]> = {
   eə: ['e', 'ə'],
   ɪə: ['ɪ', 'ə'],
   ʊə: ['ʊ', 'ə'],
@@ -84,7 +84,7 @@ const COMPOUNDS: Record<string, string[]> = {
 }
 
 /** Rough per-phone length in ms, used to pace the animation. */
-const DURATIONS: Record<string, number> = {
+export const DURATIONS: Record<string, number> = {
   b: 100,
   p: 100,
   m: 120,
