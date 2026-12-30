@@ -6,10 +6,14 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import type { Duplex } from 'node:stream'
+import type { SpeakAs } from '../../shared/character-voices'
 import { encodePcmWav } from '../../shared/pcm-wav'
 
 export const MAX_TAKE_SECONDS = 60
 export const MAX_TEXT_LENGTH = 500
+export const MIN_SPEED = 0.5
+export const MAX_SPEED = 1.5
+const MAX_VOICE_LENGTH = 40
 const MAX_BODY_BYTES = 16 * 1024
 const KEPT_TAKES = 4
 const MAX_SOCKETS = 4
@@ -46,7 +50,7 @@ export interface LocalApiBackend {
   cancelRecording(): void
   transcribe(audio: Float32Array): Promise<string>
   score(audio: Float32Array, text: string): Promise<object>
-  speak(text: string): Promise<{ samples: Float32Array; sampleRate: number }>
+  speak(text: string, as: SpeakAs): Promise<{ samples: Float32Array; sampleRate: number }>
   /** Checks the request itself, and reports every failure as a `LocalApiError`. */
   chat(request: unknown): Promise<object>
 }
@@ -241,8 +245,8 @@ export function startLocalServer({
     }
   }
 
-  async function readText(req: IncomingMessage): Promise<string> {
-    const text = ((await readJson(req)) as { text?: unknown } | null)?.text
+  function textOf(body: unknown): string {
+    const text = (body as { text?: unknown } | null)?.text
     if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT_LENGTH)
       throw new LocalApiError(
         400,
@@ -250,6 +254,19 @@ export function startLocalServer({
         `text must have 1 to ${MAX_TEXT_LENGTH} characters`,
       )
     return text
+  }
+
+  /** The voice and speed are optional: without them the learner's practice voice speaks. */
+  function speakAs(body: unknown): SpeakAs {
+    const { voice, speed } = body as { voice?: unknown; speed?: unknown }
+    if (voice !== undefined && (typeof voice !== 'string' || voice.length > MAX_VOICE_LENGTH))
+      throw new LocalApiError(400, 'BAD_REQUEST', 'voice must be a short string')
+    if (
+      speed !== undefined &&
+      (typeof speed !== 'number' || !(speed >= MIN_SPEED && speed <= MAX_SPEED))
+    )
+      throw new LocalApiError(400, 'BAD_REQUEST', `speed must be from ${MIN_SPEED} to ${MAX_SPEED}`)
+    return { voice, speed }
   }
 
   async function route(req: IncomingMessage): Promise<object | Buffer> {
@@ -267,12 +284,14 @@ export function startLocalServer({
     }
     if (take && method === 'POST' && take[2]) {
       const audio = audioOf(take[1]!)
-      const text = await readText(req)
+      const text = textOf(await readJson(req))
       return speech(() => backend.score(audio, text))
     }
     if (method === 'POST' && url === '/v1/speak') {
-      const text = await readText(req)
-      const { samples, sampleRate } = await speech(() => backend.speak(text))
+      const body = await readJson(req)
+      const text = textOf(body)
+      const as = speakAs(body)
+      const { samples, sampleRate } = await speech(() => backend.speak(text, as))
       return Buffer.from(encodePcmWav(samples, sampleRate))
     }
     if (method === 'POST' && url === '/v1/chat') return chatTurn(await readJson(req))

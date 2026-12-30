@@ -1,28 +1,27 @@
 /* global fetch, URL, Buffer, console */
-// Fetches the voice pack of the male practice voice (Kokoro-82M, Apache-2.0) that ships in the
-// installer, so an installed reference voice model never has to be downloaded again for it
-// (ENGC-237). Pinned to the same revision as the `tts-ref` model and checked by SHA-256.
+// Fetches the voice packs (Kokoro-82M, Apache-2.0) that ship in the installer: the male practice
+// voice, so an installed reference voice model never has to be downloaded again for it (ENGC-237),
+// and the voices apps on the Local API may ask for (ENGC-378). Pinned to the same revision as the
+// `tts-ref` model and checked by SHA-256.
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const NAME = 'am_michael.bin'
-const REVISION = '1939ad2a8e416c0acfeecc08a694d14ef25f2231'
-const URL_ = `https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/${REVISION}/voices/${NAME}`
-const SHA256 = '1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1'
-const target = fileURLToPath(
-  new URL(`../../apps/desktop/resources/voices/${NAME}`, import.meta.url),
-)
+const { revision, packs } = JSON.parse(readFileSync(new URL('packs.json', import.meta.url), 'utf8'))
+const source = `https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/${revision}/voices`
+const folder = fileURLToPath(new URL('../../apps/desktop/resources/voices/', import.meta.url))
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-if (!existsSync(target) || hash(readFileSync(target)) !== SHA256) {
-  const res = await fetch(URL_)
-  if (!res.ok) throw new Error(`could not download ${NAME}: HTTP ${res.status}`)
+mkdirSync(folder, { recursive: true })
+for (const [voice, sha256] of Object.entries(packs)) {
+  const name = `${voice}.bin`
+  const target = `${folder}${name}`
+  if (existsSync(target) && hash(readFileSync(target)) === sha256) continue
+  const res = await fetch(`${source}/${name}`)
+  if (!res.ok) throw new Error(`could not download ${name}: HTTP ${res.status}`)
   const bytes = Buffer.from(await res.arrayBuffer())
-  if (hash(bytes) !== SHA256) throw new Error(`${NAME}: checksum mismatch`)
-  mkdirSync(dirname(target), { recursive: true })
+  if (hash(bytes) !== sha256) throw new Error(`${name}: checksum mismatch`)
   writeFileSync(`${target}.part`, bytes)
   renameSync(`${target}.part`, target)
-  console.log(`fetched ${NAME}`)
+  console.log(`fetched ${name}`)
 }

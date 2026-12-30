@@ -239,10 +239,21 @@ describe('local API: recording and speech', () => {
     ['no text', '{}', 400],
     ['text that is not a string', '{"text":5}', 400],
     ['text too long', JSON.stringify({ text: 'a'.repeat(501) }), 400],
+    ['a voice that is not a string', '{"text":"hi","voice":5}', 400],
+    ['a speed that is not a number', '{"text":"hi","speed":"fast"}', 400],
+    ['a speed out of range', '{"text":"hi","speed":3}', 400],
     ['a huge body', 'a'.repeat(20_000), 413],
   ])('rejects %s', async (_name, body, status) => {
     const { server } = await start()
     expect((await call(server, 'POST', '/v1/speak', { body })).status).toBe(status)
+  })
+
+  it('passes the voice and speed asked for to the speech model', async () => {
+    const speak = vi.fn(async () => ({ samples: Float32Array.of(0.1), sampleRate: 16000 }))
+    const { server } = await start({ speak })
+    const body = JSON.stringify({ text: 'Hi.', voice: 'bf_emma', speed: 0.9 })
+    expect((await call(server, 'POST', '/v1/speak', { body })).status).toBe(200)
+    expect(speak).toHaveBeenCalledWith('Hi.', { voice: 'bf_emma', speed: 0.9 })
   })
 
   it('refuses more speech work than the queue should hold', async () => {

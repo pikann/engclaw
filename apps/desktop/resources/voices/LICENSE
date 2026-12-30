@@ -1,7 +1,7 @@
-am_michael.bin is the am_michael voice pack of Kokoro-82M, from the ONNX export
+The .bin files here are voice packs of Kokoro-82M, from the ONNX export
 onnx-community/Kokoro-82M-v1.0-ONNX (revision 1939ad2a8e416c0acfeecc08a694d14ef25f2231),
 https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
-SHA-256 1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1
+Each file's name and SHA-256 are listed in scripts/voice/packs.json.
 
 
                                  Apache License
