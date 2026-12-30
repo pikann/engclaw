@@ -124,7 +124,7 @@ const PALATAL: Shape = [
 
 const S = (shape: Shape, extra?: Extra): Pose => pose(shape[0], shape[1], shape[2], shape[3], extra)
 
-const POSES: Record<string, Pose> = {
+export const POSES: Record<string, Pose> = {
   // Stops, nasals, fricatives, approximants
   p: S(NEUTRAL, { jaw: 0, lift: 20 }),
   b: S(NEUTRAL, { jaw: 0, lift: 20, voice: 1 }),
@@ -189,7 +189,7 @@ const POSES: Record<string, Pose> = {
 }
 
 /** Diphthongs glide between two of the poses above. */
-const DIPHTHONGS: Record<string, [string, string]> = {
+export const DIPHTHONGS: Record<string, [string, string]> = {
   eɪ: ['e', 'ɪ'],
   aɪ: ['a', 'ɪ'],
   ɔɪ: ['ɔ', 'ɪ'],

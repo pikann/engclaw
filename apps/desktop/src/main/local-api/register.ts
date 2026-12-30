@@ -64,6 +64,7 @@ export function registerLocalApi(host: LocalApiHost): LocalApi {
           cancelRecording: () => mic.cancel(),
           transcribe: speech.transcribe,
           score: speech.score,
+          phonemize: speech.phonemize,
           speak: speech.speak,
           chat: (body) => chat(body, { llm: host.llm, fetch: (url, init) => net.fetch(url, init) }),
         },

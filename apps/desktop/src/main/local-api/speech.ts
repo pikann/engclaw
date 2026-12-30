@@ -1,6 +1,7 @@
 // What the Local API serves from Engclaw's on-device speech models.
 import { existsSync } from 'node:fs'
 import { TARGET_SAMPLE_RATE, getLanguage } from '@engclaw/pronounce'
+import { SOUND_MISS_CONFIDENCE, checkSound } from '@engclaw/game'
 import type { PronunciationResult } from '@engclaw/ipc-contract'
 import type { ModelManager } from '@engclaw/models'
 import { speakingAs } from '../../shared/character-voices'
@@ -19,7 +20,7 @@ export interface SpeechDeps {
   voice: VoiceChoice
 }
 
-type Speech = Pick<LocalApiBackend, 'transcribe' | 'score' | 'speak'> & {
+type Speech = Pick<LocalApiBackend, 'transcribe' | 'score' | 'phonemize' | 'speak'> & {
   models(): Promise<{ transcribe: boolean; score: boolean; speak: boolean }>
   requireTranscription(): Promise<void>
 }
@@ -51,7 +52,10 @@ export function localSpeech({
     return location
   }
 
-  async function call<T>(method: 'analyze' | 'transcribe' | 'speak', params: object): Promise<T> {
+  async function call<T>(
+    method: 'analyze' | 'transcribe' | 'phonemize' | 'speak',
+    params: object,
+  ): Promise<T> {
     try {
       return await client.call<T>(method, params as Record<string, unknown>).result
     } catch (e) {
@@ -94,7 +98,7 @@ export function localSpeech({
       return result.text
     },
 
-    async score(audio, text) {
+    async score(audio, text, sound) {
       const lang = language()
       const samples = long(audio)
       const phone = lang.code === 'zh' ? null : await installed(models, lang.phoneModelId)
@@ -105,12 +109,29 @@ export function localSpeech({
         language: lang.code,
         kokoro: await kokoro(),
         models: { phone: phone ?? undefined, asr: await asrDir(), ...bundled },
+        // Judging one sound needs a score for every expected one, not only the flagged ones.
+        ...(sound ? { soundScores: true } : {}),
       })
       return {
+        ...(sound ? { sound: checkSound(result, sound) } : {}),
         score: result.score,
         heard: result.transcribe,
         wordsWithErrors: result.differences.words_with_errors,
+        // The sounds that came out as another one, for showing how to make them.
+        mistakes: result.differences.errors.flatMap(({ position, word, phones }) =>
+          phones
+            .filter((p) => p.heard !== p.expected && p.confidence > SOUND_MISS_CONFIDENCE)
+            .map(({ expected, heard }) => ({ position, word, expected, heard })),
+        ),
       }
+    },
+
+    async phonemize(text) {
+      const { words } = await call<{ words: { word: string; phones: string[] }[] }>('phonemize', {
+        text,
+        language: language().code,
+      })
+      return { words }
     },
 
     async speak(text, as) {

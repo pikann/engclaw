@@ -16,6 +16,7 @@ function backend(over: Partial<LocalApiBackend> = {}): LocalApiBackend {
     cancelRecording: vi.fn(),
     transcribe: async () => 'a coffee please',
     score: async (_audio, text) => ({ score: 90, text }),
+    phonemize: async (text) => ({ words: [{ word: text, phones: ['h', 'aɪ'] }] }),
     speak: async () => ({ samples: Float32Array.of(0.1, 0.2), sampleRate: 16000 }),
     chat: async () => ({ text: 'Hello!' }),
     ...over,
@@ -174,6 +175,44 @@ describe('local API: recording and speech', () => {
       { type: 'recording', on: false, id },
     ])
     events.close()
+  })
+
+  it("plays back the learner's own recording", async () => {
+    const { server } = await start()
+    const id = (await call(server, 'POST', '/v1/takes')).json['id'] as string
+    await call(server, 'DELETE', `/v1/takes/${id}`)
+
+    const audio = await call(server, 'GET', `/v1/takes/${id}/audio`)
+    expect(audio.body.subarray(0, 4).toString()).toBe('RIFF')
+    expect(audio.body.readUInt32LE(24)).toBe(16000)
+    expect((await call(server, 'POST', `/v1/takes/${id}/audio`, text('hi'))).status).toBe(404)
+    const unknown = '00000000-0000-4000-8000-000000000000'
+    expect((await call(server, 'GET', `/v1/takes/${unknown}/audio`)).status).toBe(404)
+  })
+
+  it('passes the lesson sound on to scoring, and refuses a bad one', async () => {
+    const score = vi.fn(async () => ({ score: 80 }))
+    const { server } = await start({ score })
+    const id = (await call(server, 'POST', '/v1/takes')).json['id'] as string
+    await call(server, 'DELETE', `/v1/takes/${id}`)
+    const path = `/v1/takes/${id}/score`
+
+    await call(server, 'POST', path, { body: JSON.stringify({ text: 'think', sound: 'θ' }) })
+    expect(score).toHaveBeenLastCalledWith(expect.anything(), 'think', 'θ')
+    for (const sound of ['', 5, 'x'.repeat(9)]) {
+      const reply = await call(server, 'POST', path, {
+        body: JSON.stringify({ text: 'think', sound }),
+      })
+      expect(reply.status).toBe(400)
+    }
+    expect(score).toHaveBeenCalledTimes(1)
+  })
+
+  it('gives the sounds of a line', async () => {
+    const { server } = await start()
+    const reply = await call(server, 'POST', '/v1/phonemize', text('hi'))
+    expect(reply.json).toEqual({ words: [{ word: 'hi', phones: ['h', 'aɪ'] }] })
+    expect((await call(server, 'POST', '/v1/phonemize', text(''))).status).toBe(400)
   })
 
   it('records one take at a time', async () => {
