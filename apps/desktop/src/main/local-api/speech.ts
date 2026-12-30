@@ -1,7 +1,9 @@
 // What the Local API serves from Engclaw's on-device speech models.
+import { existsSync } from 'node:fs'
 import { TARGET_SAMPLE_RATE, getLanguage } from '@engclaw/pronounce'
 import type { PronunciationResult } from '@engclaw/ipc-contract'
 import type { ModelManager } from '@engclaw/models'
+import { speakingAs } from '../../shared/character-voices'
 import { installed, type BundledModels } from '../inference'
 import { kokoroLocation, KOKORO_MODEL_ID, type VoiceChoice } from '../tts'
 import { RpcFailure, type UtilityClient } from '../utility-client'
@@ -111,11 +113,12 @@ export function localSpeech({
       }
     },
 
-    async speak(text) {
+    async speak(text, as) {
+      const own = await kokoro()
       return call<{ samples: Float32Array; sampleRate: number }>('speak', {
         text,
         language: language().code,
-        kokoro: await kokoro(),
+        kokoro: own && speakingAs(own, as, voice.bundledVoices, existsSync),
         // On macOS the system voice reads Mandarin, as it does for the app's own speech.
         nativeText: language().code === 'zh' && process.platform === 'darwin' ? text : undefined,
       })
