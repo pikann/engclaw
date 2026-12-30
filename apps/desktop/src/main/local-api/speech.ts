@@ -28,6 +28,34 @@ type Speech = Pick<LocalApiBackend, 'transcribe' | 'score' | 'phonemize' | 'spea
 const missing = (id: string): LocalApiError =>
   new LocalApiError(409, 'MODEL_MISSING', 'download the speech models in Engclaw first', id)
 
+/**
+ * The sounds that came out as another one, for showing how to make them. Read from the reports
+ * `checkSound` judges by, so the two never disagree. A word too close to flag is listed only for
+ * the sound asked about.
+ */
+function mistakesIn({ differences }: PronunciationResult, sound?: string) {
+  const { errors, phone_reports, expected_words } = differences
+  const flagged = new Map(errors.map((e) => [e.position, e]))
+  const words = phone_reports
+    ? phone_reports.map((phones, position) => ({
+        position,
+        word: expected_words?.[position] ?? flagged.get(position)?.word ?? '',
+        phones,
+      }))
+    : errors
+  return words.flatMap(({ position, word, phones }) =>
+    phones
+      .filter(
+        (p) =>
+          !('said' in p && p.said) &&
+          p.heard !== p.expected &&
+          p.confidence > SOUND_MISS_CONFIDENCE &&
+          (flagged.has(position) || p.expected === sound),
+      )
+      .map(({ expected, heard }) => ({ position, word, expected, heard })),
+  )
+}
+
 export function localSpeech({
   client,
   models,
@@ -117,12 +145,7 @@ export function localSpeech({
         score: result.score,
         heard: result.transcribe,
         wordsWithErrors: result.differences.words_with_errors,
-        // The sounds that came out as another one, for showing how to make them.
-        mistakes: result.differences.errors.flatMap(({ position, word, phones }) =>
-          phones
-            .filter((p) => p.heard !== p.expected && p.confidence > SOUND_MISS_CONFIDENCE)
-            .map(({ expected, heard }) => ({ position, word, expected, heard })),
-        ),
+        mistakes: mistakesIn(result, sound),
       }
     },
 
